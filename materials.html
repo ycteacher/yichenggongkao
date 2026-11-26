@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="application-name" content="亿成公考">
+<title>资料领取专区 · 亿成公考</title>
+    <meta name="description" content="亿成公考——免费刷题、押题资料、备考数据看板。">
+    <meta property="og:title" content="亿成公考 · 免费刷题应用">
+    <meta property="og:description" content="常识、行测、申论全模块免费刷题，押题资料一键保存。">
+    <meta property="og:image" content="https://ycteacher.github.io/yichenggongkao/assets/ycicon-512-a.png">
+    <meta property="og:type" content="website">
+
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:#F7F4EF; color:#202020; padding-bottom:calc(24px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width:640px; margin:0 auto; padding:0 16px; }
+  .hero {
+    background:linear-gradient(135deg,#D97706,#B45309);
+    margin:0 -16px; padding:26px 20px 22px; color:#fff;
+  }
+  .hero .back { display:inline-flex; align-items:center; gap:6px; font-size:16px; font-weight:800; color:#7C2D12; background:#FFF7ED; border:2px solid #7C2D12; border-radius:999px; padding:9px 20px; text-decoration:none; margin-bottom:16px; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+  .hero .back:active { transform:scale(.97); }
+  .hero h1 { font-size:22px; font-weight:800; letter-spacing:.5px; }
+  .hero p { font-size:12px; opacity:.92; margin-top:6px; line-height:1.6; }
+  .sec-t {
+    display:flex; align-items:center; gap:8px;
+    font-size:13px; font-weight:700; color:#8A8378; letter-spacing:1px;
+    margin:22px 0 10px;
+  }
+  .sec-t::before { content:""; width:4px; height:14px; border-radius:2px; background:#15803D; }
+  .item {
+    display:flex; align-items:center; gap:12px;
+    background:#fff; border:1px solid #ECE8DF; border-radius:14px;
+    padding:14px; margin-bottom:10px;
+    box-shadow:0 1px 2px rgba(32,32,32,.04);
+  }
+  .item .ic {
+    width:40px; height:40px; border-radius:11px; flex:none;
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px; color:#fff; font-weight:700;
+  }
+  .ic-pdf { background:linear-gradient(135deg,#DC2626,#B91C1C); }
+  .ic-final { background:linear-gradient(135deg,#D97706,#B45309); }
+  .final-item { border:1.5px solid rgba(217,119,6,.45); background:linear-gradient(180deg,#FFFDF7,#FFF); }
+  .dl-row { display:flex; gap:6px; margin-top:10px; }
+  .dl-row .op { flex:1; padding:8px 4px; font-size:11px; text-align:center; }
+  .item .tx { flex:1; min-width:0; }
+  .item .t { font-size:14px; font-weight:700; line-height:1.4; }
+  .item .s { font-size:11px; color:#8A8378; margin-top:3px; line-height:1.5; }
+  .ops { display:flex; flex-direction:column; gap:6px; flex:none; }
+  .op {
+    display:block; text-align:center; font-size:12px; font-weight:700;
+    border-radius:999px; padding:7px 14px; cursor:pointer; white-space:nowrap;
+  }
+  .op-save { background:#15803D; color:#fff; }
+  .op-open { background:rgba(21,128,61,.08); color:#15803D; }
+  .op:active { transform:scale(.95); }
+  .tip {
+    margin-top:18px; background:#F4F8F3; border-radius:12px; padding:12px 14px;
+    font-size:12px; line-height:1.8; color:#2F5D3C;
+  }
+  .tip b { color:#15803D; }
+  .back-big {
+    display:block; margin-top:16px; text-align:center;
+    background:linear-gradient(135deg,#1B8A44,#0E6B3C); color:#fff;
+    border-radius:14px; padding:14px; font-size:15px; font-weight:700;
+    text-decoration:none; box-shadow:0 4px 14px rgba(21,128,61,.3);
+  }
+  .back-big:active { transform:scale(.985); }
+  /* 下载引导弹窗 */
+  .mask{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:none;align-items:center;justify-content:center;padding:24px}
+  .mask.show{display:flex}
+  .dlg{background:#fff;border-radius:20px;width:100%;max-width:420px;padding:24px 22px 20px;box-shadow:0 12px 40px rgba(0,0,0,.25);position:relative}
+  .dlg h3{font-size:20px;color:#15803D;margin-bottom:6px;font-weight:800}
+  .dlg .lead{font-size:14px;color:#444;line-height:1.7;margin-bottom:16px}
+  .dlg .row{display:flex;gap:12px;align-items:flex-start;background:#F4F8F3;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  .dlg .row .n{width:26px;height:26px;flex:none;border-radius:50%;background:#15803D;color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .dlg .row .t{font-size:14px;line-height:1.6;color:#222}
+  .dlg .row .t b{color:#15803D}
+  .dlg .open-now{display:block;width:100%;margin-top:14px;background:#15803D;color:#fff;border:none;border-radius:12px;padding:14px;font-size:16px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer}
+  .dlg .copy-btn{display:block;width:100%;margin-top:10px;background:#fff;color:#15803D;border:2px solid #15803D;border-radius:12px;padding:13px;font-size:15px;font-weight:800;text-align:center;cursor:pointer}
+  .dlg .copy-btn:active,.dlg .open-now:active{transform:scale(.98)}
+  .dlg .close{position:absolute;top:14px;right:16px;font-size:22px;color:#999;background:none;border:none;cursor:pointer;line-height:1}
+  .dlg .hint{font-size:12px;color:#888;margin-top:10px;text-align:center;line-height:1.7}
+  .dlg .url-box{margin-top:12px;background:#F4F8F3;border:1px solid #DCEADC;border-radius:10px;padding:10px 12px;font-size:11px;color:#2F5D3C;word-break:break-all;line-height:1.6;user-select:all;-webkit-user-select:all}
+  .dlg .ok-msg{display:none;margin-top:10px;background:#DCFCE7;color:#15803D;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <a class="back" href="./index.html">‹ 返回刷题</a>
+    <h1>资料领取专区</h1>
+    <p>点「保存」存到手机/电脑，点「打开」直接预览打印 · 全部免费</p>
+  </div>
+
+  <div class="sec-t" id="sec-gk">国考 · 27国考</div>
+  <div class="item final-item">
+    <div class="ic ic-final">★</div>
+    <div class="tx">
+      <div class="t">《最终版·行政执法卷押题卷（一）》</div>
+      <div class="s">行政职业能力测验·行政执法卷最终版 · 可直接在小程序内刷题（含答案与逐题解析）<br>这几天会在卷子最下方陆续更新新题型，刷新即可看到</div>
+      <div class="t" style="font-size:12px;color:#B45309;margin-top:6px;">刷题路径：首页 → 整套卷子 → 国考押题卷 → 最终版·行政执法卷押题卷（一）</div>
+      <div class="dl-row">
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" target="_blank" rel="noopener" style="text-decoration:none;">预览</a>
+        <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" download="27国考执法全真押题卷一·行测试题册.pdf" style="text-decoration:none;">保存行测册</a>
+        <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E7%94%B3%E8%AE%BA%E8%AF%95%E9%A2%98%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E7%94%B3%E8%AE%BA%E8%AF%95%E9%A2%98%E5%86%8C.pdf" download="27国考执法全真押题卷一·申论试题册.pdf" style="text-decoration:none;">保存申论册</a>
+        <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E7%AD%94%E6%A1%88%E4%B8%8E%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E7%AD%94%E6%A1%88%E4%B8%8E%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" download="27国考执法全真押题卷一·答案与解析册.pdf" style="text-decoration:none;">保存答案册</a>
+      </div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="./index.html?paper=pp-final" style="text-decoration:none;">去刷题 ›</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">卷</div>
+    <div class="tx">
+      <div class="t">《27国考执法全真押题卷（三）》</div>
+      <div class="s">行政执法类 · 行测＋申论 · 含答案与解析 · 可直接在应用内刷题</div>
+      <div class="dl-row"><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%89%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%89%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" download="27国考执法全真押题卷三·行测试题册.pdf" style="text-decoration:none;">保存行测册</a><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%89%C2%B7%E7%94%B3%E8%AE%BA%E8%AF%95%E9%A2%98%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%89%C2%B7%E7%94%B3%E8%AE%BA%E8%AF%95%E9%A2%98%E5%86%8C.pdf" download="27国考执法全真押题卷三·申论试题册.pdf" style="text-decoration:none;">保存申论册</a><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%89%C2%B7%E8%A1%8C%E6%B5%8B%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%89%C2%B7%E8%A1%8C%E6%B5%8B%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" download="27国考执法全真押题卷三·行测答案解析册.pdf" style="text-decoration:none;">保存行测解析</a><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%89%C2%B7%E7%94%B3%E8%AE%BA%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%89%C2%B7%E7%94%B3%E8%AE%BA%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" download="27国考执法全真押题卷三·申论答案解析册.pdf" style="text-decoration:none;">保存申论解析</a></div>
+      <div class="ops">
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%89%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%89%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" target="_blank" rel="noopener" style="text-decoration:none;">预览</a>
+        <a class="op op-save" href="./index.html?paper=pp-102" style="text-decoration:none;">去刷题 ›</a>
+      </div>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">卷</div>
+    <div class="tx">
+      <div class="t">《27国考省级全真押题卷（一）》</div>
+      <div class="s">副省级 · 行测＋申论 · 含答案与解析 · 可直接在应用内刷题</div>
+      <div class="dl-row"><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" download="27国考省级全真押题卷一·行测试题册.pdf" style="text-decoration:none;">保存行测册</a><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E7%94%B3%E8%AE%BA%E8%AF%95%E9%A2%98%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E7%94%B3%E8%AE%BA%E8%AF%95%E9%A2%98%E5%86%8C.pdf" download="27国考省级全真押题卷一·申论试题册.pdf" style="text-decoration:none;">保存申论册</a><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E8%A1%8C%E6%B5%8B%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E8%A1%8C%E6%B5%8B%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" download="27国考省级全真押题卷一·行测答案解析册.pdf" style="text-decoration:none;">保存行测解析</a><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E7%94%B3%E8%AE%BA%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E7%94%B3%E8%AE%BA%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" download="27国考省级全真押题卷一·申论答案解析册.pdf" style="text-decoration:none;">保存申论解析</a></div>
+      <div class="ops">
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" target="_blank" rel="noopener" style="text-decoration:none;">预览</a>
+        <a class="op op-save" href="./index.html?paper=pp-sheng1" style="text-decoration:none;">去刷题 ›</a>
+      </div>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">卷</div>
+    <div class="tx">
+      <div class="t">《27国考省级全真押题卷（二）》</div>
+      <div class="s">副省级 · 行测＋申论 · 含答案与解析 · 可直接在应用内刷题</div>
+      <div class="dl-row"><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" download="27国考省级全真押题卷二·行测试题册.pdf" style="text-decoration:none;">保存行测册</a><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E7%94%B3%E8%AE%BA%E8%AF%95%E9%A2%98%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E7%94%B3%E8%AE%BA%E8%AF%95%E9%A2%98%E5%86%8C.pdf" download="27国考省级全真押题卷二·申论试题册.pdf" style="text-decoration:none;">保存申论册</a><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E8%A1%8C%E6%B5%8B%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E8%A1%8C%E6%B5%8B%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" download="27国考省级全真押题卷二·行测答案解析册.pdf" style="text-decoration:none;">保存行测解析</a><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E7%94%B3%E8%AE%BA%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E7%94%B3%E8%AE%BA%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" download="27国考省级全真押题卷二·申论答案解析册.pdf" style="text-decoration:none;">保存申论解析</a></div>
+      <div class="ops">
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E7%9C%81%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" target="_blank" rel="noopener" style="text-decoration:none;">预览</a>
+        <a class="op op-save" href="./index.html?paper=pp-sheng2" style="text-decoration:none;">去刷题 ›</a>
+      </div>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">卷</div>
+    <div class="tx">
+      <div class="t">《27国考地市级全真押题卷（一）》</div>
+      <div class="s">地市级 · 行测＋申论 · 含答案与解析 · 可直接在应用内刷题</div>
+      <div class="dl-row"><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" download="27国考地市级全真押题卷一·行测试题册.pdf" style="text-decoration:none;">保存行测册</a><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E7%94%B3%E8%AE%BA%E8%AF%95%E9%A2%98%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E7%94%B3%E8%AE%BA%E8%AF%95%E9%A2%98%E5%86%8C.pdf" download="27国考地市级全真押题卷一·申论试题册.pdf" style="text-decoration:none;">保存申论册</a><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E8%A1%8C%E6%B5%8B%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E8%A1%8C%E6%B5%8B%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" download="27国考地市级全真押题卷一·行测答案解析册.pdf" style="text-decoration:none;">保存行测解析</a><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E7%94%B3%E8%AE%BA%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E7%94%B3%E8%AE%BA%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" download="27国考地市级全真押题卷一·申论答案解析册.pdf" style="text-decoration:none;">保存申论解析</a></div>
+      <div class="ops">
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%B8%80%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" target="_blank" rel="noopener" style="text-decoration:none;">预览</a>
+        <a class="op op-save" href="./index.html?paper=pp-di1" style="text-decoration:none;">去刷题 ›</a>
+      </div>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">卷</div>
+    <div class="tx">
+      <div class="t">《27国考地市级全真押题卷（二）》</div>
+      <div class="s">地市级 · 行测＋申论 · 含答案与解析 · 可直接在应用内刷题</div>
+      <div class="dl-row"><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" download="27国考地市级全真押题卷二·行测试题册.pdf" style="text-decoration:none;">保存行测册</a><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E7%94%B3%E8%AE%BA%E8%AF%95%E9%A2%98%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E7%94%B3%E8%AE%BA%E8%AF%95%E9%A2%98%E5%86%8C.pdf" download="27国考地市级全真押题卷二·申论试题册.pdf" style="text-decoration:none;">保存申论册</a><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E8%A1%8C%E6%B5%8B%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E8%A1%8C%E6%B5%8B%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" download="27国考地市级全真押题卷二·行测答案解析册.pdf" style="text-decoration:none;">保存行测解析</a><a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E7%94%B3%E8%AE%BA%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E7%94%B3%E8%AE%BA%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90%E5%86%8C.pdf" download="27国考地市级全真押题卷二·申论答案解析册.pdf" style="text-decoration:none;">保存申论解析</a></div>
+      <div class="ops">
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E5%9C%B0%E5%B8%82%E7%BA%A7%E5%85%A8%E7%9C%9F%E6%8A%BC%E9%A2%98%E5%8D%B7%E4%BA%8C%C2%B7%E8%A1%8C%E6%B5%8B%E8%AF%95%E9%A2%98%E5%86%8C.pdf" target="_blank" rel="noopener" style="text-decoration:none;">预览</a>
+        <a class="op op-save" href="./index.html?paper=pp-di2" style="text-decoration:none;">去刷题 ›</a>
+      </div>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">卷</div>
+    <div class="tx">
+      <div class="t">《27国考执法卷预测·行测申论全卷》第1套</div>
+      <div class="s">行测＋申论全卷 · 含答案与解析</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%8D%B7%E9%A2%84%E6%B5%8B%C2%B7%E8%A1%8C%E6%B5%8B%E7%94%B3%E8%AE%BA%E5%85%A8%E5%8D%B7.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%8D%B7%E9%A2%84%E6%B5%8B%C2%B7%E8%A1%8C%E6%B5%8B%E7%94%B3%E8%AE%BA%E5%85%A8%E5%8D%B7.pdf" download="27国考执法卷预测·行测申论全卷.pdf" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%8D%B7%E9%A2%84%E6%B5%8B%C2%B7%E8%A1%8C%E6%B5%8B%E7%94%B3%E8%AE%BA%E5%85%A8%E5%8D%B7.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%8D%B7%E9%A2%84%E6%B5%8B%C2%B7%E8%A1%8C%E6%B5%8B%E7%94%B3%E8%AE%BA%E5%85%A8%E5%8D%B7.pdf" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">卷</div>
+    <div class="tx">
+      <div class="t">《27国考执法卷预测·第2套（行测申论全卷）》</div>
+      <div class="s">行测＋申论全卷 · 含答案与解析</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%8D%B7%E9%A2%84%E6%B5%8B%C2%B7%E7%AC%AC2%E5%A5%97%EF%BC%88%E8%A1%8C%E6%B5%8B%E7%94%B3%E8%AE%BA%E5%85%A8%E5%8D%B7%EF%BC%89.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%8D%B7%E9%A2%84%E6%B5%8B%C2%B7%E7%AC%AC2%E5%A5%97%EF%BC%88%E8%A1%8C%E6%B5%8B%E7%94%B3%E8%AE%BA%E5%85%A8%E5%8D%B7%EF%BC%89.pdf" download="27国考执法卷预测·第2套（行测申论全卷）.pdf" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%8D%B7%E9%A2%84%E6%B5%8B%C2%B7%E7%AC%AC2%E5%A5%97%EF%BC%88%E8%A1%8C%E6%B5%8B%E7%94%B3%E8%AE%BA%E5%85%A8%E5%8D%B7%EF%BC%89.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E6%89%A7%E6%B3%95%E5%8D%B7%E9%A2%84%E6%B5%8B%C2%B7%E7%AC%AC2%E5%A5%97%EF%BC%88%E8%A1%8C%E6%B5%8B%E7%94%B3%E8%AE%BA%E5%85%A8%E5%8D%B7%EF%BC%89.pdf" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">册</div>
+    <div class="tx">
+      <div class="t">《国考倒计时13天·数量资料临阵磨枪手册》</div>
+      <div class="s">数量关系＋资料分析冲刺 · 34页</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%9B%BD%E8%80%83%E5%80%92%E8%AE%A1%E6%97%B613%E5%A4%A9%E6%95%B0%E9%87%8F%E8%B5%84%E6%96%99%E4%B8%B4%E9%98%B5%E7%A3%A8%E6%9E%AA%E6%89%8B%E5%86%8C.pdf" data-file="files/%E5%9B%BD%E8%80%83%E5%80%92%E8%AE%A1%E6%97%B613%E5%A4%A9%E6%95%B0%E9%87%8F%E8%B5%84%E6%96%99%E4%B8%B4%E9%98%B5%E7%A3%A8%E6%9E%AA%E6%89%8B%E5%86%8C.pdf" download="国考倒计时13天数量资料临阵磨枪手册.pdf" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%9B%BD%E8%80%83%E5%80%92%E8%AE%A1%E6%97%B613%E5%A4%A9%E6%95%B0%E9%87%8F%E8%B5%84%E6%96%99%E4%B8%B4%E9%98%B5%E7%A3%A8%E6%9E%AA%E6%89%8B%E5%86%8C.pdf" data-file="files/%E5%9B%BD%E8%80%83%E5%80%92%E8%AE%A1%E6%97%B613%E5%A4%A9%E6%95%B0%E9%87%8F%E8%B5%84%E6%96%99%E4%B8%B4%E9%98%B5%E7%A3%A8%E6%9E%AA%E6%89%8B%E5%86%8C.pdf" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">常</div>
+    <div class="tx">
+      <div class="t">《常识100考点·亿成老师亲编》</div>
+      <div class="s">常识高频考点精编</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E5%B8%B8%E8%AF%86100%E8%80%83%E7%82%B9%C2%B7%E4%BA%BF%E6%88%90%E8%80%81%E5%B8%88%E4%BA%B2%E7%BC%96.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E5%B8%B8%E8%AF%86100%E8%80%83%E7%82%B9%C2%B7%E4%BA%BF%E6%88%90%E8%80%81%E5%B8%88%E4%BA%B2%E7%BC%96.pdf" download="27国考常识100考点·亿成老师亲编.pdf" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E5%B8%B8%E8%AF%86100%E8%80%83%E7%82%B9%C2%B7%E4%BA%BF%E6%88%90%E8%80%81%E5%B8%88%E4%BA%B2%E7%BC%96.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E5%B8%B8%E8%AF%86100%E8%80%83%E7%82%B9%C2%B7%E4%BA%BF%E6%88%90%E8%80%81%E5%B8%88%E4%BA%B2%E7%BC%96.pdf" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">图</div>
+    <div class="tx">
+      <div class="t">《行测知识地图·附预测题300道》</div>
+      <div class="s">五大模块知识体系＋300题</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E5%A4%87%E8%80%83%E7%9F%A5%E8%AF%86%E5%9C%B0%E5%9B%BE%C2%B7%E9%99%84%E9%A2%84%E6%B5%8B%E9%A2%98300%E9%81%93.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E5%A4%87%E8%80%83%E7%9F%A5%E8%AF%86%E5%9C%B0%E5%9B%BE%C2%B7%E9%99%84%E9%A2%84%E6%B5%8B%E9%A2%98300%E9%81%93.pdf" download="27国考备考知识地图·附预测题300道.pdf" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E5%A4%87%E8%80%83%E7%9F%A5%E8%AF%86%E5%9C%B0%E5%9B%BE%C2%B7%E9%99%84%E9%A2%84%E6%B5%8B%E9%A2%98300%E9%81%93.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E5%A4%87%E8%80%83%E7%9F%A5%E8%AF%86%E5%9C%B0%E5%9B%BE%C2%B7%E9%99%84%E9%A2%84%E6%B5%8B%E9%A2%98300%E9%81%93.pdf" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">冲</div>
+    <div class="tx">
+      <div class="t">《27国考行测五大模块冲刺要点》</div>
+      <div class="s">各模块目标正确率＋时间分配＋考前一周节奏</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E8%A1%8C%E6%B5%8B%E4%BA%94%E5%A4%A7%E6%A8%A1%E5%9D%97%E5%86%B2%E5%88%BA%E8%A6%81%E7%82%B9.html" data-file="files/27%E5%9B%BD%E8%80%83%E8%A1%8C%E6%B5%8B%E4%BA%94%E5%A4%A7%E6%A8%A1%E5%9D%97%E5%86%B2%E5%88%BA%E8%A6%81%E7%82%B9.html" download="27国考行测五大模块冲刺要点.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E8%A1%8C%E6%B5%8B%E4%BA%94%E5%A4%A7%E6%A8%A1%E5%9D%97%E5%86%B2%E5%88%BA%E8%A6%81%E7%82%B9.html" data-file="files/27%E5%9B%BD%E8%80%83%E8%A1%8C%E6%B5%8B%E4%BA%94%E5%A4%A7%E6%A8%A1%E5%9D%97%E5%86%B2%E5%88%BA%E8%A6%81%E7%82%B9.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">申</div>
+    <div class="tx">
+      <div class="t">《国考申论分级命题差异》</div>
+      <div class="s">副省级/地市级/行政执法卷三类卷对比与备考侧重</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%9B%BD%E8%80%83%E7%94%B3%E8%AE%BA%E5%88%86%E7%BA%A7%E5%91%BD%E9%A2%98%E5%B7%AE%E5%BC%82.html" data-file="files/%E5%9B%BD%E8%80%83%E7%94%B3%E8%AE%BA%E5%88%86%E7%BA%A7%E5%91%BD%E9%A2%98%E5%B7%AE%E5%BC%82.html" download="国考申论分级命题差异.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%9B%BD%E8%80%83%E7%94%B3%E8%AE%BA%E5%88%86%E7%BA%A7%E5%91%BD%E9%A2%98%E5%B7%AE%E5%BC%82.html" data-file="files/%E5%9B%BD%E8%80%83%E7%94%B3%E8%AE%BA%E5%88%86%E7%BA%A7%E5%91%BD%E9%A2%98%E5%B7%AE%E5%BC%82.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">卷</div>
+    <div class="tx">
+      <div class="t">《国考行测整套卷·第1套》</div>
+      <div class="s">行测全套 · 含答案与解析 · 可直接在应用内刷题</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="./index.html?paper=pp-01" style="text-decoration:none;">去刷题 ›</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">卷</div>
+    <div class="tx">
+      <div class="t">《国考行测整套卷·第2套》</div>
+      <div class="s">行测全套 · 含答案与解析 · 可直接在应用内刷题</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="./index.html?paper=pp-02" style="text-decoration:none;">去刷题 ›</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">卷</div>
+    <div class="tx">
+      <div class="t">《国考行测整套卷·第3套》</div>
+      <div class="s">行测全套 · 含答案与解析 · 可直接在应用内刷题</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="./index.html?paper=pp-03" style="text-decoration:none;">去刷题 ›</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">卷</div>
+    <div class="tx">
+      <div class="t">《国考行测整套卷·第4套》</div>
+      <div class="s">行测全套 · 含答案与解析 · 可直接在应用内刷题</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="./index.html?paper=pp-04" style="text-decoration:none;">去刷题 ›</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">卷</div>
+    <div class="tx">
+      <div class="t">《国考行测整套卷·第5套》</div>
+      <div class="s">行测全套 · 含答案与解析 · 可直接在应用内刷题</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="./index.html?paper=pp-05" style="text-decoration:none;">去刷题 ›</a>
+    </div>
+  </div>
+  <div class="sec-t">省考</div>
+  <div class="item">
+    <div class="ic ic-pdf">省</div>
+    <div class="tx">
+      <div class="t">《省考行测考情一本通》</div>
+      <div class="s">题量分布 · 各模块高频考点 · 60天备考节奏</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E7%9C%81%E8%80%83%E5%A4%87%E8%80%83%E4%B8%80%E6%9C%AC%E9%80%9A.html" data-file="files/%E7%9C%81%E8%80%83%E5%A4%87%E8%80%83%E4%B8%80%E6%9C%AC%E9%80%9A.html" download="省考备考一本通.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E7%9C%81%E8%80%83%E5%A4%87%E8%80%83%E4%B8%80%E6%9C%AC%E9%80%9A.html" data-file="files/%E7%9C%81%E8%80%83%E5%A4%87%E8%80%83%E4%B8%80%E6%9C%AC%E9%80%9A.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">查</div>
+    <div class="tx">
+      <div class="t">《省考常识考点分省速查》</div>
+      <div class="s">各省常考常识差异速查</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E7%9C%81%E8%80%83%E5%B8%B8%E8%AF%86%E8%80%83%E7%82%B9%E5%88%86%E7%9C%81%E9%80%9F%E6%9F%A5.html" data-file="files/%E7%9C%81%E8%80%83%E5%B8%B8%E8%AF%86%E8%80%83%E7%82%B9%E5%88%86%E7%9C%81%E9%80%9F%E6%9F%A5.html" download="省考常识考点分省速查.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E7%9C%81%E8%80%83%E5%B8%B8%E8%AF%86%E8%80%83%E7%82%B9%E5%88%86%E7%9C%81%E9%80%9F%E6%9F%A5.html" data-file="files/%E7%9C%81%E8%80%83%E5%B8%B8%E8%AF%86%E8%80%83%E7%82%B9%E5%88%86%E7%9C%81%E9%80%9F%E6%9F%A5.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">申</div>
+    <div class="tx">
+      <div class="t">《省考申论分题型写作模板》</div>
+      <div class="s">归纳概括/对策/贯彻/大作文四题型模板</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E7%9C%81%E8%80%83%E7%94%B3%E8%AE%BA%E5%88%86%E9%A2%98%E5%9E%8B%E5%86%99%E4%BD%9C%E6%A8%A1%E6%9D%BF.html" data-file="files/%E7%9C%81%E8%80%83%E7%94%B3%E8%AE%BA%E5%88%86%E9%A2%98%E5%9E%8B%E5%86%99%E4%BD%9C%E6%A8%A1%E6%9D%BF.html" download="省考申论分题型写作模板.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E7%9C%81%E8%80%83%E7%94%B3%E8%AE%BA%E5%88%86%E9%A2%98%E5%9E%8B%E5%86%99%E4%BD%9C%E6%A8%A1%E6%9D%BF.html" data-file="files/%E7%9C%81%E8%80%83%E7%94%B3%E8%AE%BA%E5%88%86%E9%A2%98%E5%9E%8B%E5%86%99%E4%BD%9C%E6%A8%A1%E6%9D%BF.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">面</div>
+    <div class="tx">
+      <div class="t">《省考面试结构化要点》</div>
+      <div class="s">五大题型答法＋高分细节</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E7%9C%81%E8%80%83%E9%9D%A2%E8%AF%95%E7%BB%93%E6%9E%84%E5%8C%96%E8%A6%81%E7%82%B9.html" data-file="files/%E7%9C%81%E8%80%83%E9%9D%A2%E8%AF%95%E7%BB%93%E6%9E%84%E5%8C%96%E8%A6%81%E7%82%B9.html" download="省考面试结构化要点.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E7%9C%81%E8%80%83%E9%9D%A2%E8%AF%95%E7%BB%93%E6%9E%84%E5%8C%96%E8%A6%81%E7%82%B9.html" data-file="files/%E7%9C%81%E8%80%83%E9%9D%A2%E8%AF%95%E7%BB%93%E6%9E%84%E5%8C%96%E8%A6%81%E7%82%B9.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">分</div>
+    <div class="tx">
+      <div class="t">《省考行测分模块提分手册》</div>
+      <div class="s">提分顺序 · 五模块方法论 · 30天冲刺计划</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E7%9C%81%E8%80%83%E8%A1%8C%E6%B5%8B%E5%88%86%E6%A8%A1%E5%9D%97%E6%8F%90%E5%88%86%E6%89%8B%E5%86%8C.html" data-file="files/%E7%9C%81%E8%80%83%E8%A1%8C%E6%B5%8B%E5%88%86%E6%A8%A1%E5%9D%97%E6%8F%90%E5%88%86%E6%89%8B%E5%86%8C.html" download="省考行测分模块提分手册.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E7%9C%81%E8%80%83%E8%A1%8C%E6%B5%8B%E5%88%86%E6%A8%A1%E5%9D%97%E6%8F%90%E5%88%86%E6%89%8B%E5%86%8C.html" data-file="files/%E7%9C%81%E8%80%83%E8%A1%8C%E6%B5%8B%E5%88%86%E6%A8%A1%E5%9D%97%E6%8F%90%E5%88%86%E6%89%8B%E5%86%8C.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">申</div>
+    <div class="tx">
+      <div class="t">《省考申论热点素材与规范表述》</div>
+      <div class="s">五大热点方向 · 规范表述速查 · 大作文结构</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E7%9C%81%E8%80%83%E7%94%B3%E8%AE%BA%E7%83%AD%E7%82%B9%E7%B4%A0%E6%9D%90%E4%B8%8E%E8%A7%84%E8%8C%83%E8%A1%A8%E8%BF%B0.html" data-file="files/%E7%9C%81%E8%80%83%E7%94%B3%E8%AE%BA%E7%83%AD%E7%82%B9%E7%B4%A0%E6%9D%90%E4%B8%8E%E8%A7%84%E8%8C%83%E8%A1%A8%E8%BF%B0.html" download="省考申论热点素材与规范表述.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E7%9C%81%E8%80%83%E7%94%B3%E8%AE%BA%E7%83%AD%E7%82%B9%E7%B4%A0%E6%9D%90%E4%B8%8E%E8%A7%84%E8%8C%83%E8%A1%A8%E8%BF%B0.html" data-file="files/%E7%9C%81%E8%80%83%E7%94%B3%E8%AE%BA%E7%83%AD%E7%82%B9%E7%B4%A0%E6%9D%90%E4%B8%8E%E8%A7%84%E8%8C%83%E8%A1%A8%E8%BF%B0.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">常</div>
+    <div class="tx">
+      <div class="t">《省考常识高频考点精选》</div>
+      <div class="s">法律政治经济 · 人文科技地理 · 高频速记</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E7%9C%81%E8%80%83%E5%B8%B8%E8%AF%86%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9%E7%B2%BE%E9%80%89.html" data-file="files/%E7%9C%81%E8%80%83%E5%B8%B8%E8%AF%86%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9%E7%B2%BE%E9%80%89.html" download="省考常识高频考点精选.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E7%9C%81%E8%80%83%E5%B8%B8%E8%AF%86%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9%E7%B2%BE%E9%80%89.html" data-file="files/%E7%9C%81%E8%80%83%E5%B8%B8%E8%AF%86%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9%E7%B2%BE%E9%80%89.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">判</div>
+    <div class="tx">
+      <div class="t">《省考行测专项题集·判断推理60题》</div>
+      <div class="s">图形10+定义15+类比15+逻辑20 · 逐题解析</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E7%9C%81%E8%80%83%E8%A1%8C%E6%B5%8B%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%86%C2%B7%E5%88%A4%E6%96%AD%E6%8E%A8%E7%90%8660%E9%A2%98.html" data-file="files/%E7%9C%81%E8%80%83%E8%A1%8C%E6%B5%8B%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%86%C2%B7%E5%88%A4%E6%96%AD%E6%8E%A8%E7%90%8660%E9%A2%98.html" download="省考行测专项题集·判断推理60题.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E7%9C%81%E8%80%83%E8%A1%8C%E6%B5%8B%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%86%C2%B7%E5%88%A4%E6%96%AD%E6%8E%A8%E7%90%8660%E9%A2%98.html" data-file="files/%E7%9C%81%E8%80%83%E8%A1%8C%E6%B5%8B%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%86%C2%B7%E5%88%A4%E6%96%AD%E6%8E%A8%E7%90%8660%E9%A2%98.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">资</div>
+    <div class="tx">
+      <div class="t">《省考行测专项题集·资料分析40题》</div>
+      <div class="s">10篇材料×4题 · 全部数值验算 · 逐题解析</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E7%9C%81%E8%80%83%E8%A1%8C%E6%B5%8B%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%86%C2%B7%E8%B5%84%E6%96%99%E5%88%86%E6%9E%9040%E9%A2%98.html" data-file="files/%E7%9C%81%E8%80%83%E8%A1%8C%E6%B5%8B%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%86%C2%B7%E8%B5%84%E6%96%99%E5%88%86%E6%9E%9040%E9%A2%98.html" download="省考行测专项题集·资料分析40题.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E7%9C%81%E8%80%83%E8%A1%8C%E6%B5%8B%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%86%C2%B7%E8%B5%84%E6%96%99%E5%88%86%E6%9E%9040%E9%A2%98.html" data-file="files/%E7%9C%81%E8%80%83%E8%A1%8C%E6%B5%8B%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%86%C2%B7%E8%B5%84%E6%96%99%E5%88%86%E6%9E%9040%E9%A2%98.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="sec-t">事业编</div>
+  <div class="item">
+    <div class="ic ic-pdf">事</div>
+    <div class="tx">
+      <div class="t">《事业编联考A-E类考情与备考指南》</div>
+      <div class="s">五类区别 · 职测与行测差异 · 综应备考重点</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E8%81%94%E8%80%83%E8%80%83%E6%83%85%E4%B8%8E%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" data-file="files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E8%81%94%E8%80%83%E8%80%83%E6%83%85%E4%B8%8E%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" download="事业编联考考情与备考指南.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E8%81%94%E8%80%83%E8%80%83%E6%83%85%E4%B8%8E%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" data-file="files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E8%81%94%E8%80%83%E8%80%83%E6%83%85%E4%B8%8E%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">查</div>
+    <div class="tx">
+      <div class="t">《事业编A-E五类考点速查》</div>
+      <div class="s">五类考点对照速查表</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%BA%8B%E4%B8%9A%E7%BC%96AE%E4%BA%94%E7%B1%BB%E8%80%83%E7%82%B9%E9%80%9F%E6%9F%A5.html" data-file="files/%E4%BA%8B%E4%B8%9A%E7%BC%96AE%E4%BA%94%E7%B1%BB%E8%80%83%E7%82%B9%E9%80%9F%E6%9F%A5.html" download="事业编AE五类考点速查.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%BA%8B%E4%B8%9A%E7%BC%96AE%E4%BA%94%E7%B1%BB%E8%80%83%E7%82%B9%E9%80%9F%E6%9F%A5.html" data-file="files/%E4%BA%8B%E4%B8%9A%E7%BC%96AE%E4%BA%94%E7%B1%BB%E8%80%83%E7%82%B9%E9%80%9F%E6%9F%A5.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">对</div>
+    <div class="tx">
+      <div class="t">《事业编职测与行测差异速览》</div>
+      <div class="s">一表看懂怎么复用公考行测刷题</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E8%81%8C%E6%B5%8B%E4%B8%8E%E8%A1%8C%E6%B5%8B%E5%B7%AE%E5%BC%82%E9%80%9F%E8%A7%88.html" data-file="files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E8%81%8C%E6%B5%8B%E4%B8%8E%E8%A1%8C%E6%B5%8B%E5%B7%AE%E5%BC%82%E9%80%9F%E8%A7%88.html" download="事业编职测与行测差异速览.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E8%81%8C%E6%B5%8B%E4%B8%8E%E8%A1%8C%E6%B5%8B%E5%B7%AE%E5%BC%82%E9%80%9F%E8%A7%88.html" data-file="files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E8%81%8C%E6%B5%8B%E4%B8%8E%E8%A1%8C%E6%B5%8B%E5%B7%AE%E5%BC%82%E9%80%9F%E8%A7%88.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">综</div>
+    <div class="tx">
+      <div class="t">《事业编综合应用能力分类要点》</div>
+      <div class="s">A/B/C/D/E五类综应题型与答法</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8%E8%83%BD%E5%8A%9B%E5%88%86%E7%B1%BB%E8%A6%81%E7%82%B9.html" data-file="files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8%E8%83%BD%E5%8A%9B%E5%88%86%E7%B1%BB%E8%A6%81%E7%82%B9.html" download="事业编综合应用能力分类要点.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8%E8%83%BD%E5%8A%9B%E5%88%86%E7%B1%BB%E8%A6%81%E7%82%B9.html" data-file="files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8%E8%83%BD%E5%8A%9B%E5%88%86%E7%B1%BB%E8%A6%81%E7%82%B9.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">综</div>
+    <div class="tx">
+      <div class="t">《事业编综应分类精讲与范文》</div>
+      <div class="s">A-E五类题型精讲 · 作答示范</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E7%BB%BC%E5%BA%94%E5%88%86%E7%B1%BB%E7%B2%BE%E8%AE%B2%E4%B8%8E%E8%8C%83%E6%96%87.html" data-file="files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E7%BB%BC%E5%BA%94%E5%88%86%E7%B1%BB%E7%B2%BE%E8%AE%B2%E4%B8%8E%E8%8C%83%E6%96%87.html" download="事业编综应分类精讲与范文.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E7%BB%BC%E5%BA%94%E5%88%86%E7%B1%BB%E7%B2%BE%E8%AE%B2%E4%B8%8E%E8%8C%83%E6%96%87.html" data-file="files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E7%BB%BC%E5%BA%94%E5%88%86%E7%B1%BB%E7%B2%BE%E8%AE%B2%E4%B8%8E%E8%8C%83%E6%96%87.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">职</div>
+    <div class="tx">
+      <div class="t">《事业编职测专项题集65题》</div>
+      <div class="s">言语15+数量10+判断25+资料10+常识5 · 逐题解析</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E8%81%8C%E6%B5%8B%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8665%E9%A2%98.html" data-file="files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E8%81%8C%E6%B5%8B%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8665%E9%A2%98.html" download="事业编职测专项题集65题.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E8%81%8C%E6%B5%8B%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8665%E9%A2%98.html" data-file="files/%E4%BA%8B%E4%B8%9A%E7%BC%96%E8%81%8C%E6%B5%8B%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8665%E9%A2%98.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="sec-t">军队文职</div>
+  <div class="item">
+    <div class="ic ic-pdf">军</div>
+    <div class="tx">
+      <div class="t">《军队文职备考指南》</div>
+      <div class="s">公共科目+专业科目结构 · 国防军队考点 · 备考策略</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" download="军队文职备考指南.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">考</div>
+    <div class="tx">
+      <div class="t">《军队文职公共科目高频考点》</div>
+      <div class="s">公共科目客观题高频考点</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%85%AC%E5%85%B1%E7%A7%91%E7%9B%AE%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%85%AC%E5%85%B1%E7%A7%91%E7%9B%AE%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9.html" download="军队文职公共科目高频考点.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%85%AC%E5%85%B1%E7%A7%91%E7%9B%AE%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%85%AC%E5%85%B1%E7%A7%91%E7%9B%AE%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">讲</div>
+    <div class="tx">
+      <div class="t">《军队文职公共科目·基本知识精讲》</div>
+      <div class="s">政治/法律/人文/国防军队/时事五板块精讲</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%85%AC%E5%85%B1%E7%A7%91%E7%9B%AE%C2%B7%E5%9F%BA%E6%9C%AC%E7%9F%A5%E8%AF%86%E7%B2%BE%E8%AE%B2.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%85%AC%E5%85%B1%E7%A7%91%E7%9B%AE%C2%B7%E5%9F%BA%E6%9C%AC%E7%9F%A5%E8%AF%86%E7%B2%BE%E8%AE%B2.html" download="军队文职公共科目·基本知识精讲.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%85%AC%E5%85%B1%E7%A7%91%E7%9B%AE%C2%B7%E5%9F%BA%E6%9C%AC%E7%9F%A5%E8%AF%86%E7%B2%BE%E8%AE%B2.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%85%AC%E5%85%B1%E7%A7%91%E7%9B%AE%C2%B7%E5%9F%BA%E6%9C%AC%E7%9F%A5%E8%AF%86%E7%B2%BE%E8%AE%B2.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">讲</div>
+    <div class="tx">
+      <div class="t">《军队文职公共科目·岗位能力精讲》</div>
+      <div class="s">言语/数量/判断/资料四模块方法</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%85%AC%E5%85%B1%E7%A7%91%E7%9B%AE%C2%B7%E5%B2%97%E4%BD%8D%E8%83%BD%E5%8A%9B%E7%B2%BE%E8%AE%B2.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%85%AC%E5%85%B1%E7%A7%91%E7%9B%AE%C2%B7%E5%B2%97%E4%BD%8D%E8%83%BD%E5%8A%9B%E7%B2%BE%E8%AE%B2.html" download="军队文职公共科目·岗位能力精讲.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%85%AC%E5%85%B1%E7%A7%91%E7%9B%AE%C2%B7%E5%B2%97%E4%BD%8D%E8%83%BD%E5%8A%9B%E7%B2%BE%E8%AE%B2.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%85%AC%E5%85%B1%E7%A7%91%E7%9B%AE%C2%B7%E5%B2%97%E4%BD%8D%E8%83%BD%E5%8A%9B%E7%B2%BE%E8%AE%B2.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">专</div>
+    <div class="tx">
+      <div class="t">《军队文职专业科目备考总览》</div>
+      <div class="s">44个专业方向分类＋怎么查自己考什么</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E5%A4%87%E8%80%83%E6%80%BB%E8%A7%88.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E5%A4%87%E8%80%83%E6%80%BB%E8%A7%88.html" download="军队文职专业科目备考总览.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E5%A4%87%E8%80%83%E6%80%BB%E8%A7%88.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E5%A4%87%E8%80%83%E6%80%BB%E8%A7%88.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">医</div>
+    <div class="tx">
+      <div class="t">《军队文职医学类专业科目考点》</div>
+      <div class="s">临床/护理/药学方向基础+专项</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%8C%BB%E5%AD%A6%E7%B1%BB%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E8%80%83%E7%82%B9.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%8C%BB%E5%AD%A6%E7%B1%BB%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E8%80%83%E7%82%B9.html" download="军队文职医学类专业科目考点.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%8C%BB%E5%AD%A6%E7%B1%BB%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E8%80%83%E7%82%B9.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%8C%BB%E5%AD%A6%E7%B1%BB%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E8%80%83%E7%82%B9.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">数</div>
+    <div class="tx">
+      <div class="t">《军队文职数学类专业科目考点》</div>
+      <div class="s">数学1/数学2+物理/数学3+化学三卷种</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E6%95%B0%E5%AD%A6%E7%B1%BB%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E8%80%83%E7%82%B9.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E6%95%B0%E5%AD%A6%E7%B1%BB%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E8%80%83%E7%82%B9.html" download="军队文职数学类专业科目考点.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E6%95%B0%E5%AD%A6%E7%B1%BB%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E8%80%83%E7%82%B9.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E6%95%B0%E5%AD%A6%E7%B1%BB%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E8%80%83%E7%82%B9.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">管</div>
+    <div class="tx">
+      <div class="t">《军队文职管理学专业科目考点》</div>
+      <div class="s">管理学主干+会计基础+案例答法</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E7%AE%A1%E7%90%86%E5%AD%A6%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E8%80%83%E7%82%B9.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E7%AE%A1%E7%90%86%E5%AD%A6%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E8%80%83%E7%82%B9.html" download="军队文职管理学专业科目考点.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E7%AE%A1%E7%90%86%E5%AD%A6%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E8%80%83%E7%82%B9.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E7%AE%A1%E7%90%86%E5%AD%A6%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E8%80%83%E7%82%B9.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">面</div>
+    <div class="tx">
+      <div class="t">《军队文职面试备考要点》</div>
+      <div class="s">五大类结构化框架 · 高频20问</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E9%9D%A2%E8%AF%95%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E9%9D%A2%E8%AF%95%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" download="军队文职面试备考要点.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E9%9D%A2%E8%AF%95%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E9%9D%A2%E8%AF%95%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">军</div>
+    <div class="tx">
+      <div class="t">《军队文职公共科目专项题集60题》</div>
+      <div class="s">基本知识40+岗位能力20 · 逐题解析</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%85%AC%E5%85%B1%E7%A7%91%E7%9B%AE%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8660%E9%A2%98.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%85%AC%E5%85%B1%E7%A7%91%E7%9B%AE%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8660%E9%A2%98.html" download="军队文职公共科目专项题集60题.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%85%AC%E5%85%B1%E7%A7%91%E7%9B%AE%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8660%E9%A2%98.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%85%AC%E5%85%B1%E7%A7%91%E7%9B%AE%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8660%E9%A2%98.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">防</div>
+    <div class="tx">
+      <div class="t">《军队文职国防与军队知识专项题集40题》</div>
+      <div class="s">国防常识+军队制度+党史军史+文职制度 · 逐题解析</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%9B%BD%E9%98%B2%E4%B8%8E%E5%86%9B%E9%98%9F%E7%9F%A5%E8%AF%86%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8640%E9%A2%98.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%9B%BD%E9%98%B2%E4%B8%8E%E5%86%9B%E9%98%9F%E7%9F%A5%E8%AF%86%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8640%E9%A2%98.html" download="军队文职国防与军队知识专项题集40题.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%9B%BD%E9%98%B2%E4%B8%8E%E5%86%9B%E9%98%9F%E7%9F%A5%E8%AF%86%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8640%E9%A2%98.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E5%9B%BD%E9%98%B2%E4%B8%8E%E5%86%9B%E9%98%9F%E7%9F%A5%E8%AF%86%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8640%E9%A2%98.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">专</div>
+    <div class="tx">
+      <div class="t">《军队文职专业科目分类备考指南》</div>
+      <div class="s">44类科目分大类特点 · 管理学/医学/理工/文学复习法</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E5%88%86%E7%B1%BB%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E5%88%86%E7%B1%BB%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" download="军队文职专业科目分类备考指南.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E5%88%86%E7%B1%BB%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E4%B8%93%E4%B8%9A%E7%A7%91%E7%9B%AE%E5%88%86%E7%B1%BB%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">政</div>
+    <div class="tx">
+      <div class="t">《军队文职报考政策与待遇解读》</div>
+      <div class="s">报考条件+招考流程+待遇构成+职业发展路径</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E6%8A%A5%E8%80%83%E6%94%BF%E7%AD%96%E4%B8%8E%E5%BE%85%E9%81%87%E8%A7%A3%E8%AF%BB.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E6%8A%A5%E8%80%83%E6%94%BF%E7%AD%96%E4%B8%8E%E5%BE%85%E9%81%87%E8%A7%A3%E8%AF%BB.html" download="军队文职报考政策与待遇解读.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E6%8A%A5%E8%80%83%E6%94%BF%E7%AD%96%E4%B8%8E%E5%BE%85%E9%81%87%E8%A7%A3%E8%AF%BB.html" data-file="files/%E5%86%9B%E9%98%9F%E6%96%87%E8%81%8C%E6%8A%A5%E8%80%83%E6%94%BF%E7%AD%96%E4%B8%8E%E5%BE%85%E9%81%87%E8%A7%A3%E8%AF%BB.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="sec-t">三支一扶</div>
+  <div class="item">
+    <div class="ic ic-pdf">支</div>
+    <div class="tx">
+      <div class="t">《三支一扶备考指南》</div>
+      <div class="s">考试内容 · 涉农政策重点 · 写作框架</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" download="三支一扶备考指南.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">考</div>
+    <div class="tx">
+      <div class="t">《三支一扶高频考点》</div>
+      <div class="s">公基+行测+写作三线考点</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9.html" download="三支一扶高频考点.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E9%AB%98%E9%A2%91%E8%80%83%E7%82%B9.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">背</div>
+    <div class="tx">
+      <div class="t">《三支一扶公共基础知识必背100条》</div>
+      <div class="s">政治/法律/经济/公文/管理/科技人文六块速记</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%85%AC%E5%85%B1%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%BF%85%E8%83%8C100%E6%9D%A1.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%85%AC%E5%85%B1%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%BF%85%E8%83%8C100%E6%9D%A1.html" download="三支一扶公共基础知识必背100条.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%85%AC%E5%85%B1%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%BF%85%E8%83%8C100%E6%9D%A1.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%85%AC%E5%85%B1%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86%E5%BF%85%E8%83%8C100%E6%9D%A1.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">农</div>
+    <div class="tx">
+      <div class="t">《三支一扶涉农政策汇编》</div>
+      <div class="s">乡村振兴/粮食安全/土地制度/乡村治理政策要点</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E6%B6%89%E5%86%9C%E6%94%BF%E7%AD%96%E6%B1%87%E7%BC%96.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E6%B6%89%E5%86%9C%E6%94%BF%E7%AD%96%E6%B1%87%E7%BC%96.html" download="三支一扶涉农政策汇编.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E6%B6%89%E5%86%9C%E6%94%BF%E7%AD%96%E6%B1%87%E7%BC%96.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E6%B6%89%E5%86%9C%E6%94%BF%E7%AD%96%E6%B1%87%E7%BC%96.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">写</div>
+    <div class="tx">
+      <div class="t">《三支一扶写作素材与范文框架》</div>
+      <div class="s">五段三分式结构＋高频主题分论点＋人物案例</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%86%99%E4%BD%9C%E7%B4%A0%E6%9D%90%E4%B8%8E%E8%8C%83%E6%96%87%E6%A1%86%E6%9E%B6.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%86%99%E4%BD%9C%E7%B4%A0%E6%9D%90%E4%B8%8E%E8%8C%83%E6%96%87%E6%A1%86%E6%9E%B6.html" download="三支一扶写作素材与范文框架.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%86%99%E4%BD%9C%E7%B4%A0%E6%9D%90%E4%B8%8E%E8%8C%83%E6%96%87%E6%A1%86%E6%9E%B6.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%86%99%E4%BD%9C%E7%B4%A0%E6%9D%90%E4%B8%8E%E8%8C%83%E6%96%87%E6%A1%86%E6%9E%B6.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">面</div>
+    <div class="tx">
+      <div class="t">《三支一扶面试情境题30例》</div>
+      <div class="s">情境处理/人际沟通/综合分析三类30例</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E9%9D%A2%E8%AF%95%E6%83%85%E5%A2%83%E9%A2%9830%E4%BE%8B.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E9%9D%A2%E8%AF%95%E6%83%85%E5%A2%83%E9%A2%9830%E4%BE%8B.html" download="三支一扶面试情境题30例.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E9%9D%A2%E8%AF%95%E6%83%85%E5%A2%83%E9%A2%9830%E4%BE%8B.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E9%9D%A2%E8%AF%95%E6%83%85%E5%A2%83%E9%A2%9830%E4%BE%8B.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">医</div>
+    <div class="tx">
+      <div class="t">《三支一扶支医岗备考要点》</div>
+      <div class="s">公共卫生服务规范＋支医情境题</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E6%94%AF%E5%8C%BB%E5%B2%97%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E6%94%AF%E5%8C%BB%E5%B2%97%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" download="三支一扶支医岗备考要点.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E6%94%AF%E5%8C%BB%E5%B2%97%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E6%94%AF%E5%8C%BB%E5%B2%97%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">教</div>
+    <div class="tx">
+      <div class="t">《三支一扶支教岗备考要点》</div>
+      <div class="s">教育综合知识＋试讲说课＋情境题</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E6%94%AF%E6%95%99%E5%B2%97%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E6%94%AF%E6%95%99%E5%B2%97%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" download="三支一扶支教岗备考要点.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E6%94%AF%E6%95%99%E5%B2%97%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E6%94%AF%E6%95%99%E5%B2%97%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">农</div>
+    <div class="tx">
+      <div class="t">《三支一扶支农岗备考要点》</div>
+      <div class="s">农技/防疫/农经知识＋支农情境题</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E6%94%AF%E5%86%9C%E5%B2%97%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E6%94%AF%E5%86%9C%E5%B2%97%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" download="三支一扶支农岗备考要点.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E6%94%AF%E5%86%9C%E5%B2%97%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E6%94%AF%E5%86%9C%E5%B2%97%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">帮</div>
+    <div class="tx">
+      <div class="t">《三支一扶帮扶乡村振兴岗备考要点》</div>
+      <div class="s">防返贫监测＋衔接政策＋情境题</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%B8%AE%E6%89%B6%E4%B9%A1%E6%9D%91%E6%8C%AF%E5%85%B4%E5%B2%97%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%B8%AE%E6%89%B6%E4%B9%A1%E6%9D%91%E6%8C%AF%E5%85%B4%E5%B2%97%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" download="三支一扶帮扶乡村振兴岗备考要点.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%B8%AE%E6%89%B6%E4%B9%A1%E6%9D%91%E6%8C%AF%E5%85%B4%E5%B2%97%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%B8%AE%E6%89%B6%E4%B9%A1%E6%9D%91%E6%8C%AF%E5%85%B4%E5%B2%97%E5%A4%87%E8%80%83%E8%A6%81%E7%82%B9.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">查</div>
+    <div class="tx">
+      <div class="t">《三支一扶历年考情分省速查》</div>
+      <div class="s">各省考试内容差异＋备考组合建议</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%8E%86%E5%B9%B4%E8%80%83%E6%83%85%E5%88%86%E7%9C%81%E9%80%9F%E6%9F%A5.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%8E%86%E5%B9%B4%E8%80%83%E6%83%85%E5%88%86%E7%9C%81%E9%80%9F%E6%9F%A5.html" download="三支一扶历年考情分省速查.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%8E%86%E5%B9%B4%E8%80%83%E6%83%85%E5%88%86%E7%9C%81%E9%80%9F%E6%9F%A5.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%8E%86%E5%B9%B4%E8%80%83%E6%83%85%E5%88%86%E7%9C%81%E9%80%9F%E6%9F%A5.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">冲</div>
+    <div class="tx">
+      <div class="t">《三支一扶考前冲刺手册》</div>
+      <div class="s">农业农村必背清单 · 公文速成 · 考前7天日程</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E8%80%83%E5%89%8D%E5%86%B2%E5%88%BA%E6%89%8B%E5%86%8C.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E8%80%83%E5%89%8D%E5%86%B2%E5%88%BA%E6%89%8B%E5%86%8C.html" download="三支一扶考前冲刺手册.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E8%80%83%E5%89%8D%E5%86%B2%E5%88%BA%E6%89%8B%E5%86%8C.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E8%80%83%E5%89%8D%E5%86%B2%E5%88%BA%E6%89%8B%E5%86%8C.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">题</div>
+    <div class="tx">
+      <div class="t">《三支一扶公基专项题集60题》</div>
+      <div class="s">政治15+法律15+经济公文10+农业农村15+时政5 · 逐题解析</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%85%AC%E5%9F%BA%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8660%E9%A2%98.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%85%AC%E5%9F%BA%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8660%E9%A2%98.html" download="三支一扶公基专项题集60题.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%85%AC%E5%9F%BA%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8660%E9%A2%98.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%85%AC%E5%9F%BA%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8660%E9%A2%98.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">面</div>
+    <div class="tx">
+      <div class="t">《三支一扶面试五大题型通关手册》</div>
+      <div class="s">综合分析+应急应变四步法+人际沟通+组织管理+情景模拟</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E9%9D%A2%E8%AF%95%E4%BA%94%E5%A4%A7%E9%A2%98%E5%9E%8B%E9%80%9A%E5%85%B3%E6%89%8B%E5%86%8C.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E9%9D%A2%E8%AF%95%E4%BA%94%E5%A4%A7%E9%A2%98%E5%9E%8B%E9%80%9A%E5%85%B3%E6%89%8B%E5%86%8C.html" download="三支一扶面试五大题型通关手册.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E9%9D%A2%E8%AF%95%E4%BA%94%E5%A4%A7%E9%A2%98%E5%9E%8B%E9%80%9A%E5%85%B3%E6%89%8B%E5%86%8C.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E9%9D%A2%E8%AF%95%E4%BA%94%E5%A4%A7%E9%A2%98%E5%9E%8B%E9%80%9A%E5%85%B3%E6%89%8B%E5%86%8C.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">农</div>
+    <div class="tx">
+      <div class="t">《三支一扶农业农村知识专项题集40题》</div>
+      <div class="s">乡村振兴+土地制度+粮食产业+基层治理 · 逐题解析</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%86%9C%E4%B8%9A%E5%86%9C%E6%9D%91%E7%9F%A5%E8%AF%86%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8640%E9%A2%98.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%86%9C%E4%B8%9A%E5%86%9C%E6%9D%91%E7%9F%A5%E8%AF%86%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8640%E9%A2%98.html" download="三支一扶农业农村知识专项题集40题.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%86%9C%E4%B8%9A%E5%86%9C%E6%9D%91%E7%9F%A5%E8%AF%86%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8640%E9%A2%98.html" data-file="files/%E4%B8%89%E6%94%AF%E4%B8%80%E6%89%B6%E5%86%9C%E4%B8%9A%E5%86%9C%E6%9D%91%E7%9F%A5%E8%AF%86%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8640%E9%A2%98.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="sec-t">央国企</div>
+  <div class="item">
+    <div class="ic ic-pdf">央</div>
+    <div class="tx">
+      <div class="t">《央国企招考总览》</div>
+      <div class="s">国网/烟草/银行/石油/铁路/邮政笔试构成一表看懂</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%A4%AE%E5%9B%BD%E4%BC%81%E6%8B%9B%E8%80%83%E6%80%BB%E8%A7%88.html" data-file="files/%E5%A4%AE%E5%9B%BD%E4%BC%81%E6%8B%9B%E8%80%83%E6%80%BB%E8%A7%88.html" download="央国企招考总览.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%A4%AE%E5%9B%BD%E4%BC%81%E6%8B%9B%E8%80%83%E6%80%BB%E8%A7%88.html" data-file="files/%E5%A4%AE%E5%9B%BD%E4%BC%81%E6%8B%9B%E8%80%83%E6%80%BB%E8%A7%88.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">电</div>
+    <div class="tx">
+      <div class="t">《国家电网备考指南》</div>
+      <div class="s">电工类专业课六大科目＋综合能力备考</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%9B%BD%E5%AE%B6%E7%94%B5%E7%BD%91%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" data-file="files/%E5%9B%BD%E5%AE%B6%E7%94%B5%E7%BD%91%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" download="国家电网备考指南.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%9B%BD%E5%AE%B6%E7%94%B5%E7%BD%91%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" data-file="files/%E5%9B%BD%E5%AE%B6%E7%94%B5%E7%BD%91%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">银</div>
+    <div class="tx">
+      <div class="t">《银行校招备考指南》</div>
+      <div class="s">EPI+综合知识+英语三板块＋面试要点</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E9%93%B6%E8%A1%8C%E6%A0%A1%E6%8B%9B%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" data-file="files/%E9%93%B6%E8%A1%8C%E6%A0%A1%E6%8B%9B%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" download="银行校招备考指南.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E9%93%B6%E8%A1%8C%E6%A0%A1%E6%8B%9B%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" data-file="files/%E9%93%B6%E8%A1%8C%E6%A0%A1%E6%8B%9B%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">烟</div>
+    <div class="tx">
+      <div class="t">《中国烟草备考指南》</div>
+      <div class="s">各省考情＋烟草常识＋备考节奏</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%AD%E5%9B%BD%E7%83%9F%E8%8D%89%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" data-file="files/%E4%B8%AD%E5%9B%BD%E7%83%9F%E8%8D%89%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" download="中国烟草备考指南.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%AD%E5%9B%BD%E7%83%9F%E8%8D%89%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" data-file="files/%E4%B8%AD%E5%9B%BD%E7%83%9F%E8%8D%89%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">对</div>
+    <div class="tx">
+      <div class="t">《央国企行测与公考行测差异对照》</div>
+      <div class="s">题量/难度/计时差异＋刷题复用策略</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%A4%AE%E5%9B%BD%E4%BC%81%E8%A1%8C%E6%B5%8B%E4%B8%8E%E5%85%AC%E8%80%83%E8%A1%8C%E6%B5%8B%E5%B7%AE%E5%BC%82%E5%AF%B9%E7%85%A7.html" data-file="files/%E5%A4%AE%E5%9B%BD%E4%BC%81%E8%A1%8C%E6%B5%8B%E4%B8%8E%E5%85%AC%E8%80%83%E8%A1%8C%E6%B5%8B%E5%B7%AE%E5%BC%82%E5%AF%B9%E7%85%A7.html" download="央国企行测与公考行测差异对照.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%A4%AE%E5%9B%BD%E4%BC%81%E8%A1%8C%E6%B5%8B%E4%B8%8E%E5%85%AC%E8%80%83%E8%A1%8C%E6%B5%8B%E5%B7%AE%E5%BC%82%E5%AF%B9%E7%85%A7.html" data-file="files/%E5%A4%AE%E5%9B%BD%E4%BC%81%E8%A1%8C%E6%B5%8B%E4%B8%8E%E5%85%AC%E8%80%83%E8%A1%8C%E6%B5%8B%E5%B7%AE%E5%BC%82%E5%AF%B9%E7%85%A7.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">面</div>
+    <div class="tx">
+      <div class="t">《央国企面试要点》</div>
+      <div class="s">结构化/半结构化/无领导全形式要点</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%A4%AE%E5%9B%BD%E4%BC%81%E9%9D%A2%E8%AF%95%E8%A6%81%E7%82%B9.html" data-file="files/%E5%A4%AE%E5%9B%BD%E4%BC%81%E9%9D%A2%E8%AF%95%E8%A6%81%E7%82%B9.html" download="央国企面试要点.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%A4%AE%E5%9B%BD%E4%BC%81%E9%9D%A2%E8%AF%95%E8%A6%81%E7%82%B9.html" data-file="files/%E5%A4%AE%E5%9B%BD%E4%BC%81%E9%9D%A2%E8%AF%95%E8%A6%81%E7%82%B9.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="ic ic-pdf">油</div>
+    <div class="tx">
+      <div class="t">《三桶油备考指南》</div>
+      <div class="s">中石油/中石化/中海油考情 · 能源常识20条</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%A1%B6%E6%B2%B9%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" data-file="files/%E4%B8%89%E6%A1%B6%E6%B2%B9%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" download="三桶油备考指南.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E4%B8%89%E6%A1%B6%E6%B2%B9%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" data-file="files/%E4%B8%89%E6%A1%B6%E6%B2%B9%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">铁</div>
+    <div class="tx">
+      <div class="t">《运营商与铁路能源备考指南》</div>
+      <div class="s">通信/铁路/能源央企考情对比 · 常识20条</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E8%BF%90%E8%90%A5%E5%95%86%E4%B8%8E%E9%93%81%E8%B7%AF%E8%83%BD%E6%BA%90%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" data-file="files/%E8%BF%90%E8%90%A5%E5%95%86%E4%B8%8E%E9%93%81%E8%B7%AF%E8%83%BD%E6%BA%90%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" download="运营商与铁路能源备考指南.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E8%BF%90%E8%90%A5%E5%95%86%E4%B8%8E%E9%93%81%E8%B7%AF%E8%83%BD%E6%BA%90%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" data-file="files/%E8%BF%90%E8%90%A5%E5%95%86%E4%B8%8E%E9%93%81%E8%B7%AF%E8%83%BD%E6%BA%90%E5%A4%87%E8%80%83%E6%8C%87%E5%8D%97.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="item">
+    <div class="ic ic-pdf">央</div>
+    <div class="tx">
+      <div class="t">《央国企行测专项题集40题》</div>
+      <div class="s">言语10+数量10+逻辑10+资料10 · 逐题解析</div>
+    </div>
+    <div class="ops">
+      <a class="op op-save" href="https://ycteacher.github.io/yichenggongkao/files/%E5%A4%AE%E5%9B%BD%E4%BC%81%E8%A1%8C%E6%B5%8B%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8640%E9%A2%98.html" data-file="files/%E5%A4%AE%E5%9B%BD%E4%BC%81%E8%A1%8C%E6%B5%8B%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8640%E9%A2%98.html" download="央国企行测专项题集40题.html" style="text-decoration:none;">保存</a>
+      <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/%E5%A4%AE%E5%9B%BD%E4%BC%81%E8%A1%8C%E6%B5%8B%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8640%E9%A2%98.html" data-file="files/%E5%A4%AE%E5%9B%BD%E4%BC%81%E8%A1%8C%E6%B5%8B%E4%B8%93%E9%A1%B9%E9%A2%98%E9%9B%8640%E9%A2%98.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
+    </div>
+  </div>
+  <div class="tip" id="dlTip">
+    <b>怎么保存：</b>点绿色「保存」按钮即可下载。想先看一眼，点「打开」在新窗口预览。 iPhone/iPad 若点保存后打开预览，再点「分享 → 存储到文件」；微信里请点右上角「··· → 在浏览器中打开」后再保存；电脑直接下载到「下载」文件夹。<br>还是存不了？看 <a href="./install.html" style="color:#15803D;font-weight:700;text-decoration:underline;">图文安装指引 ›</a>
+  </div>
+
+  <a class="back-big" href="./index.html">‹ 返回亿成公考，继续刷题</a>
+</div>
+
+<!-- 下载引导弹窗：微信 / 苹果 环境点击「保存」时弹出 -->
+<div class="mask" id="dlMask" onclick="if(event.target===this)closeDlMask()">
+  <div class="dlg">
+    <button class="close" onclick="closeDlMask()" aria-label="关闭">×</button>
+    <h3 id="dlgTitle">怎么把资料存下来</h3>
+    <div class="lead" id="dlgLead"></div>
+    <div id="dlgSteps"></div>
+    <div class="url-box" id="dlgUrl"></div>
+    <button class="open-now" id="dlgBtn">复制资料链接</button>
+    <button class="copy-btn" id="dlgOpen" style="display:none;">直接打开资料</button>
+    <div class="ok-msg" id="dlgOk">✓ 已复制！打开手机浏览器，长按地址栏粘贴访问即可下载</div>
+    <div class="hint" id="dlgHint">存好后回到这里继续刷题即可</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  try{ new Image().src = "https://visitor-badge.laobi.icu/badge?page_id=ycgk.materials&r=" + Date.now(); }catch(e){}
+})();
+
+/* ===== 资料「保存/打开」次数统计 → textdb 池 ycgk-mat-v1（与设备池分离，互不覆盖） =====
+   契约: {save:N, open:N, days:{YYYYMMDD:{save:N,open:N}}, ts:ms}
+   节流: 同一文件同一动作 20 秒内只计一次，防止刷新/连点灌水 */
+var MAT_KEY='ycgk-mat-v1';
+function matPad(n){return ('0'+n).slice(-2)}
+function matDay(){var d=new Date();return ''+d.getFullYear()+matPad(d.getMonth()+1)+matPad(d.getDate())}
+function countMat(kind,file){
+  file=file||'_';
+  try{
+    var lk='ycgk.mat.cnt.'+kind+'.'+file,now=Date.now();
+    var last=parseInt(localStorage.getItem(lk)||'0',10)||0;
+    if(now-last<20000)return; // 20秒节流
+    localStorage.setItem(lk,String(now));
+  }catch(e){}
+  fetch('https://textdb.dev/api/data/'+MAT_KEY,{cache:'no-store'})
+    .then(function(r){return r.text()})
+    .then(function(t){
+      var p={};try{p=(t&&t.charAt(0)==='{')?JSON.parse(t):{}}catch(e){p={}}
+      p.save=parseInt(p.save,10)||0; p.open=parseInt(p.open,10)||0;
+      if(!p.days||typeof p.days!=='object')p.days={};
+      var d=matDay();if(!p.days[d]||typeof p.days[d]!=='object')p.days[d]={save:0,open:0};
+      p[kind]=(p[kind]||0)+1; p.days[d][kind]=(p.days[d][kind]||0)+1;
+      /* 只保留最近30天 */
+      var ks=Object.keys(p.days).sort();if(ks.length>30){for(var i=0;i<ks.length-30;i++)delete p.days[ks[i]];}
+      p.ts=Date.now();
+      return fetch('https://textdb.dev/api/data/'+MAT_KEY,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)});
+    }).catch(function(){});
+}
+
+var UA = navigator.userAgent || '';
+var IS_WEIXIN = /MicroMessenger/i.test(UA);
+var IS_IOS = /iPhone|iPad|iPod/i.test(UA);
+var IS_ANDROID = /Android/i.test(UA);
+var supportDownload = 'download' in document.createElement('a');
+
+/* N5 修复：资料直链改为相对路径（取 data-file）。
+   此前 href 硬编码为 github.io 绝对地址，换到自有域名后页面与文件跨源，
+   download 属性会被浏览器忽略，点「保存」会整页跳转到 PDF 而不是下载。
+   改为相对路径后任何域名下都是同源，download 属性始终生效。 */
+(function(){
+  var links = document.querySelectorAll('a.op-save[data-file], a.op-open[data-file]');
+  for(var i=0;i<links.length;i++){
+    var a = links[i], h = a.getAttribute('href') || '';
+    if(h.indexOf('https://ycteacher.github.io/') === 0){
+      var f = a.getAttribute('data-file');
+      if(f) a.setAttribute('href', f);
+    }
+  }
+})();
+
+function closeDlMask(){ document.getElementById('dlMask').classList.remove('show'); }
+
+var curUrl = '';
+// 真正复制文本到剪贴板：优先 Clipboard API，失败回退 execCommand
+function copyText(text, cb){
+  var ok = false;
+  function fallback(){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.left='-9999px'; ta.style.top='0';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    }catch(e){ ok=false; }
+    cb(ok);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ cb(true); }).catch(fallback);
+  } else { fallback(); }
+}
+
+function showGuide(kind, url){
+  curUrl = url;
+  var title=document.getElementById('dlgTitle'),
+      lead=document.getElementById('dlgLead'),
+      steps=document.getElementById('dlgSteps'),
+      urlBox=document.getElementById('dlgUrl'),
+      btn=document.getElementById('dlgBtn'),
+      openBtn=document.getElementById('dlgOpen'),
+      okMsg=document.getElementById('dlgOk'),
+      hint=document.getElementById('dlgHint');
+  okMsg.style.display='none';
+  urlBox.textContent = url;   // 长按也可以手动全选复制
+  openBtn.style.display='';
+  btn.textContent='① 复制资料链接';
+  openBtn.textContent='② 直接打开资料';
+
+  if(kind==='weixin'){
+    title.textContent='微信里存资料，按这 3 步';
+    lead.innerHTML='微信会拦住直接下载。复制链接后切到手机浏览器打开，就能正常保存（一次就好）。';
+    steps.innerHTML=
+      '<div class="row"><div class="n">1</div><div class="t">点绿色按钮<b>「复制资料链接」</b></div></div>'+
+      '<div class="row"><div class="n">2</div><div class="t">退出微信，打开<b>手机浏览器</b>（Safari / Chrome / QQ浏览器），长按地址栏<b>粘贴访问</b></div></div>'+
+      '<div class="row"><div class="n">3</div><div class="t">在浏览器页面点绿色<b>「保存」</b>即可下载</div></div>';
+    hint.innerHTML='也可以点右上角「··· → 在浏览器中打开」，再点保存。';
+  } else if(kind==='ios'){
+    title.textContent='苹果设备存资料，按这 3 步';
+    lead.innerHTML='iPhone 不给网页直接下载 PDF。复制链接到浏览器，或用下方按钮打开后存到「文件」。';
+    steps.innerHTML=
+      '<div class="row"><div class="n">1</div><div class="t">点<b>「复制资料链接」</b>，到 Safari 长按地址栏<b>粘贴访问</b></div></div>'+
+      '<div class="row"><div class="n">2</div><div class="t">资料打开后，点底部/左上<b>「分享」图标 →「存储到文件」</b></div></div>'+
+      '<div class="row"><div class="n">3</div><div class="t">选好位置（如「我的iPhone」）存下即可</div></div>';
+    hint.innerHTML='若点保存直接预览了资料，同样在预览页点「分享 → 存储到文件」。';
+  }
+  document.getElementById('dlMask').classList.add('show');
+}
+
+// 绑定复制按钮：真实复制，成功后给明确反馈
+document.getElementById('dlgBtn').addEventListener('click', function(){
+  copyText(curUrl, function(ok){
+    var okMsg=document.getElementById('dlgOk');
+    if(ok){ okMsg.style.display='block'; }
+    else {
+      // 复制失败：选中 URL 让用户手动长按复制
+      var box=document.getElementById('dlgUrl');
+      var r=document.createRange(); r.selectNodeContents(box);
+      var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      okMsg.textContent='自动复制未成功，请长按下方绿色地址手动复制';
+      okMsg.style.display='block';
+    }
+  });
+});
+// 直接打开资料：新窗口打开直链
+document.getElementById('dlgOpen').addEventListener('click', function(){
+  window.open(curUrl, '_blank', 'noopener');
+});
+
+document.addEventListener('click', function(e){
+  var a = e.target.closest ? e.target.closest('a.op-save[data-file]') : null;
+  if(!a) return;
+  countMat('save', a.getAttribute('data-file')||a.href); // 统计保存次数
+  // 微信：download 完全失效，拦截弹引导（复制/跳转）
+  if(IS_WEIXIN){ e.preventDefault(); showGuide('weixin', a.href); return; }
+  // 苹果：download 属性常失效，拦截弹引导，不再让它悄悄打开预览
+  if(IS_IOS){ e.preventDefault(); showGuide('ios', a.href); return; }
+  // 安卓/电脑/其他：若不支持 download 属性，兜底直接打开
+  if(!supportDownload){ e.preventDefault(); window.open(a.href, '_blank'); }
+});
+
+/* ===== 资料预览层：手机/平板/PWA 点「打开」立即预览，不依赖 target=_blank（会被拦） ===== */
+(function(){
+  var CSS='.yc-pv-mask{position:fixed;inset:0;z-index:10000;background:#fff;display:none;flex-direction:column}'
+    +'.yc-pv-mask.on{display:flex}'
+    +'.yc-pv-bar{flex:none;display:flex;align-items:center;gap:7px;padding:9px 10px;background:#B91C1C;color:#fff;min-height:50px}'
+    +'.yc-pv-bar .t{flex:1;min-width:0;font-size:13.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+    +'.yc-pv-bar button{flex:none;background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:8px;padding:8px 9px;font-size:12px;font-weight:700;white-space:nowrap}'
+    +'.yc-pv-frame{flex:1;width:100%;border:0;background:#fff;min-height:0}'
+    +'.yc-pv-tip{flex:none;padding:8px 12px;background:#fff7ed;color:#9a3412;font-size:12px;line-height:1.5;text-align:center;display:none}';
+  var s=document.createElement('style'); s.textContent=CSS; document.head.appendChild(s);
+  var mask=document.createElement('div'); mask.className='yc-pv-mask'; mask.id='ycPvMask';
+  mask.innerHTML='<div class="yc-pv-bar"><button id="ycPvBack">‹ 返回</button><div class="t" id="ycPvTitle">资料预览</div><button id="ycPvNew">新窗口</button><button id="ycPvCopy">复制链接</button></div>'+
+    '<iframe class="yc-pv-frame" id="ycPvFrame" src="" title="资料预览"></iframe>'+
+    '<div class="yc-pv-tip" id="ycPvTip">PDF 若显示不出来，点右上「新窗口」或「复制链接」用浏览器打开；苹果设备可在预览里点「分享 → 存储到文件」</div>';
+  document.body.appendChild(mask);
+  var cur='';
+  function closePv(){ mask.classList.remove('on'); document.getElementById('ycPvFrame').src=''; }
+  function openPv(url,title){
+    cur=url;
+    document.getElementById('ycPvTitle').textContent=title||'资料预览';
+    document.getElementById('ycPvFrame').src=url;
+    document.getElementById('ycPvTip').style.display=/\\.pdf(\\?|$)/i.test(url)||IS_WEIXIN||IS_IOS?'block':'none';
+    mask.classList.add('on');
+    if(typeof countMat==='function')countMat('open',url); // 统计打开次数
+    try{ new Image().src='https://visitor-badge.laobi.icu/badge?page_id=ycgk.pvopen&r='+Date.now(); }catch(e){}
+  }
+  document.getElementById('ycPvBack').addEventListener('click',closePv);
+  document.getElementById('ycPvNew').addEventListener('click',function(){ window.open(cur,'_blank','noopener'); });
+  document.getElementById('ycPvCopy').addEventListener('click',function(){
+    if(typeof copyText==='function'){ copyText(cur,function(ok){ alert(ok?'链接已复制，粘贴到浏览器打开即可':'请长按资料链接手动复制'); }); }
+    else { prompt('复制这个资料链接：',cur); }
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest ? e.target.closest('a.op-open[data-file]') : null;
+    if(!a) return;
+    e.preventDefault();
+    var row=a.parentElement||a;
+    var sv=row.querySelector ? row.querySelector('a.op-save[download]') : null;
+    var title=sv?sv.getAttribute('download'):(a.textContent||'资料预览').trim();
+    openPv(a.href,title);
+  },true);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePv(); });
+})();
+</script>
+</body>
+</html>

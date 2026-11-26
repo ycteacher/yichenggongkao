@@ -1,0 +1,177 @@
+<script>
+/* 亿成公考 · 内测公告（实时时间 + 问卷引导） */
+(function(){
+  if(document.getElementById('yc-notice')) return;
+  var css=document.createElement('style');
+  css.textContent=
+    '#yc-notice{position:fixed;top:0;left:0;right:0;z-index:2147483000;'+
+      'background:linear-gradient(90deg,#B91C1C,#EA580C);color:#fff;'+
+      'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;'+
+      'box-shadow:0 2px 10px rgba(0,0,0,.22);}'+
+    '.yc-notice-inner{max-width:960px;margin:0 auto;display:flex;align-items:flex-start;gap:8px;'+
+      'padding:7px 40px 7px 12px;font-size:12.5px;line-height:1.55;position:relative;}'+
+    '.yc-notice-tag{flex:none;background:rgba(255,255,255,.22);border-radius:4px;'+
+      'padding:1px 7px;font-weight:700;white-space:nowrap;}'+
+    '.yc-notice-text{flex:1;}'+
+    '.yc-notice-text a{color:#FDE68A;font-weight:700;text-decoration:underline;}'+
+    '.yc-notice-close{position:absolute;top:5px;right:8px;background:none;border:none;'+
+      'color:#fff;font-size:19px;line-height:1;cursor:pointer;opacity:.9;padding:2px 6px;}'+
+    '.yc-notice-upd{flex:none;align-self:center;background:#FDE68A;color:#7F1D1D;border:none;'+
+      'border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800;cursor:pointer;'+
+      'box-shadow:0 2px 8px rgba(0,0,0,.2);white-space:nowrap;font-family:inherit;}'+
+    '.yc-notice-upd:active{transform:scale(.95)}'+
+    '.yc-notice-upd:disabled{opacity:.6}'+
+    '#yc-upd-float{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);'+
+      'z-index:2147483001;background:#1F2937;color:#FDE68A;border:1.5px solid #FDE68A;border-radius:999px;'+
+      'padding:10px 18px;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.4);'+
+      'font-family:system-ui,-apple-system,"PingFang SC",sans-serif;display:none;white-space:nowrap;}'+
+    '#yc-upd-float:active{transform:translateX(-50%) scale(.96)}'+
+    /* 公告条固定后，顶栏与正文整体下移，滚动时顶部完全不动。
+       正文留白改为实测头部总高（公告条+顶栏），不再用 60/92px 估算，消除移动端大片空白 */
+    /* 修复点：非独立模式下补回安全区间距（与修改点④口径一致），公告条/顶栏/正文整体随安全区下移，
+       消除刘海屏 webview 内公告条压住刷题页头部与题干首行的问题；浏览器与 PWA standalone 下 --yc-sat=0，行为不变 */
+    '#yc-notice{top:var(--yc-sat,0px)}'+
+    '.yc-topbar{top:calc(var(--yc-notice-h,0px) + var(--yc-sat,0px))!important}'+
+    'body.yc-ui{padding-top:calc(var(--yc-head-h,60px) + var(--yc-sat,0px))!important}';
+  document.head.appendChild(css);
+  /* 通告栏已下线（时有时无体验差）：更新内容改在首页内测横幅「实时更新」一行展示；
+     保留 box 空壳供 measure() 计算头部高度（未插入 → 高度0），一键更新逻辑全部保留在顶栏按钮 */
+  var box=document.createElement('div');
+  box.id='yc-notice';
+  box.style.display='none';
+
+  function doUpdate(btn){
+    /* 不再用 confirm 弹窗：部分平板/内嵌浏览器会拦截 confirm，导致点了毫无反应 */
+    if(btn){ btn.disabled=true; btn.textContent='更新中…'; }
+    var go=function(){
+      try{ sessionStorage.setItem('ycUpdOk', String(Date.now())); }catch(e){}
+      /* 强制从网络重新拉取最新 index.html，绕过浏览器缓存，确保更新真实生效 */
+      if(window.fetch){
+        fetch(location.pathname, {cache:'reload'}).then(function(){ location.replace(location.pathname+'?upd='+Date.now()); }).catch(function(){ location.replace(location.pathname+'?upd='+Date.now()); });
+      } else {
+        location.replace(location.pathname+'?upd='+Date.now());
+      }
+    };
+    /* 把当前页面用到的所有脚本、样式也强制走一次网络，刷新浏览器缓存，
+       这样即使文件名没变（版本戳没升），更新后也立刻是最新内容 */
+    var refreshAssets=function(){
+      if(!window.fetch) return Promise.resolve();
+      var seen={}, urls=[], els=document.querySelectorAll('script[src],link[href]');
+      for(var i=0;i<els.length;i++){
+        var u=els[i].src||els[i].href;
+        if(!u) continue;
+        try{ u=new URL(u, location.href).href; }catch(e){ continue; }
+        if(!/^https?:/.test(u)) continue;
+        if(u.indexOf(location.origin)!==0) continue; /* 只刷本站资源 */
+        if(seen[u]) continue; seen[u]=1; urls.push(u);
+      }
+      return Promise.all(urls.map(function(u){
+        return fetch(u, {cache:'reload'}).catch(function(){});
+      }));
+    };
+    var swClear=function(){
+      return new Promise(function(resolve){
+        if(!navigator.serviceWorker || !navigator.serviceWorker.controller){ resolve(); return; }
+        try{
+          var ch=new MessageChannel(), done=false;
+          ch.port1.onmessage=function(){ if(!done){done=true;resolve();} };
+          setTimeout(function(){ if(!done){done=true;resolve();} },1500);
+          navigator.serviceWorker.controller.postMessage({type:'yc-clear-cache'},[ch.port2]);
+        }catch(e){ resolve(); }
+      });
+    };
+    swClear().then(function(){ return refreshAssets(); }).then(go).catch(go);
+  }
+
+  function bindUpd(){
+    var b=document.getElementById('yc-notice-upd');
+    if(b && !b.dataset.bound){ b.dataset.bound='1'; b.addEventListener('click',function(){ doUpdate(b); }); }
+    /* 顶栏常驻一键更新：公告条关闭/消失时也能真刷新整个应用 */
+    var c=document.getElementById('ycChipUpd');
+    if(c && !c.dataset.bound){
+      c.dataset.bound='1';
+      c.addEventListener('click',function(){
+        if(c.classList.contains('yc-updating')) return;
+        c.classList.add('yc-updating');
+        c.textContent='⟳ 更新中…';
+        doUpdate(c);
+      });
+    }
+  }
+  bindUpd();
+
+  /* 更新完成提示：一键更新跳转回来后，明确告诉用户"已经是最新版" */
+  (function(){
+    var ok=null;
+    try{ ok=sessionStorage.getItem('ycUpdOk'); if(ok) sessionStorage.removeItem('ycUpdOk'); }catch(e){}
+    if(!ok) return;
+    var t=document.createElement('div');
+    t.id='yc-upd-toast';
+    t.textContent='✓ 已更新到最新版本';
+    t.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147483647;'+
+      'background:#15803D;color:#fff;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;'+
+      'box-shadow:0 6px 22px rgba(21,128,61,.35);font-family:inherit;white-space:nowrap;';
+    var mount2=function(){
+      if(!document.body){ setTimeout(mount2,120); return; }
+      document.body.appendChild(t);
+      setTimeout(function(){ t.style.transition='opacity .4s'; t.style.opacity='0'; },2600);
+      setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },3100);
+    };
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount2); else mount2();
+  })();
+
+  function showFloat(){
+    if(document.getElementById('yc-upd-float')) return;
+    var f=document.createElement('button');
+    f.id='yc-upd-float';
+    f.textContent='🆕 有新版本 · 点这里一键更新';
+    f.addEventListener('click',function(){ doUpdate(f); });
+    document.body.appendChild(f);
+  }
+  if(navigator.serviceWorker){
+    navigator.serviceWorker.getRegistration().then(function(reg){
+      if(!reg) return;
+      if(reg.waiting || reg.installing) showFloat();
+      reg.addEventListener('updatefound',function(){ setTimeout(showFloat, 500); });
+    });
+  }
+  function mount(){
+    if(!document.body) return;
+    /* 关闭公告只隐藏 72 小时（v2 键存时间戳），与 index.html 口径一致 */
+    var dismissed=false;
+    try{ var dTs=parseInt(localStorage.getItem('ycgk.notice.dismissed.v2')||'0',10)||0; if(dTs&&Date.now()-dTs<72*3600*1000){ dismissed=true; } }catch(e){}
+    if(!dismissed) document.body.insertBefore(box,document.body.firstChild);
+    var btn=box.querySelector('.yc-notice-close');
+    if(btn) btn.addEventListener('click',function(){
+      try{ localStorage.setItem('ycgk.notice.dismissed.v2',String(Date.now())); }catch(e){}
+      box.style.display='none';
+      measure();
+    });
+    /* 头部总高 = 公告条实际高度 + 顶栏实际高度（顶栏在窄屏会换行变高，必须实测） */
+    var measure=function(){
+      var tb=document.querySelector('.yc-topbar');
+      var tbH=tb?(tb.offsetHeight||0):0;
+      var nH=(box.style.display==='none'||!box.parentNode)?0:(box.offsetHeight||0);
+      document.documentElement.style.setProperty('--yc-notice-h',nH+'px');
+      document.documentElement.style.setProperty('--yc-head-h',(nH+tbH)+'px');
+    };
+    measure();
+    window.addEventListener('resize',measure);
+    setTimeout(measure,300);
+    setTimeout(measure,600);
+    setTimeout(measure,2000);
+    if(window.ResizeObserver){
+      var ro=new ResizeObserver(function(){ measure(); });
+      ro.observe(box);
+      /* 顶栏可能由后续脚本渲染，轮询挂上观察 */
+      var tbTries=0;
+      var tbTimer=setInterval(function(){
+        var tb=document.querySelector('.yc-topbar');
+        if(tb){ ro.observe(tb); clearInterval(tbTimer); }
+        else if(++tbTries>20) clearInterval(tbTimer);
+      },300);
+    }
+  }
+  if(document.body) mount(); else document.addEventListener('DOMContentLoaded',mount);
+})();
+</script>

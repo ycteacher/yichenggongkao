@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d6362b">
+<title>亿成公考 · 安装到桌面教程</title>
+    <meta name="description" content="亿成公考——免费刷题、押题资料、备考数据看板。">
+    <meta property="og:title" content="亿成公考 · 免费刷题应用">
+    <meta property="og:description" content="常识、行测、申论全模块免费刷题，押题资料一键保存。">
+    <meta property="og:image" content="https://ycteacher.github.io/yichenggongkao/assets/ycicon-512-a.png">
+    <meta property="og:type" content="website">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;background:#faf7f5;color:#1f2937;min-height:100vh;padding-bottom:40px}
+.wrap{max-width:420px;margin:0 auto;padding:0 18px}
+.top{display:flex;align-items:center;gap:10px;padding:18px 0 6px}
+.logo{width:44px;height:44px;border-radius:12px;background:#d6362b;color:#fff;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
+.top h1{font-size:19px;font-weight:800;color:#111}
+.top p{font-size:12px;color:#9ca3af;margin-top:2px}
+.hero{margin-top:14px;background:linear-gradient(135deg,#d6362b,#b91c1c);border-radius:16px;padding:18px 16px;color:#fff}
+.hero b{font-size:17px;display:block}
+.hero span{font-size:13px;opacity:.92;display:block;margin-top:5px;line-height:1.6}
+.wx{margin-top:14px;background:#fff7ed;border:1.5px solid #fdba74;border-radius:14px;padding:14px}
+.wx .t{font-size:14px;font-weight:800;color:#9a3412}
+.wx .d{font-size:13px;color:#9a3412;line-height:1.7;margin-top:6px}
+.wx .d b{color:#c2410c}
+.copybtn{margin-top:10px;width:100%;border:none;border-radius:10px;background:#f97316;color:#fff;font-size:15px;font-weight:800;padding:12px;cursor:pointer}
+.copybtn:active{transform:scale(.98)}
+.steps{margin-top:14px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.steps h2{font-size:15px;font-weight:800;color:#111;display:flex;align-items:center;gap:6px}
+.steps h2 .tag{font-size:11px;font-weight:700;color:#d6362b;background:#fee2e2;border-radius:999px;padding:2px 8px}
+.st{display:flex;gap:12px;align-items:flex-start;margin-top:14px}
+.st .n{flex:none;width:24px;height:24px;border-radius:50%;background:#d6362b;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.st .tx{font-size:14px;line-height:1.7;color:#111}
+.st .tx b{color:#d6362b}
+.st .tx .kb{background:#fef2f2;color:#b91c1c;border-radius:6px;padding:1px 6px;font-weight:800;white-space:nowrap}
+.tip{margin-top:12px;font-size:12px;color:#9ca3af;line-height:1.6;background:#f9fafb;border-radius:10px;padding:10px 12px}
+.other{margin-top:12px;text-align:center}
+.other a{font-size:12.5px;color:#6b7280;text-decoration:underline;cursor:pointer}
+.oc{margin-top:12px}
+.oc h3{font-size:14px;font-weight:800;color:#374151;padding-bottom:8px;border-bottom:1px solid #f3f4f6}
+.oc .sep{height:1px;background:#f3f4f6;margin:16px 0}
+.oc .st{margin-top:12px}
+.cta{margin-top:18px;width:100%;border:none;border-radius:14px;background:#d6362b;color:#fff;font-size:17px;font-weight:800;padding:15px;cursor:pointer;box-shadow:0 6px 18px rgba(214,54,43,.3)}
+.cta:active{transform:scale(.98)}
+.cta-sub{margin-top:8px;text-align:center;font-size:12px;color:#9ca3af}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">刷</div>
+    <div><h1>亿成公考 · 备考神器</h1><p>亿成老师团队倾心打造 · 题库持续更新</p></div>
+  </div>
+
+  <div class="hero" id="heroBox">
+    <b>先把应用装到桌面，再开始刷题</b>
+    <span>装到桌面后，以后点桌面图标直接进，不用再翻聊天记录找链接，也不会弄丢刷题记录。</span>
+  </div>
+
+  <div id="okBox" style="display:none;margin-top:14px;background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:14px;padding:14px">
+    <div style="font-size:14px;font-weight:800;color:#047857">已经装好啦，桌面图标就是亿成公考</div>
+    <div style="font-size:13px;color:#047857;line-height:1.7;margin-top:6px">你现在就是从桌面图标进来的，以后每次都这样打开就行。点下面按钮直接开始刷题。</div>
+  </div>
+
+  <div class="wx" id="wxBox" style="display:none">
+    <div class="t" id="wxTitle">你现在在微信里打开</div>
+    <div class="d" id="wxDesc">微信里装不了。先点右上角「<b>···</b>」→ 选「<b>在浏览器打开</b>」，再照下面步骤装。<br>或者复制下面的链接，去手机浏览器里粘贴打开：</div>
+    <button class="copybtn" id="copyBtn">复制链接，去 Safari 粘贴打开</button>
+    <div id="wxSteps" style="display:none;margin-top:12px;border-top:1px dashed #fdba74;padding-top:10px">
+      <div style="font-size:13px;font-weight:800;color:#9a3412">复制完之后，照这个走：</div>
+      <div style="font-size:13px;color:#9a3412;line-height:1.9;margin-top:4px">
+        1. 回到手机桌面，打开 <b>Safari</b>（蓝色指南针图标）<br>
+        2. 点 Safari 底部的地址栏 → <b>长按 → 粘贴</b> → 点「前往」<br>
+        3. 页面打开后，照下面的步骤装到桌面
+      </div>
+      <div style="font-size:11.5px;color:#b45309;margin-top:8px;line-height:1.6">小提示：微信不允许网页直接跳到 Safari，所以只能用复制链接的方式，一次就好。</div>
+    </div>
+  </div>
+
+  <div class="steps" id="stepsBox">
+    <h2><span id="devName">安装步骤</span><span class="tag" id="devTag">已自动识别你的设备</span></h2>
+    <div id="stepBox"></div>
+    <div class="tip" id="devTip"></div>
+  </div>
+
+  <div class="steps oc" id="otherAll"></div>
+
+  <button class="cta" id="goBtn">装好了，进入刷题 →</button>
+  <div class="cta-sub">题库全免费，内测期间不收一分钱</div>
+</div>
+<script>
+(function(){
+  var ua=navigator.userAgent||"";
+  var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var isHarmony=/HarmonyOS|OpenHarmony|ArkWeb/i.test(ua);
+  var isAndroid=/Android/i.test(ua);
+  var isMobi=isIOS||isAndroid||isHarmony||/Mobile|Mobi/i.test(ua);
+  var inWx=/MicroMessenger/i.test(ua);
+  function hit(pid){try{new Image().src="https://visitor-badge.laobi.icu/badge?page_id="+pid+"&r="+Date.now()}catch(e){}}
+  hit("ycgk.gvisit");
+  try{if(!localStorage.getItem("ycgk.gdevdone")){localStorage.setItem("ycgk.gdevdone","1");hit(isIOS?"ycgk.gdev.ios":(isMobi?"ycgk.gdev.android":"ycgk.gdev.pc"))}}catch(e){}
+  /* 受邀链接访客：在引导页第一触点计数，全流程只记一次 */
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get("ref")&&!localStorage.getItem("ycgk.refinDone")){localStorage.setItem("ycgk.refinDone","1");hit("ycgk.refin")}
+  }catch(e){}
+
+  /* 已装到桌面：iOS 桌面图标打开 navigator.standalone===true；安卓/PWA 用 display-mode 判断 */
+  var isStandalone=false;
+  try{isStandalone=(navigator.standalone===true)||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)}catch(e){}
+  document.getElementById("goBtn").addEventListener("click",function(){
+    hit("ycgk.genter");
+    setTimeout(function(){location.href="./"+location.search},120);
+  });
+  if(isStandalone){
+    document.getElementById("okBox").style.display="block";
+    document.getElementById("heroBox").style.display="none";
+    document.getElementById("wxBox").style.display="none";
+    document.getElementById("stepsBox").style.display="none";
+    document.getElementById("otherAll").style.display="none";
+    document.getElementById("goBtn").textContent="开始刷题 →";
+    return;
+  }
+  /* 三套装法：识别到的放最上面，其余两套平铺在下面 */
+  var DEV={
+    ios:{t:"苹果手机 / iPad 装法",
+      s:'<div class="st"><div class="n">1</div><div class="tx">先确认最上面地址栏是 <span class="kb">ycteacher.github.io</span>，说明你已经在 Safari 里了</div></div>'+
+        '<div class="st"><div class="n">2</div><div class="tx">点浏览器<b>底部中间的「分享」按钮</b>（方框加向上箭头；iPad 在地址栏右侧）</div></div>'+
+        '<div class="st"><div class="n">3</div><div class="tx">在弹出的菜单里<b>往下滑一点</b>，找到<b>「添加到主屏幕」</b>（橙色方块加号图标）</div></div>'+
+        '<div class="st"><div class="n">4</div><div class="tx">点右上「<b>添加</b>」，想改名字的可以顺手改</div></div>'+
+        '<div class="st"><div class="n">5</div><div class="tx">回到桌面，看到「亿成公考」图标，点它直接进，以后都不用再找链接</div></div>',
+      tip:"找不到「添加到主屏幕」？在分享菜单里往下滚动就有；如果连分享按钮都没有，说明你还在微信里，先按上面的方法去 Safari 打开。"},
+    mobi:{t:(isHarmony?"华为 / 鸿蒙手机":"安卓手机")+"装法",
+      s:'<div class="st"><div class="n">1</div><div class="tx">点浏览器<b>右上角的「⋮」菜单</b>（华为浏览器也可能在底部「⌘」）</div></div>'+
+        '<div class="st"><div class="n">2</div><div class="tx">选<b>「添加到桌面」</b>或「安装应用」</div></div>'+
+        '<div class="st"><div class="n">3</div><div class="tx">点「安装」，桌面就有亿成公考图标了</div></div>',
+      tip:"找不到菜单的话，试试浏览器底部中间的按钮，一般就在那里。"},
+    pc:{t:"电脑装法",
+      s:'<div class="st"><div class="n">1</div><div class="tx">按 <span class="kb">Ctrl+D</span>（Mac 按 <span class="kb">⌘+D</span>）收藏本页</div></div>'+
+        '<div class="st"><div class="n">2</div><div class="tx">也可以把地址栏左边的图标直接拖到桌面</div></div>',
+      tip:"收藏后可以在收藏栏右键 →「发送到桌面快捷方式」。"}
+  };
+  var mainKey=isIOS?"ios":(isMobi?"mobi":"pc");
+  var others=["ios","mobi","pc"].filter(function(k){return k!==mainKey});
+  document.getElementById("devName").textContent=DEV[mainKey].t;
+  document.getElementById("stepBox").innerHTML=DEV[mainKey].s;
+  document.getElementById("devTip").textContent=DEV[mainKey].tip;
+  document.getElementById("otherAll").innerHTML=
+    '<h3>'+DEV[others[0]].t+'</h3>'+DEV[others[0]].s+
+    '<div class="sep"></div><h3>'+DEV[others[1]].t+'</h3>'+DEV[others[1]].s;
+
+  if(inWx){
+    document.getElementById("wxBox").style.display="block";
+    document.getElementById("wxSteps").style.display="block";
+    document.getElementById("devTag").textContent="先复制去 Safari，再照步骤装";
+    document.getElementById("devName").textContent=isIOS?"到 Safari 后这样装（苹果手机 / iPad）":name;
+  }
+
+  var copyBtn=document.getElementById("copyBtn");
+  copyBtn.addEventListener("click",function(){
+    var url=location.href.split("#")[0];
+    function ok(){copyBtn.textContent="已复制！去浏览器粘贴打开";hit("ycgk.gcopy");setTimeout(function(){copyBtn.textContent="一键复制链接"},3000)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok,function(){fallback()})}
+    else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=url;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");ok()}catch(e){window.prompt("长按全选复制：",url)}
+      document.body.removeChild(ta);
+    }
+  });
+})();</script>
+</body>
+</html>
