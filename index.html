@@ -1532,6 +1532,37 @@ document.addEventListener('click', function(e){
     else anchor.parentNode.insertBefore(card, anchor);
   }
 
+  /* ---------- 2027国考对答案入口卡片（置于拍题讲解上方，考后更新回忆版） ---------- */
+  function addDuiCard(){
+    if (document.getElementById("yc-dui-card")) return;
+    var scan = document.getElementById("yc-scan-card");
+    var anchor = null, mode = null;
+    if (scan && scan.parentNode) { anchor = scan; mode = "before"; }
+    else {
+      var resume = document.querySelector('[data-testid="resume-entry"]');
+      var statsGrid = document.querySelector('section.grid.grid-cols-3');
+      var entry = document.querySelector('[data-testid="papers-entry"]');
+      if (resume && resume.parentNode) { anchor = resume; mode = "after"; }
+      else if (statsGrid && statsGrid.parentNode) { anchor = statsGrid; mode = "after"; }
+      else if (entry && entry.parentNode) { anchor = entry; mode = "before"; }
+      else return;
+    }
+    var card = document.createElement("div");
+    card.id = "yc-dui-card";
+    card.style.cssText = "display:flex;align-items:center;gap:12px;padding:14px 16px;margin:10px 0;border-radius:16px;background:linear-gradient(135deg,#8A5A00,#C8860A);color:#fff;box-shadow:0 4px 14px rgba(200,134,10,.35);cursor:pointer";
+    card.innerHTML =
+      '<span style="font-size:26px">🎯</span>' +
+      '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">2027国考对答案 <span style="font-size:10px;background:rgba(255,255,255,.28);border-radius:99px;padding:2px 7px;vertical-align:2px">考后更新</span></div>' +
+      '<div style="font-size:12px;opacity:.92;margin-top:3px">智能抓取全网回忆版，考完就来对答案，仅供参考</div></div>' +
+      '<span style="font-size:13px;font-weight:700;opacity:.95">去对 ›</span>';
+    card.addEventListener("click", function(){
+      window.location.href = "duianswer.html";
+    });
+    if (mode === "before") anchor.parentNode.insertBefore(card, anchor);
+    else if (mode === "after") anchor.parentNode.insertBefore(card, anchor.nextSibling);
+    else anchor.parentNode.insertBefore(card, anchor);
+  }
+
   /* ---------- 考试通告卡片（每天更新，放在资料卡上方） ---------- */
   function addNoticesCard(){
     if (document.getElementById("yc-notices-card")) return;
@@ -1742,9 +1773,9 @@ document.addEventListener('click', function(e){
       if (g.textContent.indexOf("国考专题页") > -1) g.classList.add("yc-grid-3");
     });
   }
-  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addBetaBanner(); addFbBanner(); addVideoBanner(); });
+  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addDuiCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addBetaBanner(); addFbBanner(); addVideoBanner(); });
     mo.observe(document.body, {childList: true, subtree: true});
-    addScanCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addBetaBanner(); addFbBanner(); addVideoBanner();
+    addScanCard(); addDuiCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addBetaBanner(); addFbBanner(); addVideoBanner();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
