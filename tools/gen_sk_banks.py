@@ -1,5 +1,13 @@
 # -*- coding: utf-8 -*-
-"""组装12月省考专区八省题库：生成+手写合并，逐题校验，输出 assets/sk-<code>.js"""
+"""组装12月省考专区八省题库：生成+手写合并，逐题校验，输出 assets/sk-<code>.js
+
+【运行方式】PYTHONHASHSEED=0 python3 tools/gen_sk_banks.py
+  （生成器内部有 set 迭代，不固定哈希种子会导致每次运行结果不同）
+
+【图形题红线】本脚本一旦重新运行，全部图形推理题都会重新生成（RNG 流变化），
+  上线前必须对新图推逐题 375px 移动端截图目检，严禁只跑脚本校验直接上线！
+  2026-11-29 上线的 832 题版本采用「外科注入」：保留已目检的生成题原样，仅追加手写题，
+  与本脚本重新生成的结果不同，属预期。"""
 import random, json, sys, io
 sys.path.insert(0, '/root/workspace/repo-yc/tools')
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
@@ -8,6 +16,12 @@ from skgen_written import W
 try:
     from skgen_written2 import W2
     for _c, _qs in W2.items():
+        W.setdefault(_c, []).extend(_qs)
+except ImportError:
+    pass
+try:
+    from skgen_written3 import W3
+    for _c, _qs in W3.items():
         W.setdefault(_c, []).extend(_qs)
 except ImportError:
     pass

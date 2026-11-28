@@ -42,7 +42,7 @@ for (const m of page.matchAll(/assets\/sk-[a-z]{2}\.js\?v=3/g)) {
 }
 if (!page.includes('shengkao.html') === false) {}
 if (!fs.readFileSync('index.html', 'utf8').includes('addSkCard')) problems.push({ type: 'NO_ENTRY' });
-if (!fs.readFileSync('sw.js', 'utf8').includes('yc-static-v131')) problems.push({ type: 'NO_SW' });
+if (!fs.readFileSync('sw.js', 'utf8').includes('yc-static-v133')) problems.push({ type: 'NO_SW' });
 
 console.log(`省考专区自测：共 ${total} 题，问题 ${problems.length} 个`);
 problems.slice(0, 10).forEach(p => console.log(' -', JSON.stringify(p)));
