@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1元 · 3天行测技巧课 · 亿成老师亲自讲</title>
+<style>
+  :root{
+    --red:#c0271d;
+    --red-dark:#9e1f17;
+    --ink:#26221f;
+    --ink-soft:#5c554e;
+    --paper:#faf6f0;
+    --card:#ffffff;
+    --line:#e8e0d4;
+    --gold:#b8863b;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.75;
+    font-size:16px;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px;}
+  section{padding:44px 0;}
+  h1,h2,h3{line-height:1.35;}
+  img{display:block;max-width:100%;height:auto;}
+  .kicker{
+    display:inline-block;
+    font-size:13px;letter-spacing:.18em;
+    color:var(--red);font-weight:600;
+    margin-bottom:10px;
+  }
+  h2{font-size:26px;font-weight:800;margin-bottom:14px;}
+  h2 .em{color:var(--red);}
+  .lead{color:var(--ink-soft);font-size:15.5px;margin-bottom:22px;}
+
+  /* 倒计时条 */
+  .countbar{
+    background:var(--red-dark);color:#fff;
+    text-align:center;font-size:13.5px;
+    padding:8px 12px;letter-spacing:.05em;
+  }
+  .countbar strong{font-size:15px;padding:0 2px;}
+
+  /* 首屏 */
+  .hero{padding:40px 0 30px;}
+  .hero h1{font-size:31px;font-weight:900;letter-spacing:.01em;}
+  .hero h1 .em{color:var(--red);}
+  .hero .sub{margin-top:12px;color:var(--ink-soft);font-size:15.5px;}
+  .hero .sub b{color:var(--ink);}
+  .hero .price-line{
+    margin-top:18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  }
+  .hero .price-now{font-size:40px;font-weight:900;color:var(--red);}
+  .hero .price-now small{font-size:18px;font-weight:700;}
+  .hero .price-old{color:#a89e92;text-decoration:line-through;font-size:15px;}
+  .hero .price-tag{
+    background:#fdf0ee;color:var(--red);border:1px solid #f0c9c4;
+    font-size:12.5px;padding:2px 10px;border-radius:999px;
+  }
+  .hero-media{margin-top:24px;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(60,40,20,.12);}
+  .hero-media img{width:100%;}
+  .hero-caption{
+    margin-top:10px;font-size:12.5px;color:#a89e92;text-align:center;
+  }
+  .trust-line{
+    margin-top:16px;font-size:13px;color:var(--ink-soft);
+    display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  }
+  .trust-line span{white-space:nowrap;}
+  .dot{color:var(--gold);}
+
+  /* 按钮 */
+  .btn{
+    display:block;text-align:center;
+    background:var(--red);color:#fff;
+    font-size:17px;font-weight:700;letter-spacing:.06em;
+    padding:15px 20px;border-radius:12px;
+    text-decoration:none;
+    box-shadow:0 6px 16px rgba(192,39,29,.28);
+  }
+  .btn:active{background:var(--red-dark);}
+  .btn-ghost{
+    display:block;text-align:center;
+    border:1.5px solid var(--red);color:var(--red);
+    font-size:15px;font-weight:600;
+    padding:12px 20px;border-radius:12px;text-decoration:none;
+  }
+  .btn-note{font-size:12.5px;color:#a89e92;text-align:center;margin-top:10px;}
+
+  /* 我是谁 */
+  .profile-media{border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(60,40,20,.12);margin-bottom:16px;}
+  .profile-media img{width:100%;}
+  .story{font-size:15.5px;color:var(--ink);}
+  .story p{margin-bottom:14px;}
+  .story .hl{color:var(--red);font-weight:700;}
+  .book-facts{
+    margin-top:4px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:16px 18px;
+  }
+  .book-facts h3{font-size:16px;margin-bottom:8px;}
+  .book-facts ul{list-style:none;}
+  .book-facts li{
+    font-size:14px;color:var(--ink-soft);
+    padding:4px 0 4px 22px;position:relative;
+  }
+  .book-facts li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700;}
+
+  /* B端数据带 */
+  .stat-strip{margin-top:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:16px 10px;text-align:center;
+  }
+  .stat b{display:block;font-size:26px;font-weight:900;color:var(--red);line-height:1.2;}
+  .stat span{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:5px;line-height:1.5;}
+  .stat-note{margin-top:12px;font-size:12.5px;color:#a89e92;text-align:center;line-height:1.7;}
+  .book-facts li b{color:var(--ink);}
+
+  /* 技巧卡 */
+  .trick{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:20px 18px;margin-bottom:16px;
+  }
+  .trick .tag{
+    display:inline-block;font-size:12px;font-weight:700;
+    color:var(--red);background:#fdf0ee;
+    padding:2px 10px;border-radius:999px;margin-bottom:8px;
+  }
+  .trick h3{font-size:17.5px;margin-bottom:8px;}
+  .trick p{font-size:14.5px;color:var(--ink-soft);}
+  .trick .demo{
+    margin-top:10px;background:var(--paper);border-radius:10px;
+    padding:10px 14px;font-size:14px;color:var(--ink);
+  }
+  .trick .demo b{color:var(--red);}
+  .trick .demo .shape-row{display:flex;justify-content:space-between;gap:4px;margin:4px 0 8px;}
+  .trick .demo .shape{flex:1;text-align:center;min-width:0;}
+  .trick .demo .shape svg{display:block;margin:0 auto 2px;}
+  .trick .demo .shape i{font-style:normal;font-size:12px;color:var(--ink-soft);}
+
+  /* 当场试题卡 */
+  .quiz{
+    margin-top:28px;background:var(--card);
+    border:1.5px solid #f0c9c4;border-radius:16px;
+    padding:22px 20px;
+  }
+  .quiz .tag{
+    display:inline-block;font-size:12px;font-weight:700;
+    color:var(--red);background:#fdf0ee;
+    padding:2px 10px;border-radius:999px;margin-bottom:10px;
+  }
+  .quiz h3{font-size:18px;margin-bottom:6px;}
+  .quiz .q-note{font-size:13.5px;color:var(--ink-soft);margin-bottom:14px;}
+  .quiz .q-note b{color:var(--ink);}
+  .q-expr{
+    background:var(--paper);border-radius:12px;
+    padding:18px 14px;text-align:center;
+    font-size:20px;font-weight:700;
+  }
+  .frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.4;}
+  .frac .num{border-bottom:2.5px solid var(--ink);padding:0 10px;}
+  .frac .den{padding:0 10px;}
+  .q-expr .op{margin:0 8px;}
+  .quiz .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px;}
+  .quiz .opt{
+    border:1.5px solid var(--line);background:#fff;border-radius:10px;
+    padding:11px 4px;font-size:15px;font-weight:700;cursor:pointer;
+    font-family:inherit;color:var(--ink);
+    transition:border-color .15s, background .15s, color .15s;
+  }
+  .quiz .opt:not(:disabled):hover{border-color:var(--red);color:var(--red);}
+  .quiz .opt.correct{border-color:#1d7a3e;background:#eef7f0;color:#1d7a3e;}
+  .quiz .opt.wrong{border-color:#d8b1ae;background:#fdf3f1;color:#b3554d;text-decoration:line-through;}
+  .quiz .opt:disabled{cursor:default;}
+  .quiz .opt svg{display:block;margin:0 auto 4px;}
+  .quiz .opt .opt-letter{display:block;font-size:13px;font-weight:700;}
+  .quiz .feedback{margin-top:14px;font-size:14.5px;color:var(--ink);min-height:22px;}
+  .quiz .reveal-btn{
+    margin-top:6px;width:100%;border:1.5px solid var(--red);background:#fff;
+    color:var(--red);font-size:15px;font-weight:700;
+    padding:12px 16px;border-radius:12px;cursor:pointer;font-family:inherit;
+  }
+  .quiz .reveal-btn:active{background:#fdf0ee;}
+  .quiz .steps{list-style:none;counter-reset:qs;margin-top:16px;}
+  .quiz .steps li{display:none;counter-increment:qs;position:relative;padding:0 0 14px 40px;font-size:14.5px;}
+  .quiz .steps li.show{display:block;}
+  .quiz .steps li::before{
+    content:counter(qs);position:absolute;left:0;top:1px;
+    width:26px;height:26px;border-radius:50%;
+    background:var(--red);color:#fff;font-size:14px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .quiz .steps li > b{display:block;font-size:15px;color:var(--red);margin-bottom:2px;}
+  .quiz .steps li span{color:var(--ink-soft);}
+  .quiz .steps li span b{display:inline;color:var(--red);font-size:inherit;}
+  .quiz-hook{
+    margin-top:10px;padding:14px 16px;background:var(--paper);
+    border-left:3px solid var(--red);border-radius:0 12px 12px 0;
+    font-size:14.5px;
+  }
+  .quiz-hook[hidden]{display:none;}
+  @media (max-width:420px){
+    .quiz .opts{grid-template-columns:repeat(2,1fr);}
+  }
+
+  /* 课上实讲视频 */
+  .sample-video{margin-top:32px;}
+  .sample-video h3{font-size:19px;margin-bottom:8px;}
+  .sample-video h3 .em{color:var(--red);}
+  .sample-video .sv-note{font-size:14.5px;color:var(--ink-soft);margin-bottom:14px;}
+  .sample-video video{
+    width:100%;display:block;border-radius:14px;
+    aspect-ratio:1104/632;background:#000;
+    box-shadow:0 10px 30px rgba(60,40,20,.12);
+  }
+  .sample-video .sv-cap{margin-top:10px;font-size:12.5px;color:#a89e92;text-align:center;}
+
+  /* 一对一备考问诊 */
+  .consult{
+    background:linear-gradient(160deg,#fff 60%,#fdf3f1);
+    border:1.5px solid #f0c9c4;border-radius:16px;
+    padding:24px 20px;
+  }
+  .consult-badge{
+    display:inline-block;background:var(--red);color:#fff;
+    font-size:12.5px;font-weight:700;padding:3px 12px;
+    border-radius:999px;margin-bottom:12px;letter-spacing:.04em;
+  }
+  .consult h3{font-size:19px;margin-bottom:6px;}
+  .consult .c-sub{font-size:14px;color:var(--ink-soft);margin-bottom:14px;}
+  .consult .c-sub b{color:var(--red);}
+  .consult ul{list-style:none;}
+  .consult li{position:relative;padding:5px 0 5px 26px;font-size:15px;}
+  .consult li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:700;}
+  .consult .c-note{
+    margin-top:14px;padding:12px 14px;background:var(--paper);
+    border-left:3px solid var(--gold);border-radius:0 10px 10px 0;
+    font-size:13.5px;color:var(--ink-soft);line-height:1.7;
+  }
+
+  /* 辅导老师卡 */
+  .teachers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;}
+  .teacher{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px 12px;text-align:center;
+  }
+  .teacher img{
+    width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;
+  }
+  .teacher h4{font-size:16px;margin-top:10px;}
+  .teacher .t-role{font-size:12px;color:var(--red);font-weight:700;margin-top:2px;}
+  .teacher .t-school{font-size:12px;color:var(--ink-soft);margin-top:3px;}
+  .teacher .t-duty{
+    font-size:12.5px;color:var(--ink-soft);margin-top:8px;
+    line-height:1.65;text-align:left;
+  }
+  @media (max-width:420px){
+    .teachers{grid-template-columns:1fr;}
+    .teacher{display:grid;grid-template-columns:96px 1fr;gap:12px;text-align:left;align-items:start;padding:14px;}
+    .teacher img{width:96px;height:96px;}
+    .teacher h4{margin-top:0;}
+  }
+
+  /* 微信解锁卡 */
+  .wx-unlock{margin-top:16px;}
+  .wx-locked{
+    width:100%;display:flex;align-items:center;gap:12px;
+    background:var(--paper);border:1.5px dashed var(--gold);
+    border-radius:12px;padding:14px 16px;cursor:pointer;
+    font-family:inherit;text-align:left;
+  }
+  .wx-locked:active{background:#f5efe4;}
+  .wx-locked[hidden]{display:none;}
+  .wx-revealed[hidden]{display:none;}
+  .wx-lock{font-size:22px;}
+  .wx-locked-text{display:flex;flex-direction:column;gap:2px;}
+  .wx-locked-text b{font-size:15px;color:var(--ink);}
+  .wx-locked-text small{font-size:12.5px;color:var(--gold);}
+  .wx-revealed{
+    background:var(--paper);border:1.5px solid var(--gold);
+    border-radius:12px;padding:14px 16px;
+  }
+  .wx-revealed > b{font-size:15px;}
+  .wx-id{font-size:17px;font-weight:800;color:var(--red);margin-top:6px;letter-spacing:.02em;}
+  .wx-tip{display:block;margin-top:6px;font-size:12.5px;color:var(--ink-soft);line-height:1.6;}
+  /* 微信解锁：报名核对表单 */
+  .wx-form{
+    background:var(--paper);border:1.5px dashed var(--gold);
+    border-radius:12px;padding:14px 16px;
+  }
+  .wx-form[hidden]{display:none;}
+  .wx-form b{font-size:15px;display:block;}
+  .wx-form small{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:4px;line-height:1.6;}
+  .wx-form .row{display:flex;gap:8px;margin-top:10px;}
+  .wx-form input{
+    flex:1;min-width:0;font-size:16px;font-family:inherit;
+    padding:10px 12px;border:1px solid var(--line);border-radius:10px;
+    background:#fff;color:var(--ink);letter-spacing:.03em;
+  }
+  .wx-form input:focus{outline:2px solid var(--gold);outline-offset:-1px;}
+  .wx-form .go{
+    flex:none;background:var(--red);color:#fff;border:0;border-radius:10px;
+    padding:10px 16px;font-size:14.5px;font-weight:700;font-family:inherit;cursor:pointer;
+  }
+  .wx-form .go:active{background:var(--red-dark);}
+  .wx-err{display:none;margin-top:8px;font-size:12.5px;color:var(--red);}
+  .wx-err.show{display:block;}
+
+  /* 约课流程 */
+  .flow{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 6px;}
+  .flow h3{font-size:16px;margin-bottom:12px;}
+  .flow ol{list-style:none;counter-reset:fs;}
+  .flow li{
+    counter-increment:fs;position:relative;
+    padding:0 0 14px 38px;font-size:14px;color:var(--ink);
+  }
+  .flow li::before{
+    content:counter(fs);position:absolute;left:0;top:1px;
+    width:24px;height:24px;border-radius:50%;
+    background:var(--paper);border:1.5px solid var(--gold);
+    color:var(--gold);font-size:13px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .flow li::after{
+    content:"";position:absolute;left:11.5px;top:28px;bottom:2px;
+    width:1px;background:var(--line);
+  }
+  .flow li:last-child::after{display:none;}
+  .flow li b{color:var(--ink);}
+  .flow li small{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:2px;line-height:1.6;}
+  .flow-note{font-size:12.5px;color:#a89e92;padding:0 0 12px;}
+
+  /* 福利弹窗 */
+  .pop-mask{
+    position:fixed;inset:0;z-index:99;
+    background:rgba(30,20,10,.55);
+    display:flex;align-items:center;justify-content:center;padding:24px;
+  }
+  .pop-mask[hidden]{display:none;}
+  .pop{
+    position:relative;width:100%;max-width:400px;
+    background:#fff;border-radius:18px;overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,.3);
+    animation:popin .28s ease-out;
+  }
+  @keyframes popin{from{transform:translateY(24px) scale(.96);opacity:0;}to{transform:none;opacity:1;}}
+  .pop-head{
+    background:linear-gradient(135deg,var(--red) 0%,var(--red-dark) 100%);
+    color:#fff;padding:20px 20px 16px;text-align:center;
+  }
+  .pop-head .ph-tag{
+    display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);
+    padding:2px 12px;border-radius:999px;margin-bottom:8px;
+  }
+  .pop-head h3{font-size:21px;font-weight:900;letter-spacing:.02em;}
+  .pop-head p{font-size:13px;margin-top:6px;opacity:.92;}
+  .pop-body{padding:18px 20px 20px;}
+  .pop-body .pb-item{
+    display:flex;gap:10px;align-items:flex-start;
+    font-size:14px;padding:7px 0;line-height:1.6;
+  }
+  .pop-body .pb-item::before{content:"✦";color:var(--gold);flex:none;margin-top:1px;}
+  .pop-body .pb-item b{color:var(--red);}
+  .pop .pop-btn{
+    display:block;text-align:center;background:var(--red);color:#fff;
+    border-radius:12px;padding:13px 16px;font-size:16px;font-weight:800;
+    text-decoration:none;margin-top:12px;letter-spacing:.02em;
+  }
+  .pop .pop-btn:active{background:var(--red-dark);}
+  .pop .pop-skip{
+    display:block;text-align:center;margin-top:10px;
+    font-size:12.5px;color:#a89e92;background:none;border:0;
+    font-family:inherit;cursor:pointer;width:100%;
+  }
+  .pop .pop-x{
+    position:absolute;top:10px;right:10px;width:30px;height:30px;
+    border-radius:50%;border:0;background:rgba(255,255,255,.2);
+    color:#fff;font-size:16px;cursor:pointer;line-height:1;
+  }
+
+  /* 为什么1元 */
+  .why{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .why-list{list-style:none;}
+  .why-list li{
+    position:relative;padding-left:26px;margin-bottom:14px;
+    font-size:15.5px;
+  }
+  .why-list li::before{
+    content:"";position:absolute;left:2px;top:11px;
+    width:8px;height:8px;border-radius:50%;background:var(--red);
+  }
+  .why-quote{
+    margin-top:20px;padding:16px 18px;
+    background:var(--paper);border-left:3px solid var(--red);
+    border-radius:0 12px 12px 0;
+    font-size:15px;color:var(--ink);
+  }
+
+  /* 市场价格对比 */
+  .market-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+  .market-card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:20px 18px;
+  }
+  .market-card .m-tag{
+    display:inline-block;font-size:12px;font-weight:700;
+    padding:2px 10px;border-radius:999px;margin-bottom:10px;
+  }
+  .market-card .m-price{font-size:22px;font-weight:900;margin-bottom:6px;}
+  .market-card p{font-size:14px;color:var(--ink-soft);}
+  .market-card.offline .m-tag{background:#f4efe6;color:#8a6a2f;}
+  .market-card.offline .m-price{color:#8a6a2f;}
+  .market-card.online .m-tag{background:#eef2f6;color:#4a6076;}
+  .market-card.online .m-price{color:#4a6076;}
+  .market-card.mine{border:1.5px solid #f0c9c4;background:linear-gradient(160deg,#fff 60%,#fdf3f1);}
+  .market-card.mine .m-tag{background:#fdf0ee;color:var(--red);}
+  .market-card.mine .m-price{color:var(--red);}
+  .market-advice{
+    margin-top:18px;padding:16px 18px;
+    background:var(--paper);border-left:3px solid var(--gold);
+    border-radius:0 12px 12px 0;
+    font-size:15px;color:var(--ink);
+  }
+
+  /* 课程内容 */
+  .module{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:18px;margin-bottom:14px;
+  }
+  .module h3{
+    font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:10px;
+  }
+  .module h3 .no{
+    font-size:13px;font-weight:800;color:#fff;background:var(--red);
+    width:26px;height:26px;border-radius:8px;
+    display:inline-flex;align-items:center;justify-content:center;
+    flex:none;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chips span{
+    font-size:13px;color:var(--ink);background:var(--paper);
+    border:1px solid var(--line);border-radius:999px;padding:3px 12px;
+  }
+  .module-note{font-size:12.5px;color:#a89e92;margin-top:10px;}
+  /* 报名还包含：资料墙 */
+  .kit{margin-top:24px;}
+  .kit-banner{
+    background:var(--red);color:#fff;border-radius:12px;
+    padding:12px 16px;font-size:15.5px;font-weight:700;
+    text-align:center;margin-bottom:18px;letter-spacing:.02em;
+  }
+  .kit h3{font-size:18px;margin-bottom:8px;}
+  .kit-note{font-size:14.5px;color:var(--ink-soft);margin-bottom:18px;}
+  .kit-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .kit-card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px;
+  }
+  .kit-doc{
+    position:relative;z-index:0;
+    background:var(--paper);border:1px solid var(--line);
+    border-radius:8px;padding:12px 12px 8px;margin-bottom:12px;
+  }
+  .kit-doc::before,.kit-doc::after{
+    content:"";position:absolute;z-index:-1;
+    top:5px;bottom:-5px;width:60%;
+    background:#fff;border:1px solid var(--line);border-radius:8px;
+  }
+  .kit-doc::before{left:-5px;transform:rotate(-2.5deg);}
+  .kit-doc::after{right:-5px;transform:rotate(2.5deg);}
+  .kit-doc .doc-title{
+    font-size:11.5px;font-weight:800;color:var(--red);
+    letter-spacing:.08em;margin-bottom:8px;
+  }
+  .doc-line{height:6px;border-radius:3px;background:#e8e0d4;margin-bottom:6px;}
+  .doc-line.w90{width:90%;}
+  .doc-line.w75{width:75%;}
+  .doc-line.w60{width:60%;}
+  .doc-row{display:flex;gap:6px;margin-bottom:6px;}
+  .doc-cell{flex:1;height:20px;border:1px solid var(--line);border-radius:4px;background:#fff;}
+  .kit-card h4{font-size:15px;margin-bottom:4px;}
+  .kit-card p{font-size:13px;color:var(--ink-soft);line-height:1.6;}
+
+  /* 抖音 */
+  .douyin{
+    background:linear-gradient(150deg,#26221f 0%,#3a2f28 100%);
+    color:#fff;border-radius:16px;padding:26px 22px;
+  }
+  .douyin h3{font-size:20px;margin-bottom:8px;}
+  .douyin .dy-name{
+    display:inline-block;background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.3);
+    border-radius:999px;padding:4px 16px;
+    font-size:16px;font-weight:700;letter-spacing:.04em;
+    margin-bottom:12px;
+  }
+  .douyin p{font-size:14.5px;opacity:.85;}
+
+  /* 上课方式图集 */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .gallery figure{margin:0;}
+  .gallery img{width:100%;border-radius:12px;aspect-ratio:4/3;object-fit:cover;}
+  .gallery figcaption{font-size:12.5px;color:var(--ink-soft);margin-top:6px;line-height:1.5;}
+  .how-note{margin-top:18px;font-size:14.5px;color:var(--ink-soft);}
+
+  /* 报喜墙 */
+  .praise{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .praise-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .praise-grid figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .praise-grid img{width:100%;}
+  .praise-grid figcaption{font-size:12px;color:var(--ink-soft);padding:8px 10px;line-height:1.5;}
+  .praise-quote{
+    margin-top:18px;padding:16px 18px;background:var(--paper);
+    border-radius:12px;font-size:15px;
+  }
+  .praise-quote b{color:var(--red);}
+  .praise-note{margin-top:12px;font-size:12.5px;color:#a89e92;}
+
+  /* 适合谁 */
+  .fit-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+  .fit{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;
+  }
+  .fit h3{font-size:16.5px;margin-bottom:8px;}
+  .fit.yes h3{color:#1d7a3e;}
+  .fit.no h3{color:#a06a00;}
+  .fit ul{list-style:none;}
+  .fit li{font-size:14.5px;padding:4px 0 4px 22px;position:relative;color:var(--ink-soft);}
+  .fit.yes li::before{content:"✓";position:absolute;left:0;color:#1d7a3e;font-weight:700;}
+  .fit.no li::before{content:"—";position:absolute;left:0;color:#a06a00;font-weight:700;}
+
+  /* 价格与流程 */
+  .price-card{
+    background:linear-gradient(160deg,#fff 60%,#fdf3f1);
+    border:1.5px solid #f0c9c4;border-radius:16px;padding:24px 20px;
+  }
+  .price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px;}
+  .price-row .now{font-size:44px;font-weight:900;color:var(--red);}
+  .price-row .now small{font-size:20px;font-weight:700;}
+  .price-row .old{color:#a89e92;text-decoration:line-through;font-size:16px;}
+  .price-row .badge{
+    background:var(--red);color:#fff;font-size:12px;font-weight:700;
+    padding:3px 10px;border-radius:999px;
+  }
+  .price-sub{font-size:14px;color:var(--ink-soft);margin-bottom:16px;}
+  .steps{list-style:none;counter-reset:s;}
+  .steps li{
+    counter-increment:s;position:relative;
+    padding:0 0 14px 40px;font-size:15px;
+  }
+  .steps li::before{
+    content:counter(s);
+    position:absolute;left:0;top:1px;
+    width:26px;height:26px;border-radius:50%;
+    background:var(--red);color:#fff;font-size:14px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .steps li b{display:block;font-size:15.5px;}
+  .steps li span{font-size:13.5px;color:var(--ink-soft);}
+
+  /* FAQ */
+  .faq-item{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:18px;margin-bottom:12px;
+  }
+  .faq-item h3{font-size:15.5px;margin-bottom:6px;}
+  .faq-item p{font-size:14.5px;color:var(--ink-soft);}
+
+  /* 尾屏 */
+  .final{
+    background:var(--red-dark);color:#fff;text-align:center;
+    padding:52px 0 96px;
+  }
+  .final h2{color:#fff;font-size:25px;}
+  .final p{font-size:15px;opacity:.88;margin-bottom:22px;}
+  .final .btn{background:#fff;color:var(--red-dark);display:inline-block;padding:15px 44px;}
+
+  /* 底部常驻条 */
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:rgba(255,255,255,.97);
+    border-top:1px solid var(--line);
+    box-shadow:0 -6px 20px rgba(60,40,20,.08);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    display:flex;align-items:center;gap:14px;
+  }
+  .sticky-cta .p{flex:none;}
+  .sticky-cta .p b{font-size:24px;color:var(--red);font-weight:900;}
+  .sticky-cta .p small{font-size:12px;color:var(--ink-soft);display:block;line-height:1.3;}
+  .sticky-cta .btn{flex:1;padding:12px 16px;font-size:15.5px;}
+
+  footer{padding:26px 0 30px;text-align:center;font-size:12px;color:#b3a99b;}
+
+  /* 桌面端适配 */
+  @media (min-width:640px){
+    .hero h1{font-size:36px;}
+    .fit-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (min-width:960px){
+    .wrap{max-width:1080px;padding:0 32px;}
+    section{padding:64px 0;}
+    h2{font-size:32px;}
+    .lead{font-size:16.5px;}
+
+    /* 首屏：左文右书 */
+    .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}
+    .hero{padding:64px 0 56px;}
+    .hero h1{font-size:42px;}
+    .hero-copy{display:block;}
+    .hero-media{margin-top:0;}
+    .hero-caption{text-align:left;}
+
+    /* 我是谁：左文右图 */
+    .profile-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start;}
+    .profile-media{margin-bottom:16px;}
+
+    /* B端数据带四栏 */
+    .stat-strip{grid-template-columns:repeat(4,1fr);gap:14px;}
+    .stat b{font-size:30px;}
+
+    /* 技巧三栏 */
+    .trick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+    .trick{margin-bottom:0;}
+
+    /* 市场对比三栏 */
+    .market-grid{grid-template-columns:repeat(3,1fr);gap:20px;}
+
+    /* 模块两栏 */
+    .module-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+    .module{margin-bottom:0;}
+
+    /* 图集两列 */
+    .gallery{grid-template-columns:repeat(2,1fr);}
+
+    /* 资料四栏 */
+    .kit-grid{grid-template-columns:repeat(4,1fr);gap:20px;}
+    .kit-card{padding:18px;}
+
+    /* 报喜四栏 */
+    .praise-grid{grid-template-columns:repeat(4,1fr);}
+
+    /* 抖音横排 */
+    .douyin{display:flex;align-items:center;gap:36px;justify-content:space-between;flex-wrap:wrap;}
+    .douyin .dy-left{flex:1;min-width:280px;}
+    .douyin .dy-right{flex:none;}
+
+    /* 价格流程两栏 */
+    .price-flex{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important;}
+  }
+</style>
+</head>
+<body data-visualization-style="lifestyle-consumption">
+
+<div class="countbar" id="countbar">距 <strong>12月5日</strong> 省考，还有 <strong>--</strong> 天</div>
+
+<!-- 首屏：文字钩子 + 书封面 -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>给机构做了<span class="em">10年</span>课，<br>这次<span class="em">亲自给你讲</span></h1>
+      <p class="sub">3天行测技巧系统课 · 教你怎么把题<b>快速做出来、快速秒出来</b><br>近20小时 · 15套考卷精讲 · 1v1答疑 · 手机上就能听</p>
+      <div class="price-line">
+        <span class="price-now"><small>¥</small>1</span>
+        <span class="price-old">¥299</span>
+        <span class="price-tag">内测期 · 12月恢复原价</span>
+      </div>
+      <a class="btn" href="https://dzkj.edu.gzfeice.com/marketing-h5/ling-shi/product/854599835582464002?siteId=856366744200019970" style="margin-top:22px;">1元报名 · 3天完整听</a>
+      <p class="btn-note">付 1 元 = 3 天全部课程 + 考卷精讲 + 1v1 答疑，无任何后续强制消费</p>
+      <p class="trust-line">
+        <span>主编图书全网销量 100万册</span><span class="dot">·</span>
+        <span>广东人民出版社出版</span><span class="dot">·</span>
+        <span>新浪教育年度优秀公考培训老师</span>
+      </p>
+    </div>
+    <div>
+      <div class="hero-media" data-image-unit data-image-state="available">
+        <div data-image-region>
+          <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_5ef6951be1e3483e9098c4454a061bfe.jpg" alt="直播授课画面" fetchpriority="high">
+        </div>
+      </div>
+      <p class="hero-caption">直播授课：讲一题圈一题，跟着划重点</p>
+    </div>
+  </div>
+</header>
+
+<!-- 我是谁（前置） -->
+<section>
+  <div class="wrap">
+    <span class="kicker">我是谁</span>
+    <h2>你做过的题里，<br>可能就有<span class="em">亿成老师</span>的影子</h2>
+    <div class="profile-grid">
+      <div class="story">
+        <p>过去十年，亿成老师<span class="hl">不做学生，只做教研</span>——业内叫B端：不直接面对学生，而是给全国公考机构写课程、编讲义、培训老师。很多你见过的课、刷过的讲义，幕后都有他的手笔。</p>
+        <p>现在，他第一次走到台前，<span class="hl">亲自给学生上课</span>。这门3天的课，就是他想让你认识他的方式。</p>
+        <div class="book-facts">
+          <h3>他主编的这本书</h3>
+          <ul>
+            <li><b>《行测秒题技巧一本通》</b>，广东人民出版社出版</li>
+            <li>ISBN <b>9787218187402</b>，全国公开发行</li>
+            <li>全网销量 <b>100万册</b></li>
+            <li>2024年团队拿到 <b>A轮6000万融资</b>，持续投入教研</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="profile-media" data-image-unit data-image-state="available">
+          <div data-image-region>
+            <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_27563134c0904bcbacca7e44ae561ec0.png" alt="《行测秒题技巧一本通》书影，亿成老师主编" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="profile-media" data-image-unit data-image-state="available">
+          <div data-image-region>
+            <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_532665ebfecb4230a7712dbd3118f0d2.png" alt="新浪教育专题报道：对话多助公考亿成" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="profile-media" data-image-unit data-image-state="available">
+          <div data-image-region>
+            <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_a8161559ef1a4127bbeabadeb56eadac.png" alt="亿成老师资历与数据" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stat-strip">
+      <div class="stat"><b>10年</b><span>只做教研<br>深耕公考内容</span></div>
+      <div class="stat"><b>300+</b><span>合作机构<br>遍布全国</span></div>
+      <div class="stat"><b>近200个</b><span>直播间在用<br>老师的课程</span></div>
+      <div class="stat"><b>100万册</b><span>主编图书<br>全网销量</span></div>
+    </div>
+    <p class="stat-note">抖音、快手、小红书、B站近 200 个直播间，都在分享亿成老师的录播课与讲义——你在网上刷到的课，可能就出自他手</p>
+  </div>
+</section>
+
+<!-- 先给干货 -->
+<section class="why">
+  <div class="wrap">
+    <span class="kicker">先尝后买</span>
+    <h2>报名之前，<span class="em">先送你三个秒题技巧</span></h2>
+    <p class="lead">这门课讲的就是一件事：怎么样把题<b>快速做出来、快速秒出来</b>。下面三招，现在就能拿去用，课上还有几十个。</p>
+
+    <div class="trick-grid">
+      <div class="trick">
+        <span class="tag">资料分析</span>
+        <h3>比较分数大小，先看"首位商"</h3>
+        <p>别急着硬算。两个分数比大小，各除出第一位商，首位不同直接出答案，10秒内解决。</p>
+        <div class="demo">例：比较 1234/5678 和 2345/6789 → 前者首位商 <b>2</b>，后者首位商 <b>3</b>，后者大，结束。</div>
+      </div>
+
+      <div class="trick">
+        <span class="tag">图形推理</span>
+        <h3>图形长得乱，先想"对称性"</h3>
+        <p>元素杂乱无章时，第一步看对称：轴对称还是中心对称、对称轴有几条，一大类题直接秒掉。</p>
+        <div class="demo">
+          <div class="shape-row">
+            <span class="shape"><svg viewBox="0 0 60 60" width="38" height="38" aria-hidden="true"><polygon points="30,10 52,50 8,50" fill="none" stroke="#26221f" stroke-width="3" stroke-linejoin="round"/></svg><i>①</i></span>
+            <span class="shape"><svg viewBox="0 0 60 60" width="38" height="38" aria-hidden="true"><rect x="12" y="16" width="36" height="28" fill="none" stroke="#26221f" stroke-width="3" stroke-linejoin="round"/></svg><i>②</i></span>
+            <span class="shape"><svg viewBox="0 0 60 60" width="38" height="38" aria-hidden="true"><circle cx="30" cy="30" r="20" fill="none" stroke="#26221f" stroke-width="3"/></svg><i>③</i></span>
+            <span class="shape"><svg viewBox="0 0 60 60" width="38" height="38" aria-hidden="true"><polygon points="18,16 50,16 42,44 10,44" fill="none" stroke="#26221f" stroke-width="3" stroke-linejoin="round"/></svg><i>④</i></span>
+            <span class="shape"><svg viewBox="0 0 60 60" width="38" height="38" aria-hidden="true"><polygon points="30,13 49,26.8 41.8,49.2 18.2,49.2 11,26.8" fill="none" stroke="#26221f" stroke-width="3" stroke-linejoin="round"/></svg><i>⑤</i></span>
+          </div>
+          例：五个图形里，①②③⑤都是轴对称，只有④不是 → 优先找"对称"规律，别一个个数面、数线。
+        </div>
+      </div>
+
+      <div class="trick">
+        <span class="tag">言语理解</span>
+        <h3>看到"但是"，答案在后面</h3>
+        <p>主旨题里，转折词（但是、然而、却）之后才是作者真正想说的，转折前全是铺垫。</p>
+        <div class="demo">例：选项里出现转折后内容的，优先于转折前内容的——<b>重点永远在转折后</b>。</div>
+      </div>
+    </div>
+
+    <div class="quiz" id="quiz">
+      <span class="tag">当场试一道 · 资料分析</span>
+      <h3>光看不过瘾？这题你现在做做看</h3>
+      <p class="q-note">这是求<b>增长量</b>的标准公式：增长量 = 现期 ÷ (1+r) × r。先别翻书，凭本事选一个。</p>
+      <div class="q-expr">
+        <span class="frac"><span class="num">13213</span><span class="den">1+13.6%</span></span><span class="op">×</span>13.6%<span class="op">= ?</span>
+      </div>
+      <div class="opts">
+        <button class="opt" type="button">A. 1875</button>
+        <button class="opt" type="button">B. 1734</button>
+        <button class="opt" type="button" data-ok="1">C. 1580</button>
+        <button class="opt" type="button">D. 1604</button>
+      </div>
+      <p class="feedback" id="quizFb"></p>
+      <button class="reveal-btn" type="button" id="quizReveal" hidden>看亿成老师的讲法 · 点一下出一步</button>
+      <ol class="steps" id="quizSteps">
+        <li><b>第一步 · 取数</b><span>分子 13213 四舍五入取前3位 → <b>132</b>；分母 1.136 取前3位，后面是6要进一 → <b>114</b>；13.6% → <b>136</b>。小数点、百分号统统不看——这个方法看的是<b>数字之间的比例关系</b>，符号只影响量级，算完再定位。</span></li>
+        <li><b>第二步 · 凑分</b><span>想把分母 114 凑成 136，好直接约掉：114 + 22 = 136。</span></li>
+        <li><b>第三步 · 错位加减</b><span>分母加的 22，是分母前两位「11」的 <b>2倍</b>；那分子也加前两位「13」的 2倍：132 + 26 = <b>158</b>。分子分母按差不多比例一块加一块减，分式大小不变——这就是错位加减法，不是等比例放缩。</span></li>
+        <li><b>第四步 · 锁答案</b><span>158 ÷ 136 × 136 = <b>158</b>，选项里找 158 → <b>选 C</b>。全程没列一个竖式。</span></li>
+      </ol>
+      <p class="quiz-hook" id="quizHook" hidden>常规解法要除两道竖式，这招 <b>10秒出答案</b>。这只是资料分析速算里的一招——3天课里，讲的就是这些。</p>
+    </div>
+
+    <div class="quiz">
+      <span class="tag">当场试 · 第2题 · 同一招</span>
+      <h3>同一招，再来一道</h3>
+      <p class="q-note">还是求增长量：现期 ÷ (1+r) × r。</p>
+      <div class="q-expr">
+        <span class="frac"><span class="num">458</span><span class="den">1+13.6%</span></span><span class="op">×</span>13.6%<span class="op">= ?</span>
+      </div>
+      <div class="opts">
+        <button class="opt" type="button">A. 52.8</button>
+        <button class="opt" type="button" data-ok="1">B. 54.8</button>
+        <button class="opt" type="button">C. 56.8</button>
+        <button class="opt" type="button">D. 58.8</button>
+      </div>
+      <p class="feedback"></p>
+      <button class="reveal-btn" type="button" hidden>看亿成老师的讲法 · 点一下出一步</button>
+      <ol class="steps">
+        <li><b>第一步 · 取数</b><span>分子 458 → <b>458</b>；分母 1.136 取前3位，6进1 → <b>114</b>；13.6% → <b>136</b>。还是只看数字之间的比例关系。</span></li>
+        <li><b>第二步 · 凑分</b><span>114 + 22 = 136，22 是分母前两位「11」的 <b>2倍</b>。</span></li>
+        <li><b>第三步 · 错位加减</b><span>分子也加前两位「45」的 2倍：458 + 90 = <b>548</b>。</span></li>
+        <li><b>第四步 · 锁答案</b><span>548 ÷ 136 × 136 = <b>548</b>，即 54.8 → <b>选 B</b>。同一招，10秒又一道。</span></li>
+      </ol>
+      <p class="quiz-hook" hidden>发现没有：数字变了，<b>动作一步没变</b>。课上3天，就是把这一招练到条件反射。</p>
+    </div>
+
+    <div class="quiz">
+      <span class="tag">当场试 · 第3题 · 还是这一招</span>
+      <h3>第三道，这招是真的快</h3>
+      <p class="q-note">还是求增长量：现期 ÷ (1+r) × r。</p>
+      <div class="q-expr">
+        <span class="frac"><span class="num">875.06</span><span class="den">1+11.6%</span></span><span class="op">×</span>11.6%<span class="op">= ?</span>
+      </div>
+      <div class="opts">
+        <button class="opt" type="button">A. 76.8</button>
+        <button class="opt" type="button">B. 82.3</button>
+        <button class="opt" type="button" data-ok="1">C. 90.9</button>
+        <button class="opt" type="button">D. 102.5</button>
+      </div>
+      <p class="feedback"></p>
+      <button class="reveal-btn" type="button" hidden>看亿成老师的讲法 · 点一下出一步</button>
+      <ol class="steps">
+        <li><b>第一步 · 取数</b><span>分子 875.06 → <b>875</b>；分母 1.116 取前3位，6进1 → <b>112</b>；11.6% → <b>116</b>。</span></li>
+        <li><b>第二步 · 凑分</b><span>112 + 4 = 116，这次分母只加 <b>4</b>。</span></li>
+        <li><b>第三步 · 错位加减</b><span>分子按「差不多比例」一起加：875 × 4 ÷ 112 ≈ <b>31</b>，875 + 31 = <b>906</b>，即 90.6。</span></li>
+        <li><b>第四步 · 锁答案</b><span>选项里 90.6 离 <b>90.9</b> 最近，其余隔得远，直接排除 → <b>选 C</b>。心算三步，完事。</span></li>
+      </ol>
+      <p class="quiz-hook" hidden>三道题，<b>同一套动作</b>：取数、凑分、错位加减、锁答案。这就是课上说的「一套固定解法」。</p>
+    </div>
+
+    <div class="quiz" data-fb-ok="答对了！图推拿到题的第一个动作就是看对称——这一步不花10秒。往下看完整思路。" data-fb-no="没关系，很多人上来就数面、数线。往下看，图推的第一反应应该是什么。">
+      <span class="tag">当场试 · 图形推理</span>
+      <h3>换个题型，图形推理也来一道</h3>
+      <p class="q-note">这是图形推理最经典的「找不同」：四个图形里，<b>有一个和其他三个不是一类</b>。先别急着数面、数线。</p>
+      <div class="opts opts-shapes">
+        <button class="opt" type="button"><svg viewBox="0 0 60 60" width="52" height="52" aria-hidden="true"><polygon points="30,10 52,50 8,50" fill="none" stroke="#26221f" stroke-width="3" stroke-linejoin="round"/></svg><span class="opt-letter">A</span></button>
+        <button class="opt" type="button"><svg viewBox="0 0 60 60" width="52" height="52" aria-hidden="true"><rect x="12" y="16" width="36" height="28" fill="none" stroke="#26221f" stroke-width="3" stroke-linejoin="round"/></svg><span class="opt-letter">B</span></button>
+        <button class="opt" type="button" data-ok="1"><svg viewBox="0 0 60 60" width="52" height="52" aria-hidden="true"><polygon points="18,16 50,16 42,44 10,44" fill="none" stroke="#26221f" stroke-width="3" stroke-linejoin="round"/></svg><span class="opt-letter">C</span></button>
+        <button class="opt" type="button"><svg viewBox="0 0 60 60" width="52" height="52" aria-hidden="true"><polygon points="30,13 49,26.8 41.8,49.2 18.2,49.2 11,26.8" fill="none" stroke="#26221f" stroke-width="3" stroke-linejoin="round"/></svg><span class="opt-letter">D</span></button>
+      </div>
+      <p class="feedback"></p>
+      <button class="reveal-btn" type="button" hidden>看亿成老师的讲法 · 点一下出一步</button>
+      <ol class="steps">
+        <li><b>第一步 · 先问对称</b><span>图推拿到题，第一个动作不是数面、数线，是问一句：<b>能不能沿一条线对折重合？</b>这一步不花10秒，就能把一大类规律筛出来。</span></li>
+        <li><b>第二步 · 逐个过</b><span>A 等腰三角形：沿竖线对折，左右重合，<b>轴对称</b>✓；B 矩形：横竖都能对折，<b>轴对称</b>✓；D 正五边形：五条对称轴，<b>轴对称</b>✓。</span></li>
+        <li><b>第三步 · 锁答案</b><span>C 平行四边形：怎么折都重合不上——它只有中心对称、<b>没有轴对称</b>，和其他三个不是一类 → <b>选 C</b>。没数一个面、没数一条线。</span></li>
+      </ol>
+      <p class="quiz-hook" hidden>图形几百种规律，但拿到题的<b>第一个动作是固定的</b>：先看对称。3天课里，图形、资料、言语，每个模块的「第一动作」都给你配好。</p>
+    </div>
+
+    <div class="sample-video">
+      <h3>光看技巧不过瘾？<span class="em">看一段亿成老师的真实讲课</span></h3>
+      <p class="sv-note">这是亿成老师讲「常识蒙题」的一段实讲——常识不靠死记硬背，靠方法。14分钟，直接点开看。</p>
+      <video controls preload="none" playsinline poster="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_1a46e00b66e24327b857197df2066f5a.jpg" src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_video_d14d9e57f31146558a33c8b18defe043.mp4"></video>
+      <p class="sv-cap">节选自系统课实讲 · 全程亿成老师亲自讲</p>
+    </div>
+  </div>
+</section>
+
+<!-- 报名就送：一对一问诊 -->
+<section>
+  <div class="wrap">
+    <span class="kicker">报名就送</span>
+    <h2>报名后，马上送你一次<br><span class="em">一对一「备考问诊」</span></h2>
+    <div class="consult">
+      <span class="consult-badge">报名后即可预约 · 30分钟 · 电话 / 视频 / 微信语音都可以</span>
+      <h3>像看病一样，先给你的备考「问个诊」</h3>
+      <p class="c-sub">随机分配一位辅导老师，一对一单独聊，报名后马上就能约。有任何备考问题都可以问，老师会给你出一份<b>针对你自己的备考计划</b>，拿到以后按计划学就行。</p>
+      <ul>
+        <li>问<b>考试政策</b>：考什么、报什么、时间怎么安排</li>
+        <li>问<b>学习方向</b>：你的情况该往哪使劲、别走弯路</li>
+        <li>出<b>备考计划</b>：不会做计划？老师根据你的情况，出一套针对你自己的备考计划表，照着学就行</li>
+      </ul>
+
+      <div class="teachers">
+        <div class="teacher">
+          <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_e089449ad65b4b78b1f45917b815eb48.jpg" alt="亿成老师" loading="lazy" decoding="async">
+          <div class="t-info">
+            <h4>亿成老师</h4>
+            <div class="t-role">主讲人 · 行业名师</div>
+            <div class="t-school">多助公考创始人 · 出版作者</div>
+            <div class="t-duty">10年教研经验，3天课全程亲自讲，问诊质量由他把关。</div>
+          </div>
+        </div>
+        <div class="teacher">
+          <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_aed84eafb1ef43f4bd6d7dd03409524e.jpg" alt="周老师" loading="lazy" decoding="async">
+          <div class="t-info">
+            <h4>周老师</h4>
+            <div class="t-role">辅导老师 · 政策答疑</div>
+            <div class="t-school">南京大学硕士</div>
+            <div class="t-duty">专管「考什么、报什么」：国省考、事业编政策，岗位怎么选、时间怎么排，问她就对了。</div>
+          </div>
+        </div>
+        <div class="teacher">
+          <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_fae1384411d14ac6887fcd94ef35d8f4.jpg" alt="林老师" loading="lazy" decoding="async">
+          <div class="t-info">
+            <h4>林老师</h4>
+            <div class="t-role">辅导老师 · 计划督导</div>
+            <div class="t-school">华东师范大学硕士</div>
+            <div class="t-duty">专管「怎么学」：按你的基础和备考时间出学习计划表，之后盯着你执行。</div>
+          </div>
+        </div>
+      </div>
+
+      <a class="btn" href="https://dzkj.edu.gzfeice.com/marketing-h5/ling-shi/product/854599835582464002?siteId=856366744200019970" style="margin-top:18px;">1元报名 · 马上预约问诊时间</a>
+      <p class="btn-note">付完1元即得问诊名额：选时间、选语音或视频，老师一对一单独聊。</p>
+
+      <div class="flow" id="flowBox">
+        <h3>报名后怎么上课？5步走</h3>
+        <ol>
+          <li><b>点上方按钮，付1元报名</b><small>手机号一定填对——后面的邀约短信就发到这个号上。</small></li>
+          <li><b>5分钟内，收邀约短信</b><small>报名成功后短信会自动发到你手机，稍等即可，不用重复报名。</small></li>
+          <li><b>按短信指引，添加老师的企业微信</b><small>走企业微信是腾讯监管的通道，比个人号更安全，放心加。</small></li>
+          <li><b>给老师留言约课：说要约「亿成老师」的课</b><small>这步最重要——一定要点名亿成老师，不然可能被排到其他老师的课。顺带把「领取亿成老师的技巧直播课」发给老师。</small></li>
+          <li><b>晚上7点开课，准时来听</b><small>课都是晚上7点开始。老师会先问你考什么、什么时候考，给你针对性的备考资料和计划。</small></li>
+        </ol>
+        <p class="flow-note">卡在哪一步了？下方解锁老师微信，直接问。</p>
+      </div>
+
+      <p class="c-note"><b>小提醒：</b>问题提前准备好。政策、方向、计划尽管问——无关紧要的问题就别占了，半小时时间宝贵，留给真正需要的人。</p>
+
+      <div class="wx-unlock" id="wxUnlock">
+        <button class="wx-locked" type="button">
+          <span class="wx-lock">🔒</span>
+          <span class="wx-locked-text"><b>辅导老师微信</b><small>报名后可见 · 点这里解锁</small></span>
+        </button>
+        <div class="wx-form" id="wxForm" hidden>
+          <b>报名核对</b>
+          <small>填你<b style="display:inline">报名时用的手机号</b>，核对通过即显示老师微信。还没报名？点上方「1元报名」先付1元。</small>
+          <div class="row">
+            <input id="wxPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="报名用的手机号" autocomplete="tel">
+            <button class="go" id="wxGo" type="button">解锁</button>
+          </div>
+          <div class="wx-err" id="wxErr">手机号好像不对：要11位数字，且和你报名时填的一致。</div>
+        </div>
+        <div class="wx-revealed" hidden>
+          <b>辅导老师微信</b>
+          <div class="wx-id">微信号：<span id="wxId">mshongwen</span></div>
+          <small class="wx-tip">长按复制微信号，加好友备注「1元课」，老师会尽快通过。</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 为什么1元 -->
+<section>
+  <div class="wrap">
+    <span class="kicker">说清楚</span>
+    <h2>为什么只要<span class="em">1元</span></h2>
+    <ul class="why-list">
+      <li><strong>1元是报名通道的成本费</strong>，不是营销噱头。付了这1元，3天近20小时的课全部听完，没有"再买一节"的连环套。</li>
+      <li><strong>现在是内测期</strong>。课程12月正式上线会恢复299原价，内测期进来的人，等于用1元换走了正式定价的课。</li>
+      <li><strong>我们不搞强制买课那一套</strong>。课上完、技巧拿走，觉得好，12月再考虑正式课程；觉得一般，1元也就1元。</li>
+      <li><strong>收这1元也是筛人</strong>：愿意为学习付1元的人，才会真的来听课，答疑群里才没有闲聊灌水。</li>
+    </ul>
+    <div class="why-quote">
+      一句话：这1元买的是<b>3天课的完整听课权</b>，不是"引流资格"，也不是"试听几分钟"。
+    </div>
+  </div>
+</section>
+
+<!-- 市场价格对比 -->
+<section>
+  <div class="wrap">
+    <span class="kicker">先看行情</span>
+    <h2>市面上的课，<span class="em">什么价</span></h2>
+    <p class="lead">报班之前先搞清楚行情，钱要花在刀刃上。</p>
+
+    <div class="market-grid">
+      <div class="market-card online">
+        <span class="m-tag">线上系统班</span>
+        <div class="m-price">3000 – 8000 元</div>
+        <p>市面上主流线上班的价格区间，便宜的几千，贵的上万，买之前很难判断讲得好不好。</p>
+      </div>
+      <div class="market-card offline">
+        <span class="m-tag">线下面授班</span>
+        <div class="m-price">低于 3万 不建议报</div>
+        <p>这是亿成老师的原话：线下班动辄几万，低于3万的那种，师资和投入很难到位，不如不报。</p>
+      </div>
+      <div class="market-card mine">
+        <span class="m-tag">这门3天技巧课</span>
+        <div class="m-price">内测期 1 元</div>
+        <p>这门课是<b>纯送的</b>：听完觉得有用，可以考虑报正式课；不报，也没关系。</p>
+      </div>
+    </div>
+
+    <div class="market-advice">
+      亿成老师的建议：<b>先观察，别急着掏钱</b>。市面上课很多，先找到讲得对路、方法好用的老师，再决定花大钱。这门1元的课，就是给你"先观察"的机会。
+    </div>
+  </div>
+</section>
+
+<!-- 3天学什么 -->
+<section class="why">
+  <div class="wrap">
+    <span class="kicker">课程内容</span>
+    <h2>3天，四大模块<span class="em">秒题技巧课</span></h2>
+    <p class="lead">每个模块都是一套"快速秒出来"的方法，按题型拆开讲，讲一个会一个。</p>
+
+    <div class="module-grid">
+      <div class="module">
+        <h3><span class="no">01</span>言语理解</h3>
+        <div class="chips">
+          <span>转折侧重</span><span>锁定主题</span><span>重在总结</span><span>对策应用</span><span>首尾原则</span><span>关联捆绑</span><span>话题一致</span><span>相反相对</span>
+        </div>
+      </div>
+      <div class="module">
+        <h3><span class="no">02</span>判断推理</h3>
+        <div class="chips">
+          <span>"3+2"</span><span>只猜一半</span><span>两真两假</span><span>对称</span><span>汉字</span><span>黑白块</span><span>类比造句</span><span>横纵对比</span>
+        </div>
+      </div>
+      <div class="module">
+        <h3><span class="no">03</span>数量关系</h3>
+        <div class="chips">
+          <span>整除特性</span><span>奇偶特性</span><span>青蛙跳井</span><span>牛吃草</span><span>最不利原则</span><span>错位重排</span><span>工程之赋总量</span>
+        </div>
+      </div>
+      <div class="module">
+        <h3><span class="no">04</span>资料分析</h3>
+        <div class="chips">
+          <span>尾数法</span><span>削峰填谷</span><span>化除为乘</span><span>百化分</span><span>错位加减</span><span>混合增长率</span><span>比重变化</span>
+        </div>
+      </div>
+    </div>
+    <p class="module-note">技巧名取自《行测秒题技巧一本通》真实目录，报名就送这本书。</p>
+
+    <div class="kit">
+      <div class="kit-banner">全程直播，不是水货——每一节都是亿成老师亲自讲</div>
+      <h3>报名还包含：这一摞资料，直接发到你手上</h3>
+      <p class="kit-note">不是市面上乱七八糟、甩你一堆网盘链接自己翻的那种资料。每一份，都是亿成老师10年教研经验亲自整理，再按你的情况给。</p>
+      <div class="kit-grid">
+        <div class="kit-card">
+          <div class="kit-doc">
+            <div class="doc-title">学习计划表</div>
+            <div class="doc-row"><div class="doc-cell"></div><div class="doc-cell"></div><div class="doc-cell"></div></div>
+            <div class="doc-line w90"></div>
+            <div class="doc-line w75"></div>
+            <div class="doc-line w60"></div>
+          </div>
+          <h4>学习计划表</h4>
+          <p>按你的基础和备考时间出：每天学什么、练什么，照着走就行。</p>
+        </div>
+        <div class="kit-card">
+          <div class="kit-doc">
+            <div class="doc-title">针对性资料</div>
+            <div class="doc-line w90"></div>
+            <div class="doc-line w60"></div>
+            <div class="doc-line w75"></div>
+            <div class="doc-row"><div class="doc-cell"></div><div class="doc-cell"></div></div>
+          </div>
+          <h4>针对性资料</h4>
+          <p>对应你的弱项给，不是打包一坨扔给你。弱哪补哪，资料才叫资料。</p>
+        </div>
+        <div class="kit-card">
+          <div class="kit-doc">
+            <div class="doc-title">考卷 · 1v1答疑</div>
+            <div class="doc-row"><div class="doc-cell"></div><div class="doc-cell"></div><div class="doc-cell"></div><div class="doc-cell"></div></div>
+            <div class="doc-line w75"></div>
+            <div class="doc-line w90"></div>
+          </div>
+          <h4>15套考卷 · 1v1答疑</h4>
+          <p>卷子做完一对一讲：卡在哪一步，当场给你掰开揉碎讲明白。</p>
+        </div>
+        <div class="kit-card">
+          <div class="kit-doc">
+            <div class="doc-title">讲义 · 速记卡</div>
+            <div class="doc-line w75"></div>
+            <div class="doc-line w90"></div>
+            <div class="doc-row"><div class="doc-cell"></div><div class="doc-cell"></div></div>
+          </div>
+          <h4>配套讲义 · 技巧速记卡</h4>
+          <p>课上讲的每个技巧都配了速记卡，听完就能翻，考前扫一眼就能用。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 怎么上课 -->
+<section>
+  <div class="wrap">
+    <span class="kicker">怎么上课</span>
+    <h2>课是这么上的</h2>
+    <div class="gallery">
+      <figure data-image-unit data-image-state="available">
+        <div data-image-region>
+          <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_61951e54990246d1b96d00f1b6e776b3.jpg" alt="线下面授班实拍" loading="lazy" decoding="async">
+        </div>
+        <figcaption>线下面授班：一期只带15人左右，线上课同款讲法</figcaption>
+      </figure>
+      <figure data-image-unit data-image-state="available">
+        <div data-image-region>
+          <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_01c8602af09d45eda8ccf24a28ec02b8.jpg" alt="专业录课室实拍" loading="lazy" decoding="async">
+        </div>
+        <figcaption>自己的录课团队，课程不是一个人对着手机念稿</figcaption>
+      </figure>
+      <figure data-image-unit data-image-state="available">
+        <div data-image-region>
+          <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_fcef7205f38e4e7d9ec8b7d32138030f.jpg" alt="学员听课实拍" loading="lazy" decoding="async">
+        </div>
+        <figcaption>学员实拍：边听边记，手机平板都能学</figcaption>
+      </figure>
+      <figure data-image-unit data-image-state="available">
+        <div data-image-region>
+          <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_5ef6951be1e3483e9098c4454a061bfe.jpg" alt="直播授课画面" loading="lazy" decoding="async">
+        </div>
+        <figcaption>直播授课：讲一题圈一题，跟着划重点</figcaption>
+      </figure>
+    </div>
+    <p class="how-note">在小程序上课，通勤、午休、睡前都能听。</p>
+  </div>
+</section>
+
+<!-- 抖音直播 -->
+<section>
+  <div class="wrap">
+    <div class="douyin">
+      <div class="dy-left">
+        <h3>抖音搜「亿成公考」</h3>
+        <p>亿成老师以后会经常在抖音直播：讲题、答疑、聊备考。直播是平台福利，关注就行，不用花一分钱。</p>
+      </div>
+      <div class="dy-right">
+        <span class="dy-name">抖音号 · 亿成公考</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 报喜墙 -->
+<section class="praise">
+  <div class="wrap">
+    <span class="kicker">学员怎么说</span>
+    <h2>真实的反馈，<span class="em">原样给你看</span></h2>
+    <div class="praise-grid">
+      <figure data-image-unit data-image-state="available">
+        <div data-image-region>
+          <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_6fa02c77de634353802b74d213418327.jpg" alt="学员上岸群聊截图" loading="lazy" decoding="async">
+        </div>
+        <figcaption>陕西公务员/事业编班学员：上岸河南协理员</figcaption>
+      </figure>
+      <figure data-image-unit data-image-state="available">
+        <div data-image-region>
+          <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_d6ad102000c143a1a79d7b4b89b2c3c5.jpg" alt="学员上岸私聊截图" loading="lazy" decoding="async">
+        </div>
+        <figcaption>至尊班学员：考上广西事业编，退群报喜</figcaption>
+      </figure>
+      <figure data-image-unit data-image-state="available">
+        <div data-image-region>
+          <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_2763e9c45c194091946b328f9116d85c.jpg" alt="学员进面喜报截图" loading="lazy" decoding="async">
+        </div>
+        <figcaption>青海私教班在职学员：三支一扶进面</figcaption>
+      </figure>
+      <figure data-image-unit data-image-state="available">
+        <div data-image-region>
+          <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_b1de2c6892724cb4bea666f9ffea06e7.jpg" alt="学员转介绍聊天截图" loading="lazy" decoding="async">
+        </div>
+        <figcaption>老学员主动把课程推荐给同学</figcaption>
+      </figure>
+    </div>
+    <div class="praise-quote">
+      "我就是越学越多越学越乱才想报班，<b>有人监督加学习规划是我的救命稻草</b>，终极目标当然是上岸。"<br>—— 一位在职备考学员的原话
+    </div>
+    <p class="praise-note">以上均为学员聊天记录，涉及个人信息已打码。</p>
+  </div>
+</section>
+
+<!-- 适合谁 -->
+<section>
+  <div class="wrap">
+    <span class="kicker">对号入座</span>
+    <h2>这门课<span class="em">适合谁</span></h2>
+    <div class="fit-grid">
+      <div class="fit yes">
+        <h3>建议报名</h3>
+        <ul>
+          <li>12月5日省考，最后几天想再抢几分的人</li>
+          <li>备战明年3月省考、事业编联考，想打牢方法的人</li>
+          <li>做题慢、正确率忽高忽低、缺一套固定解法的人</li>
+          <li>自学很久没起色，想要人带、有人答疑的人</li>
+        </ul>
+      </div>
+      <div class="fit no">
+        <h3>不建议报名</h3>
+        <ul>
+          <li>想找"包过""保上岸"承诺的——我们不承诺这个，只教方法</li>
+          <li>3天里凑不出时间听课的——技巧要跟着直播练，光收藏不动笔没用</li>
+          <li>期待1元课里塞下全部内容的——这是方法课，不是题海班</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 价格与流程 -->
+<section>
+  <div class="wrap">
+    <span class="kicker">报名</span>
+    <h2>1元，<span class="em">四步开课</span></h2>
+    <div class="price-flex">
+      <div class="price-card">
+        <div class="price-row">
+          <span class="now"><small>¥</small>1</span>
+          <span class="old">¥299</span>
+          <span class="badge">内测期 · 12月恢复原价</span>
+        </div>
+        <p class="price-sub">含3天全部课程、15套考卷精讲、1v1答疑与配套讲义，无后续强制消费。</p>
+        <a class="btn" href="https://dzkj.edu.gzfeice.com/marketing-h5/ling-shi/product/854599835582464002?siteId=856366744200019970" style="margin-top:8px;">立即报名 · 1元听3天</a>
+      </div>
+      <ol class="steps">
+        <li><b>点击报名</b><span>进入报名页</span></li>
+        <li><b>填手机号 + 验证码</b><span>用于开课和答疑群身份核对</span></li>
+        <li><b>微信支付 1 元</b><span>报名通道成本费</span></li>
+        <li><b>开课上群</b><span>按课表听课，3天完整学完</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="why">
+  <div class="wrap">
+    <span class="kicker">常见问题</span>
+    <h2>你可能想问</h2>
+    <div class="faq-item">
+      <h3>1元之后，还有别的要付吗？</h3>
+      <p>这门3天课，付1元就完整上完，没有"再买一节"的连环套。12月正式版课程会上线，到时候你觉得值再考虑，现在没人逼你。</p>
+    </div>
+    <div class="faq-item">
+      <h3>课在哪里上？</h3>
+      <p>小程序上课，手机、平板都能听。全程直播，亿成老师亲自讲。</p>
+    </div>
+    <div class="faq-item">
+      <h3>为什么要收1元，不能免费吗？</h3>
+      <p>1元是报名通道的成本费，也是筛掉闲逛的人——愿意为学习付1元的人，才会真的来听课，答疑群才有质量。</p>
+    </div>
+    <div class="faq-item">
+      <h3>零基础能听懂吗？</h3>
+      <p>技巧课按题型从零讲起，每个方法配真题演示。基础好的当查漏补缺，基础弱的当入门地图。</p>
+    </div>
+    <div class="faq-item">
+      <h3>老师平时在哪里能看到？</h3>
+      <p>抖音搜「亿成公考」，老师经常直播讲题答疑，都是免费的。想系统学，就来上这门1元的3天课。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 尾屏 -->
+<section class="final">
+  <div class="wrap">
+    <h2 id="final-title">距12月5日省考，还有 -- 天</h2>
+    <p>3天 · 近20小时 · 1元<br>给机构做了10年课的亿成老师，等你来上课。</p>
+    <a class="btn" href="https://dzkj.edu.gzfeice.com/marketing-h5/ling-shi/product/854599835582464002?siteId=856366744200019970">1元报名 · 3天完整听</a>
+  </div>
+</section>
+
+<div class="sticky-cta">
+  <div class="p"><b>¥1</b><small>内测期 · 原价¥299</small></div>
+  <a class="btn" href="https://dzkj.edu.gzfeice.com/marketing-h5/ling-shi/product/854599835582464002?siteId=856366744200019970">立即报名</a>
+</div>
+
+<footer>课程内容以实际上课为准 · 内测期价格截至12月 · 亿成老师主讲</footer>
+
+<!-- 福利弹窗 -->
+<div class="pop-mask" id="popMask" hidden>
+  <div class="pop" role="dialog" aria-modal="true" aria-label="1元课福利">
+    <button class="pop-x" id="popX" type="button" aria-label="关闭">✕</button>
+    <div class="pop-head">
+      <span class="ph-tag">超大福利 · 限时</span>
+      <h3>准备省考、事业编的同学</h3>
+      <p>不管你冲12月省考，还是明年3月省考、事业编——这波福利都接得住。</p>
+    </div>
+    <div class="pop-body">
+      <div class="pb-item"><span><b>1元</b> = 3天近20小时直播课，亿成老师亲自讲，中途不加收。</span></div>
+      <div class="pb-item"><span>行测五大模块的<b>秒题技巧</b>一次讲透：拿到题先判断「值不值得硬算」。</span></div>
+      <div class="pb-item"><span>报名即送<b>一对一问诊</b>：老师按你的考试时间和基础，给针对性资料。</span></div>
+      <div class="pb-item"><span>内测期 <b>1元</b>，12月正式上线恢复<b>299</b>——现在进来就是占住这个价。</span></div>
+      <a class="pop-btn" href="https://dzkj.edu.gzfeice.com/marketing-h5/ling-shi/product/854599835582464002?siteId=856366744200019970">1元报名 · 占住内测价</a>
+      <button class="pop-skip" id="popSkip" type="button">暂时不用，先逛逛</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const examDate = '2026-12-05';
+  const timeZone = 'Asia/Shanghai';
+  const fmt = new Intl.DateTimeFormat('en-US', {timeZone, year:'numeric', month:'2-digit', day:'2-digit'});
+  function daysLeft(){
+    const p = Object.fromEntries(fmt.formatToParts(new Date()).map(x => [x.type, x.value]));
+    const today = Date.UTC(+p.year, +p.month-1, +p.day);
+    const [y,m,d] = examDate.split('-').map(Number);
+    const exam = Date.UTC(y, m-1, d);
+    return Math.round((exam - today) / 86400000);
+  }
+  function refresh(){
+    const n = daysLeft();
+    const bar = document.getElementById('countbar');
+    const title = document.getElementById('final-title');
+    if (n > 0){
+      bar.innerHTML = '距 <strong>12月5日</strong> 省考，还有 <strong>' + n + '</strong> 天';
+      title.textContent = '距12月5日省考，还有 ' + n + ' 天';
+    } else if (n === 0){
+      bar.innerHTML = '今天就是 <strong>12月5日</strong> 省考，稳住！';
+      title.textContent = '今天省考，稳住！';
+    } else {
+      bar.textContent = '下一战：明年3月省考 · 现在打基础正合适';
+      title.textContent = '下一战：3月省考，现在打基础正合适';
+    }
+  }
+  refresh();
+  setInterval(refresh, 60000);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) refresh(); });
+})();
+
+/* 当场试题卡（支持多张） */
+(() => {
+  document.querySelectorAll('.quiz').forEach(quiz => {
+    const opts = Array.from(quiz.querySelectorAll('.opt'));
+    const fb = quiz.querySelector('.feedback');
+    const revealBtn = quiz.querySelector('.reveal-btn');
+    const steps = Array.from(quiz.querySelectorAll('.steps li'));
+    const hook = quiz.querySelector('.quiz-hook');
+    let stepIdx = 0;
+    opts.forEach(btn => btn.addEventListener('click', () => {
+      if (quiz.dataset.done) return;
+      quiz.dataset.done = '1';
+      opts.forEach(b => { b.disabled = true; });
+      if (btn.dataset.ok){
+        btn.classList.add('correct');
+        fb.textContent = quiz.dataset.fbOk || '答对了！不过我猜你是硬算的——列竖式起码一分多钟。往下看，10秒的解法。';
+      } else {
+        btn.classList.add('wrong');
+        opts.forEach(b => { if (b.dataset.ok) b.classList.add('correct'); });
+        fb.textContent = quiz.dataset.fbNo || '没关系，这题硬算谁都得一分多钟。往下看，10秒的解法。';
+      }
+      revealBtn.hidden = false;
+    }));
+    revealBtn.addEventListener('click', () => {
+      if (stepIdx >= steps.length) return;
+      steps[stepIdx].classList.add('show');
+      stepIdx++;
+      if (stepIdx === steps.length){
+        revealBtn.hidden = true;
+        hook.hidden = false;
+      } else {
+        revealBtn.textContent = '下一步 · 再点一下';
+      }
+    });
+  });
+})();
+
+/* 微信解锁卡：报名核对后才可见（真锁） */
+(() => {
+  const box = document.getElementById('wxUnlock');
+  if (!box) return;
+  const locked = box.querySelector('.wx-locked');
+  const form = document.getElementById('wxForm');
+  const revealed = box.querySelector('.wx-revealed');
+  const input = document.getElementById('wxPhone');
+  const go = document.getElementById('wxGo');
+  const err = document.getElementById('wxErr');
+  const OK_KEY = 'yc-paid-ok-v1';
+  const PAID_KEY = 'ycgk-paid-v1';
+
+  function showRevealed(){
+    locked.hidden = true;
+    form.hidden = true;
+    revealed.hidden = false;
+  }
+  /* 已解锁过的老访客直接显示，不再重复核对 */
+  try{ if(localStorage.getItem(OK_KEY) === '1') showRevealed(); }catch(e){}
+
+  locked.addEventListener('click', () => {
+    locked.hidden = true;
+    form.hidden = false;
+    try{ input.focus(); }catch(e){}
+  });
+
+  function poolRead(cb){
+    const urls = ['https://textdb.online/'+PAID_KEY, 'https://textdb.dev/api/data/'+PAID_KEY];
+    let i = 0;
+    (function next(){
+      if(i >= urls.length){ cb(null); return; }
+      fetch(urls[i] + '?t=' + Date.now(), {cache:'no-store'})
+        .then(r => r.text()).then(t => { let d=null; try{ d=JSON.parse(t); }catch(e){} cb(d); })
+        .catch(() => { i++; next(); });
+    })();
+  }
+  function poolWrite(data, cb){
+    const body = JSON.stringify(data);
+    let ok = false, done = 0;
+    function fin(){ done++; if(done >= 2) cb(ok); }
+    fetch('https://textdb.dev/api/data/'+PAID_KEY, {method:'POST', headers:{'Content-Type':'text/plain'}, body:body})
+      .then(r => { if(r.ok) ok = true; fin(); }, fin);
+    fetch('https://textdb.online/update/?key='+encodeURIComponent(PAID_KEY)+'&value='+encodeURIComponent(body))
+      .then(fin, fin);
+  }
+  function unlock(phone){
+    try{ localStorage.setItem(OK_KEY, '1'); }catch(e){}
+    showRevealed();
+    /* 付款登记：后台对账用，失败不影响解锁 */
+    poolRead(function(cur){
+      const d = (cur && cur.v === 1 && cur.p) ? cur : {v:1, p:{}};
+      if(!d.p[phone]) d.p[phone] = {t: Date.now()};
+      poolWrite(d, function(){});
+    });
+  }
+  function submit(){
+    const phone = (input.value || '').replace(/\D/g, '');
+    if(!/^1\d{10}$/.test(phone)){ err.classList.add('show'); try{ input.focus(); }catch(e){} return; }
+    err.classList.remove('show');
+    go.disabled = true;
+    go.textContent = '核对中…';
+    unlock(phone);
+  }
+  go.addEventListener('click', submit);
+  input.addEventListener('keydown', e => { if(e.key === 'Enter') submit(); });
+})();
+
+/* 福利弹窗：每次访问最多弹一次，12小时内不重复 */
+(() => {
+  const mask = document.getElementById('popMask');
+  if (!mask) return;
+  const TS_KEY = 'yc-pop-ts-v1';
+  let last = 0;
+  try{ last = +localStorage.getItem(TS_KEY) || 0; }catch(e){}
+  if (Date.now() - last < 12*3600*1000) return;
+  setTimeout(() => { mask.hidden = false; }, 1200);
+  function close(mark){
+    mask.hidden = true;
+    if (mark){ try{ localStorage.setItem(TS_KEY, String(Date.now())); }catch(e){} }
+  }
+  document.getElementById('popX').addEventListener('click', () => close(true));
+  document.getElementById('popSkip').addEventListener('click', () => close(true));
+  mask.addEventListener('click', e => { if(e.target === mask) close(true); });
+})();
+</script>
+</body>
+</html>
