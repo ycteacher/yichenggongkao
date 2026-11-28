@@ -46,6 +46,29 @@
   }
   .countbar strong{font-size:15px;padding:0 2px;}
 
+  /* 吸顶导航栏 */
+  .topnav{
+    position:sticky;top:0;z-index:60;
+    background:rgba(250,246,240,.96);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:10px;
+    padding:10px 14px;
+  }
+  .topnav .back{
+    flex:none;font-size:14px;font-weight:600;color:var(--ink);
+    text-decoration:none;cursor:pointer;padding:2px 4px;
+  }
+  .topnav .tt{
+    flex:1;min-width:0;font-size:14px;font-weight:800;color:var(--ink);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .topnav .go{
+    flex:none;background:var(--red);color:#fff;
+    font-size:13px;font-weight:700;letter-spacing:.02em;
+    padding:7px 14px;border-radius:999px;text-decoration:none;
+  }
+
   /* 首屏 */
   .hero{padding:40px 0 30px;}
   .hero h1{font-size:31px;font-weight:900;letter-spacing:.01em;}
@@ -659,6 +682,12 @@
 </style>
 </head>
 <body data-visualization-style="lifestyle-consumption">
+
+<nav class="topnav">
+  <a class="back" id="nav-back">‹ 返回</a>
+  <span class="tt">1元 · 3天行测技巧课</span>
+  <a class="go" href="https://dzkj.edu.gzfeice.com/marketing-h5/ling-shi/product/854599835582464002?siteId=856366744200019970">¥1 报名</a>
+</nav>
 
 <div class="countbar" id="countbar">距 <strong>12月5日</strong> 省考，还有 <strong>--</strong> 天</div>
 
@@ -1334,6 +1363,16 @@
   refresh();
   setInterval(refresh, 60000);
   document.addEventListener('visibilitychange', () => { if(!document.hidden) refresh(); });
+
+  /* 返回：从应用点进来就回应用，直接打开则回应用首页 */
+  document.getElementById('nav-back').addEventListener('click', () => {
+    const ref = document.referrer || '';
+    if (ref.indexOf('yichenggongkao') > -1 || ref.indexOf('myqcloud.com') > -1) {
+      history.back();
+    } else {
+      location.href = 'https://ycteacher.github.io/yichenggongkao/';
+    }
+  });
 })();
 
 /* 当场试题卡（支持多张） */
