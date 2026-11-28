@@ -1594,6 +1594,37 @@ document.addEventListener('click', function(e){
     else anchor.parentNode.insertBefore(card, anchor);
   }
 
+  /* ---------- 转发送好课活动入口卡片（紧随省考卡片） ---------- */
+  function addZfCard(){
+    if (document.getElementById("yc-zf-card")) return;
+    var scan = document.getElementById("yc-sk-card");
+    var anchor = null, mode = null;
+    if (scan && scan.parentNode) { anchor = scan; mode = "before"; }
+    else {
+      var resume = document.querySelector('[data-testid="resume-entry"]');
+      var statsGrid = document.querySelector('section.grid.grid-cols-3');
+      var entry = document.querySelector('[data-testid="papers-entry"]');
+      if (resume && resume.parentNode) { anchor = resume; mode = "after"; }
+      else if (statsGrid && statsGrid.parentNode) { anchor = statsGrid; mode = "after"; }
+      else if (entry && entry.parentNode) { anchor = entry; mode = "before"; }
+      else return;
+    }
+    var card = document.createElement("div");
+    card.id = "yc-zf-card";
+    card.style.cssText = "display:flex;align-items:center;gap:12px;padding:14px 16px;margin:10px 0;border-radius:16px;background:linear-gradient(135deg,#0E7A5F,#2BB58F);color:#fff;box-shadow:0 4px 14px rgba(43,181,143,.35);cursor:pointer";
+    card.innerHTML =
+      '<span style="font-size:26px">🎁</span>' +
+      '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">转发送好课 <span style="font-size:10px;background:rgba(255,255,255,.28);border-radius:99px;padding:2px 7px;vertical-align:2px">限时活动</span></div>' +
+      '<div style="font-size:12px;opacity:.92;margin-top:3px">转发10人送《行测秒题技巧一本通》＋81节技巧课</div></div>' +
+      '<span style="font-size:13px;font-weight:700;opacity:.95">去领 ›</span>';
+    card.addEventListener("click", function(){
+      window.location.href = "zhuanfa.html";
+    });
+    if (mode === "before") anchor.parentNode.insertBefore(card, anchor);
+    else if (mode === "after") anchor.parentNode.insertBefore(card, anchor.nextSibling);
+    else anchor.parentNode.insertBefore(card, anchor);
+  }
+
   /* ---------- 考试通告卡片（每天更新，放在资料卡上方） ---------- */
   function addNoticesCard(){
     if (document.getElementById("yc-notices-card")) return;
@@ -1804,9 +1835,9 @@ document.addEventListener('click', function(e){
       if (g.textContent.indexOf("国考专题页") > -1) g.classList.add("yc-grid-3");
     });
   }
-  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addDuiCard(); addSkCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addBetaBanner(); addFbBanner(); addVideoBanner(); });
+  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addDuiCard(); addSkCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addBetaBanner(); addFbBanner(); addVideoBanner(); });
     mo.observe(document.body, {childList: true, subtree: true});
-    addScanCard(); addDuiCard(); addSkCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addBetaBanner(); addFbBanner(); addVideoBanner();
+    addScanCard(); addDuiCard(); addSkCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addBetaBanner(); addFbBanner(); addVideoBanner();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
@@ -4263,7 +4294,7 @@ document.addEventListener('click', function(e){
 
 
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-invite.js?v=5" onerror="var s=document.createElement('script');s.src='./assets/yc-invite.js?v=5';document.head.appendChild(s);"></script>
-<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=4" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=4';document.head.appendChild(s);"></script>
+<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=5" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=5';document.head.appendChild(s);"></script>
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-guestcap.js?v=1" onerror="var s=document.createElement('script');s.src='./assets/yc-guestcap.js?v=1';document.head.appendChild(s);"></script>
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-account.js?v=10" onerror="var s=document.createElement('script');s.src='./assets/yc-account.js?v=10';document.head.appendChild(s);"></script>
 <script src="./assets/yc-paper-link.js?v=3" defer></script><!-- 深链：?paper=<id> 直达套卷；?bank=<分片>&from=video 视频配套一键刷题（v3） -->

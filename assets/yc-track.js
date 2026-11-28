@@ -130,15 +130,21 @@
   /* ---------- 用户来源归因（v3） ---------- */
   var SRC_KEY='yc-user-source';
   var SOURCE_MAP={share_video:'通过外链分享视频获取用户'};
+  /* 转发活动（2026-11-29 起）：from=zf-XXXXXXXX 专属链接，zf- 后为邀请人账号 md5 前 8 位 */
+  function srcKeyInfo(k){
+    if(SOURCE_MAP[k])return {k:k,n:SOURCE_MAP[k]};
+    if(/^zf-[0-9A-Za-z]{4,16}$/.test(k))return {k:k,n:'转发活动'};
+    return null;
+  }
   function getSrc(){ try{ var s=JSON.parse(ls(SRC_KEY)||'null'); return (s&&s.key)?s:null; }catch(e){ return null; } }
-  function srcName(k){ return SOURCE_MAP[k]||''; }
+  function srcName(k){ var i=srcKeyInfo(k); return i?i.n:(SOURCE_MAP[k]||''); }
   function initSource(){
     try{
       var m=location.search.match(/[?&]from=([a-zA-Z0-9_-]{1,32})/);
-      if(!m||!SOURCE_MAP[m[1]])return;               /* 未知来源不记录 */
+      if(!m||!srcKeyInfo(m[1]))return;               /* 未知来源不记录 */
       if(getSrc())return;                            /* 首触归因：已有记录不覆盖不重报 */
       lss(SRC_KEY,JSON.stringify({key:m[1],at:Date.now()}));
-      track('yc_source_visit',{k:m[1],n:SOURCE_MAP[m[1]]});
+      track('yc_source_visit',{k:m[1],n:srcKeyInfo(m[1]).n});
     }catch(e){}
   }
   function reportInstalled(){

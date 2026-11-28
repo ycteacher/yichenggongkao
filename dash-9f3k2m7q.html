@@ -385,6 +385,24 @@ td b{color:var(--txt)}
     </div>
   </div>
 
+  <div class="card" style="margin-top:14px" id="sec-paid">
+    <h3>1元课付款登记 <span class="hint">报名页自报 · 云端实时</span></h3>
+    <div class="desc">1元3天技巧课报名页（landing）上，学生解锁老师微信前自报的手机号，实时写入 ycgk-paid-v1。用于与第三方收款后台对账：这里有的号 = 报名页留过痕，再对照收款记录核对实付。<span id="paidCnt"></span></div>
+    <div style="display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap">
+      <button id="paidGo" style="background:#15803D;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;cursor:pointer">刷新登记</button>
+      <span class="hint" id="paidMsg"></span>
+    </div>
+    <div id="paidList" style="font-size:13px"></div>
+  </div>
+  <div class="card" style="margin-top:14px" id="sec-zf">
+    <h3>转发活动达标 <span class="hint">转发送书+81节录播课 · 技术识别</span></h3>
+    <div class="desc">转发活动（zhuanfa.html）：学生转发专属链接（?from=zf-账号标记），朋友点开→安装到桌面→真实学习。有效用户口径：<b>活跃&gt;2天 且 刷题&gt;100道 且 看视频&gt;10分钟</b>（防刷单）。有效满 10 人即达标，核实后发放《行测秒题技巧一本通》（48元）+ 81节录播课（课包原价688元）。<span id="zfCnt"></span></div>
+    <div style="display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap">
+      <button id="zfGo" style="background:#15803D;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;cursor:pointer">刷新达标数据</button>
+      <span class="hint" id="zfMsg"></span>
+    </div>
+    <div id="zfList" style="font-size:13px"></div>
+  </div>
   <div class="card" style="margin-top:14px" id="sec-orders">
     <h3>积分兑换订单 <span class="hint">学生站内兑换 · 需要你落实</span></h3>
     <div class="desc">学生在积分中心兑换后订单实时到这里：服务类（批改/咨询）24 小时内联系学生排期；实物类发货前通知填收货信息。联系学生可凭学习码、手机尾号、昵称或订单号（11-27 起的新订单才带尾号和昵称，之前的旧订单显示「—」）。</div>
@@ -777,6 +795,94 @@ function refreshReg(){
     renderBk(reg); /* 明文留底折叠视图同步刷新 */
   });
 }
+/* ===== 1元课付款登记（ycgk-paid-v1）：报名页解锁前自报手机号，与第三方收款对账 ===== */
+var PAID_URLS=['https://textdb.online/ycgk-paid-v1','https://textdb.dev/api/data/ycgk-paid-v1'];
+function refreshPaid(){
+  var host=el('paidList'); if(!host)return;
+  fetchPool(PAID_URLS,function(d){
+    var p=(d&&d.v===1&&d.p)?d.p:{};
+    var keys=Object.keys(p);
+    txt('paidCnt','当前登记 '+keys.length+' 人');
+    if(!keys.length){ host.innerHTML='<div style="padding:8px 4px;color:var(--mut);font-size:12px">暂无登记（学生解锁微信后这里会出现）</div>'; return; }
+    var rows=keys.map(function(k){ return {p:k,t:(p[k]&&p[k].t)||0}; }).sort(function(a,b){return b.t-a.t;});
+    var today=new Date(),tk=''+today.getFullYear()+('0'+(today.getMonth()+1)).slice(-2)+('0'+today.getDate()).slice(-2);
+    var todayN=rows.filter(function(r){var dt=new Date(r.t);return (''+dt.getFullYear()+('0'+(dt.getMonth()+1)).slice(-2)+('0'+dt.getDate()).slice(-2))===tk;}).length;
+    var h='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="color:var(--mut)">'+
+      '<th style="text-align:left;padding:4px 8px">手机号</th><th style="text-align:left;padding:4px 8px">登记时间</th></tr>';
+    rows.forEach(function(r){
+      h+='<tr><td style="padding:4px 8px;font-weight:700">'+r.p+'</td><td style="padding:4px 8px;color:var(--mut)">'+(r.t?new Date(r.t).toLocaleString('zh-CN',{hour12:false}):'—')+'</td></tr>';
+    });
+    h+='</table></div>';
+    host.innerHTML=h;
+    el('paidMsg').textContent='今日新增 '+todayN+' 人 · 刷新于 '+new Date().toLocaleTimeString('zh-CN',{hour12:false});
+  });
+}
+el('paidGo').addEventListener('click',refreshPaid);
+/* ===== 转发活动达标（zhuanfa.html）：zf- 链接归因 + 有效用户识别（活跃>2天/刷题>100/视频>10分钟） ===== */
+var VIDDEV_URLS_ZF=['https://textdb.online/ycgk-vid-dev-v1','https://textdb.dev/api/data/ycgk-vid-dev-v1'];
+function refreshZf(){
+  var host=el('zfList'); if(!host)return;
+  fetchPool(TRACK_URLS,function(tr){
+    var evs=(tr&&tr.v===2&&Array.isArray(tr.ev))?tr.ev:[];
+    var visit={},inst={},keyByAnchor={};
+    evs.forEach(function(e){
+      if(!e)return;
+      var k=(e.x&&e.x.k)||e.s||'';
+      if(typeof k!=='string'||k.indexOf('zf-')!==0)return;
+      if(e.e==='yc_source_visit')(visit[k]=visit[k]||{})[e.a]=1;
+      else if(e.e==='yc_source_installed')(inst[k]=inst[k]||{})[e.a]=1;
+      else if((e.e==='register_ok'||e.e==='login_ok')&&e.x&&e.x.k)keyByAnchor[e.a]=e.x.k;
+    });
+    fetchPool(BK_USER_URLS,function(u){
+      fetchPool(VIDDEV_URLS_ZF,function(vd){
+        var users=(u&&u.u)||{};
+        var devs=(vd&&vd.v===1&&vd.devs)?vd.devs:{};
+        var secByK16={};
+        Object.keys(devs).forEach(function(did){
+          var dv=devs[did]||{}; if(!dv.k16)return;
+          var vids=dv.vids||{},sum=0;
+          Object.keys(vids).forEach(function(k){sum+=(vids[k]&&vids[k].s)||0;});
+          secByK16[dv.k16]=(secByK16[dv.k16]||0)+sum;
+        });
+        var keys=Object.keys(visit).concat(Object.keys(inst).filter(function(k){return !visit[k];}));
+        keys=keys.filter(function(k,i){return keys.indexOf(k)===i;});
+        txt('zfCnt','参与邀请人 '+keys.length+' 人');
+        if(!keys.length){ host.innerHTML='<div style="padding:8px 4px;color:var(--mut);font-size:12px">暂无转发活动数据（学生从活动页转发后这里会出现）</div>'; return; }
+        var h='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="color:var(--mut)">'+
+          '<th style="text-align:left;padding:4px 8px">邀请人</th><th style="padding:4px 8px">点开</th><th style="padding:4px 8px">安装</th><th style="padding:4px 8px">有效</th><th style="padding:4px 8px">状态</th><th style="text-align:left;padding:4px 8px">明细</th></tr>';
+        var hitN=0;
+        keys.forEach(function(k){
+          var nv=Object.keys(visit[k]||{}).length,ni=Object.keys(inst[k]||{}).length;
+          var valid=0,detail=[];
+          Object.keys(inst[k]||{}).forEach(function(a){
+            var k16=keyByAnchor[a];
+            if(!k16){detail.push('待注册');return;}
+            var rec=users[k16];
+            if(!rec||!rec.s){detail.push('待活跃');return;}
+            var td=rec.s.td||0,ans=rec.s.ans||0,vs=secByK16[k16]||0;
+            var ok=td>2&&ans>100&&vs>=600;
+            if(ok)valid++;
+            detail.push((rec.n||'同学')+'·尾'+(rec.tl||'—')+'（活'+td+'/题'+ans+'/视'+Math.round(vs/60)+'分）'+(ok?'✓':'…'));
+          });
+          /* 邀请人身份：zf- 后 8 位 = 账号 md5 前 8 位，对用户池找昵称尾号 */
+          var suf=k.slice(3),inv='—';
+          Object.keys(users).forEach(function(k16){
+            if(k16.indexOf(suf)===0&&users[k16]){ inv=(users[k16].n||'同学')+'·尾'+(users[k16].tl||'—'); }
+          });
+          var hit=valid>=10; if(hit)hitN++;
+          h+='<tr'+(hit?' style="background:rgba(34,197,94,.08)"':'')+'><td style="padding:4px 8px;font-weight:700">'+esc(inv)+'<span style="color:var(--mut);font-size:10px"> '+esc(k)+'</span></td>'+
+            '<td style="padding:4px 8px;text-align:center">'+nv+'</td><td style="padding:4px 8px;text-align:center">'+ni+'</td><td style="padding:4px 8px;text-align:center;font-weight:800;color:'+(hit?'var(--green)':'var(--amber)')+'">'+valid+'/10</td>'+
+            '<td style="padding:4px 8px;text-align:center">'+(hit?'<b style="color:var(--green)">达标·可发奖</b>':'进行中')+'</td>'+
+            '<td style="padding:4px 8px;color:var(--mut)">'+(detail.length?esc(detail.join('；')):'—')+'</td></tr>';
+        });
+        h+='</table></div>';
+        host.innerHTML=h;
+        el('zfMsg').textContent='达标 '+hitN+' 人 · 有效口径：活跃>2天/刷题>100/视频>10分钟 · 刷新于 '+new Date().toLocaleTimeString('zh-CN',{hour12:false});
+      });
+    });
+  });
+}
+el('zfGo').addEventListener('click',refreshZf);
 /* ===== 用户明文留底：注册台账(pt手机号/ip) + 用户池(昵称/学习码/尾号) 合并，按类别折叠直读 ===== */
 var BK_USER_URLS=['https://textdb.online/ycgk-user-v1','https://textdb.dev/api/data/ycgk-user-v1'];
 function renderBk(reg){
@@ -826,6 +932,8 @@ function renderBk(reg){
 }
 refreshReg();
 setInterval(refreshReg,60000);
+refreshPaid();
+setInterval(refreshPaid,60000);
 
 /* ===== 通知反馈：ycgk-notice-v1 每条通知的按钮统计 ===== */
 function renderNotice(data){
