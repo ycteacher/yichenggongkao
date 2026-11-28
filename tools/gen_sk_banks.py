@@ -5,6 +5,12 @@ sys.path.insert(0, '/root/workspace/repo-yc/tools')
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 from skgen_core import gen_shuzi, gen_math, gen_science2, gen_tuitui
 from skgen_written import W
+try:
+    from skgen_written2 import W2
+    for _c, _qs in W2.items():
+        W.setdefault(_c, []).extend(_qs)
+except ImportError:
+    pass
 
 rng = random.Random(20261206)
 
@@ -20,6 +26,7 @@ PROV = {
 }
 
 SEEN_FIGS = set()
+SEEN_PROMPTS = set()
 
 # 按行测考卷板块归组：__sub → (板块名, 板块排序)
 _TUITUI_SUBS = {"旋转", "一笔画", "数面", "去同存异", "对称性"}
@@ -54,7 +61,7 @@ def section_of(sub):
 def take(gen, n, **kw):
     out = []
     tries = 0
-    while len(out) < n and tries < 400:
+    while len(out) < n and tries < 4000:
         tries += 1
         q = gen(rng, **kw)
         if q:
@@ -62,87 +69,88 @@ def take(gen, n, **kw):
                 fk = q["fig"] + str(q["options"][0])
                 if fk in SEEN_FIGS:
                     continue
+            pk = q["prompt"][:20] + str(q["options"][0])
+            if pk in SEEN_PROMPTS:
+                continue
+            if q.get("fig"):
                 SEEN_FIGS.add(fk)
+            SEEN_PROMPTS.add(pk)
             out.append(q)
     if len(out) < n:
-        print(f"  [warn] 只生成 {len(out)}/{n}")
+        print(f"  [warn] {kw.get('kind', gen.__name__)} 只生成 {len(out)}/{n}")
+    return out
+
+MATH_KINDS = ["gongcheng", "xiangyu", "lirun", "rongchi", "nianling",
+              "zuibuli", "jige", "niuchicao", "nongdu", "gailv"]
+TUITUI_KINDS = ["rotate", "xor", "onestroke", "faces", "sym"]
+
+def take_math(n_per, diff):
+    """每种数学题型取 n_per 道（同知识点≤3道红线），diff 可为整数或列表"""
+    out = []
+    for k in MATH_KINDS:
+        ds = diff if isinstance(diff, list) else [diff] * n_per
+        for i in range(n_per):
+            out += take(gen_math, 1, kind=k, diff=ds[i % len(ds)])
+    return out
+
+def take_tuitui(n_per, diff):
+    out = []
+    for k in TUITUI_KINDS:
+        for _ in range(n_per):
+            out += take(gen_tuitui, 1, kind=k, diff=diff)
     return out
 
 def build():
     banks = {}
-    # ---- 江苏 ----
+    # ---- 江苏：数字推理+图推特色，数学全题型 ----
     qs = []
-    qs += take(gen_shuzi, 6, diff=2)
-    qs += take(gen_tuitui, 2, kind="rotate", diff=2)
-    qs += take(gen_tuitui, 2, kind="xor", diff=2)
-    qs += take(gen_tuitui, 1, kind="onestroke", diff=3)
-    qs += take(gen_tuitui, 1, kind="faces", diff=2)
-    qs += take(gen_math, 1, kind="gongcheng", diff=2)
-    qs += take(gen_math, 1, kind="xiangyu", diff=2)
-    qs += take(gen_math, 1, kind="lirun", diff=3)
-    qs += take(gen_math, 1, kind="rongchi", diff=2)
+    qs += take(gen_shuzi, 3, diff=2)
+    qs += take_math(3, [1, 2, 3])
+    qs += take_tuitui(1, 2) + take(gen_tuitui, 1, kind="rotate", diff=3)
     qs += W["js"]
     banks["js"] = qs
-    # ---- 上海 ----
+    # ---- 上海：科学推理特色 ----
     qs = []
     for k in ["sudu", "midu", "yali", "oumu", "gonglv"]:
-        qs += take(gen_science2, 1, kind=k, diff=2)
+        qs += take(gen_science2, 3, kind=k, diff=[1, 2, 3])
     qs += take(gen_shuzi, 3, diff=2)
-    qs += take(gen_math, 1, kind="nongdu", diff=2)
-    qs += take(gen_math, 1, kind="gailv", diff=2)
-    qs += take(gen_math, 1, kind="lirun", diff=3)
+    qs += take_math(1, 2)
     qs += W["sh"]
     banks["sh"] = qs
-    # ---- 北京 ----
+    # ---- 北京：常识言语大省，数学全题型 ----
     qs = []
-    qs += take(gen_math, 1, kind="gongcheng", diff=2)
-    qs += take(gen_math, 1, kind="xiangyu", diff=2)
-    qs += take(gen_math, 1, kind="nianling", diff=2)
-    qs += take(gen_math, 1, kind="rongchi", diff=2)
-    qs += take(gen_tuitui, 1, kind="sym", diff=1)
-    qs += take(gen_tuitui, 1, kind="onestroke", diff=2)
-    qs += take(gen_tuitui, 1, kind="faces", diff=2)
+    qs += take_math(3, [1, 2, 2])
+    qs += take_tuitui(1, 2)
     qs += W["bj"]
     banks["bj"] = qs
-    # ---- 浙江 ----
+    # ---- 浙江：数量难度突出 ----
     qs = []
-    qs += take(gen_shuzi, 4, diff=3)
-    for k in ["niuchicao", "zuibuli", "gailv", "jige", "nongdu", "nianling"]:
-        qs += take(gen_math, 1, kind=k, diff=3)
-    qs += take(gen_tuitui, 2, kind="rotate", diff=3)
-    qs += take(gen_tuitui, 1, kind="xor", diff=3)
-    qs += take(gen_tuitui, 1, kind="sym", diff=2)
+    qs += take(gen_shuzi, 3, diff=3)
+    qs += take_math(3, [2, 3, 3])
+    qs += take_tuitui(1, 3)
     qs += W["zj"]
     banks["zj"] = qs
-    # ---- 山东 ----
+    # ---- 山东：数学运算与判断比重大 ----
     qs = []
-    for k in ["gongcheng", "xiangyu", "lirun", "rongchi", "nianling"]:
-        qs += take(gen_math, 1, kind=k, diff=2)
+    qs += take_math(3, [1, 2, 2])
     qs += W["sd"]
     banks["sd"] = qs
-    # ---- 广东 ----
+    # ---- 广东：数学运算是基本盘 ----
     qs = []
-    for k in ["gongcheng", "xiangyu", "lirun", "nongdu", "zuibuli"]:
-        qs += take(gen_math, 1, kind=k, diff=2)
-    qs += take(gen_tuitui, 1, kind="rotate", diff=2)
-    qs += take(gen_tuitui, 1, kind="onestroke", diff=2)
-    qs += take(gen_tuitui, 1, kind="xor", diff=2)
+    qs += take_math(3, [1, 2, 2])
+    qs += take_tuitui(1, 2)
     qs += W["gd"]
     banks["gd"] = qs
-    # ---- 天津 ----
+    # ---- 天津：数字推理+言语提分点 ----
     qs = []
-    qs += take(gen_shuzi, 4, diff=2)
-    for k in ["gongcheng", "xiangyu", "nianling", "rongchi"]:
-        qs += take(gen_math, 1, kind=k, diff=2)
-    qs += take(gen_tuitui, 1, kind="rotate", diff=2)
-    qs += take(gen_tuitui, 1, kind="faces", diff=2)
-    qs += take(gen_tuitui, 1, kind="sym", diff=1)
+    qs += take(gen_shuzi, 3, diff=2)
+    qs += take_math(3, [1, 2, 2])
+    qs += take_tuitui(1, 2)
     qs += W["tj"]
     banks["tj"] = qs
-    # ---- 四川 ----
+    # ---- 四川：判断推理重点 ----
     qs = []
-    for k in ["gongcheng", "xiangyu", "rongchi", "lirun"]:
-        qs += take(gen_math, 1, kind=k, diff=2)
+    qs += take_math(3, [1, 2, 2])
     qs += W["sc"]
     banks["sc"] = qs
     return banks
@@ -162,7 +170,7 @@ def verify(code, qs):
             errs.append(f"{code}#{i} 解析过短")
         if not q.get("prompt"):
             errs.append(f"{code}#{i} 题干为空")
-        key = q["prompt"][:15] + (q.get("fig", "") or "") + str(q["options"][0])
+        key = q["prompt"][:20] + (q.get("fig", "") or "") + str(q["options"][0])
         if key in seen_prompt:
             errs.append(f"{code}#{i} 题干重复: {key[:30]}")
         seen_prompt.add(key)
@@ -182,7 +190,8 @@ def main():
         # 按考卷板块归组（板块按行测卷面顺序排列，板块内保持出题顺序）
         buckets = {}
         for q in qs:
-            gname, gorder = section_of(q.get("__sub", "其他"))
+            sub = q.get("__sub") or q.get("sub") or "其他"
+            gname, gorder = section_of(sub)
             buckets.setdefault((gorder, gname), []).append(q)
         ordered = sorted(buckets.items(), key=lambda kv: kv[0][0])
         groups = [{"name": name, "items": items} for (_, name), items in ordered]
