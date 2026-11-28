@@ -37,12 +37,12 @@ for (const code of Object.keys(BANKS)) {
 }
 /* 页面引用的文件都存在 */
 const page = fs.readFileSync('shengkao.html', 'utf8');
-for (const m of page.matchAll(/assets\/sk-[a-z]{2}\.js\?v=1/g)) {
-  if (!fs.existsSync(m[0].replace('?v=1', ''))) problems.push({ type: 'REF_MISSING', f: m[0] });
+for (const m of page.matchAll(/assets\/sk-[a-z]{2}\.js\?v=3/g)) {
+  if (!fs.existsSync(m[0].replace('?v=3', ''))) problems.push({ type: 'REF_MISSING', f: m[0] });
 }
 if (!page.includes('shengkao.html') === false) {}
 if (!fs.readFileSync('index.html', 'utf8').includes('addSkCard')) problems.push({ type: 'NO_ENTRY' });
-if (!fs.readFileSync('sw.js', 'utf8').includes('yc-static-v130')) problems.push({ type: 'NO_SW' });
+if (!fs.readFileSync('sw.js', 'utf8').includes('yc-static-v131')) problems.push({ type: 'NO_SW' });
 
 console.log(`省考专区自测：共 ${total} 题，问题 ${problems.length} 个`);
 problems.slice(0, 10).forEach(p => console.log(' -', JSON.stringify(p)));

@@ -185,14 +185,60 @@ def slot_svg(elems, w=120, h=120):
         parts.append(elem_svg(k, pos[i][0], pos[i][1]))
     return svg_wrap("".join(parts), w, h)
 
-def panel_svg(slots, w=200):
-    # 两列两行四个槽
-    pos = [(0, 0), (100, 0), (0, 100), (100, 100)]
-    parts = []
+def _cell_elems(elems, x0, y0, cell):
+    """在一个 cell×cell 格子内画 1-4 个元素，返回 SVG 片段列表（不嵌套 svg）。"""
+    cx = x0 + cell / 2
+    cy = y0 + cell / 2
+    if len(elems) == 0:
+        return []
+    if len(elems) == 1:
+        return [elem_svg(elems[0], cx, cy, r=14)]
+    if len(elems) == 2:
+        return [elem_svg(elems[0], cx - 15, cy, r=11), elem_svg(elems[1], cx + 15, cy, r=11)]
+    if len(elems) == 3:
+        return [elem_svg(elems[0], cx - 16, cy, r=10), elem_svg(elems[1], cx + 16, cy, r=10),
+                elem_svg(elems[2], cx, cy - 17, r=10)]
+    return [elem_svg(elems[0], cx - 14, cy - 14, r=9), elem_svg(elems[1], cx + 14, cy - 14, r=9),
+            elem_svg(elems[2], cx - 14, cy + 14, r=9), elem_svg(elems[3], cx + 14, cy + 14, r=9)]
+
+def _panel_body(ox, oy, slots, cell):
+    """在 (ox,oy) 处画一个带完整网格线的 2×2 面板，返回片段列表。"""
+    size = cell * 2 + 2
+    pos = [(1, 1), (cell + 1, 1), (1, cell + 1), (cell + 1, cell + 1)]
+    # 先画白色底板，再画元素，最后画网格线，保证元素不被遮挡
+    parts = [f'<rect x="{ox + 0.5}" y="{oy + 0.5}" width="{size - 1}" height="{size - 1}" fill="white" stroke="none"/>']
     for i, s in enumerate(slots):
-        parts.append(f'<g transform="translate({pos[i][0]},{pos[i][1]})">{slot_svg(s, 100, 100, )}</g>')
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 200" width="100%" style="max-width:{w}px;height:auto">'
-            f'<rect x="0" y="0" width="{w}" height="200" fill="white" stroke="#333" stroke-width="1"/>' + "".join(parts) + '</svg>')
+        parts += _cell_elems(s, ox + pos[i][0], oy + pos[i][1], cell)
+    parts.append(f'<rect x="{ox + 0.5}" y="{oy + 0.5}" width="{size - 1}" height="{size - 1}" fill="none" stroke="#555" stroke-width="1.2"/>')
+    parts.append(f'<line x1="{ox + cell + 1}" y1="{oy + 1}" x2="{ox + cell + 1}" y2="{oy + size - 1}" stroke="#555" stroke-width="1.2"/>')
+    parts.append(f'<line x1="{ox + 1}" y1="{oy + cell + 1}" x2="{ox + size - 1}" y2="{oy + cell + 1}" stroke="#555" stroke-width="1.2"/>')
+    return parts
+
+def panel_svg(slots, w=200):
+    """单个 2×2 面板（用于选项）：完整边框+十字网格线，元素不越格。"""
+    cell = 88
+    size = cell * 2 + 2
+    parts = _panel_body(0, 0, slots, cell)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" width="100%" style="max-width:132px;height:auto">'
+            + "".join(parts) + '</svg>')
+
+def duo_panel_svg(pa, pb):
+    """题干用：图一、图二两个 2×2 面板并排，右侧大问号，整体一张 SVG。"""
+    cell = 88
+    size = cell * 2 + 2
+    label_h = 22
+    gap = 30
+    qw = 44
+    W = size + gap + size + qw
+    H = label_h + size
+    parts = []
+    parts.append(f'<text x="{size / 2}" y="15" text-anchor="middle" font-size="13" fill="#8A8378">图一</text>')
+    parts.append(f'<text x="{size + gap + size / 2}" y="15" text-anchor="middle" font-size="13" fill="#8A8378">图二</text>')
+    parts += _panel_body(0, label_h, pa, cell)
+    parts += _panel_body(size + gap, label_h, pb, cell)
+    parts.append(f'<text x="{size + gap + size + qw / 2}" y="{label_h + size / 2 + 11}" text-anchor="middle" font-size="34" font-weight="800" fill="#B02A2A">？</text>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" style="max-width:300px;height:auto">'
+            + "".join(parts) + '</svg>')
 
 def gen_xor(rng, diff):
     n = 4
@@ -222,10 +268,7 @@ def gen_xor(rng, diff):
     expl = ("【去同存异】逐槽位比对图一与图二：相同位置上相同的元素叠加后消去，只保留仅出现一次的元素，"
             "即「异或」规律。正确选项每个槽位都只保留两图中不同的元素；其余选项分别是并集（相同元素没消去）、"
             "交集（只留相同）或只取图一，均不符合去同存异，排除。")
-    fig = ('<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
-           + f'<div style="text-align:center"><div style="font-size:11px;color:#8A8378">图一</div>{render(a)}</div>'
-           + f'<div style="text-align:center"><div style="font-size:11px;color:#8A8378">图二</div>{render(b)}</div>'
-           + '<span style="font-size:30px;font-weight:800">？</span></div>')
+    fig = duo_panel_svg([sorted(s) for s in a], [sorted(s) for s in b])
     return {"prompt": "图一与图二按「去同存异」叠加（相同元素消去、不同元素保留），问号处应得到什么图形？", "fig": fig,
             "options": opts, "answer": 0, "explanation": expl, "diff": diff, "__sub": "去同存异"}
 

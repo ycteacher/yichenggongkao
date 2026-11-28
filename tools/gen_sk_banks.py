@@ -21,6 +21,36 @@ PROV = {
 
 SEEN_FIGS = set()
 
+# 按行测考卷板块归组：__sub → (板块名, 板块排序)
+_TUITUI_SUBS = {"旋转", "一笔画", "数面", "去同存异", "对称性"}
+_MATH_SUBS = {"工程问题", "行程问题", "经济利润", "容斥问题", "年龄问题", "几何问题",
+              "排列组合与概率", "最不利构造", "浓度问题", "牛吃草"}
+
+def section_of(sub):
+    if sub == "数字推理":
+        return ("数量关系 · 数字推理", 30)
+    if sub in _MATH_SUBS:
+        return ("数量关系 · 数学运算", 31)
+    if sub.startswith("科学推理"):
+        return ("数理能力 · 科学推理", 40)
+    if sub in _TUITUI_SUBS:
+        return ("判断推理 · 图形推理", 50)
+    if sub == "类比推理":
+        return ("判断推理 · 类比推理", 51)
+    if sub == "判断推理":
+        return ("判断推理 · 逻辑判断", 52)
+    if sub == "文言文阅读":
+        return ("言语理解与表达 · 文言文", 11)
+    if sub == "言语理解":
+        return ("言语理解与表达", 10)
+    if sub == "综合分析":
+        return ("资料分析 · 综合分析", 61)
+    if sub == "资料分析":
+        return ("资料分析", 60)
+    if sub == "常识判断":
+        return ("常识判断", 0)
+    return (sub, 90)
+
 def take(gen, n, **kw):
     out = []
     tries = 0
@@ -149,22 +179,15 @@ def main():
         if errs:
             print(f"[FAIL] {code}: " + "; ".join(errs[:5]))
             sys.exit(1)
-        # 分组
-        groups = {}
-        order = []
+        # 按考卷板块归组（板块按行测卷面顺序排列，板块内保持出题顺序）
+        buckets = {}
         for q in qs:
-            g = q.get("__sub", "其他")
-            if g not in groups:
-                groups[g] = []
-                order.append(g)
-            item = {"prompt": q["prompt"], "options": q["options"], "answer": q["answer"],
-                    "explanation": q["explanation"], "diff": q.get("diff", 2)}
-            if q.get("fig"):
-                item["fig"] = q["fig"]
-            groups[g].append(item)
+            gname, gorder = section_of(q.get("__sub", "其他"))
+            buckets.setdefault((gorder, gname), []).append(q)
+        ordered = sorted(buckets.items(), key=lambda kv: kv[0][0])
+        groups = [{"name": name, "items": items} for (_, name), items in ordered]
         data = {"name": PROV[code]["name"], "zhao": PROV[code]["zhao"], "date": PROV[code]["date"],
-                "feat": PROV[code]["feat"],
-                "groups": [{"name": g, "items": groups[g]} for g in order]}
+                "feat": PROV[code]["feat"], "groups": groups}
         js = "window.SK_BANKS=window.SK_BANKS||{};window.SK_BANKS['" + code + "']=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";"
         path = f"/root/workspace/repo-yc/assets/sk-{code}.js"
         open(path, "w", encoding="utf-8").write(js)
