@@ -37,7 +37,12 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 .qt{font-size:14px;line-height:1.8;margin-top:9px;color:#3a3630;white-space:pre-wrap}
 .qfig{margin-top:9px}
 .qfig svg,.opts svg{display:block}
+.qfig svg{margin:0 auto}
 .opts{margin-top:9px;display:flex;flex-direction:column;gap:6px}
+.opts.figopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts.figopts .opt{padding:8px 10px}
+.opts.figopts .opt .ov{flex:1;display:flex;justify-content:center;align-items:center}
+.opts.figopts .opt svg{max-width:118px;width:100%}
 .opt{font-size:13.5px;line-height:1.7;color:#3a3630;border:1.5px solid #EDE5D6;border-radius:10px;padding:8px 11px;background:#fff;cursor:pointer;display:flex;align-items:center;gap:8px}
 .opt .ol{font-size:11px;font-weight:800;color:#8A8378;flex:none}
 .opt svg{max-width:110px}
@@ -52,6 +57,21 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 .exp{font-size:12.5px;line-height:1.9;color:#5b5560;background:#F7F5F0;border-radius:10px;padding:10px 12px;white-space:pre-wrap}
 .foot{margin-top:20px;font-size:11px;color:#B3AC9E;line-height:1.8;text-align:center}
 .home{display:inline-flex;align-items:center;gap:4px;color:#8A8378;font-size:12px;text-decoration:none;margin-bottom:10px}
+@media (min-width:768px){
+  body{padding:30px 24px 60px}
+  h1{font-size:24px}
+  .sub{font-size:13px}
+  .qt{font-size:15.5px}
+  .qcard{padding:18px 20px}
+  .opt{font-size:14.5px;padding:10px 14px}
+  .opts.figopts .opt{padding:10px}
+  .exp{font-size:13.5px}
+  .pinfo{padding:18px 20px}
+  .pinfo .pf{font-size:13.5px}
+  .grp-t{font-size:15.5px}
+  .banner .bt{font-size:19px}
+  .banner .bs{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -75,19 +95,19 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
   <div class="foot">题目按各省考情自主研发整理，仅供考前训练参考 · 祝考试顺利</div>
 </div>
 
-<script src="./assets/sk-js.js?v=1"></script>
-<script src="./assets/sk-sh.js?v=1"></script>
-<script src="./assets/sk-bj.js?v=1"></script>
-<script src="./assets/sk-zj.js?v=1"></script>
-<script src="./assets/sk-sd.js?v=1"></script>
-<script src="./assets/sk-gd.js?v=1"></script>
-<script src="./assets/sk-tj.js?v=1"></script>
-<script src="./assets/sk-sc.js?v=1"></script>
+<script src="./assets/sk-js.js?v=3"></script>
+<script src="./assets/sk-sh.js?v=3"></script>
+<script src="./assets/sk-bj.js?v=3"></script>
+<script src="./assets/sk-zj.js?v=3"></script>
+<script src="./assets/sk-sd.js?v=3"></script>
+<script src="./assets/sk-gd.js?v=3"></script>
+<script src="./assets/sk-tj.js?v=3"></script>
+<script src="./assets/sk-sc.js?v=3"></script>
 <script>
 (function(){
   var BANKS = window.SK_BANKS || {};
   var ORDER = ["js","sh","bj","zj","sd","gd","tj","sc"];
-  var LSK = "ycgk.skzone.v1";
+  var LSK = "ycgk.skzone.v2";
   var prog = {};
   try { prog = JSON.parse(localStorage.getItem(LSK) || "{}"); } catch(e) { prog = {}; }
   var cur = null;
@@ -130,14 +150,14 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
     b.groups.forEach(function(g){
       html += '<div class="grp-t"><i></i>' + g.name + '</div>';
       g.items.forEach(function(q, gi){
-        qn++;
-        var id = "q" + gi;
+        var id = "q" + qn; qn++;
+        var figOpts = q.options.join("").indexOf("<svg") > -1;
         html += '<div class="qcard" data-q="' + id + '">' +
           '<div class="qhead"><span class="qno">第' + qn + '题</span>' +
           '<span class="qdiff">难度' + "★".repeat(q.diff || 2) + "</span></div>" +
           '<div class="qt">' + q.prompt + '</div>' +
           (q.fig ? '<div class="qfig">' + q.fig + '</div>' : '') +
-          '<div class="opts">';
+          '<div class="opts' + (figOpts ? ' figopts' : '') + '">';
         var letters = ["A","B","C","D"];
         q.options.forEach(function(o, oi){
           var isSvg = o.indexOf("<svg") > -1;
