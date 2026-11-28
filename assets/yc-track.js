@@ -106,15 +106,17 @@
       flushing=false;
       if(ok){var q2=queue();saveQ(q2.slice(batch.ev.length))}
     }
-    /* 读-合并-写：多设备事件池合并，避免互相覆盖；读失败降级为直接覆盖写 */
+    /* 读-合并-写：多设备事件池合并，避免互相覆盖
+       v2 fail-closed：读失败/超时/读到异常内容时不再降级覆盖写（防云池被清空），事件留在本地队列下次再发 */
     var done=false;
     var timer=setTimeout(function(){
       if(done)return;done=true;
-      putPool(batch,function(r){fin(r)});
+      fin(false);
     },2500);
     fetch(POOL_GET+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
       if(done)return;done=true;clearTimeout(timer);
       var pool=null;try{pool=JSON.parse(t)}catch(e){}
+      if(t&&String(t).trim()&&(!pool||pool.v!==2||!Array.isArray(pool.ev))){ fin(false); return; }
       var evs=(pool&&pool.v===2&&Array.isArray(pool.ev))?pool.ev:[];
       var seen={};
       evs.forEach(function(e){if(e)seen[e.t+'|'+e.e+'|'+(e.a||'')]=1});
@@ -122,7 +124,7 @@
       putPool({v:2,ts:Date.now(),ev:evs.concat(add).slice(-POOL_CAP)},function(r){fin(r)});
     }).catch(function(){
       if(done)return;done=true;clearTimeout(timer);
-      putPool(batch,function(r){fin(r)});
+      fin(false);
     });
   }
   /* ---------- 用户来源归因（v3） ---------- */

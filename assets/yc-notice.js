@@ -82,10 +82,12 @@
     var mask=document.getElementById('ycNoticeMask');
     if(mask)mask.remove();
     try{ toast('已收到你的反馈，谢谢 🙏'); }catch(e){}
-    /* 云端计数：GET 合并 → POST 写回（fail-open，失败不重试不阻塞） */
+    /* 云端计数：GET 合并 → POST 写回（fail-open，失败不重试不阻塞）
+       fail-closed：云端有内容但解析异常时放弃本次计数，绝不整池覆盖 */
     cloudGet(NOTI_KEY,function(e,t){
       if(e){ voting=false; return; }
       var data=null; try{ data=JSON.parse(t); }catch(ex){}
+      if(t&&String(t).trim()&&(!data||!Array.isArray(data.list))){ voting=false; return; }
       if(!data||!Array.isArray(data.list))data={list:[]};
       var hit=null;
       for(var i=0;i<data.list.length;i++){ if(data.list[i]&&data.list[i].id===n.id){hit=data.list[i];break;} }

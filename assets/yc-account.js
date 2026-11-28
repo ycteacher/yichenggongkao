@@ -1,4 +1,5 @@
-/* yc-account.js v9: 账号体系改造 v2——①同步码/识别码/邀请码 2026-11-30 23:59:59（北京时间）自动下架（内置时间戳，入口/展示/生成/使用全停，历史数据一律保留不删除）；②注册提示文案统一为催促注册口径（识别码=手机号本身）＋名额紧迫提示（仅文案，无真实收费/人数拦截逻辑）；③到点弹提示（未注册）：同步码已下线，请用手机号注册；④邀请码使用停用（attachInvite 不再新增挂载，台账历史保留）
+/* yc-account.js v10: 云池写回 fail-closed——注册台账/用户信息池读失败或读到异常内容时禁止整池写回（防云存储抽风清空数据，11-28 事故根治）；明文留底回填改为成功才记标记，失败自动重试
+   v9: 账号体系改造 v2——①同步码/识别码/邀请码 2026-11-30 23:59:59（北京时间）自动下架（内置时间戳，入口/展示/生成/使用全停，历史数据一律保留不删除）；②注册提示文案统一为催促注册口径（识别码=手机号本身）＋名额紧迫提示（仅文案，无真实收费/人数拦截逻辑）；③到点弹提示（未注册）：同步码已下线，请用手机号注册；④邀请码使用停用（attachInvite 不再新增挂载，台账历史保留）
    v5-v8 历史变更：手机号登录注册（同号去重：已注册=直接登录接回，不重复注册；老账号登录免填昵称、不覆盖原昵称）+ 公告强推 + 旧数据迁移 + 多端同步绑定 + 分享强化
    v4 变更：注册台账新增来源字段 s={i:邀请码,q:查询串,r:外部来路域名}，首触暂存于 sessionStorage（yc-land-v1），仅聚合上报
    —— 无验证码无密码：仅一个手机号（11位1开头 + 两次输入确认）
@@ -119,12 +120,16 @@
   }
   /* 注册台账：读-合并-写（哈希锚点+时间+省份+来源+留底；pt=手机号明文、ip=出口IP，站长看板直读）
      v5 并发修复：整池写回前重读最新池合并，写后回读验证自己的 key16 仍在池中；
-     被并发写挤掉则带随机抖动重试（最多3次），把竞态窗口从整个会话缩到秒级，防两设备同时注册互相覆盖。 */
+     被并发写挤掉则带随机抖动重试（最多3次），把竞态窗口从整个会话缩到秒级，防两设备同时注册互相覆盖。
+     v10 fail-closed：云存储抽风返回空/异常内容时，禁止把空池当真话整池写回（11-28 曾因此清空台账）；
+     读失败带抖动重试3次，仍失败则放弃本次写入（cb(false)），绝不覆盖已有数据。 */
   function regPut(key16,prov,src,e,extra,cb){
     var attempt=0;
     function once(){
       cloudGet(REG_KEY,function(err,t){
+        if(err){ attempt++; if(attempt<3){ setTimeout(once,500+Math.floor(Math.random()*1000)); return; } cb&&cb(false); return; }
         var pool=null; try{ pool=t?JSON.parse(t):null; }catch(ex){}
+        if(t&&String(t).trim()&&(!pool||typeof pool!=='object'||!pool.r)){ cb&&cb(false); return; }
         if(!pool||typeof pool!=='object'||!pool.r)pool={v:1,r:{}};
         var old=pool.r[key16]||{};
         var rec={t:old.t||Date.now(),p:prov||old.p||'',s:(src&&src.pv!==undefined)?src:(old.s||{}),e:e||old.e||''};
@@ -133,10 +138,10 @@
         cloudPut(REG_KEY,JSON.stringify(pool),function(){
           cloudGet(REG_KEY,function(e2,t2){
             var p2=null; try{ p2=t2?JSON.parse(t2):null; }catch(ex2){}
-            if(p2&&p2.r&&p2.r[key16]){ cb&&cb(); return; }
+            if(p2&&p2.r&&p2.r[key16]){ cb&&cb(true); return; }
             attempt++;
             if(attempt<3){ setTimeout(once,200+Math.floor(Math.random()*600)); return; }
-            cb&&cb();
+            cb&&cb(false);
           });
         });
       });
@@ -156,7 +161,8 @@
   }
 
   /* ---------- 用户信息池（ycgk-user-v1）：读-合并-写，池上限3000按最后活跃淘汰
-     v5 并发修复：写后回读验证自己的 key16 仍在池中，被并发写挤掉则带随机抖动重试（最多3次），重试期间保持本地锁串行化 ---------- */
+     v5 并发修复：写后回读验证自己的 key16 仍在池中，被并发写挤掉则带随机抖动重试（最多3次），重试期间保持本地锁串行化
+     v10 fail-closed：读失败或读到异常内容时禁止整池写回（防云池被清空），重试3次后放弃本次变更 ---------- */
   var userBusy=false;
   function userMutate(key16,mutFn,cb){
     if(userBusy){ setTimeout(function(){ userMutate(key16,mutFn,cb); },3000); return; }
@@ -164,8 +170,10 @@
     var attempt=0;
     function once(){
       cloudGet(USER_KEY,function(e,t){
-        function fin(){ userBusy=false; cb&&cb(); }
+        function fin(ok){ userBusy=false; cb&&cb(ok); }
+        if(e){ attempt++; if(attempt<3){ setTimeout(once,500+Math.floor(Math.random()*1000)); return; } fin(false); return; }
         var pool=null; try{ pool=t?JSON.parse(t):null; }catch(ex){}
+        if(t&&String(t).trim()&&(!pool||typeof pool!=='object'||!pool.u)){ fin(false); return; }
         if(!pool||typeof pool!=='object'||!pool.u)pool={v:1,u:{}};
         var rec=pool.u[key16]||{n:'',p:'',t:0,c:'',tl:'',s:{}};
         if(!rec.s||typeof rec.s!=='object')rec.s={};
@@ -181,10 +189,10 @@
         cloudPut(USER_KEY,JSON.stringify(pool),function(){
           cloudGet(USER_KEY,function(e2,t2){
             var p2=null; try{ p2=t2?JSON.parse(t2):null; }catch(ex2){}
-            if(p2&&p2.u&&p2.u[key16]){ fin(); return; }
+            if(p2&&p2.u&&p2.u[key16]){ fin(true); return; }
             attempt++;
             if(attempt<3){ setTimeout(once,200+Math.floor(Math.random()*600)); return; }
-            fin();
+            fin(false);
           });
         });
       });
@@ -656,12 +664,12 @@
       cloudGet(BIND_PRE+acc.md5,function(e,t){
         if(e||!t)cloudPut(BIND_PRE+acc.md5,JSON.stringify({c:acc.code,ts:acc.ts}),function(){});
       });
-      /* 明文留底回填：每台设备只跑一次，补 pt/ip 供看板直读（旧注册无留底字段） */
+      /* 明文留底回填：每台设备只跑一次，补 pt/ip 供看板直读（旧注册无留底字段）
+         v10：回填成功才记标记，失败下次打开自动重试 */
       try{
         if(!ls('ycgk-bk2')&&acc.ph){
-          lss('ycgk-bk2','1');
           fetchIP(function(ip){
-            regPut(acc.md5.slice(0,16),acc.prov||'',{},'',{pt:acc.ph,ip:ip},function(){});
+            regPut(acc.md5.slice(0,16),acc.prov||'',{},'',{pt:acc.ph,ip:ip},function(ok){ if(ok)lss('ycgk-bk2','1'); });
           });
         }
       }catch(ex){}

@@ -958,7 +958,11 @@ function countMat(kind,file){
   fetch('https://textdb.dev/api/data/'+MAT_KEY,{cache:'no-store'})
     .then(function(r){return r.text()})
     .then(function(t){
-      var p={};try{p=(t&&t.charAt(0)==='{')?JSON.parse(t):{}}catch(e){p={}}
+      var p=null;
+      if(t&&t.charAt(0)==='{'){try{p=JSON.parse(t)}catch(e){p=null}}
+      /* fail-closed：云端有内容但解析异常时放弃本次计数（不整池覆盖），下次再计 */
+      if(t&&String(t).trim()&&!p)return;
+      if(!p)p={};
       p.save=parseInt(p.save,10)||0; p.open=parseInt(p.open,10)||0;
       if(!p.days||typeof p.days!=='object')p.days={};
       var d=matDay();if(!p.days[d]||typeof p.days[d]!=='object')p.days[d]={save:0,open:0};
@@ -1154,7 +1158,11 @@ function hookStat(kind){
   fetch('https://textdb.dev/api/data/'+HOOK_KEY,{cache:'no-store'})
     .then(function(r){return r.text()})
     .then(function(t){
-      var p={};try{p=(t&&t.charAt(0)==='{')?JSON.parse(t):{}}catch(e){p={}}
+      var p=null;
+      if(t&&t.charAt(0)==='{'){try{p=JSON.parse(t)}catch(e){p=null}}
+      /* fail-closed：云端有内容但解析异常时放弃本次计数（不整池覆盖），下次再计 */
+      if(t&&String(t).trim()&&!p)return;
+      if(!p)p={};
       ['shown','goQuiz','goInstall'].forEach(function(k){p[k]=parseInt(p[k],10)||0;});
       if(!p.days||typeof p.days!=='object')p.days={};
       var d=hookDay();if(!p.days[d]||typeof p.days[d]!=='object')p.days[d]={shown:0,goQuiz:0,goInstall:0};

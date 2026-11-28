@@ -288,12 +288,16 @@
     return Promise.allSettled(EP_GET.map(function(u){
       return fetch(u, {cache:"no-store"}).then(function(r){ return r.text(); });
     })).then(function(rs){
+      var found=null, sawAny=false;
       for (var i=0;i<rs.length;i++){
         if (rs[i].status==="fulfilled" && rs[i].value && rs[i].value.trim()){
-          try{ var d=JSON.parse(rs[i].value); if (d && d.list) return d; }catch(e){}
+          sawAny=true;
+          try{ var d=JSON.parse(rs[i].value); if (d && d.list) { found=d; break; } }catch(e){}
         }
       }
-      return {list:[]};
+      /* fail-closed：云端有内容但解析不出问卷池结构时中止提交（不整池覆盖），由调用方提示重试 */
+      if(sawAny && !found) return Promise.reject(new Error("pool-abnormal"));
+      return found || {list:[]};
     });
   }
   function saveCloud(obj){
