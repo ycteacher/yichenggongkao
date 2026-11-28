@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>转发送好课 · 亿成公考</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root{
+    --red:#c0271d; --red-dark:#9e1f17; --ink:#26221f; --ink-soft:#5c554e;
+    --paper:#faf6f0; --card:#fff; --line:#e8e0d4; --gold:#b8863b; --green:#15803d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;font-size:16px;}
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px;}
+  section{padding:30px 0;}
+  .kicker{display:inline-block;font-size:13px;letter-spacing:.18em;color:var(--red);font-weight:600;margin-bottom:10px;}
+  h2{font-size:24px;font-weight:800;margin-bottom:14px;}
+  h2 .em{color:var(--red);}
+  .lead{color:var(--ink-soft);font-size:15.5px;margin-bottom:20px;}
+  .btn{display:block;text-align:center;background:var(--red);color:#fff;border-radius:12px;padding:14px 18px;font-size:16.5px;font-weight:800;text-decoration:none;letter-spacing:.02em;border:0;font-family:inherit;cursor:pointer;}
+  .btn:active{background:var(--red-dark);}
+  .btn.ghost{background:#fff;color:var(--red);border:1.5px solid var(--red);}
+  .topbar{background:var(--red-dark);color:#fff;text-align:center;font-size:13.5px;padding:8px 12px;letter-spacing:.05em;}
+  .hero{padding:34px 0 26px;text-align:center;}
+  .hero .tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.1em;background:#fdf0ee;color:var(--red);border:1px solid #f0c9c4;padding:3px 14px;border-radius:999px;}
+  .hero h1{font-size:29px;font-weight:900;margin-top:12px;line-height:1.35;}
+  .hero h1 .em{color:var(--red);}
+  .hero .sub{margin-top:10px;color:var(--ink-soft);font-size:15px;}
+  .reward{display:grid;gap:12px;}
+  .r-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;}
+  .r-ic{font-size:30px;flex:none;line-height:1.2;}
+  .r-card b{font-size:16px;display:block;}
+  .r-card small{display:block;font-size:13px;color:var(--ink-soft);margin-top:4px;line-height:1.65;}
+  .r-price{display:inline-block;font-size:12px;font-weight:800;color:var(--red);background:#fdf0ee;border:1px solid #f0c9c4;border-radius:999px;padding:1px 10px;margin-top:6px;}
+  .steps{counter-reset:st;}
+  .step{position:relative;padding:0 0 16px 44px;}
+  .step::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;}
+  .step::after{content:"";position:absolute;left:14.5px;top:34px;bottom:2px;width:1px;background:var(--line);}
+  .step:last-child::after{display:none;}
+  .step b{font-size:15.5px;display:block;}
+  .step small{display:block;font-size:13px;color:var(--ink-soft);margin-top:3px;line-height:1.65;}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;}
+  .prog{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px;}
+  .prog .cell{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;}
+  .prog .n{font-size:24px;font-weight:900;color:var(--red);}
+  .prog .t{font-size:12px;color:var(--ink-soft);margin-top:2px;}
+  .linkbox{margin-top:14px;background:var(--paper);border:1.5px dashed var(--gold);border-radius:12px;padding:12px 14px;}
+  .linkbox .lb-t{font-size:13px;font-weight:700;color:var(--gold);}
+  .linkbox .lb-v{font-size:13px;word-break:break-all;color:var(--ink-soft);margin-top:6px;line-height:1.6;}
+  .valid-list{list-style:none;margin-top:8px;}
+  .valid-list li{position:relative;padding-left:24px;font-size:14px;margin-bottom:8px;}
+  .valid-list li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800;}
+  .note{font-size:12.5px;color:#a89e92;margin-top:12px;line-height:1.7;}
+  .claim{background:linear-gradient(160deg,#fff 55%,#fdf3f1);border:1.5px solid #f0c9c4;border-radius:14px;padding:18px;}
+  .claim h3{font-size:17px;}
+  .claim .done{color:var(--green);font-weight:800;}
+  .claim .undone{color:var(--ink-soft);}
+  .login-tip{background:#fff8e8;border:1px solid #eedfb8;border-radius:14px;padding:16px 18px;font-size:14.5px;}
+  .invite-banner{background:linear-gradient(135deg,var(--red),var(--red-dark));color:#fff;border-radius:16px;padding:20px 18px;text-align:center;}
+  .invite-banner h3{font-size:20px;font-weight:900;}
+  .invite-banner p{font-size:13.5px;opacity:.94;margin-top:6px;}
+  footer{text-align:center;font-size:12.5px;color:#a89e92;padding:26px 0 40px;}
+  .toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%);background:rgba(38,34,31,.92);color:#fff;font-size:13.5px;padding:9px 18px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:9;}
+  .toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<div class="topbar">亿成公考 · 内测期活动</div>
+
+<!-- 受邀者视角：朋友转发链接进来 -->
+<div id="zfInvitee" hidden>
+  <section class="hero" style="padding-bottom:10px;">
+    <div class="invite-banner">
+      <h3>朋友喊你来刷题了</h3>
+      <p>这是一个给公考人用的免费刷题App：2.7万道真题、六大模块、看视频课不要钱。</p>
+    </div>
+  </section>
+  <section style="padding-top:6px;">
+    <div class="wrap">
+      <div class="panel">
+        <b style="font-size:16px;">两步用上</b>
+        <div class="steps" style="margin-top:12px;">
+          <div class="step"><b>先把App装到手机桌面</b><small>像装普通App一样，装好后桌面有图标，随时点开就刷。</small><a class="btn ghost" href="install-guide.html" style="margin-top:10px;">看安装引导（1分钟）</a></div>
+          <div class="step"><b>注册个账号（只用手机号）</b><small>注册后刷题进度、错题本、视频课都跟着你的账号走。</small><a class="btn" href="index.html" style="margin-top:10px;">去注册 · 进App</a></div>
+        </div>
+        <p class="note">装好后可以截一张桌面图发给喊你来的朋友——TA正在参加转发送好课活动，就差你这一票。</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 发起者视角：规则 + 进度 + 链接 -->
+<div id="zfMain" hidden>
+  <section class="hero">
+    <div class="wrap">
+      <span class="tag">限时活动 · 内测期</span>
+      <h1>转发给 <span class="em">10</span> 个考友<br>送走 <span class="em">整套好课</span></h1>
+      <p class="sub">把下面你的专属链接发给朋友，引导他们把App<b>安装到桌面</b>。满10个有效安装，下面两样直接送你。</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="reward">
+        <div class="r-card"><span class="r-ic">📘</span><div><b>《行测秒题技巧一本通》实体书</b><small>多助公考教研团队编著，广东人民出版社出版。整除＋选项特征、关联词锚定、矛盾排除法——一本拿到题先判断「值不值得硬算」的技巧书。</small><span class="r-price">价值 48 元 · 实体书包邮</span></div></div>
+        <div class="r-card"><span class="r-ic">🎬</span><div><b>81 节录播技巧课</b><small>六大模块（常识、言语、数量、判断、资料、申论）技巧讲解视频全涵盖，从题型判断到秒题套路，慢慢看、反复看。</small><span class="r-price">课包原价 688 元</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <span class="kicker">怎么玩</span>
+      <h2>三步拿走</h2>
+      <div class="steps">
+        <div class="step"><b>复制你的专属链接，发给10个考友</b><small>微信、群里直接发。链接就是你的名片，谁从你的链接进来，后台都记着。</small></div>
+        <div class="step"><b>引导他们把App安装到桌面</b><small>朋友点开链接后，按页内引导安装、注册。安装到桌面才算数（浏览器里收藏的不算）。</small></div>
+        <div class="step"><b>后台自动识别，满10个有效安装就达标</b><small>不用截图凑数——系统按真实使用识别有效用户，达标后老师核实就发放。</small></div>
+      </div>
+      <div class="panel" style="margin-top:6px;">
+        <b style="font-size:15px;">什么样的安装算「有效」？</b>
+        <ul class="valid-list">
+          <li>装到桌面并注册（同一人重复装只算一次）</li>
+          <li>活跃超过 2 天（第二天还回来，才算真在用）</li>
+          <li>刷题超过 100 道</li>
+          <li>看视频课超过 10 分钟</li>
+        </ul>
+        <p class="note">设这道门槛是为了防刷单：找真人、真用App，你的奖励才稳。刷出来的安装不算数，别浪费彼此时间。</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <span class="kicker">我的进度</span>
+      <h2>离拿奖还差 <span class="em" id="pgGap">10</span> 人</h2>
+      <div class="panel">
+        <div class="prog">
+          <div class="cell"><div class="n" id="pgVisit">–</div><div class="t">点开链接</div></div>
+          <div class="cell"><div class="n" id="pgInst">–</div><div class="t">安装到桌面</div></div>
+          <div class="cell"><div class="n" id="pgValid">–</div><div class="t">有效用户</div></div>
+        </div>
+        <div class="linkbox">
+          <div class="lb-t">我的专属链接（点下方按钮复制）</div>
+          <div class="lb-v" id="myLink">生成中…</div>
+        </div>
+        <button class="btn" id="copyLink" style="margin-top:12px;">复制链接 · 去转发</button>
+        <p class="note">朋友点开链接 → 按引导安装注册 → 这里的人数就会动。数据每小时都在更新，刷题、看视频满门槛的才计入「有效用户」。</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="claim" id="claimBox">
+        <h3>达标领取</h3>
+        <p id="claimState" class="undone" style="margin-top:8px;font-size:14.5px;">还没达标：有效用户满 10 人后，这里会变成「已达标」。</p>
+        <p style="font-size:13.5px;color:var(--ink-soft);margin-top:8px;">达标后：加辅导老师微信（微信号 <b id="claimWx">mshongwen</b>，备注「转发达标」），老师会在后台核实你的数据，确认无误就寄书＋开通81节录播课。</p>
+        <button class="btn ghost" id="copyClaim" style="margin-top:12px;">复制达标信息 · 发给老师</button>
+      </div>
+      <p class="note">活动解释权归多助公考；刷单、同设备多装、非真实学习等无效安装不予发放。书寄实体地址，录播课开在你注册的账号里。</p>
+    </div>
+  </section>
+</div>
+
+<!-- 未登录提示 -->
+<div id="zfLogin" hidden>
+  <section style="padding-top:60px;">
+    <div class="wrap">
+      <div class="login-tip">
+        <b>先登录，再领你的专属链接</b>
+        <p style="margin-top:8px;">转发活动按账号记录邀请关系。请先在App里用手机号注册/登录，再回到这个页面领链接。</p>
+        <a class="btn" href="index.html" style="margin-top:14px;">去App登录</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>亿成公考 · 内测期 · 活动最终解释权归多助公考所有</footer>
+<div class="toast" id="toast"></div>
+
+<script src="./assets/yc-track.js?v=5"></script>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},1800);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
+
+  /* 身份：注册账号 md5 前 8 位作为邀请标记 */
+  var acc=null; try{acc=JSON.parse(localStorage.getItem('yicheng-gk-account-v1')||'null');}catch(e){}
+  var myCode=(acc&&acc.md5)?String(acc.md5).slice(0,8):'';
+  var myKey16=(acc&&acc.md5)?String(acc.md5).slice(0,16):'';
+  var BASE='https://ycteacher.github.io/yichenggongkao/zhuanfa.html';
+  var myLink=myCode?(BASE+'?from=zf-'+myCode):'';
+
+  /* 受邀者视角：链接带 from=zf- 进来 */
+  var from='';
+  try{ var m=location.search.match(/[?&]from=(zf-[0-9A-Za-z]{4,16})/); if(m)from=m[1]; }catch(e){}
+  if(from){ $('zfInvitee').hidden=false; document.title='朋友喊你来刷题 · 亿成公考'; }
+  else if(myCode){ $('zfMain').hidden=false; }
+  else { $('zfLogin').hidden=false; }
+
+  if(!$('zfMain').hidden){
+    $('myLink').textContent=myLink;
+    $('copyLink').addEventListener('click',function(){
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(myLink).then(function(){toast('链接已复制，去发给考友吧');},function(){fallbackCopy(myLink);});
+      }else fallbackCopy(myLink);
+    });
+    function fallbackCopy(s){
+      var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');toast('链接已复制，去发给考友吧');}catch(e){toast('复制失败，请长按链接手动复制');}
+      document.body.removeChild(ta);
+    }
+    $('copyClaim').addEventListener('click',function(){
+      var tail=acc&&acc.tail?acc.tail:'';
+      var msg='我参加了转发送好课活动，后台显示已达标（专属标记 zf-'+myCode+'，手机尾号'+(tail||'见账号')+'），请核实发放：《行测秒题技巧一本通》+ 81节录播课。';
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(msg).then(function(){toast('已复制，发给老师即可');},function(){});
+      }else toast('请手动复制上方微信号联系老师');
+    });
+    loadProgress();
+  }
+
+  /* 进度：读事件池 + 用户池，与后台看板同口径 */
+  function poolGet(key,cb){
+    var urls=['https://textdb.online/'+key,'https://textdb.dev/api/data/'+key],i=0;
+    (function next(){
+      if(i>=urls.length){cb(null);return;}
+      fetch(urls[i]+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
+        var d=null;try{d=JSON.parse(t);}catch(e){} cb(d);
+      }).catch(function(){i++;next();});
+    })();
+  }
+  function loadProgress(){
+    var K='zf-'+myCode;
+    poolGet('ycgk-track-v1',function(tr){
+      var evs=(tr&&tr.v===2&&Array.isArray(tr.ev))?tr.ev:[];
+      var visit={},inst={},keyByAnchor={};
+      evs.forEach(function(e){
+        if(!e)return;
+        var k=(e.x&&e.x.k)||e.s||'';
+        if(k!==K)return;
+        if(e.e==='yc_source_visit')visit[e.a]=1;
+        else if(e.e==='yc_source_installed')inst[e.a]=1;
+        else if((e.e==='register_ok'||e.e==='login_ok')&&e.x&&e.x.k)keyByAnchor[e.a]=e.x.k;
+      });
+      poolGet('ycgk-user-v1',function(u){
+        /* 视频观看秒数：按账号汇总明细池（ycgk-vid-dev-v1，每台设备的累计秒） */
+        poolGet('ycgk-vid-dev-v1',function(vd){
+          var devs=(vd&&vd.v===1&&vd.devs)?vd.devs:{};
+          var secByK16={};
+          Object.keys(devs).forEach(function(did){
+            var dv=devs[did]||{};
+            if(!dv.k16)return;
+            var vids=dv.vids||{},sum=0;
+            Object.keys(vids).forEach(function(k){ sum+=(vids[k]&&vids[k].s)||0; });
+            secByK16[dv.k16]=(secByK16[dv.k16]||0)+sum;
+          });
+          var users=(u&&u.u)||{};
+          var valid=0;
+          Object.keys(inst).forEach(function(a){
+            var k16=keyByAnchor[a];
+            if(!k16)return;
+            var rec=users[k16];
+            if(!rec||!rec.s)return;
+            if((rec.s.td||0)>2&&(rec.s.ans||0)>100&&(secByK16[k16]||0)>=600)valid++;
+          });
+          $('pgVisit').textContent=Object.keys(visit).length;
+          $('pgInst').textContent=Object.keys(inst).length;
+          $('pgValid').textContent=valid;
+          $('pgGap').textContent=Math.max(0,10-valid);
+          if(valid>=10){
+            $('claimState').textContent='🎉 已达标！复制下方信息发给老师，核实后就寄书＋开课。';
+            $('claimState').className='done';
+          }
+        });
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
