@@ -1827,6 +1827,33 @@ document.addEventListener('click', function(e){
     if (fb) shell.insertBefore(b, fb); else shell.appendChild(b);
   }
 
+  /* ---------- 1元课常驻报名卡（首页最顶部） ---------- */
+  function addYiyuanCard(){
+    var shell = document.querySelector(".page-shell");
+    if (!shell || document.getElementById("yc-yiyuan-card")) return;
+    if (shell.textContent.indexOf("专项刷题") === -1) return;
+    var d = 6;
+    try {
+      var parts = new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+      var o = {}; parts.forEach(function(x){ o[x.type] = x.value; });
+      d = Math.round((Date.UTC(2026,11,5) - Date.UTC(+o.year, +o.month-1, +o.day)) / 86400000);
+    } catch(e){}
+    var cd = d > 0 ? ('⏳ 距12月5日省考还有 ' + d + ' 天') : '下一战：3月省考 · 现在打基础正合适';
+    var c = document.createElement("div");
+    c.id = "yc-yiyuan-card";
+    c.innerHTML = '<span class="yc-yy-price"><b>¥1</b><i>限时</i></span>' +
+      '<span class="yc-yy-txt">' +
+        '<span class="yc-yy-t">1元 · 3天行测技巧课</span>' +
+        '<span class="yc-yy-s">亿成老师亲自讲 · 近20小时 · 15套考卷精讲 · 1v1答疑</span>' +
+        '<span class="yc-yy-cd">' + cd + '</span>' +
+      '</span>' +
+      '<span class="yc-yy-go">立即报名 ›</span>';
+    c.addEventListener("click", function(){
+      window.location.href = "yiyuan.html";
+    });
+    shell.insertBefore(c, shell.firstChild);
+  }
+
   /* ---------- 启动 ---------- */
   function boot(){
     replaceIcons(); hideProfileCard(); refreshChips(); refreshPtsShort(); dailyBonus(); watchAnswers(); cheatLoop(); frozenNotice();
@@ -1835,9 +1862,9 @@ document.addEventListener('click', function(e){
       if (g.textContent.indexOf("国考专题页") > -1) g.classList.add("yc-grid-3");
     });
   }
-  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addDuiCard(); addSkCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addBetaBanner(); addFbBanner(); addVideoBanner(); });
+  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addDuiCard(); addSkCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner(); addVideoBanner(); });
     mo.observe(document.body, {childList: true, subtree: true});
-    addScanCard(); addDuiCard(); addSkCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addBetaBanner(); addFbBanner(); addVideoBanner();
+    addScanCard(); addDuiCard(); addSkCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner(); addVideoBanner();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
@@ -4437,6 +4464,25 @@ document.addEventListener('click', function(e){
 #yc-sprint-banner .yc-sb-txt i{color:rgba(255,255,255,.85);font-size:11px;font-style:normal}
 #yc-sprint-banner .yc-sb-go{color:rgba(255,255,255,.9);font-size:20px;font-weight:700;flex:none}
 @media (min-width:640px){ #yc-sprint-banner{padding:12px 18px} #yc-sprint-banner .yc-sb-txt b{font-size:16px} }
+
+/* ---------- 1元课常驻报名卡（首页最顶部） ---------- */
+#yc-yiyuan-card{
+  display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:13px 16px;
+  border-radius:16px;cursor:pointer;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#c0271d 0%,#9e1f17 100%);
+  box-shadow:0 6px 20px rgba(176,42,42,.30);
+}
+#yc-yiyuan-card:active{ transform:scale(.985); }
+#yc-yiyuan-card::before{ content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#f5d78e,#e8b44a,#f5d78e); }
+#yc-yiyuan-card .yc-yy-price{ flex:none;width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(245,215,142,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f5d78e; }
+#yc-yiyuan-card .yc-yy-price b{ font-size:20px;font-weight:900;line-height:1; }
+#yc-yiyuan-card .yc-yy-price i{ font-style:normal;font-size:9px;letter-spacing:.15em;margin-top:2px;opacity:.85; }
+#yc-yiyuan-card .yc-yy-txt{ flex:1;min-width:0; }
+#yc-yiyuan-card .yc-yy-t{ color:#fff;font-size:15.5px;font-weight:900;letter-spacing:.3px; }
+#yc-yiyuan-card .yc-yy-s{ color:rgba(255,255,255,.85);font-size:11px;margin-top:3px;line-height:1.5; }
+#yc-yiyuan-card .yc-yy-cd{ display:inline-block;margin-top:5px;background:rgba(0,0,0,.22);border-radius:999px;padding:2px 10px;font-size:10.5px;color:#f5d78e;font-weight:700; }
+#yc-yiyuan-card .yc-yy-go{ flex:none;background:linear-gradient(135deg,#f5d78e,#e8b44a);color:#7a1a12;font-size:13.5px;font-weight:900;padding:10px 16px;border-radius:999px;letter-spacing:.03em; }
+@media (min-width:640px){ #yc-yiyuan-card{padding:15px 20px} #yc-yiyuan-card .yc-yy-t{font-size:17px} }
 </style>
 <script>
 /* ---------- 1元课报名页弹层 v1：老用户打开即强推，新用户停留150秒后底部引导 ---------- */
