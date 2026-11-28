@@ -4474,6 +4474,7 @@ document.addEventListener('click', function(e){
             '<div style="margin-top:14px;display:inline-block;background:rgba(0,0,0,.22);border-radius:999px;padding:5px 16px;font-size:12.5px;color:#f5d78e;font-weight:700">' + cd + '</div>' +
             '<a href="' + PAGE + '" style="display:block;margin-top:18px;background:linear-gradient(135deg,#f5d78e,#e8b44a);color:#7a1a12;font-size:17px;font-weight:900;padding:14px;border-radius:12px;text-decoration:none;letter-spacing:.04em">1元报名 · 立即占位 ›</a>' +
             '<div style="margin-top:10px;font-size:11px;opacity:.65">付1元＝3天完整听课权 · 无任何后续强制消费</div>' +
+            '<div data-yy-mute style="margin-top:8px;font-size:11px;opacity:.55;cursor:pointer;text-decoration:underline">本次刷题不再提醒</div>' +
           '</div>' +
         '</div>';
     } else {
@@ -4496,20 +4497,29 @@ document.addEventListener('click', function(e){
   }
 
   function show(strong){
+    if (muted()) return;
     if (document.getElementById('yc-yy-strong') || document.getElementById('yc-yy-soft')) return;
     var el = build(strong);
     document.body.appendChild(el);
     el.querySelectorAll('[data-yy-x]').forEach(function(x){
       x.addEventListener('click', function(){ el.remove(); });
     });
+    el.querySelectorAll('[data-yy-mute]').forEach(function(m){
+      m.addEventListener('click', function(){ try { sessionStorage.setItem('ycgk.yiyuan.mute', '1'); } catch(e){} el.remove(); });
+    });
     el.addEventListener('click', function(e){ if (e.target === el) el.remove(); });
     if (!strong) { state.n = 1; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+  }
+
+  function muted(){
+    try { return sessionStorage.getItem('ycgk.yiyuan.mute') === '1'; } catch(e){ return false; }
   }
 
   if (isNew) {
     setTimeout(function(){ show(false); }, 150000);
   } else {
     setTimeout(function(){ show(true); }, 600);
+    setInterval(function(){ show(true); }, 180000); /* 刷题期间每3分钟弹一次，点「本次不再提醒」后本会话停弹 */
   }
 })();
 </script>
