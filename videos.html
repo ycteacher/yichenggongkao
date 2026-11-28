@@ -558,10 +558,11 @@ var vtrack = (function(){
   var KEY = 'ycgk-vid-v1';
   var GETS = ['https://textdb.dev/api/data/', 'https://textdb.online/'];
   function get(cb){
-    var i = 0;
+    var i = 0, saw = false;
     (function next(){
-      if (i >= GETS.length) { cb(null); return; }
+      if (i >= GETS.length) { cb(null, saw); return; }
       fetch(GETS[i++] + KEY, { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(t){
+        if (t && String(t).trim()) saw = true;
         if (!t || t.charAt(0) !== '{') { next(); return; }
         try { cb(JSON.parse(t)); } catch(e) { next(); }
       }).catch(function(){ next(); });
@@ -643,7 +644,9 @@ var vtrack = (function(){
   }
   function devFlush(done){
     if (!Object.keys(devPend).length) { done && done(true); return; }
-    get2(function(pool){
+    get2(function(pool, saw){
+      /* fail-closed：云端有内容但解析异常时放弃本次合并写（本地计数保留），绝不整池覆盖 */
+      if(saw && (!pool || typeof pool !== 'object')){ done && done(false); return; }
       var p = pool && typeof pool === 'object' ? pool : {};
       if (!p.devs || typeof p.devs !== 'object') p.devs = {};
       Object.keys(devPend).forEach(function(did){
@@ -670,10 +673,11 @@ var vtrack = (function(){
   }
   function lastT(dev){ var m=0; Object.keys(dev.vids||{}).forEach(function(k){ if((dev.vids[k].t||0)>m)m=dev.vids[k].t; }); return m; }
   function get2(cb){
-    var i = 0;
+    var i = 0, saw = false;
     (function next(){
-      if (i >= GETS.length) { cb(null); return; }
+      if (i >= GETS.length) { cb(null, saw); return; }
       fetch(GETS[i++] + DEV_KEY, { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(t){
+        if (t && String(t).trim()) saw = true;
         if (!t || t.charAt(0) !== '{') { next(); return; }
         try { cb(JSON.parse(t)); } catch(e) { next(); }
       }).catch(function(){ next(); });
@@ -689,7 +693,9 @@ var vtrack = (function(){
   function flush(){
     try { devFlush(); } catch(eDF) {}
     if (!Object.keys(pending).length) return;
-    get(function(pool){
+    get(function(pool, saw){
+      /* fail-closed：云端有内容但解析异常时放弃本次合并写（本地计数保留，等下轮再试），绝不整池覆盖 */
+      if(saw && (!pool || typeof pool !== 'object')) return;
       var p = pool && typeof pool === 'object' ? pool : {};
       if (!p.videos || typeof p.videos !== 'object') p.videos = {};
       if (!p.meta || typeof p.meta !== 'object') p.meta = {};
@@ -779,10 +785,11 @@ var vtrack = (function(){
     }
     var LDID = lid();
     function lget(cb){
-      var i = 0;
+      var i = 0, saw = false;
       (function next(){
-        if (i >= LGETS.length) { cb(null); return; }
+        if (i >= LGETS.length) { cb(null, saw); return; }
         fetch(LGETS[i++] + LKEY, { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(t){
+          if (t && String(t).trim()) saw = true;
           if (!t || t.charAt(0) !== '{') { next(); return; }
           try { cb(JSON.parse(t)); } catch(e) { next(); }
         }).catch(function(){ next(); });
@@ -793,8 +800,10 @@ var vtrack = (function(){
     }
     function beat(){
       var now = Date.now();
-      lget(function(pool){
+      lget(function(pool, saw){
         try{
+          /* fail-closed：云端有内容但解析异常时跳过本次心跳写，绝不整池覆盖 */
+          if(saw && (!pool || typeof pool !== 'object')) return;
           var p = pool && typeof pool === 'object' ? pool : {};
           if (!p.online || typeof p.online !== 'object') p.online = {};
           if (!p.act || typeof p.act !== 'object') p.act = {};
@@ -822,6 +831,8 @@ var vtrack = (function(){
       var K16=acc.md5.slice(0,16), UKEY='ycgk-user-v1';
       fetch('https://textdb.dev/api/data/'+UKEY,{cache:'no-store'}).then(function(r){ return r.text(); }).then(function(t){
         var pool=null; try{ pool=t?JSON.parse(t):null; }catch(e){}
+        /* fail-closed：云端有内容但解析异常时放弃本次计数，绝不整池覆盖用户池 */
+        if(t&&String(t).trim()&&(!pool||typeof pool!=='object'||!pool.u))return;
         if(!pool||typeof pool!=='object'||!pool.u)pool={v:1,u:{}};
         var rec=pool.u[K16]||{n:'',p:'',t:0,c:'',tl:'',s:{}};
         if(!rec.s||typeof rec.s!=='object')rec.s={};

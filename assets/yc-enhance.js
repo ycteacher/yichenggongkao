@@ -309,12 +309,16 @@
   function sendReport(rep, cb){
     Promise.allSettled(EP_GET.map(function(u){ return fetch(u, { cache: 'no-store' }).then(function(r){ return r.text(); }); }))
       .then(function(rs){
-        var obj = { list: [] };
+        /* fail-closed：云端有内容但解析不出报错池结构时，放弃本次上报（报告留在本地待重发），绝不整池覆盖 */
+        var obj = null, sawAny = false;
         for (var i = 0; i < rs.length; i++){
           if (rs[i].status === 'fulfilled' && rs[i].value && rs[i].value.trim()){
+            sawAny = true;
             try { var d = JSON.parse(rs[i].value); if (d && d.list) { obj = d; break; } } catch(e){}
           }
         }
+        if (sawAny && !obj){ cb(false); return; }
+        obj = obj || { list: [] };
         obj.list = obj.list || [];
         obj.list.unshift(rep);
         if (obj.list.length > 300) obj.list = obj.list.slice(0, 300);
@@ -322,6 +326,7 @@
         return Promise.allSettled(EP_PUT.map(function(f){ return f(str); }));
       })
       .then(function(rs){
+        if(!rs) return; /* 上一阶段已放弃上报并回调，这里直接结束 */
         var ok = rs.some && rs.some(function(r){ return r.status === 'fulfilled'; });
         cb(!!ok);
       })
