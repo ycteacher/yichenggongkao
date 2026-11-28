@@ -40,27 +40,44 @@ BASE_SHAPES = {
     "boot": [(40, 20), (62, 20), (62, 58), (92, 58), (92, 84), (40, 84)],
 }
 
+def _shape_key(pts):
+    """平移归一化后的顶点集（忽略绕向与起点），用于形状级去重。"""
+    mx = min(p[0] for p in pts); my = min(p[1] for p in pts)
+    return tuple(sorted((round(x - mx, 1), round(y - my, 1)) for x, y in pts))
+
+
 def gen_rotate(rng, diff):
     name = rng.choice(list(BASE_SHAPES))
     base = BASE_SHAPES[name]
     ang = rng.choice([90, 180, 270]) if diff <= 2 else rng.choice([45, 135, 225])
     correct = rot(base, ang)
-    dis_mir = rot(mirror(base), ang)          # 镜像后旋转
+    dis_mir = rot(mirror(base), ang)          # 镜像后旋转（对称图形下可能与正确项同形）
     dis_off = rot(base, ang + rng.choice([45, -45, 90]))  # 角度不对
     dis_mir2 = mirror(rot(base, ang))          # 旋转后镜像
-    opts = [svg_wrap(poly_svg(correct)), svg_wrap(poly_svg(dis_mir)),
-            svg_wrap(poly_svg(dis_off)), svg_wrap(poly_svg(dis_mir2))]
-    # 去重（不同构造理论上不同，保险起见检查）
-    seen = []
-    for o in opts:
-        if o in seen:
-            return None
-        seen.append(o)
+    cands = [correct, dis_mir, dis_off, dis_mir2]
+    keys = [_shape_key(c) for c in cands]
+    opts = [svg_wrap(poly_svg(cands[0]))]
+    used = {keys[0]}
+    # 镜像干扰项与正确项同形时（轴对称基础图形），用确定性角度回退，不消耗随机数
+    fallback = [ang + 180, ang + 90, ang - 90, ang + 135, ang - 135]
+    for i in range(1, 4):
+        c, k = cands[i], keys[i]
+        if k in used:
+            for fa in fallback:
+                c2 = rot(base, fa % 360)
+                k2 = _shape_key(c2)
+                if k2 not in used:
+                    c, k = c2, k2
+                    break
+            else:
+                return None
+        used.add(k)
+        opts.append(svg_wrap(poly_svg(c)))
     ans = 0
-    expl = (f"【旋转】把题干图形绕中心旋转{ang}度，各顶点的相对位置关系保持不变，只有整体方向改变，即得正确选项。"
-            f"其余选项要么是先翻转（镜像）再旋转，图形左右关系反了；要么旋转角度不对，方向对不上，均排除。")
+    expl = (f"【旋转】把题干图形绕中心顺时针旋转{ang}度，各顶点的相对位置关系保持不变，只有整体方向改变，即得正确选项。"
+            f"其余选项要么是逆时针旋转（方向反了），要么是先翻转（镜像）再旋转、图形左右关系反了，要么旋转角度不对，均排除。")
     fig = svg_wrap(poly_svg(base))
-    return {"prompt": f"下列哪个图形是由题干图形绕中心旋转{ang}度后得到的？", "fig": fig,
+    return {"prompt": f"下列哪个图形是由题干图形绕中心顺时针旋转{ang}度后得到的？", "fig": fig,
             "options": opts, "answer": ans, "explanation": expl, "diff": diff, "__sub": "旋转"}
 
 # ---------------- 图推2：一笔画（奇点数） ----------------
@@ -274,10 +291,14 @@ def gen_xor(rng, diff):
 
 # ---------------- 图推5：对称轴方向 ----------------
 def gen_sym(rng, diff):
-    # 题干：竖直对称轴图形（等腰三角形朝上）
-    fig = svg_wrap(poly_svg([(60, 22), (96, 96), (24, 96)]))
+    # 题干：竖直对称轴图形（等腰三角形朝上，尺寸随机变化避免跨省重复）
+    top = rng.choice([18, 22, 26, 30])
+    half = rng.choice([30, 36, 42])
+    base_y = rng.choice([92, 96, 100])
+    stem = [(60, top), (60 + half, base_y), (60 - half, base_y)]
+    fig = svg_wrap(poly_svg(stem))
     shapes = {
-        "v": poly_svg([(60, 22), (96, 96), (24, 96)]),                       # 竖轴
+        "v": poly_svg(stem),                                                 # 竖轴
         "h": poly_svg([(22, 60), (96, 24), (96, 96)]),                       # 横轴
         "d": poly_svg([(30, 30), (90, 30), (90, 90)]),                       # 斜轴(对角)
         "n": poly_svg([(24, 24), (96, 24), (60, 60), (96, 96), (24, 96)]),   # 无轴(中心对称)
@@ -296,6 +317,13 @@ def gen_tuitui(rng, kind, diff):
     for _ in range(8):
         q = f(rng, diff)
         if q:
+            if kind != "sym":
+                # 选项洗牌：打散正确项位置，避免答案分布偏斜
+                # （rotate/xor/onestroke 解析不含「A项/B项」等字母引用，洗牌不会造成解析错位）
+                perm = [0, 1, 2, 3]
+                rng.shuffle(perm)
+                q["options"] = [q["options"][p] for p in perm]
+                q["answer"] = perm.index(q["answer"])
             return q
     return None
 
@@ -412,7 +440,7 @@ def gen_math(rng, kind, diff):
         e = f"【容斥】至少喜欢一科＝{A}+{B}−{both}＝{A+B-both}人，都不喜欢＝{total}−{A+B-both}＝{neither}人。两集合公式：A+B−都，再用总数减它。"
         return mk_math(p, str(neither), ds, e, diff, "容斥问题")
     if kind == "nianling":
-        s = rng.choice([40, 50, 60]); k = 5; bei = 2
+        s = rng.choice([40, 50, 60, 70, 80]); k = rng.choice([3, 5, 8, 10]); bei = rng.choice([2, 3])
         fu = Fraction(bei * (s + 2 * k), bei + 1) - k
         if fu.denominator != 1: return None
         fu = int(fu); zi = s - fu
@@ -422,30 +450,43 @@ def gen_math(rng, kind, diff):
         e = f"【年龄】{k}年后两人共{s+2*k}岁，父亲占{bei}份、儿子占1份，父亲那时{bei*(s+2*k)//(bei+1)}岁，今年{fu}岁。年龄题把选项代回去验更快。"
         return mk_math(p, str(fu), ds, e, diff, "年龄问题")
     if kind == "zuibuli":
-        n = rng.choice([3, 4]); m = rng.choice([10, 12])
-        ans = n + 1
-        p = f"抽屉里有{n}种不同颜色的袜子各{m}只混放在一起，黑暗中至少摸出几只，才能保证配成同色的两双（4只同色）？"
-        # 保证4只同色：最坏每种各取3只 → n*3+1
-        ans = n * 3 + 1
-        ds = [n + 1, n * 3, n * 2 + 1]
-        e = f"【最不利】想最倒霉的情况：每种颜色各摸出3只仍凑不成同色4只，共{n}×3={n*3}只；再摸1只必然凑成同色4只，共{n*3+1}只。「保证」类先想最坏再加1。"
+        n = rng.choice([3, 4, 5]); m = rng.choice([8, 10, 12, 15])
+        if rng.random() < 0.5:
+            ans = n + 1
+            p = f"抽屉里有{n}种颜色各{m}只的袜子混放在一起，黑暗中至少摸出几只，才能保证有2只袜子颜色相同？"
+            ds = [n, n * 2, m]
+            e = f"【最不利】想最倒霉的情况：每种颜色各摸出1只仍凑不成同色2只，共{n}只；再摸1只必然与其中某只同色，共{n+1}只。「保证」类先想最坏情况再加1。"
+        else:
+            ans = n * 3 + 1
+            p = f"抽屉里有{n}种颜色各{m}只的袜子混放在一起，黑暗中至少摸出几只，才能保证配成同色的两双（4只同色）？"
+            ds = [n + 1, n * 3, n * 2 + 1]
+            e = f"【最不利】想最倒霉的情况：每种颜色各摸出3只仍凑不成同色4只，共{n}×3={n*3}只；再摸1只必然凑成同色4只，共{n*3+1}只。「保证」类先想最坏再加1。"
         return mk_math(p, str(ans), ds, e, diff, "最不利构造")
     if kind == "jige":
-        x = rng.choice([10, 20, 30])
-        chg = Fraction(x * x, 100)
+        x = rng.choice([5, 10, 15, 20, 25, 30])
         p = f"一个长方形的长增加{x}%，宽减少{x}%，面积比原来变化多少？"
-        ans = f"减少{chg.numerator if chg.denominator==1 else ''}{chg}%"
-        ans = f"减少{x*x//100 if (x*x)%100==0 else x*x/100:g}%"
+        ans = f"减少{x*x/100:g}%"
         ds = ["不变", f"增加{x*x/100:g}%", f"减少{x}%"]
         e = f"【几何比例】面积变为(1+{x/100:g})×(1−{x/100:g})＝1−{x*x/100:g}，即减少{x*x/100:g}%。一增一减同幅度，面积必变小，减幅是幅度的平方。"
         return mk_math(p, ans, ds, e, diff, "几何问题")
     if kind == "niuchicao":
-        n1, t1, n2, t2 = 10, 20, 15, 10
+        _NIU = [
+            ((10, 20, 15, 10), [25, 30, 15]),
+            ((12, 20, 16, 10), [28, 18, 48, 13]),
+            ((8, 20, 12, 10), [24, 14, 44, 12]),
+            ((20, 10, 15, 20), [30, 20, 35, 15]),
+            ((16, 12, 12, 20), [26, 16, 36, 11]),
+            ((10, 15, 8, 20), [22, 12, 32, 7]),
+            ((18, 12, 14, 18), [30, 18, 12, 42]),
+            ((9, 16, 7, 20), [17, 9, 33, 5]),
+            ((14, 12, 10, 18), [26, 14, 38]),
+        ]
+        (n1, t1, n2, t2), n3s = rng.choice(_NIU)
+        n3 = rng.choice(n3s)
         grow = Fraction(n1 * t1 - n2 * t2, t1 - t2)
         init = n1 * t1 - grow * t1
-        n3 = rng.choice([25, 30])
         days = Fraction(init, n3 - grow)
-        if days.denominator != 1: return None
+        if grow <= 0 or init <= 0 or days.denominator != 1: return None
         p = f"一片牧场，{n1}头牛{t1}天吃完草，{n2}头牛{t2}天吃完。假设草每天均匀生长，{n3}头牛几天吃完？"
         ds = [int(days) + 2, int(days) - 1, int(days) + 5]
         e = (f"【牛吃草】草每天生长＝({n1}×{t1}−{n2}×{t2})÷({t1}−{t2})＝{grow}份；原有草＝{n1}×{t1}−{grow}×{t1}＝{init}份。"
@@ -457,15 +498,16 @@ def gen_math(rng, kind, diff):
         tot = v + add
         r = Fraction(salt * 100, tot)
         rs = f"{r.numerator}/{r.denominator}%" if r.denominator != 1 else f"{r.numerator}%"
-        p = f"有{v}克浓度为{c1}%的盐水，加入{add}克浓度为{c2}%的盐水，混合后浓度是多少？"
+        p = f"{v}克{c1}%的盐水，加入{add}克{c2}%的盐水，混合后浓度是多少？"
         ds = [f"{c1+1}%", f"{(c1+c2)//2}%", f"{c2-2}%"]
         e = f"【浓度】盐＝{v}×{c1}%＋{add}×{c2}%＝{salt}克，总重{tot}克，浓度＝{salt}÷{tot}≈{rs}。浓度=盐÷总重，别把浓度直接相加。"
         return mk_math(p, rs, ds, e, diff, "浓度问题")
     if kind == "gailv":
         n = rng.choice([5, 6, 8]); k = rng.choice([2, 3])
+        box = rng.choice(["袋", "盒", "箱"])
         from math import comb
         total = comb(n, k)
-        p = f"袋中有{n}个不同的小球，随机取出{k}个，其中恰好含有指定的某1个球的取法有多少种？"
+        p = f"{box}中有{n}个不同的小球，任取{k}个，恰好含有指定的某1个球的取法有多少种？"
         ans = comb(n - 1, k - 1)
         ds = [comb(n - 1, k), total, comb(n - 1, k - 2)]
         e = f"【排列组合】指定球必取，再从剩下{n-1}个里取{k-1}个：C({n-1},{k-1})={ans}种。总取法C({n},{k})={total}种作分母可求概率。"
