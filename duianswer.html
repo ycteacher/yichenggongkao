@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027国考对答案 · 亿成公考</title>
+<script src="./assets/yc-track.js?v=4"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#F7F4EF;color:#202020;min-height:100vh;padding:16px 14px 40px}
+.wrap{max-width:48rem;margin:0 auto}
+h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+.sub{font-size:12px;color:#8A8378;margin-top:4px;line-height:1.7}
+.banner{margin-top:14px;border-radius:16px;padding:16px;background:linear-gradient(135deg,#B02A2A,#DC2626);color:#fff;box-shadow:0 4px 14px rgba(176,42,42,.35)}
+.banner .bt{font-size:17px;font-weight:800}
+.banner .bs{font-size:12px;opacity:.92;margin-top:5px;line-height:1.7}
+.notice{margin-top:12px;background:#FFF8E8;border:1.5px solid #F0E0B8;border-radius:14px;padding:11px 13px;font-size:12px;line-height:1.8;color:#7A6A3A}
+.notice b{color:#9A7B2A}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.meta .up{font-size:11.5px;color:#8A8378}
+.meta .cnt{font-size:11.5px;color:#B02A2A;font-weight:700}
+.grp-t{margin:18px 0 8px;font-size:14px;font-weight:800;color:#3a3630;display:flex;align-items:center;gap:7px}
+.grp-t i{width:4px;height:14px;border-radius:2px;background:#B02A2A;display:inline-block}
+.qcard{background:#FFFDF8;border:1.5px solid #F0E4D4;border-radius:16px;padding:14px 15px;margin-top:10px;box-shadow:0 2px 10px rgba(32,32,32,.04)}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qno{font-size:11px;font-weight:800;color:#fff;background:#B02A2A;border-radius:99px;padding:3px 10px}
+.qsrc{font-size:10.5px;color:#B3AC9E}
+.qt{font-size:14px;line-height:1.8;margin-top:9px;color:#3a3630;white-space:pre-wrap}
+.opts{margin-top:9px;display:flex;flex-direction:column;gap:5px}
+.opt{font-size:13.5px;line-height:1.7;color:#3a3630;border:1.5px solid #EDE5D6;border-radius:10px;padding:8px 11px;background:#fff}
+.opt.right{border-color:#2E9E5B;background:#F0FAF3;font-weight:700}
+.ansbar{margin-top:10px;display:flex;align-items:center;gap:8px}
+.ans{font-size:12px;font-weight:800;color:#2E9E5B;background:#EAF7EF;border-radius:99px;padding:4px 12px}
+.expbtn{font-size:12px;font-weight:700;color:#B02A2A;background:#FBEFEF;border:0;border-radius:99px;padding:4px 12px;cursor:pointer;font-family:inherit}
+.exp{display:none;font-size:12.5px;line-height:1.9;margin-top:9px;color:#5b5560;background:#F7F5F0;border-radius:10px;padding:10px 12px;white-space:pre-wrap}
+.exp.show{display:block}
+.empty{margin-top:18px;text-align:center;background:#FFFDF8;border:1.5px dashed #E0D5C2;border-radius:16px;padding:34px 18px}
+.empty .e1{font-size:15px;font-weight:800;color:#6B6558}
+.empty .e2{font-size:12.5px;color:#8A8378;margin-top:8px;line-height:1.8}
+.foot{margin-top:20px;font-size:11px;color:#B3AC9E;line-height:1.8;text-align:center}
+.home{display:inline-flex;align-items:center;gap:4px;color:#8A8378;font-size:12px;text-decoration:none;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="./index.html">‹ 返回首页</a>
+  <h1>🎯 2027国考对答案</h1>
+  <p class="sub">考试结束后，我们智能抓取全网网友回忆版整理上架，考后陆续更新，随时回来看。</p>
+
+  <div class="banner">
+    <div class="bt">2027国考 · 对答案专区</div>
+    <div class="bs">行测 + 申论回忆版题目与参考解析，考后陆续更新。对完答案心里有数，回来继续刷题备面试。</div>
+  </div>
+
+  <div class="notice">
+    <b>参考说明：</b>本专区内容由智能抓取的网友回忆版整理而来，题目文字、选项顺序与答案可能与真实试卷存在出入，<b>仅供考后参考对答案，一切以官方公布为准</b>。
+  </div>
+
+  <div class="meta">
+    <span class="up" id="upTime">更新时间：—</span>
+    <span class="cnt" id="cnt"></span>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="empty" id="empty">
+    <div class="e1">回忆版整理中…</div>
+    <div class="e2">考试结束后我们第一时间全网抓取回忆版，整理好就上架。<br>先去刷题，更新了再回来对。</div>
+  </div>
+
+  <div class="foot">内容由智能抓取的网友回忆整理，仅供参考，以官方公布为准</div>
+</div>
+
+<script src="./assets/dui-2027.js?v=1"></script>
+<script>
+(function(){
+  var data = window.DUI_2027 || {};
+  var groups = data.groups || [];
+  var total = 0;
+  groups.forEach(function(g){ total += (g.items||[]).length; });
+  if (data.updated) document.getElementById("upTime").textContent = "更新时间：" + data.updated;
+  if (total) document.getElementById("cnt").textContent = "已整理 " + total + " 题";
+  if (!total) return;
+  document.getElementById("empty").style.display = "none";
+  var list = document.getElementById("list");
+  var no = 0;
+  groups.forEach(function(g){
+    var t = document.createElement("div");
+    t.className = "grp-t";
+    t.innerHTML = "<i></i>" + (g.name || "题目");
+    list.appendChild(t);
+    (g.items||[]).forEach(function(it){
+      no++;
+      var card = document.createElement("div");
+      card.className = "qcard";
+      var opts = (it.opts||[]).map(function(o, i){
+        var right = it.ans && (it.ans === "ABCD"[i]);
+        return '<div class="opt' + (right ? ' right' : '') + '">' + "ABCD"[i] + '. ' + o + '</div>';
+      }).join("");
+      card.innerHTML =
+        '<div class="qhead"><span class="qno">第' + no + '题</span><span class="qsrc">网友回忆版</span></div>' +
+        '<div class="qt">' + (it.q || "") + '</div>' +
+        '<div class="opts">' + opts + '</div>' +
+        '<div class="ansbar"><span class="ans">参考答案 ' + (it.ans || "—") + '</span>' +
+        (it.exp ? '<button class="expbtn">看解析</button>' : '') + '</div>' +
+        (it.exp ? '<div class="exp">' + it.exp + '</div>' : '');
+      var btn = card.querySelector(".expbtn");
+      if (btn) btn.addEventListener("click", function(){
+        card.querySelector(".exp").classList.toggle("show");
+      });
+      list.appendChild(card);
+    });
+  });
+})();
+</script>
+</body>
+</html>
