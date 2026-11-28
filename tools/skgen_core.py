@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 """12月省考专区题库生成核心：数字推理/数学运算/科学推理(脚本验算) + 图形推理(出题器SVG规范, 难度1-3)"""
 import random
+
+# 数学题选项洗牌专用：固定种子保证生成结果可复现（此前用全局 random 导致每次运行选项顺序不同）
+_SHUF = random.Random(20261206)
 from fractions import Fraction
 
 # ---------------- SVG 基础（对齐图推出题器规范） ----------------
@@ -394,9 +397,7 @@ def mk_math(prompt, correct, ds, expl, diff, sub):
         d = str(correct) + str(len(opts) + 1)
         if d not in seen:
             seen.append(d); opts.append(d)
-    rng.shuffle(opts) if hasattr(mk_math, "r") else None
-    import random as _r
-    _r.shuffle(opts)
+    _SHUF.shuffle(opts)
     ans = opts.index(str(correct))
     return {"prompt": prompt, "options": opts, "answer": ans, "explanation": expl, "diff": diff, "__sub": sub}
 

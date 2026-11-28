@@ -12,11 +12,12 @@ BAD = ("押题", "命中率", "保过", "上岸", "灵光")
 rng = random.Random(20261206)
 
 def remap_letters(expl, perm):
-    # 原字母 i(A=0..D=3) 在洗牌后的新字母
-    table = {}
-    for i in range(4):
-        table[chr(65 + i)] = chr(65 + perm[i])
-    return re.sub(r'([A-D])项', lambda m: table[m.group(1)] + '项', expl)
+    # 原字母 i(A=0..D=3) 洗牌后的新位置 = perm.index(i)
+    # 「A、B、C项」等字母串整体重映射，避免只改最后一个字母
+    table = {chr(65 + i): chr(65 + perm.index(i)) for i in range(4)}
+    return re.sub(r'[A-D](?:[、,][A-D])*(?:[三四两])?项',
+                  lambda m: ''.join(table.get(ch, ch) for ch in m.group(0)),
+                  expl)
 
 def check(code, q, idx):
     errs = []
