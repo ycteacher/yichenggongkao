@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12月省考专区 · 亿成公考</title>
+<script src="./assets/yc-track.js?v=4"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#F7F4EF;color:#202020;min-height:100vh;padding:16px 14px 40px}
+.wrap{max-width:48rem;margin:0 auto}
+h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+.sub{font-size:12px;color:#8A8378;margin-top:4px;line-height:1.7}
+.banner{margin-top:14px;border-radius:16px;padding:16px;background:linear-gradient(135deg,#B02A2A,#E05656);color:#fff;box-shadow:0 4px 14px rgba(176,42,42,.35)}
+.banner .bt{font-size:17px;font-weight:800}
+.banner .bs{font-size:12px;opacity:.92;margin-top:5px;line-height:1.7}
+.notice{margin-top:12px;background:#FFF8E8;border:1.5px solid #F0E0B8;border-radius:14px;padding:11px 13px;font-size:12px;line-height:1.8;color:#7A6A3A}
+.notice b{color:#9A7B2A}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.tab{border:1.5px solid #EDE5D6;background:#FFFDF8;border-radius:12px;padding:9px 4px;text-align:center;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab .tn{font-size:14px;font-weight:800;color:#3a3630}
+.tab .ti{font-size:10px;color:#B3AC9E;margin-top:2px}
+.tab.on{border-color:#B02A2A;background:#FBEFEF}
+.tab.on .tn{color:#B02A2A}
+.tab .done{font-size:9.5px;color:#2E9E5B;font-weight:700}
+.pinfo{margin-top:14px;background:#FFFDF8;border:1.5px solid #F0E4D4;border-radius:16px;padding:14px 15px}
+.pinfo .pn{font-size:16px;font-weight:800;color:#B02A2A}
+.pinfo .pm{font-size:11.5px;color:#8A8378;margin-top:3px}
+.pinfo .pf{font-size:12.5px;line-height:1.8;color:#5b5560;margin-top:8px}
+.prog{margin-top:10px;font-size:11.5px;color:#2E9E5B;font-weight:700}
+.grp-t{margin:18px 0 8px;font-size:14px;font-weight:800;color:#3a3630;display:flex;align-items:center;gap:7px}
+.grp-t i{width:4px;height:14px;border-radius:2px;background:#B02A2A;display:inline-block}
+.qcard{background:#FFFDF8;border:1.5px solid #F0E4D4;border-radius:16px;padding:14px 15px;margin-top:10px;box-shadow:0 2px 10px rgba(32,32,32,.04)}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qno{font-size:11px;font-weight:800;color:#fff;background:#B02A2A;border-radius:99px;padding:3px 10px}
+.qdiff{font-size:10px;color:#B3AC9E}
+.qt{font-size:14px;line-height:1.8;margin-top:9px;color:#3a3630;white-space:pre-wrap}
+.qfig{margin-top:9px}
+.qfig svg,.opts svg{display:block}
+.opts{margin-top:9px;display:flex;flex-direction:column;gap:6px}
+.opt{font-size:13.5px;line-height:1.7;color:#3a3630;border:1.5px solid #EDE5D6;border-radius:10px;padding:8px 11px;background:#fff;cursor:pointer;display:flex;align-items:center;gap:8px}
+.opt .ol{font-size:11px;font-weight:800;color:#8A8378;flex:none}
+.opt svg{max-width:110px}
+.opt.right{border-color:#2E9E5B;background:#F0FAF3}
+.opt.wrong{border-color:#D9534F;background:#FBF0F0}
+.opt.dis{cursor:default;opacity:.92}
+.ansbar{margin-top:10px;display:none;align-items:flex-start;gap:8px}
+.ansbar.show{display:flex}
+.verdict{font-size:12px;font-weight:800;border-radius:99px;padding:4px 12px;flex:none}
+.verdict.ok{color:#2E9E5B;background:#EAF7EF}
+.verdict.no{color:#D9534F;background:#FBEFEF}
+.exp{font-size:12.5px;line-height:1.9;color:#5b5560;background:#F7F5F0;border-radius:10px;padding:10px 12px;white-space:pre-wrap}
+.foot{margin-top:20px;font-size:11px;color:#B3AC9E;line-height:1.8;text-align:center}
+.home{display:inline-flex;align-items:center;gap:4px;color:#8A8378;font-size:12px;text-decoration:none;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="./index.html">‹ 返回首页</a>
+  <h1>🏛️ 12月省考专区</h1>
+  <p class="sub">12月5日—6日笔试的八省市均为独立命题，题型风格与国考、联考差别很大。选你考的省份，专刷本土特色题型。</p>
+
+  <div class="banner">
+    <div class="bt">12月省考 · 本土题型专项训练</div>
+    <div class="bs">北京 · 上海 · 江苏 · 浙江 · 山东 · 广东 · 天津 · 四川，八省市独立命题，按各省考情单独组题，考什么练什么。</div>
+  </div>
+
+  <div class="notice">
+    <b>使用说明：</b>题目按各省历年考情特点自主研发整理，图形题按难度分级出题，<b>仅供考前针对性训练参考</b>。先选省份，再逐题点选作答，答完立即看解析。
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+
+  <div class="foot">题目按各省考情自主研发整理，仅供考前训练参考 · 祝考试顺利</div>
+</div>
+
+<script src="./assets/sk-js.js?v=1"></script>
+<script src="./assets/sk-sh.js?v=1"></script>
+<script src="./assets/sk-bj.js?v=1"></script>
+<script src="./assets/sk-zj.js?v=1"></script>
+<script src="./assets/sk-sd.js?v=1"></script>
+<script src="./assets/sk-gd.js?v=1"></script>
+<script src="./assets/sk-tj.js?v=1"></script>
+<script src="./assets/sk-sc.js?v=1"></script>
+<script>
+(function(){
+  var BANKS = window.SK_BANKS || {};
+  var ORDER = ["js","sh","bj","zj","sd","gd","tj","sc"];
+  var LSK = "ycgk.skzone.v1";
+  var prog = {};
+  try { prog = JSON.parse(localStorage.getItem(LSK) || "{}"); } catch(e) { prog = {}; }
+  var cur = null;
+
+  function saveProg(){ try { localStorage.setItem(LSK, JSON.stringify(prog)); } catch(e){} }
+  function doneCount(code){
+    var p = prog[code] || {}, n = 0;
+    for (var k in p) if (p[k]) n++;
+    return n;
+  }
+  function totalCount(code){
+    var b = BANKS[code]; if (!b) return 0;
+    var n = 0; b.groups.forEach(function(g){ n += g.items.length; });
+    return n;
+  }
+
+  function renderTabs(){
+    var el = document.getElementById("tabs");
+    el.innerHTML = "";
+    ORDER.forEach(function(code){
+      var b = BANKS[code]; if (!b) return;
+      var d = doneCount(code), t = totalCount(code);
+      var btn = document.createElement("div");
+      btn.className = "tab" + (cur === code ? " on" : "");
+      btn.innerHTML = '<div class="tn">' + b.name + '</div><div class="ti">' + b.date.replace("笔试","") + '</div>' +
+        (d > 0 ? '<div class="done">已练 ' + d + '/' + t + '</div>' : '');
+      btn.addEventListener("click", function(){ cur = code; renderTabs(); renderProv(code); window.scrollTo(0, 0); });
+      el.appendChild(btn);
+    });
+  }
+
+  function renderProv(code){
+    var b = BANKS[code];
+    var el = document.getElementById("content");
+    var html = '<div class="pinfo"><div class="pn">' + b.name + ' · ' + b.date + '</div>' +
+      '<div class="pm">' + b.zhao + ' · 独立命题</div>' +
+      '<div class="pf">' + b.feat + '</div>' +
+      '<div class="prog" id="prog"></div></div>';
+    var qn = 0;
+    b.groups.forEach(function(g){
+      html += '<div class="grp-t"><i></i>' + g.name + '</div>';
+      g.items.forEach(function(q, gi){
+        qn++;
+        var id = "q" + gi;
+        html += '<div class="qcard" data-q="' + id + '">' +
+          '<div class="qhead"><span class="qno">第' + qn + '题</span>' +
+          '<span class="qdiff">难度' + "★".repeat(q.diff || 2) + "</span></div>" +
+          '<div class="qt">' + q.prompt + '</div>' +
+          (q.fig ? '<div class="qfig">' + q.fig + '</div>' : '') +
+          '<div class="opts">';
+        var letters = ["A","B","C","D"];
+        q.options.forEach(function(o, oi){
+          var isSvg = o.indexOf("<svg") > -1;
+          html += '<div class="opt" data-o="' + oi + '"><span class="ol">' + letters[oi] + '</span><span class="ov">' +
+            (isSvg ? o : o) + '</span></div>';
+        });
+        html += '</div><div class="ansbar"><span class="verdict"></span><div class="exp">' + q.explanation + '</div></div></div>';
+      });
+    });
+    el.innerHTML = html;
+    bindProv(code, b);
+    updateProg(code);
+  }
+
+  function updateProg(code){
+    var el = document.getElementById("prog");
+    if (el) el.textContent = "本省进度：已答 " + doneCount(code) + " / " + totalCount(code) + " 题，答完自动记录，随时回来继续。";
+  }
+
+  function bindProv(code, b){
+    var el = document.getElementById("content");
+    el.querySelectorAll(".qcard").forEach(function(card){
+      var qid = card.getAttribute("data-q");
+      var opts = card.querySelectorAll(".opt");
+      var bar = card.querySelector(".ansbar");
+      var verdict = card.querySelector(".verdict");
+      var q = null, gi = parseInt(qid.slice(1), 10);
+      for (var i = 0; i < b.groups.length; i++) {
+        if (gi < b.groups[i].items.length) { q = b.groups[i].items[gi]; break; }
+        gi -= b.groups[i].items.length;
+      }
+      if (!q) return;
+      var key = code + ":" + qid;
+      function lock(pick){
+        opts.forEach(function(o, oi){
+          o.classList.add("dis");
+          if (oi === q.answer) o.classList.add("right");
+          else if (oi === pick) o.classList.add("wrong");
+        });
+        bar.classList.add("show");
+        var ok = pick === q.answer;
+        verdict.textContent = ok ? "答对了" : "答错了，正确答案 " + "ABCD"[q.answer];
+        verdict.className = "verdict " + (ok ? "ok" : "no");
+      }
+      if (prog[code] && prog[code][qid]) { lock(prog[code][qid]); }
+      opts.forEach(function(o, oi){
+        o.addEventListener("click", function(){
+          if (prog[code] && prog[code][qid]) return;
+          prog[code] = prog[code] || {};
+          prog[code][qid] = oi;
+          saveProg();
+          lock(oi);
+          updateProg(code);
+          renderTabs();
+        });
+      });
+    });
+  }
+
+  renderTabs();
+  if (ORDER.length && BANKS[ORDER[0]]) { cur = ORDER[0]; renderTabs(); renderProv(ORDER[0]); }
+})();
+</script>
+</body>
+</html>
