@@ -1,13 +1,12 @@
-/* yc-group-qr.js v3: 「亿成公考应用内测群」二维码投放组件
+/* yc-group-qr.js v4: 「亿成公考应用内测群」二维码投放组件
    数据源：assets/group_qr_config.json（全站唯一，改配置即全站换码，页面零改动）
    能力：
-     - 全屏弹层 showPopup：大图居中 + 群名 + 引导文案 +「我知道了」/「不再提醒」
+     - 全屏弹层 showPopup：大图居中 + 群名 + 引导文案 +「我知道了」/「不再提醒」（仅手动点开）
      - 常驻小卡 mountCard：小尺寸二维码直接展示（不点击可见，可长按保存），点卡片=全屏弹层
      - 距到期≤2天或已过期：弹层/小卡不显示二维码，改显示 fallback_text
-     - 自动弹频控：每天最多2次；点「不再提醒」=本次使用（本会话）不再弹、悬浮窗一并隐藏，
-       下次打开应用第一时间强制弹一次（老版本永久静音用户同步迁移为此行为）
+     - v4（2026-11-29）：自动弹窗全部停用（站长指示：打开应用不再弹群码，入口只留右下角
+       常驻小卡与各页面内嵌卡，看见就进，不打扰）；autoPopup 保留函数签名但直接跳过
      - 埋点 yc_group_qr_show / yc_group_qr_click，带 scene 与触发方式(auto/manual)
-   弹层时机：每天第2次打开应用；交卷/出分后；每日打卡完成（计划页任务刷完）；新用户注册完成。
    常驻小卡：首页底部「进群刷题搭子，扫码即入」；学习账号面板（个人中心）顶部横幅；
              错题本/收藏页顶部横幅；materials/pdf/videos 页底部卡。
    附加点位（此前已确认）：专项页/空题占位催更卡（S0）、做题页「这题有问题？进群直接问」（S3）。 */
@@ -124,18 +123,9 @@
     });
   }
 
-  /* ---------- 自动弹（受频控+本次使用静音） / 手动点开（不受频控） ---------- */
+  /* ---------- 自动弹（v4 起停用：站长指示不再自动弹群码） / 手动点开（不受频控） ---------- */
   function autoPopup(scene, force){
-    if (!force) {
-      if (sessMuted()) return false; /* 点过「不再提醒」：本次使用内不再自动弹 */
-      if (pageAutoFired) return false; /* 同一页面不重复弹 */
-      var s = stGet();
-      if (s.n >= DAILY_CAP) return false; /* 每天最多2次 */
-      s.n += 1; stSet(s);
-    }
-    pageAutoFired = true;
-    showPopup(scene, 'auto');
-    return true;
+    return false; /* 2026-11-29 起自动弹窗全部停用，仅保留右下角常驻小卡与页面内嵌入口 */
   }
   function manual(scene){ showPopup(scene, 'manual'); }
 
