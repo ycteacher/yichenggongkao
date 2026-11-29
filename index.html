@@ -4550,17 +4550,18 @@ document.addEventListener('click', function(e){
     if (document.getElementById('yc-yy-strong') || document.getElementById('yc-yy-soft')) return;
     var el = build(strong);
     document.body.appendChild(el);
+    try { if (window.YCTrack) YCTrack.track(strong ? 'yy_show_strong' : 'yy_show_soft'); } catch(e) {}
     el.querySelectorAll('[data-yy-x]').forEach(function(x){
-      x.addEventListener('click', function(){ el.remove(); });
+      x.addEventListener('click', function(){ try { if (window.YCTrack) YCTrack.track('yy_close'); } catch(e) {} el.remove(); });
     });
     /* 跳转用 JS 直达：部分内嵌环境会拦截 <a> 默认跳转导致点了没反应 */
     el.querySelectorAll('[data-yy-go]').forEach(function(a){
-      a.addEventListener('click', function(e){ e.preventDefault(); try { window.location.href = PAGE; } catch(err) {} });
+      a.addEventListener('click', function(e){ e.preventDefault(); try { if (window.YCTrack) YCTrack.track('yy_click'); } catch(err) {} try { window.location.href = PAGE; } catch(err) {} });
     });
     el.querySelectorAll('[data-yy-mute]').forEach(function(m){
-      m.addEventListener('click', function(){ try { sessionStorage.setItem('ycgk.yiyuan.mute', '1'); } catch(e){} el.remove(); });
+      m.addEventListener('click', function(){ try { sessionStorage.setItem('ycgk.yiyuan.mute', '1'); } catch(e){} try { if (window.YCTrack) YCTrack.track('yy_mute'); } catch(err) {} el.remove(); });
     });
-    el.addEventListener('click', function(e){ if (e.target === el) el.remove(); });
+    el.addEventListener('click', function(e){ if (e.target === el) { try { if (window.YCTrack) YCTrack.track('yy_close'); } catch(err) {} el.remove(); } });
     if (!strong) { state.n = 1; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
   }
 
