@@ -135,6 +135,12 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
   var BANKS = window.SK_BANKS || {};
   var VIDEOS = window.SK_VIDEOS || {};
   var ORDER = ["js","sh","bj","zj","sd","gd","tj","sc"];
+  /* 倒计时7天计划：省份板块入口卡 */
+  var PLANS={
+    js:'files/js_倒计时7天计划.html', sh:'files/sh_倒计时7天计划.html', bj:'files/bj_倒计时7天计划.html',
+    zj:'files/zj_倒计时7天计划.html', sd:'files/sd_倒计时7天计划.html', gd:'files/gd_倒计时7天计划.html',
+    tj:'files/tj_倒计时7天计划.html', sc:'files/sc_倒计时7天计划.html'
+  };
   var LSK = "ycgk.skzone.v3";
   var prog = {};
   try { prog = JSON.parse(localStorage.getItem(LSK) || "{}"); } catch(e) { prog = {}; }
@@ -444,12 +450,6 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
     {t:'天津·倒计时7天计划', d:'天津考生按天排的动作清单：削弱题另有他因、120题节奏、三类申论分野，Day1到Day7', f:'files/tj_倒计时7天计划.html', dl:'tj_倒计时7天计划.html', hot:1},
     {t:'四川·倒计时7天计划', d:'四川考生按天排的动作清单：判断第一大模块、分子截位法、县乡卷应用文口径，Day1到Day7', f:'files/sc_倒计时7天计划.html', dl:'sc_倒计时7天计划.html', hot:1}
   ];
-  /* 倒计时7天计划：省份板块入口卡 */
-  var PLANS={
-    js:'files/js_倒计时7天计划.html', sh:'files/sh_倒计时7天计划.html', bj:'files/bj_倒计时7天计划.html',
-    zj:'files/zj_倒计时7天计划.html', sd:'files/sd_倒计时7天计划.html', gd:'files/gd_倒计时7天计划.html',
-    tj:'files/tj_倒计时7天计划.html', sc:'files/sc_倒计时7天计划.html'
-  };
   var UA=navigator.userAgent||'';
   var IS_WEIXIN=/MicroMessenger/i.test(UA);
   var IS_IOS=/iPhone|iPad|iPod/i.test(UA);
