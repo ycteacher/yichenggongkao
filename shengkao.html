@@ -122,7 +122,7 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 <script src="./assets/sk-gd.js?v=6"></script>
 <script src="./assets/sk-tj.js?v=6"></script>
 <script src="./assets/sk-sc.js?v=6"></script>
-<script src="./assets/sk-videos.js?v=1"></script>
+<script src="./assets/sk-videos.js?v=2"></script>
 <script>
 (function(){
   var BANKS = window.SK_BANKS || {};
@@ -227,6 +227,19 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
             '</div>';
         });
       }
+    });
+    /* 视频已上架但题库模块还没开的（如政治理论/申论），同样展示，不丢视频 */
+    var haveMod = {};
+    mods.forEach(function(m){ haveMod[m.name] = true; });
+    Object.keys(vset).forEach(function(mn){
+      if (haveMod[mn] || !vset[mn] || !vset[mn].length) return;
+      html += '<div class="mod-vhead"><span class="mv">' + mn + '</span><span class="mc">' + vset[mn].length + ' 个视频</span></div>';
+      vset[mn].forEach(function(v){
+        html += '<div class="vcard"><div class="vt">' + v.t + '</div>' +
+          (v.d ? '<div class="vd">' + v.d + '</div>' : '') +
+          (v.srcs && v.srcs.length ? '<video controls preload="none" src="' + v.srcs[0] + '"></video>' : '') +
+          '</div>';
+      });
     });
     html += '</div>';
 
