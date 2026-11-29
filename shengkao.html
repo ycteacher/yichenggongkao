@@ -111,6 +111,10 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
   <div class="tabs" id="tabs"></div>
   <div id="content"></div>
 
+  <div class="sec-t" id="matsec"><i></i>📚 12月省考 · 资料领取</div>
+  <div class="sec-d">点「预览」直接看，点「一键保存」存到手机/电脑 · 全部免费</div>
+  <div class="mat-list" id="matList"></div>
+
   <div class="foot">题目按各省考情自主研发整理，仅供考前训练参考 · 祝考试顺利</div>
 </div>
 
@@ -382,6 +386,170 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
   renderTabs();
   if (ORDER.length && BANKS[ORDER[0]]) { cur = ORDER[0]; renderTabs(); renderProv(ORDER[0]); }
 })();
+
+/* ============ 12月省考 · 资料领取（预览 + 一键保存，统计与资料页同池 ycgk-mat-v1） ============ */
+(function(){
+  var COS='https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/';
+  var MATS=[
+    {t:'上海市考·高频考点母题精讲·6模块讲义', d:'上海六大模块全讲义：常识/言语/数量/科推/判断/资料，每模块20道母题带考频、考点与应对，配套专区视频用', f:'files/上海市考高频考点母题精讲·6模块讲义.pdf', dl:'上海市考高频考点母题精讲·6模块讲义.pdf', hot:1},
+    {t:'12月8省考试专区·全卷精讲分段讲义', d:'广东卷全卷精讲25段配套讲义：行测申论逐段要点，看完视频对照练', f:'files/12月8省考试专区_全卷精讲分段讲义.pdf', dl:'12月8省考试专区_全卷精讲分段讲义.pdf', hot:1},
+    {t:'江苏省考难题30题·配套讲义', d:'江苏卷特色难题30道带解析，冲高分用', f:'files/江苏省考难题30题·配套讲义.pdf', dl:'江苏省考难题30题·配套讲义.pdf'},
+    {t:'省考备考一本通', d:'省考全流程备考指南：报名、题型、分值、复习节奏一篇讲清', f:'files/省考备考一本通.html', dl:'省考备考一本通.html'},
+    {t:'省考常识考点分省速查', d:'八省常识高频考点分省整理，考前按省过一遍', f:'files/省考常识考点分省速查.html', dl:'省考常识考点分省速查.html'},
+    {t:'省考行测分模块提分手册', d:'五大模块提分要点与取舍策略', f:'files/省考行测分模块提分手册.html', dl:'省考行测分模块提分手册.html'},
+    {t:'省考申论分题型写作模板', d:'归纳概括/综合分析/对策/大作文分题型框架', f:'files/省考申论分题型写作模板.html', dl:'省考申论分题型写作模板.html'},
+    {t:'省考申论热点素材与规范表述', d:'考前热点素材库+规范表述，直接往卷子上写', f:'files/省考申论热点素材与规范表述.html', dl:'省考申论热点素材与规范表述.html'}
+  ];
+  var UA=navigator.userAgent||'';
+  var IS_WEIXIN=/MicroMessenger/i.test(UA);
+  var IS_IOS=/iPhone|iPad|iPod/i.test(UA);
+  var supportDownload='download' in document.createElement('a');
+
+  /* 统计：与资料页同一池 ycgk-mat-v1，20秒节流 */
+  var MAT_KEY='ycgk-mat-v1';
+  function pad(n){return ('0'+n).slice(-2)}
+  function day(){var d=new Date();return ''+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())}
+  function countMat(kind,file){
+    file=file||'_';
+    try{
+      var lk='ycgk.mat.cnt.'+kind+'.'+file,now=Date.now();
+      var last=parseInt(localStorage.getItem(lk)||'0',10)||0;
+      if(now-last<20000)return;
+      localStorage.setItem(lk,String(now));
+    }catch(e){}
+    fetch('https://textdb.dev/api/data/'+MAT_KEY,{cache:'no-store'})
+      .then(function(r){return r.text()})
+      .then(function(t){
+        var p=null;
+        if(t&&t.charAt(0)==='{'){try{p=JSON.parse(t)}catch(e){p=null}}
+        if(t&&String(t).trim()&&!p)return;
+        if(!p)p={};
+        p.save=parseInt(p.save,10)||0; p.open=parseInt(p.open,10)||0;
+        if(!p.days||typeof p.days!=='object')p.days={};
+        var d=day();if(!p.days[d]||typeof p.days[d]!=='object')p.days[d]={save:0,open:0};
+        p[kind]=(p[kind]||0)+1; p.days[d][kind]=(p.days[d][kind]||0)+1;
+        var ks=Object.keys(p.days).sort();if(ks.length>30){for(var i=0;i<ks.length-30;i++)delete p.days[ks[i]];}
+        p.ts=Date.now();
+        return fetch('https://textdb.dev/api/data/'+MAT_KEY,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)});
+      }).catch(function(){});
+  }
+
+  function copyText(text,cb){
+    var ok=false;
+    function fallback(){
+      try{
+        var ta=document.createElement('textarea');
+        ta.value=text;ta.style.position='fixed';ta.style.left='-9999px';ta.style.top='0';
+        document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);
+        ok=document.execCommand('copy');document.body.removeChild(ta);
+      }catch(e){ok=false}
+      cb(ok);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){cb(true)}).catch(fallback)}
+    else{fallback()}
+  }
+
+  /* 下载引导弹窗（微信/苹果） */
+  var dlg=document.createElement('div');
+  dlg.style.cssText='position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:20px';
+  dlg.innerHTML='<div style="background:#fff;border-radius:16px;max-width:340px;width:100%;padding:18px 16px;position:relative;max-height:80vh;overflow:auto">'+
+    '<button id="skDlgX" style="position:absolute;top:8px;right:12px;background:none;border:none;font-size:22px;color:#999;cursor:pointer">×</button>'+
+    '<h3 id="skDlgT" style="margin:0 0 8px;font-size:16px;color:#3a3630">怎么把资料存下来</h3>'+
+    '<div id="skDlgLead" style="font-size:12.5px;color:#5b5560;line-height:1.7"></div>'+
+    '<div id="skDlgSteps" style="margin-top:8px;font-size:12.5px;color:#3a3630;line-height:1.8"></div>'+
+    '<div id="skDlgUrl" style="margin-top:10px;background:#F7F4EF;border-radius:8px;padding:8px 9px;font-size:11px;color:#8A8378;word-break:break-all;max-height:52px;overflow:hidden"></div>'+
+    '<button id="skDlgCopy" style="margin-top:12px;width:100%;border:0;border-radius:10px;padding:11px 0;font-size:14px;font-weight:800;background:#15803D;color:#fff;cursor:pointer">① 复制资料链接</button>'+
+    '<button id="skDlgOpen" style="margin-top:8px;width:100%;border:1.5px solid #15803D;border-radius:10px;padding:9px 0;font-size:13px;font-weight:800;background:#fff;color:#15803D;cursor:pointer">② 直接打开资料</button>'+
+    '<div id="skDlgOk" style="display:none;margin-top:8px;font-size:12px;color:#15803D;font-weight:700">✓ 已复制！打开手机浏览器，长按地址栏粘贴访问即可下载</div>'+
+    '<div id="skDlgHint" style="margin-top:8px;font-size:11.5px;color:#B3AC9E;line-height:1.6"></div></div>';
+  document.body.appendChild(dlg);
+  var curUrl='';
+  function closeDlg(){dlg.style.display='none'}
+  dlg.addEventListener('click',function(e){if(e.target===dlg)closeDlg()});
+  document.getElementById('skDlgX').addEventListener('click',closeDlg);
+  document.getElementById('skDlgCopy').addEventListener('click',function(){
+    copyText(curUrl,function(ok){
+      document.getElementById('skDlgOk').style.display=ok?'block':'none';
+      if(!ok){prompt('复制这个资料链接：',curUrl)}
+    });
+  });
+  document.getElementById('skDlgOpen').addEventListener('click',function(){window.open(curUrl,'_blank','noopener')});
+  function showGuide(kind,url){
+    curUrl=url;
+    var T=document.getElementById('skDlgT'),L=document.getElementById('skDlgLead'),S=document.getElementById('skDlgSteps'),H=document.getElementById('skDlgHint');
+    document.getElementById('skDlgOk').style.display='none';
+    document.getElementById('skDlgUrl').textContent=url;
+    if(kind==='weixin'){
+      T.textContent='微信里存资料，按这 3 步';
+      L.innerHTML='微信会拦住直接下载。复制链接后切到手机浏览器打开，就能正常保存（一次就好）。';
+      S.innerHTML='1. 点绿色按钮「复制资料链接」<br>2. 退出微信，打开手机浏览器（Safari / Chrome / QQ浏览器），长按地址栏粘贴访问<br>3. 在浏览器页面点绿色「一键保存」即可下载';
+      H.textContent='也可以点右上角「··· → 在浏览器中打开」，再点保存。';
+    }else{
+      T.textContent='苹果设备存资料，按这 3 步';
+      L.innerHTML='iPhone 不给网页直接下载 PDF。复制链接到浏览器，或用下方按钮打开后存到「文件」。';
+      S.innerHTML='1. 点「复制资料链接」，到 Safari 长按地址栏粘贴访问<br>2. 资料打开后，点底部/左上「分享」图标 →「存储到文件」<br>3. 选好位置（如「我的iPhone」）存下即可';
+      H.textContent='若点保存直接预览了资料，同样在预览页点「分享 → 存储到文件」。';
+    }
+    dlg.style.display='flex';
+  }
+
+  /* 预览层 */
+  var pv=document.createElement('div');
+  pv.style.cssText='position:fixed;inset:0;z-index:10000;background:#fff;display:none;flex-direction:column';
+  pv.innerHTML='<div style="flex:none;display:flex;align-items:center;gap:7px;padding:9px 10px;background:#B02A2A;color:#fff;min-height:50px">'+
+    '<button id="skPvBack" style="flex:none;background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:8px;padding:8px 9px;font-size:12px;font-weight:700">‹ 返回</button>'+
+    '<div id="skPvTitle" style="flex:1;min-width:0;font-size:13.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">资料预览</div>'+
+    '<button id="skPvNew" style="flex:none;background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:8px;padding:8px 9px;font-size:12px;font-weight:700">新窗口</button>'+
+    '<button id="skPvCopy" style="flex:none;background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:8px;padding:8px 9px;font-size:12px;font-weight:700">复制链接</button></div>'+
+    '<iframe id="skPvFrame" style="flex:1;width:100%;border:0;background:#fff;min-height:0" title="资料预览"></iframe>'+
+    '<div id="skPvTip" style="flex:none;padding:8px 12px;background:#FFF8E8;color:#7A6A3A;font-size:12px;line-height:1.5;text-align:center;display:none">PDF 若显示不出来，点右上「新窗口」或「复制链接」用浏览器打开；苹果设备可在预览里点「分享 → 存储到文件」</div>';
+  document.body.appendChild(pv);
+  var pvCur='';
+  function closePv(){pv.style.display='none';document.getElementById('skPvFrame').src=''}
+  function openPv(url,title){
+    pvCur=url;
+    document.getElementById('skPvTitle').textContent=title||'资料预览';
+    document.getElementById('skPvFrame').src=url;
+    document.getElementById('skPvTip').style.display=/\.pdf(\?|$)/i.test(url)||IS_WEIXIN||IS_IOS?'block':'none';
+    pv.style.display='flex';
+    countMat('open',url);
+  }
+  document.getElementById('skPvBack').addEventListener('click',closePv);
+  document.getElementById('skPvNew').addEventListener('click',function(){window.open(pvCur,'_blank','noopener')});
+  document.getElementById('skPvCopy').addEventListener('click',function(){
+    copyText(pvCur,function(ok){alert(ok?'链接已复制，粘贴到浏览器打开即可':'请长按资料链接手动复制')});
+  });
+
+  /* 渲染卡片 */
+  var list=document.getElementById('matList');
+  var html='';
+  for(var i=0;i<MATS.length;i++){
+    var m=MATS[i];
+    var url=COS+encodeURI(m.f);
+    html+='<div class="mcard" style="grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:10px">'+
+      (m.hot?'<div style="flex:none;font-size:10px;font-weight:800;color:#fff;background:#B02A2A;border-radius:99px;padding:3px 8px;margin-top:2px">新</div>':'')+
+      '<div style="flex:1;min-width:0"><div class="mn">'+m.t+'</div>'+
+      '<div class="mq" style="margin-top:3px;line-height:1.7">'+m.d+'</div>'+
+      '<div style="display:flex;gap:8px;margin-top:9px">'+
+      '<button class="skmat-open" data-url="'+url+'" data-t="'+m.t+'" style="flex:1;border:1.5px solid #15803D;border-radius:10px;padding:9px 0;font-size:13px;font-weight:800;background:rgba(21,128,61,.08);color:#15803D;cursor:pointer;font-family:inherit">预览</button>'+
+      '<a class="skmat-save" href="'+url+'" data-file="'+m.f+'" download="'+m.dl+'" style="flex:1;text-align:center;border:0;border-radius:10px;padding:9px 0;font-size:13px;font-weight:800;background:#15803D;color:#fff;cursor:pointer;text-decoration:none">一键保存</a>'+
+      '</div></div></div>';
+  }
+  list.innerHTML=html;
+
+  list.addEventListener('click',function(e){
+    var o=e.target.closest?e.target.closest('.skmat-open'):null;
+    if(o){e.preventDefault();openPv(o.getAttribute('data-url'),o.getAttribute('data-t'));return;}
+    var a=e.target.closest?e.target.closest('.skmat-save'):null;
+    if(!a)return;
+    countMat('save',a.getAttribute('data-file')||a.href);
+    if(IS_WEIXIN){e.preventDefault();showGuide('weixin',a.href);return;}
+    if(IS_IOS){e.preventDefault();showGuide('ios',a.href);return;}
+    if(!supportDownload){e.preventDefault();window.open(a.href,'_blank');}
+  },true);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePv();closeDlg();}});
+})();
+
 </script>
 </body>
 </html>
