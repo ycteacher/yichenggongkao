@@ -1491,9 +1491,17 @@
   var fromPop = false;
   try { fromPop = /yichenggongkao\/index\.html|yichenggongkao\/$/i.test(document.referrer || '') || document.referrer.indexOf('index.html') > -1; } catch(e) {}
   yyTrack('yy_page_view', fromPop ? 'from_pop' : 'direct');
-  /* 所有报名外链按钮统一埋点 */
+  /* 所有报名外链按钮统一埋点 + JS 直达（内嵌环境代理拦 <a> 阻断传播，touchend 点按判定兜底，防滚动误触） */
   document.querySelectorAll('a[href*="dzkj.edu.gzfeice.com"]').forEach(function(a){
-    a.addEventListener('click', function(){ yyTrack('yy_signup'); });
+    var gone = false;
+    function go(){ if (gone) return; gone = true; yyTrack('yy_signup'); try { window.location.href = a.href; } catch(e) {} }
+    var tx = 0, ty = 0, tt = 0;
+    a.addEventListener('touchstart', function(e){ var t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY; tt = Date.now(); }, {passive: true});
+    a.addEventListener('touchend', function(e){
+      var t = e.changedTouches[0];
+      if (Math.abs(t.clientX - tx) < 10 && Math.abs(t.clientY - ty) < 10 && Date.now() - tt < 600) { e.preventDefault(); go(); }
+    }, {passive: false});
+    a.addEventListener('click', function(e){ e.preventDefault(); go(); });
   });
 })();
 </script>
