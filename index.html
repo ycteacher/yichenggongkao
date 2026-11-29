@@ -2545,6 +2545,9 @@ document.addEventListener('click', function(e){
 /* share & referral v1: 邀请好友得积分 */
 (function(){
   var GET_URLS=["https://textdb.online/","https://textdb.dev/api/data/"];
+  /* v139修复：本闭包此前引用同步层的codeOff导致boot()抛错中断（邀请卡/积分弹窗补丁失效），补本地定义 */
+  var CODE_OFF_TS=Date.UTC(2026,10,30,15,59,59);
+  function codeOff(){ try{ if(new URLSearchParams(location.search).has("ycofftest")) return true; }catch(e){} return Date.now()>=CODE_OFF_TS; }
   function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function lsj(k){try{var v=ls(k);return v?JSON.parse(v):null}catch(e){return null}}
   function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
