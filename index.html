@@ -1707,7 +1707,7 @@ document.addEventListener('click', function(e){
     b.className = "yc-beta-banner";
     b.innerHTML = '<span class="yc-bb-tag">内测版</span>' +
       '<span class="yc-bb-col">' +
-        '<span class="yc-bb-tx">亿成公考免费使用，第一批使用过的用户永久免费，正式上线之后按月收取会员费</span>' +
+        '<span class="yc-bb-tx">11月30日 23:59:59 前注册的用户，永久免费</span>' +
         '<span class="yc-bb-live" id="yc-bb-live">实时通知：加载中…</span>' +
         '<button class="yc-bb-bell" id="yc-bb-bell">🔔 开启更新通知</button>' +
       '</span>';
@@ -4518,7 +4518,7 @@ document.addEventListener('click', function(e){
             '<div style="margin-top:14px;font-size:34px;font-weight:900;line-height:1.25">1元<br><span style="font-size:22px">3天行测技巧课</span></div>' +
             '<div style="margin-top:10px;font-size:13.5px;opacity:.92;line-height:1.7">亿成老师亲自讲 · 近20小时<br>15套考卷精讲 · 1v1答疑</div>' +
             '<div style="margin-top:14px;display:inline-block;background:rgba(0,0,0,.22);border-radius:999px;padding:5px 16px;font-size:12.5px;color:#f5d78e;font-weight:700">' + cd + '</div>' +
-            '<a href="' + PAGE + '" style="display:block;margin-top:18px;background:linear-gradient(135deg,#f5d78e,#e8b44a);color:#7a1a12;font-size:17px;font-weight:900;padding:14px;border-radius:12px;text-decoration:none;letter-spacing:.04em">1元报名 · 立即占位 ›</a>' +
+            '<a href="' + PAGE + '" data-yy-go style="display:block;margin-top:18px;background:linear-gradient(135deg,#f5d78e,#e8b44a);color:#7a1a12;font-size:17px;font-weight:900;padding:14px;border-radius:12px;text-decoration:none;letter-spacing:.04em">1元报名 · 立即占位 ›</a>' +
             '<div style="margin-top:10px;font-size:11px;opacity:.65">付1元＝3天完整听课权 · 无任何后续强制消费</div>' +
             '<div data-yy-mute style="margin-top:8px;font-size:11px;opacity:.55;cursor:pointer;text-decoration:underline">本次刷题不再提醒</div>' +
           '</div>' +
@@ -4535,7 +4535,7 @@ document.addEventListener('click', function(e){
               '<div style="font-size:14.5px;font-weight:800;color:#26221f">发现一门1元好课</div>' +
               '<div style="font-size:12px;color:#8a8378;margin-top:2px">3天行测技巧课 · 亿成老师亲自讲 · 内测限时</div>' +
             '</div>' +
-            '<a href="' + PAGE + '" style="flex:none;background:#c0271d;color:#fff;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;text-decoration:none">去看看 ›</a>' +
+            '<a href="' + PAGE + '" data-yy-go style="flex:none;background:#c0271d;color:#fff;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;text-decoration:none">去看看 ›</a>' +
           '</div>' +
         '</div>';
     }
@@ -4549,6 +4549,10 @@ document.addEventListener('click', function(e){
     document.body.appendChild(el);
     el.querySelectorAll('[data-yy-x]').forEach(function(x){
       x.addEventListener('click', function(){ el.remove(); });
+    });
+    /* 跳转用 JS 直达：部分内嵌环境会拦截 <a> 默认跳转导致点了没反应 */
+    el.querySelectorAll('[data-yy-go]').forEach(function(a){
+      a.addEventListener('click', function(e){ e.preventDefault(); try { window.location.href = PAGE; } catch(err) {} });
     });
     el.querySelectorAll('[data-yy-mute]').forEach(function(m){
       m.addEventListener('click', function(){ try { sessionStorage.setItem('ycgk.yiyuan.mute', '1'); } catch(e){} el.remove(); });
