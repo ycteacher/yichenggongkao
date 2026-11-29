@@ -166,7 +166,11 @@
           if(v===usedV) return; /* 版本一致：后台校验通过，什么都不做 */
           /* 版本不一致：先写新版本号、后执行 replace；写入失败（隐私模式/配额满）try/catch 兜底并放弃刷新，杜绝无限刷新循环 */
           try{ localStorage.setItem(K,v); }catch(eW){ return; }
-          location.replace(location.pathname+"?ycv="+v+"_"+Date.now());
+          /* 强制注册 v2：重载时保留原有查询参数（?reg=1 等深链不被版本重载冲掉），仅替换 ycv 值 */
+          try{
+            var qs=location.search.replace(/^\?/,'').split('&').filter(function(x){return x&&!/^ycv=/.test(x);}).join('&');
+            location.replace(location.pathname+"?ycv="+v+"_"+Date.now()+(qs?("&"+qs):""));
+          }catch(eQ){ location.replace(location.pathname+"?ycv="+v+"_"+Date.now()); }
         }).catch(function(){ window.__ycIdxState='fail'; }).then(function(){
           /* 修改点（P1 bug②）：索引请求 finally 触发一次失败判定（settle 带防重入，见骨架屏脚本） */
           try{ if(window.__ycBootSettle) window.__ycBootSettle(); else window.__ycIdxSettlePending=true; }catch(e){}
@@ -1105,8 +1109,18 @@ document.addEventListener('click', function(e){
       });
     }catch(e){}
   }
-  /* 访客刷题上限 v1（账号体系改造 v2）：未注册累计答 30 道 → 做题视图内全屏软锁提示注册；
-     计数走 YCGuestCap（ycgk.guestcap.v1，累计不按天重置）；已注册不计数不锁 */
+  /* 访客刷题强制注册 v2：未注册不能刷题——刷题额度 30→0；未注册进做题视图立即退出并弹注册面板（口吻放软，不锁屏说狠话）；
+     计数走 YCGuestCap（ycgk.guestcap.v1，累计不按天重置）；已注册不计数不弹 */
+  var ycLastRegPrompt=0;
+  function ycForceReg(){
+    try{
+      var now=Date.now();
+      if(now-ycLastRegPrompt<2000)return; /* 2 秒节流，防观察器重复弹 */
+      ycLastRegPrompt=now;
+      if(typeof window.ycOpenAccount==='function'){ window.ycOpenAccount('reg'); }
+      else if(window.YCGuestCap&&window.YCGuestCap.showLock){ window.YCGuestCap.showLock('qz'); }
+    }catch(e){}
+  }
   function inQuizView(){
     var sels=['[data-testid="quiz-exit"]','[data-testid="pick-exit"]','[data-testid="essay-exit"]','[data-testid="mixpick-exit"]','[data-testid="topic-exit"]'];
     for(var i=0;i<sels.length;i++){
@@ -1116,15 +1130,37 @@ document.addEventListener('click', function(e){
     }
     return false;
   }
+  function quizViewExit(){
+    var sels=['[data-testid="quiz-exit"]','[data-testid="pick-exit"]','[data-testid="essay-exit"]','[data-testid="mixpick-exit"]','[data-testid="topic-exit"]'];
+    for(var i=0;i<sels.length;i++){
+      var el=document.querySelector(sels[i]);
+      if(el&&el.getClientRects&&el.getClientRects().length>0){ el.click(); return true; }
+    }
+    return false;
+  }
   function guestQuizWatch(da){
     try{
       if(!window.YCGuestCap||window.YCGuestCap.isReg())return;
       if(da>0)window.YCGuestCap.add('qz',da);
-      if(window.YCGuestCap.over('qz')&&inQuizView())window.YCGuestCap.showLock('qz');
+      if(window.YCGuestCap.over('qz')&&inQuizView()){
+        /* 强制注册 v2：退出做题视图，直接弹注册面板 */
+        quizViewExit();
+        ycForceReg();
+      }
     }catch(e){}
   }
   function watchAnswers(){
     var last = studyTotals();
+    /* 强制注册 v2：?reg=1 或 #reg 直达注册面板（省考专区等外部入口跳转用），等账号脚本就绪后自动弹 */
+    try{
+      var q=new URLSearchParams(location.search);
+      if(q.get('reg')==='1'||location.hash==='#reg'){
+        var rt=0, rTimer=setInterval(function(){
+          if(typeof window.ycOpenAccount==='function'&&!window.YCGuestCap.isReg()){ clearInterval(rTimer); window.ycOpenAccount('reg'); }
+          else if(++rt>20) clearInterval(rTimer);
+        },300);
+      }
+    }catch(e){}
     /* 做题视图变化监听：超限访客进入做题视图立即软锁（下方 4 秒轮询兜底） */
     try{
       var mo=new MutationObserver(function(){ guestQuizWatch(0); });
@@ -3632,6 +3668,8 @@ document.addEventListener('click', function(e){
   /* ---------- 屏幕5：答题 ---------- */
   var MODN={changshi:'常识',yanyu:'言语',panduan:'判断',shuliang:'数量',ziliao:'资料',tuitui:'图推',jundui:'军队',liuda:'六大'};
   function runQuiz(qs,title,onFinish){
+    /* 强制注册 v2：未注册不能刷题（含套卷/今日任务入口），直接弹注册面板 */
+    try{ if(window.YCGuestCap&&!window.YCGuestCap.isReg()){ ycForceReg(); return; } }catch(e){}
     var idx=0,answers=new Array(qs.length);
     function render(){
       var q=qs[idx],opts='',letters=['A','B','C','D'];
@@ -4325,7 +4363,7 @@ document.addEventListener('click', function(e){
 
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-invite.js?v=5" onerror="var s=document.createElement('script');s.src='./assets/yc-invite.js?v=5';document.head.appendChild(s);"></script>
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=5" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=5';document.head.appendChild(s);"></script>
-<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-guestcap.js?v=1" onerror="var s=document.createElement('script');s.src='./assets/yc-guestcap.js?v=1';document.head.appendChild(s);"></script>
+<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-guestcap.js?v=2" onerror="var s=document.createElement('script');s.src='./assets/yc-guestcap.js?v=2';document.head.appendChild(s);"></script>
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-account.js?v=10" onerror="var s=document.createElement('script');s.src='./assets/yc-account.js?v=10';document.head.appendChild(s);"></script>
 <script src="./assets/yc-paper-link.js?v=3" defer></script><!-- 深链：?paper=<id> 直达套卷；?bank=<分片>&from=video 视频配套一键刷题（v3） -->
 <script src="./assets/yc-group-qr.js?v=4" defer></script><!-- 内测群二维码投放：数据源 assets/group_qr_config.json，改配置即全站换码 -->

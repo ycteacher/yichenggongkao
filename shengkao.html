@@ -265,7 +265,30 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
   }
 
   /* ============ 刷题视图：单模块连续作答 ============ */
+  /* 强制注册 v2：未注册不能刷题——点「一键刷题」弹注册提示（与主站 yc-guestcap 同口径，注册按钮跳主站注册面板） */
+  function skIsReg(){
+    try{ var a=JSON.parse(localStorage.getItem('yicheng-gk-account-v1')||'null'); return !!(a&&a.tail); }catch(e){ return false; }
+  }
+  function skGuestLock(){
+    if(window.YCGuestCap){ window.YCGuestCap.showLock('qz'); return; }
+    /* 脚本未就绪的兜底：内联锁屏，注册按钮跳主站账号面板 */
+    var m=document.getElementById('sk-guest-lock');
+    if(!m){
+      m=document.createElement('div'); m.id='sk-guest-lock';
+      m.style.cssText='position:fixed;inset:0;z-index:2147483600;background:rgba(15,23,42,.72);display:flex;align-items:center;justify-content:center;padding:20px;';
+      m.innerHTML='<div style="background:#fff;border-radius:14px;max-width:420px;width:100%;padding:22px 20px;box-shadow:0 12px 40px rgba(0,0,0,.35);text-align:center;font-family:inherit;">'
+        +'<div style="font-size:17px;font-weight:700;color:#0f172a;margin-bottom:10px;">先注册，再开始刷题</div>'
+        +'<div style="font-size:14px;line-height:1.7;color:#334155;text-align:left;margin-bottom:14px;">花 10 秒注册手机号，刷题进度云端保存，换手机、换平板都不丢，全部免费。手机号只用来识别身份，我们不读取你的任何信息。</div>'
+        +'<button id="sk-guest-go" style="display:block;width:100%;padding:12px;border:0;border-radius:10px;background:#2563eb;color:#fff;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:10px;">立即注册（10 秒完成）</button>'
+        +'<button id="sk-guest-exit" style="display:block;width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#475569;font-size:14px;cursor:pointer;">先逛逛，稍后再注册</button></div>';
+      document.body.appendChild(m);
+      m.querySelector('#sk-guest-go').addEventListener('click',function(){ location.href='./index.html?reg=1'; });
+      m.querySelector('#sk-guest-exit').addEventListener('click',function(){ m.style.display='none'; });
+    }
+    m.style.display='flex';
+  }
   function renderPrac(code, modName){
+    try{ if(!skIsReg()){ skGuestLock(); return; } }catch(e){}
     var b = BANKS[code];
     var el = document.getElementById("content");
     var mods = modsOf(code);
