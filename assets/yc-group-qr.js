@@ -1,4 +1,5 @@
-/* yc-group-qr.js v4: 「亿成公考应用内测群」二维码投放组件
+/* yc-group-qr.js v5: 首页悬浮小卡改版——移到左下角并缩小（118px 宽、二维码 38px，去掉长文案，仅留小码+「进群」按钮）；自动弹窗维持停用
+   v4: 「亿成公考应用内测群」二维码投放组件
    数据源：assets/group_qr_config.json（全站唯一，改配置即全站换码，页面零改动）
    能力：
      - 全屏弹层 showPopup：大图居中 + 群名 + 引导文案 +「我知道了」/「不再提醒」（仅手动点开）
@@ -162,16 +163,14 @@
     removeHomeCard();
     homeCard = document.createElement('div');
     homeCard.id = 'yc-gqr-home';
-    homeCard.style.cssText = 'position:fixed;right:12px;bottom:84px;z-index:9450;width:216px;font-family:inherit';
+    homeCard.style.cssText = 'position:fixed;left:12px;bottom:84px;z-index:9450;width:118px;font-family:inherit';
     var soon = expiredOrSoon();
     var inner = soon
-      ? '<div style="display:flex;align-items:center;gap:8px;background:#FFFDF8;border:1.5px solid #F0D9D2;border-radius:14px;padding:10px 12px;box-shadow:0 6px 18px rgba(176,42,42,.18)">' +
-        '<span style="min-width:0;flex:1;font-size:12px;font-weight:800;color:#B02A2A;line-height:1.5">' + esc(cfg.fallback_text) + '</span></div>'
-      : '<div style="display:flex;align-items:center;gap:10px;background:#FFFDF8;border:1.5px solid #F0D9D2;border-radius:14px;padding:9px 11px;box-shadow:0 6px 18px rgba(176,42,42,.18);cursor:pointer">' +
-        '<img src="' + esc(imgSrc()) + '" alt="进群二维码" style="width:56px;height:56px;border-radius:8px;flex-shrink:0;background:#fff" draggable="false">' +
-        '<span style="min-width:0;flex:1"><span style="display:block;font-size:12.5px;font-weight:800;color:#202020">进群刷题搭子，扫码即入</span>' +
-        '<span style="display:block;margin-top:2px;font-size:10px;line-height:1.5;color:#B3AC9E">' + GUIDE + '</span></span>' +
-        '<span style="flex-shrink:0;font-size:11px;font-weight:700;color:#fff;background:#B02A2A;border-radius:999px;padding:5px 9px">进群 ›</span></div>';
+      ? '<div style="display:flex;align-items:center;gap:6px;background:#FFFDF8;border:1.5px solid #F0D9D2;border-radius:10px;padding:6px 8px;box-shadow:0 4px 12px rgba(176,42,42,.15)">' +
+        '<span style="min-width:0;flex:1;font-size:10.5px;font-weight:800;color:#B02A2A;line-height:1.4">' + esc(cfg.fallback_text) + '</span></div>'
+      : '<div style="display:flex;align-items:center;gap:7px;background:#FFFDF8;border:1.5px solid #F0D9D2;border-radius:10px;padding:6px 8px;box-shadow:0 4px 12px rgba(176,42,42,.15);cursor:pointer">' +
+        '<img src="' + esc(imgSrc()) + '" alt="进群二维码" style="width:38px;height:38px;border-radius:6px;flex-shrink:0;background:#fff" draggable="false">' +
+        '<span style="flex-shrink:0;font-size:11px;font-weight:700;color:#fff;background:#B02A2A;border-radius:999px;padding:4px 8px">进群 ›</span></div>';
     homeCard.innerHTML = inner;
     homeCard.addEventListener('click', function(){ track('yc_group_qr_click', 'home', 'manual'); manual('home'); });
     document.body.appendChild(homeCard);
