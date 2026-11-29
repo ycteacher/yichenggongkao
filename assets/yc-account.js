@@ -1,4 +1,5 @@
-/* yc-account.js v11: 强制注册口径统一——公告强推与注册面板删除「暂不注册」类按钮（刷题已强制注册，弹窗不再提供绕过入口，点遮罩仍可关闭）；注册输入框加必填星号（手机号×2、昵称）
+/* yc-account.js v12: 注册/登录面板拆双页签——「注册（新用户）」与「登录（老账号）」独立入口，登录只填手机号即接回账号；登录模式填到未注册手机号时自动切回注册视图并预填手机号
+   v11: 强制注册口径统一——公告强推与注册面板删除「暂不注册」类按钮（刷题已强制注册，弹窗不再提供绕过入口，点遮罩仍可关闭）；注册输入框加必填星号（手机号×2、昵称）
    v10: 云池写回 fail-closed——注册台账/用户信息池读失败或读到异常内容时禁止整池写回（防云存储抽风清空数据，11-28 事故根治）；明文留底回填改为成功才记标记，失败自动重试
    v9: 账号体系改造 v2——①同步码/识别码/邀请码 2026-11-30 23:59:59（北京时间）自动下架（内置时间戳，入口/展示/生成/使用全停，历史数据一律保留不删除）；②注册提示文案统一为催促注册口径（识别码=手机号本身）＋名额紧迫提示（仅文案，无真实收费/人数拦截逻辑）；③到点弹提示（未注册）：同步码已下线，请用手机号注册；④邀请码使用停用（attachInvite 不再新增挂载，台账历史保留）
    v5-v8 历史变更：手机号登录注册（同号去重：已注册=直接登录接回，不重复注册；老账号登录免填昵称、不覆盖原昵称）+ 公告强推 + 旧数据迁移 + 多端同步绑定 + 分享强化
@@ -354,7 +355,8 @@
 
   /* ---------- 注册 / 登录主流程 ---------- */
   var regBusy=false;
-  function doRegister(phone,btn,err,nick){
+  var regViewSwitch=null; /* 登录模式发现未注册手机号时，切回注册视图并预填手机号（openPanel 内赋值） */
+  function doRegister(phone,btn,err,nick,loginMode){
     if(regBusy)return; regBusy=true;
     var done=function(){ regBusy=false; if(btn)btn.disabled=false; };
     if(btn){btn.disabled=true;btn.textContent='提交中…';}
@@ -376,7 +378,13 @@
           /* 未绑定=新注册：昵称必填（与送分匹配用）；老账号登录无需重填 */
           if(!nick||nick.length<2){
             done();
-            if(err)err.textContent='请填写昵称（新用户注册必填，2-20 字，与送分匹配用；老账号登录不用填）';
+            if(loginMode){
+              /* 登录模式填了没注册过的手机号：自动切回注册视图，手机号预填，只差一个昵称 */
+              if(err)err.textContent='该手机号还没注册过，已为你切到「注册」：补一个昵称就完成';
+              if(typeof regViewSwitch==='function')regViewSwitch(phone);
+            }else{
+              if(err)err.textContent='请填写昵称（新用户注册必填，2-20 字，与送分匹配用）';
+            }
             return;
           }
           if(oldCode){ cb(oldCode); return; }
@@ -571,16 +579,41 @@
       $('ycAccMsgBtn').addEventListener('click',showMsgs);
     }else{
       card.innerHTML='<h3>注册 / 登录</h3>'+
-        '<div class="yc-acc-tip">注册只为留一个识别码，我们不读取你的任何信息；手机号就是你唯一的识别码，注册后三端通用、进度自动同步，全部免费。</div>'+
-        '<div class="yc-acc-li"><b>前 1000 名注册免费，满 1000 人后就要付费了，请尽快注册。</b></div>'+
-        '<div class="yc-acc-li"><b>老账号（换设备/平板同步）：</b>只需输入同一手机号，<b>昵称不用再填</b>，点「注册 / 登录」即直接登录并接回进度；同一手机号全站唯一，<b>不会重复注册</b>。</div>'+
-        '<div class="yc-acc-li"><b>新用户：</b>手机号 + 昵称（必填，与老师送分匹配用）。</div>'+
-        '<input id="ycAccPh1" placeholder="* 输入 11 位手机号（必填）" inputmode="numeric" maxlength="11" autocomplete="off">'+
-        '<input id="ycAccPh2" placeholder="* 再次输入手机号确认（必填）" inputmode="numeric" maxlength="11" autocomplete="off">'+
-        '<input id="ycAccNick" placeholder="* 昵称（新用户必填，2-20字；老账号登录不用填）" maxlength="20" autocomplete="off">'+
-        '<button class="yc-acc-btn main" id="ycAccOk">注册 / 登录</button>'+
+        '<div style="display:flex;gap:8px;margin-bottom:12px">'+
+          '<button type="button" id="ycTabReg" style="flex:1;padding:9px 0;border-radius:999px;border:1.5px solid #4f46e5;background:#4f46e5;color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit">注册（新用户）</button>'+
+          '<button type="button" id="ycTabLogin" style="flex:1;padding:9px 0;border-radius:999px;border:1.5px solid #e2e8f0;background:#fff;color:#475569;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit">登录（老账号）</button>'+
+        '</div>'+
+        '<div id="ycRegView">'+
+          '<div class="yc-acc-tip">注册只为留一个识别码，我们不读取你的任何信息；手机号就是你唯一的识别码，注册后三端通用、进度自动同步，全部免费。</div>'+
+          '<div class="yc-acc-li"><b>前 1000 名注册免费，满 1000 人后就要付费了，请尽快注册。</b></div>'+
+          '<div class="yc-acc-li"><b>新用户：</b>手机号 + 昵称（必填，与老师送分匹配用）。</div>'+
+          '<input id="ycAccPh1" placeholder="* 输入 11 位手机号（必填）" inputmode="numeric" maxlength="11" autocomplete="off">'+
+          '<input id="ycAccPh2" placeholder="* 再次输入手机号确认（必填）" inputmode="numeric" maxlength="11" autocomplete="off">'+
+          '<input id="ycAccNick" placeholder="* 昵称（必填，2-20字，与老师送分匹配用）" maxlength="20" autocomplete="off">'+
+          '<button class="yc-acc-btn main" id="ycAccOk">注册</button>'+
+        '</div>'+
+        '<div id="ycLoginView" style="display:none">'+
+          '<div class="yc-acc-tip">输入你注册过的手机号，点「登录」即接回原账号：刷题进度、错题、积分全部自动同步回来，<b>昵称不用再填</b>。换手机、换平板也是同一个手机号。</div>'+
+          '<input id="ycLogPh1" placeholder="* 输入注册过的 11 位手机号（必填）" inputmode="numeric" maxlength="11" autocomplete="off">'+
+          '<input id="ycLogPh2" placeholder="* 再次输入手机号确认（必填）" inputmode="numeric" maxlength="11" autocomplete="off">'+
+          '<button class="yc-acc-btn main" id="ycAccLogin">登录</button>'+
+        '</div>'+
         '<div id="yc-acc-err"></div>'+
         '<div id="yc-acc-priv">手机号不明文保存：系统只存加密摘要（MD5）与后 4 位，用于识别身份与聚合统计，不用于其他用途。</div>';
+      var errEl=$('yc-acc-err');
+      function setTab(tab){
+        var r=$('ycRegView'),l=$('ycLoginView'),tr=$('ycTabReg'),tl=$('ycTabLogin');
+        if(!r||!l)return;
+        var onR=tab==='reg';
+        r.style.display=onR?'':'none';
+        l.style.display=onR?'none':'';
+        if(tr){tr.style.background=onR?'#4f46e5':'#fff';tr.style.color=onR?'#fff':'#475569';tr.style.borderColor=onR?'#4f46e5':'#e2e8f0';}
+        if(tl){tl.style.background=onR?'#fff':'#4f46e5';tl.style.color=onR?'#475569':'#fff';tl.style.borderColor=onR?'#e2e8f0':'#4f46e5';}
+        if(errEl)errEl.textContent='';
+      }
+      $('ycTabReg').addEventListener('click',function(){ setTab('reg'); });
+      $('ycTabLogin').addEventListener('click',function(){ setTab('login'); setTimeout(function(){ try{ $('ycLogPh1').focus(); }catch(e){} },150); });
+      regViewSwitch=function(ph){ setTab('reg'); if(ph&&$('ycAccPh1')){ $('ycAccPh1').value=ph; $('ycAccPh2').value=ph; try{ $('ycAccNick').focus(); }catch(e){} } };
       $('ycAccOk') && $('ycAccOk').addEventListener('click',function(){
         var err=$('yc-acc-err');
         var p1=($('ycAccPh1')&&$('ycAccPh1').value||'').replace(/\s/g,'');
@@ -589,9 +622,19 @@
         if(!/^1\d{10}$/.test(p1)){if(err)err.textContent='请输入 11 位、以 1 开头的手机号';return}
         if(p1!==p2){if(err)err.textContent='两次输入不一致，请重新确认';return}
         /* 昵称校验移入 doRegister：查完云端绑定后，仅新注册强制，老账号登录免填 */
-        doRegister(p1,$('ycAccOk'),err,nk);
+        doRegister(p1,$('ycAccOk'),err,nk,false);
       });
       $('ycAccPh2') && $('ycAccPh2').addEventListener('keydown',function(e){ if(e.key==='Enter')$('ycAccOk').click(); });
+      $('ycAccLogin') && $('ycAccLogin').addEventListener('click',function(){
+        var err=$('yc-acc-err');
+        var p1=($('ycLogPh1')&&$('ycLogPh1').value||'').replace(/\s/g,'');
+        var p2=($('ycLogPh2')&&$('ycLogPh2').value||'').replace(/\s/g,'');
+        if(!/^1\d{10}$/.test(p1)){if(err)err.textContent='请输入 11 位、以 1 开头的手机号';return}
+        if(p1!==p2){if(err)err.textContent='两次输入不一致，请重新确认';return}
+        /* 登录：只认手机号；没注册过的手机号由 doRegister 自动切回注册视图 */
+        doRegister(p1,$('ycAccLogin'),err,'',true);
+      });
+      $('ycLogPh2') && $('ycLogPh2').addEventListener('keydown',function(e){ if(e.key==='Enter')$('ycAccLogin').click(); });
       setTimeout(function(){ try{ $('ycAccPh1').focus(); }catch(e){} },200);
     }
     ov.classList.add('on');
