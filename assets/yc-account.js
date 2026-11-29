@@ -1,4 +1,5 @@
-/* yc-account.js v10: 云池写回 fail-closed——注册台账/用户信息池读失败或读到异常内容时禁止整池写回（防云存储抽风清空数据，11-28 事故根治）；明文留底回填改为成功才记标记，失败自动重试
+/* yc-account.js v11: 强制注册口径统一——公告强推与注册面板删除「暂不注册」类按钮（刷题已强制注册，弹窗不再提供绕过入口，点遮罩仍可关闭）；注册输入框加必填星号（手机号×2、昵称）
+   v10: 云池写回 fail-closed——注册台账/用户信息池读失败或读到异常内容时禁止整池写回（防云存储抽风清空数据，11-28 事故根治）；明文留底回填改为成功才记标记，失败自动重试
    v9: 账号体系改造 v2——①同步码/识别码/邀请码 2026-11-30 23:59:59（北京时间）自动下架（内置时间戳，入口/展示/生成/使用全停，历史数据一律保留不删除）；②注册提示文案统一为催促注册口径（识别码=手机号本身）＋名额紧迫提示（仅文案，无真实收费/人数拦截逻辑）；③到点弹提示（未注册）：同步码已下线，请用手机号注册；④邀请码使用停用（attachInvite 不再新增挂载，台账历史保留）
    v5-v8 历史变更：手机号登录注册（同号去重：已注册=直接登录接回，不重复注册；老账号登录免填昵称、不覆盖原昵称）+ 公告强推 + 旧数据迁移 + 多端同步绑定 + 分享强化
    v4 变更：注册台账新增来源字段 s={i:邀请码,q:查询串,r:外部来路域名}，首触暂存于 sessionStorage（yc-land-v1），仅聚合上报
@@ -7,7 +8,7 @@
    · 注册成功提示：唯一身份识别码不可更改 / 12月收费前注册=永久免费 / 不验证码不读取信息
    · 旧数据迁移：旧学习码/本地进度/错题/笔记/邀请关系一次性挂到手机号锚点，不删不覆盖
    · 多端同步：复用学习码同步层（云端优先、时间戳较新优先、云端不可用降级本地、busy finally 释放）
-   · 公告强推：未注册每次打开弹公告（可「暂不注册」关闭，不阻断刷题）；注册后永久不弹
+   · 公告强推：未注册每次打开弹公告（v11 起无「暂不注册」按钮，仅注册入口，点遮罩可关闭）；注册后永久不弹
    · 埋点：see_announce / click_register / register_ok / login_ok（不含手机号明文）
    · 分享强化：顶栏固定分享入口 + 1/3/5 人三档问诊资格文案（与邀请裂变口径一致） */
 (function(){
@@ -479,10 +480,8 @@
     if(codeOff()){ /* 同步码/识别码下架后：到点提示（原文口径），仅未注册可见 */
       card.innerHTML='<h3>亿成公考 · 重要通知</h3>'+
         '<div class="yc-acc-tip">同步码已下线，还没注册的同学请尽快用手机号注册——手机号就是你唯一的识别码，注册后手机、电脑、平板通用，进度自动同步。</div>'+
-        '<button class="yc-acc-btn main" id="ycAccGo">立即注册 / 登录</button>'+
-        '<button class="yc-acc-btn ghost" id="ycAccLater">暂不注册</button>';
+        '<button class="yc-acc-btn main" id="ycAccGo">立即注册 / 登录</button>';
       var goBtn=$('ycAccGo'); if(goBtn) goBtn.addEventListener('click',function(){ track('click_register'); openPanel('reg'); });
-      var laterBtn=$('ycAccLater'); if(laterBtn) laterBtn.addEventListener('click',closePanel); /* 关闭不阻断刷题 */
       ov.classList.add('on');
       return;
     }
@@ -492,10 +491,8 @@
       '<div class="yc-acc-li"><b>前 1000 名注册免费，满 1000 人后就要付费了，请尽快注册。</b></div>'+
       '<div class="yc-acc-li"><b>已有账号？</b>点下方按钮输入同一手机号即直接登录，同一手机号全站只有一个账号，不会重复注册</div>'+
       '<button class="yc-acc-btn main" id="ycAccGo">注册 / 登录（10 秒完成）</button>'+
-      '<button class="yc-acc-btn ghost" id="ycAccLater">暂不注册，先刷题</button>'+
       '<div id="yc-acc-priv">不验证码、不读取手机信息；手机号不明文保存，仅存加密摘要。</div>';
     var goBtn=$('ycAccGo'); if(goBtn) goBtn.addEventListener('click',function(){ track('click_register'); openPanel('reg'); });
-    var laterBtn=$('ycAccLater'); if(laterBtn) laterBtn.addEventListener('click',closePanel); /* 关闭不阻断刷题 */
     ov.classList.add('on');
   }
   var annTries=0;
@@ -578,11 +575,10 @@
         '<div class="yc-acc-li"><b>前 1000 名注册免费，满 1000 人后就要付费了，请尽快注册。</b></div>'+
         '<div class="yc-acc-li"><b>老账号（换设备/平板同步）：</b>只需输入同一手机号，<b>昵称不用再填</b>，点「注册 / 登录」即直接登录并接回进度；同一手机号全站唯一，<b>不会重复注册</b>。</div>'+
         '<div class="yc-acc-li"><b>新用户：</b>手机号 + 昵称（必填，与老师送分匹配用）。</div>'+
-        '<input id="ycAccPh1" placeholder="输入 11 位手机号" inputmode="numeric" maxlength="11" autocomplete="off">'+
-        '<input id="ycAccPh2" placeholder="再次输入手机号确认" inputmode="numeric" maxlength="11" autocomplete="off">'+
-        '<input id="ycAccNick" placeholder="昵称（新用户必填，2-20字；老账号登录不用填）" maxlength="20" autocomplete="off">'+
+        '<input id="ycAccPh1" placeholder="* 输入 11 位手机号（必填）" inputmode="numeric" maxlength="11" autocomplete="off">'+
+        '<input id="ycAccPh2" placeholder="* 再次输入手机号确认（必填）" inputmode="numeric" maxlength="11" autocomplete="off">'+
+        '<input id="ycAccNick" placeholder="* 昵称（新用户必填，2-20字；老账号登录不用填）" maxlength="20" autocomplete="off">'+
         '<button class="yc-acc-btn main" id="ycAccOk">注册 / 登录</button>'+
-        '<button class="yc-acc-btn ghost" id="ycAccCancel">暂不注册</button>'+
         '<div id="yc-acc-err"></div>'+
         '<div id="yc-acc-priv">手机号不明文保存：系统只存加密摘要（MD5）与后 4 位，用于识别身份与聚合统计，不用于其他用途。</div>';
       $('ycAccOk') && $('ycAccOk').addEventListener('click',function(){
@@ -595,7 +591,6 @@
         /* 昵称校验移入 doRegister：查完云端绑定后，仅新注册强制，老账号登录免填 */
         doRegister(p1,$('ycAccOk'),err,nk);
       });
-      $('ycAccCancel') && $('ycAccCancel').addEventListener('click',closePanel);
       $('ycAccPh2') && $('ycAccPh2').addEventListener('keydown',function(e){ if(e.key==='Enter')$('ycAccOk').click(); });
       setTimeout(function(){ try{ $('ycAccPh1').focus(); }catch(e){} },200);
     }
