@@ -1480,23 +1480,7 @@
   input.addEventListener('keydown', e => { if(e.key === 'Enter') submit(); });
 })();
 
-/* 福利弹窗：每次访问最多弹一次，12小时内不重复 */
-(() => {
-  const mask = document.getElementById('popMask');
-  if (!mask) return;
-  const TS_KEY = 'yc-pop-ts-v1';
-  let last = 0;
-  try{ last = +localStorage.getItem(TS_KEY) || 0; }catch(e){}
-  if (Date.now() - last < 12*3600*1000) return;
-  setTimeout(() => { mask.hidden = false; }, 1200);
-  function close(mark){
-    mask.hidden = true;
-    if (mark){ try{ localStorage.setItem(TS_KEY, String(Date.now())); }catch(e){} }
-  }
-  document.getElementById('popX').addEventListener('click', () => close(true));
-  document.getElementById('popSkip').addEventListener('click', () => close(true));
-  mask.addEventListener('click', e => { if(e.target === mask) close(true); });
-})();
+/* 福利弹窗已停用：从首页弹窗进来的用户直接看内容，页面本身有报名按钮，不再自动弹窗 */
 </script>
 </body>
 </html>
