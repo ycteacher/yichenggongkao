@@ -22,18 +22,32 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 .tab .ti{font-size:10px;color:#B3AC9E;margin-top:2px}
 .tab.on{border-color:#B02A2A;background:#FBEFEF}
 .tab.on .tn{color:#B02A2A}
-.tab .done{font-size:9.5px;color:#2E9E5B;font-weight:700}
 .pinfo{margin-top:14px;background:#FFFDF8;border:1.5px solid #F0E4D4;border-radius:16px;padding:14px 15px}
 .pinfo .pn{font-size:16px;font-weight:800;color:#B02A2A}
 .pinfo .pm{font-size:11.5px;color:#8A8378;margin-top:3px}
 .pinfo .pf{font-size:12.5px;line-height:1.8;color:#5b5560;margin-top:8px}
-.prog{margin-top:10px;font-size:11.5px;color:#2E9E5B;font-weight:700}
-.grp-t{margin:18px 0 8px;font-size:14px;font-weight:800;color:#3a3630;display:flex;align-items:center;gap:7px}
-.grp-t i{width:4px;height:14px;border-radius:2px;background:#B02A2A;display:inline-block}
+.sec-t{margin:20px 0 4px;font-size:15px;font-weight:800;color:#3a3630;display:flex;align-items:center;gap:7px}
+.sec-t i{width:4px;height:15px;border-radius:2px;background:#B02A2A;display:inline-block}
+.sec-d{font-size:11.5px;color:#B3AC9E;margin-bottom:4px}
+.mod-videos{margin-top:10px}
+.mod-vhead{display:flex;align-items:center;gap:8px;margin-top:12px}
+.mod-vhead .mv{font-size:13.5px;font-weight:800;color:#3a3630}
+.mod-vhead .mc{font-size:10.5px;color:#B3AC9E}
+.vempty{margin-top:6px;background:#FFFDF8;border:1.5px dashed #E5DCCB;border-radius:12px;padding:10px 12px;font-size:11.5px;color:#B3AC9E;line-height:1.7}
+.vcard{margin-top:8px;background:#FFFDF8;border:1.5px solid #F0E4D4;border-radius:14px;padding:11px 12px;box-shadow:0 2px 10px rgba(32,32,32,.04)}
+.vcard .vt{font-size:13.5px;font-weight:700;color:#3a3630;line-height:1.6}
+.vcard .vd{font-size:11.5px;color:#8A8378;margin-top:4px;line-height:1.7}
+.vcard video{margin-top:8px;width:100%;border-radius:10px;background:#000;display:block}
+.mod-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mcard{background:#FFFDF8;border:1.5px solid #F0E4D4;border-radius:14px;padding:12px 13px;box-shadow:0 2px 10px rgba(32,32,32,.04);display:flex;flex-direction:column;gap:6px}
+.mcard .mn{font-size:14px;font-weight:800;color:#3a3630}
+.mcard .mq{font-size:11px;color:#B3AC9E}
+.mcard .mp{font-size:11px;color:#2E9E5B;font-weight:700}
+.mbtn{border:0;border-radius:10px;padding:9px 0;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer;background:linear-gradient(135deg,#B02A2A,#E05656);color:#fff;box-shadow:0 3px 10px rgba(176,42,42,.28)}
+.mbtn:active{transform:scale(.97)}
 .qcard{background:#FFFDF8;border:1.5px solid #F0E4D4;border-radius:16px;padding:14px 15px;margin-top:10px;box-shadow:0 2px 10px rgba(32,32,32,.04)}
 .qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .qno{font-size:11px;font-weight:800;color:#fff;background:#B02A2A;border-radius:99px;padding:3px 10px}
-.qdiff{font-size:10px;color:#B3AC9E}
 .qt{font-size:14px;line-height:1.8;margin-top:9px;color:#3a3630;white-space:pre-wrap}
 .qfig{margin-top:9px}
 .qfig svg,.opts svg{display:block}
@@ -55,6 +69,11 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 .verdict.ok{color:#2E9E5B;background:#EAF7EF}
 .verdict.no{color:#D9534F;background:#FBEFEF}
 .exp{font-size:12.5px;line-height:1.9;color:#5b5560;background:#F7F5F0;border-radius:10px;padding:10px 12px;white-space:pre-wrap}
+.prac-top{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.backbtn{border:1.5px solid #EDE5D6;background:#FFFDF8;border-radius:99px;padding:7px 14px;font-size:12.5px;font-weight:700;color:#5b5560;cursor:pointer;font-family:inherit}
+.backbtn:active{background:#FBEFEF}
+.prac-title{font-size:15px;font-weight:800;color:#B02A2A}
+.prac-prog{margin-top:8px;font-size:11.5px;color:#2E9E5B;font-weight:700}
 .foot{margin-top:20px;font-size:11px;color:#B3AC9E;line-height:1.8;text-align:center}
 .home{display:inline-flex;align-items:center;gap:4px;color:#8A8378;font-size:12px;text-decoration:none;margin-bottom:10px}
 @media (min-width:768px){
@@ -68,7 +87,7 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
   .exp{font-size:13.5px}
   .pinfo{padding:18px 20px}
   .pinfo .pf{font-size:13.5px}
-  .grp-t{font-size:15.5px}
+  .mcard{padding:15px 16px}
   .banner .bt{font-size:19px}
   .banner .bs{font-size:13px}
 }
@@ -78,15 +97,15 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 <div class="wrap">
   <a class="home" href="./index.html">‹ 返回首页</a>
   <h1>🏛️ 12月省考专区</h1>
-  <p class="sub">12月5日—6日笔试的八省市均为独立命题，题型风格与国考、联考差别很大。选你考的省份，专刷本土特色题型。</p>
+  <p class="sub">12月5日—6日笔试的八省市均为独立命题，题型风格与国考、联考差别很大。选你考的省份：看本省视频、按模块一键刷题。</p>
 
   <div class="banner">
-    <div class="bt">12月省考 · 本土题型专项训练</div>
-    <div class="bs">北京 · 上海 · 江苏 · 浙江 · 山东 · 广东 · 天津 · 四川，八省市独立命题，按各省考情单独组题，考什么练什么。</div>
+    <div class="bt">12月省考 · 分省备考专区</div>
+    <div class="bs">北京 · 上海 · 江苏 · 浙江 · 山东 · 广东 · 天津 · 四川，八省市独立命题。每个省单独分模块：视频专区＋一键刷题，考什么练什么。</div>
   </div>
 
   <div class="notice">
-    <b>使用说明：</b>题目按各省历年考情特点自主研发整理，图形题按难度分级出题，<b>仅供考前针对性训练参考</b>。先选省份，再逐题点选作答，答完立即看解析。
+    <b>使用说明：</b>题目按各省历年考情特点自主研发整理，<b>仅供考前针对性训练参考</b>。先选省份，每个模块都有视频专区（陆续上架）和一键刷题，答完立即看解析。
   </div>
 
   <div class="tabs" id="tabs"></div>
@@ -95,27 +114,71 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
   <div class="foot">题目按各省考情自主研发整理，仅供考前训练参考 · 祝考试顺利</div>
 </div>
 
-<script src="./assets/sk-js.js?v=5"></script>
-<script src="./assets/sk-sh.js?v=5"></script>
-<script src="./assets/sk-bj.js?v=5"></script>
-<script src="./assets/sk-zj.js?v=5"></script>
-<script src="./assets/sk-sd.js?v=5"></script>
-<script src="./assets/sk-gd.js?v=5"></script>
-<script src="./assets/sk-tj.js?v=5"></script>
-<script src="./assets/sk-sc.js?v=5"></script>
+<script src="./assets/sk-js.js?v=6"></script>
+<script src="./assets/sk-sh.js?v=6"></script>
+<script src="./assets/sk-bj.js?v=6"></script>
+<script src="./assets/sk-zj.js?v=6"></script>
+<script src="./assets/sk-sd.js?v=6"></script>
+<script src="./assets/sk-gd.js?v=6"></script>
+<script src="./assets/sk-tj.js?v=6"></script>
+<script src="./assets/sk-sc.js?v=6"></script>
+<script src="./assets/sk-videos.js?v=1"></script>
 <script>
 (function(){
   var BANKS = window.SK_BANKS || {};
+  var VIDEOS = window.SK_VIDEOS || {};
   var ORDER = ["js","sh","bj","zj","sd","gd","tj","sc"];
   var LSK = "ycgk.skzone.v3";
   var prog = {};
   try { prog = JSON.parse(localStorage.getItem(LSK) || "{}"); } catch(e) { prog = {}; }
-  var cur = null;
+  var cur = null;          /* 当前省 code */
+  var curMod = null;       /* 当前刷题模块名，null=省视图 */
 
-  function saveProg(){ try { localStorage.setItem(LSK, JSON.stringify(prog)); } catch(e){} }
+  /* 模块顺序（省考行测通用板块序） */
+  var MOD_ORDER = ["政治理论","常识判断","言语理解与表达","言语理解","数量关系","数理能力","判断推理","资料分析"];
+
+  /* 各省模块名 → 展示名（分组名「·」前即模块名） */
+  function modOf(gname){
+    var i = gname.indexOf("·");
+    var m = (i > -1 ? gname.slice(0, i) : gname).replace(/(·|\s)+$/g, "").trim();
+    return m || gname;
+  }
+  function modSort(a, b){
+    var ia = MOD_ORDER.indexOf(a), ib = MOD_ORDER.indexOf(b);
+    if (ia < 0) ia = 99; if (ib < 0) ib = 99;
+    return ia - ib;
+  }
+  /* 省的模块列表：[{name, groups:[...]}, ...] 按通用序 */
+  function modsOf(code){
+    var b = BANKS[code]; if (!b) return [];
+    var map = {}, names = [];
+    b.groups.forEach(function(g){
+      var m = modOf(g.name);
+      if (!map[m]) { map[m] = []; names.push(m); }
+      map[m].push(g);
+    });
+    names.sort(modSort);
+    return names.map(function(n){ return { name: n, groups: map[n] }; });
+  }
+  function modQCount(mod){
+    var n = 0; mod.groups.forEach(function(g){ n += g.items.length; });
+    return n;
+  }
+  function modDone(code, mod){
+    var b = BANKS[code], idx = 0, n = 0;
+    var inMod = {};
+    mod.groups.forEach(function(g){ g.items.forEach(function(q){ inMod[q] = (inMod[q] || 0) + 1; }); });
+    b.groups.forEach(function(g){
+      g.items.forEach(function(q, gi){
+        if (inMod[q] > 0 && prog[code] && typeof prog[code]["q" + idx] === "number") n++;
+        idx++;
+      });
+    });
+    return n;
+  }
   function doneCount(code){
     var p = prog[code] || {}, n = 0;
-    for (var k in p) if (p[k]) n++;
+    for (var k in p) if (typeof p[k] === "number") n++;
     return n;
   }
   function totalCount(code){
@@ -123,73 +186,135 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
     var n = 0; b.groups.forEach(function(g){ n += g.items.length; });
     return n;
   }
+  function saveProg(){ try { localStorage.setItem(LSK, JSON.stringify(prog)); } catch(e){} }
 
   function renderTabs(){
     var el = document.getElementById("tabs");
     el.innerHTML = "";
     ORDER.forEach(function(code){
       var b = BANKS[code]; if (!b) return;
-      var d = doneCount(code), t = totalCount(code);
       var btn = document.createElement("div");
       btn.className = "tab" + (cur === code ? " on" : "");
-      btn.innerHTML = '<div class="tn">' + b.name + '</div><div class="ti">' + b.date.replace("笔试","") + '</div>' +
-        (d > 0 ? '<div class="done">已练 ' + d + '/' + t + '</div>' : '');
-      btn.addEventListener("click", function(){ cur = code; renderTabs(); renderProv(code); window.scrollTo(0, 0); });
+      btn.innerHTML = '<div class="tn">' + b.name + '</div><div class="ti">' + b.date.replace("笔试","") + '</div>';
+      btn.addEventListener("click", function(){ cur = code; curMod = null; renderTabs(); renderProv(code); window.scrollTo(0, 0); });
       el.appendChild(btn);
     });
   }
 
+  /* ============ 省视图：考情 + 视频专区（按模块） + 刷题专区（按模块） ============ */
   function renderProv(code){
     var b = BANKS[code];
     var el = document.getElementById("content");
+    var mods = modsOf(code);
+    var vset = VIDEOS[code] || {};
     var html = '<div class="pinfo"><div class="pn">' + b.name + ' · ' + b.date + '</div>' +
       '<div class="pm">' + b.zhao + ' · 独立命题</div>' +
-      '<div class="pf">' + b.feat + '</div>' +
-      '<div class="prog" id="prog"></div></div>';
+      '<div class="pf">' + b.feat + '</div></div>';
+
+    /* 视频专区 */
+    html += '<div class="sec-t"><i></i>📺 ' + b.name + '视频专区</div>' +
+      '<div class="sec-d">每个模块单独一个视频区，备考重点视频陆续上架，先刷题后看讲解。</div><div class="mod-videos">';
+    mods.forEach(function(mod){
+      var vs = vset[mod.name] || [];
+      html += '<div class="mod-vhead"><span class="mv">' + mod.name + '</span><span class="mc">' + (vs.length ? vs.length + ' 个视频' : '') + '</span></div>';
+      if (!vs.length) {
+        html += '<div class="vempty">本模块视频整理中，今晚起陆续上架，上架后在这里直接看。</div>';
+      } else {
+        vs.forEach(function(v){
+          html += '<div class="vcard"><div class="vt">' + v.t + '</div>' +
+            (v.d ? '<div class="vd">' + v.d + '</div>' : '') +
+            (v.srcs && v.srcs.length ? '<video controls preload="none" src="' + v.srcs[0] + '"></video>' : '') +
+            '</div>';
+        });
+      }
+    });
+    html += '</div>';
+
+    /* 刷题专区 */
+    html += '<div class="sec-t"><i></i>✍️ ' + b.name + '分模块刷题</div>' +
+      '<div class="sec-d">单一难度，点「一键刷题」直接开刷，答完立即看解析，进度自动记录。</div><div class="mod-grid">';
+    mods.forEach(function(mod){
+      var t = modQCount(mod), d = modDone(code, mod);
+      html += '<div class="mcard"><div class="mn">' + mod.name + '</div>' +
+        '<div class="mq">' + t + ' 题</div>' +
+        (d > 0 ? '<div class="mp">已练 ' + d + '/' + t + '</div>' : '<div class="mq">未开始</div>') +
+        '<button class="mbtn" data-mod="' + mod.name + '">一键刷题</button></div>';
+    });
+    html += '</div>';
+    el.innerHTML = html;
+    el.querySelectorAll(".mbtn").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        curMod = btn.getAttribute("data-mod");
+        renderPrac(cur, curMod);
+        window.scrollTo(0, 0);
+      });
+    });
+  }
+
+  /* ============ 刷题视图：单模块连续作答 ============ */
+  function renderPrac(code, modName){
+    var b = BANKS[code];
+    var el = document.getElementById("content");
+    var mods = modsOf(code);
+    var mod = null;
+    mods.forEach(function(m){ if (m.name === modName) mod = m; });
+    if (!mod) { renderProv(code); return; }
+    var total = modQCount(mod);
+    var html = '<div class="prac-top"><button class="backbtn" id="backProv">‹ 返回' + b.name + '专区</button>' +
+      '<span class="prac-title">' + b.name + ' · ' + modName + '</span></div>' +
+      '<div class="prac-prog" id="prog"></div>';
     var qn = 0;
-    b.groups.forEach(function(g){
-      html += '<div class="grp-t"><i></i>' + g.name + '</div>';
-      g.items.forEach(function(q, gi){
+    mod.groups.forEach(function(g){
+      if (mod.groups.length > 1 || g.name !== modName) {
+        html += '<div class="sec-t"><i></i>' + g.name + '</div>';
+      }
+      g.items.forEach(function(q){
         var id = "q" + qn; qn++;
         var figOpts = q.options.join("").indexOf("<svg") > -1;
         html += '<div class="qcard" data-q="' + id + '">' +
-          '<div class="qhead"><span class="qno">第' + qn + '题</span>' +
-          '<span class="qdiff">难度' + "★".repeat(q.diff || 2) + "</span></div>" +
+          '<div class="qhead"><span class="qno">第' + qn + '题</span></div>' +
           '<div class="qt">' + q.prompt + '</div>' +
           (q.fig ? '<div class="qfig">' + q.fig + '</div>' : '') +
           '<div class="opts' + (figOpts ? ' figopts' : '') + '">';
         var letters = ["A","B","C","D"];
         q.options.forEach(function(o, oi){
-          var isSvg = o.indexOf("<svg") > -1;
-          html += '<div class="opt" data-o="' + oi + '"><span class="ol">' + letters[oi] + '</span><span class="ov">' +
-            (isSvg ? o : o) + '</span></div>';
+          html += '<div class="opt" data-o="' + oi + '"><span class="ol">' + letters[oi] + '</span><span class="ov">' + o + '</span></div>';
         });
         html += '</div><div class="ansbar"><span class="verdict"></span><div class="exp">' + q.explanation + '</div></div></div>';
       });
     });
     el.innerHTML = html;
-    bindProv(code, b);
-    updateProg(code);
+    document.getElementById("backProv").addEventListener("click", function(){
+      curMod = null; renderProv(code); window.scrollTo(0, 0);
+    });
+    bindPrac(code, mod);
+    updatePracProg(code, mod, total);
   }
 
-  function updateProg(code){
+  function updatePracProg(code, mod, total){
     var el = document.getElementById("prog");
-    if (el) el.textContent = "本省进度：已答 " + doneCount(code) + " / " + totalCount(code) + " 题，答完自动记录，随时回来继续。";
+    if (el) {
+      var d = modDone(code, mod);
+      el.textContent = "本模块进度：已答 " + d + " / " + total + " 题，答完自动记录，随时回来继续。";
+    }
   }
 
-  function bindProv(code, b){
+  function bindPrac(code, mod){
     var el = document.getElementById("content");
+    /* 全局题号映射：与旧进度键兼容 */
+    var b = BANKS[code];
+    var gmap = {}; /* qid -> question */
+    var idx = 0;
+    b.groups.forEach(function(g){
+      g.items.forEach(function(q){ gmap["q" + idx] = q; idx++; });
+    });
     el.querySelectorAll(".qcard").forEach(function(card){
       var qid = card.getAttribute("data-q");
+      var q = gmap[qid];
+      if (!q) return;
       var opts = card.querySelectorAll(".opt");
       var bar = card.querySelector(".ansbar");
       var verdict = card.querySelector(".verdict");
-      var q = null, gi = parseInt(qid.slice(1), 10);
-      for (var i = 0; i < b.groups.length; i++) {
-        if (gi < b.groups[i].items.length) { q = b.groups[i].items[gi]; break; }
-        gi -= b.groups[i].items.length;
-      }
-      if (!q) return;
       var key = code + ":" + qid;
       function lock(pick){
         opts.forEach(function(o, oi){
@@ -202,16 +327,17 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
         verdict.textContent = ok ? "答对了" : "答错了，正确答案 " + "ABCD"[q.answer];
         verdict.className = "verdict " + (ok ? "ok" : "no");
       }
-      if (prog[code] && prog[code][qid]) { lock(prog[code][qid]); }
+      if (prog[code] && typeof prog[code][qid] === "number") { lock(prog[code][qid]); }
       opts.forEach(function(o, oi){
         o.addEventListener("click", function(){
-          if (prog[code] && prog[code][qid]) return;
+          if (prog[code] && typeof prog[code][qid] === "number") return;
           prog[code] = prog[code] || {};
           prog[code][qid] = oi;
           saveProg();
           lock(oi);
-          updateProg(code);
           renderTabs();
+          var total = modQCount(mod);
+          updatePracProg(code, mod, total);
         });
       });
     });
