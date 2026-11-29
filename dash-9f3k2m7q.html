@@ -385,6 +385,18 @@ td b{color:var(--txt)}
     </div>
   </div>
 
+  <div class="card" style="margin-top:14px" id="sec-yyfunnel">
+    <h3>1元课弹窗转化 <span class="hint">埋点事件池 · 11-29 起计数</span></h3>
+    <div class="desc">强推卡曝光 → 点报名 → 报名页访问 → 点报名按钮（外链），点外链后到第三方页付款，实付以「付款登记」对账</div>
+    <div class="funnel" id="yyFunnel"></div>
+    <div class="fbmini" style="margin-top:10px">
+      <div class="fbm"><div class="n" style="color:var(--mut)" id="yyCloseN">…</div><div class="t">关闭弹窗</div></div>
+      <div class="fbm"><div class="n" style="color:var(--mut)" id="yyMuteN">…</div><div class="t">本次不再提醒</div></div>
+      <div class="fbm"><div class="n" style="color:var(--amber)" id="yySoftN">…</div><div class="t">软卡曝光</div></div>
+      <div class="fbm"><div class="n" style="color:var(--pink)" id="yyConvN">…</div><div class="t">外链点击/强推</div></div>
+    </div>
+  </div>
+
   <div class="card" style="margin-top:14px" id="sec-paid">
     <h3>1元课付款登记 <span class="hint">报名页自报 · 云端实时</span></h3>
     <div class="desc">1元3天技巧课报名页（landing）上，学生解锁老师微信前自报的手机号，实时写入 ycgk-paid-v1。用于与第三方收款后台对账：这里有的号 = 报名页留过痕，再对照收款记录核对实付。<span id="paidCnt"></span></div>
@@ -756,6 +768,23 @@ function renderReg(reg,track){
   txt('regConv',pct(cnt.register_ok||0,cnt.open||0));
   txt('regNote','注册台账 '+keys.length+' 人 · 事件池 '+evs.length+' 条 · 刷新于 '+new Date().toLocaleTimeString('zh-CN',{hour12:false}));
   renderSource(track,reg);
+  /* 1元课弹窗转化漏斗（11-29 起埋点） */
+  var yySteps=[
+    {v:cnt.yy_show_strong||0,l:'强推卡曝光',c:'#f87171',c2:'#dc2626'},
+    {v:cnt.yy_click||0,l:'点报名',c:'#fbbf24',c2:'#d97706'},
+    {v:cnt.yy_page_view||0,l:'报名页访问',c:'#38bdf8',c2:'#0284c7'},
+    {v:cnt.yy_signup||0,l:'点报名按钮',c:'#22c55e',c2:'#15803d'}
+  ];
+  var yyBase=yySteps[0].v||1;
+  var yf=el('yyFunnel');
+  if(yf)yf.innerHTML=yySteps.map(function(s,i){
+    var h='<div class="fstep" style="--c:'+s.c+'"><div class="fv" style="color:'+s.c+'">'+s.v+'</div><div class="fl">'+s.l+'</div><div class="fr">占曝光 '+pct(s.v,yyBase)+'</div><div class="fb"></div></div>';
+    return i<yySteps.length-1?h+'<div class="farr">›</div>':h;
+  }).join('');
+  txt('yyCloseN',cnt.yy_close||0);
+  txt('yyMuteN',cnt.yy_mute||0);
+  txt('yySoftN',cnt.yy_show_soft||0);
+  txt('yyConvN',pct(cnt.yy_signup||0,cnt.yy_show_strong||0));
 }
 /* ===== 用户来源归因（11-27 起）：首触归因，来源名用映射表中文标签 ===== */
 var SOURCE_MAP={share_video:'通过外链分享视频获取用户'};
