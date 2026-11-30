@@ -263,13 +263,81 @@
         var read=readIds();
         var fresh=mine.filter(function(m){ return read.indexOf(m.id)<0; });
         if(fresh.length){
-          markRead(fresh.map(function(m){ return m.id; }));
-          fresh.slice(-2).forEach(function(m,i){
-            setTimeout(function(){ toast('📩 '+String(m.text).slice(0,120)); }, i*4600);
+          var normal=fresh.filter(function(m){ return m.form!=='addr'; });
+          var forms=fresh.filter(function(m){ return m.form==='addr'; });
+          if(normal.length){
+            markRead(normal.map(function(m){ return m.id; }));
+            normal.slice(-2).forEach(function(m,i){
+              setTimeout(function(){ toast('📩 '+String(m.text).slice(0,120)); }, i*4600);
+            });
+          }
+          /* 定向表单消息：提交成功才标记已读，本会话只自动弹一次 */
+          forms.forEach(function(m){
+            try{ if(sessionStorage.getItem('ycgk.addr.shown'))return; sessionStorage.setItem('ycgk.addr.shown','1'); }catch(e2){}
+            setTimeout(function(){ openAddrForm(m); }, 800);
           });
         }
       });
     }catch(e){ msgChecking=false; }
+  }
+
+  /* ---------- 定向收货信息表单（消息带 form:'addr' 时弹出，提交写 ycgk-addr-v1 供站长核对） ---------- */
+  var ADDR_KEY='ycgk-addr-v1';
+  var addrSubmitting=false;
+  function openAddrForm(m){
+    if(addrSubmitting)return;
+    try{
+      if(rd('ycgk.addr.done.'+m.id))return; /* 本机已提交过 */
+      var acc=getAcc(); if(!acc)return;
+      mountUi();
+      var item=m.item||'';
+      card.innerHTML='<h3>🎁 '+esc(item?('「'+item+'」赠送确认'):'恭喜获得实物赠送')+'</h3>'+
+        '<div class="yc-acc-tip">'+esc(String(m.text).slice(0,180))+'</div>'+
+        '<input id="ycAddrName" maxlength="20" placeholder="收货人姓名">'+
+        '<input id="ycAddrPhone" maxlength="11" inputmode="numeric" placeholder="手机号" value="'+esc(acc.ph||'')+'">'+
+        '<input id="ycAddrText" maxlength="120" placeholder="收货地址（省市区＋详细地址）">'+
+        '<div id="yc-acc-err"></div>'+
+        '<button class="yc-acc-btn main" id="ycAddrGo">提交收货信息</button>'+
+        '<button class="yc-acc-btn ghost" id="ycAddrLater">稍后填写</button>'+
+        '<div id="yc-acc-priv">收货信息仅用于寄送礼品，提交后老师会尽快安排。</div>';
+      ov.classList.add('on');
+      $('ycAddrLater').addEventListener('click',closePanel);
+      $('ycAddrGo').addEventListener('click',function(){
+        var name=($('ycAddrName').value||'').trim();
+        var ph=($('ycAddrPhone').value||'').trim();
+        var addr=($('ycAddrText').value||'').trim();
+        var err=$('yc-acc-err');
+        if(!name){err.textContent='请填写收货人姓名';return;}
+        if(!/^1\d{10}$/.test(ph)){err.textContent='请填写 11 位手机号';return;}
+        if(addr.length<5){err.textContent='请填写详细收货地址';return;}
+        addrSubmitting=true;
+        $('ycAddrGo').disabled=true;$('ycAddrGo').textContent='提交中…';
+        cloudGet(ADDR_KEY,function(e,t){
+          var arr2=null;
+          try{ arr2=JSON.parse(t||'null'); }catch(e2){ arr2=null; }
+          /* fail-closed：云端内容异常时放弃写回，绝不整池覆盖 */
+          if(t&&!Array.isArray(arr2)){
+            addrSubmitting=false;
+            $('ycAddrGo').disabled=false;$('ycAddrGo').textContent='提交收货信息';
+            err.textContent='提交通道暂时异常，请稍后再试';return;
+          }
+          arr2=arr2||[];
+          arr2.push({mid:m.id,item:item||String(m.text).slice(0,20),key16:acc.md5.slice(0,16),tail:acc.tail||ph.slice(-4),name:name,phone:ph,addr:addr,ts:Date.now()});
+          cloudPut(ADDR_KEY,JSON.stringify(arr2),function(perr){
+            addrSubmitting=false;
+            if(perr){
+              $('ycAddrGo').disabled=false;$('ycAddrGo').textContent='提交收货信息';
+              err.textContent='网络不稳，请稍后再试';return;
+            }
+            wr('ycgk.addr.done.'+m.id,1);
+            markRead([m.id]);
+            closePanel();
+            toast('✅ 收货信息已提交，老师会尽快安排寄出');
+            track('addr_submit',{k:acc.md5.slice(0,16)});
+          });
+        });
+      });
+    }catch(e){}
   }
 
   /* ---------- 省份映射（懒加载内置号段库） ---------- */
