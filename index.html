@@ -2202,7 +2202,7 @@ document.addEventListener('click', function(e){
 (function(){
   var SYNC_FLAG="yicheng-gk-sync-v1", HINT_FLAG="yicheng-gk-sync-hint-v1";
   var BASE="https://textdb.online", PRE="ycgkS1-", CHUNK_ENC=5000;
-  var KEYS=["yicheng-gk-fav-v1","yicheng-gk-last-v1","yicheng-gk-profile-v1","yicheng-gk-study-v1","yicheng-gk-speed-v1","yicheng-gk-points-v1"];
+  var KEYS=["yicheng-gk-fav-v1","yicheng-gk-last-v1","yicheng-gk-profile-v1","yicheng-gk-study-v1","yicheng-gk-speed-v1","yicheng-gk-points-v1","yc-quiz-resume-v1","yc-paper-resume-v1"];
   var CODE_CHARS="0123456789";
   /* 账号体系改造 v2：同步码/识别码 2026-11-30 23:59:59（北京时间）下架；ycofftest 为质检测试参数 */
   var CODE_OFF_TS=Date.UTC(2026,10,30,15,59,59);
@@ -2351,6 +2351,10 @@ document.addEventListener('click', function(e){
     out["yicheng-gk-points-v1"]={balance:num(lpt.balance,cpt.balance),ledger:arrUnion(lpt.ledger,cpt.ledger).slice(-500)};
     KEYS.forEach(function(k){if(out[k]!==null&&out[k]!==undefined)wr(k,out[k])});
     if(out["yicheng-gk-points-v1"]){ try{ localStorage.setItem("yicheng-gk-points-chk-v1", JSON.stringify({bal:out["yicheng-gk-points-v1"].balance||0, t:Date.now()})); }catch(e){} }
+    ["yc-quiz-resume-v1","yc-paper-resume-v1"].forEach(function(rk){
+      var lv=loc[rk],cv=d[rk];
+      out[rk]=cv&&(!lv||((cv.t||0)>=(lv.t||0)))?cv:(lv||null);
+    });
     var s=getSync();s.appliedTs=cloud.ts||Date.now();s.lastLocalTs=Date.now();setSync(s);
     return snapStr()!==before;
   }
