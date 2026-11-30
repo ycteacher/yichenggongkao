@@ -1503,6 +1503,16 @@
     }, {passive: false});
     a.addEventListener('click', function(e){ e.preventDefault(); go(); });
   });
+  /* 试看视频统计：点开/看完（2026-11-30 补装，此前视频无统计） */
+  var sv = document.querySelector('.sample-video video');
+  if (sv) {
+    var svPlayed = false;
+    sv.addEventListener('play', function(){
+      if (svPlayed) return; svPlayed = true;
+      yyTrack('yy_video_play');
+    });
+    sv.addEventListener('ended', function(){ yyTrack('yy_video_done'); });
+  }
 })();
 </script>
 </body>
