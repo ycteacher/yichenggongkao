@@ -992,11 +992,21 @@ document.addEventListener('click', function(e){
       return (p.balance||0)!==chk.bal;
     }catch(e){ return false; }
   }
+  /* 设备指纹摘要：仅上报哈希摘要，不携带 localStorage 原文 */
+  function cheatFp(){
+    try{
+      var raw=(navigator.userAgent||"")+"|"+(screen&&screen.width||0)+"x"+(screen&&screen.height||0)+"|"+(navigator.language||"");
+      var h=5381; for(var i=0;i<raw.length;i++){ h=((h*33)^raw.charCodeAt(i))>>>0; }
+      return "fp"+h.toString(16);
+    }catch(e){ return "fp-"; }
+  }
+  var cheatUploadState="pending"; /* pending=上报中 ok=已上报 fail=暂未成功（不影响弹窗与本地拦截） */
   function reportCheat(){
     try{
       var p=getPoints();
       var chk=null; try{ chk=JSON.parse(localStorage.getItem(PTS_CHK)||"null"); }catch(e){}
-      var rec={code:rdSyncCode(), tail:rdTail(), nick:rdNick(), bal:p.balance||0, expect:(chk&&chk.bal)||0, at:rdTime()};
+      /* 证据只报关键字段：学习码/尾号/昵称、触发时间、篡改前后积分、命中规则、设备指纹摘要 */
+      var rec={code:rdSyncCode(), tail:rdTail(), nick:rdNick(), bal:p.balance||0, expect:(chk&&chk.bal)||0, at:rdTime(), rule:"balance_checksum_mismatch", fp:cheatFp()};
       fetch("https://textdb.dev/api/data/"+CHEAT_POOL,{method:"GET"}).then(function(r){return r.text()}).then(function(t){
         var arr=null; try{ arr=JSON.parse(t||"null"); }catch(e){ arr=null; }
         /* fail-closed：云端有内容但解析异常时放弃本次上报，绝不整池覆盖 */
@@ -1004,10 +1014,13 @@ document.addEventListener('click', function(e){
         arr=arr||[];
         arr.push(rec);
         var body=JSON.stringify(arr);
-        fetch("https://textdb.dev/api/data/"+CHEAT_POOL,{method:"POST",headers:{"Content-Type":"text/plain"},body:body});
-        if(body.length<1500) fetch("https://textdb.online/update/?key="+encodeURIComponent(CHEAT_POOL)+"&value="+encodeURIComponent(body));
-      });
-    }catch(e){}
+        /* 双源均走 POST，证据放请求体，不再拼 URL（修复 414 URI Too Long） */
+        function settle(pr){ return pr.then(function(){return 1;}).catch(function(){return 0;}); }
+        var w1=settle(fetch("https://textdb.dev/api/data/"+CHEAT_POOL,{method:"POST",headers:{"Content-Type":"text/plain"},body:body}).then(function(r){ if(!r.ok) throw new Error("dev "+r.status); }));
+        var w2=settle(fetch("https://textdb.online/update/?key="+encodeURIComponent(CHEAT_POOL),{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"value="+encodeURIComponent(body)}).then(function(r){ if(!r.ok) throw new Error("online "+r.status); }));
+        Promise.all([w1,w2]).then(function(rs){ cheatUploadState=(rs[0]+rs[1])>0?"ok":"fail"; }).catch(function(){ cheatUploadState="fail"; });
+      }).catch(function(){ cheatUploadState="fail"; });
+    }catch(e){ cheatUploadState="fail"; }
   }
   function cheatWarn(){
     try{
@@ -1016,9 +1029,14 @@ document.addEventListener('click', function(e){
       m.style.cssText="position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px";
       var box=document.createElement("div");
       box.style.cssText="background:#fff;border-radius:16px;max-width:340px;width:100%;padding:22px 20px;font-family:inherit;box-shadow:0 12px 40px rgba(0,0,0,.35);text-align:center";
+      var evMsg = cheatUploadState==="ok"
+        ? '系统已检测到你通过<b>异常积分获取</b>行为修改积分数据，相关证据已上报并存档（含设备信息与操作记录摘要）。'
+        : (cheatUploadState==="fail"
+          ? '系统已检测到你通过<b>异常积分获取</b>行为修改积分数据，相关证据已记录在本地（云端上报暂未成功，不影响本警告）。'
+          : '系统已检测到你通过<b>异常积分获取</b>行为修改积分数据，相关证据已记录在本地，正在上报存档（含设备信息与操作记录摘要）。');
       box.innerHTML='<div style="font-size:40px;line-height:1">🚨</div>'+
         '<div style="font-size:17px;font-weight:800;color:#DC2626;margin:10px 0 8px">严重警告</div>'+
-        '<div style="font-size:13px;line-height:1.8;color:#374151;text-align:left">系统已检测到你通过<b>异常积分获取</b>行为修改积分数据，相关证据已固定并上传，包括你的设备信息与操作记录。<br><br>用异常积分兑换的订单<b>一律不发货</b>，积分清零、账号封禁；对拒不改正或恶意刷取积分牟利的行为，我们将<b>保留依法追究责任并移交相关平台处理</b>的权利。<br><br>请立即停止，恢复数据后警告自动停止。</div>'+
+        '<div style="font-size:13px;line-height:1.8;color:#374151;text-align:left">'+evMsg+'<br><br>用异常积分兑换的订单<b>一律不发货</b>，积分清零、账号封禁；对拒不改正或恶意刷取积分牟利的行为，我们将<b>保留依法追究责任并移交相关平台处理</b>的权利。<br><br>请立即停止，恢复数据后警告自动停止。</div>'+
         '<button id="ycCheatOk" style="margin-top:16px;width:100%;padding:11px 0;border:none;border-radius:10px;background:#DC2626;color:#fff;font-size:14px;font-weight:700;cursor:pointer">我已知晓，立即停止</button>';
       m.appendChild(box); document.body.appendChild(m);
       document.getElementById("ycCheatOk").addEventListener("click",function(){ m.remove(); });
