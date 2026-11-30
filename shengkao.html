@@ -275,6 +275,18 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
         '<button class="mbtn" data-mod="' + mod.name + '">一键刷题</button></div>';
     });
     html += '</div>';
+
+    /* 本省资料领取（本省专属 + 八省通用），与页尾资料领取同池 */
+    var skm = window.SK_MAT;
+    if (skm) {
+      var pm = (skm.of(code) || []).concat(skm.of('common') || []);
+      if (pm.length) {
+        html += '<div class="sec-t"><i></i>📦 ' + b.name + '资料领取</div>' +
+          '<div class="sec-d">本省专属资料与八省通用资料都在这里，可预览后一键保存。</div><div class="mod-grid">';
+        pm.forEach(function(m){ html += skm.card(m); });
+        html += '</div>';
+      }
+    }
     el.innerHTML = html;
     el.querySelectorAll(".mbtn").forEach(function(btn){
       btn.addEventListener("click", function(){
@@ -402,53 +414,55 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 
   renderTabs();
   if (ORDER.length && BANKS[ORDER[0]]) { cur = ORDER[0]; renderTabs(); renderProv(ORDER[0]); }
+  /* 资料领取 IIFE 就绪后回填当前省份的本省资料区（初次渲染时 SK_MAT 尚未定义） */
+  window.SK_PROV_RERENDER = function(){ if (cur && BANKS[cur]) renderProv(cur); };
 })();
 
 /* ============ 12月省考 · 资料领取（预览 + 一键保存，统计与资料页同池 ycgk-mat-v1） ============ */
 (function(){
   var COS='https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/';
   var MATS=[
-    {t:'上海市考·高频考点母题精讲·6模块讲义', d:'上海六大模块全讲义：常识/言语/数量/科推/判断/资料，每模块20道母题带考频、考点与应对，配套专区视频用', f:'files/上海市考高频考点母题精讲·6模块讲义.pdf', dl:'上海市考高频考点母题精讲·6模块讲义.pdf', hot:1},
-    {t:'12月8省考试专区·全卷精讲分段讲义', d:'广东卷全卷精讲25段配套讲义：行测申论逐段要点，看完视频对照练', f:'files/12月8省考试专区_全卷精讲分段讲义.pdf', dl:'12月8省考试专区_全卷精讲分段讲义.pdf', hot:1},
-    {t:'江苏省考难题30题·配套讲义', d:'江苏卷特色难题30道带解析，冲高分用', f:'files/江苏省考难题30题·配套讲义.pdf', dl:'江苏省考难题30题·配套讲义.pdf'},
-    {t:'省考备考一本通', d:'省考全流程备考指南：报名、题型、分值、复习节奏一篇讲清', f:'files/省考备考一本通.html', dl:'省考备考一本通.html'},
-    {t:'省考常识考点分省速查', d:'八省常识高频考点分省整理，考前按省过一遍', f:'files/省考常识考点分省速查.html', dl:'省考常识考点分省速查.html'},
-    {t:'省考行测分模块提分手册', d:'五大模块提分要点与取舍策略', f:'files/省考行测分模块提分手册.html', dl:'省考行测分模块提分手册.html'},
-    {t:'省考申论分题型写作模板', d:'归纳概括/综合分析/对策/大作文分题型框架', f:'files/省考申论分题型写作模板.html', dl:'省考申论分题型写作模板.html'},
-    {t:'省考申论热点素材与规范表述', d:'考前热点素材库+规范表述，直接往卷子上写', f:'files/省考申论热点素材与规范表述.html', dl:'省考申论热点素材与规范表述.html'},
-    {t:'江苏·省情常识速记手册', d:'江苏省情34条速记：地理沿革、经济人口、时政要点，考前过一遍', f:'files/js_省情常识速记手册.html', dl:'js_省情常识速记手册.html'},
-    {t:'江苏·特色题型精讲', d:'江苏特色题型逐类精讲：数字推理、图形推理等带例题带解析', f:'files/js_特色题型精讲.html', dl:'js_特色题型精讲.html'},
-    {t:'江苏·高频考点专项题集', d:'江苏高频考点专项35题，逐题带答案与解析', f:'files/js_高频考点专项题集.html', dl:'js_高频考点专项题集.html'},
-    {t:'上海·省情常识速记手册', d:'上海市情35条速记：城市定位、经济民生、时政要点', f:'files/sh_省情常识速记手册.html', dl:'sh_省情常识速记手册.html'},
-    {t:'上海·特色题型精讲', d:'上海特色题型逐类精讲：数理能力、科学推理等带例题带解析', f:'files/sh_特色题型精讲.html', dl:'sh_特色题型精讲.html'},
-    {t:'上海·高频考点专项题集', d:'上海高频考点专项32题，逐题带答案与解析', f:'files/sh_高频考点专项题集.html', dl:'sh_高频考点专项题集.html'},
-    {t:'北京·省情常识速记手册', d:'北京市情35条速记：首都功能、经济文化、时政要点', f:'files/bj_省情常识速记手册.html', dl:'bj_省情常识速记手册.html'},
-    {t:'北京·特色题型精讲', d:'北京特色题型逐类精讲：常识判断、判断推理等带例题带解析', f:'files/bj_特色题型精讲.html', dl:'bj_特色题型精讲.html'},
-    {t:'北京·高频考点专项题集', d:'北京高频考点专项32题，逐题带答案与解析', f:'files/bj_高频考点专项题集.html', dl:'bj_高频考点专项题集.html'},
-    {t:'浙江·省情常识速记手册', d:'浙江省情34条速记：数字经济、民营经济、时政要点', f:'files/zj_省情常识速记手册.html', dl:'zj_省情常识速记手册.html'},
-    {t:'浙江·特色题型精讲', d:'浙江特色题型逐类精讲：数量关系、资料分析等带例题带解析', f:'files/zj_特色题型精讲.html', dl:'zj_特色题型精讲.html'},
-    {t:'浙江·高频考点专项题集', d:'浙江高频考点专项30题，逐题带答案与解析', f:'files/zj_高频考点专项题集.html', dl:'zj_高频考点专项题集.html'},
-    {t:'山东·省情常识速记手册', d:'山东省情35条速记：海洋经济、文化大省、时政要点', f:'files/sd_省情常识速记手册.html', dl:'sd_省情常识速记手册.html'},
-    {t:'山东·特色题型精讲', d:'山东特色题型逐类精讲：言语理解、判断推理等带例题带解析', f:'files/sd_特色题型精讲.html', dl:'sd_特色题型精讲.html'},
-    {t:'山东·高频考点专项题集', d:'山东高频考点专项32题，逐题带答案与解析', f:'files/sd_高频考点专项题集.html', dl:'sd_高频考点专项题集.html'},
-    {t:'广东·省情常识速记手册', d:'广东省情29条速记：粤港澳大湾区、产业人口、时政要点', f:'files/gd_省情常识速记手册.html', dl:'gd_省情常识速记手册.html'},
-    {t:'广东·特色题型精讲', d:'广东特色题型逐类精讲：科学推理、数量关系等带例题带解析', f:'files/gd_特色题型精讲.html', dl:'gd_特色题型精讲.html'},
-    {t:'广东·高频考点专项题集', d:'广东高频考点专项30题，逐题带答案与解析', f:'files/gd_高频考点专项题集.html', dl:'gd_高频考点专项题集.html'},
-    {t:'天津·省情常识速记手册', d:'天津市情32条速记：港口经济、城市定位、时政要点', f:'files/tj_省情常识速记手册.html', dl:'tj_省情常识速记手册.html'},
-    {t:'天津·特色题型精讲', d:'天津特色题型逐类精讲：数字推理、言语理解等带例题带解析', f:'files/tj_特色题型精讲.html', dl:'tj_特色题型精讲.html'},
-    {t:'天津·高频考点专项题集', d:'天津高频考点专项31题，逐题带答案与解析', f:'files/tj_高频考点专项题集.html', dl:'tj_高频考点专项题集.html'},
-    {t:'四川·省情常识速记手册', d:'四川省情30条速记：天府经济、文旅资源、时政要点', f:'files/sc_省情常识速记手册.html', dl:'sc_省情常识速记手册.html'},
-    {t:'四川·特色题型精讲', d:'四川特色题型逐类精讲：常识判断、数学运算等带例题带解析', f:'files/sc_特色题型精讲.html', dl:'sc_特色题型精讲.html'},
-    {t:'四川·高频考点专项题集', d:'四川高频考点专项30题，逐题带答案与解析', f:'files/sc_高频考点专项题集.html', dl:'sc_高频考点专项题集.html'},
-    {t:'倒计时7天·共性节奏框架（八省通用）', d:'考前7天通用节奏：30分钟三件事＋每日时间框架＋错题归因铁律，八省考生都先看这页', f:'files/倒计时7天·共性节奏框架.html', dl:'倒计时7天·共性节奏框架.html', hot:1},
-    {t:'江苏·倒计时7天计划', d:'江苏考生按天排的动作清单：Day1数推启动到Day7考试日，时段/做法/指向资料/达标标准', f:'files/js_倒计时7天计划.html', dl:'js_倒计时7天计划.html', hot:1},
-    {t:'上海·倒计时7天计划', d:'上海考生按天排的动作清单：不定项规则、科学素养、申论上午卷节奏，Day1到Day7', f:'files/sh_倒计时7天计划.html', dl:'sh_倒计时7天计划.html', hot:1},
-    {t:'北京·倒计时7天计划', d:'北京考生按天排的动作清单：市情多选、篇章阅读、判断翻译推理，Day1到Day7', f:'files/bj_倒计时7天计划.html', dl:'bj_倒计时7天计划.html', hot:1},
-    {t:'浙江·倒计时7天计划', d:'浙江考生按天排的动作清单：数推三步法、基层实务、D卷口径，Day1到Day7', f:'files/zj_倒计时7天计划.html', dl:'zj_倒计时7天计划.html', hot:1},
-    {t:'山东·倒计时7天计划', d:'山东考生按天排的动作清单：判断大题量、180分钟申论、公安加试安排，Day1到Day7', f:'files/sd_倒计时7天计划.html', dl:'sd_倒计时7天计划.html', hot:1},
-    {t:'广东·倒计时7天计划', d:'广东考生按天排的动作清单：90分钟90题节奏、科推力学、下午卷生物钟，Day1到Day7', f:'files/gd_倒计时7天计划.html', dl:'gd_倒计时7天计划.html', hot:1},
-    {t:'天津·倒计时7天计划', d:'天津考生按天排的动作清单：削弱题另有他因、120题节奏、三类申论分野，Day1到Day7', f:'files/tj_倒计时7天计划.html', dl:'tj_倒计时7天计划.html', hot:1},
-    {t:'四川·倒计时7天计划', d:'四川考生按天排的动作清单：判断第一大模块、分子截位法、县乡卷应用文口径，Day1到Day7', f:'files/sc_倒计时7天计划.html', dl:'sc_倒计时7天计划.html', hot:1}
+    {t:'上海市考·高频考点母题精讲·6模块讲义', d:'上海六大模块全讲义：常识/言语/数量/科推/判断/资料，每模块20道母题带考频、考点与应对，配套专区视频用', f:'files/上海市考高频考点母题精讲·6模块讲义.pdf', dl:'上海市考高频考点母题精讲·6模块讲义.pdf', hot:1, prov:'sh'},
+    {t:'12月8省考试专区·全卷精讲分段讲义', d:'广东卷全卷精讲25段配套讲义：行测申论逐段要点，看完视频对照练', f:'files/12月8省考试专区_全卷精讲分段讲义.pdf', dl:'12月8省考试专区_全卷精讲分段讲义.pdf', hot:1, prov:'gd'},
+    {t:'江苏省考难题30题·配套讲义', d:'江苏卷特色难题30道带解析，冲高分用', f:'files/江苏省考难题30题·配套讲义.pdf', dl:'江苏省考难题30题·配套讲义.pdf', prov:'js'},
+    {t:'省考备考一本通', d:'省考全流程备考指南：报名、题型、分值、复习节奏一篇讲清', f:'files/省考备考一本通.html', dl:'省考备考一本通.html', prov:'common'},
+    {t:'省考常识考点分省速查', d:'八省常识高频考点分省整理，考前按省过一遍', f:'files/省考常识考点分省速查.html', dl:'省考常识考点分省速查.html', prov:'common'},
+    {t:'省考行测分模块提分手册', d:'五大模块提分要点与取舍策略', f:'files/省考行测分模块提分手册.html', dl:'省考行测分模块提分手册.html', prov:'common'},
+    {t:'省考申论分题型写作模板', d:'归纳概括/综合分析/对策/大作文分题型框架', f:'files/省考申论分题型写作模板.html', dl:'省考申论分题型写作模板.html', prov:'common'},
+    {t:'省考申论热点素材与规范表述', d:'考前热点素材库+规范表述，直接往卷子上写', f:'files/省考申论热点素材与规范表述.html', dl:'省考申论热点素材与规范表述.html', prov:'common'},
+    {t:'江苏·省情常识速记手册', d:'江苏省情34条速记：地理沿革、经济人口、时政要点，考前过一遍', f:'files/js_省情常识速记手册.html', dl:'js_省情常识速记手册.html', prov:'js'},
+    {t:'江苏·特色题型精讲', d:'江苏特色题型逐类精讲：数字推理、图形推理等带例题带解析', f:'files/js_特色题型精讲.html', dl:'js_特色题型精讲.html', prov:'js'},
+    {t:'江苏·高频考点专项题集', d:'江苏高频考点专项35题，逐题带答案与解析', f:'files/js_高频考点专项题集.html', dl:'js_高频考点专项题集.html', prov:'js'},
+    {t:'上海·省情常识速记手册', d:'上海市情35条速记：城市定位、经济民生、时政要点', f:'files/sh_省情常识速记手册.html', dl:'sh_省情常识速记手册.html', prov:'sh'},
+    {t:'上海·特色题型精讲', d:'上海特色题型逐类精讲：数理能力、科学推理等带例题带解析', f:'files/sh_特色题型精讲.html', dl:'sh_特色题型精讲.html', prov:'sh'},
+    {t:'上海·高频考点专项题集', d:'上海高频考点专项32题，逐题带答案与解析', f:'files/sh_高频考点专项题集.html', dl:'sh_高频考点专项题集.html', prov:'sh'},
+    {t:'北京·省情常识速记手册', d:'北京市情35条速记：首都功能、经济文化、时政要点', f:'files/bj_省情常识速记手册.html', dl:'bj_省情常识速记手册.html', prov:'bj'},
+    {t:'北京·特色题型精讲', d:'北京特色题型逐类精讲：常识判断、判断推理等带例题带解析', f:'files/bj_特色题型精讲.html', dl:'bj_特色题型精讲.html', prov:'bj'},
+    {t:'北京·高频考点专项题集', d:'北京高频考点专项32题，逐题带答案与解析', f:'files/bj_高频考点专项题集.html', dl:'bj_高频考点专项题集.html', prov:'bj'},
+    {t:'浙江·省情常识速记手册', d:'浙江省情34条速记：数字经济、民营经济、时政要点', f:'files/zj_省情常识速记手册.html', dl:'zj_省情常识速记手册.html', prov:'zj'},
+    {t:'浙江·特色题型精讲', d:'浙江特色题型逐类精讲：数量关系、资料分析等带例题带解析', f:'files/zj_特色题型精讲.html', dl:'zj_特色题型精讲.html', prov:'zj'},
+    {t:'浙江·高频考点专项题集', d:'浙江高频考点专项30题，逐题带答案与解析', f:'files/zj_高频考点专项题集.html', dl:'zj_高频考点专项题集.html', prov:'zj'},
+    {t:'山东·省情常识速记手册', d:'山东省情35条速记：海洋经济、文化大省、时政要点', f:'files/sd_省情常识速记手册.html', dl:'sd_省情常识速记手册.html', prov:'sd'},
+    {t:'山东·特色题型精讲', d:'山东特色题型逐类精讲：言语理解、判断推理等带例题带解析', f:'files/sd_特色题型精讲.html', dl:'sd_特色题型精讲.html', prov:'sd'},
+    {t:'山东·高频考点专项题集', d:'山东高频考点专项32题，逐题带答案与解析', f:'files/sd_高频考点专项题集.html', dl:'sd_高频考点专项题集.html', prov:'sd'},
+    {t:'广东·省情常识速记手册', d:'广东省情29条速记：粤港澳大湾区、产业人口、时政要点', f:'files/gd_省情常识速记手册.html', dl:'gd_省情常识速记手册.html', prov:'gd'},
+    {t:'广东·特色题型精讲', d:'广东特色题型逐类精讲：科学推理、数量关系等带例题带解析', f:'files/gd_特色题型精讲.html', dl:'gd_特色题型精讲.html', prov:'gd'},
+    {t:'广东·高频考点专项题集', d:'广东高频考点专项30题，逐题带答案与解析', f:'files/gd_高频考点专项题集.html', dl:'gd_高频考点专项题集.html', prov:'gd'},
+    {t:'天津·省情常识速记手册', d:'天津市情32条速记：港口经济、城市定位、时政要点', f:'files/tj_省情常识速记手册.html', dl:'tj_省情常识速记手册.html', prov:'tj'},
+    {t:'天津·特色题型精讲', d:'天津特色题型逐类精讲：数字推理、言语理解等带例题带解析', f:'files/tj_特色题型精讲.html', dl:'tj_特色题型精讲.html', prov:'tj'},
+    {t:'天津·高频考点专项题集', d:'天津高频考点专项31题，逐题带答案与解析', f:'files/tj_高频考点专项题集.html', dl:'tj_高频考点专项题集.html', prov:'tj'},
+    {t:'四川·省情常识速记手册', d:'四川省情30条速记：天府经济、文旅资源、时政要点', f:'files/sc_省情常识速记手册.html', dl:'sc_省情常识速记手册.html', prov:'sc'},
+    {t:'四川·特色题型精讲', d:'四川特色题型逐类精讲：常识判断、数学运算等带例题带解析', f:'files/sc_特色题型精讲.html', dl:'sc_特色题型精讲.html', prov:'sc'},
+    {t:'四川·高频考点专项题集', d:'四川高频考点专项30题，逐题带答案与解析', f:'files/sc_高频考点专项题集.html', dl:'sc_高频考点专项题集.html', prov:'sc'},
+    {t:'倒计时7天·共性节奏框架（八省通用）', d:'考前7天通用节奏：30分钟三件事＋每日时间框架＋错题归因铁律，八省考生都先看这页', f:'files/倒计时7天·共性节奏框架.html', dl:'倒计时7天·共性节奏框架.html', hot:1, prov:'common'},
+    {t:'江苏·倒计时7天计划', d:'江苏考生按天排的动作清单：Day1数推启动到Day7考试日，时段/做法/指向资料/达标标准', f:'files/js_倒计时7天计划.html', dl:'js_倒计时7天计划.html', hot:1, prov:'js'},
+    {t:'上海·倒计时7天计划', d:'上海考生按天排的动作清单：不定项规则、科学素养、申论上午卷节奏，Day1到Day7', f:'files/sh_倒计时7天计划.html', dl:'sh_倒计时7天计划.html', hot:1, prov:'sh'},
+    {t:'北京·倒计时7天计划', d:'北京考生按天排的动作清单：市情多选、篇章阅读、判断翻译推理，Day1到Day7', f:'files/bj_倒计时7天计划.html', dl:'bj_倒计时7天计划.html', hot:1, prov:'bj'},
+    {t:'浙江·倒计时7天计划', d:'浙江考生按天排的动作清单：数推三步法、基层实务、D卷口径，Day1到Day7', f:'files/zj_倒计时7天计划.html', dl:'zj_倒计时7天计划.html', hot:1, prov:'zj'},
+    {t:'山东·倒计时7天计划', d:'山东考生按天排的动作清单：判断大题量、180分钟申论、公安加试安排，Day1到Day7', f:'files/sd_倒计时7天计划.html', dl:'sd_倒计时7天计划.html', hot:1, prov:'sd'},
+    {t:'广东·倒计时7天计划', d:'广东考生按天排的动作清单：90分钟90题节奏、科推力学、下午卷生物钟，Day1到Day7', f:'files/gd_倒计时7天计划.html', dl:'gd_倒计时7天计划.html', hot:1, prov:'gd'},
+    {t:'天津·倒计时7天计划', d:'天津考生按天排的动作清单：削弱题另有他因、120题节奏、三类申论分野，Day1到Day7', f:'files/tj_倒计时7天计划.html', dl:'tj_倒计时7天计划.html', hot:1, prov:'tj'},
+    {t:'四川·倒计时7天计划', d:'四川考生按天排的动作清单：判断第一大模块、分子截位法、县乡卷应用文口径，Day1到Day7', f:'files/sc_倒计时7天计划.html', dl:'sc_倒计时7天计划.html', hot:1, prov:'sc'}
   ];
   var UA=navigator.userAgent||'';
   var IS_WEIXIN=/MicroMessenger/i.test(UA);
@@ -570,13 +584,10 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
     copyText(pvCur,function(ok){alert(ok?'链接已复制，粘贴到浏览器打开即可':'请长按资料链接手动复制')});
   });
 
-  /* 渲染卡片 */
-  var list=document.getElementById('matList');
-  var html='';
-  for(var i=0;i<MATS.length;i++){
-    var m=MATS[i];
+  /* 渲染卡片（共享：页尾分组 + 省份板块本省资料区都调用） */
+  function matCardHTML(m){
     var url=COS+encodeURI(m.f);
-    html+='<div class="mcard" style="grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:10px">'+
+    return '<div class="mcard" style="grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:10px">'+
       (m.hot?'<div style="flex:none;font-size:10px;font-weight:800;color:#fff;background:#B02A2A;border-radius:99px;padding:3px 8px;margin-top:2px">新</div>':'')+
       '<div style="flex:1;min-width:0"><div class="mn">'+m.t+'</div>'+
       '<div class="mq" style="margin-top:3px;line-height:1.7">'+m.d+'</div>'+
@@ -585,9 +596,27 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
       '<a class="skmat-save" href="'+url+'" data-file="'+m.f+'" download="'+m.dl+'" style="flex:1;text-align:center;border:0;border-radius:10px;padding:9px 0;font-size:13px;font-weight:800;background:#15803D;color:#fff;cursor:pointer;text-decoration:none">一键保存</a>'+
       '</div></div></div>';
   }
+  function matsOf(prov){
+    var out=[];for(var i=0;i<MATS.length;i++){if(MATS[i].prov===prov)out.push(MATS[i]);}return out;
+  }
+  /* 暴露给省份视图 renderProv 使用（跨 IIFE） */
+  window.SK_MAT={card:matCardHTML,of:matsOf};
+  if(window.SK_PROV_RERENDER)window.SK_PROV_RERENDER();
+
+  /* 页尾列表：按省分组 */
+  var list=document.getElementById('matList');
+  var GROUPS=[['common','八省通用资料'],['js','江苏资料'],['sh','上海资料'],['bj','北京资料'],['zj','浙江资料'],['sd','山东资料'],['gd','广东资料'],['tj','天津资料'],['sc','四川资料']];
+  var html='';
+  GROUPS.forEach(function(g){
+    var arr=matsOf(g[0]);
+    if(!arr.length)return;
+    html+='<div style="grid-column:1/-1;margin:18px 0 4px;padding-left:10px;border-left:4px solid #B02A2A;font-size:15px;font-weight:800;color:#0f172a">'+g[1]+'<span style="font-weight:600;color:#64748b;font-size:12px;margin-left:8px">'+arr.length+' 份</span></div>';
+    arr.forEach(function(m){html+=matCardHTML(m);});
+  });
   list.innerHTML=html;
 
-  list.addEventListener('click',function(e){
+  /* 事件挂 document 捕获：省份板块动态插入的资料卡同样响应 */
+  document.addEventListener('click',function(e){
     var o=e.target.closest?e.target.closest('.skmat-open'):null;
     if(o){e.preventDefault();openPv(o.getAttribute('data-url'),o.getAttribute('data-t'));return;}
     var a=e.target.closest?e.target.closest('.skmat-save'):null;
