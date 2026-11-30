@@ -250,6 +250,7 @@
     p.ledger.unshift({id:"yc-"+Date.now(), time:new Date().toLocaleString("zh-CN",{hour12:false}).slice(0,16), amount:amount, reason:reason, detail:detail});
     p.ledger=p.ledger.slice(0,30);
     try{ localStorage.setItem(PTS_KEY, JSON.stringify(p)); }catch(e){}
+    try{ localStorage.setItem("yicheng-gk-points-chk-v1", JSON.stringify({bal:p.balance||0, t:Date.now()})); }catch(e){}
     document.getElementById("ptsNum").textContent=p.balance||0;
   }
 
