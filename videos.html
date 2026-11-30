@@ -878,6 +878,13 @@ var VIDEOS = [
     pdfs: [
       { name: "上海市考·高频考点母题精讲·6模块讲义（全6模块）", file: "files/上海市考高频考点母题精讲·6模块讲义.pdf" }
     ] },
+  { oss: ["https://ycteacher.github.io/yichenggongkao/media/jsnt30.mp4"],
+    srcs: ["media/jsnt30.mp4"],
+    cat: "12月8省考试专区", title: "江苏省考难题30题逐题精讲：图形推理15题＋数量关系几何15题", desc: "亿成老师主讲。江苏卷最难档难题30题逐题精讲：图形推理15题＋数量关系几何15题，配套讲义可保存打印，跟着视频边做边听。本课程只讲考点规律与方法，不押题、不保过；12月6日四川/广东/上海/江苏/北京/山东/浙江/天津八省同日笔试、各自命题各自批卷。", pic: "",
+    kicker: "12月8省·江苏", big: "江苏难题30题 逐题精讲", sub: "图推几何各15题",
+    pdfs: [
+      { name: "江苏省考难题30题·配套讲义", file: "files/" + encodeURIComponent("江苏省考难题30题·配套讲义.pdf") }
+    ] },
   { oss: ["https://ycteacher.github.io/yichenggongkao/media/bjq-s1-01.mp4"],
     srcs: ["media/bjq-s1-01.mp4"],
     cat: "12月8省考试专区", title: "第一套_完整版_全卷精讲", desc: "亿成老师主讲。京考行测全真预测卷全卷精讲完整版：125题120分钟六大模块（政治理论15·常识15·言语20·数量20·判断35·资料20），逐模块考情提示＋逐题答案＋重点题完整精讲；建议先掐时间做一遍再听讲，重点看命题人怎么挖坑、怎么一步一步绕过去。本课程只讲考点规律与方法，不押题、不保过；12月6日四川/广东/上海/江苏/北京/山东/浙江/天津八省同日笔试、各自命题各自批卷。", pic: "media/bjq-s1-01.jpg",
@@ -1635,7 +1642,7 @@ function renderModule(){
   var tipBar = (state.cat === "判断推理") ?
     '<div class="quiz-tip-bar">💡 学习方法：先花 30 分钟刷完本模块题 → 再回来看视频逐题解析；也可以边看视频边对照讲义动手做，正确率提升最快。</div>' :
     (state.cat === "12月8省考试专区" ?
-    '<div class="quiz-tip-bar">🗺️ 12月6日笔试：四川、广东、上海、江苏、北京、山东、浙江、天津八省同日开考、各自独立命题。本专区已上架<b>广东卷全卷精讲25段</b>、<b>上海 · 六大模块</b>与<b>北京 · 两套全卷精讲12节</b>（主讲：亿成老师），其余五省制作中。上海资料包完整版同步提供下载入口（<a href="https://www.workbuddy.cn/space/d/lu121vRBniwALyDuZTLJ9z" target="_blank" rel="noopener" style="color:inherit;font-weight:700">源包入口</a>）。<a href="files/' + encodeURIComponent('12月8省考试专区_分段视频加讲义.html') + '" target="_blank" rel="noopener" style="color:inherit;font-weight:700">📖 打开分段讲义页</a>。本课程只讲考点规律与方法，不押题、不保过。</div>' : '');
+    '<div class="quiz-tip-bar">🗺️ 12月6日笔试：四川、广东、上海、江苏、北京、山东、浙江、天津八省同日开考、各自独立命题。本专区已上架<b>广东卷全卷精讲25段</b>、<b>上海 · 六大模块</b>、<b>北京 · 两套全卷精讲12节</b>与<b>江苏难题30题逐题精讲</b>（主讲：亿成老师），其余四省制作中。上海资料包完整版同步提供下载入口（<a href="https://www.workbuddy.cn/space/d/lu121vRBniwALyDuZTLJ9z" target="_blank" rel="noopener" style="color:inherit;font-weight:700">源包入口</a>）。<a href="files/' + encodeURIComponent('12月8省考试专区_分段视频加讲义.html') + '" target="_blank" rel="noopener" style="color:inherit;font-weight:700">📖 打开分段讲义页</a>。本课程只讲考点规律与方法，不押题、不保过。</div>' : '');
   var html = tipBar + '<div class="vgrid">';
   for (var k = 0; k < list.length; k++) {
     var v = VIDEOS[list[k]];
