@@ -389,6 +389,7 @@ td b{color:var(--txt)}
     <h3>1元课弹窗转化 <span class="hint">埋点事件池 · 11-29 起计数</span></h3>
     <div class="desc">强推卡曝光 → 点报名 → 报名页访问 → 点报名按钮（外链），点外链后到第三方页付款，实付以「付款登记」对账</div>
     <div class="funnel" id="yyFunnel"></div>
+    <div class="desc" id="yyFresh" style="margin-top:8px"></div>
     <div class="fbmini" style="margin-top:10px">
       <div class="fbm"><div class="n" style="color:var(--mut)" id="yyCloseN">…</div><div class="t">关闭弹窗</div></div>
       <div class="fbm"><div class="n" style="color:var(--mut)" id="yyMuteN">…</div><div class="t">本次不再提醒</div></div>
@@ -785,6 +786,17 @@ function renderReg(reg,track){
   txt('yyMuteN',cnt.yy_mute||0);
   txt('yySoftN',cnt.yy_show_soft||0);
   txt('yyConvN',pct(cnt.yy_signup||0,cnt.yy_show_strong||0));
+  /* 数据新鲜度：事件池最后进数据时间，超24小时红字提示（上报管道卡住可一眼看出） */
+  var lastT=0;
+  evs.forEach(function(e){var t=Number(e&&e.t)||0;if(t>lastT)lastT=t});
+  var yfFresh=el('yyFresh');
+  if(yfFresh){
+    if(lastT>0){
+      var dh=(Date.now()-lastT)/3600000;
+      var stale=dh>=24;
+      yfFresh.innerHTML='数据池最后进数据：<span style="color:'+(stale?'#f87171':'#22c55e')+';font-weight:600">'+new Date(lastT).toLocaleString('zh-CN',{hour12:false})+'</span>（'+(dh<1?Math.max(1,Math.round(dh*60))+' 分钟前':dh.toFixed(1)+' 小时前')+'）'+(stale?' · <span style="color:#f87171;font-weight:600">超过24小时无新事件，上报管道可能卡住</span>':'');
+    }else yfFresh.innerHTML='<span style="color:#f87171;font-weight:600">事件池为空：尚未收到任何埋点事件</span>';
+  }
 }
 /* ===== 用户来源归因（11-27 起）：首触归因，来源名用映射表中文标签 ===== */
 var SOURCE_MAP={share_video:'通过外链分享视频获取用户'};
