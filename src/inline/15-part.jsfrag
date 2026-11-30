@@ -27,7 +27,8 @@
     lock:'🔒',security:'🔐',verified:'✅',star_rate:'⭐',
     more_horiz:'⋯',more_vert:'⋮',add:'➕',remove:'➖',
     play_arrow:'▶️',pause:'⏸️',refresh:'🔄',send:'📤',
-    analytics:'📊',insights:'💡',summarize:'📋',article:'📄'
+    analytics:'📊',insights:'💡',summarize:'📋',article:'📄',
+    view_in_ar:'🧊'
   };
   var SEL='.material-icons,.material-icons-outlined,.material-icons-round,.material-icons-sharp,.material-icons-two-tone';
   function fixOne(el){
@@ -58,6 +59,48 @@
     setTimeout(fixAll,3000);
   }
   if(document.documentElement) boot();
+  else document.addEventListener('DOMContentLoaded',boot);
+})();
+</script><script>
+/* 空间构造专项红标 —— 主页模块卡片 [data-testid="module-kongjian"] 标题红字 + 红色「专项」徽标
+   React 异步渲染，MutationObserver + 轮询兜底；幂等（data-yc-kj 标记）。 */
+(function(){
+  var NAME='图形推理·空间构造';
+  function markCard(card){
+    if(card.getAttribute('data-yc-kj')) return;
+    var title=null, i;
+    var els=card.querySelectorAll('*');
+    for(i=0;i<els.length;i++){
+      var el=els[i];
+      if(el.children.length===0 && (el.textContent||'').indexOf(NAME)>-1){ title=el; break; }
+    }
+    if(!title) return;
+    title.style.color='#DC2626';
+    var badge=document.createElement('span');
+    badge.setAttribute('data-yc-kj-badge','1');
+    badge.style.cssText='display:inline-block;vertical-align:middle;margin-left:6px;background:#DC2626;color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;border-radius:6px;padding:1.5px 6px;line-height:1.5;';
+    badge.textContent='专项';
+    title.appendChild(badge);
+    card.setAttribute('data-yc-kj','1');
+  }
+  function markAll(){
+    try{
+      document.querySelectorAll('[data-testid="module-kongjian"]').forEach(markCard);
+    }catch(e){}
+  }
+  function boot(){
+    markAll();
+    try{
+      var mo=new MutationObserver(function(list){
+        for(var i=0;i<list.length;i++){
+          if(list[i].type==='childList'&&list[i].addedNodes&&list[i].addedNodes.length){ markAll(); break; }
+        }
+      });
+      mo.observe(document.body,{childList:true,subtree:true});
+    }catch(e){}
+    var n=0,iv=setInterval(function(){ markAll(); if(++n>40)clearInterval(iv); },300);
+  }
+  if(document.body) boot();
   else document.addEventListener('DOMContentLoaded',boot);
 })();
 </script>
