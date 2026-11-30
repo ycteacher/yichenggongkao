@@ -1049,6 +1049,27 @@ document.addEventListener('click', function(e){
       });
     }catch(e){}
   }
+  /* ---------- 定向补偿弹窗 v1：问卷积分误报致歉，仅按同步码精确匹配，一次性发放 ---------- */
+  var COMPENSATE_CODES=["147906"];
+  function compensateNotice(){
+    try{
+      var my=rdSyncCode();
+      if(!my||COMPENSATE_CODES.indexOf(my)<0) return;
+      if(ls("yicheng-gk-comp-v1")) return;
+      ls("yicheng-gk-comp-v1","1");
+      addPoints(300,"系统补偿","问卷积分误报致歉 +300");
+      var m=document.createElement("div"); m.id="ycCompMask";
+      m.style.cssText="position:fixed;inset:0;z-index:2147483800;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px";
+      var box=document.createElement("div");
+      box.style.cssText="background:#fff;border-radius:16px;max-width:340px;width:100%;padding:22px 20px;font-family:inherit;box-shadow:0 12px 40px rgba(0,0,0,.4);text-align:center";
+      box.innerHTML='<div style="font-size:38px;line-height:1">🙏</div>'+
+        '<div style="font-size:17px;font-weight:800;color:#059669;margin:10px 0 8px">对不起，是我们误判了你</div>'+
+        '<div style="font-size:13px;line-height:1.8;color:#374151;text-align:left">你此前收到的「严重警告」是系统误报：填写问卷获得的 200 积分被错误判定为异常，<b>警告全部作废</b>，你的积分账号一切正常，无需任何处理。<br><br>问卷的 200 积分照常有效，另加赠 <b>300 积分</b>作为致歉，已直接发到你的账户，可在积分中心查看。</div>'+
+        '<button id="ycCompOk" style="margin-top:16px;width:100%;padding:11px 0;border:none;border-radius:10px;background:#059669;color:#fff;font-size:14px;font-weight:700;cursor:pointer">我知道了，谢谢</button>';
+      m.appendChild(box); document.body.appendChild(m);
+      document.getElementById("ycCompOk").addEventListener("click",function(){ m.remove(); });
+    }catch(e){}
+  }
   function cheatLoop(){
     try{
       if(!detectCheat()) return;
@@ -1892,7 +1913,7 @@ document.addEventListener('click', function(e){
 
   /* ---------- 启动 ---------- */
   function boot(){
-    replaceIcons(); hideProfileCard(); refreshChips(); refreshPtsShort(); dailyBonus(); watchAnswers(); cheatLoop(); frozenNotice();
+    replaceIcons(); hideProfileCard(); refreshChips(); refreshPtsShort(); dailyBonus(); watchAnswers(); compensateNotice(); cheatLoop(); frozenNotice();
     function tagGrids(){
     document.querySelectorAll(".page-shell .grid.grid-cols-2").forEach(function(g){
       if (g.textContent.indexOf("国考专题页") > -1) g.classList.add("yc-grid-3");
@@ -2329,6 +2350,7 @@ document.addEventListener('click', function(e){
     var lpt=loc["yicheng-gk-points-v1"]||{balance:0,ledger:[]},cpt=d["yicheng-gk-points-v1"]||{balance:0,ledger:[]};
     out["yicheng-gk-points-v1"]={balance:num(lpt.balance,cpt.balance),ledger:arrUnion(lpt.ledger,cpt.ledger).slice(-500)};
     KEYS.forEach(function(k){if(out[k]!==null&&out[k]!==undefined)wr(k,out[k])});
+    if(out["yicheng-gk-points-v1"]){ try{ localStorage.setItem("yicheng-gk-points-chk-v1", JSON.stringify({bal:out["yicheng-gk-points-v1"].balance||0, t:Date.now()})); }catch(e){} }
     var s=getSync();s.appliedTs=cloud.ts||Date.now();s.lastLocalTs=Date.now();setSync(s);
     return snapStr()!==before;
   }
