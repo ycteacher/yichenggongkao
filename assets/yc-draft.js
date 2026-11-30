@@ -1,4 +1,7 @@
-/* yc-draft.js v3 — 做题页草稿纸（双层事件隔离）
+/* yc-draft.js v4 — 做题页草稿纸（双层事件隔离）
+   v4：手机端彻底停用草稿纸（用户 2026-11-30 指示：手机版通通不要，平板/电脑保留）——
+   触屏且屏幕短边<600px 判定为手机，脚本直接退出（不建面板、不建小圆钮）；
+   平板（触屏且短边≥600px）保持默认展开，电脑端保持默认收起成小圆钮。
    v3：修复电脑端草稿纸卡住写不了字 + 长按/选中弹系统剪切粘贴蓝框（v161 提交只升了缓存参数，本文件漏改，现真实落地）：
    ① 草稿纸与画布全面禁选（user-select/-webkit-user-select/-webkit-touch-callout/outline/::selection 透明）；
    ② 草稿纸内右键/长按菜单拦截（contextmenu preventDefault）；
@@ -14,6 +17,16 @@
 (function(){
   'use strict';
   if (window.__ycDraft) return; window.__ycDraft = true;
+
+  /* v4：手机端彻底停用——触屏且屏幕短边<600px 判定为手机，直接退出，不建任何草稿元素 */
+  function isPhone(){
+    try {
+      var touch = window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
+      if (!touch) return false; /* 鼠标设备＝电脑，保留 */
+      return Math.min(screen.width, screen.height) < 600; /* 触屏短边≥600＝平板，保留 */
+    } catch(e){ return false; }
+  }
+  if (isPhone()) return;
 
   var PAD_H = 38;            /* 展开高度 vh */
   var COL = { ink:'#1F2937', red:'#B91C1C' };
@@ -116,12 +129,12 @@
     try {
       var saved = sessionStorage.getItem('yc-draft-open');
       if (saved !== null) open = saved === '1';
-      else open = isTouchDevice(); /* 手机/平板默认展开；电脑端（含桌面PWA）默认收起成小圆钮 */
+      else open = isTouchDevice(); /* 平板默认展开；电脑端（含桌面PWA）默认收起成小圆钮；手机已在入口退出 */
     } catch(e){ open = isTouchDevice(); }
     setOpen(open);
   }
 
-  /* 触屏设备（手机/平板）= 粗指针或多点触控；鼠标设备（电脑网页/桌面PWA）= false */
+  /* 触屏设备（平板）= 粗指针或多点触控；鼠标设备（电脑网页/桌面PWA）= false；手机已在入口退出 */
   function isTouchDevice(){
     try { return window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0; }
     catch(e){ return 'ontouchstart' in window; }
