@@ -1005,8 +1005,9 @@ document.addEventListener('click', function(e){
     try{
       var p=getPoints();
       var chk=null; try{ chk=JSON.parse(localStorage.getItem(PTS_CHK)||"null"); }catch(e){}
-      /* 证据只报关键字段：学习码/尾号/昵称、触发时间、篡改前后积分、命中规则、设备指纹摘要 */
-      var rec={code:rdSyncCode(), tail:rdTail(), nick:rdNick(), bal:p.balance||0, expect:(chk&&chk.bal)||0, at:rdTime(), rule:"balance_checksum_mismatch", fp:cheatFp()};
+      /* 证据只报关键字段：uid=手机号MD5锚点（明文手机号不出设备）、学习码/尾号/昵称为老学员过渡字段、触发时间、篡改前后积分、命中规则、设备指纹摘要 */
+      var accC=null; try{ accC=JSON.parse(localStorage.getItem("yicheng-gk-account-v1")||"null"); }catch(e){}
+      var rec={uid:(accC&&accC.md5?String(accC.md5).slice(0,16):""), code:rdSyncCode(), tail:rdTail(), nick:rdNick(), bal:p.balance||0, expect:(chk&&chk.bal)||0, at:rdTime(), rule:"balance_checksum_mismatch", fp:cheatFp()};
       fetch("https://textdb.dev/api/data/"+CHEAT_POOL,{method:"GET"}).then(function(r){return r.text()}).then(function(t){
         var arr=null; try{ arr=JSON.parse(t||"null"); }catch(e){ arr=null; }
         /* fail-closed：云端有内容但解析异常时放弃本次上报，绝不整池覆盖 */
