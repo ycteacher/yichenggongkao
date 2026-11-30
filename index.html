@@ -4693,6 +4693,11 @@ document.addEventListener('click', function(e){
       <div class="xib-div"></div>
       <div class="xib-hits">
         <div class="xib-hit">
+          <span class="no">申论大作文</span>
+          <span class="txt"><b>执法的力度与温度</b> · 押题卷三原题命题（35分）
+            <small>真题执法类大作文「把线划得“合身”，比划得齐整的更见功夫」，立意同向命中</small></span>
+        </div>
+        <div class="xib-hit">
           <span class="no">第74题</span>
           <span class="txt"><b>工程问题</b> · 三队合作方案
             <small>押题卷透题卡原考点：工程合作完工</small></span>
@@ -4724,13 +4729,13 @@ document.addEventListener('click', function(e){
         </div>
       </div>
       <div class="xib-score">考前圈的方向，<span class="em">考场原样出现</span></div>
-      <button id="xibaoBtn">恭&nbsp;喜</button>
+      <button id="xibaoBtn">赞</button>
       <div class="xib-foot">依据网友回忆版比对整理，仅供参考，以官方公布为准</div>
       <div class="xib-brand">— 亿成公考 · 亿成老师 —</div>
     </div>
   </div>
 </div>
-<div id="xibaoToast">🎉 已收到你的恭喜！</div>
+<div id="xibaoToast">🎉 已收到你的赞！</div>
 <script>
 (function(){
   var KEY = 'ycgk.xibao.2027gk';
@@ -4752,7 +4757,7 @@ document.addEventListener('click', function(e){
   btn.addEventListener('click', function(){
     if (btn.classList.contains('done')) return;
     btn.classList.add('done');
-    btn.textContent = '已送上恭喜 ✓';
+    btn.textContent = '已点赞 ✓';
     try { if (window.YCTrack) YCTrack.track('xibao_like'); } catch(e) {}
     toast.classList.add('show');
     setTimeout(function(){ toast.classList.remove('show'); close(); }, 1200);
