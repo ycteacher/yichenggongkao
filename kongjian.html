@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>图形推理·空间构造专项 · 亿成公考</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:#F7F4EF;color:#202020;min-height:100vh;
+  padding-top:calc(52px + env(safe-area-inset-top,0px));
+}
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding-top:env(safe-area-inset-top,0px);
+  background:linear-gradient(90deg,#DC2626,#B91C1C);color:#fff;
+  display:flex;align-items:center;gap:10px;
+  padding-left:12px;padding-right:12px;height:52px;
+  box-shadow:0 2px 10px rgba(0,0,0,.18);
+}
+.topbar .back{
+  flex:none;background:rgba(255,255,255,.2);border:none;color:#fff;
+  border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;cursor:pointer;
+  text-decoration:none;font-family:inherit;
+}
+.topbar .tt{font-size:16.5px;font-weight:800;letter-spacing:.5px}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px 40px}
+.tip{
+  background:#FDECEC;border:1px solid #F3C1C1;color:#9F1D1D;
+  border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.6;margin-bottom:14px;
+}
+.card{
+  background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;
+  box-shadow:0 2px 12px rgba(32,32,32,.06);
+}
+.card h2{font-size:16px;font-weight:800;color:#202020;display:flex;align-items:center;gap:8px}
+.card h2 .tag{font-size:10.5px;font-weight:800;color:#fff;background:#DC2626;border-radius:6px;padding:2px 7px;letter-spacing:1px}
+.hint{font-size:12.5px;color:#8A8378;line-height:1.7;margin-top:6px}
+
+/* ---------- 3D 场景 ---------- */
+.scene{
+  position:relative;height:340px;margin-top:12px;border-radius:14px;
+  background:radial-gradient(circle at 50% 42%,#FFFDF8 0%,#F1EDE3 78%,#E7E1D2 100%);
+  border:1px solid #E5E1D8;overflow:hidden;
+  touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
+}
+.scene:active{cursor:grabbing}
+.scene .persp{position:absolute;inset:0;perspective:900px;perspective-origin:50% 46%}
+#world,#voxWorld{position:absolute;left:50%;top:52%;width:0;height:0;transform-style:preserve-3d;--fs:64px;--vs:34px}
+.f{
+  position:absolute;width:var(--fs);height:var(--fs);
+  background:#FDFBF6;border:2px solid #33302A;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  transform-style:preserve-3d;
+  font-size:calc(var(--fs)*.5);font-weight:700;color:#202020;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+}
+.f .sym{pointer-events:none}
+.f.src-hl{border-color:#DC2626;box-shadow:0 0 0 3px rgba(220,38,38,.55),inset 0 0 14px rgba(220,38,38,.28);color:#DC2626}
+.f.opp-hl{border-color:#15803D;box-shadow:0 0 0 3px rgba(21,128,61,.55),inset 0 0 14px rgba(21,128,61,.28);color:#15803D}
+.scene .badge3d{
+  position:absolute;left:10px;top:10px;z-index:5;pointer-events:none;
+  font-size:11px;font-weight:700;color:#8A8378;background:rgba(255,255,255,.82);
+  border:1px solid #E5E1D8;border-radius:999px;padding:3px 10px;
+}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{
+  border:none;border-radius:12px;padding:10px 16px;font-size:13.5px;font-weight:800;
+  font-family:inherit;cursor:pointer;transition:transform .06s ease;
+}
+.btn:active{transform:scale(.96)}
+.btn.red{background:#DC2626;color:#fff}
+.btn.ghost{background:#FAF8F3;border:1px solid #E5E1D8;color:#4A463F}
+.pairline{
+  margin-top:10px;font-size:13px;font-weight:700;color:#15803D;min-height:20px;
+}
+.pairs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pairs .pj{
+  font-size:12px;font-weight:700;color:#4A463F;background:#FBF9F4;
+  border:1px solid #E5E1D8;border-radius:999px;padding:3px 10px;
+}
+.netchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.netchips .nj{
+  font-size:12px;font-weight:700;color:#4A463F;background:#FAF8F3;
+  border:1px solid #E5E1D8;border-radius:999px;padding:5px 12px;cursor:pointer;font-family:inherit;
+}
+.netchips .nj.on{background:#DC2626;border-color:#DC2626;color:#fff}
+
+/* ---------- 题目 ---------- */
+.qcard{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 2px 12px rgba(32,32,32,.06)}
+.qcard .qhead{display:flex;align-items:center;gap:8px}
+.qcard .qno{font-size:12px;font-weight:800;color:#fff;background:#DC2626;border-radius:8px;padding:3px 9px}
+.qcard .qsub{font-size:12px;font-weight:700;color:#8A8378;background:#FBF9F4;border:1px solid #E5E1D8;border-radius:999px;padding:3px 10px}
+.qcard .qp{font-size:15px;font-weight:600;line-height:1.7;margin-top:10px}
+.qfig{margin-top:10px;text-align:center}
+.qfig svg{max-width:230px;height:auto}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opt{
+  border:1.5px solid #E5E1D8;background:#FAF8F3;border-radius:12px;
+  padding:11px 8px;font-size:17px;font-weight:700;color:#202020;text-align:center;
+  cursor:pointer;font-family:inherit;transition:transform .06s ease;
+}
+.opt:active{transform:scale(.97)}
+.opt .ol{font-size:11px;color:#8A8378;font-weight:800;margin-right:5px}
+.opt.right{border-color:#15803D;background:#E6F4EA;color:#15803D}
+.opt.wrong{border-color:#DC2626;background:#FDECEC;color:#DC2626}
+.opt:disabled{cursor:default}
+.expl{
+  display:none;margin-top:12px;background:#FBF9F4;border:1px solid #E5E1D8;
+  border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.8;color:#4A463F;white-space:pre-line;
+}
+.expl.show{display:block}
+.qact{display:flex;gap:8px;margin-top:12px}
+.qact .btn{flex:1}
+.scorebar{
+  position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;
+  margin-top:4px;background:#202020;color:#fff;border-radius:999px;
+  padding:9px 18px;font-size:13px;font-weight:700;text-align:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.25);
+}
+.foot{text-align:center;font-size:11.5px;color:#B3AC9E;margin-top:18px;line-height:1.7}
+/* 体素 */
+.vox{position:absolute;width:var(--vs);height:var(--vs);transform-style:preserve-3d}
+.vf{position:absolute;width:var(--vs);height:var(--vs);border:1px solid rgba(51,48,42,.5)}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="back" href="./index.html">‹ 返回主页</a>
+    <span class="tt">🧊 空间构造 3D 演示</span>
+  </div>
+  <div class="wrap">
+    <div class="tip">「图形推理·空间构造」专项免费工具：把展开图真的折给你看。手指拖动旋转立方体，点一下任意面可以高亮它的对面；下面的练习题全部来自站内「空间构造」题库，边刷题边建立空间感。</div>
+
+    <div class="card">
+      <h2>🧊 3D 折叠演示 <span class="tag">免费工具</span></h2>
+      <div class="hint">拖动 = 旋转视角 · 点面 = 高亮对面 · 「展开 / 折叠」看全过程</div>
+      <div class="scene" id="scene">
+        <div class="badge3d">拖动旋转 · 点面看对面</div>
+        <div class="persp"><div id="world"></div></div>
+      </div>
+      <div class="ctl">
+        <button class="btn red" id="btnFold" type="button">折叠 ▸</button>
+        <button class="btn ghost" id="btnReset" type="button">重置视角</button>
+        <button class="btn ghost" id="btnSpin" type="button">自动旋转</button>
+      </div>
+      <div class="pairline" id="pairline"></div>
+      <div class="pairs" id="pairs"></div>
+      <div class="netchips" id="netchips"></div>
+    </div>
+
+    <div class="card">
+      <h2>🧊 三视图 3D 查看器 <span class="tag">免费工具</span></h2>
+      <div class="hint">三视图题配的立体模型：拖动旋转，对照题干三个方向的说法逐面核对。</div>
+      <div class="scene" id="voxScene">
+        <div class="badge3d">拖动旋转模型</div>
+        <div class="persp"><div id="voxWorld"></div></div>
+      </div>
+      <div class="ctl">
+        <button class="btn ghost" id="btnVoxReset" type="button">重置视角</button>
+        <button class="btn ghost" id="btnVoxSpin" type="button">自动旋转</button>
+      </div>
+      <div class="hint" id="voxHint" style="margin-top:8px">做下面三视图题时点「3D 查看」，模型会装进这里。</div>
+    </div>
+
+    <div id="qlist"></div>
+    <div class="scorebar" id="scorebar">已答 0 / 9 · 答对 0</div>
+    <div class="foot">题目与工具均在站内免费开放 · 亿成公考</div>
+  </div>
+
+<script src="assets/qk-kongjian-01.js"></script>
+<script>
+(function(){
+'use strict';
+/* ================= 数据 ================= */
+var ALL = (window.YC_MORE_QBANKS && window.YC_MORE_QBANKS.length) ? window.YC_MORE_QBANKS[window.YC_MORE_QBANKS.length-1] : [];
+var QS = ALL.filter(function(q){ return q.module === 'kongjian'; });
+var FOLD_QS = QS.filter(function(q){ return q._net; });
+var VOX_QS = QS.filter(function(q){ return q._voxels; });
+
+/* ================= 折叠数学（与题库生成器同一套折叠约定，外表面朝观察者） ================= */
+function rotAxis(axis, ang){
+  var x=axis[0], y=axis[1], z=axis[2];
+  var c=Math.cos(ang), s=Math.sin(ang), C=1-c;
+  return [
+    [c+x*x*C, x*y*C-z*s, x*z*C+y*s],
+    [y*x*C+z*s, c+y*y*C, y*z*C-x*s],
+    [z*x*C-y*s, z*y*C+x*s, c+z*z*C]
+  ];
+}
+function matMul(A,B){
+  var R=[[0,0,0],[0,0,0],[0,0,0]];
+  for(var i=0;i<3;i++)for(var j=0;j<3;j++){var t=0;for(var k=0;k<3;k++)t+=A[i][k]*B[k][j];R[i][j]=t;}
+  return R;
+}
+function matVec(R,v){ return [R[0][0]*v[0]+R[0][1]*v[1]+R[0][2]*v[2], R[1][0]*v[0]+R[1][1]*v[1]+R[1][2]*v[2], R[2][0]*v[0]+R[2][1]*v[1]+R[2][2]*v[2]]; }
+function vAdd(a,b){ return [a[0]+b[0],a[1]+b[1],a[2]+b[2]]; }
+function vSub(a,b){ return [a[0]-b[0],a[1]-b[1],a[2]-b[2]]; }
+/* 折叠信息：cell -> {c:面心, R:姿态, n:外法向}；CSS 坐标（Y 向下），立方体折向屏幕内 */
+function foldInfo(net){
+  var set={}, i;
+  for(i=0;i<net.length;i++) set[net[i][0]+','+net[i][1]]=1;
+  var info={};
+  var base=net[0];
+  info[base[0]+','+base[1]]={c:[0,0,0], R:[[1,0,0],[0,1,0],[0,0,1]], n:[0,0,1]};
+  var queue=[base];
+  var DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
+  while(queue.length){
+    var cur=queue.shift(), e=info[cur[0]+','+cur[1]], R=e.R;
+    for(i=0;i<4;i++){
+      var dx=DIRS[i][0], dy=DIRS[i][1];
+      var key=(cur[0]+dx)+','+(cur[1]+dy);
+      if(!set[key]||info[key]) continue;
+      var axis=[R[0][0]*dy+R[0][1]*(-dx), R[1][0]*dy+R[1][1]*(-dx), R[2][0]*dy+R[2][1]*(-dx)];
+      var F=rotAxis(axis,-Math.PI/2);
+      var uc=vAdd(e.c, matVec(R,[dx,dy,0]));           /* 展开态邻面中心 */
+      var hp=vAdd(e.c, matVec(R,[dx/2,dy/2,0]));       /* 公共棱中点 */
+      var rel=vSub(uc,hp);
+      var nc=vAdd(hp, matVec(F,rel));
+      var nR=matMul(F,R);
+      info[key]={c:nc, R:nR, n:matVec(nR,[0,0,1])};
+      queue.push([cur[0]+dx,cur[1]+dy]);
+    }
+  }
+  return info;
+}
+function oppositePairs(info){
+  var byN={}, pairs=[], k;
+  for(k in info){
+    var n=info[k].n.map(function(v){return Math.round(v);});
+    byN[n.join(',')]=k;
+  }
+  for(k in byN){
+    var parts=k.split(','), anti=[-parts[0],-parts[1],-parts[2]].join(',');
+    if(byN[anti] && byN[k] < byN[anti]) pairs.push([byN[k], byN[anti]]);
+  }
+  return pairs;
+}
+
+/* ================= 3D 折叠工具 ================= */
+var FS=64; /* 面边长 px */
+var world=document.getElementById('world');
+var scene=document.getElementById('scene');
+var faces={};        /* key -> face div */
+var hinges=[];       /* {el, axis:'Y'|'X', sign} */
+var curNet=null, curSym=null, curInfo=null, curPairs=null;
+var foldP=1, foldTarget=1, foldAnim=null;
+var rx=-24, ry=-34, spin=false, spinRaf=null;
+var pairline=document.getElementById('pairline'), pairsBox=document.getElementById('pairs');
+
+function applyWorld(){
+  var s=1+0.85*foldP;
+  world.style.transform='scale3d('+s+','+s+','+s+') rotateX('+rx+'deg) rotateY('+ry+'deg)';
+}
+function applyHinges(){
+  for(var i=0;i<hinges.length;i++){
+    var h=hinges[i];
+    h.el.style.transform='rotate'+h.axis+'('+(h.sign*90*foldP)+'deg)';
+  }
+}
+function animateFold(to){
+  foldTarget=to;
+  if(foldAnim) cancelAnimationFrame(foldAnim);
+  var from=foldP, t0=null;
+  function step(ts){
+    if(t0===null) t0=ts;
+    var t=Math.min(1,(ts-t0)/650);
+    var e=t<.5 ? 2*t*t : -1+(4-2*t)*t; /* easeInOut */
+    foldP=from+(to-from)*e;
+    applyHinges(); applyWorld();
+    if(t<1) foldAnim=requestAnimationFrame(step);
+    else { foldAnim=null; btnFold.textContent = foldTarget===1 ? '展开 ◂' : '折叠 ▸'; }
+  }
+  foldAnim=requestAnimationFrame(step);
+}
+var btnFold=document.getElementById('btnFold');
+btnFold.addEventListener('click',function(){ animateFold(foldTarget===1?0:1); });
+document.getElementById('btnReset').addEventListener('click',function(){ rx=-24; ry=-34; applyWorld(); });
+var spinBtn=document.getElementById('btnSpin');
+spinBtn.addEventListener('click',function(){
+  spin=!spin; spinBtn.textContent=spin?'停止旋转':'自动旋转';
+  if(spin){ var last=null; (function loop(ts){ if(!spin)return; if(last!==null) ry+=((ts-last)*0.03); last=ts; applyWorld(); spinRaf=requestAnimationFrame(loop); })(performance.now()); }
+  else if(spinRaf) cancelAnimationFrame(spinRaf);
+});
+
+/* 拖动旋转 + 点面高亮 */
+var drag=null;
+scene.addEventListener('pointerdown',function(e){ drag={x:e.clientX,y:e.clientY,moved:false}; scene.setPointerCapture&&scene.setPointerCapture(e.pointerId); });
+scene.addEventListener('pointermove',function(e){
+  if(!drag) return;
+  var dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+  if(Math.abs(dx)+Math.abs(dy)>6) drag.moved=true;
+  ry+=dx*0.45; rx-=dy*0.45;
+  drag.x=e.clientX; drag.y=e.clientY;
+  applyWorld();
+});
+scene.addEventListener('pointerup',function(e){
+  if(!drag) return;
+  var moved=drag.moved; drag=null;
+  if(moved) return;
+});
+function hlOpp(key){
+  var k, oppKey=null;
+  for(var i=0;i<curPairs.length;i++){
+    if(curPairs[i][0]===key) oppKey=curPairs[i][1];
+    if(curPairs[i][1]===key) oppKey=curPairs[i][0];
+  }
+  for(k in faces){ faces[k].classList.remove('src-hl','opp-hl'); }
+  if(!oppKey){ pairline.textContent=''; return; }
+  faces[key].classList.add('src-hl');
+  faces[oppKey].classList.add('opp-hl');
+  var s1=curSym[key], s2=curSym[oppKey];
+  pairline.textContent='「'+s1+'」的对面是「'+s2+'」';
+  clearTimeout(hlOpp._t);
+  hlOpp._t=setTimeout(function(){
+    for(k in faces){ faces[k].classList.remove('src-hl','opp-hl'); }
+    pairline.textContent='';
+  },3200);
+}
+scene.addEventListener('click',function(e){
+  var f=e.target.closest && e.target.closest('.f');
+  if(!f||!curInfo) return;
+  hlOpp(f.getAttribute('data-k'));
+});
+
+function buildCube(net, sym){
+  curNet=net; curSym=sym;
+  curInfo=foldInfo(net);
+  curPairs=oppositePairs(curInfo);
+  world.innerHTML=''; faces={}; hinges=[];
+  var root=document.createElement('div');
+  root.style.cssText='position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform:translateZ('+FS/2+'px)';
+  world.appendChild(root);
+  var baseKey=net[0][0]+','+net[0][1];
+  var base=mkFace(baseKey,sym[baseKey]);
+  base.style.left=(-FS/2)+'px'; base.style.top=(-FS/2)+'px';
+  root.appendChild(base);
+  /* 层级：parent -> child 挂在 parent 里 */
+  var placed={}; placed[baseKey]=base;
+  var info=curInfo, queue=[baseKey], DIRS=[[1,0,'Y',1,'0','0','0%','50%'],[-1,0,'Y',-1,'0','0','100%','50%'],[0,1,'X',-1,'0','0','50%','0%'],[0,-1,'X',1,'0','0','50%','100%']];
+  /* 说明：child right → rotateY(+90) origin 0 50%；left → rotateY(-90) origin 100% 50%；
+     down → rotateX(-90) origin 50% 0；up → rotateX(+90) origin 50% 100% */
+  while(queue.length){
+    var ck=queue.shift(), pc=placed[ck];
+    var cc=ck.split(',');
+    for(var i=0;i<4;i++){
+      var d=DIRS[i];
+      var nk=(+cc[0]+d[0])+','+(+cc[1]+d[1]);
+      if(!info[nk]||placed[nk]) continue;
+      var f=mkFace(nk,sym[nk]);
+      f.style.left=d[6]; f.style.top=d[7];
+      if(d[0]===1){ f.style.left='100%'; f.style.top='0'; }
+      else if(d[0]===-1){ f.style.left='-100%'; f.style.top='0'; }
+      else if(d[1]===1){ f.style.left='0'; f.style.top='100%'; }
+      else { f.style.left='0'; f.style.top='-100%'; }
+      f.style.transformOrigin=d[6]+' '+d[7];
+      pc.appendChild(f);
+      placed[nk]=f;
+      hinges.push({el:f, axis:d[2], sign:d[3]});
+      queue.push(nk.split(',').map(Number).join(','));
+    }
+  }
+  applyHinges(); applyWorld();
+  renderPairs();
+}
+function mkFace(key,symv){
+  var f=document.createElement('div');
+  f.className='f'; f.setAttribute('data-k',key);
+  var s=document.createElement('span'); s.className='sym'; s.textContent=symv||'';
+  f.appendChild(s);
+  faces[key]=f;
+  return f;
+}
+function renderPairs(){
+  var html='';
+  curPairs.forEach(function(p){
+    html+='<span class="pj">'+curSym[p[0]]+' ⇄ '+curSym[p[1]]+'</span>';
+  });
+  pairsBox.innerHTML=html;
+  pairline.textContent='点上面任意一个面，高亮它的对面';
+}
+
+/* 示例展开图切换 */
+var chipsBox=document.getElementById('netchips');
+FOLD_QS.forEach(function(q,idx){
+  var b=document.createElement('button');
+  b.type='button'; b.className='nj'+(idx===0?' on':'');
+  b.textContent='示例 '+(idx+1);
+  b.addEventListener('click',function(){
+    Array.prototype.forEach.call(chipsBox.children,function(c){c.classList.remove('on');});
+    b.classList.add('on');
+    buildCube(q._net, q._sym_of);
+    if(foldTarget!==1){ foldP=0; foldTarget=1; }
+    animateFold(1);
+  });
+  chipsBox.appendChild(b);
+});
+
+/* ================= 三视图 3D 查看器 ================= */
+var voxWorld=document.getElementById('voxWorld'), voxScene=document.getElementById('voxScene');
+var VS=34, voxRaf=null, voxSpin=false, voxRx=-24, voxRy=-34;
+function applyVox(){ voxWorld.style.transform='rotateX('+voxRx+'deg) rotateY('+voxRy+'deg)'; }
+document.getElementById('btnVoxReset').addEventListener('click',function(){ voxRx=-24; voxRy=-34; applyVox(); });
+var voxSpinBtn=document.getElementById('btnVoxSpin');
+voxSpinBtn.addEventListener('click',function(){
+  voxSpin=!voxSpin; voxSpinBtn.textContent=voxSpin?'停止旋转':'自动旋转';
+  if(voxSpin){ var last=null; (function loop(ts){ if(!voxSpin)return; if(last!==null) voxRy+=((ts-last)*0.03); last=ts; applyVox(); voxRaf=requestAnimationFrame(loop); })(performance.now()); }
+  else if(voxRaf) cancelAnimationFrame(voxRaf);
+});
+var vdrag=null;
+voxScene.addEventListener('pointerdown',function(e){ vdrag={x:e.clientX,y:e.clientY}; voxScene.setPointerCapture&&voxScene.setPointerCapture(e.pointerId); });
+voxScene.addEventListener('pointermove',function(e){
+  if(!vdrag) return;
+  voxRy+=(e.clientX-vdrag.x)*0.45; voxRx-=(e.clientY-vdrag.y)*0.45;
+  vdrag={x:e.clientX,y:e.clientY}; applyVox();
+});
+voxScene.addEventListener('pointerup',function(){ vdrag=null; });
+
+function buildVoxels(voxels){
+  voxWorld.innerHTML='';
+  var set={}, i;
+  for(i=0;i<voxels.length;i++) set[voxels[i].join(',')]=1;
+  var mn=[1e9,1e9,1e9], mx=[-1e9,-1e9,-1e9];
+  voxels.forEach(function(v){ for(var a=0;a<3;a++){ mn[a]=Math.min(mn[a],v[a]); mx[a]=Math.max(mx[a],v[a]); } });
+  var off=[-(mn[0]+mx[0])/2, -(mn[1]+mx[1])/2, -(mn[2]+mx[2])/2];
+  var DIRF=[
+    [0,0,1,  'translateZ(#)',        '#CFC7B4'],
+    [0,0,-1, 'rotateY(180deg) translateZ(#)', '#CFC7B4'],
+    [1,0,0,  'rotateY(90deg) translateZ(#)',  '#B8AF9A'],
+    [-1,0,0, 'rotateY(-90deg) translateZ(#)', '#B8AF9A'],
+    [0,-1,0, 'rotateX(90deg) translateZ(#)',  '#E8E2D4'],
+    [0,1,0,  'rotateX(-90deg) translateZ(#)', '#C4BCA8']
+  ];
+  voxels.forEach(function(v){
+    var cube=document.createElement('div');
+    cube.className='vox';
+    cube.style.transform='translate3d('+((v[0]+off[0])*VS)+'px,'+((v[1]+off[1])*VS)+'px,'+((v[2]+off[2])*VS)+'px)';
+    DIRF.forEach(function(d){
+      var nb=(v[0]+d[0])+','+(v[1]+d[1])+','+(v[2]+d[2]);
+      if(set[nb]) return; /* 内部面不渲染，避免闪面 */
+      var f=document.createElement('div');
+      f.className='vf';
+      f.style.background=d[4];
+      f.style.transform=d[3].replace(/#/g, (VS/2)+'px');
+      cube.appendChild(f);
+    });
+    voxWorld.appendChild(cube);
+  });
+  applyVox();
+}
+
+/* ================= 练习区 ================= */
+var qlist=document.getElementById('qlist');
+var scorebar=document.getElementById('scorebar');
+var answered=0, correct=0;
+function updScore(){ scorebar.textContent='已答 '+answered+' / '+QS.length+' · 答对 '+correct; }
+
+QS.forEach(function(q,qi){
+  var card=document.createElement('div');
+  card.className='qcard';
+  var h='<div class="qhead"><span class="qno">'+q.id+'</span><span class="qsub">'+(q.__sub||'')+'</span></div>';
+  h+='<div class="qp">'+q.prompt+'</div>';
+  if(q.fig) h+='<div class="qfig">'+q.fig+'</div>';
+  h+='<div class="opts">';
+  'ABCD'.split('').forEach(function(L,oi){
+    h+='<button type="button" class="opt" data-oi="'+oi+'"><span class="ol">'+L+'</span>'+q.options[oi]+'</button>';
+  });
+  h+='</div>';
+  h+='<div class="qact"><button type="button" class="btn ghost btn3d">'+(q._net?'🧊 3D 折叠演示':'🧊 3D 查看模型')+'</button></div>';
+  h+='<div class="expl"></div>';
+  card.innerHTML=h;
+  var expl=card.querySelector('.expl');
+  expl.textContent='【解析】'+q.explanation;
+  var opts=card.querySelectorAll('.opt');
+  opts.forEach(function(o){
+    o.addEventListener('click',function(){
+      if(card.getAttribute('data-done')) return;
+      card.setAttribute('data-done','1');
+      var oi=+o.getAttribute('data-oi');
+      answered++;
+      if(oi===q.answer){ correct++; o.classList.add('right'); }
+      else { o.classList.add('wrong'); opts[q.answer].classList.add('right'); }
+      opts.forEach(function(x){ x.disabled=true; });
+      expl.classList.add('show');
+      updScore();
+    });
+  });
+  card.querySelector('.btn3d').addEventListener('click',function(){
+    if(q._net){
+      var idx=FOLD_QS.indexOf(q);
+      var chips=chipsBox.children;
+      if(idx>-1&&chips[idx]){ Array.prototype.forEach.call(chips,function(c){c.classList.remove('on');}); chips[idx].classList.add('on'); }
+      buildCube(q._net,q._sym_of);
+      foldP=0; foldTarget=1;
+      animateFold(1);
+      scene.scrollIntoView({behavior:'smooth',block:'start'});
+    } else if(q._voxels){
+      buildVoxels(q._voxels);
+      document.getElementById('voxHint').textContent='当前模型：'+q.id+'（拖动旋转对照三视图）';
+      voxScene.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+  qlist.appendChild(card);
+});
+updScore();
+
+/* 初始：装第一张展开图（折叠态） */
+if(FOLD_QS.length) buildCube(FOLD_QS[0]._net, FOLD_QS[0]._sym_of);
+if(VOX_QS.length) buildVoxels(VOX_QS[0]._voxels);
+})();
+</script>
+</body>
+</html>

@@ -8,7 +8,9 @@
        ycAsset('./assets/xxx.js') 返回 COS 完整地址；COS 不可用时各加载点回退 './' 原地址。 */
     window.__YC_CDN = 'https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com';
     window.ycAsset = function(p){
-      try{ return window.__YC_CDN + '/' + String(p).replace(/^\.\//,''); }catch(e){ return p; }
+      try{ /* 本地开发守卫：127.0.0.1/localhost 一律走本站绝对地址，避免相对路径被 base 带到 github.io */
+        if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) return location.origin + '/' + String(p).replace(/^\.\//,'');
+        return window.__YC_CDN + '/' + String(p).replace(/^\.\//,''); }catch(e){ return p; }
     };
     /* ===== 修改点②：新增 ycFetch 请求兜底 + 题库失败占位 =====
        3 秒超时（AbortController）+ 失败自动重试 1 次（间隔 600ms）；两次都失败时回调 onFail，
@@ -99,7 +101,7 @@
       /* 版本统一来源：assets/qbank-index.json 的 v 字段；禁止在页面多处手写版本号 */
       try{
         var K="yc-page-ver";
-        var FALLBACK="tt99"; /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt98→tt99 对齐当前线上版本，避免新用户首屏后触发多余 replace 刷新） */
+        var FALLBACK="tt103"; /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt98→tt99 对齐当前线上版本，避免新用户首屏后触发多余 replace 刷新） */
         function fixIcons(v){
           try{
             var i1=document.querySelector('link[rel="icon"]'),i2=document.querySelector('link[rel="apple-touch-icon"]'),og=document.querySelector('meta[property="og:image"]');
@@ -161,6 +163,8 @@
         }
         ycRaceIdx(ycIdxUrls()).then(function(r){return r.json()}).then(function(idx){
           window.__ycIdxState='ok';
+          /* 本地开发守卫：127.0.0.1/localhost 下跳过版本重载（CDN 索引与本地版本号不一致会按 base 跳到 github.io） */
+          if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) return;
           var v=idx&&idx.v?String(idx.v):'';
           if(!v) return;
           if(v===usedV) return; /* 版本一致：后台校验通过，什么都不做 */
@@ -2905,7 +2909,7 @@ document.addEventListener('click', function(e){
     lock:'🔒',security:'🔐',verified:'✅',star_rate:'⭐',
     more_horiz:'⋯',more_vert:'⋮',add:'➕',remove:'➖',
     play_arrow:'▶️',pause:'⏸️',refresh:'🔄',send:'📤',
-    analytics:'📊',insights:'💡',summarize:'📋',article:'📄'
+    analytics:'📊',insights:'💡',summarize:'📋',article:'📄',view_in_ar:'🧊'
   };
   var SEL='.material-icons,.material-icons-outlined,.material-icons-round,.material-icons-sharp,.material-icons-two-tone';
   function fixOne(el){
@@ -2936,6 +2940,50 @@ document.addEventListener('click', function(e){
     setTimeout(fixAll,3000);
   }
   if(document.documentElement) boot();
+  else document.addEventListener('DOMContentLoaded',boot);
+})();
+</script>
+
+<script>
+/* 空间构造专项红标 —— 主页模块卡片 [data-testid="module-kongjian"] 标题红字 + 红色「专项」徽标
+   React 异步渲染，MutationObserver + 轮询兜底；幂等（data-yc-kj 标记）。 */
+(function(){
+  var NAME='图形推理·空间构造';
+  function markCard(card){
+    if(card.getAttribute('data-yc-kj')) return;
+    var title=null, i;
+    var els=card.querySelectorAll('*');
+    for(i=0;i<els.length;i++){
+      var el=els[i];
+      if(el.children.length===0 && (el.textContent||'').indexOf(NAME)>-1){ title=el; break; }
+    }
+    if(!title) return;
+    title.style.color='#DC2626';
+    var badge=document.createElement('span');
+    badge.setAttribute('data-yc-kj-badge','1');
+    badge.style.cssText='display:inline-block;vertical-align:middle;margin-left:6px;background:#DC2626;color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;border-radius:6px;padding:1.5px 6px;line-height:1.5;';
+    badge.textContent='专项';
+    title.appendChild(badge);
+    card.setAttribute('data-yc-kj','1');
+  }
+  function markAll(){
+    try{
+      document.querySelectorAll('[data-testid="module-kongjian"]').forEach(markCard);
+    }catch(e){}
+  }
+  function boot(){
+    markAll();
+    try{
+      var mo=new MutationObserver(function(list){
+        for(var i=0;i<list.length;i++){
+          if(list[i].type==='childList'&&list[i].addedNodes&&list[i].addedNodes.length){ markAll(); break; }
+        }
+      });
+      mo.observe(document.body,{childList:true,subtree:true});
+    }catch(e){}
+    var n=0,iv=setInterval(function(){ markAll(); if(++n>40)clearInterval(iv); },300);
+  }
+  if(document.body) boot();
   else document.addEventListener('DOMContentLoaded',boot);
 })();
 </script>
