@@ -1743,7 +1743,7 @@ document.addEventListener('click', function(e){
     b.className = "yc-beta-banner";
     b.innerHTML = '<span class="yc-bb-tag">内测版</span>' +
       '<span class="yc-bb-col">' +
-        '<span class="yc-bb-tx">11月30日 23:59:59 前注册的用户，永久免费</span>' +
+        '<span class="yc-bb-tx">基础功能一直免费</span>' +
         '<span class="yc-bb-live" id="yc-bb-live">实时通知：加载中…</span>' +
         '<button class="yc-bb-bell" id="yc-bb-bell">🔔 开启更新通知</button>' +
       '</span>';
@@ -2510,10 +2510,10 @@ document.addEventListener('click', function(e){
       if(c){
         var s=getSync();
         if(Date.now()-(s.lastRemind||0)<REMIND_GAP)return;
-        showBar('<span>注册手机号后，手机号就是你的同步凭证，多设备自动同步，无需记任何码。点右上角「注册领永久免费」</span>',"",function(){var s2=getSync();s2.lastRemind=Date.now();setSync(s2)});
+        showBar('<span>注册手机号后，手机号就是你的同步凭证，多设备自动同步，无需记任何码。点右上角「免费注册」</span>',"",function(){var s2=getSync();s2.lastRemind=Date.now();setSync(s2)});
       }else{
         if(Date.now()-tsFlag(HINT_FLAG)<REMIND_GAP)return;
-        showBar('<span>注册手机号，手机号就是你的同步凭证，多设备自动同步。点右上角「注册领永久免费」</span>',"",function(){try{localStorage.setItem(HINT_FLAG,String(Date.now()))}catch(e){}});
+        showBar('<span>注册手机号，手机号就是你的同步凭证，多设备自动同步。点右上角「免费注册」</span>',"",function(){try{localStorage.setItem(HINT_FLAG,String(Date.now()))}catch(e){}});
       }
     },4000);
   }

@@ -6,7 +6,7 @@
    v4 变更：注册台账新增来源字段 s={i:邀请码,q:查询串,r:外部来路域名}，首触暂存于 sessionStorage（yc-land-v1），仅聚合上报
    —— 无验证码无密码：仅一个手机号（11位1开头 + 两次输入确认）
    · 明文手机号不落库不外发：本地与云端只存 MD5 摘要（user_key）+ 后4位 + 省份（聚合）
-   · 注册成功提示：唯一身份识别码不可更改 / 12月收费前注册=永久免费 / 不验证码不读取信息
+   · 注册成功提示：唯一身份识别码不可更改 / 基础功能一直免费 / 不验证码不读取信息
    · 旧数据迁移：旧学习码/本地进度/错题/笔记/邀请关系一次性挂到手机号锚点，不删不覆盖
    · 多端同步：复用学习码同步层（云端优先、时间戳较新优先、云端不可用降级本地、busy finally 释放）
    · 公告强推：未注册每次打开弹公告（v11 起无「暂不注册」按钮，仅注册入口，点遮罩可关闭）；注册后永久不弹
@@ -503,7 +503,7 @@
           location.reload();
         }else{
           closePanel();
-          toast('注册成功！手机号就是你的同步码和登录码，换设备登录同一手机号即可同步；12月收费前注册=永久免费');
+          toast('注册成功！手机号就是你的同步码和登录码，换设备登录同一手机号即可同步；基础功能一直免费');
           refreshEntry();
         }
       });
@@ -637,7 +637,7 @@
       var d=acc.ts?new Date(acc.ts).toLocaleDateString('zh-CN',{hour12:false}):'';
       card.innerHTML='<h3>我的账号</h3>'+
         '<div class="yc-acc-tip">已注册：<b>手机尾号 '+esc(acc.tail)+'</b>'+(d?('（'+esc(d)+'）'):'')+(acc.nick?(' · 昵称 <b>'+esc(acc.nick)+'</b>'):'')+'<br>数据已挂到手机号账号下，其他设备用同一手机号登录即可自动同步。</div>'+
-        '<div class="yc-acc-li">12月收费前注册 = 永久免费</div>'+
+        '<div class="yc-acc-li">基础功能一直免费</div>'+
         '<div class="yc-acc-li">手机号就是你的唯一识别码，换设备登录同一手机号即可自动同步</div>'+
         '<button class="yc-acc-btn main" id="ycAccClose">好的</button>'+
         '<button class="yc-acc-btn ghost" id="ycAccNickBtn">修改昵称</button>'+
@@ -713,7 +713,7 @@
     var b=$('ycAccEntry');
     if(!b)return;
     var acc=getAcc();
-    b.textContent=acc?('👤 已注册'):'👤 注册领永久免费';
+    b.textContent=acc?('👤 已注册'):'👤 免费注册';
     b.title=acc?'我的账号':'注册 / 登录';
   }
   function addEntry(){
