@@ -395,6 +395,8 @@ td b{color:var(--txt)}
       <div class="fbm"><div class="n" style="color:var(--mut)" id="yyMuteN">…</div><div class="t">本次不再提醒</div></div>
       <div class="fbm"><div class="n" style="color:var(--amber)" id="yySoftN">…</div><div class="t">软卡曝光</div></div>
       <div class="fbm"><div class="n" style="color:var(--pink)" id="yyConvN">…</div><div class="t">外链点击/强推</div></div>
+      <div class="fbm"><div class="n" style="color:var(--mut)" id="yyVidPlayN">…</div><div class="t">视频点开</div></div>
+      <div class="fbm"><div class="n" style="color:var(--mut)" id="yyVidDoneN">…</div><div class="t">看完视频</div></div>
     </div>
   </div>
 
@@ -786,6 +788,8 @@ function renderReg(reg,track){
   txt('yyMuteN',cnt.yy_mute||0);
   txt('yySoftN',cnt.yy_show_soft||0);
   txt('yyConvN',pct(cnt.yy_signup||0,cnt.yy_show_strong||0));
+  txt('yyVidPlayN',cnt.yy_video_play||0);
+  txt('yyVidDoneN',cnt.yy_video_done||0);
   /* 数据新鲜度：事件池最后进数据时间，超24小时红字提示（上报管道卡住可一眼看出） */
   var lastT=0;
   evs.forEach(function(e){var t=Number(e&&e.t)||0;if(t>lastT)lastT=t});
