@@ -4401,7 +4401,7 @@ document.addEventListener('click', function(e){
 (function(){
   /* 修改点（P0-0c）：精简模式跳过增强脚本，降级预案不加载非核心脚本 */
   try{ if(localStorage.getItem('yc-lite')==='1') return; }catch(e){}
-  var V='25'; /* v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v25：yc-draft.js v3 修草稿纸长按弹剪切粘贴框（整页禁选+touch-callout+contextmenu拦截+手掌防误触） */
+  var V='26'; /* v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v25：yc-draft.js v3 修草稿纸长按弹剪切粘贴框（整页禁选+touch-callout+contextmenu拦截+手掌防误触）；v26：yc-draft.js v3 真实落地（v161仅升参数漏改文件）+国考喜报弹窗 */
   function load(src){ var s=document.createElement('script'); s.src=src; s.async=false; document.head.appendChild(s); }
   function loadFallback(name){
     var cos=(window.ycAsset?window.ycAsset('./assets/'+name):'./assets/'+name)+'?v='+V;
@@ -4648,6 +4648,115 @@ document.addEventListener('click', function(e){
     setTimeout(function(){ show(true); }, 600);
     setInterval(function(){ show(true); }, 180000); /* 刷题期间每3分钟弹一次，点「本次不再提醒」后本会话停弹 */
   }
+})();
+</script>
+
+<!-- ============ 2027国考喜报弹窗（只弹一次，localStorage: ycgk.xibao.2027gk） ============ -->
+<style>
+#xibaoMask{position:fixed;inset:0;background:rgba(20,8,4,.78);z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;animation:xibFade .35s ease;}
+#xibaoMask.xib-hidden{display:none;}
+@keyframes xibFade{from{opacity:0}to{opacity:1}}
+#xibaoPop{width:100%;max-width:400px;max-height:92vh;overflow-y:auto;border-radius:18px;position:relative;background:linear-gradient(160deg,#a40d24 0%,#c8102e 45%,#e0452e 100%);box-shadow:0 18px 60px rgba(0,0,0,.5),inset 0 0 0 3px rgba(246,217,138,.55);animation:xibPop .45s cubic-bezier(.2,1.4,.4,1);}
+@keyframes xibPop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+#xibaoPop::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(246,217,138,.5);border-radius:12px;pointer-events:none;}
+#xibaoClose{position:absolute;top:10px;right:12px;z-index:5;width:32px;height:32px;border-radius:50%;border:none;cursor:pointer;background:rgba(255,255,255,.18);color:#f6d98a;font-size:18px;line-height:1;}
+.xib-inner{padding:26px 20px 20px;text-align:center;font-family:"PingFang SC","Microsoft YaHei",sans-serif;}
+.xib-tag{display:inline-block;background:linear-gradient(180deg,#f6d98a,#d4a017);color:#7a1204;font-weight:900;font-size:15px;letter-spacing:6px;padding:5px 22px 5px 28px;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.3);}
+.xib-head{margin-top:14px;color:#fff;font-weight:900;font-size:34px;letter-spacing:3px;text-shadow:0 3px 0 rgba(122,18,4,.55);}
+.xib-head .em{color:#ffe9a8;}
+.xib-sub{margin-top:6px;color:#ffe9a8;font-size:13.5px;font-weight:700;letter-spacing:1.5px;}
+.xib-div{margin:14px auto 12px;width:72%;height:1px;background:linear-gradient(90deg,transparent,#f6d98a,transparent);position:relative;}
+.xib-div::after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);color:#f6d98a;font-size:9px;}
+.xib-hits{display:flex;flex-direction:column;gap:9px;text-align:left;}
+.xib-hit{background:rgba(255,250,240,.96);border-radius:10px;padding:9px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,.18);}
+.xib-hit .no{flex:none;min-width:44px;text-align:center;background:#c8102e;color:#ffe9a8;font-weight:900;font-size:12.5px;border-radius:6px;padding:4px 6px;line-height:1.35;}
+.xib-hit .txt{font-size:13.5px;font-weight:800;color:#3a2410;line-height:1.45;}
+.xib-hit .txt small{display:block;font-size:11.5px;font-weight:600;color:#9a6a2a;margin-top:2px;}
+.xib-hit .txt b{color:#c8102e;}
+.xib-score{margin-top:13px;color:#fff;font-size:14.5px;font-weight:800;letter-spacing:1px;}
+.xib-score .em{color:#ffe9a8;font-size:17px;}
+#xibaoBtn{margin-top:16px;width:100%;border:none;cursor:pointer;background:linear-gradient(180deg,#ffe9a8,#d4a017);color:#7a1204;font-size:19px;font-weight:900;letter-spacing:8px;text-indent:8px;padding:13px 0;border-radius:999px;box-shadow:0 5px 0 #8a6208,0 8px 18px rgba(0,0,0,.35);transition:transform .1s;}
+#xibaoBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #8a6208;}
+#xibaoBtn.done{filter:grayscale(.4);letter-spacing:4px;}
+.xib-foot{margin-top:12px;font-size:10.5px;line-height:1.7;color:rgba(255,233,168,.75);}
+.xib-brand{margin-top:8px;font-size:12px;font-weight:800;letter-spacing:2px;color:#ffe9a8;}
+#xibaoToast{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#1a7f5a;color:#fff;font-size:14px;font-weight:700;padding:10px 22px;border-radius:999px;z-index:2147483001;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s;}
+#xibaoToast.show{opacity:1;}
+</style>
+<div id="xibaoMask" class="xib-hidden">
+  <div id="xibaoPop" role="dialog" aria-label="喜报">
+    <button id="xibaoClose" aria-label="关闭">✕</button>
+    <div class="xib-inner">
+      <span class="xib-tag">喜&nbsp;报</span>
+      <div class="xib-head">押<span class="em">中</span>了！</div>
+      <div class="xib-sub">2027国考 · 考场原题对上了</div>
+      <div class="xib-div"></div>
+      <div class="xib-hits">
+        <div class="xib-hit">
+          <span class="no">第74题</span>
+          <span class="txt"><b>工程问题</b> · 三队合作方案
+            <small>押题卷透题卡原考点：工程合作完工</small></span>
+        </div>
+        <div class="xib-hit">
+          <span class="no">第68题</span>
+          <span class="txt"><b>几何最值</b> · 直角三角形斜边中线
+            <small>押题方向命中：几何</small></span>
+        </div>
+        <div class="xib-hit">
+          <span class="no">第72题</span>
+          <span class="txt"><b>概率</b> · 相邻座位概率
+            <small>押题方向命中：概率</small></span>
+        </div>
+        <div class="xib-hit">
+          <span class="no">第75题</span>
+          <span class="txt"><b>行程追及</b> · 匀加速追匀速
+            <small>押题方向命中：行程</small></span>
+        </div>
+        <div class="xib-hit">
+          <span class="no">言语理解</span>
+          <span class="txt"><b>刚柔并济</b> · 城市治理既要力度也要温度
+            <small>押题卷第31题原题命中 + 短视频同款考点</small></span>
+        </div>
+        <div class="xib-hit">
+          <span class="no">政治理论</span>
+          <span class="txt"><b>「十五五」规划</b> · 20题最强背景
+            <small>常识方向命中：十五五规划</small></span>
+        </div>
+      </div>
+      <div class="xib-score">考前圈的方向，<span class="em">考场原样出现</span></div>
+      <button id="xibaoBtn">恭&nbsp;喜</button>
+      <div class="xib-foot">依据网友回忆版比对整理，仅供参考，以官方公布为准</div>
+      <div class="xib-brand">— 亿成公考 · 亿成老师 —</div>
+    </div>
+  </div>
+</div>
+<div id="xibaoToast">🎉 已收到你的恭喜！</div>
+<script>
+(function(){
+  var KEY = 'ycgk.xibao.2027gk';
+  var mask = document.getElementById('xibaoMask');
+  var btn  = document.getElementById('xibaoBtn');
+  var toast = document.getElementById('xibaoToast');
+  function open(){
+    mask.classList.remove('xib-hidden');
+    try { if (window.YCTrack) YCTrack.track('xibao_view'); } catch(e) {}
+  }
+  function close(){
+    mask.classList.add('xib-hidden');
+    try { localStorage.setItem(KEY, '1'); } catch(e) {}
+  }
+  var seen = false;
+  try { seen = !!localStorage.getItem(KEY); } catch(e) {}
+  if (!seen) setTimeout(open, 400);
+  document.getElementById('xibaoClose').addEventListener('click', close);
+  btn.addEventListener('click', function(){
+    if (btn.classList.contains('done')) return;
+    btn.classList.add('done');
+    btn.textContent = '已送上恭喜 ✓';
+    try { if (window.YCTrack) YCTrack.track('xibao_like'); } catch(e) {}
+    toast.classList.add('show');
+    setTimeout(function(){ toast.classList.remove('show'); close(); }, 1200);
+  });
 })();
 </script>
 </body></html>
