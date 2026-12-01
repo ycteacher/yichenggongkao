@@ -321,7 +321,7 @@
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-6737","module":"changshi","prompt":"我国最大的石窟群莫高窟的甘肃省简称是：","options":["青","陕","宁","甘或陇"],"answer":3,"explanation":"甘肃简称甘或陇。","diff":2});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-6738","module":"changshi","prompt":"我国最大的佛像乐山大佛的四川省简称是：","options":["渝","黔","滇","川或蜀"],"answer":3,"explanation":"四川简称川或蜀。","diff":1});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-6739","module":"changshi","prompt":"我国最大的皇家园林避暑山庄的河北省简称是：","options":["冀","豫","鲁","晋"],"answer":0,"explanation":"河北简称冀，因古代冀州而得名。","diff":2});
-(window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-6740","module":"changshi","prompt":"我国最大的古城平遥古城的山西省简称是：","options":["冀","晋","陕","豫"],"answer":1,"explanation":"山西简称晋。","diff":3});
+(window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-6740","module":"changshi","prompt":"山西省的简称是：","options":["冀","晋","陕","豫"],"answer":1,"explanation":"山西简称晋。","diff":3});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-6741","module":"changshi","prompt":"我国最大的盐场长芦盐场的天津市简称是：","options":["津","冀","京","沪"],"answer":0,"explanation":"天津简称津，因天子渡口而得名。","diff":2});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-6742","module":"changshi","prompt":"我国最大的渔场舟山渔场的浙江省简称是：","options":["沪","苏","闽","浙"],"answer":3,"explanation":"浙江简称浙，因钱塘江古称浙江而得名。","diff":3});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-6743","module":"changshi","prompt":"我国最大的橡胶产区海南的省会海口位于海南岛的：","options":["西部","东部","南部","北部"],"answer":3,"explanation":"海口位于海南岛北部，隔琼州海峡与广东相望。","diff":2});
