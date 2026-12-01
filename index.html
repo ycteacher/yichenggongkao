@@ -1979,6 +1979,32 @@ document.addEventListener('click', function(e){
     shell.insertBefore(c, shell.firstChild);
   }
 
+  /* ---------- 体验官活动卡（1元课卡下方） ---------- */
+  function addTyenCard(){
+    var shell = document.querySelector(".page-shell");
+    if (!shell || document.getElementById("yc-tyen-card")) return;
+    if (shell.textContent.indexOf("专项刷题") === -1) return;
+    var START = Date.UTC(2026,11,2,4,0,0), END = Date.UTC(2026,11,9,11,0,0);
+    var now = Date.now();
+    if (now < START || now >= END) return;
+    var c = document.createElement("div");
+    c.id = "yc-tyen-card";
+    c.innerHTML = '<span class="yc-ty-price"><b>100</b><i>席位</i></span>' +
+      '<span class="yc-ty-txt">' +
+        '<span class="yc-ty-t">🔥 100名真实体验官 · 报名中</span>' +
+        '<span class="yc-ty-s">iPhone 17 Pro Max 抽给你 · 参与就有加赠，人人保底有奖</span>' +
+      '</span>' +
+      '<span class="yc-ty-go">去报名 ›</span>';
+    c.addEventListener("click", function(){
+      try{ if (window.YCTrack) YCTrack.track('ty_home_card'); }catch(e){}
+      window.location.href = "tiyan.html";
+    });
+    var yy = document.getElementById("yc-yiyuan-card");
+    if (yy && yy.nextSibling) shell.insertBefore(c, yy.nextSibling);
+    else if (yy) yy.after(c);
+    else shell.insertBefore(c, shell.firstChild);
+  }
+
   /* ---------- 启动 ---------- */
   function boot(){
     replaceIcons(); hideProfileCard(); refreshChips(); refreshPtsShort(); dailyBonus(); watchAnswers(); compensateNotice(); cheatLoop(); frozenNotice();
@@ -1987,9 +2013,9 @@ document.addEventListener('click', function(e){
       if (g.textContent.indexOf("国考专题页") > -1) g.classList.add("yc-grid-3");
     });
   }
-  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner(); addVideoBanner(); });
+  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addTyenCard(); addBetaBanner(); addFbBanner(); addVideoBanner(); });
     mo.observe(document.body, {childList: true, subtree: true});
-    addScanCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner(); addVideoBanner();
+    addScanCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addTyenCard(); addBetaBanner(); addFbBanner(); addVideoBanner();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
@@ -4693,6 +4719,20 @@ document.addEventListener('click', function(e){
 #yc-yiyuan-card .yc-yy-cd{ display:inline-block;margin-top:5px;background:rgba(0,0,0,.22);border-radius:999px;padding:2px 10px;font-size:10.5px;color:#f5d78e;font-weight:700; }
 #yc-yiyuan-card .yc-yy-go{ flex:none;background:linear-gradient(135deg,#f5d78e,#e8b44a);color:#7a1a12;font-size:13.5px;font-weight:900;padding:10px 16px;border-radius:999px;letter-spacing:.03em; }
 @media (min-width:640px){ #yc-yiyuan-card{padding:15px 20px} #yc-yiyuan-card .yc-yy-t{font-size:17px} }
+
+/* ---------- 体验官活动卡 ---------- */
+#yc-tyen-card{ position:relative; display:flex; align-items:center; gap:12px; margin:10px 0 0; padding:13px 16px;
+  border-radius:14px; cursor:pointer; overflow:hidden; background:linear-gradient(160deg,#a40d24,#7C0F14);
+  box-shadow:0 4px 14px rgba(163,21,28,.28); }
+#yc-tyen-card:active{ transform:scale(.985); }
+#yc-tyen-card::before{ content:""; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,#f5d78e,#e8b44a,#f5d78e); }
+#yc-tyen-card .yc-ty-price{ flex:none; width:52px; height:52px; border-radius:14px; background:rgba(255,255,255,.14); border:1px solid rgba(245,215,142,.45); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#f5d78e; }
+#yc-tyen-card .yc-ty-price b{ font-size:19px; font-weight:900; line-height:1; }
+#yc-tyen-card .yc-ty-price i{ font-style:normal; font-size:9px; letter-spacing:.15em; margin-top:2px; opacity:.85; }
+#yc-tyen-card .yc-ty-txt{ flex:1; min-width:0; }
+#yc-tyen-card .yc-ty-t{ color:#fff; font-size:15px; font-weight:900; letter-spacing:.3px; display:block; }
+#yc-tyen-card .yc-ty-s{ color:rgba(255,255,255,.85); font-size:11px; margin-top:3px; line-height:1.5; display:block; }
+#yc-tyen-card .yc-ty-go{ flex:none; background:linear-gradient(135deg,#f5d78e,#e8b44a); color:#7a1a12; font-size:13px; font-weight:900; padding:10px 14px; border-radius:999px; letter-spacing:.03em; }
 </style>
 
 <!-- ============ 2027国考喜报弹窗（只弹一次，localStorage: ycgk.xibao.2027gk） ============ -->
@@ -4806,6 +4846,86 @@ document.addEventListener('click', function(e){
     toast.classList.add('show');
     setTimeout(function(){ toast.classList.remove('show'); close(); }, 1200);
   });
+})();
+</script>
+
+<!-- ============ 100名真实体验官活动弹窗（活动期每次打开弹一次，「不再提醒」永久关闭；localStorage: ycgk.tyen.dismiss） ============ -->
+<style>
+#tyenMask{position:fixed;inset:0;background:rgba(20,8,4,.78);z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;animation:tyFade .35s ease;}
+#tyenMask.ty-hidden{display:none;}
+@keyframes tyFade{from{opacity:0}to{opacity:1}}
+#tyenPop{width:100%;max-width:380px;max-height:92vh;overflow-y:auto;border-radius:18px;position:relative;background:linear-gradient(160deg,#a40d24 0%,#c8102e 45%,#e0452e 100%);box-shadow:0 18px 60px rgba(0,0,0,.5),inset 0 0 0 3px rgba(246,217,138,.55);animation:tyPop .45s cubic-bezier(.2,1.4,.4,1);}
+@keyframes tyPop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+#tyenPop::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(246,217,138,.5);border-radius:12px;pointer-events:none;}
+#tyenClose{position:absolute;top:10px;right:12px;z-index:5;width:32px;height:32px;border-radius:50%;border:none;cursor:pointer;background:rgba(255,255,255,.18);color:#f6d98a;font-size:18px;line-height:1;}
+.ty-inner{padding:24px 18px 18px;text-align:center;font-family:"PingFang SC","Microsoft YaHei",sans-serif;}
+.ty-tag{display:inline-block;background:linear-gradient(180deg,#f6d98a,#d4a017);color:#7a1204;font-weight:900;font-size:13px;letter-spacing:3px;padding:4px 18px 4px 21px;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.3);}
+.ty-head{margin-top:12px;color:#fff;font-weight:900;font-size:30px;letter-spacing:2px;text-shadow:0 3px 0 rgba(122,18,4,.55);}
+.ty-head .em{color:#ffe9a8;}
+.ty-sub{margin-top:5px;color:#ffe9a8;font-size:13px;font-weight:700;letter-spacing:1px;}
+.ty-div{margin:12px auto 10px;width:72%;height:1px;background:linear-gradient(90deg,transparent,#f6d98a,transparent);}
+.ty-prizes{display:flex;justify-content:space-around;text-align:center;}
+.ty-pz{width:31%;}
+.ty-pz .ic{font-size:26px;line-height:1.2;}
+.ty-pz b{display:block;color:#fff;font-size:11.5px;font-weight:800;margin-top:3px;line-height:1.35;}
+.ty-pz small{display:block;color:rgba(255,233,168,.85);font-size:10px;margin-top:1px;}
+.ty-gift{margin:12px auto 0;background:rgba(255,250,240,.96);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;color:#3a2410;line-height:1.5;}
+.ty-gift b{color:#c8102e;}
+.ty-req{margin:10px 0 0;font-size:11.5px;color:#ffe9a8;line-height:1.6;}
+#tyenGo{margin-top:13px;width:100%;border:none;cursor:pointer;background:linear-gradient(180deg,#ffe9a8,#d4a017);color:#7a1204;font-size:18px;font-weight:900;letter-spacing:6px;text-indent:6px;padding:13px 0;border-radius:999px;box-shadow:0 5px 0 #8a6208,0 8px 18px rgba(0,0,0,.35);transition:transform .1s;}
+#tyenGo:active{transform:translateY(3px);box-shadow:0 2px 0 #8a6208;}
+#tyenLater{display:block;background:none;border:none;color:rgba(255,233,168,.7);font-size:11.5px;padding:9px 0 2px;width:100%;cursor:pointer;}
+.ty-foot{font-size:10px;line-height:1.6;color:rgba(255,233,168,.6);padding-bottom:4px;}
+</style>
+<div id="tyenMask" class="ty-hidden">
+  <div id="tyenPop" role="dialog" aria-label="100名真实体验官">
+    <button id="tyenClose" aria-label="关闭">✕</button>
+    <div class="ty-inner">
+      <span class="ty-tag">限时招募 · 仅100席 · 报满即止</span>
+      <div class="ty-head">100名<span class="em">真实体验官</span></div>
+      <div class="ty-sub">iPhone 17 Pro Max 抽给你 · 好坏都说 · 我们真改</div>
+      <div class="ty-div"></div>
+      <div class="ty-prizes">
+        <div class="ty-pz"><span class="ic">📱</span><b>iPhone 17 Pro Max</b><small>一等奖 · 1名</small></div>
+        <div class="ty-pz"><span class="ic">💻</span><b>华为平板</b><small>二等奖 · 20名</small></div>
+        <div class="ty-pz"><span class="ic">📚</span><b>配套资料</b><small>三等奖 · 30名</small></div>
+      </div>
+      <div class="ty-gift">🎁 <b>参与就有加赠，人人保底有奖</b>：申论人工批改10次 · 2小时电话问诊 · 秒题蒙题技巧电子版 · 3D模型工具</div>
+      <p class="ty-req">报名需先花 <b>1元</b> 拍「3天亿成老师体验课」，上传订单截图即可完成报名</p>
+      <button id="tyenGo">抢体验官名额</button>
+      <button id="tyenLater">不再提醒</button>
+      <p class="ty-foot">活动真实有效 · 最终解释权归本平台所有</p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY_OFF='ycgk.tyen.dismiss', KEY_SESS='ycgk.tyen.shown', KEY_LAST='ycgk.tyen.lastpop';
+  var START=Date.UTC(2026,11,2,4,0,0), END=Date.UTC(2026,11,9,11,0,0);
+  var mask=document.getElementById('tyenMask');
+  function track(ev){ try{ if(window.YCTrack) YCTrack.track(ev); }catch(e){} }
+  function closePerm(){ mask.classList.add('ty-hidden'); try{ localStorage.setItem(KEY_OFF,'1'); }catch(e){} }
+  function closeOnce(){ mask.classList.add('ty-hidden'); }
+  function open(){
+    mask.classList.remove('ty-hidden');
+    try{ sessionStorage.setItem(KEY_SESS,'1'); localStorage.setItem(KEY_LAST,String(Date.now())); }catch(e){}
+    track('ty_pop_view');
+  }
+  function shouldShow(){
+    var now=Date.now();
+    if(now<START||now>=END) return false;
+    try{
+      if(localStorage.getItem(KEY_OFF)==='1') return false;
+      if(sessionStorage.getItem(KEY_SESS)==='1') return false;
+      var last=parseInt(localStorage.getItem(KEY_LAST)||'0',10);
+      if(now-last<6*3600*1000) return false;
+    }catch(e){}
+    return true;
+  }
+  if(shouldShow()) setTimeout(open,1500);
+  document.getElementById('tyenClose').addEventListener('click',closeOnce);
+  document.getElementById('tyenLater').addEventListener('click',function(){ track('ty_pop_later'); closePerm(); });
+  document.getElementById('tyenGo').addEventListener('click',function(){ track('ty_pop_go'); try{ window.location.href='tiyan.html'; }catch(e){} });
 })();
 </script>
 </body></html>

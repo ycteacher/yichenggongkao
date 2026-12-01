@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100名真实体验官 · 亿成公考</title>
+<style>
+  :root{
+    --red:#A3151C; --red-deep:#7C0F14; --red-dark:#5A0A0E;
+    --gold:#C9973F; --gold-light:#E8C87E; --gold-pale:#FBF3E0;
+    --paper:#FFF8F0; --cream:#FDF3E7; --ink:#4A1512; --muted:#8A6A55;
+    --line:#EBD9C0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  html,body{background:var(--paper); color:var(--ink);
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.6;}
+  .wrap{padding-left:20px; padding-right:20px; max-width:640px; margin:0 auto;}
+  section{padding:30px 0 8px;}
+  h2{font-size:21px; margin-bottom:12px;}
+
+  .topbar{background:var(--red-dark); color:#fff; font-size:12.5px; text-align:center;
+    padding:8px 14px; letter-spacing:1px;}
+  .topbar b{color:var(--gold-light);}
+
+  .hero{background:linear-gradient(165deg,var(--red) 0%,var(--red-deep) 70%,var(--red-dark) 100%);
+    padding:34px 0 28px; text-align:center; color:#fff;}
+  .hero .kicker{font-size:12px; letter-spacing:4px; color:var(--gold-light); margin-bottom:10px;}
+  .hero h1{font-size:40px; line-height:1.15; font-weight:900; letter-spacing:2px;}
+  .hero h1 em{font-style:normal; color:var(--gold-light);}
+  .hero .sub{font-size:14.5px; color:rgba(255,255,255,.88); margin-top:12px;}
+  .hero .time{display:inline-block; margin-top:14px; background:rgba(255,255,255,.12);
+    border:1px solid var(--gold-light); border-radius:20px; padding:6px 16px; font-size:13px;}
+
+  .band{background:var(--cream); padding:26px 20px 30px;}
+  .band h2{text-align:center;}
+  .band .hint{text-align:center; font-size:12px; color:var(--muted); margin-bottom:18px;}
+  .prize{background:#fff; border:1px solid var(--line); border-radius:12px;
+    padding:14px; margin-bottom:12px; display:flex; gap:13px; align-items:center;}
+  .prize .art{width:96px; flex:none;}
+  .prize .art img{width:96px; height:96px; object-fit:cover; border-radius:8px; display:block;}
+  .prize .rank{display:inline-block; font-size:11px; letter-spacing:2px; color:#fff;
+    background:var(--red); border-radius:4px; padding:2px 8px; margin-bottom:5px;}
+  .prize.top{border:1.5px solid var(--gold);}
+  .prize.top .rank{background:linear-gradient(160deg,var(--gold),#A87828);}
+  .prize h3{font-size:16px; line-height:1.35;}
+  .prize p{font-size:12.5px; color:var(--muted); margin-top:3px;}
+  .prize.gift .art{width:52px; height:52px; border-radius:12px; background:linear-gradient(160deg,var(--red),var(--red-deep));
+    display:flex; align-items:center; justify-content:center; font-size:26px; flex:none;}
+
+  .must{background:linear-gradient(160deg,var(--red),var(--red-deep)); color:#fff;
+    border-radius:12px; padding:16px; margin-bottom:12px;}
+  .must h3{font-size:16.5px; color:var(--gold-light); margin-bottom:6px;}
+  .must p{font-size:13.5px; line-height:1.75;}
+  .card{background:#fff; border:1px solid var(--line); border-radius:12px;
+    padding:15px; margin-bottom:12px;}
+  .card h4{font-size:15px; margin-bottom:8px;}
+  .card ul{list-style:none;}
+  .card li{font-size:13px; color:var(--muted); padding:3px 0 3px 14px; position:relative;}
+  .card li::before{content:""; position:absolute; left:0; top:12px; width:6px; height:6px;
+    border-radius:50%; background:var(--gold);}
+  .card li b, .must b{color:var(--red);}
+  .must .fstep, .card .fstep{display:flex; gap:10px; padding:6px 0; font-size:13px; color:var(--ink);}
+  .fstep .n{width:20px; height:20px; border-radius:50%; background:var(--gold-pale);
+    border:1.5px solid var(--gold); color:var(--red-deep); font-size:11px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; flex:none; margin-top:2px;}
+  .fstep span b{color:var(--red);}
+  .warn{font-size:12.5px; color:var(--red); background:var(--gold-pale);
+    border:1px dashed var(--gold); border-radius:8px; padding:8px 12px; margin-bottom:12px; line-height:1.6;}
+  .hl{background:linear-gradient(160deg,var(--red),var(--red-deep)); color:#fff;
+    border-radius:12px; padding:14px 16px; font-size:13.5px; line-height:1.7; margin-bottom:12px;}
+  .hl b{color:var(--gold-light);}
+  .flowsvg{width:100%; height:auto; display:block; margin:4px 0 10px;}
+
+  .step{display:flex; gap:12px; padding:11px 0; border-bottom:1px solid var(--line);}
+  .step:last-child{border-bottom:none;}
+  .step .no{width:25px; height:25px; border-radius:50%; background:var(--gold-pale);
+    border:1.5px solid var(--red); color:var(--red); font-size:12.5px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; flex:none; margin-top:2px;}
+  .step h4{font-size:15px;}
+  .step p{font-size:12.5px; color:var(--muted); margin-top:2px;}
+
+  .quote{text-align:center; padding:28px 0 8px;}
+  .quote blockquote{font-size:18px; font-weight:800; line-height:1.7; color:var(--red-deep);}
+  .quote .from{font-size:12px; color:var(--muted); margin-top:8px;}
+
+  .law ul{list-style:none;}
+  .law li{font-size:12px; color:var(--muted); padding:4px 0 4px 13px; position:relative; line-height:1.6;}
+  .law li::before{content:""; position:absolute; left:0; top:12px; width:5px; height:5px;
+    border-radius:50%; background:var(--gold);}
+  .law li.hot{color:var(--red);}
+
+  /* 报名表单 */
+  .reg{background:var(--cream); padding:26px 20px 34px;}
+  .reg .panel{background:#fff; border:1.5px solid var(--gold); border-radius:14px; padding:18px 16px;}
+  .reg .badge{display:inline-block; background:linear-gradient(160deg,#1a7f5a,#0f5c40); color:#fff;
+    font-size:12px; font-weight:800; border-radius:999px; padding:4px 14px; margin-bottom:10px;}
+  .reg label{display:block; font-size:13.5px; font-weight:700; margin:12px 0 6px;}
+  .reg .chk{display:flex; gap:9px; align-items:flex-start; background:var(--gold-pale);
+    border:1px solid var(--line); border-radius:10px; padding:11px 12px; font-size:13.5px; line-height:1.55; cursor:pointer;}
+  .reg .chk input{width:20px; height:20px; accent-color:var(--red); flex:none; margin-top:2px;}
+  .reg .filebox{border:1.5px dashed var(--gold); border-radius:10px; padding:16px 12px;
+    text-align:center; font-size:13px; color:var(--muted); cursor:pointer; line-height:1.6;}
+  .reg .filebox img{max-width:100%; max-height:180px; margin:0 auto; border-radius:8px; display:block;}
+  .reg .btn{display:block; width:100%; border:none; cursor:pointer; margin-top:16px;
+    background:linear-gradient(160deg,var(--red),var(--red-deep)); color:#fff; font-size:16.5px; font-weight:800;
+    letter-spacing:3px; padding:13px 0; border-radius:999px; box-shadow:0 4px 12px rgba(163,21,28,.35);}
+  .reg .btn:disabled{filter:grayscale(.5); }
+  .reg .err{color:var(--red); font-size:12.5px; margin-top:8px; min-height:18px; font-weight:700;}
+  .reg .login-tip{text-align:center; font-size:13.5px; line-height:1.8; padding:8px 0;}
+  .reg .login-tip a{color:var(--red); font-weight:800;}
+  .reg .done-box{text-align:center; padding:10px 0;}
+  .reg .done-box .big{font-size:17px; font-weight:900; color:#1a7f5a;}
+  .reg .done-box p{font-size:13px; color:var(--muted); margin-top:8px; line-height:1.7;}
+
+  .ctaband{background:linear-gradient(165deg,var(--red),var(--red-dark)); padding:24px 20px 30px; text-align:center;}
+  .ctaband .btn{display:inline-block; background:linear-gradient(160deg,var(--gold),#A87828); color:#fff; font-size:16.5px;
+    font-weight:800; letter-spacing:3px; padding:13px 46px; border-radius:30px; border:none; cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,.25);}
+  .ctaband p{font-size:11px; color:var(--gold-light); margin-top:10px;}
+  .foot{font-size:12px; color:var(--muted); text-align:center; padding:20px 20px 40px;}
+  .toast{position:fixed; top:24px; left:50%; transform:translateX(-50%); background:#1a7f5a; color:#fff;
+    font-size:14px; font-weight:700; padding:10px 22px; border-radius:999px; z-index:2147483001;
+    box-shadow:0 6px 18px rgba(0,0,0,.25); opacity:0; pointer-events:none; transition:opacity .3s;}
+  .toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<div class="topbar">活动真实有效 · <b>参与就有加赠，人人保底有奖</b></div>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">亿成公考 · 限时招募</p>
+    <h1>100名<em>真实体验官</em></h1>
+    <p class="sub">我们需要100名真实用户的真实反馈——<br>好坏就是坏，你可以骂，我们接受你的骂。</p>
+    <span class="time"><time datetime="2026-12-02T12:00:00+08:00">12月2日 12:00</time> — <time datetime="2026-12-09T19:00:00+08:00">12月9日 19:00</time> · 为期7天</span>
+  </div>
+</div>
+
+<div class="band">
+  <h2>51 个奖项 · 过半有奖</h2>
+  <p class="hint">完成 7 天全部任务的体验官进入奖池，公开随机抽取，名单公示</p>
+  <div class="prize top" data-image-unit data-image-state="available">
+    <div class="art" data-image-region>
+      <img src="https://mdn.alipayobjects.com/emerald/afts/img/NSxWS6hn2TIAAAAAAAAAAAAAcxjvAQBr/original" alt="iPhone 17 Pro Max 实拍图" fetchpriority="high">
+    </div>
+    <div>
+      <span class="rank">一等奖 · 1名</span>
+      <h3>iPhone 17 Pro Max</h3>
+      <p>完成全部7天任务的体验官均可参与抽取</p>
+    </div>
+  </div>
+  <div class="prize" data-image-unit data-image-state="available">
+    <div class="art" data-image-region>
+      <img src="https://mdn.alipayobjects.com/emerald/afts/img/0uhFQ5pkvFUAAAAAAAAAAAAAcxjvAQBr/original" alt="华为平板电脑实拍图" loading="lazy" decoding="async">
+    </div>
+    <div>
+      <span class="rank">二等奖 · 20名</span>
+      <h3>华为 MatePad 11.5"S 柔光版</h3>
+      <p>约2000元档 · 柔光屏护眼，刷题看课都合适</p>
+    </div>
+  </div>
+  <div class="prize" data-image-unit data-image-state="available">
+    <div class="art" data-image-region>
+      <img src="https://mdn.alipayobjects.com/emerald/afts/img/Cf1YSKCHIdQAAAAAAAAAAAAAcxjvAQBr/original" alt="公考教材书籍实拍图" loading="lazy" decoding="async">
+    </div>
+    <div>
+      <span class="rank">三等奖 · 30名</span>
+      <h3>亿成老师公考配套资料（价值688元）</h3>
+      <p>12本书 + 30套真卷子 · 各地针对性版本 · 全国包邮</p>
+    </div>
+  </div>
+</div>
+
+<div class="band" style="background:var(--paper); padding-top:24px;">
+  <h2 style="text-align:left;">人人有份 · 参与就有</h2>
+  <p class="hint" style="text-align:left; margin-bottom:14px;">凡报名参与、按要求完成的体验官，除抽奖外，人人额外加赠</p>
+  <div class="prize gift"><div class="art">🧊</div><div><span class="rank">加赠一</span><h3>3D模型工具 使用权</h3><p>即将在小程序上架，图形推理空间构造直接转着看</p></div></div>
+  <div class="prize gift"><div class="art">✍️</div><div><span class="rank">加赠二</span><h3>人工批改 · 一对一申论 10次机会</h3><p>真人工、一对一，写多少批多少</p></div></div>
+  <div class="prize gift"><div class="art">📞</div><div><span class="rank">加赠三</span><h3>2小时电话/视频问诊</h3><p>有不懂的，电话视频找老师，针对性给你出备考方案</p></div></div>
+  <div class="prize gift"><div class="art">📕</div><div><span class="rank">加赠四</span><h3>《秒题蒙题独家技巧》电子版</h3><p>亿成老师精编、尚未出版的蒙题下册——考前实在没方法时看一看，帮你多抢几分</p></div></div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>先花1元，领3天亿成老师的课</h2>
+    <div class="must">
+      <h3>这1块钱，是为了让你认识亿成老师</h3>
+      <p>亿成老师一直在幕后：题是他出的，资料是他编的，课是他讲的。这3天的1元体验课，就是他走到台前的方式——你花1元听他讲三天，感受他的讲课水准；听完之后，认真给老师做一份反馈就行。我们不是为了拍而拍，是想让更多备考的人认识亿成老师。</p>
+    </div>
+    <div class="card">
+      <h4>报名动线（就4步，转一圈回来）</h4>
+      <svg class="flowsvg" viewBox="0 0 560 64" role="img" aria-label="报名动线：弹窗进活动页，活动页去1元专区拍课，拍完截图，回活动页报名">
+        <g font-size="11" text-anchor="middle">
+          <rect x="2" y="14" width="88" height="34" rx="8" fill="#7C0F14"/><text x="46" y="35" fill="#fff">弹窗进活动页</text>
+          <path d="M92 31 h18" stroke="#C9973F" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="112" y="14" width="88" height="34" rx="8" fill="#A3151C"/><text x="156" y="35" fill="#fff">看规则点拍课</text>
+          <path d="M202 31 h18" stroke="#C9973F" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="222" y="14" width="88" height="34" rx="8" fill="#C9973F"/><text x="266" y="35" fill="#fff">1元专区拍课</text>
+          <path d="M312 31 h18" stroke="#C9973F" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="332" y="14" width="88" height="34" rx="8" fill="#A3151C"/><text x="376" y="35" fill="#fff">截图付款订单</text>
+          <path d="M422 31 h18" stroke="#C9973F" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="442" y="14" width="112" height="34" rx="8" fill="#7C0F14"/><text x="498" y="35" fill="#fff">回本页报名传图</text>
+        </g>
+        <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#C9973F"/></marker></defs>
+      </svg>
+      <div class="fstep"><div class="n">1</div><span>看完本页规则，点下方<b>「去拍课」</b>进入1元专区</span></div>
+      <div class="fstep"><div class="n">2</div><span>在1元专区拍下1元课，<b>付款成功</b></span></div>
+      <div class="fstep"><div class="n">3</div><span><b>截图</b>付款成功的订单页</span></div>
+      <div class="fstep"><div class="n">4</div><span>回到本页报名：勾选<b>「已购买」</b>+ 上传订单截图</span></div>
+    </div>
+    <div class="card">
+      <h4>这 3 天课你能拿到什么</h4>
+      <ul>
+        <li>3天技巧课，亿成老师亲授</li>
+        <li>六大板块实战技巧，直接上强度</li>
+        <li>课内附正式课程介绍，按需选择，绝不强买强卖</li>
+        <li>就算不买课，干货也够你学很久</li>
+        <li>支持录屏反复看，但请勿转售</li>
+        <li>拍完后你会收到邀课短信：点短信加助教老师，留言「领取亿成老师的技巧直播课」，告诉老师你什么时候考试，老师针对性给你整理资料</li>
+      </ul>
+    </div>
+    <p class="warn">报名时必须勾选「已购买1元课」并上传订单截图——不购买无法继续填写；虚假填报，直接取消资格。</p>
+  </div>
+</section>
+
+<section style="background:var(--cream); padding-bottom:20px;">
+  <div class="wrap">
+    <h2>抽奖规则 · 越认真，概率越高</h2>
+    <div class="hl">完成7天全部任务进奖池。抽奖不是人人一样：<b>你越认真，中奖概率越高</b>——最认真的体验官，中奖概率是最低档的 <b>13倍</b>。</div>
+    <div class="card">
+      <h4>你的抽奖权重这样算</h4>
+      <ul>
+        <li>进奖池即有 <b>基础权重 1</b></li>
+        <li>每按时完成 1 天任务（刷题20分钟或看课30分钟）<b>+1</b>，最多 +7</li>
+        <li>体验报告 7 天全交 <b>+3</b></li>
+        <li>给亿成老师的反馈被评「认真具体」<b>+2</b></li>
+        <li>最高权重 13，最低权重 1；第8天按权重公开随机抽取，全程公示</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>怎么参与</h2>
+    <div class="step"><div class="no">1</div><div><h4>进活动页，看清楚规则</h4><p>从弹窗点进来，奖品、任务、抽奖权重先看明白。</p></div></div>
+    <div class="step"><div class="no">2</div><div><h4>去1元专区拍课 + 截图</h4><p>点「去拍课」进1元专区，1元拍下3天体验课，付款成功后截图订单页。</p></div></div>
+    <div class="step"><div class="no">3</div><div><h4>回到本页报名</h4><p>勾选「已购买」并上传订单截图，先到先得取前100名，超出进候补。</p></div></div>
+    <div class="step"><div class="no">4</div><div><h4>听课 + 给老师交反馈</h4><p>7天中任何一天交都行：老师的讲法怎么样、对你有没有吸引力、干货有没有用、有没有问题——认真评测老师的上课水准。</p></div></div>
+    <div class="step"><div class="no">5</div><div><h4>每天真用 App</h4><p>刷题累计满20分钟，或看视频课累计满30分钟，连续7天。</p></div></div>
+    <div class="step"><div class="no">6</div><div><h4>每天交一份体验报告</h4><p>遇到问题随手记录，模板都帮你预设好。报告页有「是否已提交」标识，虚假提交直接取消资格。</p></div></div>
+    <div class="step"><div class="no">7</div><div><h4>第8天统一抽奖</h4><p>按抽奖权重公开随机抽取，中奖名单活动页公示。</p></div></div>
+  </div>
+</section>
+
+<!-- 报名表单 -->
+<div class="reg" id="reg">
+  <div class="wrap" style="padding:0;">
+    <h2 style="margin-bottom:12px;">立即报名 · 仅100席</h2>
+    <div class="panel" id="regPanel">
+      <div id="regState"></div>
+    </div>
+  </div>
+</div>
+
+<div class="quote">
+  <div class="wrap">
+    <blockquote>“好坏就是坏，你可以骂，<br>我们接受你的骂。”</blockquote>
+    <p class="from">—— 我们要的是真实反馈，不是好评</p>
+  </div>
+</div>
+
+<section class="law">
+  <div class="wrap">
+    <h2>活动规则与声明</h2>
+    <ul>
+      <li>活动时间：<time datetime="2026-12-02T12:00:00+08:00">2026年12月2日12:00</time> 至 <time datetime="2026-12-09T19:00:00+08:00">2026年12月9日19:00</time>。</li>
+      <li class="hot">报名硬性标准：须先真实购买1元课（3天亿成老师体验课），报名时勾选「已购买」并上传订单截图；不购买无法继续填写，虚假填报取消资格。</li>
+      <li class="hot">体验报告页展示「是否已提交」标识；虚假提交直接取消资格。</li>
+      <li>对老师的反馈可在7天中任选一天提交，以认真程度计入抽奖权重。</li>
+      <li>每日任务以 App 内实际使用时长记录为准；刷题满20分钟或看视频满30分钟即完成当日任务。</li>
+      <li>奖品数量：一等奖1名、二等奖20名、三等奖30名，共51名；按抽奖权重在第8天公开随机抽取，中奖名单在活动页公示。</li>
+      <li>加赠权益（3D模型工具、申论人工批改10次、2小时电话/视频问诊、《秒题蒙题独家技巧》电子版）在活动结束后按报名记录统一发放。</li>
+      <li>三等奖资料为亿成老师配套公考资料（12本书+30套真卷子），按考生所在地匹配版本，全国包邮。</li>
+      <li>本活动为真实用户体验活动，1元课为真实付费课程，报名须真实购买；平台留存订单截图与报名记录备查，杜绝任何形式的虚假参与。</li>
+      <li>1元课支持录屏学习，请勿转售。</li>
+      <li>活动真实有效，最终解释权归本平台所有。</li>
+    </ul>
+  </div>
+</section>
+
+<div class="ctaband">
+  <button class="btn" id="ctaGo">1元拍课 · 抢体验官名额</button>
+  <p>亿成公考 · 100名真实体验官</p>
+</div>
+<p class="foot">亿成公考 · 郑州梯需科技有限公司</p>
+<div class="toast" id="toast">✅ 报名成功，占位完成！</div>
+
+<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=6" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=6';document.head.appendChild(s);"></script>
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function ty(ev, extra){ try { if (window.YCTrack) YCTrack.track(ev, extra); } catch(e) {} }
+  var START = Date.UTC(2026,11,2,4,0,0);   /* 2026-12-02 12:00 北京时间 */
+  var END   = Date.UTC(2026,11,9,11,0,0);  /* 2026-12-09 19:00 北京时间 */
+  var POOL_KEY = 'ycgk-tyen-v1';
+  var OK_KEY = 'ycgk-tyen-ok-v1';
+
+  function acc(){
+    try { return JSON.parse(localStorage.getItem('yicheng-gk-account-v1')||'null'); } catch(e){ return null; }
+  }
+  function anchor16(){
+    try { if (window.YCTrack && window.YCTrack._anchor) return window.YCTrack._anchor(); } catch(e){}
+    try {
+      var s = acc(); var did = localStorage.getItem('ycgk.did.v1')||'';
+      if (window.__ycmd5) return window.__ycmd5(((s&&s.md5)||'anon')+'|'+did).slice(0,16);
+    } catch(e){}
+    return 'anon'+Date.now().toString(36);
+  }
+  function poolRead(cb){
+    var urls=['https://textdb.online/'+POOL_KEY,'https://textdb.dev/api/data/'+POOL_KEY];
+    var i=0;
+    (function next(){
+      if(i>=urls.length){ cb(null); return; }
+      fetch(urls[i]+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+        var d=null; try{ d=JSON.parse(t); }catch(e){}
+        if(t && (!d || d.v!==1 || !d.p)){ cb({bad:true}); return; }
+        cb(d||{v:1,p:{}});
+      }).catch(function(){ i++; next(); });
+    })();
+  }
+  function poolWrite(d, cb){
+    var body=JSON.stringify(d), ok=false, done=0;
+    function fin(){ done++; if(done>=2) cb(ok); }
+    fetch('https://textdb.dev/api/data/'+POOL_KEY,{method:'POST',headers:{'Content-Type':'text/plain'},body:body}).then(function(r){ if(r.ok) ok=true; fin(); }, fin);
+    fetch('https://textdb.online/update/?key='+encodeURIComponent(POOL_KEY)+'&value='+encodeURIComponent(body)).then(fin, fin);
+  }
+  function imgPut(key, data, cb){
+    var body=JSON.stringify({v:1,d:data}), tries=0;
+    (function go(){
+      tries++;
+      fetch('https://textdb.dev/api/data/'+key,{method:'POST',headers:{'Content-Type':'text/plain'},body:body})
+        .then(function(r){ cb(r.ok?null:new Error('fail')); }, function(){ cb(new Error('fail')); });
+      if(tries<2){ /* 上面的回调里已处理，这里仅占位 */ }
+    })();
+  }
+
+  function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(function(){ t.classList.remove('show'); }, 2400); }
+
+  function render(){
+    var st=$('regState'), a=acc(), now=Date.now();
+    if(now < START){
+      st.innerHTML='<div class="done-box"><div class="big">⏳ 12月2日 12:00 准时开抢</div><p>先去拍1元课备着，开抢后回来一键报名。</p></div>';
+      return;
+    }
+    if(now >= END){
+      st.innerHTML='<div class="done-box"><div class="big">本期报名已结束</div><p>感谢关注，中奖名单与「今日已修复」公示都在本页。</p></div>';
+      return;
+    }
+    if(!a || !a.md5){
+      st.innerHTML='<div class="login-tip">报名需要先登录亿成公考账号<br><a href="index.html">← 回首页右上角「注册领永久免费」注册/登录</a><br>注册免费，手机号就是你的登录码。</div>';
+      return;
+    }
+    var done=false;
+    try{ done = localStorage.getItem(OK_KEY)==='1'; }catch(e){}
+    if(done){
+      st.innerHTML='<div class="done-box"><span class="badge">✓ 已提交</span><div class="big">报名成功，占位完成！</div><p>接下来：听完3天课 → 给老师交反馈（7天内任一天）→ 每天真用App → 每天交体验报告。<br>第8天按权重抽奖，越认真概率越高。</p></div>';
+      return;
+    }
+    st.innerHTML=
+      '<label>第一步 · 确认购买</label>'+
+      '<label class="chk" style="font-weight:400;"><input type="checkbox" id="tyChk"><span>我已花1元购买「3天亿成老师体验课」（<a href="yiyuan.html" style="color:var(--red);font-weight:800;">没拍？去1元专区拍课 ›</a>）。虚假填报直接取消资格。</span></label>'+
+      '<label>第二步 · 上传付款订单截图（必传）</label>'+
+      '<div class="filebox" id="tyFileBox">点这里选择截图<br><small>拍课付款成功的订单页截图，仅用于报名核验</small></div>'+
+      '<input type="file" id="tyFile" accept="image/*" style="display:none;">'+
+      '<div class="err" id="tyErr"></div>'+
+      '<button class="btn" id="tyGo">提交报名 · 占位</button>';
+    var file=null, dataUrl=null;
+    $('tyFileBox').addEventListener('click', function(){ $('tyFile').click(); });
+    $('tyFile').addEventListener('change', function(){
+      var f=this.files&&this.files[0]; if(!f) return;
+      if(!/image\//.test(f.type)){ $('tyErr').textContent='请选择图片文件'; return; }
+      $('tyErr').textContent='';
+      var img=new Image(), fr=new FileReader();
+      fr.onload=function(){ img.onload=function(){
+        try{
+          var cv=document.createElement('canvas'), max=520, sc=Math.min(1,max/Math.max(img.width,img.height));
+          cv.width=Math.round(img.width*sc); cv.height=Math.round(img.height*sc);
+          cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+          dataUrl=cv.toDataURL('image/jpeg',0.55);
+          $('tyFileBox').innerHTML='<img src="'+dataUrl+'" alt="订单截图预览"><small style="color:#1a7f5a;font-weight:700;">✓ 已选截图，点可更换</small>';
+        }catch(e){ $('tyErr').textContent='图片处理失败，换一张试试'; }
+      }; img.src=fr.result; };
+      fr.readAsDataURL(f);
+    });
+    $('tyGo').addEventListener('click', function(){
+      var err=$('tyErr');
+      if(!$('tyChk').checked){ err.textContent='请先勾选「我已购买1元课」——不购买无法报名'; return; }
+      if(!dataUrl){ err.textContent='请上传付款订单截图（必传）'; return; }
+      err.textContent='';
+      var btn=$('tyGo'); btn.disabled=true; btn.textContent='提交中…';
+      var an=anchor16();
+      imgPut('ycgk-tyen-img-'+an, dataUrl, function(e1){
+        if(e1){ btn.disabled=false; btn.textContent='提交报名 · 占位'; err.textContent='网络不稳，截图没传上去，请再试一次'; ty('ty_reg_err','img'); return; }
+        poolRead(function(cur){
+          if(cur && cur.bad){ btn.disabled=false; btn.textContent='提交报名 · 占位'; err.textContent='提交通道暂时异常，请稍后再试'; ty('ty_reg_err','pool'); return; }
+          var d=(cur&&cur.v===1&&cur.p)?cur:{v:1,p:{}};
+          if(d.p[an]){ /* 已在池中（可能换设备），直接算成功 */ }
+          else d.p[an]={t:Date.now(), tail:(a.tail||''), img:'y'};
+          poolWrite(d, function(ok){
+            if(!ok){ btn.disabled=false; btn.textContent='提交报名 · 占位'; err.textContent='网络不稳，请稍后再试'; ty('ty_reg_err','write'); return; }
+            try{ localStorage.setItem(OK_KEY,'1'); }catch(e){}
+            ty('ty_reg_ok');
+            render();
+            toast('✅ 报名成功，占位完成！');
+          });
+        });
+      });
+    });
+  }
+
+  function goBuy(){ ty('ty_go_buy'); try{ window.location.href='yiyuan.html'; }catch(e){} }
+  $('ctaGo').addEventListener('click', goBuy);
+
+  ty('ty_page_view');
+  render();
+  /* 已报名者点底部按钮回报名区看状态，未报名者去拍课 */
+})();
+</script>
+</body>
+</html>
