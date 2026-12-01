@@ -4416,7 +4416,7 @@ document.addEventListener('click', function(e){
 <script src="./assets/yc-guestcap.js?v=2"></script>
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-account.js?v=14" onerror="var s=document.createElement('script');s.src='./assets/yc-account.js?v=14';document.head.appendChild(s);"></script>
 <script src="./assets/yc-paper-link.js?v=3" defer></script><!-- 深链：?paper=<id> 直达套卷；?bank=<分片>&from=video 视频配套一键刷题（v3） -->
-<script src="./assets/yc-group-qr.js?v=4" defer></script><!-- 内测群二维码投放：数据源 assets/group_qr_config.json，改配置即全站换码 -->
+<script src="./assets/yc-group-qr.js?v=6" defer></script><!-- 内测群二维码投放：数据源 assets/group_qr_config.json，改配置即全站换码 -->
 <script src="./assets/yc-notice.js?v=3" defer></script><!-- 通用强推通知栏：云端 ycgk-notice-v1 单一数据源，强推一次+两按钮反馈+点击统计，后台看板「通知反馈」卡展示 -->
 <script>
 /* 浮条/计时器脚本加载加固：COS 优先（国内稳定），失败回退本站，再失败换参数重试一次。
@@ -4575,103 +4575,4 @@ document.addEventListener('click', function(e){
 #yc-yiyuan-card .yc-yy-go{ flex:none;background:linear-gradient(135deg,#f5d78e,#e8b44a);color:#7a1a12;font-size:13.5px;font-weight:900;padding:10px 16px;border-radius:999px;letter-spacing:.03em; }
 @media (min-width:640px){ #yc-yiyuan-card{padding:15px 20px} #yc-yiyuan-card .yc-yy-t{font-size:17px} }
 </style>
-<script>
-/* ---------- 1元课报名页弹层 v1：老用户打开即强推，新用户停留150秒后底部引导 ---------- */
-(function(){
-  var KEY = 'ycgk.yiyuan.v1';
-  var PAGE = 'yiyuan.html';
-  var state = null;
-  try { state = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ state = null; }
-  if (!state || typeof state !== 'object') { state = { f: Date.now(), n: 0 }; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
-  var isNew = !state.n && (Date.now() - state.f) < 60000; /* 首次访问按新用户引导，之后一律强推 */
-
-  function daysLeft(){
-    try {
-      var parts = new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
-      var o = {}; parts.forEach(function(x){ o[x.type] = x.value; });
-      return Math.round((Date.UTC(2026,11,5) - Date.UTC(+o.year, +o.month-1, +o.day)) / 86400000);
-    } catch(e){ return 6; }
-  }
-
-  function build(strong){
-    var d = daysLeft();
-    var cd = d > 0 ? ('⏳ 距12月5日省考还有 ' + d + ' 天') : '下一战：3月省考 · 现在打基础正合适';
-    var el = document.createElement('div');
-    if (strong) {
-      el.id = 'yc-yy-strong';
-      el.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(20,10,6,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:22px;';
-      el.innerHTML =
-        '<div style="position:relative;width:100%;max-width:360px;background:linear-gradient(165deg,#c0271d 0%,#9e1f17 100%);border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45);text-align:center;color:#fff">' +
-          '<div style="position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#f5d78e,#e8b44a,#f5d78e)"></div>' +
-          '<div data-yy-x style="position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;z-index:2">✕</div>' +
-          '<div style="padding:28px 22px 22px">' +
-            '<div style="display:inline-block;font-size:11px;letter-spacing:.2em;background:rgba(255,255,255,.16);border:1px solid rgba(245,215,142,.5);color:#f5d78e;border-radius:999px;padding:3px 14px;font-weight:700">内测限时 · 12月恢复原价</div>' +
-            '<div style="margin-top:14px;font-size:34px;font-weight:900;line-height:1.25">1元<br><span style="font-size:22px">3天行测技巧课</span></div>' +
-            '<div style="margin-top:10px;font-size:13.5px;opacity:.92;line-height:1.7">亿成老师亲自讲 · 近20小时<br>15套考卷精讲 · 1v1答疑</div>' +
-            '<div style="margin-top:14px;display:inline-block;background:rgba(0,0,0,.22);border-radius:999px;padding:5px 16px;font-size:12.5px;color:#f5d78e;font-weight:700">' + cd + '</div>' +
-            '<div data-yy-go role="button" style="display:block;margin-top:18px;background:linear-gradient(135deg,#f5d78e,#e8b44a);color:#7a1a12;font-size:17px;font-weight:900;padding:14px;border-radius:12px;letter-spacing:.04em;cursor:pointer">1元报名 · 立即占位 ›</div>' +
-            '<div style="margin-top:10px;font-size:11px;opacity:.65">付1元＝3天完整听课权 · 无任何后续强制消费</div>' +
-            '<div data-yy-mute style="margin-top:8px;font-size:11px;opacity:.55;cursor:pointer;text-decoration:underline">本次刷题不再提醒</div>' +
-          '</div>' +
-        '</div>';
-    } else {
-      el.id = 'yc-yy-soft';
-      el.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99998;display:flex;justify-content:center;padding:0 12px calc(12px + env(safe-area-inset-bottom));';
-      el.innerHTML =
-        '<div style="width:100%;max-width:420px;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.22);overflow:hidden;text-align:left;position:relative">' +
-          '<div data-yy-x style="position:absolute;top:6px;right:10px;font-size:14px;color:#b3a99b;cursor:pointer;padding:4px;z-index:2">✕</div>' +
-          '<div style="display:flex;align-items:center;gap:12px;padding:14px 16px">' +
-            '<div style="flex:none;width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#c0271d,#9e1f17);color:#f5d78e;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900">¥1</div>' +
-            '<div style="flex:1;min-width:0">' +
-              '<div style="font-size:14.5px;font-weight:800;color:#26221f">发现一门1元好课</div>' +
-              '<div style="font-size:12px;color:#8a8378;margin-top:2px">3天行测技巧课 · 亿成老师亲自讲 · 内测限时</div>' +
-            '</div>' +
-            '<div data-yy-go role="button" style="flex:none;background:#c0271d;color:#fff;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer">去看看 ›</div>' +
-          '</div>' +
-        '</div>';
-    }
-    return el;
-  }
-
-  function show(strong){
-    if (muted()) return;
-    if (document.getElementById('yc-yy-strong') || document.getElementById('yc-yy-soft')) return;
-    var el = build(strong);
-    document.body.appendChild(el);
-    try { if (window.YCTrack) YCTrack.track(strong ? 'yy_show_strong' : 'yy_show_soft'); } catch(e) {}
-    el.querySelectorAll('[data-yy-x]').forEach(function(x){
-      x.addEventListener('click', function(){ try { if (window.YCTrack) YCTrack.track('yy_close'); } catch(e) {} el.remove(); });
-    });
-    /* 跳转用 JS 直达：内嵌环境链接代理在捕获阶段拦 <a> 并阻断传播，冒泡监听收不到——
-       改用 div 按钮 + touchend 点按判定/click 双通道直达；点按判定防滚动误触 */
-    el.querySelectorAll('[data-yy-go]').forEach(function(a){
-      var gone = false;
-      function go(){ if (gone) return; gone = true; try { if (window.YCTrack) YCTrack.track('yy_click'); } catch(err) {} try { window.location.href = PAGE; } catch(err) {} }
-      var tx = 0, ty = 0, tt = 0;
-      a.addEventListener('touchstart', function(e){ var t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY; tt = Date.now(); }, {passive: true});
-      a.addEventListener('touchend', function(e){
-        var t = e.changedTouches[0];
-        if (Math.abs(t.clientX - tx) < 10 && Math.abs(t.clientY - ty) < 10 && Date.now() - tt < 600) { e.preventDefault(); go(); }
-      }, {passive: false});
-      a.addEventListener('click', function(e){ e.preventDefault(); go(); });
-    });
-    el.querySelectorAll('[data-yy-mute]').forEach(function(m){
-      m.addEventListener('click', function(){ try { sessionStorage.setItem('ycgk.yiyuan.mute', '1'); } catch(e){} try { if (window.YCTrack) YCTrack.track('yy_mute'); } catch(err) {} el.remove(); });
-    });
-    el.addEventListener('click', function(e){ if (e.target === el) { try { if (window.YCTrack) YCTrack.track('yy_close'); } catch(err) {} el.remove(); } });
-    if (!strong) { state.n = 1; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
-  }
-
-  function muted(){
-    try { return sessionStorage.getItem('ycgk.yiyuan.mute') === '1'; } catch(e){ return false; }
-  }
-
-  if (isNew) {
-    setTimeout(function(){ show(false); }, 150000);
-  } else {
-    setTimeout(function(){ show(true); }, 600);
-    setInterval(function(){ show(true); }, 180000); /* 刷题期间每3分钟弹一次，点「本次不再提醒」后本会话停弹 */
-  }
-})();
-</script>
 </body></html>
