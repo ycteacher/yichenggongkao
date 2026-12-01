@@ -306,23 +306,41 @@
     + '</div>';
   document.body.appendChild(typeModal);
 
+  function errDedupeKey(x){ return [x.t, x.type, x.title, x.pos, x.id, (x.q || '').slice(0, 40)].join('|'); }
+  /* v25：报错条目并集合并——同一条报错去重，保留已处理/带说明的版本 */
+  function mergeErrLists(lists){
+    var map = {}, order = [];
+    lists.forEach(function(list){
+      (list || []).forEach(function(x){
+        if (!x || typeof x !== 'object') return;
+        var k = errDedupeKey(x);
+        if (!map[k]) { map[k] = x; order.push(x); return; }
+        var p = map[k];
+        var pw = (p.status && p.status !== '待处理') || p.note || p.handled_at;
+        var xw = (x.status && x.status !== '待处理') || x.note || x.handled_at;
+        if (xw && !pw) map[k] = x;
+      });
+    });
+    return order;
+  }
   function sendReport(rep, cb){
     Promise.allSettled(EP_GET.map(function(u){ return fetch(u, { cache: 'no-store' }).then(function(r){ return r.text(); }); }))
       .then(function(rs){
-        /* fail-closed：云端有内容但解析不出报错池结构时，放弃本次上报（报告留在本地待重发），绝不整池覆盖 */
-        var obj = null, sawAny = false;
+        /* v25 双源合并上报：两个镜像都读、条目取并集后一起写回两个镜像——
+           修复此前「谁先回就用谁」：读到旧镜像时写回会抹掉另一镜像上的新报错（12-01 报错停在49条的根因）。
+           fail-closed 保留：云端有内容但都解析不出报错池结构时，放弃本次上报（报告留在本地待重发），绝不整池覆盖 */
+        var lists = [], sawAny = false;
         for (var i = 0; i < rs.length; i++){
           if (rs[i].status === 'fulfilled' && rs[i].value && rs[i].value.trim()){
             sawAny = true;
-            try { var d = JSON.parse(rs[i].value); if (d && d.list) { obj = d; break; } } catch(e){}
+            try { var d = JSON.parse(rs[i].value); if (d && Array.isArray(d.list)) lists.push(d.list); } catch(e){}
           }
         }
-        if (sawAny && !obj){ cb(false); return; }
-        obj = obj || { list: [] };
-        obj.list = obj.list || [];
-        obj.list.unshift(rep);
-        if (obj.list.length > 300) obj.list = obj.list.slice(0, 300);
-        var str = JSON.stringify(obj);
+        if (sawAny && !lists.length){ cb(false); return; }
+        var merged = mergeErrLists(lists);
+        merged.unshift(rep);
+        if (merged.length > 300) merged = merged.slice(0, 300);
+        var str = JSON.stringify({ list: merged });
         return Promise.allSettled(EP_PUT.map(function(f){ return f(str); }));
       })
       .then(function(rs){
