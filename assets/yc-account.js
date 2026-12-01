@@ -1,4 +1,5 @@
-/* yc-account.js v14: 同步检修——①注册/登录查云端绑定时网络失败改为重试+明确报错（fail-closed，杜绝网络抖动窗口生成新学习码造成一号两码数据分家）；②启动自愈：本机同步码与云端绑定不一致时（历史裂号设备）自动改绑到绑定码并触发拉取合并，老数据接回
+/* yc-account.js v15: 注册修复+面板改进——①cloudGet 区分「键不存在」与「网络故障」（v14 误判空响应为故障，12-01 18:02 起新用户全部注册失败，本版修复）；②账号面板补「退出登录」入口（与同步面板同款逻辑，两处都有退出）；③登录/注册页签对调，登录在前、注册在后；④首访强制公告弹窗下架（用户明确要求）
+   v14: 同步检修——①注册/登录查云端绑定时网络失败改为重试+明确报错（fail-closed，杜绝网络抖动窗口生成新学习码造成一号两码数据分家）；②启动自愈：本机同步码与云端绑定不一致时（历史裂号设备）自动改绑到绑定码并触发拉取合并，老数据接回
    v12: 注册/登录面板拆双页签——「注册（新用户）」与「登录（老账号）」独立入口，登录只填手机号即接回账号；登录模式填到未注册手机号时自动切回注册视图并预填手机号
    v11: 强制注册口径统一——公告强推与注册面板删除「暂不注册」类按钮（刷题已强制注册，弹窗不再提供绕过入口，点遮罩仍可关闭）；注册输入框加必填星号（手机号×2、昵称）
    v10: 云池写回 fail-closed——注册台账/用户信息池读失败或读到异常内容时禁止整池写回（防云存储抽风清空数据，11-28 事故根治）；明文留底回填改为成功才记标记，失败自动重试
@@ -105,13 +106,24 @@
   function setSyncCode(code){ var s=getSync(); if(!s.code){ s.code=code; s.appliedTs=s.appliedTs||0; s.lastLocalTs=Date.now(); wr(SYNC_FLAG,s);} }
 
   /* ---------- 云端 IO（双线路，与同步层同款） ---------- */
+  /* v15 关键修复：区分「键不存在」与「网络故障」——未注册手机号查绑定，两条线都返回空内容，
+     这是正常的「没注册过」，绝不能当网络错误（v14 误判导致 12-01 18:02 起新用户全部注册失败）。
+     现在：任一线路 HTTP 成功且返回空 → cb(null,'')（键不存在）；全部线路请求失败/非2xx → cb(err,null)（真故障，fail-closed 仍保留）。 */
   function cloudGet(key,cb){
     var urls=['https://textdb.online/'+key,'https://textdb.dev/api/data/'+key];
-    var done=0,got=false,err=null;
+    var done=0,got=false,err=null,okCount=0;
     urls.forEach(function(u){
-      fetch(u,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
-        if(t&&!got){got=true;cb(null,t)}
-        done++; if(done===urls.length&&!got)cb(err||new Error('网络不通'),null);
+      fetch(u,{cache:'no-store'}).then(function(r){
+        return r.text().then(function(t){ return {ok:r.ok,t:t}; });
+      }).then(function(res){
+        if(res&&res.ok){
+          okCount++;
+          if(res.t&&!got){got=true;cb(null,res.t)}
+        }else if(!err){ err=new Error('线路异常'); }
+        done++; if(done===urls.length&&!got){
+          if(okCount>0)cb(null,''); /* 服务可达但键不存在=未注册，不是故障 */
+          else cb(err||new Error('网络不通'),null);
+        }
       }).catch(function(e){err=e;done++;if(done===urls.length&&!got)cb(err,null)});
     });
   }
@@ -565,35 +577,15 @@
   function toast(t){ toastEl.textContent=t; toastEl.style.display='block'; setTimeout(function(){toastEl.style.display='none'},4200); }
   function closePanel(){ ov.classList.remove('on'); }
 
-  /* ---------- 公告强推（未注册每次打开；注册后永久不弹） ---------- */
+  /* ---------- 公告强推（v15 已下架：用户明确要求移除首访强制弹窗，注册引导走顶栏入口） ---------- */
   function showAnnounce(){
-    if(getAcc())return; /* 注册后永久不弹 */
-    track('see_announce');
-    if(codeOff()){ /* 同步码/识别码下架后：到点提示（原文口径），仅未注册可见 */
-      card.innerHTML='<h3>亿成公考 · 重要通知</h3>'+
-        '<div class="yc-acc-tip">同步码已下线，还没注册的同学请尽快用手机号注册——手机号就是你唯一的识别码，注册后手机、电脑、平板通用，进度自动同步。</div>'+
-        '<button class="yc-acc-btn main" id="ycAccGo">立即注册 / 登录</button>';
-      var goBtn=$('ycAccGo'); if(goBtn) goBtn.addEventListener('click',function(){ track('click_register'); openPanel('reg'); });
-      ov.classList.add('on');
-      return;
-    }
-    card.innerHTML='<h3>亿成公考 · 重要通知</h3>'+
-      '<div class="yc-acc-tip">为了把你的刷题数据保存得更稳，请花 10 秒完成注册：</div>'+
-      '<div class="yc-acc-li">注册只为留一个识别码，我们不读取你的任何信息；手机号就是你唯一的识别码，注册后三端通用、进度自动同步，全部免费。</div>'+
-      '<div class="yc-acc-li"><b>前 1000 名注册免费，满 1000 人后就要付费了，请尽快注册。</b></div>'+
-      '<div class="yc-acc-li"><b>已有账号？</b>点下方按钮输入同一手机号即直接登录，同一手机号全站只有一个账号，不会重复注册</div>'+
-      '<button class="yc-acc-btn main" id="ycAccGo">注册 / 登录（10 秒完成）</button>'+
-      '<div id="yc-acc-priv">不验证码、不读取手机信息；手机号不明文保存，仅存加密摘要。</div>';
-    var goBtn=$('ycAccGo'); if(goBtn) goBtn.addEventListener('click',function(){ track('click_register'); openPanel('reg'); });
-    ov.classList.add('on');
+    /* 弹窗已下架，保留函数避免外部调用报错；不再展示任何强推内容 */
+    return;
   }
   var annTries=0;
   function announceWhenFree(){
-    /* 等邀请模块弹层关闭后再弹公告，避免弹窗叠加 */
-    var inv=document.getElementById('yc-inv-mask');
-    if(inv&&inv.style.display==='flex'&&annTries<20){ annTries++; setTimeout(announceWhenFree,2500); return; }
-    try{ if(window.YCNotify&&window.YCNotify.inExamView&&window.YCNotify.inExamView()){ setTimeout(announceWhenFree,60000); return; } }catch(e){}
-    showAnnounce();
+    /* v15 弹窗下架：不再弹公告 */
+    return;
   }
 
   /* ---------- 修改昵称（随时可改，同步用户池） ---------- */
@@ -657,17 +649,34 @@
         '<div class="yc-acc-li">手机号就是你的唯一识别码，换设备登录同一手机号即可自动同步</div>'+
         '<button class="yc-acc-btn main" id="ycAccClose">好的</button>'+
         '<button class="yc-acc-btn ghost" id="ycAccNickBtn">修改昵称</button>'+
-        '<button class="yc-acc-btn ghost" id="ycAccMsgBtn">我的消息</button>';
+        '<button class="yc-acc-btn ghost" id="ycAccMsgBtn">我的消息</button>'+
+        '<button class="yc-acc-btn ghost" id="ycAccOut" style="color:#dc2626;border-color:#fecaca;">退出登录（清除本机登录状态）</button>';
       $('ycAccClose').addEventListener('click',closePanel);
       $('ycAccNickBtn').addEventListener('click',showNickEdit);
       $('ycAccMsgBtn').addEventListener('click',showMsgs);
+      /* v15：账号面板补退出入口（与同步面板同款逻辑），两处都有退出 */
+      $('ycAccOut').addEventListener('click',function(){
+        if(confirm("退出后清除本机登录状态，再次进入将变为访客；用同一手机号重新登录，进度自动接回。确定退出？")){
+          var outKeys=["yicheng-gk-account-v1","yicheng-gk-sync-v1","yicheng-gk-mig-v1","ycgk-bk2","ycgk.user.bump.pv","ycgk.user.bump.qz","ycgk.user.bump.vid"];
+          outKeys.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+          try{ sessionStorage.removeItem("yc-acc-welcome"); }catch(e){}
+          closePanel();
+          location.reload();
+        }
+      });
     }else{
-      card.innerHTML='<h3>注册 / 登录</h3>'+
+      card.innerHTML='<h3>登录 / 注册</h3>'+
         '<div style="display:flex;gap:8px;margin-bottom:12px">'+
-          '<button type="button" id="ycTabReg" style="flex:1;padding:9px 0;border-radius:999px;border:1.5px solid #4f46e5;background:#4f46e5;color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit">注册（新用户）</button>'+
-          '<button type="button" id="ycTabLogin" style="flex:1;padding:9px 0;border-radius:999px;border:1.5px solid #e2e8f0;background:#fff;color:#475569;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit">登录（老账号）</button>'+
+          '<button type="button" id="ycTabLogin" style="flex:1;padding:9px 0;border-radius:999px;border:1.5px solid #4f46e5;background:#4f46e5;color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit">登录（老账号）</button>'+
+          '<button type="button" id="ycTabReg" style="flex:1;padding:9px 0;border-radius:999px;border:1.5px solid #e2e8f0;background:#fff;color:#475569;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit">注册（新用户）</button>'+
         '</div>'+
-        '<div id="ycRegView">'+
+        '<div id="ycLoginView">'+
+          '<div class="yc-acc-tip">输入你注册过的手机号，点「登录」即接回原账号：刷题进度、错题、积分全部自动同步回来，<b>昵称不用再填</b>。换手机、换平板也是同一个手机号。</div>'+
+          '<input id="ycLogPh1" placeholder="* 输入注册过的 11 位手机号（必填）" inputmode="numeric" maxlength="11" autocomplete="off">'+
+          '<input id="ycLogPh2" placeholder="* 再次输入手机号确认（必填）" inputmode="numeric" maxlength="11" autocomplete="off">'+
+          '<button class="yc-acc-btn main" id="ycAccLogin">登录</button>'+
+        '</div>'+
+        '<div id="ycRegView" style="display:none">'+
           '<div class="yc-acc-tip">注册只为留一个识别码，我们不读取你的任何信息；手机号就是你唯一的识别码，注册后三端通用、进度自动同步，全部免费。</div>'+
           '<div class="yc-acc-li"><b>前 1000 名注册免费，满 1000 人后就要付费了，请尽快注册。</b></div>'+
           '<div class="yc-acc-li"><b>新用户：</b>手机号 + 昵称（必填，与老师送分匹配用）。</div>'+
@@ -675,12 +684,6 @@
           '<input id="ycAccPh2" placeholder="* 再次输入手机号确认（必填）" inputmode="numeric" maxlength="11" autocomplete="off">'+
           '<input id="ycAccNick" placeholder="* 昵称（必填，2-20字，与老师送分匹配用）" maxlength="20" autocomplete="off">'+
           '<button class="yc-acc-btn main" id="ycAccOk">注册</button>'+
-        '</div>'+
-        '<div id="ycLoginView" style="display:none">'+
-          '<div class="yc-acc-tip">输入你注册过的手机号，点「登录」即接回原账号：刷题进度、错题、积分全部自动同步回来，<b>昵称不用再填</b>。换手机、换平板也是同一个手机号。</div>'+
-          '<input id="ycLogPh1" placeholder="* 输入注册过的 11 位手机号（必填）" inputmode="numeric" maxlength="11" autocomplete="off">'+
-          '<input id="ycLogPh2" placeholder="* 再次输入手机号确认（必填）" inputmode="numeric" maxlength="11" autocomplete="off">'+
-          '<button class="yc-acc-btn main" id="ycAccLogin">登录</button>'+
         '</div>'+
         '<div id="yc-acc-err"></div>'+
         '<div id="yc-acc-priv">手机号不明文保存：系统只存加密摘要（MD5）与后 4 位，用于识别身份与聚合统计，不用于其他用途。</div>';
@@ -719,7 +722,8 @@
         doRegister(p1,$('ycAccLogin'),err,'',true);
       });
       $('ycLogPh2') && $('ycLogPh2').addEventListener('keydown',function(e){ if(e.key==='Enter')$('ycAccLogin').click(); });
-      setTimeout(function(){ try{ $('ycAccPh1').focus(); }catch(e){} },200);
+      /* v15：登录页签在前，默认聚焦登录手机号框 */
+      setTimeout(function(){ try{ $('ycLogPh1').focus(); }catch(e){} },200);
     }
     ov.classList.add('on');
   }
