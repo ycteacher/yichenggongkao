@@ -424,6 +424,7 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
   var MATS=[
     {t:'上海市考·高频考点母题精讲·6模块讲义', d:'上海六大模块全讲义：常识/言语/数量/科推/判断/资料，每模块20道母题带考频、考点与应对，配套专区视频用', f:'files/上海市考高频考点母题精讲·6模块讲义.pdf', dl:'上海市考高频考点母题精讲·6模块讲义.pdf', hot:1, prov:'sh'},
     {t:'12月8省考试专区·全卷精讲分段讲义', d:'广东卷全卷精讲25段配套讲义：行测申论逐段要点，看完视频对照练', f:'files/12月8省考试专区_全卷精讲分段讲义.pdf', dl:'12月8省考试专区_全卷精讲分段讲义.pdf', hot:1, prov:'gd'},
+    {t:'江苏A/B/C押题卷·精讲课总入口（三套卷＋全套视频讲义）', d:'A类省直综合 · B类行政执法 · C类乡镇基层，三类各1个完整版精讲＋6模块小段，配套讲义齐全 · 更新 2026-12-01', f:'https://www.workbuddy.cn/space/d/QVhd3aBe0OKpkBX5fOYH49', ext:1, prov:'js', hot:1},
     {t:'江苏省考难题30题·配套讲义', d:'江苏卷特色难题30道带解析，冲高分用', f:'files/江苏省考难题30题·配套讲义.pdf', dl:'江苏省考难题30题·配套讲义.pdf', prov:'js'},
     {t:'江苏A卷·押题卷·行测在线版（含解析）', d:'行测135题＋申论4题 · 逐题解析 · 更新 2026-12-01', f:'jsa-a-full.html', dl:'江苏A卷·押题卷·行测在线版.html', prov:'js'},
     {t:'江苏A卷·押题卷·PDF下载', d:'行测135＋申论4 · 4.6MB · 更新 2026-12-01', f:'jsa-a-full.pdf', dl:'江苏A卷·行测押题卷.pdf', prov:'js'},
@@ -600,6 +601,15 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 
   /* 渲染卡片（共享：页尾分组 + 省份板块本省资料区都调用） */
   function matCardHTML(m){
+    if(m.ext){
+      return '<div class="mcard" style="grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:10px">'+
+        (m.hot?'<div style="flex:none;font-size:10px;font-weight:800;color:#fff;background:#B02A2A;border-radius:99px;padding:3px 8px;margin-top:2px">新</div>':'')+
+        '<div style="flex:1;min-width:0"><div class="mn">'+m.t+'</div>'+
+        '<div class="mq" style="margin-top:3px;line-height:1.7">'+m.d+'</div>'+
+        '<div style="display:flex;gap:8px;margin-top:9px">'+
+        '<a class="skmat-ext" href="'+m.f+'" target="_blank" rel="noopener" style="flex:1;text-align:center;border:0;border-radius:10px;padding:9px 0;font-size:13px;font-weight:800;background:#15803D;color:#fff;cursor:pointer;text-decoration:none">打开课程</a>'+
+        '</div></div></div>';
+    }
     var url=COS+encodeURI(m.f);
     return '<div class="mcard" style="grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:10px">'+
       (m.hot?'<div style="flex:none;font-size:10px;font-weight:800;color:#fff;background:#B02A2A;border-radius:99px;padding:3px 8px;margin-top:2px">新</div>':'')+
