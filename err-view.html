@@ -53,12 +53,27 @@
   function load(){
     return Promise.allSettled(EP.map(function(u){ return fetch(u, {cache:"no-store"}).then(function(r){ return r.text(); }); }))
       .then(function(rs){
+        /* v2 双源合并：两个镜像条目取并集（同 yc-enhance v25 口径），保留已处理/带说明版本；
+           此前「谁先回就用谁」（online 在前），online 停更时会漏掉 dev 侧新报错 */
+        var lists = [];
         for (var i = 0; i < rs.length; i++){
           if (rs[i].status === "fulfilled" && rs[i].value && rs[i].value.trim()){
-            try { var d = JSON.parse(rs[i].value); if (d && d.list) return d.list; } catch(e){}
+            try { var d = JSON.parse(rs[i].value); if (d && Array.isArray(d.list)) lists.push(d.list); } catch(e){}
           }
         }
-        return [];
+        var map = {}, order = [];
+        lists.forEach(function(list){ list.forEach(function(x){
+          if (!x || typeof x !== "object") return;
+          var k = [x.t, x.type, x.title, x.pos, x.id, (x.q || "").slice(0, 40)].join("|");
+          if (!map[k]) { map[k] = x; order.push(x); return; }
+          var p = map[k];
+          var pw = (p.status && p.status !== "待处理") || p.note || p.handled_at;
+          var xw = (x.status && x.status !== "待处理") || x.note || x.handled_at;
+          if (xw && !pw) map[k] = x;
+        });});
+        /* 统一按报错时间倒序（修复清单声称倒序，合并后顺序不保证） */
+        order.sort(function(a, b){ return (Date.parse(b && b.t) || 0) - (Date.parse(a && a.t) || 0); });
+        return order;
       });
   }
   function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
