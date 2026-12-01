@@ -366,7 +366,15 @@
     var done=false;
     try{ done = localStorage.getItem(OK_KEY)==='1'; }catch(e){}
     if(done){
-      st.innerHTML='<div class="done-box"><span class="badge">✓ 已提交</span><div class="big">报名成功，占位完成！</div><p>接下来：听完3天课 → 给老师交反馈（7天内任一天）→ 每天真用App → 每天交体验报告。<br>第8天按权重抽奖，越认真概率越高。</p></div>';
+      var doneTail='';
+      try{ var _a=acc(); doneTail=(_a&&(_a.tail||_a.tail4||_a.phoneTail))||''; }catch(e){}
+      st.innerHTML='<div class="done-box"><span class="badge">✓ 已提交</span><div class="big">报名成功，占位完成！</div>'+(doneTail?'<p style="font-size:13px;">当前登记账号尾号：<b>'+String(doneTail).replace(/[<>&"]/g,'')+'</b>。如果这不是你的常用号码，点下方重新填写。</p>':'')+'<p>接下来：听完3天课 → 给老师交反馈（7天内任一天）→ 每天真用App → 每天交体验报告。<br>第8天按权重抽奖，越认真概率越高。</p><p style="margin-top:10px;"><a href="javascript:void(0)" id="tyRedo" style="color:#888;font-size:13px;text-decoration:underline;">尾号不对 / 传错图？点这里重新填写</a></p></div>';
+      var redo=$('tyRedo');
+      if(redo) redo.addEventListener('click', function(){
+        try{ localStorage.removeItem(OK_KEY); }catch(e){}
+        ty('ty_reg_redo');
+        render();
+      });
       return;
     }
     st.innerHTML=
