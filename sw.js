@@ -4,7 +4,7 @@
    2) 本站静态资源离线缓存：题库、脚本、样式首次加载后存到本地，
       二次打开不再等国外服务器，秒开；断网也能看已缓存的题。 */
 var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
-var CACHE = 'yc-static-v177'; /* v176→v177：12月8省考试专区江苏分栏上线——A/B/C三类全真预测卷精讲21节（js3s-a/b/c-full+m1~m6，1280×720 H.264，封面帧21张，片头片尾不上架）与21份配套讲义试卷PDF（每套总合集+5模块讲义+试卷，解析含于总合集）上架；videos.html江苏分栏21条（与远端江苏难题30题2条合并共23条）、YCGK_NEWS加12-01上新、声明条改其余四省制作中；sk-videos.js江苏填入21条按刷题模块名分组；缓存参数sk-videos.js?v=5→v6、videos.html?v=14→v15（index/pdf/mtest-reg/08-main-ui.jsfrag四处同步） | v175→v176：新增「图形推理·空间构造」专项模块（kongjian.html 3D工具+题库9题，qbank-index tt102→tt103） */
+var CACHE = 'yc-static-v178'; /* v177→v178：图推「平移」族233题出框修复——图形沿移动方向移出120×120画框被裁剪、正确答案看不见（学生报错tt-24595暴露）；全部居中平移回框内，规律与答案序号不变；qbank-index tt103→tt104；12月8省考试专区江苏分栏上线——A/B/C三类全真预测卷精讲21节（js3s-a/b/c-full+m1~m6，1280×720 H.264，封面帧21张，片头片尾不上架）与21份配套讲义试卷PDF（每套总合集+5模块讲义+试卷，解析含于总合集）上架；videos.html江苏分栏21条（与远端江苏难题30题2条合并共23条）、YCGK_NEWS加12-01上新、声明条改其余四省制作中；sk-videos.js江苏填入21条按刷题模块名分组；缓存参数sk-videos.js?v=5→v6、videos.html?v=14→v15（index/pdf/mtest-reg/08-main-ui.jsfrag四处同步） | v175→v176：新增「图形推理·空间构造」专项模块（kongjian.html 3D工具+题库9题，qbank-index tt102→tt103） */
 /* 主文件：stale-while-revalidate；题库索引/idmap：network-first（防老题复活，失败回退缓存） */
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json)$/;
