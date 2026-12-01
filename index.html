@@ -1674,6 +1674,37 @@ document.addEventListener('click', function(e){
     else anchor.parentNode.insertBefore(card, anchor);
   }
 
+  /* ---------- 12月省考预测卷入口卡片（紧随省考卡片，六套原创预测卷） ---------- */
+  function addYuceCard(){
+    if (document.getElementById("yc-yuce-card")) return;
+    var sk = document.getElementById("yc-sk-card");
+    var anchor = null, mode = null;
+    if (sk && sk.parentNode) { anchor = sk; mode = "after"; }
+    else {
+      var resume = document.querySelector('[data-testid="resume-entry"]');
+      var statsGrid = document.querySelector('section.grid.grid-cols-3');
+      var entry = document.querySelector('[data-testid="papers-entry"]');
+      if (resume && resume.parentNode) { anchor = resume; mode = "after"; }
+      else if (statsGrid && statsGrid.parentNode) { anchor = statsGrid; mode = "after"; }
+      else if (entry && entry.parentNode) { anchor = entry; mode = "before"; }
+      else return;
+    }
+    var card = document.createElement("div");
+    card.id = "yc-yuce-card";
+    card.style.cssText = "display:flex;align-items:center;gap:12px;padding:14px 16px;margin:10px 0;border-radius:16px;background:linear-gradient(135deg,#4C1D95,#7C3AED);color:#fff;box-shadow:0 4px 14px rgba(76,29,149,.35);cursor:pointer";
+    card.innerHTML =
+      '<span style="font-size:26px">📝</span>' +
+      '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">12月省考预测卷 <span style="font-size:10px;background:rgba(255,255,255,.28);border-radius:99px;padding:2px 7px;vertical-align:2px">757题</span></div>' +
+      '<div style="font-size:12px;opacity:.92;margin-top:3px">江苏A/B/C·山东·浙江A·北京六套原创预测卷，整套刷或分模块练</div></div>' +
+      '<span style="font-size:13px;font-weight:700;opacity:.95">去刷 ›</span>';
+    card.addEventListener("click", function(){
+      window.location.href = "yuce.html";
+    });
+    if (mode === "before") anchor.parentNode.insertBefore(card, anchor);
+    else if (mode === "after") anchor.parentNode.insertBefore(card, anchor.nextSibling);
+    else anchor.parentNode.insertBefore(card, anchor);
+  }
+
   /* ---------- 转发送好课活动入口卡片（紧随省考卡片） ---------- */
   function addZfCard(){
     if (document.getElementById("yc-zf-card")) return;
@@ -1942,9 +1973,9 @@ document.addEventListener('click', function(e){
       if (g.textContent.indexOf("国考专题页") > -1) g.classList.add("yc-grid-3");
     });
   }
-  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addDuiCard(); addSkCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner(); addVideoBanner(); });
+  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner(); addVideoBanner(); });
     mo.observe(document.body, {childList: true, subtree: true});
-    addScanCard(); addDuiCard(); addSkCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner(); addVideoBanner();
+    addScanCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner(); addVideoBanner();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
