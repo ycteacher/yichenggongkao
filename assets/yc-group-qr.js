@@ -1,4 +1,5 @@
-/* yc-group-qr.js v5: 首页悬浮小卡改版——移到左下角并缩小（118px 宽、二维码 38px，去掉长文案，仅留小码+「进群」按钮）；自动弹窗维持停用
+/* yc-group-qr.js v6: 2026-12-02 站长指示「加群弹窗取消，按同学意愿自动进入」——自动弹窗彻底移除（含下次打开强制提醒、第2次打开弹窗等残留逻辑），群码只保留常驻小卡/内嵌入口，同学点开才看
+   v5: 首页悬浮小卡改版——移到左下角并缩小（118px 宽、二维码 38px，去掉长文案，仅留小码+「进群」按钮）；自动弹窗维持停用
    v4: 「亿成公考应用内测群」二维码投放组件
    数据源：assets/group_qr_config.json（全站唯一，改配置即全站换码，页面零改动）
    能力：
@@ -34,7 +35,6 @@
   /* ---------- 频控状态：每天最多2次自动弹；「不再提醒」=仅本次使用内静音，下次打开第一时间再提醒 ---------- */
   var KEY = 'ycgk.gqr.v1', DAY = 864e5, DAILY_CAP = 2;
   var SESS_MUTE = 'yc-gqr-mute-sess';   /* sessionStorage：本次使用内不再弹、悬浮窗隐藏 */
-  var RELAUNCH_KEY = 'ycgk.gqr.relaunch'; /* localStorage：下次打开第一时间强制提醒（一次性） */
   var pageAutoFired = false; /* 同一页面不重复自动弹 */
   function sessMuted(){
     try { return sessionStorage.getItem(SESS_MUTE) === '1'; } catch(e) { return false; }
@@ -117,16 +117,14 @@
     var mute = document.getElementById('yc-gqr-mute');
     if (mute) mute.addEventListener('click', function(){
       try { sessionStorage.setItem(SESS_MUTE, '1'); } catch(e) {}
-      try { localStorage.setItem(RELAUNCH_KEY, '1'); } catch(e) {} /* 下次打开第一时间再提醒 */
-      var s = stGet(); s.mute = 0; stSet(s); /* 清除旧版永久静音，统一为新规则 */
       closePopup();
       removeHomeCard();
     });
   }
 
-  /* ---------- 自动弹（v4 起停用：站长指示不再自动弹群码） / 手动点开（不受频控） ---------- */
+  /* ---------- 自动弹（v6 起彻底移除：站长指示加群弹窗取消，按同学意愿自动进入） / 手动点开（不受频控） ---------- */
   function autoPopup(scene, force){
-    return false; /* 2026-11-29 起自动弹窗全部停用，仅保留右下角常驻小卡与页面内嵌入口 */
+    return false; /* 2026-12-02 起加群弹窗取消，仅保留常驻小卡与页面内嵌入口，点开才看码 */
   }
   function manual(scene){ showPopup(scene, 'manual'); }
 
@@ -380,27 +378,6 @@
   /* ---------- 启动 ---------- */
   function start(){
     if (window.__YC_GQR_PAGE) { mountStandalone(); return; }
-    /* 「不再提醒」迁移与下次打开第一时间提醒：
-       - 老版本永久静音用户（s.mute=1）迁移为新规则：本次打开即第一时间提醒；
-       - 上次使用点过「不再提醒」的用户（RELAUNCH_KEY=1）：本次打开第一时间提醒（一次性，弹后清除）。 */
-    try {
-      var s0 = stGet();
-      var relaunch = false;
-      try { relaunch = localStorage.getItem(RELAUNCH_KEY) === '1'; } catch(e) {}
-      if (s0.mute) { s0.mute = 0; relaunch = true; } /* 旧版永久静音 → 新规则 */
-      if (relaunch) {
-        try { localStorage.removeItem(RELAUNCH_KEY); } catch(e) {}
-        stSet(s0);
-        setTimeout(function(){ autoPopup('relaunch', true); }, 800); /* 第一时间提醒，不受频控限制 */
-      }
-    } catch(e) {}
-    /* 每天第2次打开应用自动弹（打卡=每天首次打开，见积分逻辑；第2次打开弹群码） */
-    try {
-      var s1 = stGet();
-      s1.opens = (s1.opens || 0) + 1;
-      stSet(s1);
-      if (s1.opens === 2) setTimeout(function(){ autoPopup('open2'); }, 1500);
-    } catch(e) {}
     var mo = null;
     try {
       mo = new MutationObserver(scheduleTick);
