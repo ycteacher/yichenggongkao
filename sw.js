@@ -4,7 +4,7 @@
    2) 本站静态资源离线缓存：题库、脚本、样式首次加载后存到本地，
       二次打开不再等国外服务器，秒开；断网也能看已缓存的题。 */
 var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
-var CACHE = 'yc-static-v180'; /* v179→v180：空间构造三视图族修复——①三道三视图题(kj-201/202/203)每题4个选项中3个图形完全相同(含正确答案)，选相同图形会因位置不同被判错，已全部去重为4个互异图形(满格3×3/缺不同位置格)，规律与判分逻辑不变；②kj-202答案键错误(指向8格选项，主视图实为满格3×3)修正为满格选项A；③kj-203题干图与体素数据不一致，从_voxels重绘等距图；④三题题干viewBox 240x200→240x220修复底部10px裁剪(kj-203重绘后viewBox自适应)；qbank-index tt104→tt105 | v178→v179：跨设备同步全面检修（P0+P1+P2）——①登录接回后界面不刷新：bootPull/pullNow 合并云端数据后若发生变化自动刷新页面（30秒防抖）；②网络抖动防裂号：yc-account.js v14 ensureCode 改 fail-closed（连不上账号服务时不再生成新学习码，重试3次后提示稍后再试），boot 自愈切码；③省考专区/预测卷页补齐同步引擎（shengkao.html、yuce.html 嵌入与 index 相同的云同步层，skzone/yuce 两键 deepMax 合并）；④mtest-reg.html 同步键补齐至10键（含 yc-quiz-resume-v1/yc-paper-resume-v1）、账号脚本引用 v10→v14；缓存参数 yc-account.js?v=14（index/mtest-reg 两处同步） | v177→v178：图推「平移」族233题出框修复——图形沿移动方向移出120×120画框被裁剪、正确答案看不见（学生报错tt-24595暴露）；全部居中平移回框内，规律与答案序号不变；qbank-index tt103→tt104；12月8省考试专区江苏分栏上线——A/B/C三类全真预测卷精讲21节（js3s-a/b/c-full+m1~m6，1280×720 H.264，封面帧21张，片头片尾不上架）与21份配套讲义试卷PDF（每套总合集+5模块讲义+试卷，解析含于总合集）上架；videos.html江苏分栏21条（与远端江苏难题30题2条合并共23条）、YCGK_NEWS加12-01上新、声明条改其余四省制作中；sk-videos.js江苏填入21条按刷题模块名分组；缓存参数sk-videos.js?v=5→v6、videos.html?v=14→v15（index/pdf/mtest-reg/08-main-ui.jsfrag四处同步） | v175→v176：新增「图形推理·空间构造」专项模块（kongjian.html 3D工具+题库9题，qbank-index tt102→tt103） */
+var CACHE = 'yc-static-v181'; /* v180→v181：无感自动升级（用户确认）——①install 即 skipWaiting，新版本装好自动激活，不再等待学生点更新条；②页面导航改「网络优先+1.8s超时回退缓存」：有网每次打开即最新页面，网络慢/断网用缓存秒开兜底，离线兜底链保留；③index/mtest-reg 增加 controllerchange 自动刷新（页面在前台时延后到切后台再刷，不打断答题；sessionStorage 10秒防循环）| v179→v180：空间构造三视图族修复——①三道三视图题(kj-201/202/203)每题4个选项中3个图形完全相同(含正确答案)，选相同图形会因位置不同被判错，已全部去重为4个互异图形(满格3×3/缺不同位置格)，规律与判分逻辑不变；②kj-202答案键错误(指向8格选项，主视图实为满格3×3)修正为满格选项A；③kj-203题干图与体素数据不一致，从_voxels重绘等距图；④三题题干viewBox 240x200→240x220修复底部10px裁剪(kj-203重绘后viewBox自适应)；qbank-index tt104→tt105 | v178→v179：跨设备同步全面检修（P0+P1+P2）——①登录接回后界面不刷新：bootPull/pullNow 合并云端数据后若发生变化自动刷新页面（30秒防抖）；②网络抖动防裂号：yc-account.js v14 ensureCode 改 fail-closed（连不上账号服务时不再生成新学习码，重试3次后提示稍后再试），boot 自愈切码；③省考专区/预测卷页补齐同步引擎（shengkao.html、yuce.html 嵌入与 index 相同的云同步层，skzone/yuce 两键 deepMax 合并）；④mtest-reg.html 同步键补齐至10键（含 yc-quiz-resume-v1/yc-paper-resume-v1）、账号脚本引用 v10→v14；缓存参数 yc-account.js?v=14（index/mtest-reg 两处同步） | v177→v178：图推「平移」族233题出框修复——图形沿移动方向移出120×120画框被裁剪、正确答案看不见（学生报错tt-24595暴露）；全部居中平移回框内，规律与答案序号不变；qbank-index tt103→tt104；12月8省考试专区江苏分栏上线——A/B/C三类全真预测卷精讲21节（js3s-a/b/c-full+m1~m6，1280×720 H.264，封面帧21张，片头片尾不上架）与21份配套讲义试卷PDF（每套总合集+5模块讲义+试卷，解析含于总合集）上架；videos.html江苏分栏21条（与远端江苏难题30题2条合并共23条）、YCGK_NEWS加12-01上新、声明条改其余四省制作中；sk-videos.js江苏填入21条按刷题模块名分组；缓存参数sk-videos.js?v=5→v6、videos.html?v=14→v15（index/pdf/mtest-reg/08-main-ui.jsfrag四处同步） | v175→v176：新增「图形推理·空间构造」专项模块（kongjian.html 3D工具+题库9题，qbank-index tt102→tt103） */
 /* 主文件：stale-while-revalidate；题库索引/idmap：network-first（防老题复活，失败回退缓存） */
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json)$/;
@@ -34,7 +34,10 @@ self.addEventListener('message', function (e) {
 var OFFSHELL = ['./index.html', './base.js', './assets/index-C2M5URtc.css', './assets/ycicon-192-a.png', './assets/yc-track.js', './assets/yc-account.js', './offline.html'];
 
 self.addEventListener('install', function (e) {
-  /* P1-3：预缓存离线壳（不自动 skipWaiting —— B6：新版本先进入 waiting，由页面底部更新浮条引导用户点击后生效） */
+  /* v181：无感自动升级——新版本装好立即激活，不再进入 waiting 等学生点更新条；
+     页面前台打断由页面端 controllerchange 延后刷新兜底（切后台再刷） */
+  self.skipWaiting();
+  /* P1-3：预缓存离线壳，逐项容错，任一失败不阻塞安装 */
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
       return Promise.all(OFFSHELL.map(function (u) {
@@ -121,25 +124,29 @@ self.addEventListener('fetch', function (e) {
   /* ===== 本站资源缓存 ===== */
   if (url.origin !== location.origin) return;
 
-  /* 页面导航：缓存优先秒开（老学生不再每次等国外服务器），有网时后台更新，下次打开即最新；
-     断网时用缓存兜底。用户点⟳一键更新会清缓存强制拉最新。
-     N5/N7 修复：资料文件（.pdf 等）导航不走 SW，交给浏览器原生下载/预览——
-     此前网络慢或失败时会被兜底成 index.html，学生点「保存/打开」拿到的是网页而不是资料。 */
+  /* 页面导航：v181 改「网络优先 + 1.8s 超时回退缓存」——有网每次打开即最新页面（上架即生效，
+     代替学生手动刷新）；网络慢或断网时用缓存秒开兜底，体验不劣化。
+     断网兜底链保留：预缓存index → 预缓存offline.html → 内联离线提示页，任何情况不再白屏。
+     N5/N7 修复保留：资料文件（.pdf 等）导航不走 SW，交给浏览器原生下载/预览。 */
   if (req.mode === 'navigate') {
     if (/\.[a-z0-9]+$/i.test(url.pathname) && !/\.html?$/i.test(url.pathname)) return;
     e.respondWith(
       caches.open(CACHE).then(function (c) {
-        return c.match(req).then(function (hit) {
-          var net = fetch(req).then(function (res) {
-            if (res && res.ok) {
-              c.put(req, res.clone()); trimCache();
-            }
+        var netP = fetch(req).then(function (res) {
+          if (res && res.ok) {
+            c.put(req, res.clone()); trimCache();
             return res;
-          }).catch(function () { return null; });
-          if (hit) return hit;
-          return net.then(function (res) {
-            /* P1-3：兜底链 网络失败 → 预缓存index → 预缓存offline.html → 内联离线提示页，任何情况不再白屏 */
-            return res || caches.match('./index.html').then(function (h2) {
+          }
+          return null;
+        }).catch(function () { return null; });
+        var tP = new Promise(function (r) { setTimeout(function () { r(null); }, 1800); });
+        return Promise.race([netP, tP]).then(function (fast) {
+          if (fast) return fast; /* 网络及时返回：本次打开即最新版 */
+          return c.match(req).then(function (hit) {
+            if (hit) return hit; /* 超时：缓存秒开兜底，网络结果后台继续写入供下次使用 */
+            return netP.then(function (res) {
+              /* P1-3：兜底链 网络失败 → 预缓存index → 预缓存offline.html → 内联离线提示页，任何情况不再白屏 */
+              return res || caches.match('./index.html').then(function (h2) {
               return h2 || caches.match('./offline.html').then(function (h3) {
                 return h3 || new Response(
                 '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>亿成公考 · 离线</title></head><body style="margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#FAF8F2;font-family:-apple-system,sans-serif"><div style="text-align:center;padding:24px"><div style="font-size:40px">📡</div><div style="font-size:16px;color:#4A463F;margin:12px 0 6px">当前无网络连接</div><div style="font-size:13px;color:#8A857C">网络恢复后刷新即可继续刷题</div></div></body></html>',
@@ -147,6 +154,7 @@ self.addEventListener('fetch', function (e) {
               });
             });
           });
+        });
         });
       })
     );
