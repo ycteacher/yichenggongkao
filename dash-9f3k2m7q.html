@@ -1792,9 +1792,18 @@ function renderTyen(){
     if(eN)eN.textContent=now<TYEN_START?'未开始':(now>=TYEN_END?'已结束':'进行中 · 云端双池实时');
     if(!keys.length){host.innerHTML='<div class="hint">暂无报名</div>';return;}
     var rows=keys.map(function(k){var r=p[k]||{};var dt=new Date(r.t||0);
-      return '<tr data-tyk="'+escE(k)+'"><td style="padding:6px 8px;white-space:nowrap">'+dt.toLocaleString('zh-CN',{hour12:false}).slice(0,16)+'</td><td style="padding:6px 8px">'+escE(r.tail||'—')+'</td><td style="padding:6px 8px"><img class="tyen-thumb" data-k="'+escE(k)+'" alt="截图" style="width:64px;height:40px;object-fit:cover;border-radius:4px;background:#1e293b;cursor:pointer" src=""></td><td style="padding:6px 8px;color:var(--mut);font-size:11px">待核验</td></tr>';
+      var payMask='—';
+      if(r.pay){var ps=String(r.pay).replace(/\D/g,'');payMask='<span class="ty-pay" data-p="'+escE(ps)+'" style="cursor:pointer" title="点击显示/隐藏完整号码">'+escE(ps.replace(/^(\d{3})\d{4}(\d{4})$/,'$1****$2'))+'</span>';}
+      return '<tr data-tyk="'+escE(k)+'"><td style="padding:6px 8px;white-space:nowrap">'+dt.toLocaleString('zh-CN',{hour12:false}).slice(0,16)+'</td><td style="padding:6px 8px">'+escE(r.tail||'—')+'</td><td style="padding:6px 8px">'+payMask+'</td><td style="padding:6px 8px"><img class="tyen-thumb" data-k="'+escE(k)+'" alt="截图" style="width:64px;height:40px;object-fit:cover;border-radius:4px;background:#1e293b;cursor:pointer" src=""></td><td style="padding:6px 8px;color:var(--mut);font-size:11px">待核验</td></tr>';
     }).join('');
-    host.innerHTML='<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="text-align:left;padding:6px 8px">时间</th><th style="text-align:left;padding:6px 8px">尾号</th><th style="text-align:left;padding:6px 8px">截图</th><th style="text-align:left;padding:6px 8px">核验</th></tr></thead><tbody>'+rows+'</tbody></table>';
+    host.innerHTML='<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="text-align:left;padding:6px 8px">时间</th><th style="text-align:left;padding:6px 8px">账号尾号</th><th style="text-align:left;padding:6px 8px">付款号码（抽奖用）</th><th style="text-align:left;padding:6px 8px">截图</th><th style="text-align:left;padding:6px 8px">核验</th></tr></thead><tbody>'+rows+'</tbody></table>';
+    host.querySelectorAll('.ty-pay').forEach(function(sp){
+      sp.addEventListener('click',function(){
+        var full=sp.getAttribute('data-p')||'';
+        var masked=full.replace(/^(\d{3})\d{4}(\d{4})$/,'$1****$2');
+        sp.textContent=(sp.textContent===masked)?full:masked;
+      });
+    });
     host.querySelectorAll('.tyen-thumb').forEach(function(img){
       var k=img.getAttribute('data-k');
       fetch('https://textdb.dev/api/data/ycgk-tyen-img-'+k,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
