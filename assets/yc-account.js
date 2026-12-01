@@ -1,4 +1,5 @@
-/* yc-account.js v12: 注册/登录面板拆双页签——「注册（新用户）」与「登录（老账号）」独立入口，登录只填手机号即接回账号；登录模式填到未注册手机号时自动切回注册视图并预填手机号
+/* yc-account.js v14: 同步检修——①注册/登录查云端绑定时网络失败改为重试+明确报错（fail-closed，杜绝网络抖动窗口生成新学习码造成一号两码数据分家）；②启动自愈：本机同步码与云端绑定不一致时（历史裂号设备）自动改绑到绑定码并触发拉取合并，老数据接回
+   v12: 注册/登录面板拆双页签——「注册（新用户）」与「登录（老账号）」独立入口，登录只填手机号即接回账号；登录模式填到未注册手机号时自动切回注册视图并预填手机号
    v11: 强制注册口径统一——公告强推与注册面板删除「暂不注册」类按钮（刷题已强制注册，弹窗不再提供绕过入口，点遮罩仍可关闭）；注册输入框加必填星号（手机号×2、昵称）
    v10: 云池写回 fail-closed——注册台账/用户信息池读失败或读到异常内容时禁止整池写回（防云存储抽风清空数据，11-28 事故根治）；明文留底回填改为成功才记标记，失败自动重试
    v9: 账号体系改造 v2——①同步码/识别码/邀请码 2026-11-30 23:59:59（北京时间）自动下架（内置时间戳，入口/展示/生成/使用全停，历史数据一律保留不删除）；②注册提示文案统一为催促注册口径（识别码=手机号本身）＋名额紧迫提示（仅文案，无真实收费/人数拦截逻辑）；③到点弹提示（未注册）：同步码已下线，请用手机号注册；④邀请码使用停用（attachInvite 不再新增挂载，台账历史保留）
@@ -440,7 +441,20 @@
          v4 修正：昵称只对新注册强制；老账号换设备登录只认手机号，不再强制重填昵称，
          且登录接回不覆盖云端已有昵称（防止第二台设备随手填的昵称冲掉送分匹配用的原昵称）。 */
       var ensureCode=function(cb){
+        var ba=0;
+        function bindAttempt(){
         cloudGet(BIND_PRE+h,function(e,t){
+          /* v14 fail-closed：云端查询失败（两条线路都不通）时不得当作「未注册」处理——
+             否则会给本机生成新学习码并覆盖云端绑定，造成一号两码、进度积分分家（12-01 检修）。
+             重试 3 次仍失败则明确报错中止，数据不受影响，稍后再试即可。 */
+          if(e){
+            ba++;
+            if(ba<3){ setTimeout(bindAttempt,600+Math.floor(Math.random()*800)); return; }
+            done();
+            if(err)err.textContent='网络不稳定，暂时连不上账号服务，请稍后再试（你的数据不会丢）';
+            if(btn)btn.textContent='重 试';
+            return;
+          }
           var b=null; try{ b=t?JSON.parse(t):null; }catch(ex){}
           if(b&&b.c){ adopted=true; bindTs=b.ts||0; cb(b.c); return; }
           /* 未绑定=新注册：昵称必填（与送分匹配用）；老账号登录无需重填 */
@@ -459,6 +473,8 @@
           /* 都没有：生成新学习码（防撞号） */
           tryGen(0,function(c){cb(c)});
         });
+        }
+        bindAttempt();
       };
       ensureCode(function(code){
         if(adopted){
@@ -768,7 +784,20 @@
     var acc=getAcc();
     if(acc){
       cloudGet(BIND_PRE+acc.md5,function(e,t){
-        if(e||!t)cloudPut(BIND_PRE+acc.md5,JSON.stringify({c:acc.code,ts:acc.ts}),function(){});
+        if(e||!t){cloudPut(BIND_PRE+acc.md5,JSON.stringify({c:acc.code,ts:acc.ts}),function(){});return;}
+        /* v14 启动自愈：本机同步码与云端绑定不一致（历史裂号设备）——改绑到绑定码，
+           appliedTs=0 触发同步层拉取合并（applyCloud 按并集/最大值合并，两边数据都不丢），
+           随后刷新页面让学生立刻看到接回的数据。改绑后与本机一致，不会重复触发。 */
+        var b=null; try{ b=JSON.parse(t); }catch(ex){ return; }
+        if(!b||!b.c)return;
+        var sy=getSync();
+        if(sy.code&&sy.code!==b.c){
+          sy.code=b.c; sy.appliedTs=0; sy.lastLocalTs=Date.now();
+          wr(SYNC_FLAG,sy);
+          var a2=getAcc(); if(a2){ a2.code=b.c; wr(ACC,a2); }
+          try{ sessionStorage.setItem('yc-acc-welcome','账号已自动修复接回（数据合并中，马上刷新）'); }catch(ex){}
+          setTimeout(function(){ location.reload(); },800);
+        }
       });
       /* 明文留底回填：每台设备只跑一次，补 pt/ip 供看板直读（旧注册无留底字段）
          v10：回填成功才记标记，失败下次打开自动重试 */

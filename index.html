@@ -2256,7 +2256,7 @@ document.addEventListener('click', function(e){
 (function(){
   var SYNC_FLAG="yicheng-gk-sync-v1", HINT_FLAG="yicheng-gk-sync-hint-v1";
   var BASE="https://textdb.online", PRE="ycgkS1-", CHUNK_ENC=5000;
-  var KEYS=["yicheng-gk-fav-v1","yicheng-gk-last-v1","yicheng-gk-profile-v1","yicheng-gk-study-v1","yicheng-gk-speed-v1","yicheng-gk-points-v1","yc-quiz-resume-v1","yc-paper-resume-v1"];
+  var KEYS=["yicheng-gk-fav-v1","yicheng-gk-last-v1","yicheng-gk-profile-v1","yicheng-gk-study-v1","yicheng-gk-speed-v1","yicheng-gk-points-v1","yc-quiz-resume-v1","yc-paper-resume-v1","ycgk.skzone.v3","ycgk.yuce.v1"];
   var CODE_CHARS="0123456789";
   /* 账号体系改造 v2：同步码/识别码 2026-11-30 23:59:59（北京时间）下架；ycofftest 为质检测试参数 */
   var CODE_OFF_TS=Date.UTC(2026,10,30,15,59,59);
@@ -2403,6 +2403,10 @@ document.addEventListener('click', function(e){
     out["yicheng-gk-speed-v1"]={doneIds:arrUnion(lsp.doneIds,csp.doneIds),attempted:num(lsp.attempted,csp.attempted)};
     var lpt=loc["yicheng-gk-points-v1"]||{balance:0,ledger:[]},cpt=d["yicheng-gk-points-v1"]||{balance:0,ledger:[]};
     out["yicheng-gk-points-v1"]={balance:num(lpt.balance,cpt.balance),ledger:arrUnion(lpt.ledger,cpt.ledger).slice(-500)};
+    var lsk=loc["ycgk.skzone.v3"]||{},csk=d["ycgk.skzone.v3"]||{};
+    out["ycgk.skzone.v3"]=deepMax(lsk,csk);
+    var lyu=loc["ycgk.yuce.v1"]||{},cyu=d["ycgk.yuce.v1"]||{};
+    out["ycgk.yuce.v1"]=deepMax(lyu,cyu);
     KEYS.forEach(function(k){if(out[k]!==null&&out[k]!==undefined)wr(k,out[k])});
     if(out["yicheng-gk-points-v1"]){ try{ localStorage.setItem("yicheng-gk-points-chk-v1", JSON.stringify({bal:out["yicheng-gk-points-v1"].balance||0, t:Date.now()})); }catch(e){} }
     ["yc-quiz-resume-v1","yc-paper-resume-v1"].forEach(function(rk){
@@ -2610,6 +2614,16 @@ document.addEventListener('click', function(e){
       }
     }
   }
+  /* 合并发生实际变化时自动刷新一次页面（30秒防抖，防循环）；此前只在手动同步面板刷新，
+     登录接回/后台合并后界面停留在合并前的空数据，学生误以为没同步（12-01 检修） */
+  function autoReload(){
+    try{
+      var lt=parseInt(sessionStorage.getItem("yc-sync-reload")||"0",10);
+      if(lt&&Date.now()-lt<30000)return;
+      sessionStorage.setItem("yc-sync-reload",String(Date.now()));
+      location.reload();
+    }catch(e){}
+  }
   function bootPull(){
     if(!myCode())return;
     var tries=0;
@@ -2622,7 +2636,8 @@ document.addEventListener('click', function(e){
           if((cloud.ts||0)>(s.appliedTs||0)){
             /* 修改点：移除「其他设备有新的刷题进度」提示条——数据已在后台自动合并，
                提示条只起提醒刷新作用，却会因多设备互拉/时序问题反复弹出打扰学生，故整体删除 */
-            applyCloud(cloud);
+            var ch=cloud?applyCloud(cloud):false;
+            if(ch)autoReload();
           }
         });
       },tries?3000:2500);
@@ -2647,7 +2662,8 @@ document.addEventListener('click', function(e){
       if(e||!cloud)return;
       var s=getSync();
       if((cloud.ts||0)>(s.appliedTs||0)){
-        applyCloud(cloud);
+        var ch=applyCloud(cloud);
+        if(ch)autoReload();
       }
     });
   }
@@ -4488,7 +4504,7 @@ document.addEventListener('click', function(e){
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-invite.js?v=5" onerror="var s=document.createElement('script');s.src='./assets/yc-invite.js?v=5';document.head.appendChild(s);"></script>
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=6" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=6';document.head.appendChild(s);"></script>
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-guestcap.js?v=2" onerror="var s=document.createElement('script');s.src='./assets/yc-guestcap.js?v=2';document.head.appendChild(s);"></script>
-<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-account.js?v=13" onerror="var s=document.createElement('script');s.src='./assets/yc-account.js?v=13';document.head.appendChild(s);"></script>
+<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-account.js?v=14" onerror="var s=document.createElement('script');s.src='./assets/yc-account.js?v=14';document.head.appendChild(s);"></script>
 <script src="./assets/yc-paper-link.js?v=3" defer></script><!-- 深链：?paper=<id> 直达套卷；?bank=<分片>&from=video 视频配套一键刷题（v3） -->
 <script src="./assets/yc-group-qr.js?v=5" defer></script><!-- 内测群二维码投放：数据源 assets/group_qr_config.json，改配置即全站换码 -->
 <script src="./assets/yc-notice.js?v=3" defer></script><!-- 通用强推通知栏：云端 ycgk-notice-v1 单一数据源，强推一次+两按钮反馈+点击统计，后台看板「通知反馈」卡展示 -->
