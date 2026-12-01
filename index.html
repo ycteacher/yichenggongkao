@@ -4265,11 +4265,26 @@ document.addEventListener('click', function(e){
     if(!id){try{id=localStorage.getItem('ycgk.did')}catch(e){}if(id){var ok=false;try{localStorage.setItem('ycgk.did.v1',id);ok=true}catch(e){}if(ok){try{localStorage.removeItem('ycgk.did')}catch(e){}}}}
     return id||'anon'}
   function shard(){var s=did(),h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h%8}
-  function get(k,cb){var i=0,saw=false;(function next(){if(i>=GETS.length){cb(null,saw);return}
-    fetch(GETS[i++]+k,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
-      if(t&&String(t).trim())saw=true;
-      if(!t||t.charAt(0)!=='{'){next();return}
-      try{cb(JSON.parse(t))}catch(e){next()}}).catch(function(){next()})})()}
+  /* v2 双源并发读取：两个镜像都等齐（8s超时兜底）后取 ts 较新者——
+     修复此前串行「dev 优先、失败才看 online」在 dev 返回旧内容时读到过期池的分叉风险 */
+  function get(k,cb){
+    var saw=false,res=[null,null],pend=2,done=false;
+    function tsOf(o){return o&&typeof o.ts==='number'?o.ts:-1}
+    function fin(){
+      if(done)return;done=true;clearTimeout(to);
+      if(res[0]&&res[1]){cb(tsOf(res[0])>=tsOf(res[1])?res[0]:res[1],true);return}
+      if(res[0]||res[1]){cb(res[0]||res[1],true);return}
+      cb(null,saw);
+    }
+    var to=setTimeout(fin,8000);
+    GETS.forEach(function(u,i){
+      fetch(u+k,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+        if(t&&String(t).trim())saw=true;
+        if(t&&t.charAt(0)==='{'){try{res[i]=JSON.parse(t)}catch(e){}}
+        if(--pend===0)fin();
+      }).catch(function(){if(--pend===0)fin()});
+    });
+  }
   function put(k,v,cb){
     var s=JSON.stringify(v),n=0;
     function dev(){fetch('https://textdb.dev/api/data/'+k,{method:'POST',headers:{'Content-Type':'text/plain'},body:s}).then(function(r){if(r.ok){cb(true)}else{retry()}},retry)}
@@ -4516,7 +4531,7 @@ document.addEventListener('click', function(e){
 
 
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-invite.js?v=5" onerror="var s=document.createElement('script');s.src='./assets/yc-invite.js?v=5';document.head.appendChild(s);"></script>
-<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=6" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=6';document.head.appendChild(s);"></script>
+<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=7" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=7';document.head.appendChild(s);"></script>
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-guestcap.js?v=2" onerror="var s=document.createElement('script');s.src='./assets/yc-guestcap.js?v=2';document.head.appendChild(s);"></script>
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-account.js?v=14" onerror="var s=document.createElement('script');s.src='./assets/yc-account.js?v=14';document.head.appendChild(s);"></script>
 <script src="./assets/yc-paper-link.js?v=3" defer></script><!-- 深链：?paper=<id> 直达套卷；?bank=<分片>&from=video 视频配套一键刷题（v3） -->
@@ -4529,7 +4544,7 @@ document.addEventListener('click', function(e){
 (function(){
   /* 修改点（P0-0c）：精简模式跳过增强脚本，降级预案不加载非核心脚本 */
   try{ if(localStorage.getItem('yc-lite')==='1') return; }catch(e){}
-  var V='27'; /* v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v25：yc-draft.js v3 修草稿纸长按弹剪切粘贴框（整页禁选+touch-callout+contextmenu拦截+手掌防误触）；v26：yc-draft.js v3 真实落地（v161仅升参数漏改文件）+国考喜报弹窗；v27：yc-draft.js v4 手机端彻底停用草稿纸（触屏短边<600px 判手机直接退出，平板/电脑保留） */
+  var V='28'; /* v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v25：yc-draft.js v3 修草稿纸长按弹剪切粘贴框（整页禁选+touch-callout+contextmenu拦截+手掌防误触）；v26：yc-draft.js v3 真实落地（v161仅升参数漏改文件）+国考喜报弹窗；v27：yc-draft.js v4 手机端彻底停用草稿纸（触屏短边<600px 判手机直接退出，平板/电脑保留）；v28：yc-enhance.js v25 报错池双源合并上报（修报错停在49条） */
   function load(src){ var s=document.createElement('script'); s.src=src; s.async=false; document.head.appendChild(s); }
   function loadFallback(name){
     var cos=(window.ycAsset?window.ycAsset('./assets/'+name):'./assets/'+name)+'?v='+V;
