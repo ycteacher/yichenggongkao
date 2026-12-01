@@ -6,7 +6,9 @@
 /* v3: 用户来源归因——解析 ?from= 参数，首触写入 localStorage(yc-user-source)，
    全事件携带来源 key；新增 yc_source_visit(首次进入) 与 yc_source_installed(安装/standalone) 事件；
    来源映射集中在 SOURCE_MAP，新增来源只加映射不改逻辑。 */
-/* v6: 修复上报卡死（2026-11-30）——读取改双源+超时8s+定时/可见性补发，详见 flush 注释。 */
+/* v6: 修复上报卡死（2026-11-30）——读取改双源+超时8s+定时/可见性补发，详见 flush 注释。
+   v7: 修复双镜像分叉丢事件（2026-12-01）——flush 读取改「两个镜像都等齐后合并事件池再写回」，
+       此前 got 取最后到达的镜像（race 决定），读到旧镜像时写回会抹掉另一镜像上的新事件。 */
 (function(){
   if(window.YCTrack) return;
   var QKEY='ycgk.track.q.v1', UIDKEY='ycgk.track.uid.v1';
@@ -110,20 +112,26 @@
     /* 读-合并-写：多设备事件池合并，避免互相覆盖
        v2 fail-closed：读失败/超时/读到异常内容时不再降级覆盖写（防云池被清空），事件留在本地队列下次再发
        v6 修复上报卡死（2026-11-30）：①读取改双源（主源+备源，任一成功即用，此前只读主源，主源抽风时事件永久压本地）；
-          ②超时 2.5s→8s；③新增每 3 分钟定时重发 + 页面回前台/隐藏时补发，积压事件自动清欠 */
+          ②超时 2.5s→8s；③新增每 3 分钟定时重发 + 页面回前台/隐藏时补发，积压事件自动清欠
+       v7 修复双镜像分叉（2026-12-01）：两个镜像都等齐后，事件池取并集（t|e|a 去重）再写回两个镜像；
+          此前 got 取最后到达的镜像，读到旧镜像时写回会抹掉另一镜像上的新事件 */
     var done=false;
     var timer=setTimeout(function(){
       if(done)return;done=true;
       fin(false);
     },8000);
-    var got=null;
-    var pending=POOL_GETS.length;
+    var gotLists=[],pending=POOL_GETS.length;
     function settle(){
       if(done)return;done=true;clearTimeout(timer);
-      if(!got){ fin(false); return; }
-      var evs=got;
-      var seen={};
-      evs.forEach(function(e){if(e)seen[e.t+'|'+e.e+'|'+(e.a||'')]=1});
+      if(!gotLists.length){ fin(false); return; }
+      var seen={},evs=[];
+      gotLists.forEach(function(list){
+        list.forEach(function(e){
+          if(!e)return;
+          var k=e.t+'|'+e.e+'|'+(e.a||'');
+          if(!seen[k]){seen[k]=1;evs.push(e);}
+        });
+      });
       var add=batch.ev.filter(function(e){return !seen[e.t+'|'+e.e+'|'+(e.a||'')]});
       putPool({v:2,ts:Date.now(),ev:evs.concat(add).slice(-POOL_CAP)},function(r){fin(r)});
     }
@@ -131,7 +139,7 @@
       fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
         if(done)return;
         var pool=null;try{pool=JSON.parse(t)}catch(e){}
-        if(pool&&pool.v===2&&Array.isArray(pool.ev)){ got=pool.ev; }
+        if(pool&&pool.v===2&&Array.isArray(pool.ev)){ gotLists.push(pool.ev); }
         if(--pending>0)return;
         settle();
       }).catch(function(){
