@@ -347,6 +347,15 @@ td b{color:var(--txt)}
     <div class="card"><h3>刷题段位 <span class="hint">匿名</span></h3><div class="desc">每满 100 题升一档 · 同学 A/B/C…</div><div id="rank"></div><div class="desc" style="margin:12px 0 4px">目前刷得最多</div><div id="rankTop" style="font-size:18px;font-weight:800;color:var(--amber)">—</div></div>
   </div>
 
+  <div class="sec-h" id="sec-tyen"><span class="bar"></span><h2>体验官活动</h2><span class="note" id="tyenNote">12-02 ~ 12-09 · 云端双池实时</span></div>
+  <div class="fbmini">
+    <div class="fbm"><div class="n" style="color:var(--green)" id="tyenTotal">…</div><div class="t">累计报名</div></div>
+    <div class="fbm"><div class="n" style="color:var(--cyan)" id="tyenToday">…</div><div class="t">今日新增</div></div>
+    <div class="fbm"><div class="n" style="color:var(--amber)" id="tyenImg">…</div><div class="t">截图已传</div></div>
+    <div class="fbm"><div class="n" style="color:var(--pink)" id="tyenLeft">…</div><div class="t">剩余名额</div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>报名明细 <span class="hint">点缩略图看大图 · 60 秒刷新</span></h3><div class="desc">尾号取自报名账号 · 截图按参考格式粗核（红顶「请务必添加老师激活课程」+购买成功/添加老师微信+活码+dzkj.edu.gzfeice.com 地址栏），格式大致相符即可</div><div id="tyenList"></div></div>
+
   <div class="sec-h"><span class="bar"></span><h2>注册与账号</h2><span class="note" id="regNote">手机号注册台账 · 云端实时</span></div>
   <div class="grid g2">
     <div class="card">
@@ -1757,6 +1766,47 @@ function renderErrPrecheck(){
     });
   });
 }
+/* ===== 体验官活动数据汇总 ===== */
+var TYEN_URLS=['https://textdb.online/ycgk-tyen-v1','https://textdb.dev/api/data/ycgk-tyen-v1'];
+var TYEN_START=Date.UTC(2026,11,1,16,0,0),TYEN_END=Date.UTC(2026,11,9,11,0,0);
+function renderTyen(){
+  var host=document.getElementById('tyenList'); if(!host)return;
+  fetchPool(TYEN_URLS,function(d){
+    var p=(d&&d.p)||{};var keys=Object.keys(p);
+    var now=Date.now();
+    var td=new Date(),tk=td.getFullYear()+'-'+('0'+(td.getMonth()+1)).slice(-2)+'-'+('0'+td.getDate()).slice(-2);
+    var todayN=0;
+    keys.forEach(function(k){var r=p[k]||{};var dt=new Date(r.t||0);var dk=dt.getFullYear()+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+dt.getDate()).slice(-2);if(dk===tk)todayN++;});
+    var eT=document.getElementById('tyenTotal'),eD=document.getElementById('tyenToday'),eI=document.getElementById('tyenImg'),eL=document.getElementById('tyenLeft'),eN=document.getElementById('tyenNote');
+    if(eT)eT.textContent=keys.length;
+    if(eD)eD.textContent=todayN;
+    if(eI)eI.textContent=keys.filter(function(k){return (p[k]||{}).img==='y'}).length;
+    if(eL)eL.textContent=Math.max(0,100-keys.length);
+    if(eN)eN.textContent=now<TYEN_START?'未开始':(now>=TYEN_END?'已结束':'进行中 · 云端双池实时');
+    if(!keys.length){host.innerHTML='<div class="hint">暂无报名</div>';return;}
+    var rows=keys.map(function(k){var r=p[k]||{};var dt=new Date(r.t||0);
+      return '<tr data-tyk="'+escE(k)+'"><td style="padding:6px 8px;white-space:nowrap">'+dt.toLocaleString('zh-CN',{hour12:false}).slice(0,16)+'</td><td style="padding:6px 8px">'+escE(r.tail||'—')+'</td><td style="padding:6px 8px"><img class="tyen-thumb" data-k="'+escE(k)+'" alt="截图" style="width:64px;height:40px;object-fit:cover;border-radius:4px;background:#1e293b;cursor:pointer" src=""></td><td style="padding:6px 8px;color:var(--mut);font-size:11px">待核验</td></tr>';
+    }).join('');
+    host.innerHTML='<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="text-align:left;padding:6px 8px">时间</th><th style="text-align:left;padding:6px 8px">尾号</th><th style="text-align:left;padding:6px 8px">截图</th><th style="text-align:left;padding:6px 8px">核验</th></tr></thead><tbody>'+rows+'</tbody></table>';
+    host.querySelectorAll('.tyen-thumb').forEach(function(img){
+      var k=img.getAttribute('data-k');
+      fetch('https://textdb.dev/api/data/ycgk-tyen-img-'+k,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+        var j=null;try{j=JSON.parse(t)}catch(e){}
+        if(j&&j.d){img.src=j.d;}else{img.style.visibility='hidden';}
+      }).catch(function(){img.style.visibility='hidden';});
+      img.addEventListener('click',function(){
+        if(!img.src||img.src.indexOf('data:')<0)return;
+        var ov=document.createElement('div');
+        ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:zoom-out';
+        ov.innerHTML='<img src="'+img.src+'" style="max-width:92%;max-height:92%;border-radius:8px">';
+        ov.addEventListener('click',function(){document.body.removeChild(ov);});
+        document.body.appendChild(ov);
+      });
+    });
+  });
+}
+renderTyen();
+setInterval(renderTyen,60000);
 renderErrPrecheck();
 setInterval(renderErrPrecheck,60000);
 </script>
