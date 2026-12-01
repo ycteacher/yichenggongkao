@@ -108,6 +108,12 @@
     letter-spacing:3px; padding:13px 0; border-radius:999px; box-shadow:0 4px 12px rgba(163,21,28,.35);}
   .reg .btn:disabled{filter:grayscale(.5); }
   .reg .err{color:var(--red); font-size:12.5px; margin-top:8px; min-height:18px; font-weight:700;}
+  .reg .tagrow{display:flex; flex-wrap:wrap; gap:8px; margin:2px 0 12px;}
+  .reg .tag{border:1.5px solid var(--gold); background:#fffdf6; color:#6b4a10; font-size:12.5px; font-weight:700;
+    padding:7px 13px; border-radius:999px; cursor:pointer; line-height:1;}
+  .reg .tag.on{background:var(--red); border-color:var(--red); color:#fff; box-shadow:0 2px 8px rgba(163,21,28,.3);}
+  .reg textarea{width:100%; border:1.5px solid var(--line); border-radius:10px; padding:11px 12px;
+    font-size:13.5px; line-height:1.6; font-family:inherit; resize:vertical; box-sizing:border-box; background:#fffdf6;}
   .reg .login-tip{text-align:center; font-size:13.5px; line-height:1.8; padding:8px 0;}
   .reg .login-tip a{color:var(--red); font-weight:800;}
   .reg .done-box{text-align:center; padding:10px 0;}
@@ -261,6 +267,16 @@
     <h2 style="margin-bottom:12px;">立即报名 · 仅100席</h2>
     <div class="panel" id="regPanel">
       <div id="regState"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 每日体验问卷 -->
+<div class="reg" id="fbSec">
+  <div class="wrap" style="padding:0;">
+    <h2 style="margin-bottom:12px;">每日体验问卷 · 报名后解锁</h2>
+    <div class="panel" id="fbPanel">
+      <div id="fbState"></div>
     </div>
   </div>
 </div>
@@ -431,6 +447,121 @@
 
   function goBuy(){ ty('ty_go_buy'); try{ window.location.href='yiyuan.html'; }catch(e){} }
   $('ctaGo').addEventListener('click', goBuy);
+
+  /* ===== 每日体验问卷 ===== */
+  var FB_KEY='ycgk-tyen-fb-v1';
+  var FB_TAGS=[
+    {g:'技术问题', items:['打不开/加载慢','卡顿/闪退','按钮点不动','页面显示错乱','登录/同步出问题']},
+    {g:'题目问题', items:['题目录入有错','答案或解析有误','题目重复','题目过时/不符考情']},
+    {g:'难易程度', items:['整体偏难','整体偏简单','难度分布不均','想练的模块缺题']},
+    {g:'体验感受', items:['界面不好看','操作不顺手','想要的功能没有','弹窗/打扰太多']},
+    {g:'亮点鼓励', items:['讲解清楚易懂','刷题效率高','资料实用','会推荐给朋友']}
+  ];
+  function fbDayKey(){ var d=new Date(); return ''+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2); }
+  function fbRead(cb){
+    var urls=['https://textdb.online/'+FB_KEY,'https://textdb.dev/api/data/'+FB_KEY]; var i=0;
+    (function next(){
+      if(i>=urls.length){ cb(null); return; }
+      fetch(urls[i]+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+        var d=null; try{ d=JSON.parse(t); }catch(e){}
+        if(t && (!d || d.v!==1 || !d.r)){ cb({bad:true}); return; }
+        cb(d||{v:1,r:{}});
+      }).catch(function(){ i++; next(); });
+    })();
+  }
+  function fbWrite(d, cb){
+    var body=JSON.stringify(d), ok=false, done=0;
+    function fin(){ done++; if(done>=2) cb(ok); }
+    fetch('https://textdb.dev/api/data/'+FB_KEY,{method:'POST',headers:{'Content-Type':'text/plain'},body:body}).then(function(r){ if(r.ok) ok=true; fin(); }, fin);
+    fetch('https://textdb.online/update/?key='+encodeURIComponent(FB_KEY)+'&value='+encodeURIComponent(body)).then(fin, fin);
+  }
+  function renderFb(){
+    var box=$('fbState'), a=acc(), now=Date.now();
+    if(now>=END){ box.innerHTML='<div class="done-box"><div class="big">问卷已截止</div><p>感谢你的每一条反馈，抽奖与加赠发放见本页公示。</p></div>'; return; }
+    if(!a || !a.md5 || (function(){try{return localStorage.getItem(OK_KEY)!=='1'}catch(e){return true}})()){
+      box.innerHTML='<div class="done-box"><div class="big">🔒 报名后解锁</div><p>问卷只对已报名的体验官开放：先完成报名占位，每天回到本页填一份。</p></div>';
+      return;
+    }
+    var an=anchor16(), dk=fbDayKey(), myKey=an+':'+dk;
+    box.innerHTML=
+      '<p style="font-size:13px;color:#6b4a10;margin:0 0 10px;">每天一份，<b>填得越完整，抽奖权重越高，抽中大奖概率越大</b>。本活动全程由系统自动执行，人工不干预——写清楚，我们才改得准。</p>'+
+      FB_TAGS.map(function(g){
+        return '<label>'+g.g+'（点选，可多选）</label><div class="tagrow">'+g.items.map(function(it){
+          return '<button type="button" class="tag" data-v="'+g.g+'|'+it+'">'+it+'</button>';
+        }).join('')+'</div>';
+      }).join('')+
+      '<label>详细描述（不限字数，写得越清楚，识别得越准）</label>'+
+      '<textarea id="fbTxt" rows="4" placeholder="比如：第几题哪里不对、哪个页面卡、你希望加什么功能……直接写就行"></textarea>'+
+      '<label>问题截图（选传，报错时顺手截一张，方便我们核实）</label>'+
+      '<div class="filebox" id="fbFileBox">点这里选择截图<br><small>问题页面/报错提示的截图，仅用于核实问题</small></div>'+
+      '<input type="file" id="fbFile" accept="image/*" style="display:none;">'+
+      '<div class="err" id="fbErr"></div>'+
+      '<button class="btn" id="fbGo">提交今日问卷</button>';
+    var picked={}, fbImg=null, fbDataUrl=null;
+    box.querySelectorAll('.tag').forEach(function(b){
+      b.addEventListener('click', function(){
+        var v=b.getAttribute('data-v');
+        if(picked[v]){ delete picked[v]; b.classList.remove('on'); }
+        else { picked[v]=1; b.classList.add('on'); }
+      });
+    });
+    $('fbFileBox').addEventListener('click', function(){ $('fbFile').click(); });
+    $('fbFile').addEventListener('change', function(){
+      var f=this.files&&this.files[0]; if(!f) return;
+      if(!/image\//.test(f.type)){ $('fbErr').textContent='请选择图片文件'; return; }
+      $('fbErr').textContent='';
+      var img=new Image(), fr=new FileReader();
+      fr.onload=function(){ img.onload=function(){
+        try{
+          var cv=document.createElement('canvas'), max=520, sc=Math.min(1,max/Math.max(img.width,img.height));
+          cv.width=Math.round(img.width*sc); cv.height=Math.round(img.height*sc);
+          cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+          fbDataUrl=cv.toDataURL('image/jpeg',0.55);
+          $('fbFileBox').innerHTML='<img src="'+fbDataUrl+'" alt="问题截图预览"><small style="color:#1a7f5a;font-weight:700;">✓ 已选截图，点可更换</small>';
+        }catch(e){ $('fbErr').textContent='图片处理失败，换一张试试'; }
+      }; img.src=fr.result; };
+      fr.readAsDataURL(f);
+    });
+    /* 回显今日已提交 */
+    fbRead(function(cur){
+      if(cur && !cur.bad && cur.r && cur.r[myKey]){
+        var mine=cur.r[myKey];
+        (mine.tags||[]).forEach(function(v){
+          box.querySelectorAll('.tag').forEach(function(b){ if(b.getAttribute('data-v')===v){ picked[v]=1; b.classList.add('on'); } });
+        });
+        if(mine.txt) $('fbTxt').value=mine.txt;
+        $('fbGo').textContent='更新今日问卷（今天已提交过）';
+      }
+    });
+    $('fbGo').addEventListener('click', function(){
+      var err=$('fbErr');
+      var tags=Object.keys(picked);
+      var txt=($('fbTxt').value||'').trim();
+      if(!tags.length && !txt && !fbDataUrl){ err.textContent='至少点一个标签、写一句话或传一张截图'; return; }
+      err.textContent='';
+      var btn=$('fbGo'); btn.disabled=true; btn.textContent='提交中…';
+      function done(){
+        fbRead(function(cur){
+          if(cur && cur.bad){ btn.disabled=false; btn.textContent='提交今日问卷'; err.textContent='提交通道暂时异常，请稍后再试'; ty('ty_fb_err','pool'); return; }
+          var d=(cur&&cur.v===1&&cur.r)?cur:{v:1,r:{}};
+          d.r[myKey]={t:Date.now(), tags:tags, txt:txt, img:fbDataUrl?'y':''};
+          fbWrite(d, function(ok){
+            if(!ok){ btn.disabled=false; btn.textContent='提交今日问卷'; err.textContent='网络不稳，请稍后再试'; ty('ty_fb_err','write'); return; }
+            ty('ty_fb_ok');
+            btn.disabled=false; btn.textContent='更新今日问卷（今天已提交过）';
+            toast('✅ 今日问卷已提交，权重+1！');
+          });
+        });
+      }
+      if(fbDataUrl){
+        imgPut('ycgk-tyen-fbimg-'+an+'-'+dk, fbDataUrl, function(e1){
+          if(e1){ btn.disabled=false; btn.textContent='提交今日问卷'; err.textContent='截图没传上去，请再试一次'; ty('ty_fb_err','img'); return; }
+          done();
+        });
+      } else done();
+    });
+  }
+  renderFb();
 
   ty('ty_page_view');
   render();
