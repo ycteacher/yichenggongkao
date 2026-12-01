@@ -323,6 +323,7 @@
   var END   = Date.UTC(2026,11,9,11,0,0);  /* 2026-12-09 19:00 北京时间 */
   var POOL_KEY = 'ycgk-tyen-v1';
   var OK_KEY = 'ycgk-tyen-ok-v1';
+  var PAY_KEY = 'ycgk-tyen-pay-v1';
 
   function acc(){
     try { return JSON.parse(localStorage.getItem('yicheng-gk-account-v1')||'null'); } catch(e){ return null; }
@@ -384,7 +385,8 @@
     if(done){
       var doneTail='';
       try{ var _a=acc(); doneTail=(_a&&(_a.tail||_a.tail4||_a.phoneTail))||''; }catch(e){}
-      st.innerHTML='<div class="done-box"><span class="badge">✓ 已提交</span><div class="big">报名成功，占位完成！</div>'+(doneTail?'<p style="font-size:13px;">当前登记账号尾号：<b>'+String(doneTail).replace(/[<>&"]/g,'')+'</b>。如果这不是你的常用号码，点下方重新填写。</p>':'')+'<p>接下来：听完3天课 → 给老师交反馈（7天内任一天）→ 每天真用App → 每天交体验报告。<br>第8天按权重抽奖，越认真概率越高。</p><p style="margin-top:10px;"><a href="javascript:void(0)" id="tyRedo" style="color:#888;font-size:13px;text-decoration:underline;">尾号不对 / 传错图？点这里重新填写</a></p></div>';
+      var donePay=''; try{ donePay=(localStorage.getItem(PAY_KEY)||'').replace(/\D/g,''); }catch(e){}
+      st.innerHTML='<div class="done-box"><span class="badge">✓ 已提交</span><div class="big">报名成功，占位完成！</div>'+(donePay?'<p style="font-size:13px;">登记的付款手机号尾号：<b>'+donePay.slice(-4)+'</b>（第8天抽奖按此号码联系发奖）</p>':'')+(doneTail?'<p style="font-size:13px;">当前登录账号尾号：<b>'+String(doneTail).replace(/[<>&"]/g,'')+'</b>。如果这不是你的常用号码，点下方重新填写。</p>':'')+'<p>接下来：听完3天课 → 给老师交反馈（7天内任一天）→ 每天真用App → 每天交体验报告。<br>第8天按权重抽奖，越认真概率越高。</p><p style="margin-top:10px;"><a href="javascript:void(0)" id="tyRedo" style="color:#888;font-size:13px;text-decoration:underline;">号码不对 / 传错图？点这里重新填写</a></p></div>';
       var redo=$('tyRedo');
       if(redo) redo.addEventListener('click', function(){
         try{ localStorage.removeItem(OK_KEY); }catch(e){}
@@ -396,7 +398,10 @@
     st.innerHTML=
       '<label>第一步 · 确认购买</label>'+
       '<label class="chk" style="font-weight:400;"><input type="checkbox" id="tyChk"><span>我已花1元购买「3天亿成老师体验课」（<a href="yiyuan.html" style="color:var(--red);font-weight:800;">没拍？去1元专区拍课 ›</a>）。虚假填报直接取消资格。</span></label>'+
-      '<label>第二步 · 上传付款订单截图（必传）</label>'+
+      '<label>第二步 · 填写付款手机号（必填）</label>'+
+      '<input type="tel" id="tyPay" maxlength="11" inputmode="numeric" placeholder="请输入拍课付款订单的手机号" style="width:100%;padding:11px 12px;border:1px solid #e2e8f0;border-radius:8px;font-size:15px;box-sizing:border-box">'+
+      '<div style="font-size:12px;color:#64748b;margin:-4px 0 12px;">第8天抽奖按这个号码联系发奖，务必与付款订单一致、真实有效</div>'+
+      '<label>第三步 · 上传付款订单截图（必传）</label>'+
       '<div class="filebox" id="tyFileBox">点这里选择截图<br><small>拍课付款成功的订单页截图，仅用于报名核验</small></div>'+
       '<input type="file" id="tyFile" accept="image/*" style="display:none;">'+
       '<div class="err" id="tyErr"></div>'+
@@ -422,6 +427,8 @@
     $('tyGo').addEventListener('click', function(){
       var err=$('tyErr');
       if(!$('tyChk').checked){ err.textContent='请先勾选「我已购买1元课」——不购买无法报名'; return; }
+      var pay=($('tyPay').value||'').replace(/\D/g,'');
+      if(!/^1\d{10}$/.test(pay)){ err.textContent='请填写真实的11位付款手机号——抽奖按这个号码联系发奖'; return; }
       if(!dataUrl){ err.textContent='请上传付款订单截图（必传）'; return; }
       err.textContent='';
       var btn=$('tyGo'); btn.disabled=true; btn.textContent='提交中…';
@@ -432,10 +439,10 @@
           if(cur && cur.bad){ btn.disabled=false; btn.textContent='提交报名 · 占位'; err.textContent='提交通道暂时异常，请稍后再试'; ty('ty_reg_err','pool'); return; }
           var d=(cur&&cur.v===1&&cur.p)?cur:{v:1,p:{}};
           if(d.p[an]){ /* 已在池中（可能换设备），直接算成功 */ }
-          else d.p[an]={t:Date.now(), tail:(a.tail||''), img:'y'};
+          else d.p[an]={t:Date.now(), tail:(a.tail||''), pay:pay, img:'y'};
           poolWrite(d, function(ok){
             if(!ok){ btn.disabled=false; btn.textContent='提交报名 · 占位'; err.textContent='网络不稳，请稍后再试'; ty('ty_reg_err','write'); return; }
-            try{ localStorage.setItem(OK_KEY,'1'); }catch(e){}
+            try{ localStorage.setItem(OK_KEY,'1'); localStorage.setItem(PAY_KEY,pay); }catch(e){}
             ty('ty_reg_ok');
             render();
             toast('✅ 报名成功，占位完成！');
