@@ -1984,7 +1984,7 @@ document.addEventListener('click', function(e){
     var shell = document.querySelector(".page-shell");
     if (!shell || document.getElementById("yc-tyen-card")) return;
     if (shell.textContent.indexOf("专项刷题") === -1) return;
-    var START = Date.UTC(2026,11,2,4,0,0), END = Date.UTC(2026,11,9,11,0,0);
+    var START = Date.UTC(2026,11,1,16,0,0), END = Date.UTC(2026,11,9,11,0,0);
     var now = Date.now();
     if (now < START || now >= END) return;
     var c = document.createElement("div");
@@ -4901,7 +4901,7 @@ document.addEventListener('click', function(e){
 <script>
 (function(){
   var KEY_OFF='ycgk.tyen.dismiss', KEY_SESS='ycgk.tyen.shown', KEY_LAST='ycgk.tyen.lastpop';
-  var START=Date.UTC(2026,11,2,4,0,0), END=Date.UTC(2026,11,9,11,0,0);
+  var START=Date.UTC(2026,11,1,16,0,0), END=Date.UTC(2026,11,9,11,0,0);
   var mask=document.getElementById('tyenMask');
   function track(ev){ try{ if(window.YCTrack) YCTrack.track(ev); }catch(e){} }
   function closePerm(){ mask.classList.add('ty-hidden'); try{ localStorage.setItem(KEY_OFF,'1'); }catch(e){} }
