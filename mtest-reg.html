@@ -656,6 +656,20 @@ body.yc-ui { padding-top: 60px !important; }
     if('serviceWorker' in navigator){
       window.addEventListener('load',function(){
         navigator.serviceWorker.register('./sw.js').catch(function(){});
+        /* v181 无感自动升级：新版本接管页面时自动刷新一次（前台时延后到切后台，不打断操作） */
+        navigator.serviceWorker.addEventListener('controllerchange',function(){
+          var key='ycSwRl';
+          try{
+            var last=Number(sessionStorage.getItem(key)||0);
+            if(last && Date.now()-last<10000) return; /* 10秒防循环 */
+            sessionStorage.setItem(key,String(Date.now()));
+          }catch(e){}
+          var go=function(){ try{ location.reload(); }catch(e){} };
+          if(document.hidden){ go(); return; }
+          document.addEventListener('visibilitychange',function(){
+            if(document.hidden) go();
+          });
+        });
       });
     }
     </script>
