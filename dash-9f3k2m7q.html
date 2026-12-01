@@ -355,6 +355,13 @@ td b{color:var(--txt)}
     <div class="fbm"><div class="n" style="color:var(--pink)" id="tyenLeft">…</div><div class="t">剩余名额</div></div>
   </div>
   <div class="card" style="margin-top:14px"><h3>报名明细 <span class="hint">点缩略图看大图 · 60 秒刷新</span></h3><div class="desc">尾号取自报名账号 · 截图按参考格式粗核（红顶「请务必添加老师激活课程」+购买成功/添加老师微信+活码+dzkj.edu.gzfeice.com 地址栏），格式大致相符即可</div><div id="tyenList"></div></div>
+  <div class="card" style="margin-top:14px"><h3>每日问卷汇总 <span class="hint">报名后每天一份 · 60 秒刷新</span></h3><div class="desc">标签快选（技术/题目/难易/体验/亮点）+ 自由描述 + 问题截图；修复原则：能自动修的马上修，需拍板的攒起提示</div>
+    <div class="fbmini">
+      <div class="fbm"><div class="n" style="color:var(--green)" id="tyenFbToday">…</div><div class="t">今日问卷</div></div>
+      <div class="fbm"><div class="n" style="color:var(--cyan)" id="tyenFbTotal">…</div><div class="t">累计问卷</div></div>
+    </div>
+    <div id="tyenFbList"></div>
+  </div>
 
   <div class="sec-h"><span class="bar"></span><h2>注册与账号</h2><span class="note" id="regNote">手机号注册台账 · 云端实时</span></div>
   <div class="grid g2">
@@ -1807,6 +1814,29 @@ function renderTyen(){
 }
 renderTyen();
 setInterval(renderTyen,60000);
+/* ===== 体验官每日问卷汇总 ===== */
+var TYENFB_URLS=['https://textdb.online/ycgk-tyen-fb-v1','https://textdb.dev/api/data/ycgk-tyen-fb-v1'];
+function renderTyenFb(){
+  var host=document.getElementById('tyenFbList'); if(!host)return;
+  fetchPool(TYENFB_URLS,function(d){
+    var r=(d&&d.r)||{};var keys=Object.keys(r);
+    var td=new Date(),tk=td.getFullYear()+'-'+('0'+(td.getMonth()+1)).slice(-2)+'-'+('0'+td.getDate()).slice(-2);
+    var todayN=0;
+    keys.forEach(function(k){var e=r[k]||{};var dt=new Date(e.t||0);var dk=dt.getFullYear()+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+dt.getDate()).slice(-2);if(dk===tk)todayN++;});
+    var eD=document.getElementById('tyenFbToday'),eT2=document.getElementById('tyenFbTotal');
+    if(eD)eD.textContent=todayN;
+    if(eT2)eT2.textContent=keys.length;
+    if(!keys.length){host.innerHTML='<div class="hint">暂无问卷</div>';return;}
+    var rows=keys.slice().sort(function(a,b){return ((r[b]||{}).t||0)-((r[a]||{}).t||0)}).slice(0,30).map(function(k){
+      var e=r[k]||{};var dt=new Date(e.t||0);
+      var tags=(e.tags||[]).map(function(t){return '<span style="display:inline-block;background:#1e293b;color:#e2e8f0;font-size:10px;padding:1px 7px;border-radius:5px;margin:1px 3px 1px 0">'+escE(t)+'</span>'}).join('');
+      return '<tr data-fbk="'+escE(k)+'"><td style="padding:6px 8px;white-space:nowrap">'+dt.toLocaleString('zh-CN',{hour12:false}).slice(0,16)+'</td><td style="padding:6px 8px;white-space:nowrap">'+escE(k.split(':')[0].slice(-6))+'</td><td style="padding:6px 8px">'+tags+'</td><td style="padding:6px 8px;font-size:12px;max-width:260px">'+escE((e.txt||'').slice(0,120))+(e.img?' <span style="color:var(--amber);font-size:10px">📎有截图</span>':'')+'</td></tr>';
+    }).join('');
+    host.innerHTML='<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="text-align:left;padding:6px 8px">时间</th><th style="text-align:left;padding:6px 8px">账号</th><th style="text-align:left;padding:6px 8px">标签</th><th style="text-align:left;padding:6px 8px">描述</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  });
+}
+renderTyenFb();
+setInterval(renderTyenFb,60000);
 renderErrPrecheck();
 setInterval(renderErrPrecheck,60000);
 </script>
