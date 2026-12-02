@@ -430,6 +430,7 @@
         ty('ty_reg_redo');
         render();
       });
+      verifyReg();
       return;
     }
     st.innerHTML=
@@ -491,6 +492,44 @@
     });
   }
 
+  /* v195 报名核验（2026-12-02）：通道故障期间部分提交显示成功但未落池（埋点ty_reg_ok 4账号 vs 池2条）。
+     已报名学生打开页面时，拿自己的锚点对云端报名池核验：
+     ①池中有自己 → 正常不动；②池中无但有单键备份 → 自动恢复入池；
+     ③都没有 → 顶部提示重新提交（不影响已拍课程）。池子读不到时不打扰。 */
+  function verifyReg(){
+    var an=anchor16();
+    if(!an || an==='undefined' || an.indexOf('anon')===0) return;
+    poolRead(function(cur){
+      if(!cur || cur.bad) return;
+      if(cur.p && cur.p[an]) return;
+      fxT('https://textdb.dev/api/data/ycgk-tyen-p-'+an+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+        var b=null; try{ b=JSON.parse(t); }catch(e){}
+        if(b && b.v===1 && b.e){
+          poolRead(function(cur2){
+            if(cur2 && cur2.bad) return; /* 读不到不写，避免覆盖整池 */
+            var d=(cur2&&cur2.v===1&&cur2.p)?cur2:{v:1,p:{}};
+            if(d.p[an]) return;
+            d.p[an]=b.e;
+            poolWrite(d, function(ok){ if(ok){ ty('ty_reg_restore'); toast('✅ 报名记录已核验恢复'); } });
+          });
+        } else showVerifyBar();
+      }).catch(function(){ showVerifyBar(); });
+    });
+  }
+  function showVerifyBar(){
+    var st=$('regState');
+    if(!st || $('tyVerifyBar')) return;
+    var bar=document.createElement('div');
+    bar.id='tyVerifyBar';
+    bar.style.cssText='margin:0 0 12px;padding:10px 12px;background:#fff7ed;border:1px solid #fdba74;border-radius:8px;font-size:13px;color:#9a3412;line-height:1.6;';
+    bar.innerHTML='⚠️ 核验发现：你之前点的报名因为系统故障没有存上（当时显示「报名成功」但后台没有记录）。<a href="javascript:void(0)" id="tyVerifyRedo" style="color:#c2410c;font-weight:700;text-decoration:underline;">点这里重新提交一次</a>——已拍的课不受影响，重新提交只要一分钟。';
+    st.insertBefore(bar, st.firstChild);
+    $('tyVerifyRedo').addEventListener('click', function(){
+      try{ localStorage.removeItem(OK_KEY); }catch(e){}
+      ty('ty_reg_redo','verify');
+      render();
+    });
+  }
   function goBuy(){ ty('ty_go_buy'); try{ window.location.href='yiyuan.html'; }catch(e){} }
   $('ctaGo').addEventListener('click', goBuy);
 
