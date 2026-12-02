@@ -101,7 +101,7 @@
       /* 版本统一来源：assets/qbank-index.json 的 v 字段；禁止在页面多处手写版本号 */
       try{
         var K="yc-page-ver";
-        var FALLBACK="tt103"; /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt98→tt99 对齐当前线上版本，避免新用户首屏后触发多余 replace 刷新） */
+        var FALLBACK="tt106"; /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt98→tt99 对齐当前线上版本，避免新用户首屏后触发多余 replace 刷新） */
         function fixIcons(v){
           try{
             var i1=document.querySelector('link[rel="icon"]'),i2=document.querySelector('link[rel="apple-touch-icon"]'),og=document.querySelector('meta[property="og:image"]');
@@ -2650,6 +2650,8 @@ document.addEventListener('click', function(e){
      登录接回/后台合并后界面停留在合并前的空数据，学生误以为没同步（12-01 检修） */
   function autoReload(){
     try{
+      /* 答题中禁止自动刷新：同步合并照常进行（数据不丢），但不当场打断答题；退出答题后下次同步/进入自然生效 */
+      if(document.querySelector('[data-testid="quiz-exit"],[data-testid="option-0"],[id^="ycOb"]'))return;
       var lt=parseInt(sessionStorage.getItem("yc-sync-reload")||"0",10);
       if(lt&&Date.now()-lt<30000)return;
       sessionStorage.setItem("yc-sync-reload",String(Date.now()));
@@ -3431,7 +3433,9 @@ document.addEventListener('click', function(e){
   var ov=null, ovTimer=null;
   function openCard(id, html, opts){
     opts=opts||{};
-    closeCard(true);
+    /* keepHistory=true：弹层切换时用 replaceState 清标记，不能 history.back()——
+       back 是异步的，会晚于新弹层的 pushState 生效，把新卡片顶掉（学生反馈：模考点省考卷直接跳回主页） */
+    closeCard(true,true);
     ov=document.createElement('div'); ov.id=id; ov.className='yc-ob-mask';
     ov.innerHTML='<div class="yc-ob-card'+(opts.wide?' wide':'')+'">'+html+'</div>';
     document.body.appendChild(ov);

@@ -186,7 +186,7 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
     };
     var u = "./assets/qbank-index.json?t=" + Math.floor(Date.now() / 600000);
     fetch(u).then(function(r){ return r.json(); }).then(function(idx){
-      var v = (idx && idx.v) || "tt105";
+      var v = (idx && idx.v) || "tt106";
       var s = document.createElement("script");
       s.src = "./assets/qk-yuce-01.js?v=" + v;
       s.onload = finish; s.onerror = fallback;
@@ -758,6 +758,8 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
      登录接回/后台合并后界面停留在合并前的空数据，学生误以为没同步（12-01 检修） */
   function autoReload(){
     try{
+      /* 答题中禁止自动刷新：同步合并照常进行，不当场打断答题 */
+      if(document.querySelector('[data-testid="quiz-exit"],[data-testid="option-0"],.yc-quiz-wrap,[id^="ycObQuiz"]'))return;
       var lt=parseInt(sessionStorage.getItem("yc-sync-reload")||"0",10);
       if(lt&&Date.now()-lt<30000)return;
       sessionStorage.setItem("yc-sync-reload",String(Date.now()));
