@@ -379,8 +379,8 @@
       if(i>=urls.length){ cb(bad>=urls.length?{bad:true}:null); return; }
       fxT(urls[i]+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
         var d=null; try{ d=JSON.parse(t); }catch(e){}
-        if(t && (!d || d.v!==1 || !d.p)){ bad++; i++; next(); return; }
-        cb(d||{v:1,p:{}});
+        if(!t || !d || d.v!==1 || !d.p){ bad++; i++; next(); return; }
+        cb(d);
       }).catch(function(){ i++; next(); });
     })();
   }
@@ -510,8 +510,8 @@
       if(i>=urls.length){ cb(bad>=urls.length?{bad:true}:null); return; }
       fxT(urls[i]+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
         var d=null; try{ d=JSON.parse(t); }catch(e){}
-        if(t && (!d || d.v!==1 || !d.r)){ bad++; i++; next(); return; }
-        cb(d||{v:1,r:{}});
+        if(!t || !d || d.v!==1 || !d.r){ bad++; i++; next(); return; }
+        cb(d);
       }).catch(function(){ i++; next(); });
     })();
   }
