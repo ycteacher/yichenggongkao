@@ -1306,6 +1306,23 @@
   </div>
 </section>
 
+<!-- 打不开报名页？微信识别二维码报名（2026-12-02） -->
+<section class="qr-fallback" style="background:#faf6f0;padding:28px 18px 32px;text-align:center;border-top:1px solid #e8e0d4">
+  <div style="max-width:420px;margin:0 auto">
+    <div style="display:inline-block;font-size:11px;letter-spacing:.2em;background:#26221f;color:#f5d78e;border-radius:999px;padding:4px 14px;font-weight:700">报名页打不开？看这里</div>
+    <h3 style="margin-top:12px;font-size:19px;color:#26221f;letter-spacing:.5px">截图这个码 · 微信识别 · 直接报名</h3>
+    <div style="margin:16px auto 0;background:#fff;border:1.5px solid #e8e0d4;border-radius:16px;padding:14px;display:inline-block;box-shadow:0 4px 16px rgba(38,34,31,.08)">
+      <div id="yc-sign-qr-box" style="width:200px;height:200px;display:flex;align-items:center;justify-content:center;color:#8a8378;font-size:12px">二维码生成中…</div>
+    </div>
+    <ol style="margin:14px auto 0;max-width:340px;text-align:left;color:#5c554e;font-size:13.5px;line-height:2;padding-left:1.2em">
+      <li><b>截图</b>或长按保存上面这个二维码</li>
+      <li>打开微信「扫一扫」→ 右上角「<b>相册</b>」→ 选这张图</li>
+      <li>识别后就是报名页，<b>1元</b>报名 3 天技巧课</li>
+    </ol>
+    <p style="margin-top:14px;font-size:13px;color:#26221f;background:#fff;border:1.5px solid #e8e0d4;border-radius:12px;padding:10px 12px;line-height:1.9;text-align:left">报名成功后<b>一定要做笔记</b>，回到<a href="tiyan.html" style="color:#b8863b;font-weight:800">「活动专区」</a>按提示反馈，参与体验官活动～</p>
+  </div>
+</section>
+
 <div class="sticky-cta">
   <div class="p"><b>¥1</b><small>内测期 · 原价¥299</small></div>
   <a class="btn" href="https://dzkj.edu.gzfeice.com/marketing-h5/ling-shi/product/854599835582464002?siteId=856366744200019970">立即报名</a>
@@ -1582,6 +1599,39 @@
     });
   });
   try { if (window.YCTrack) YCTrack.track('yy_wx_tip_show'); } catch(e) {}
+})();
+</script>
+<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-qrcode.min.js" onerror="var s=document.createElement('script');s.src='./assets/yc-qrcode.min.js';document.head.appendChild(s);"></script>
+<script>
+/* 报名页底部二维码：本地生成（qrcode-generator），不依赖外部二维码接口。
+   用途：第三方收款页在部分手机上白屏时，学员截图本码 → 微信「扫一扫」相册识别 → 进入报名。 */
+(function(){
+  var SIGN_URL = 'https://dzkj.edu.gzfeice.com/marketing-h5/ling-shi/product/854599835582464002?siteId=856366744200019970';
+  try {
+    var first = document.querySelector('a[href*="dzkj.edu.gzfeice.com"]');
+    if (first && first.href) SIGN_URL = first.href;
+  } catch(e) {}
+  var tries = 0;
+  function render(){
+    var box = document.getElementById('yc-sign-qr-box');
+    if (!box) return;
+    try {
+      var qr = qrcode(0, 'M');
+      qr.addData(SIGN_URL);
+      qr.make();
+      box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2 });
+      var svg = box.querySelector('svg');
+      if (svg) { svg.style.width = '200px'; svg.style.height = '200px'; svg.style.display = 'block'; }
+      try { if (window.YCTrack) YCTrack.track('yy_qr_view'); } catch(e) {}
+    } catch(e) { retry(); }
+  }
+  function retry(){
+    if (++tries > 20) return;
+    setTimeout(function(){
+      if (typeof qrcode === 'function') render(); else retry();
+    }, 300);
+  }
+  if (typeof qrcode === 'function') render(); else retry();
 })();
 </script>
 </body>
