@@ -196,7 +196,23 @@
     <script>window.injectInfo = { env: "PROD" };</script><script id="app-manifest" type="application/json">
 {"navigationBar":{"visible":false,"title":"亿成公考刷题应用","backgroundColor":"#F7F4EF","foregroundColor":"#202020"},"localStorage":true}
     </script>
-    <base href="https://ycteacher.github.io/yichenggongkao/">
+    <script>
+    /* 动态 base（P0 提速）：从 COS 入口/本地开发/离线文件打开时，以当前目录为基——
+       全站资源与页面跳转自洽走快通道，不再被固定 base 拽回 github.io 慢通道；
+       从 github.io 正式入口打开时行为与原静态 base 完全一致，零变化。 */
+    (function(){
+      var CANON='https://ycteacher.github.io/yichenggongkao/';
+      var h=CANON;
+      try{
+        var hn=location.hostname;
+        if(hn==='yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com'||hn==='localhost'||hn==='127.0.0.1'||location.protocol==='file:'){
+          h=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');
+        }
+      }catch(e){}
+      var b=document.createElement('base');b.href=h;
+      document.head.insertBefore(b,document.head.firstChild);
+    })();
+    </script>
     <link rel="preload" as="font" type="font/woff2" href="./assets/material-icons.woff2?v=1" crossorigin="anonymous">
 <link rel="icon" type="image/png" href="./assets/ycicon-512-a.png?v=4">
     <link rel="apple-touch-icon" href="./assets/ycicon-512-a.png?v=4">
