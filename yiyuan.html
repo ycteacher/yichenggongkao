@@ -1515,5 +1515,74 @@
   }
 })();
 </script>
+<script>
+/* 微信引导条 v1：非微信环境显示「复制链接去微信打开」。
+   背景：第三方收款页在部分手机浏览器上白屏（其内容脚本从另一 CDN 域名加载，部分网络拉不到），
+   且付款仅支持微信支付——微信内打开可同时避免白屏与付不了款。微信内不显示，不挡正常用户。 */
+(function(){
+  var ua = '';
+  try { ua = navigator.userAgent || ''; } catch(e) {}
+  if (/MicroMessenger/i.test(ua)) return;   /* 微信/企业微信内不显示 */
+  if (/baiduboxapp/i.test(ua)) return;      /* 百度端有自家跳转逻辑，不叠加提示 */
+
+  var SIGN_URL = 'https://dzkj.edu.gzfeice.com/marketing-h5/ling-shi/product/854599835582464002?siteId=856366744200019970';
+  try {
+    var first = document.querySelector('a[href*="dzkj.edu.gzfeice.com"]');
+    if (first && first.href) SIGN_URL = first.href;
+  } catch(e) {}
+
+  function copyText(t, cb){
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(function(){ cb(true); }, function(){ cb(fallback()); });
+        return;
+      }
+    } catch(e) {}
+    cb(fallback());
+    function fallback(){
+      var ok = false;
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = t; ta.style.cssText = 'position:fixed;opacity:0;left:-999px';
+        document.body.appendChild(ta); ta.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch(e) { ok = false; }
+      return ok;
+    }
+  }
+
+  var bar = document.createElement('div');
+  bar.id = 'yc-wx-tip';
+  bar.setAttribute('role', 'region');
+  bar.setAttribute('aria-label', '微信打开引导');
+  bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:2147483000;display:flex;align-items:center;gap:10px;padding:9px 12px 9px 14px;background:rgba(38,34,31,.97);color:#f5efe4;font-size:13px;line-height:1.45;box-shadow:0 2px 12px rgba(0,0,0,.22);font-family:inherit';
+  bar.innerHTML =
+    '<span style="flex:1;min-width:0">报名请在<b style="color:#f5d78e">微信</b>中打开：点右侧按钮复制链接，去微信粘贴打开（遇到白屏也这样救）</span>' +
+    '<button id="yc-wx-copy" type="button" style="flex:none;border:0;border-radius:999px;background:linear-gradient(135deg,#f5d78e,#e8b44a);color:#7a1a12;font-size:12.5px;font-weight:800;padding:8px 14px;cursor:pointer;font-family:inherit">复制链接去微信</button>' +
+    '<button id="yc-wx-x" type="button" aria-label="关闭" style="flex:none;width:26px;height:26px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#f5efe4;font-size:13px;cursor:pointer;font-family:inherit">✕</button>';
+  document.body.appendChild(bar);
+  try { document.body.style.paddingTop = '46px'; } catch(e) {}
+
+  function dismiss(){
+    try { document.body.style.paddingTop = ''; } catch(e) {}
+    if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+  }
+  bar.querySelector('#yc-wx-x').addEventListener('click', dismiss);
+
+  var btn = bar.querySelector('#yc-wx-copy');
+  btn.addEventListener('click', function(){
+    copyText(SIGN_URL, function(ok){
+      btn.textContent = ok ? '已复制 · 打开微信粘贴' : '复制失败 · 手动选链接复制';
+      try { if (window.YCTrack) YCTrack.track('yy_wx_copy'); } catch(e) {}
+      if (ok) {
+        setTimeout(function(){ try { window.location.href = 'weixin://'; } catch(e) {} }, 600);
+      }
+      setTimeout(function(){ btn.textContent = '复制链接去微信'; }, 4000);
+    });
+  });
+  try { if (window.YCTrack) YCTrack.track('yy_wx_tip_show'); } catch(e) {}
+})();
+</script>
 </body>
 </html>
