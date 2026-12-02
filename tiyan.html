@@ -457,6 +457,8 @@
           poolWrite(d, function(ok){
             if(!ok){ btn.disabled=false; btn.textContent='提交报名 · 占位'; err.textContent='网络不稳，请稍后再试'; ty('ty_reg_err','write'); return; }
             try{ localStorage.setItem(OK_KEY,'1'); localStorage.setItem(PAY_KEY,pay); }catch(e){}
+            /* v193 防覆盖备份：报名记录另存单键（ycgk-tyen-p-<锚点>），即使报名池被并发提交覆盖也可找回 */
+            try{ fxT('https://textdb.dev/api/data/ycgk-tyen-p-'+an,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({v:1,e:d.p[an]})},15000); }catch(eB){}
             ty('ty_reg_ok');
             render();
             toast('✅ 报名成功，占位完成！');
