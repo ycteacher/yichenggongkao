@@ -13,7 +13,8 @@
   if(window.YCTrack) return;
   var QKEY='ycgk.track.q.v1', UIDKEY='ycgk.track.uid.v1';
   var PUTS=[
-    function(k,v,cb){fetch('https://textdb.online/update/?key='+encodeURIComponent(k)+'&value='+encodeURIComponent(v)).then(function(){cb(true)},function(){cb(false)})},
+    /* v8: online 源改表单 POST——池超 ~19KB 后 GET 拼 URL 超平台上限被重置（探针实测），事件池 11-30 起全量压单（v174 预警链路同类坑） */
+    function(k,v,cb){fetch('https://textdb.online/update/?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'value='+encodeURIComponent(v)}).then(function(){cb(true)},function(){cb(false)})},
     function(k,v,cb){fetch('https://textdb.dev/api/data/'+k,{method:'POST',headers:{'Content-Type':'text/plain'},body:v}).then(function(r){cb(!!r.ok)},function(){cb(false)})}
   ];
   function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
