@@ -1494,7 +1494,7 @@ document.addEventListener('click', function(e){
         var body=JSON.stringify(pool), ok=false;
         function done(){ if(ok){ try{ localStorage.removeItem(ACK_PENDING); }catch(e){} } ackBusy=false; }
         fetch("https://textdb.dev/api/data/"+ACK_POOL,{method:"POST",headers:{"Content-Type":"text/plain"},body:body}).then(function(r){ if(r.ok)ok=true; done(); },function(){ done(); });
-        fetch("https://textdb.online/update/?key="+encodeURIComponent(ACK_POOL)+"&value="+encodeURIComponent(body)).then(function(){ ok=true; done(); },function(){ done(); });
+        fetch("https://textdb.online/update/?key="+encodeURIComponent(ACK_POOL),{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"value="+encodeURIComponent(body)}).then(function(){ ok=true; done(); },function(){ done(); }); /* v2: 表单POST替代GET拼URL（池上限500条，大池会超长） */
       }).catch(function(){ ackBusy=false; });
     }
     function showNextGift(){
@@ -2031,7 +2031,7 @@ document.addEventListener('click', function(e){
   var KEY='ycgk-live-v1';
   var GETS=['https://textdb.dev/api/data/','https://textdb.online/'];
   var PUTS=[
-    function(k,v,cb){fetch('https://textdb.online/update/?key='+encodeURIComponent(k)+'&value='+encodeURIComponent(v)).then(function(){cb(true)},function(){cb(false)})},
+    function(k,v,cb){fetch('https://textdb.online/update/?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'value='+encodeURIComponent(v)}).then(function(){cb(true)},function(){cb(false)})},
     function(k,v,cb){fetch('https://textdb.dev/api/data/'+k,{method:'POST',headers:{'Content-Type':'text/plain'},body:v}).then(function(r){cb(!!r.ok)},function(){cb(false)})}
   ];
   function pad(n){return ('0'+n).slice(-2)}
@@ -2076,9 +2076,11 @@ document.addEventListener('click', function(e){
     })();
   }
   function put(val,cb){
-    var s=JSON.stringify(val);
-    /* textdb.dev 实测写入/读回均可靠；直接写它，避免主线路"假成功" */
-    PUTS[1](KEY,s,function(ok){cb(ok)});
+    var s=JSON.stringify(val),done=0,ok=false;
+    function fin(r){done++;if(r)ok=true;if(done===2&&cb)cb(ok)}
+    /* v2: dev 整体失效期间改双写；online 池已超 GET URL 长度上限，改表单 POST（v174 预警链路同类修复） */
+    PUTS[0](KEY,s,fin);
+    PUTS[1](KEY,s,fin);
   }
   function report(){
     var did=deviceId(),dev=parseDevice(),now=Date.now(),today=dayKey(new Date());
@@ -2228,7 +2230,7 @@ document.addEventListener('click', function(e){
   var EP_KEY="yicheng-gk-sync-ep-v1";
   var ENDPOINTS=[
     {name:"主线路",get:function(key,cb){fetch("https://textdb.online/"+key,{method:"GET"}).then(function(r){return r.text()}).then(function(t){cb(null,t)}).catch(function(e){cb(e)})},
-     put:function(key,val,cb){fetch("https://textdb.online/update/?key="+encodeURIComponent(key)+"&value="+encodeURIComponent(val)).then(function(r){return r.json()}).then(function(j){cb(null,j)}).catch(function(e){cb(e)})}},
+     put:function(key,val,cb){fetch("https://textdb.online/update/?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"value="+encodeURIComponent(val)}).then(function(r){return r.json()}).then(function(j){cb(null,j)}).catch(function(e){cb(e)})} /* v2: GET拼URL在大池下超长被重置，改表单POST（同yc-track v8修法） */},
     {name:"备用线路",get:function(key,cb){fetch("https://textdb.dev/api/data/"+key,{method:"GET"}).then(function(r){return r.text()}).then(function(t){cb(null,t)}).catch(function(e){cb(e)})},
      put:function(key,val,cb){fetch("https://textdb.dev/api/data/"+key,{method:"POST",headers:{"Content-Type":"text/plain"},body:val}).then(function(r){if(r.ok){cb(null)}else{cb(new Error("HTTP "+r.status))}}).catch(function(e){cb(e)})}}
   ];
@@ -2642,7 +2644,7 @@ document.addEventListener('click', function(e){
   function cloudPut(key,val,cb){
     var done=0,ok=false;
     function fin(){done++;if(done===2)cb(ok?null:new Error("写入失败"))}
-    fetch("https://textdb.online/update/?key="+encodeURIComponent(key)+"&value="+encodeURIComponent(val)).then(function(){fin()},function(){fin()});
+    fetch("https://textdb.online/update/?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"value="+encodeURIComponent(val)}).then(function(){fin()},function(){fin()}); /* v2: 表单POST替代GET拼URL，防大值超长 */
     fetch("https://textdb.dev/api/data/"+key,{method:"POST",headers:{"Content-Type":"text/plain"},body:val}).then(function(r){if(r.ok)ok=true;fin()},function(){fin()});
   }
   function parseN(t){var n=parseInt(String(t||"").trim(),10);return isNaN(n)?0:n}
@@ -4169,7 +4171,7 @@ document.addEventListener('click', function(e){
   function put(k,v,cb){
     var s=JSON.stringify(v),n=0;
     function dev(){fetch('https://textdb.dev/api/data/'+k,{method:'POST',headers:{'Content-Type':'text/plain'},body:s}).then(function(r){if(r.ok){cb(true)}else{retry()}},retry)}
-    function retry(){n++;if(n<=2){setTimeout(dev,n===1?2000:8000)}else if(n===3){setTimeout(function(){fetch('https://textdb.online/update/?key='+encodeURIComponent(k)+'&value='+encodeURIComponent(s)).then(function(){cb(true)},function(){cb(false)})},15000)}else{cb(false)}}
+    function retry(){n++;if(n<=2){setTimeout(dev,n===1?2000:8000)}else if(n===3){setTimeout(function(){fetch('https://textdb.online/update/?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'value='+encodeURIComponent(s)}).then(function(){cb(true)},function(){cb(false)})},15000)}else{cb(false)}}
     dev();
   }
   /* ---- 本地缓冲（页面关闭前落盘，下次启动续传） ---- */
@@ -4412,7 +4414,7 @@ document.addEventListener('click', function(e){
 
 
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-invite.js?v=5" onerror="var s=document.createElement('script');s.src='./assets/yc-invite.js?v=5';document.head.appendChild(s);"></script>
-<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=7" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=7';document.head.appendChild(s);"></script>
+<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=8" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=8';document.head.appendChild(s);"></script>
 <script src="./assets/yc-guestcap.js?v=2"></script>
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-account.js?v=15" onerror="var s=document.createElement('script');s.src='./assets/yc-account.js?v=15';document.head.appendChild(s);"></script>
 <script src="./assets/yc-paper-link.js?v=3" defer></script><!-- 深链：?paper=<id> 直达套卷；?bank=<分片>&from=video 视频配套一键刷题（v3） -->

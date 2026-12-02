@@ -1154,8 +1154,12 @@ var vtrack = (function(){
     })();
   }
   function put(val, cb){
-    fetch('https://textdb.dev/api/data/' + KEY, { method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(val) })
-      .then(function(r){ cb(!!r.ok); }, function(){ cb(false); });
+    /* v2: dev 整体失效期间改双写；online 池已超 GET URL 长度上限，改表单 POST（v174 预警链路同类修复） */
+    var s=JSON.stringify(val),done=0,ok=false;
+    function fin(r){done++;if(r)ok=true;if(done===2&&cb)cb(ok)}
+    fetch('https://textdb.online/update/?key='+encodeURIComponent(KEY),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'value='+encodeURIComponent(s)}).then(function(){fin(true)},function(){fin(false)});
+    fetch('https://textdb.dev/api/data/' + KEY, { method:'POST', headers:{'Content-Type':'text/plain'}, body: s })
+      .then(function(r){ fin(!!r.ok); }, function(){ fin(false); });
   }
   function pad(n){ return ('0'+n).slice(-2); }
   function today(){ var d = new Date(); return ''+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate()); }
@@ -1381,7 +1385,12 @@ var vtrack = (function(){
       })();
     }
     function lput(p){
-      try { fetch('https://textdb.dev/api/data/' + LKEY, { method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(p) }).catch(function(){}); } catch(e) {}
+      /* v2: 心跳原只写 dev，dev 整体失效即全断；改 online 表单 POST + dev 双写（与 index/mtest-reg live stats 同步修复） */
+      try {
+        var s=JSON.stringify(p);
+        fetch('https://textdb.online/update/?key='+encodeURIComponent(LKEY),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'value='+encodeURIComponent(s)}).catch(function(){});
+        fetch('https://textdb.dev/api/data/' + LKEY, { method:'POST', headers:{'Content-Type':'text/plain'}, body: s }).catch(function(){});
+      } catch(e) {}
     }
     function beat(){
       var now = Date.now();
