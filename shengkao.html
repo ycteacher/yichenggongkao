@@ -172,7 +172,7 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
     zj:'files/zj_倒计时7天计划.html', sd:'files/sd_倒计时7天计划.html', gd:'files/gd_倒计时7天计划.html',
     tj:'files/tj_倒计时7天计划.html', sc:'files/sc_倒计时7天计划.html'
   };
-  var LSK = "ycgk.skzone.v3";
+  var LSK = "ycgk.skzone.v4"; /* v4：修复模块题号映射错位，旧进度按错误判答记录，作废重刷 */
   var prog = {};
   try { prog = JSON.parse(localStorage.getItem(LSK) || "{}"); } catch(e) { prog = {}; }
   var cur = null;          /* 当前省 code */
@@ -210,11 +210,12 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
   }
   function modDone(code, mod){
     var b = BANKS[code], idx = 0, n = 0;
-    var inMod = {};
-    mod.groups.forEach(function(g){ g.items.forEach(function(q){ inMod[q] = (inMod[q] || 0) + 1; }); });
+    /* 用 Set 按对象身份判断题目是否属于本模块；普通对象作键会塌缩成 "[object Object]"，导致误计其他模块的答题数 */
+    var inMod = new Set();
+    mod.groups.forEach(function(g){ g.items.forEach(function(q){ inMod.add(q); }); });
     b.groups.forEach(function(g){
       g.items.forEach(function(q, gi){
-        if (inMod[q] > 0 && prog[code] && typeof prog[code]["q" + idx] === "number") n++;
+        if (inMod.has(q) && prog[code] && typeof prog[code]["q" + idx] === "number") n++;
         idx++;
       });
     });
@@ -359,6 +360,12 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
     var mod = null;
     mods.forEach(function(m){ if (m.name === modName) mod = m; });
     if (!mod) { renderProv(code); return; }
+    /* 修复：题卡 data-q 必须用全省全局题号，与 bindPrac 的 gmap、modDone 的进度键同一套编号。
+       旧逻辑按模块内从0编号，导致判答映射到第一个模块的题——答案错乱、各模块答案雷同。
+       gstart 必须用 Map 按组对象身份取起始号；普通对象作键会塌缩成 "[object Object]"。 */
+    var gstart = new Map();
+    var gidx = 0;
+    b.groups.forEach(function(g){ gstart.set(g, gidx); gidx += g.items.length; });
     var total = modQCount(mod);
     var html = '<div class="prac-top"><button class="backbtn" id="backProv">‹ 返回' + b.name + '专区</button>' +
       '<span class="prac-title">' + b.name + ' · ' + modName + '</span></div>' +
@@ -368,8 +375,8 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
       if (mod.groups.length > 1 || g.name !== modName) {
         html += '<div class="sec-t"><i></i>' + g.name + '</div>';
       }
-      g.items.forEach(function(q){
-        var id = "q" + qn; qn++;
+      g.items.forEach(function(q, qi){
+        var id = "q" + (gstart.get(g) + qi); qn++;
         var figOpts = q.options.join("").indexOf("<svg") > -1;
         html += '<div class="qcard" data-q="' + id + '">' +
           '<div class="qhead"><span class="qno">第' + qn + '题</span></div>' +
