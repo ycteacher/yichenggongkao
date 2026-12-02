@@ -130,9 +130,16 @@
     font-size:14px; font-weight:700; padding:10px 22px; border-radius:999px; z-index:2147483001;
     box-shadow:0 6px 18px rgba(0,0,0,.25); opacity:0; pointer-events:none; transition:opacity .3s;}
   .toast.show{opacity:1;}
+  /* v193 返回导航条：体验官页从应用点进来可一键返回，直接打开则回应用首页 */
+  .topnav{position:sticky;top:0;z-index:60;background:rgba(255,248,240,.96);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(74,21,18,.12);display:flex;align-items:center;gap:10px;padding:10px 14px;}
+  .topnav .back{flex:none;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer;padding:2px 4px;}
+  .topnav .tt{flex:1;min-width:0;font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 </style>
 </head>
 <body>
+<nav class="topnav"><a class="back" id="nav-back">‹ 返回</a><span class="tt">100名真实体验官 · 亿成公考</span></nav>
 <div class="topbar">活动真实有效 · <b>参与就有加赠，人人保底有奖</b></div>
 
 <div class="hero">
@@ -588,6 +595,12 @@
 
   ty('ty_page_view');
   render();
+  /* 返回：从应用点进来就回应用，直接打开则回应用首页（与1元页同款逻辑） */
+  document.getElementById('nav-back').addEventListener('click', function(){
+    var ref=document.referrer||'';
+    if(ref.indexOf('yichenggongkao')>-1||ref.indexOf('myqcloud.com')>-1){ history.back(); }
+    else{ location.href='https://ycteacher.github.io/yichenggongkao/'; }
+  });
   /* 已报名者点底部按钮回报名区看状态，未报名者去拍课 */
 })();
 </script>
