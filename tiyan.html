@@ -120,6 +120,13 @@
   .reg .done-box .big{font-size:17px; font-weight:900; color:#1a7f5a;}
   .reg .done-box p{font-size:13px; color:var(--muted); margin-top:8px; line-height:1.7;}
 
+  .wt .big{font-size:36px; font-weight:900; color:var(--red); line-height:1.2;}
+  .wt .row{display:flex; justify-content:space-between; gap:10px; font-size:13px; padding:7px 0; border-bottom:1px dashed var(--line); align-items:baseline;}
+  .wt .row:last-of-type{border-bottom:none;}
+  .wt .row b{color:var(--red); white-space:nowrap;}
+  .wt .bar{height:10px; background:var(--gold-pale); border:1px solid var(--line); border-radius:999px; overflow:hidden; margin:10px 0 5px;}
+  .wt .bar i{display:block; height:100%; background:linear-gradient(90deg,var(--gold),var(--red)); transition:width .4s;}
+
   .ctaband{background:linear-gradient(165deg,var(--red),var(--red-dark)); padding:24px 20px 30px; text-align:center;}
   .ctaband .btn{display:inline-block; background:linear-gradient(160deg,var(--gold),#A87828); color:#fff; font-size:16.5px;
     font-weight:800; letter-spacing:3px; padding:13px 46px; border-radius:30px; border:none; cursor:pointer;
@@ -247,9 +254,10 @@
       <ul>
         <li>进奖池即有 <b>基础权重 1</b></li>
         <li>每按时完成 1 天任务（刷题20分钟或看课30分钟）<b>+1</b>，最多 +7</li>
-        <li>体验报告 7 天全交 <b>+3</b></li>
+        <li>体验报告 7 天全交 <b>+3</b>；报告描述<b>至少20个字</b>，凑字数或敷衍提交不计权重</li>
         <li>给亿成老师的反馈被评「认真具体」<b>+2</b></li>
         <li>最高权重 13，最低权重 1；第8天按权重公开随机抽取，全程公示</li>
+        <li>报名成功后，本页「我的抽奖权重」看板实时显示你当前的权重与达标天数</li>
       </ul>
     </div>
   </div>
@@ -278,6 +286,14 @@
   </div>
 </div>
 
+<!-- 我的抽奖权重看板 -->
+<div class="reg" id="wtSec" style="padding-bottom:8px;">
+  <div class="wrap" style="padding:0;">
+    <h2 style="margin-bottom:12px;">我的抽奖权重 · 实时看板</h2>
+    <div class="panel wt" id="wtState"></div>
+  </div>
+</div>
+
 <!-- 每日体验问卷 -->
 <div class="reg" id="fbSec">
   <div class="wrap" style="padding:0;">
@@ -301,7 +317,7 @@
     <ul>
       <li>活动时间：<time datetime="2026-12-02T12:00:00+08:00">2026年12月2日12:00</time> 至 <time datetime="2026-12-09T19:00:00+08:00">2026年12月9日19:00</time>。</li>
       <li class="hot">报名硬性标准：须先真实购买1元课（3天亿成老师体验课），报名时勾选「已购买」并上传订单截图；不购买无法继续填写，虚假填报取消资格。</li>
-      <li class="hot">体验报告页展示「是否已提交」标识；虚假提交直接取消资格。</li>
+      <li class="hot">体验报告页展示「是否已提交」标识；虚假提交直接取消资格。报告描述须至少20个字，明显凑字数或敷衍提交（如只填「卡顿」两个字）不计入抽奖权重。</li>
       <li>对老师的反馈可在7天中任选一天提交，以认真程度计入抽奖权重。</li>
       <li>每日任务以 App 内实际使用时长记录为准；刷题满20分钟或看视频满30分钟即完成当日任务。</li>
       <li>奖品数量：一等奖1名、二等奖20名、三等奖30名，共51名；按抽奖权重在第8天公开随机抽取，中奖名单在活动页公示。</li>
@@ -514,14 +530,14 @@
     }
     var an=anchor16(), dk=fbDayKey(), myKey=an+':'+dk;
     box.innerHTML=
-      '<p style="font-size:13px;color:#6b4a10;margin:0 0 10px;">每天一份，<b>填得越完整，抽奖权重越高，抽中大奖概率越大</b>。本活动全程由系统自动执行，人工不干预——写清楚，我们才改得准。</p>'+
+      '<p style="font-size:13px;color:#6b4a10;margin:0 0 10px;">每天一份，<b>描述至少写20个字</b>——只填「卡顿」两个字是不算的，凑字数也不算。<b>填得越完整，抽奖权重越高，抽中大奖概率越大</b>。本活动全程由系统自动执行，人工不干预——写清楚，我们才改得准。</p>'+
       FB_TAGS.map(function(g){
         return '<label>'+g.g+'（点选，可多选）</label><div class="tagrow">'+g.items.map(function(it){
           return '<button type="button" class="tag" data-v="'+g.g+'|'+it+'">'+it+'</button>';
         }).join('')+'</div>';
       }).join('')+
-      '<label>详细描述（不限字数，写得越清楚，识别得越准）</label>'+
-      '<textarea id="fbTxt" rows="4" placeholder="比如：第几题哪里不对、哪个页面卡、你希望加什么功能……直接写就行"></textarea>'+
+      '<label>详细描述（至少20个字，写得越清楚，识别得越准）</label>'+
+      '<textarea id="fbTxt" rows="4" placeholder="比如：第几题哪里不对、哪个页面卡、你希望加什么功能……至少写20个字，直接写就行"></textarea>'+
       '<label>问题截图（选传，报错时顺手截一张，方便我们核实）</label>'+
       '<div class="filebox" id="fbFileBox">点这里选择截图<br><small>问题页面/报错提示的截图，仅用于核实问题</small></div>'+
       '<input type="file" id="fbFile" accept="image/*" style="display:none;">'+
@@ -567,7 +583,7 @@
       var err=$('fbErr');
       var tags=Object.keys(picked);
       var txt=($('fbTxt').value||'').trim();
-      if(!tags.length && !txt && !fbDataUrl){ err.textContent='至少点一个标签、写一句话或传一张截图'; return; }
+      if(txt.replace(/\s/g,'').length<20){ err.textContent='详细描述至少20个字——认真写才能计入抽奖权重（只填「卡顿」两个字是不算的）'; return; }
       err.textContent='';
       var btn=$('fbGo'); btn.disabled=true; btn.textContent='提交中…';
       function done(){
@@ -580,6 +596,7 @@
             ty('ty_fb_ok');
             btn.disabled=false; btn.textContent='更新今日问卷（今天已提交过）';
             toast('✅ 今日问卷已提交，权重+1！');
+            renderWt();
           });
         });
       }
@@ -591,7 +608,42 @@
       } else done();
     });
   }
+  /* ===== 我的抽奖权重看板 ===== */
+  function renderWt(){
+    var sec=$('wtSec'), box=$('wtState'), a=acc();
+    var reged=(function(){try{return localStorage.getItem(OK_KEY)==='1'}catch(e){return false}})();
+    if(!reged || !a || !a.md5){ sec.style.display='none'; return; }
+    sec.style.display='';
+    var an=anchor16();
+    box.innerHTML='<div class="done-box"><p>权重计算中…</p></div>';
+    fbRead(function(cur){
+      if(cur && cur.bad){ box.innerHTML='<div class="done-box"><p>权重数据暂时读不到，稍后刷新再看看。</p></div>'; return; }
+      var r=(cur&&cur.v===1&&cur.r)?cur.r:{};
+      var valid=0, todayDone=false, dk=fbDayKey();
+      Object.keys(r).forEach(function(k){
+        if(k.indexOf(an+':')!==0) return;
+        var e=r[k]||{};
+        if(((e.txt||'').replace(/\s/g,'')).length>=20){ valid++; if(k===an+':'+dk) todayDone=true; }
+      });
+      poolRead(function(p){
+        var regT=(p&&p.v===1&&p.p&&p.p[an]&&p.p[an].t)||0;
+        var day=regT?Math.min(7,Math.floor((Date.now()-regT)/86400000)+1):0;
+        var est=1+valid+(valid>=7?3:0);
+        box.innerHTML=
+          '<div style="text-align:center;margin-bottom:4px;"><span style="font-size:12px;color:var(--muted);">当前预估权重</span><br><span class="big">'+est+'</span><span style="font-size:13px;color:var(--muted);"> 分（最高 13 分）</span></div>'+
+          '<div class="bar"><i style="width:'+Math.min(100,Math.round(valid/7*100))+'%"></i></div>'+
+          '<p style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:8px;">已达标 <b style="color:var(--red);">'+valid+' / 7 天</b>'+(regT?' · 进行到第 '+day+' 天':'')+(todayDone?' · <b style="color:#1a7f5a;">今天已交 ✓</b>':' · <b style="color:var(--red);">今天还没交</b>')+'</p>'+
+          '<div class="row"><span>🎟 基础权重（报名即得）</span><b>+1</b></div>'+
+          '<div class="row"><span>📅 每日任务（当天问卷描述满20字）</span><b>+'+valid+'</b></div>'+
+          '<div class="row"><span>🏆 全勤加成（7天全达标）</span><b>'+(valid>=7?'+3 已解锁':'满7天 +3')+'</b></div>'+
+          '<div class="row"><span>✍️ 认真反馈（被评「认真具体」）</span><b>抽奖前评定 · 最高+2</b></div>'+
+          '<p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6;">每日任务最终以系统内刷题/看课时长记录核算；描述不满20字、明显凑字数的不计入权重。第8天按权重公开随机抽取，全程公示。</p>';
+      });
+    });
+  }
+
   renderFb();
+  renderWt();
 
   ty('ty_page_view');
   render();
