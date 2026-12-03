@@ -16,6 +16,17 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 .banner .bs{font-size:12px;opacity:.92;margin-top:5px;line-height:1.7}
 .notice{margin-top:12px;background:#FFF8E8;border:1.5px solid #F0E0B8;border-radius:14px;padding:11px 13px;font-size:12px;line-height:1.8;color:#7A6A3A}
 .notice b{color:#9A7B2A}
+.pin-notice{margin-top:12px;background:linear-gradient(135deg,#B02A2A,#E05656);border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.8;color:#fff;box-shadow:0 3px 10px rgba(176,42,42,.28)}
+.pin-notice b{color:#FFE9A8}
+.pv{margin-top:8px;background:#FFFDF8;border:1.5px solid #F0E4D4;border-radius:14px;box-shadow:0 2px 10px rgba(32,32,32,.04);overflow:hidden}
+.pv>summary{list-style:none;cursor:pointer;padding:12px 14px;font-size:13.5px;font-weight:800;color:#3a3630;display:flex;align-items:center;gap:8px}
+.pv>summary::-webkit-details-marker{display:none}
+.pv>summary:after{content:"展开 ▾";margin-left:auto;font-size:11px;font-weight:700;color:#B3AC9E}
+.pv[open]>summary:after{content:"收起 ▴"}
+.pv[open]>summary{border-bottom:1.5px solid #F0E4D4}
+.pv .pvbody{padding:2px 12px 12px}
+.xhead{margin-top:12px;font-size:13.5px;font-weight:800;color:#3a3630;display:flex;align-items:center;gap:8px}
+.xcount{font-size:10.5px;font-weight:700;color:#fff;background:#B02A2A;border-radius:99px;padding:2px 9px}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
 .tab{border:1.5px solid #EDE5D6;background:#FFFDF8;border-radius:12px;padding:9px 4px;text-align:center;cursor:pointer;font-family:inherit;transition:all .15s}
 .tab .tn{font-size:14px;font-weight:800;color:#3a3630}
@@ -111,12 +122,12 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
     <b>使用说明：</b>题目按各省历年考情特点自主研发整理，<b>仅供考前针对性训练参考</b>。先选省份，每个模块都有视频专区（陆续上架）和一键刷题，答完立即看解析。
   </div>
 
-  <div class="tabs" id="tabs"></div>
-  <div id="content"></div>
+  <!-- 置顶提示：押题卷在哪里（2026-12-04 用户指令） -->
+  <div class="pin-notice">📢 <b>押题卷在这里：</b>本页<b>置顶第一个板块</b>就是全部押题卷——川沪粤津 16 份冲刺卷＋江苏A/B/C·山东·浙江A·北京 6 套原创预测卷，全在下方「🔥 押题卷 · 置顶专区」，不用到处找。</div>
 
-
-  <div class="sec-t" id="sprintsec"><i></i>📝 12月省考冲刺卷（川沪粤津）</div>
-  <div class="sec-d">四省冲刺卷在线做题与详解，点开即做 · 四川申论整理中，整理好即上架</div>
+  <!-- 置顶板块：全部押题卷（2026-12-04 用户指令：置顶第一个） -->
+  <div class="sec-t" id="sprintsec" style="margin-top:14px"><i></i>🔥 押题卷 · 置顶专区</div>
+  <div class="sec-d">12月5—6日笔试 · 点开即做 · 四川申论整理中，整理好即上架</div>
   <div style="margin:14px 0 2px;padding-left:10px;border-left:4px solid #B02A2A;font-size:14px;font-weight:800;color:#0f172a">四川<span style="font-weight:600;color:#64748b;font-size:12px;margin-left:8px">12月5日笔试 · 2份</span></div>
   <div class="mod-grid">
     <a class="mcard" href="https://yicheng-fig-task.app.workbuddy.host/prov/sc-xingce.html?sharecode=S66JYOLK37" target="_blank" rel="noopener" style="text-decoration:none"><div class="mn">1. 四川行测·预测卷（100题在线做题版）</div><div class="mq">12月5日笔试 · 100题在线作答</div><div style="margin-top:2px;font-size:12px;font-weight:800;color:#15803D">打开试卷 →</div></a>
@@ -145,6 +156,18 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
     <a class="mcard" href="https://yicheng-fig-task.app.workbuddy.host/prov/tj-shenlun-zhifa.html?sharecode=S66JYOLK37" target="_blank" rel="noopener" style="text-decoration:none"><div class="mn">15. 天津申论·行政执法卷（学员版）</div><div class="mq">申论 · 行政执法卷</div><div style="margin-top:2px;font-size:12px;font-weight:800;color:#15803D">打开试卷 →</div></a>
     <a class="mcard" href="https://yicheng-fig-task.app.workbuddy.host/prov/tj-shenlun-zhifa-ans.html?sharecode=S66JYOLK37" target="_blank" rel="noopener" style="text-decoration:none"><div class="mn">16. 天津申论·行政执法卷 详解（配套）</div><div class="mq">配套详解</div><div style="margin-top:2px;font-size:12px;font-weight:800;color:#15803D">打开试卷 →</div></a>
   </div>
+  <div style="margin:14px 0 2px;padding-left:10px;border-left:4px solid #4C1D95;font-size:14px;font-weight:800;color:#0f172a">六套原创预测卷<span style="font-weight:600;color:#64748b;font-size:12px;margin-left:8px">江苏A/B/C · 山东 · 浙江A · 北京 · 757题</span></div>
+  <div class="mod-grid">
+    <a class="mcard" href="yuce.html" style="text-decoration:none"><div class="mn">江苏A/B/C · 山东 · 浙江A · 北京 六套原创预测卷</div><div class="mq">整套顺序刷 / 分模块专项练 · 答完立即看解析</div><div style="margin-top:2px;font-size:12px;font-weight:800;color:#4C1D95">去刷预测卷 →</div></a>
+  </div>
+
+  <!-- 视频课总览：全部视频同步在十二月专区（2026-12-04 用户指令） -->
+  <div id="allVideos"></div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+
+
   <div class="sec-t" id="matsec"><i></i>📚 12月省考 · 资料领取</div>
   <div class="sec-d">点「预览」直接看，点「一键保存」存到手机/电脑 · 全部免费</div>
   <div class="mat-list" id="matList"></div>
@@ -160,7 +183,7 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 <script src="./assets/sk-gd.js?v=8"></script>
 <script src="./assets/sk-tj.js?v=8"></script>
 <script src="./assets/sk-sc.js?v=8"></script>
-<script src="./assets/sk-videos.js?v=6"></script>
+<script src="./assets/sk-videos.js?v=7"></script>
 <script>
 (function(){
   var BANKS = window.SK_BANKS || {};
@@ -232,6 +255,46 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
     return n;
   }
   function saveProg(){ try { localStorage.setItem(LSK, JSON.stringify(prog)); } catch(e){} }
+
+  /* ============ 落地页视频总览：全部视频同步在十二月专区（2026-12-04 用户指令） ============
+     跨省精讲课直接展开；分省视频折叠展示，点省名展开，也可点上方省份标签进本省视频专区 */
+  function vcardHtml(v){
+    return '<div class="vcard"><div class="vt">' + v.t + '</div>' +
+      (v.d ? '<div class="vd">' + v.d + '</div>' : '') +
+      (v.srcs && v.srcs.length ? '<video controls preload="none" src="' + v.srcs[0] + '"></video>' : '') +
+      '</div>';
+  }
+  function renderAllVideos(){
+    var el = document.getElementById("allVideos");
+    if (!el) return;
+    var CROSS = window.SK_CROSS || {};
+    var html = '<div class="sec-t" id="videosec"><i></i>📺 12月省考视频课 · 全部同步</div>' +
+      '<div class="sec-d">跨省精讲课直接点开看；分省视频点省名展开，或点下方省份标签进本省视频专区。</div>';
+    var crossDefs = [["jc","🎓 五省市自主命题 · 精讲长课"],["gp","⚡ 五省市自主命题 · 高频题型全盘点"]];
+    crossDefs.forEach(function(def){
+      var arr = CROSS[def[0]] || [];
+      if (!arr.length) return;
+      html += '<div class="xhead">' + def[1] + '<span class="xcount">' + arr.length + ' 节</span></div>';
+      arr.forEach(function(v){ html += vcardHtml(v); });
+    });
+    ORDER.forEach(function(code){
+      var b = BANKS[code]; if (!b) return;
+      var vset = VIDEOS[code] || {};
+      var total = 0; Object.keys(vset).forEach(function(mn){ total += (vset[mn] || []).length; });
+      html += '<details class="pv"><summary>📺 ' + b.name + ' · 分模块视频' + (total ? ' ' + total + ' 节' : '') + '</summary><div class="pvbody">';
+      if (!total) {
+        html += '<div class="vempty">本省分模块视频整理中，上架后在这里直接看。</div>';
+      } else {
+        Object.keys(vset).forEach(function(mn){
+          var vs = vset[mn] || []; if (!vs.length) return;
+          html += '<div class="mod-vhead"><span class="mv">' + mn + '</span><span class="mc">' + vs.length + ' 个视频</span></div>';
+          vs.forEach(function(v){ html += vcardHtml(v); });
+        });
+      }
+      html += '</div></details>';
+    });
+    el.innerHTML = html;
+  }
 
   function renderTabs(){
     var el = document.getElementById("tabs");
@@ -451,6 +514,7 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
   }
 
   renderTabs();
+  renderAllVideos();
   if (ORDER.length && BANKS[ORDER[0]]) { cur = ORDER[0]; renderTabs(); renderProv(ORDER[0]); }
   /* 资料领取 IIFE 就绪后回填当前省份的本省资料区（初次渲染时 SK_MAT 尚未定义） */
   window.SK_PROV_RERENDER = function(){ if (cur && BANKS[cur]) renderProv(cur); };
