@@ -1727,6 +1727,8 @@ document.addEventListener('click', function(e){
 
   /* ---------- 转发送好课活动入口卡片（紧随省考卡片） ---------- */
   function addZfCard(){
+    /* 2026-12-03 活动封存：入口下线，zhuanfa.html 已挂维护罩；恢复时删除本行 return */
+    return;
     if (document.getElementById("yc-zf-card")) return;
     var scan = document.getElementById("yc-sk-card");
     var anchor = null, mode = null;
@@ -1960,6 +1962,8 @@ document.addEventListener('click', function(e){
 
   /* ---------- 1元课常驻报名卡（首页最顶部） ---------- */
   function addYiyuanCard(){
+    /* 2026-12-03 活动下架：入口隐藏，登记池 ycgk-paid-v1 数据原样保留；恢复时删除本行 return */
+    return;
     var shell = document.querySelector(".page-shell");
     if (!shell || document.getElementById("yc-yiyuan-card")) return;
     if (shell.textContent.indexOf("专项刷题") === -1) return;
@@ -2002,8 +2006,13 @@ document.addEventListener('click', function(e){
       '</span>' +
       '<span class="yc-ty-go">去报名 ›</span>';
     c.addEventListener("click", function(){
-      try{ if (window.YCTrack) YCTrack.track('ty_home_card'); }catch(e){}
-      window.location.href = "tiyan.html";
+      try{ if (window.YCTrack) YCTrack.track('ty_home_card_maint'); }catch(e){}
+      try{
+        var t=document.createElement('div');
+        t.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:rgba(20,16,12,.9);color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;z-index:2147483647;box-shadow:0 4px 14px rgba(0,0,0,.3)';
+        t.textContent='系统正在维护，请稍后再试'; document.body.appendChild(t);
+        setTimeout(function(){ if(t.parentNode)t.parentNode.removeChild(t); },2200);
+      }catch(e){}
     });
     var yy = document.getElementById("yc-yiyuan-card");
     if (yy && yy.nextSibling) shell.insertBefore(c, yy.nextSibling);
@@ -4937,7 +4946,15 @@ document.addEventListener('click', function(e){
   if(shouldShow()) setTimeout(open,1500);
   document.getElementById('tyenClose').addEventListener('click',closeOnce);
   document.getElementById('tyenLater').addEventListener('click',function(){ track('ty_pop_later'); closePerm(); });
-  document.getElementById('tyenGo').addEventListener('click',function(){ track('ty_pop_go'); try{ window.location.href='tiyan.html'; }catch(e){} });
+  document.getElementById('tyenGo').addEventListener('click',function(){
+    track('ty_pop_go_maint');
+    try{
+      var t=document.createElement('div');
+      t.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:rgba(20,16,12,.9);color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;z-index:2147483647;box-shadow:0 4px 14px rgba(0,0,0,.3)';
+      t.textContent='系统正在维护，请稍后再试'; document.body.appendChild(t);
+      setTimeout(function(){ if(t.parentNode)t.parentNode.removeChild(t); },2200);
+    }catch(e){}
+  });
 })();
 </script>
 
