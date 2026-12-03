@@ -13,8 +13,10 @@
   if(window.YCTrack) return;
   var QKEY='ycgk.track.q.v1', UIDKEY='ycgk.track.uid.v1';
   var PUTS=[
-    /* v8: online 源改表单 POST——池超 ~19KB 后 GET 拼 URL 超平台上限被重置（探针实测），事件池 11-30 起全量压单（v174 预警链路同类坑） */
-    function(k,v,cb){fetch('https://textdb.online/update/?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'value='+encodeURIComponent(v)}).then(function(){cb(true)},function(){cb(false)})},
+    /* v8: online 源改表单 POST——池超 ~19KB 后 GET 拼 URL 超平台上限被重置（探针实测），事件池 11-30 起全量压单（v174 预警链路同类坑）
+       v9: online 写入成功判定改看响应体——textdb.online 有 20 万字符上限，超限时返回 HTTP 200 但 body={"status":0}，
+       原 v8 只看 HTTP 状态码把超限写入误判成功，池涨到压线后 online 静默停更（12-03 实测根因）。 */
+    function(k,v,cb){fetch('https://textdb.online/update/?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'value='+encodeURIComponent(v)}).then(function(r){return r.text().then(function(t){var ok=false;try{ok=JSON.parse(t).status===1}catch(e){}cb(ok)})},function(){cb(false)})},
     function(k,v,cb){fetch('https://textdb.dev/api/data/'+k,{method:'POST',headers:{'Content-Type':'text/plain'},body:v}).then(function(r){cb(!!r.ok)},function(){cb(false)})}
   ];
   function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -95,7 +97,7 @@
     }catch(e){}
   }
   var flushing=false;
-  var POOL_KEY='ycgk-track-v1', POOL_GETS=['https://textdb.online/'+POOL_KEY,'https://textdb.dev/api/data/'+POOL_KEY], POOL_CAP=3000;
+  var POOL_KEY='ycgk-track-v1', POOL_GETS=['https://textdb.online/'+POOL_KEY,'https://textdb.dev/api/data/'+POOL_KEY], POOL_CAP=2000; /* v9: 3000→2000——每事件约83字节，3000条约200KB压 textdb.online 20万字符写入上限，2000条约133KB留足余量 */
   function putPool(pool,cb){
     var s=JSON.stringify(pool),done=0,ok=false;
     PUTS.forEach(function(p){p(POOL_KEY,s,function(r){done++;if(r)ok=true;if(done===PUTS.length)cb(ok)})});
