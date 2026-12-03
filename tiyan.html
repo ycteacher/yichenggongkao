@@ -544,15 +544,20 @@
   ];
   function fbDayKey(){ var d=new Date(); return ''+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2); }
   function fbRead(cb){
-    var urls=['https://textdb.online/'+FB_KEY,'https://textdb.dev/api/data/'+FB_KEY]; var i=0, bad=0;
-    (function next(){
-      if(i>=urls.length){ cb(bad>=urls.length?{bad:true}:null); return; }
-      fxT(urls[i]+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+    /* 双源并读＋按key并集合并（各key取t较新者）：任一源读到过期/残缺状态都不会覆盖另一源的记录（12-03问卷池4→1覆盖事故整改） */
+    var urls=['https://textdb.online/'+FB_KEY,'https://textdb.dev/api/data/'+FB_KEY], bad=0, got=0, merged={};
+    function fin(){
+      if(Object.keys(merged).length){ cb({v:1,r:merged}); return; }
+      cb(bad>=urls.length?{bad:true}:null);
+    }
+    urls.forEach(function(u){
+      fxT(u+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
         var d=null; try{ d=JSON.parse(t); }catch(e){}
-        if(!t || !d || d.v!==1 || !d.r){ bad++; i++; next(); return; }
-        cb(d);
-      }).catch(function(){ i++; next(); });
-    })();
+        if(!t || !d || d.v!==1 || !d.r){ bad++; }
+        else { for(var k in d.r){ if(!merged[k] || (d.r[k].t||0) > (merged[k].t||0)) merged[k]=d.r[k]; } }
+        got++; if(got>=urls.length) fin();
+      }).catch(function(){ bad++; got++; if(got>=urls.length) fin(); });
+    });
   }
   function fbWrite(d, cb){
     var body=JSON.stringify(d), ok=false, done=0;
