@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>亿成公考安全公告</title>
+<!--
+设计判断（general-editorial · 弹窗公告）：
+1. 视觉锚点：冷调科技——取自深夜机房与安全告警界面的深蓝黑底与警报红。
+2. 主色相来源：安全告警界面的深蓝黑（#0d1420 一族），警报红仅作小面积强调。
+3. 色系：深蓝黑底 #0d1420 / 卡面 #121e30 / 浅蓝灰文字 #c8d4e4 / 警报红 #e5484d / 稳重蓝 #5b9bd5。
+4. 底色节奏：页面底 #0d1420，卡内浅底条目 #1a2840（同色相邻明度）。
+5. 封面：弹窗卡片顶部即「安全公告」徽标 + 大标题 + 日期，无摄影封面，标题即主视觉。
+6. 编辑标记：内联 SVG 盾牌小符号，贯穿徽标与章节。
+-->
+<style>
+  :root {
+    --bg: #0d1420;
+    --card: #121e30;
+    --card-2: #1a2840;
+    --ink: #c8d4e4;
+    --ink-strong: #eef3fa;
+    --ink-dim: #8fa2ba;
+    --red: #e5484d;
+    --blue: #5b9bd5;
+    --line: rgba(143, 162, 186, 0.25);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .backdrop {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px 12px;
+    background: rgba(4, 8, 14, 0.72);
+  }
+  .modal {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  }
+  .head { padding: 30px 22px 6px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    color: var(--red);
+    border: 1px solid rgba(229, 72, 77, 0.45);
+    border-radius: 3px;
+    padding: 3px 10px 3px 8px;
+  }
+  .badge svg { display: block; }
+  h1 {
+    margin: 16px 0 10px;
+    font-family: "Songti SC", "Noto Serif CJK SC", serif;
+    font-weight: 700;
+    font-size: 27px;
+    line-height: 1.35;
+    color: var(--ink-strong);
+  }
+  .meta { margin: 0; font-size: 13px; color: var(--ink-dim); }
+  .body { padding: 8px 22px 26px; }
+  .lede {
+    margin: 18px 0 0;
+    font-size: 17px;
+    color: var(--ink-strong);
+  }
+  .lede strong { color: var(--red); }
+  h2 {
+    margin: 34px 0 4px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--blue);
+  }
+  h2 + h3 { margin-top: 2px; }
+  h3 {
+    margin: 0 0 12px;
+    font-family: "Songti SC", "Noto Serif CJK SC", serif;
+    font-size: 20px;
+    color: var(--ink-strong);
+  }
+  p { margin: 0 0 12px; }
+  .actions { list-style: none; margin: 0; padding: 0; }
+  .actions li {
+    background: var(--card-2);
+    border-radius: 4px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .actions b { color: var(--ink-strong); font-weight: 600; }
+  .actions span { display: block; font-size: 14.5px; color: var(--ink-dim); margin-top: 2px; }
+  figure { margin: 18px 0 22px; }
+  figure [data-image-region] { display: block; width: 100%; }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  figcaption { margin-top: 8px; font-size: 13.5px; color: var(--ink-dim); }
+  .video-unit { margin: 18px 0 6px; }
+  .video-unit video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #000;
+  }
+  .video-note { margin-top: 8px; font-size: 13.5px; color: var(--ink-dim); }
+  .stance {
+    border-left: 3px solid var(--red);
+    padding: 2px 0 2px 14px;
+    margin: 16px 0 0;
+    color: var(--ink-strong);
+  }
+  .foot {
+    border-top: 1px solid var(--line);
+    margin-top: 30px;
+    padding: 16px 22px 24px;
+    font-size: 13.5px;
+    color: var(--ink-dim);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body data-visualization-style="general-editorial">
+<div class="backdrop" id="backdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="notice-title">
+    <div class="head">
+      <span class="badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M8.5 12l2.5 2.5 4.5-5" stroke="#e5484d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        安全公告
+      </span>
+      <h1 id="notice-title">关于近期网络攻击的情况说明</h1>
+      <p class="meta"><time datetime="2026-12-03">2026年12月3日</time> · 亿成公考团队</p>
+    </div>
+    <div class="body">
+      <p class="lede">过去一段时间，因为坚持<strong>完全免费</strong>，我们的服务器前后遭遇了数十次网络攻击。<strong>12月3日是最严重的一次</strong>：攻击者侵入后台系统，篡改了部分程序文件。我们已第一时间完成处置，现将情况向所有同学说明。</p>
+
+      <h2>处置</h2>
+      <h3>我们已经做了这些事</h3>
+      <ul class="actions">
+        <li><b>隔离全部恶意文件</b><span>检测出的木马程序与后门文件已全部隔离清理。</span></li>
+        <li><b>重置全部凭据</b><span>服务器账号密码已全部更换，攻击者原有入口全部失效。</span></li>
+        <li><b>清除后门、收紧入口</b><span>清除了攻击者留下的登录后门，防火墙已收紧到白名单来源。</span></li>
+        <li><b>固定证据、依法处理</b><span>全部攻击证据已完整固定，已向腾讯云平台提交材料，正在依法向公安机关报案。</span></li>
+      </ul>
+
+      <h2>证据</h2>
+      <h3>部分现场截图</h3>
+      <p>以下为云平台安全中心的真实告警记录（节选）。</p>
+      <figure data-image-unit data-image-state="available">
+        <div data-image-region>
+          <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_8bc839ae58f34512acf0d0b87544e3c7.png" alt="云平台安全中心显示安全评分29分，入侵检测存在66个待处理风险" loading="lazy" decoding="async">
+        </div>
+        <figcaption>安全中心告警：检测到多起暴力破解事件，66 项风险待处理。</figcaption>
+      </figure>
+      <figure data-image-unit data-image-state="available">
+        <div data-image-region>
+          <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_6fb3c05acf304385a0eadfa3a5bd6fa5.png" alt="恶意文件检测列表，显示多个Kaiji挖矿木马文件和一个后门程序" loading="lazy" decoding="async">
+        </div>
+        <figcaption>检测出的挖矿木马文件与后门程序（Kaiji 家族）。</figcaption>
+      </figure>
+      <figure data-image-unit data-image-state="available">
+        <div data-image-region>
+          <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_540126e9617543cabf090aacb31d5866.png" alt="恶意文件处理完成，7条已隔离，1条已清理" loading="lazy" decoding="async">
+        </div>
+        <figcaption>全部恶意文件已隔离、清理完毕。</figcaption>
+      </figure>
+
+      <h2>说明</h2>
+      <h3>一分钟视频讲清楚</h3>
+      <div class="video-unit" data-image-unit data-image-state="available">
+        <video controls playsinline preload="metadata" src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_video_68f2c5a2c42848278dcb834efb2c057c.mp4" aria-label="亿成公考关于近期攻击的正式回应视频"></video>
+        <p class="video-note">视频为合成画面与配音，非现场实录。</p>
+      </div>
+
+      <h2>同学们需要知道的</h2>
+      <ul class="actions">
+        <li><b>刷题功能正常</b><span>课程、题库与资料领取均不受影响，可放心使用。</span></li>
+        <li><b>建议修改一次密码</b><span>出于安全习惯考虑，建议大家在「我的」页面更新一次登录密码。</span></li>
+        <li><b>发现异常请告诉我们</b><span>如遇到任何使用异常，请第一时间通过群或客服联系我们。</span></li>
+      </ul>
+
+      <h2>态度</h2>
+      <p class="stance">我们不想动任何人的蛋糕，只想让同学们用上一点好用的免费工具。但这次我们也不会不了了之——证据已固定，法律程序已经启动。免费不变，好用不变。</p>
+    </div>
+    <div class="foot">
+      <span>亿成公考团队</span>
+      <span><time datetime="2026-12-03">2026年12月3日</time></span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

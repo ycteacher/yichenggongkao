@@ -4940,4 +4940,58 @@ document.addEventListener('click', function(e){
   document.getElementById('tyenGo').addEventListener('click',function(){ track('ty_pop_go'); try{ window.location.href='tiyan.html'; }catch(e){} });
 })();
 </script>
+
+<!-- ============ 安全公告弹窗（2026-12-03 服务器攻击事件说明；24小时一次 + 会话内不重复；localStorage: ycgk.secnotice.last） ============ -->
+<style>
+#secMask{position:fixed;inset:0;background:rgba(4,8,14,.78);z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;animation:secFade .35s ease;}
+#secMask.sec-hidden{display:none;}
+@keyframes secFade{from{opacity:0}to{opacity:1}}
+#secPop{width:100%;max-width:380px;max-height:92vh;overflow-y:auto;border-radius:14px;position:relative;background:#121e30;border:1px solid rgba(143,162,186,.25);box-shadow:0 18px 60px rgba(0,0,0,.55);animation:secPop .4s cubic-bezier(.2,1.4,.4,1);font-family:"PingFang SC","Microsoft YaHei",sans-serif;}
+@keyframes secPop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+#secClose{position:absolute;top:10px;right:12px;z-index:5;width:32px;height:32px;border-radius:50%;border:none;cursor:pointer;background:rgba(255,255,255,.12);color:#8fa2ba;font-size:18px;line-height:1;}
+.sec-inner{padding:26px 20px 20px;text-align:center;}
+.sec-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.18em;color:#e5484d;border:1px solid rgba(229,72,77,.45);border-radius:3px;padding:3px 10px;}
+.sec-title{margin:14px 0 8px;color:#eef3fa;font-weight:700;font-size:21px;line-height:1.4;}
+.sec-desc{margin:0 0 4px;color:#c8d4e4;font-size:13.5px;line-height:1.75;text-align:left;}
+.sec-desc b{color:#e5484d;font-weight:600;}
+.sec-go{margin-top:14px;width:100%;border:none;cursor:pointer;background:#e5484d;color:#fff;font-size:16px;font-weight:700;letter-spacing:2px;padding:12px 0;border-radius:8px;}
+.sec-go:active{opacity:.85;}
+.sec-foot{margin:10px 0 0;font-size:11px;color:#8fa2ba;}
+</style>
+<div id="secMask" class="sec-hidden">
+  <div id="secPop" role="dialog" aria-label="安全公告">
+    <button id="secClose" aria-label="关闭">✕</button>
+    <div class="sec-inner">
+      <span class="sec-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#e5484d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>安全公告</span>
+      <div class="sec-title">关于近期网络攻击的情况说明</div>
+      <p class="sec-desc">12月3日我们的服务器遭遇了最严重的一次攻击，攻击者侵入后台并篡改了部分程序文件。<b>已全部处置完毕</b>：恶意文件隔离清理、凭据全部重置、后门清除，正在依法向公安机关报案。课程、题库与资料领取均不受影响。</p>
+      <button class="sec-go" id="secGo">查看完整公告</button>
+      <p class="sec-foot">亿成公考团队 · 2026年12月3日</p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY_LAST='ycgk.secnotice.last', KEY_SESS='ycgk.secnotice.shown';
+  var mask=document.getElementById('secMask');
+  function track(ev){ try{ if(window.YCTrack) YCTrack.track(ev); }catch(e){} }
+  function close(){ mask.classList.add('sec-hidden'); }
+  function open(){
+    mask.classList.remove('sec-hidden');
+    try{ sessionStorage.setItem(KEY_SESS,'1'); localStorage.setItem(KEY_LAST,String(Date.now())); }catch(e){}
+    track('sec_pop_view');
+  }
+  function shouldShow(){
+    try{
+      if(sessionStorage.getItem(KEY_SESS)==='1') return false;
+      var last=parseInt(localStorage.getItem(KEY_LAST)||'0',10);
+      if(Date.now()-last<24*3600*1000) return false;
+    }catch(e){}
+    return true;
+  }
+  if(shouldShow()) setTimeout(open,1500);
+  document.getElementById('secClose').addEventListener('click',close);
+  document.getElementById('secGo').addEventListener('click',function(){ track('sec_pop_open'); try{ window.location.href='sec-notice.html'; }catch(e){} });
+})();
+</script>
 </body></html>
