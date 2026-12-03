@@ -1636,6 +1636,8 @@ document.addEventListener('click', function(e){
 
   /* ---------- 转发送好课活动入口卡片（紧随省考卡片） ---------- */
   function addZfCard(){
+    /* 2026-12-03 活动封存：入口下线，zhuanfa.html 已挂维护罩；恢复时删除本行 return */
+    return;
     if (document.getElementById("yc-zf-card")) return;
     var scan = document.getElementById("yc-sk-card");
     var anchor = null, mode = null;
@@ -1869,6 +1871,8 @@ document.addEventListener('click', function(e){
 
   /* ---------- 1元课常驻报名卡（首页最顶部） ---------- */
   function addYiyuanCard(){
+    /* 2026-12-03 活动下架：入口隐藏，登记池 ycgk-paid-v1 数据原样保留；恢复时删除本行 return */
+    return;
     var shell = document.querySelector(".page-shell");
     if (!shell || document.getElementById("yc-yiyuan-card")) return;
     if (shell.textContent.indexOf("专项刷题") === -1) return;
