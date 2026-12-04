@@ -1663,6 +1663,41 @@ document.addEventListener('click', function(e){
     else anchor.parentNode.insertBefore(card, anchor);
   }
 
+  /* ---------- 12·6省考对答案入口卡片（紧随国考对答案卡片，八省分省回忆版） ---------- */
+  function addDuiSkCard(){
+    if (document.getElementById("yc-duisk-card")) return;
+    var dui = document.getElementById("yc-dui-card");
+    var anchor = null, mode = null;
+    if (dui && dui.parentNode) { anchor = dui; mode = "after"; }
+    else {
+      var scan2 = document.getElementById("yc-scan-card");
+      if (scan2 && scan2.parentNode) { anchor = scan2; mode = "before"; }
+      else {
+        var resume2 = document.querySelector('[data-testid="resume-entry"]');
+        var statsGrid2 = document.querySelector('section.grid.grid-cols-3');
+        var entry2 = document.querySelector('[data-testid="papers-entry"]');
+        if (resume2 && resume2.parentNode) { anchor = resume2; mode = "after"; }
+        else if (statsGrid2 && statsGrid2.parentNode) { anchor = statsGrid2; mode = "after"; }
+        else if (entry2 && entry2.parentNode) { anchor = entry2; mode = "before"; }
+        else return;
+      }
+    }
+    var card = document.createElement("div");
+    card.id = "yc-duisk-card";
+    card.style.cssText = "display:flex;align-items:center;gap:12px;padding:14px 16px;margin:10px 0;border-radius:16px;background:linear-gradient(135deg,#0F766E,#14B8A6);color:#fff;box-shadow:0 4px 14px rgba(15,118,110,.35);cursor:pointer";
+    card.innerHTML =
+      '<span style="font-size:26px">⚡</span>' +
+      '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">12·6省考对答案 <span style="font-size:10px;background:rgba(255,255,255,.28);border-radius:99px;padding:2px 7px;vertical-align:2px">八省分区</span></div>' +
+      '<div style="font-size:12px;opacity:.92;margin-top:3px">江苏·四川·广东·北京·上海等八省回忆版，分省上架，考完就来对</div></div>' +
+      '<span style="font-size:13px;font-weight:700;opacity:.95">去对 ›</span>';
+    card.addEventListener("click", function(){
+      window.location.href = "duisheng.html";
+    });
+    if (mode === "before") anchor.parentNode.insertBefore(card, anchor);
+    else if (mode === "after") anchor.parentNode.insertBefore(card, anchor.nextSibling);
+    else anchor.parentNode.insertBefore(card, anchor);
+  }
+
   /* ---------- 12月省考专区入口卡片（紧随对答案卡片，八省市本土题型专项） ---------- */
   function addSkCard(){
     if (document.getElementById("yc-sk-card")) return;
@@ -2019,9 +2054,9 @@ document.addEventListener('click', function(e){
       if (g.textContent.indexOf("国考专题页") > -1) g.classList.add("yc-grid-3");
     });
   }
-  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addTyenCard(); addBetaBanner(); addFbBanner(); addVideoBanner(); });
+  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addDuiCard(); addDuiSkCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addTyenCard(); addBetaBanner(); addFbBanner(); addVideoBanner(); });
     mo.observe(document.body, {childList: true, subtree: true});
-    addScanCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addTyenCard(); addBetaBanner(); addFbBanner(); addVideoBanner();
+    addScanCard(); addDuiCard(); addDuiSkCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addTyenCard(); addBetaBanner(); addFbBanner(); addVideoBanner();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
