@@ -1,4 +1,5 @@
-/* yc-account.js v15: 注册修复+面板改进——①cloudGet 区分「键不存在」与「网络故障」（v14 误判空响应为故障，12-01 18:02 起新用户全部注册失败，本版修复）；②账号面板补「退出登录」入口（与同步面板同款逻辑，两处都有退出）；③登录/注册页签对调，登录在前、注册在后；④首访强制公告弹窗下架（用户明确要求）
+/* yc-account.js v16: Cookie 兜底——部分学生浏览器「每次关闭清空 localStorage」，账号与同步码丢失导致反复登录、积分清零、弹窗重弹。现写账号时同步写一份 Cookie 副本（180 天，不含明文手机号），localStorage 缺失时从 Cookie 恢复账号并接回同步码，走既有云端绑定自愈合并，学生无感
+   v15: 注册修复+面板改进——①cloudGet 区分「键不存在」与「网络故障」（v14 误判空响应为故障，12-01 18:02 起新用户全部注册失败，本版修复）；②账号面板补「退出登录」入口（与同步面板同款逻辑，两处都有退出）；③登录/注册页签对调，登录在前、注册在后；④首访强制公告弹窗下架（用户明确要求）
    v14: 同步检修——①注册/登录查云端绑定时网络失败改为重试+明确报错（fail-closed，杜绝网络抖动窗口生成新学习码造成一号两码数据分家）；②启动自愈：本机同步码与云端绑定不一致时（历史裂号设备）自动改绑到绑定码并触发拉取合并，老数据接回
    v12: 注册/登录面板拆双页签——「注册（新用户）」与「登录（老账号）」独立入口，登录只填手机号即接回账号；登录模式填到未注册手机号时自动切回注册视图并预填手机号
    v11: 强制注册口径统一——公告强推与注册面板删除「暂不注册」类按钮（刷题已强制注册，弹窗不再提供绕过入口，点遮罩仍可关闭）；注册输入框加必填星号（手机号×2、昵称）
@@ -101,9 +102,38 @@
   function wr(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
   function track(ev,extra){ try{ if(window.YCTrack&&window.YCTrack.track)window.YCTrack.track(ev,extra); }catch(e){} }
-  function getAcc(){ var a=rd(ACC); return (a&&a.md5)?a:null; }
+  function getAcc(){
+    var a=rd(ACC);
+    if(a&&a.md5)return a;
+    /* v16 兜底：localStorage 被清空但 Cookie 副本还在 → 恢复账号（不含明文手机号）并接回同步码；
+       appliedTs=0 触发同步层拉取合并，云端绑定自愈（boot 内）随后把数据接回，学生无感 */
+    var c=rdAccCookie();
+    if(c&&c.md5&&c.code){
+      wr(ACC,c);
+      setSyncCode(c.code);
+      track('acc_ck_restore');
+      return c;
+    }
+    return null;
+  }
   function getSync(){ return rd(SYNC_FLAG)||{}; }
   function setSyncCode(code){ var s=getSync(); if(!s.code){ s.code=code; s.appliedTs=s.appliedTs||0; s.lastLocalTs=Date.now(); wr(SYNC_FLAG,s);} }
+
+  /* ---------- v16 Cookie 兜底：账号副本（不含明文手机号，明文只存 localStorage 不进 Cookie） ---------- */
+  var ACC_CK='ycgk.acc.v1';
+  function wrAccCookie(acc){
+    try{
+      var c={v:1,md5:acc.md5,tail:acc.tail||'',prov:acc.prov||'',ts:acc.ts||0,code:acc.code||'',inv:acc.inv||'',nick:acc.nick||''};
+      document.cookie=ACC_CK+'='+encodeURIComponent(JSON.stringify(c))+';max-age='+(180*86400)+';path=/;SameSite=Lax';
+    }catch(e){}
+  }
+  function rdAccCookie(){
+    try{
+      var m=document.cookie.match(new RegExp('(?:^|;\\s*)'+ACC_CK+'=([^;]*)'));
+      return m?JSON.parse(decodeURIComponent(m[1])):null;
+    }catch(e){ return null; }
+  }
+  function saveAcc(v){ wr(ACC,v); wrAccCookie(v); }
 
   /* ---------- 云端 IO（双线路，与同步层同款） ---------- */
   /* v15 关键修复：区分「键不存在」与「网络故障」——未注册手机号查绑定，两条线都返回空内容，
@@ -497,7 +527,7 @@
         }
         /* 本地留底：完整手机号只存学生本机（localStorage），不上传云端；云端仍只存哈希+尾号 */
         var acc={v:2,md5:h,ph:phone,tail:tail,prov:prov,ts:bindTs||Date.now(),code:code,inv:invParam()||'',nick:nick||(prevAcc&&prevAcc.nick)||''};
-        wr(ACC,acc);
+        saveAcc(acc);
         /* 迁移记录：旧键清点挂载，不删不覆盖 */
         var n=0;
         try{ for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf('yicheng-gk-')===0||k.indexOf('yc-quiz')===0||k.indexOf('yc-notes')===0||k.indexOf('yc-invite')===0))n++;} }catch(e){}
@@ -604,7 +634,7 @@
       var err=$('yc-acc-err');
       var n=sanitizeNick($('ycNickIn').value);
       if(!n||n.length<2){ if(err)err.textContent='请填写昵称（至少 2 个字符）'; return; }
-      var acc2=getAcc(); acc2.nick=n||''; wr(ACC,acc2);
+      var acc2=getAcc(); acc2.nick=n||''; saveAcc(acc2);
       var b=$('ycNickOk'); if(b){ b.disabled=true; b.textContent='保存中…'; }
       userMutate(acc2.md5.slice(0,16),function(rec){ rec.n=n||''; },function(){
         toast(n?('昵称已改为「'+n+'」'):'昵称已清除');
@@ -798,7 +828,7 @@
         if(sy.code&&sy.code!==b.c){
           sy.code=b.c; sy.appliedTs=0; sy.lastLocalTs=Date.now();
           wr(SYNC_FLAG,sy);
-          var a2=getAcc(); if(a2){ a2.code=b.c; wr(ACC,a2); }
+          var a2=getAcc(); if(a2){ a2.code=b.c; saveAcc(a2); }
           try{ sessionStorage.setItem('yc-acc-welcome','账号已自动修复接回（数据合并中，马上刷新）'); }catch(ex){}
           setTimeout(function(){ location.reload(); },800);
         }
