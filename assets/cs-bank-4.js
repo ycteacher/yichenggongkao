@@ -894,7 +894,7 @@
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-7311","module":"changshi","prompt":"我国最大的磷矿产地贵州的磷矿类型是：","options":["鸟粪石","磷灰石","磷块岩","磷锶铝石"],"answer":2,"explanation":"贵州磷矿类型主要为磷块岩。","diff":3});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-7312","module":"changshi","prompt":"我国最大的钨矿产地江西的钨矿类型是：","options":["钨铁矿","白钨矿","钨锰矿","黑钨矿"],"answer":3,"explanation":"江西钨矿类型主要为黑钨矿。","diff":3});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-7313","module":"changshi","prompt":"我国最大的钼矿金堆城的钼矿类型是：","options":["钼钙矿","钼铅矿","辉钼矿","钼华"],"answer":2,"explanation":"金堆城钼矿类型主要为辉钼矿。","diff":2});
-(window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-7314","module":"changshi","prompt":"我国最大的铝土矿产地山西的铝土矿类型是：","options":["三水铝石","一水软铝石","刚玉","一水硬铝石"],"answer":0,"explanation":"山西铝土矿类型主要为一水硬铝石。","diff":2});
+(window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-7314","module":"changshi","prompt":"我国最大的铝土矿产地山西的铝土矿类型是：","options":["三水铝石","一水软铝石","刚玉","一水硬铝石"],"answer":3,"explanation":"山西铝土矿类型主要为一水硬铝石。","diff":2});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-7315","module":"changshi","prompt":"我国最大的磷矿产地贵州的磷矿品位特点是：","options":["品位高","品位中等","品位极低","品位低"],"answer":0,"explanation":"贵州磷矿品位高，开阳磷矿是著名富矿。","diff":1});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-7316","module":"changshi","prompt":"我国最大的镍矿金昌的镍矿品位特点是：","options":["品位较低","品位中等","品位较高","品位极低"],"answer":2,"explanation":"金昌镍矿品位较高，是我国最大镍矿。","diff":2});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-7317","module":"changshi","prompt":"我国最大的锡矿个旧的锡矿品位特点是：","options":["品位较高","品位较低","品位中等","品位极低"],"answer":0,"explanation":"个旧锡矿品位较高。","diff":1});
