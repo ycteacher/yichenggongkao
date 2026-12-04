@@ -303,7 +303,7 @@
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-1325","module":"changshi","prompt":"我国河流中被称为黄金水道的是：","options":["长江","京杭运河","黄河","珠江"],"answer":0,"explanation":"长江航运价值高，干流通航里程长，运量占全国内河运输大部分，被称为黄金水道。","diff":1});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-1326","module":"changshi","prompt":"我国土地资源的基本国情是：","options":["人地平衡","全部可耕","地多人少","人多地少"],"answer":3,"explanation":"我国土地资源的基本国情是人多地少，人均耕地面积远低于世界平均水平。","diff":3});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-1327","module":"changshi","prompt":"我国跨纬度最广的省级行政区是：","options":["新疆","海南","内蒙古","黑龙江"],"answer":1,"explanation":"海南省管辖海域辽阔，跨纬度最广；新疆是面积最大、跨经度最广的是内蒙古。","diff":2});
-(window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-1328","module":"changshi","prompt":"我国唯一内流大运河与世界文化遗产兼具的是：","options":["京杭大运河","都江堰","郑国渠","灵渠"],"answer":0,"explanation":"京杭大运河是世界上里程最长、工程最大的古代运河，2014年列入世界文化遗产。","diff":2});
+(window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-1328","module":"changshi","prompt":"我国古代开凿的、2014年列入《世界遗产名录》的运河是：","options":["京杭大运河","都江堰","郑国渠","灵渠"],"answer":0,"explanation":"京杭大运河是世界上里程最长、工程最大的古代运河，2014年列入世界文化遗产。","diff":2});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-1329","module":"changshi","prompt":"我国最大的半岛是：","options":["旅顺半岛","山东半岛","雷州半岛","辽东半岛"],"answer":1,"explanation":"山东半岛是我国最大的半岛，伸入渤海与黄海之间。","diff":2});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-1330","module":"changshi","prompt":"我国四大海域中，最浅的是：","options":["黄海","东海","渤海","南海"],"answer":2,"explanation":"渤海是我国的内海，平均深度最浅，约18米。","diff":3});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-1331","module":"changshi","prompt":"我国唯一地跨热带、亚热带、温带三个气候带的省份是：","options":["海南","台湾","云南","广东"],"answer":2,"explanation":"云南省地形复杂，气候垂直差异显著，兼有热带、亚热带、温带等多种气候类型。","diff":2});
