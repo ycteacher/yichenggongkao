@@ -917,7 +917,7 @@
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-1943","module":"changshi","prompt":"我国“深海一号”是？","options":["超深水大气田","核电站","空间站","钻井平台"],"answer":0,"explanation":"“深海一号”是我国首个自营超深水大气田，位于南海。","diff":3});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-1944","module":"changshi","prompt":"我国“白鹤滩”水电站是？","options":["世界第二大水电站","潮汐电站","世界最大水电站","抽水蓄能电站"],"answer":0,"explanation":"白鹤滩水电站装机1600万千瓦，仅次于三峡，是世界第二大水电站。","diff":1});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-1945","module":"changshi","prompt":"我国“东数西算”工程是指？","options":["数据加密","云计算标准","东电西送","将东部算力需求引导到西部数据中心处理"],"answer":3,"explanation":"东数西算工程于2022年全面启动，优化全国算力资源配置。","diff":1});
-(window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-1946","module":"changshi","prompt":"5G技术的三大应用场景不包括？","options":["超高可靠低时延通信","海量机器类通信","有线宽带接入","增强移动宽带"],"answer":2,"explanation":"5G三大场景为eMBB、uRLLD、mMTC。","diff":3});
+(window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-1946","module":"changshi","prompt":"5G技术的三大应用场景不包括？","options":["超高可靠低时延通信","海量机器类通信","有线宽带接入","增强移动宽带"],"answer":2,"explanation":"5G三大场景为eMBB、uRLLC、mMTC。","diff":3});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-1947","module":"changshi","prompt":"6G的预期商用时间大约在？","options":["2025年","2040年","2030年前后","2050年"],"answer":2,"explanation":"业界普遍预期6G将在2030年前后商用。","diff":3});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-1948","module":"changshi","prompt":"人工智能“大模型”的参数规模通常指？","options":["计算速度","存储容量","训练数据量","模型中可训练的权重数量"],"answer":3,"explanation":"大模型参数量通常达数十亿至万亿级。","diff":2});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-1949","module":"changshi","prompt":"ChatGPT所属的公司是？","options":["OpenAI","Microsoft","Meta","Google"],"answer":0,"explanation":"ChatGPT由OpenAI于2022年11月发布。","diff":3});
@@ -1009,7 +1009,7 @@
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-2035","module":"changshi","prompt":"我国“祝融号”的名称来源于？","options":["雷神","中国古代神话中的火神","水神","风神"],"answer":1,"explanation":"祝融是中国神话中的火神，寓意点燃火星探测之火。","diff":3});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-2036","module":"changshi","prompt":"我国“鹊桥”是？","options":["探测器","中继星","月球车","空间站"],"answer":1,"explanation":"鹊桥中继星为嫦娥四号提供地月通信支持。","diff":3});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-2037","module":"changshi","prompt":"我国“长征五号”的绰号是？","options":["胖五","大火箭","长五","巨无霸"],"answer":0,"explanation":"长征五号因直径大被称为“胖五”。","diff":3});
-(window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-2038","module":"changshi","prompt":"我国“神舟十七号”乘组的指令长是？","options":["景海鹏","翟志刚","杨利伟","聂海胜"],"answer":0,"explanation":"景海鹏四次飞天，是神舟十六号指令长。","diff":1});
+(window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-2038","module":"changshi","prompt":"我国“神舟十六号”乘组的指令长是？","options":["景海鹏","翟志刚","杨利伟","聂海胜"],"answer":0,"explanation":"景海鹏四次飞天，是神舟十六号指令长。","diff":1});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-2039","module":"changshi","prompt":"我国“北斗一号”系统建成于？","options":["2003年","2000年","2012年","1994年"],"answer":1,"explanation":"北斗一号于2000年建成，提供有源定位服务。","diff":1});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-2040","module":"changshi","prompt":"我国“北斗三号”全球系统建成于？","options":["2022年","2015年","2020年","2018年"],"answer":2,"explanation":"北斗三号于2020年7月31日正式开通全球服务。","diff":1});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-2041","module":"changshi","prompt":"我国“天通一号”是？","options":["气象卫星","导航卫星","移动通信卫星","侦察卫星"],"answer":2,"explanation":"天通一号是我国自主研制的移动通信卫星。","diff":1});
@@ -1020,7 +1020,7 @@
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-2046","module":"changshi","prompt":"我国“墨子号”实现的世界首次是？","options":["量子计算","星地量子密钥分发","量子隐形传态","量子存储"],"answer":1,"explanation":"墨子号实现了卫星与地面之间的量子密钥分发。","diff":1});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-2047","module":"changshi","prompt":"我国“九章”实现的世界首次是？","options":["超导量子计算","光量子计算优越性","量子通信","量子存储"],"answer":1,"explanation":"九章实现了光量子计算优越性（高斯玻色取样）。","diff":1});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-2048","module":"changshi","prompt":"我国“祖冲之号”实现的世界首次是？","options":["光量子计算","超导量子计算优越性","量子存储","量子通信"],"answer":1,"explanation":"祖冲之号实现了超导量子计算优越性。","diff":3});
-(window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-2049","module":"changshi","prompt":"我国“天算一号”是？","options":["量子计算机","超级计算机","星载智能计算机","服务器"],"answer":2,"explanation":"天算一号是我国首颗星载智能计算机。","diff":1});
+(window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-2049","module":"changshi","prompt":"我国“银河”系列是？","options":["量子计算机","超级计算机","服务器","芯片"],"answer":1,"explanation":"银河系列是我国最早的超级计算机系列，1983年银河一号使我国成为少数能研制巨型机的国家。","diff":1});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-2050","module":"changshi","prompt":"我国“天河”系列是？","options":["超级计算机","芯片","服务器","量子计算机"],"answer":0,"explanation":"天河系列是我国超级计算机，多次位居世界前列。","diff":2});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-2051","module":"changshi","prompt":"我国“神威·太湖之光”使用的处理器是？","options":["AMD霄龙","申威26010","英特尔至强","IBM POWER"],"answer":1,"explanation":"神威·太湖之光全部采用国产申威处理器。","diff":3});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-2052","module":"changshi","prompt":"我国“曙光”系列是？","options":["芯片","操作系统","服务器","超级计算机"],"answer":3,"explanation":"曙光系列是我国超级计算机品牌。","diff":1});
