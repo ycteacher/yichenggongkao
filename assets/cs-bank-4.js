@@ -213,7 +213,7 @@
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-6628","module":"changshi","prompt":"吸烟最主要的危害是：","options":["损害呼吸系统和心血管","使人兴奋","提高注意力","增强免疫力"],"answer":0,"explanation":"烟草中的有害物质损害呼吸系统和心血管系统，增加多种癌症风险。","diff":1});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-6629","module":"changshi","prompt":"过量饮酒对身体的直接损害器官是：","options":["肾脏和肺","脾脏和胰腺","肝脏和胃","心脏和大脑"],"answer":2,"explanation":"酒精直接刺激胃黏膜并经肝脏代谢，长期过量饮酒损害肝胃。","diff":3});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-6630","module":"changshi","prompt":"人体正常血压（收缩压/舒张压）理想值约为：","options":["160/100mmHg","120/80mmHg","140/90mmHg","100/60mmHg"],"answer":1,"explanation":"理想血压为收缩压<120mmHg且舒张压<80mmHg；≥140/90mmHg为高血压。","diff":1});
-(window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-6631","module":"changshi","prompt":"交通事故报警电话是：","options":["119","120","122","110"],"answer":2,"explanation":"122是交通事故报警电话，也可拨打110统一报警。","diff":2});
+(window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-6631","module":"changshi","prompt":"交通事故报警电话是：","options":["119","120","122","110"],"answer":2,"explanation":"122是交通事故专用报警电话，发生事故也可以拨打110进行统一报警求助。","diff":2});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-6632","module":"changshi","prompt":"我国面积最大的经济特区所在的省份是：","options":["广西","广东","福建","海南"],"answer":3,"explanation":"海南省全域为经济特区，是我国面积最大的经济特区。","diff":2});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-6633","module":"changshi","prompt":"我国最大的群岛所在的省份是：","options":["浙江","广东","福建","山东"],"answer":0,"explanation":"舟山群岛位于浙江省，是我国最大的群岛。","diff":3});
 (window.YC_CS_BANK=window.YC_CS_BANK||[]).push({"id":"cs-6634","module":"changshi","prompt":"我国最大的淡水湖所在的省份是：","options":["江苏","湖南","江西","安徽"],"answer":2,"explanation":"鄱阳湖位于江西省北部，是我国最大的淡水湖。","diff":2});
