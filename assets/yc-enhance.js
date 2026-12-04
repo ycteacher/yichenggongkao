@@ -72,6 +72,39 @@
     return h ? h.textContent.trim() : '';
   }
   function quizPrompt(){
+    /* v4: 表格题按行保留「|」结构，避免抓成挤连文本（此前 md-tbl 被 textContent 拆散） */
+    try {
+      var tbl = document.querySelector('.md-tbl');
+      if (tbl && tbl.parentNode){
+        var out = [], hasTbl = false;
+        var kids = tbl.parentNode.childNodes;
+        for (var i = 0; i < kids.length; i++){
+          var n = kids[i];
+          if (n === tbl){
+            hasTbl = true;
+            var rows = tbl.querySelectorAll('tr'), lines = [];
+            for (var r = 0; r < rows.length; r++){
+              var cs = rows[r].querySelectorAll('th,td'), arr = [];
+              for (var c = 0; c < cs.length; c++) arr.push((cs[c].textContent || '').trim());
+              lines.push('| ' + arr.join(' | ') + ' |');
+              if (r === 0){
+                var sep = [];
+                for (var k = 0; k < arr.length; k++) sep.push('---');
+                lines.push('| ' + sep.join(' | ') + ' |');
+              }
+            }
+            out.push(lines.join('\n'));
+          } else if (n.nodeType === 3 || n.tagName === 'P'){
+            var t = (n.textContent || '').trim();
+            if (t) out.push(t);
+          }
+        }
+        if (hasTbl){
+          var s = out.join('\n').trim();
+          if (s.length > 8) return s.slice(0, 300);
+        }
+      }
+    } catch(e){}
     var nodes = document.querySelectorAll('p.whitespace-pre-line, .whitespace-pre-line');
     for (var i = 0; i < nodes.length; i++){
       var t = (nodes[i].textContent || '').trim();
