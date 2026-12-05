@@ -7,10 +7,15 @@
     /* ===== COS 加速：静态大文件走腾讯云 COS（国内节点），失败自动回退本站地址 =====
        ycAsset('./assets/xxx.js') 返回 COS 完整地址；COS 不可用时各加载点回退 './' 原地址。 */
     window.__YC_CDN = 'https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com';
+    /* 2026-12-06 用户拍板：资产改为 github.io（本站）优先，COS 降级为回退通道（ycCdnFallback）。
+       原因：COS 密钥失效后镜像停在 12-05，学生端长期拿不到新版本；本站每次发布即时生效。 */
     window.ycAsset = function(p){
       try{ /* 本地开发守卫：127.0.0.1/localhost 一律走本站绝对地址，避免相对路径被 base 带到 github.io */
         if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) return location.origin + '/' + String(p).replace(/^\.\//,'');
-        return window.__YC_CDN + '/' + String(p).replace(/^\.\//,''); }catch(e){ return p; }
+        return String(p).replace(/^\.\//,''); }catch(e){ return p; }
+    };
+    window.ycCdnFallback = function(p){
+      try{ return window.__YC_CDN + '/' + String(p).replace(/^\.\//,''); }catch(e){ return p; }
     };
     /* ===== 修改点②：新增 ycFetch 请求兜底 + 题库失败占位 =====
        3 秒超时（AbortController）+ 失败自动重试 1 次（间隔 600ms）；两次都失败时回调 onFail，
@@ -114,17 +119,17 @@
             var nt=document.createElement('script');
             nt.src='./assets/yc-notify.js?v='+v;
             /* 修改点（P0-0c）：yc-notify 也补 COS 失败回退本站，与主JS/CSS/base.js/yc-enhance 对齐 */
-            nt.onerror=function(){ try{ var n2=document.createElement('script'); n2.src='./assets/yc-notify.js?v='+v; document.head.appendChild(n2); }catch(e){} };
+            nt.onerror=function(){ try{ var n2=document.createElement('script'); n2.src=(window.ycCdnFallback?window.ycCdnFallback('./assets/yc-notify.js'):'./assets/yc-notify.js')+'?v='+v; document.head.appendChild(n2); }catch(e){} };
             document.head.appendChild(nt);
             var sc=document.createElement('script');
             sc.type='module';sc.async=false;sc.crossOrigin='';
             sc.src=(window.ycAsset&&!ycSkipCdn()?window.ycAsset('./assets/index-b34.js'):'./assets/index-b34.js')+'?v='+v;
-            sc.onerror=function(){ try{ var s2=document.createElement('script'); s2.type='module'; s2.async=false; s2.crossOrigin=''; s2.src='./assets/index-b34.js?v='+v; document.head.appendChild(s2); }catch(e){} };
+            sc.onerror=function(){ try{ var s2=document.createElement('script'); s2.type='module'; s2.async=false; s2.crossOrigin=''; s2.src=(window.ycCdnFallback?window.ycCdnFallback('./assets/index-b34.js'):'./assets/index-b34.js')+'?v='+v; document.head.appendChild(s2); }catch(e){} };
             document.head.appendChild(sc);
             var lk=document.createElement('link');
             lk.rel='stylesheet';lk.crossOrigin='';
             lk.href=(window.ycAsset&&!ycSkipCdn()?window.ycAsset('./assets/index-C2M5URtc.css'):'./assets/index-C2M5URtc.css')+'?v='+v;
-            lk.onerror=function(){ try{ var l2=document.createElement('link'); l2.rel='stylesheet'; l2.crossOrigin=''; l2.href='./assets/index-C2M5URtc.css?v='+v; document.head.appendChild(l2); }catch(e){} };
+            lk.onerror=function(){ try{ var l2=document.createElement('link'); l2.rel='stylesheet'; l2.crossOrigin=''; l2.href=(window.ycCdnFallback?window.ycCdnFallback('./assets/index-C2M5URtc.css'):'./assets/index-C2M5URtc.css')+'?v='+v; document.head.appendChild(l2); }catch(e){} };
             document.head.appendChild(lk);
             if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',function(){ fixIcons(v); }); }
             else { fixIcons(v); }
@@ -148,7 +153,9 @@
         function ycIdxUrls(){
           var u=(window.ycAsset?window.ycAsset('./assets/qbank-index.json'):'./assets/qbank-index.json');
           if(ycSkipCdn()||u.indexOf(location.origin)===0) return [u];
-          return [u,'./assets/qbank-index.json'];
+          var urls=[u];
+          if(window.ycCdnFallback) urls.push(window.ycCdnFallback('./assets/qbank-index.json'));
+          return urls;
         }
         function ycRaceIdx(urls){
           return new Promise(function(resolve,reject){
@@ -227,7 +234,7 @@
       var s=document.createElement('script');
       if(window.ycAsset){
         s.src=window.ycAsset('./base.js');
-        s.onerror=function(){ var s2=document.createElement('script'); s2.src='base.js'; document.head.appendChild(s2); };
+        s.onerror=function(){ var s2=document.createElement('script'); s2.src=(window.ycCdnFallback?window.ycCdnFallback('./base.js'):'base.js'); document.head.appendChild(s2); };
       } else { s.src='base.js'; }
       document.head.appendChild(s);
     })();
@@ -4975,11 +4982,12 @@ document.addEventListener('click', function(e){
   /* 本批（v244，2026-12-06 现场核验整改）：①计时全域接入 qp 组件（专项刷题/整套卷子/随机组卷），正/倒计时切换+50秒/题+开考播报+剩10分钟/2-3分钟预警；②营销卡对比度修复（副标题/徽章/登录态）；③响应式 ≥768px/≥1024px 容器加宽；④一键报错链路实测正常（textdb.dev）；⑤index.html 原生 runQuiz 路径开考播报文案统一为「欢迎参加本次练习…」并补剩2-3分钟预警；题目数据零改动；qk-kongjian-01.js 不随本批 */ /* v31：yc-enhance.js 报错自动带题型（cat 字段，模块名/标题/路径三级识别）；v30：yc-enhance.js 全页面统一一键报错（独立页面 lite 模式，固定右下角，走同一报错池）；v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v25：yc-draft.js v3 修草稿纸长按弹剪切粘贴框（整页禁选+touch-callout+contextmenu拦截+手掌防误触）；v26：yc-draft.js v3 真实落地（v161仅升参数漏改文件）+国考喜报弹窗；v27：yc-draft.js v4 手机端彻底停用草稿纸（触屏短边<600px 判手机直接退出，平板/电脑保留）；v28：yc-enhance.js v25 报错池双源合并上报（修报错停在49条）；v29：yc-enhance.js 表格题报错抓取保留竖线结构（修报错快照挤连文本） */
   function load(src){ var s=document.createElement('script'); s.src=src; s.async=false; document.head.appendChild(s); }
   function loadFallback(name){
-    var cos=(window.ycAsset?window.ycAsset('./assets/'+name):'./assets/'+name)+'?v='+V;
+    /* 2026-12-06 用户拍板：本站（github.io）优先，COS 降为回退 */
     var local='./assets/'+name+'?v='+V;
-    var s1=document.createElement('script'); s1.src=cos; s1.async=false;
+    var cos=(window.ycCdnFallback?window.ycCdnFallback('./assets/'+name):'./assets/'+name)+'?v='+V;
+    var s1=document.createElement('script'); s1.src=local; s1.async=false;
     s1.onerror=function(){
-      var s2=document.createElement('script'); s2.src=local; s2.async=false;
+      var s2=document.createElement('script'); s2.src=cos; s2.async=false;
       s2.onerror=function(){ try{ sessionStorage.setItem('yc-skip-cdn','1'); }catch(e){} load(local+'&r=2'); };
       document.head.appendChild(s2);
     };
