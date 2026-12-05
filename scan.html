@@ -186,6 +186,8 @@ textarea#ocrText{width:100%;min-height:120px;border:1.5px solid #E4DACA;border-r
     if (!nat || !dispW) return;
     var scale = nat / dispW;
     var sx = cropRect.x * scale, sy = cropRect.y * scale, sw = cropRect.w * scale, sh = cropRect.h * scale;
+    /* 选框还没初始化好（极快点击/布局未完成）时退回整图，绝不给AI传0尺寸图 */
+    if (!(sw > 0 && sh > 0)) { sx = 0; sy = 0; sw = nat; sh = cropImgEl.naturalHeight; }
     var cv = document.createElement('canvas');
     var maxSide = 2000, k = Math.min(1, maxSide / Math.max(sw, sh));
     cv.width = Math.round(sw * k); cv.height = Math.round(sh * k);
@@ -214,7 +216,10 @@ textarea#ocrText{width:100%;min-height:120px;border:1.5px solid #E4DACA;border-r
   }
   function histUpdateAi(text){
     if (!curRec) return;
-    curRec.ai = text; histSave(histLoad()); histRender();
+    /* localStorage 里是另一份对象，必须按时间戳找到同一条再写回，否则讲解结果存不进去 */
+    var a = histLoad();
+    for (var i = a.length - 1; i >= 0; i--) { if (a[i].t === curRec.t) { a[i].ai = text; break; } }
+    histSave(a); histRender();
   }
   function histRender(){
     var a = histLoad(), card = document.getElementById('histCard');
@@ -270,6 +275,10 @@ textarea#ocrText{width:100%;min-height:120px;border:1.5px solid #E4DACA;border-r
   function netErrMsg(e){
     var m = e && e.message || '';
     if (/fetch|network|timeout/i.test(m)) return '网络不通畅';
+    /* 上游繁忙/过载/5xx：不透出技术细节，学生只看到“暂时繁忙” */
+    if (/ServiceUnavailable|no_available_workers|OpenAIException|overloaded|rate.?limit|\b5\d\d\b/i.test(m)) return '讲解服务这会儿有点忙';
+    m = m.replace(/\{[\s\S]*\}/, '').replace(/\*+/g, '').trim(); /* 兜底去掉原始JSON和星号噪声 */
+    if (m.length > 40) m = m.slice(0, 40);
     return m ? ('服务返回：' + m) : '服务没响应';
   }
   function callAI(prompt, ok, fail, btn, imageCanvas){
@@ -286,15 +295,22 @@ textarea#ocrText{width:100%;min-height:120px;border:1.5px solid #E4DACA;border-r
     /* 有图时走 AI 看图模式：图片直接给大模型，识别+讲解一步完成 */
     var content;
     if (imageCanvas) {
-      var k = Math.min(1, 1600 / Math.max(imageCanvas.width, imageCanvas.height));
-      var sc = document.createElement('canvas');
-      sc.width = Math.round(imageCanvas.width * k); sc.height = Math.round(imageCanvas.height * k);
-      sc.getContext('2d').drawImage(imageCanvas, 0, 0, sc.width, sc.height);
-      var dataUrl = sc.toDataURL('image/jpeg', 0.85);
-      content = [
-        { type: 'text', text: prompt },
-        { type: 'image_url', image_url: { url: dataUrl } }
-      ];
+      var dataUrl = '';
+      try {
+        var k = Math.min(1, 1600 / Math.max(imageCanvas.width, imageCanvas.height));
+        var sc = document.createElement('canvas');
+        sc.width = Math.round(imageCanvas.width * k); sc.height = Math.round(imageCanvas.height * k);
+        sc.getContext('2d').drawImage(imageCanvas, 0, 0, sc.width, sc.height);
+        dataUrl = sc.toDataURL('image/jpeg', 0.85);
+      } catch (e) { dataUrl = ''; } /* 图片处理失败就退回纯文字讲，不让按钮卡死 */
+      if (dataUrl) {
+        content = [
+          { type: 'text', text: prompt },
+          { type: 'image_url', image_url: { url: dataUrl } }
+        ];
+      } else {
+        content = prompt;
+      }
     } else {
       content = prompt;
     }

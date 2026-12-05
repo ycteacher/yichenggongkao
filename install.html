@@ -57,6 +57,20 @@
   @media(max-width:720px){.entries{grid-template-columns:1fr}}
   .back{display:block;max-width:960px;margin:22px auto 0;text-align:center;background:#B91C1C;color:#fff;border-radius:14px;padding:14px;font-size:15px;font-weight:700;text-decoration:none}
   @media(max-width:720px){.grid,.rgrid{grid-template-columns:1fr}}
+  /* ---------- 智能安装区 ---------- */
+  .smart{display:none;background:#fff;border:2px solid #B91C1C;border-radius:18px;padding:18px 16px;margin:18px 0 4px;box-shadow:0 4px 16px rgba(185,28,28,.10)}
+  .smart .s-head{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:#B91C1C}
+  .smart .s-sub{font-size:12.5px;color:#8A8378;line-height:1.7;margin-top:6px}
+  .smart .s-btn{display:block;width:100%;border:none;border-radius:14px;background:linear-gradient(135deg,#DC2626,#B91C1C);color:#fff;font-size:16px;font-weight:800;font-family:inherit;padding:14px;margin-top:14px;cursor:pointer}
+  .smart .s-btn:active{transform:scale(.98)}
+  .smart .s-btn:disabled{opacity:.6}
+  .smart .s-ok{font-size:15px;font-weight:800;color:#15803D;text-align:center;padding:6px 0}
+  .smart .s-steps{margin-top:12px}
+  .smart .s-step{display:flex;gap:10px;margin-top:10px;align-items:flex-start}
+  .smart .s-no{flex:none;width:22px;height:22px;border-radius:50%;background:#B91C1C;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .smart .s-tx{font-size:13.5px;line-height:1.7;color:#333}
+  .smart .s-tx b{color:#B91C1C}
+  .smart .s-note{font-size:11.5px;color:#8A8378;line-height:1.7;margin-top:12px;padding-top:10px;border-top:1px dashed #E5E0D4}
 </style>
 </head>
 <body>
@@ -69,6 +83,8 @@
   <div class="note">
     <b>先说清楚：</b>不装也能用——直接用浏览器打开网址就能刷题。装到桌面只是为了<b>下次一点即开、全屏无地址栏</b>，体验和 App 一样。资料在"资料领取专区"里点保存即可下载。
   </div>
+
+  <div class="smart" id="smartInstall"></div>
 
   <div class="entries">
     <a class="entry ev" href="./install-video.html">📺 视频讲解<span>动画一步一步演示 · 跟着点就行</span></a>
@@ -151,5 +167,95 @@
 
   <a class="back" href="./index.html">‹ 返回亿成公考，开始刷题</a>
 </div>
+<script>
+(function(){
+  'use strict';
+  var box = document.getElementById('smartInstall');
+  if (!box) return;
+  var deferred = null, done = false;
+  function markDone(){ done = true; try{ localStorage.setItem('ycgk.installDone.v1','1'); }catch(e){} }
+  function isStandalone(){
+    return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  }
+  function platform(){
+    var u = navigator.userAgent || '';
+    var ios = /iphone|ipad|ipod/i.test(u) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var huawei = /huawei|harmonyos|hmh\b/i.test(u) || (/android/i.test(u) && /huawei|honor|harmony/i.test(u));
+    return { ios: ios, huawei: !ios && huawei, android: !ios && !huawei && /android/i.test(u), pc: !ios && !/android/i.test(u) && !huawei };
+  }
+  function show(html){ box.innerHTML = html; box.style.display = 'block'; }
+  function hide(){ box.style.display = 'none'; }
+
+  /* 已安装（App 模式打开）：不展示任何安装引导 */
+  if (isStandalone()) {
+    markDone();
+    show('<div class="s-ok">✅ 已经装好了，你现在就是 App 模式</div>');
+    return;
+  }
+
+  /* 安卓 Chrome 系：拦截原生安装事件，一键弹窗 */
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    if (done) return;
+    deferred = e;
+    show('<div class="s-head">📲 装到桌面，一点即开</div>' +
+      '<div class="s-sub">你的手机支持一键安装，点下面按钮，在弹窗里点「安装」即可。</div>' +
+      '<button class="s-btn" id="sInstallBtn">一键安装到桌面</button>' +
+      '<div class="s-note">装的是「桌面快捷方式」（PWA），不是应用商店 APP：不占多少内存、不用商店审核，打开就是最新版。</div>');
+    document.getElementById('sInstallBtn').addEventListener('click', function(){
+      if (!deferred) return;
+      var btn = this; btn.disabled = true; btn.textContent = '正在拉起安装…';
+      deferred.prompt();
+      deferred.userChoice.then(function(choice){
+        deferred = null;
+        if (choice && choice.outcome === 'accepted') { markDone(); show('<div class="s-ok">✅ 安装成功！回桌面找「亿成公考」图标</div>'); }
+        else { btn.disabled = false; btn.textContent = '一键安装到桌面'; }
+      }).catch(function(){ btn.disabled = false; btn.textContent = '一键安装到桌面'; });
+    });
+  });
+
+  /* 安装完成事件（无论从哪个入口装） */
+  window.addEventListener('appinstalled', function(){
+    markDone();
+    show('<div class="s-ok">✅ 安装成功！回桌面找「亿成公考」图标</div>');
+  });
+
+  /* 3 秒内没等到一键安装事件 → 按平台显示差异化图文引导 */
+  setTimeout(function(){
+    if (deferred || done || box.style.display === 'block') return;
+    var p = platform();
+    if (p.ios) {
+      show('<div class="s-head">📲 iPhone / iPad 安装到桌面</div>' +
+        '<div class="s-sub">苹果限制：需要用 Safari 的「分享」菜单手动添加，三步就好。</div>' +
+        '<div class="s-steps">' +
+        '<div class="s-step"><div class="s-no">1</div><div class="s-tx">确认用 <b>Safari</b> 打开本页（其他浏览器装不了，先复制网址到 Safari 打开）</div></div>' +
+        '<div class="s-step"><div class="s-no">2</div><div class="s-tx">点浏览器底部中间的 <b>「分享」按钮</b>（方框加向上箭头图标）</div></div>' +
+        '<div class="s-step"><div class="s-no">3</div><div class="s-tx">菜单里往下找，点 <b>「添加到主屏幕」</b> → 右上角「添加」</div></div>' +
+        '</div>' +
+        '<div class="s-note">装的是桌面快捷方式，不是 App Store 下载的 APP；微信里打开的话先点右上「···」→「在浏览器中打开」。</div>');
+    } else if (p.huawei) {
+      show('<div class="s-head">📲 华为 / 鸿蒙手机安装到桌面</div>' +
+        '<div class="s-sub">用华为浏览器打开本页，三步添加：</div>' +
+        '<div class="s-steps">' +
+        '<div class="s-step"><div class="s-no">1</div><div class="s-tx">点页面<b>右下角「∷」</b>（或底部「⋮」菜单）</div></div>' +
+        '<div class="s-step"><div class="s-no">2</div><div class="s-tx">点 <b>「添加至」→「桌面」</b>（部分版本叫「添加至桌面」）</div></div>' +
+        '<div class="s-step"><div class="s-no">3</div><div class="s-tx">确认名称后点 <b>「✔」</b>，桌面出现「亿成公考」图标</div></div>' +
+        '</div>' +
+        '<div class="s-note">如果弹出「快应用快捷方式」提示属正常现象（本站支持 PWA），放心添加；用 Chrome 打开则可能直接出现一键安装按钮。</div>');
+    } else if (p.android) {
+      show('<div class="s-head">📲 安卓手机安装到桌面</div>' +
+        '<div class="s-sub">用 Chrome 打开本页，三步添加：</div>' +
+        '<div class="s-steps">' +
+        '<div class="s-step"><div class="s-no">1</div><div class="s-tx">点浏览器<b>右上角「⋮」</b></div></div>' +
+        '<div class="s-step"><div class="s-no">2</div><div class="s-tx">点 <b>「添加到主屏幕」</b> 或 <b>「安装应用」</b></div></div>' +
+        '<div class="s-step"><div class="s-no">3</div><div class="s-tx">弹窗里点「安装」，桌面出现「亿成公考」图标</div></div>' +
+        '</div>' +
+        '<div class="s-note">装的是桌面快捷方式（PWA），不是应用商店 APP；微信里打开的话先点右上「···」→「在浏览器中打开」。</div>');
+    } else {
+      hide(); /* PC 端保持原有三卡片指引，不加智能区 */
+    }
+  }, 3000);
+})();
+</script>
 </body>
 </html>
