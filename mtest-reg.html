@@ -4458,7 +4458,7 @@ document.addEventListener('click', function(e){
 (function(){
   /* 修改点（P0-0c）：精简模式跳过增强脚本，降级预案不加载非核心脚本 */
   try{ if(localStorage.getItem('yc-lite')==='1') return; }catch(e){}
-  var V='30'; /* v30：yc-enhance.js 全页面统一一键报错（独立页面 lite 模式）；v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v28：yc-enhance.js v25 报错池双源合并上报（修报错停在49条） */
+  var V='31'; /* v31：yc-enhance.js 报错自动带题型；v30：yc-enhance.js 全页面统一一键报错（独立页面 lite 模式）；v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v28：yc-enhance.js v25 报错池双源合并上报（修报错停在49条） */
   function load(src){ var s=document.createElement('script'); s.src=src; s.async=false; document.head.appendChild(s); }
   function loadFallback(name){
     var cos=(window.ycAsset?window.ycAsset('./assets/'+name):'./assets/'+name)+'?v='+V;
