@@ -123,12 +123,30 @@ body{
 /* 体素 */
 .vox{position:absolute;width:var(--vs);height:var(--vs);transform-style:preserve-3d}
 .vf{position:absolute;width:var(--vs);height:var(--vs);border:1px solid rgba(51,48,42,.5)}
+
+/* ---------- 新手导览 ---------- */
+.gbtn{margin-left:auto;flex:none;background:rgba(255,255,255,.2);border:none;color:#fff;
+  border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.kj-guide-mask{position:fixed;inset:0;z-index:200;background:rgba(20,16,12,.55);
+  display:none;align-items:center;justify-content:center;padding:20px}
+.kj-guide-mask.show{display:flex}
+.kj-guide{background:#FFFDF8;border-radius:20px;max-width:420px;width:100%;padding:22px 20px;
+  box-shadow:0 12px 40px rgba(0,0,0,.3);max-height:80vh;overflow:auto}
+.kj-guide h3{font-size:17px;font-weight:800;color:#202020}
+.kj-guide .gsub{font-size:12.5px;color:#8A8378;margin-top:4px;line-height:1.6}
+.kj-guide .gstep{display:flex;gap:10px;margin-top:14px}
+.kj-guide .gno{flex:none;width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;
+  font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.kj-guide .gtxt{font-size:13.5px;line-height:1.75;color:#3a3630}
+.kj-guide .gtxt b{color:#DC2626}
+.kj-guide .gbtns{display:flex;gap:10px;margin-top:18px}
 </style>
 </head>
 <body>
   <div class="topbar">
     <a class="back" href="./index.html">‹ 返回主页</a>
     <span class="tt">🧊 空间构造 3D 演示</span>
+    <button class="gbtn" id="btnGuide" type="button">📖 教程</button>
   </div>
   <div class="wrap">
     <div class="tip">「图形推理·空间构造」专项免费工具：把展开图真的折给你看。手指拖动旋转立方体，点一下任意面可以高亮它的对面；下面的练习题全部来自站内「空间构造」题库，边刷题边建立空间感。</div>
@@ -169,7 +187,33 @@ body{
     <div class="foot">题目与工具均在站内免费开放 · 亿成公考</div>
   </div>
 
+<div class="kj-guide-mask" id="kjGuide">
+  <div class="kj-guide">
+    <h3>🧊 三步上手这个工具</h3>
+    <div class="gsub">空间感靠「动手」建立，比死记口诀快得多：</div>
+    <div class="gstep"><div class="gno">1</div><div class="gtxt"><b>拖一拖</b>：在 3D 画面上按住拖动，立方体跟着转，转到你顺眼的视角；点「重置视角」回到默认角度。</div></div>
+    <div class="gstep"><div class="gno">2</div><div class="gtxt"><b>点一点</b>：点任意一个面，它的<b>对面</b>会变绿高亮 3 秒。找对面口诀：同行或同列<b>隔一个面</b>是对面，<b>Z 字形两端</b>是对面。</div></div>
+    <div class="gstep"><div class="gno">3</div><div class="gtxt"><b>折一折</b>：点「折叠 ▸ / 展开 ◂」看展开图变立体的全过程。做下面练习题时，点题下的「3D 折叠演示 / 3D 查看模型」，题目会自动装进上面的工具。</div></div>
+    <div class="gbtns">
+      <button class="btn red" id="gkStart" type="button" style="flex:1">开始练题</button>
+      <button class="btn ghost" id="gkClose" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+
 <script src="assets/qk-kongjian-01.js"></script>
+<script>
+(function(){
+  var KEY='yc_kj_guide_v1', mask=document.getElementById('kjGuide');
+  function seen(){ try{ localStorage.setItem(KEY,'1'); }catch(e){} }
+  function close(){ mask.classList.remove('show'); }
+  document.getElementById('btnGuide').addEventListener('click',function(){ mask.classList.add('show'); });
+  document.getElementById('gkStart').addEventListener('click',function(){ close(); seen(); });
+  document.getElementById('gkClose').addEventListener('click',function(){ close(); seen(); });
+  mask.addEventListener('click',function(e){ if(e.target===mask){ close(); seen(); } });
+  try{ if(!localStorage.getItem(KEY)) setTimeout(function(){ mask.classList.add('show'); },600); }catch(e){}
+})();
+</script>
 <script>
 (function(){
 'use strict';
