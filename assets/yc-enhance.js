@@ -539,10 +539,22 @@
     }
   }
   var mo = new MutationObserver(function(){ setTimeout(detect, 120); });
+  var startTries = 0;
+  /* 全页面统一一键报错（P1-6）：独立页面（资料/专项/对答案/视频等，无 #root 主应用）
+     也提供同款报错入口——固定右下角，报错自动带上页面标题，走同一报错池 */
+  function liteMode(){
+    mountBar();
+    bar.style.display = 'flex';
+    bar.style.top = 'auto'; bar.style.bottom = '20px'; bar.style.right = '12px'; bar.style.left = 'auto';
+    totalEl.style.display = 'none'; timerEl.style.display = 'none'; ruleEl.style.display = 'none';
+    errBtn.style.display = 'block';
+  }
   function start(){
     if (document.getElementById('root')){
       mo.observe(document.getElementById('root'), { childList: true, subtree: true });
       detect();
+    } else if (++startTries > 8){
+      liteMode();
     } else {
       setTimeout(start, 400);
     }

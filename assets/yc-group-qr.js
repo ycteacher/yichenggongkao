@@ -256,17 +256,9 @@
     var favBack = q('[data-testid="fav-back"]');
     var topicExit = q('[data-testid="topic-exit"]');
 
-    /* S3 做题页：头部下方插入「这题有问题？进群直接问」 */
+    /* S3 做题页「这题有问题？进群直接问」已下线（2026-12-06 用户要求：刷题页移除进群提示） */
     if (quizExit) {
       removeHomeCard();
-      if (!byId('yc-gqr-s3')) {
-        var e3 = entryCard('quiz', '这题有问题？进群直接问', '老师在线答疑，错题不过夜');
-        e3.id = 'yc-gqr-s3';
-        e3.style.marginTop = '10px';
-        var h3 = quizExit.parentNode;
-        if (h3 && h3.parentNode) h3.parentNode.insertBefore(e3, h3.nextSibling);
-        track('yc_group_qr_show', 'quiz', 'auto');
-      }
     } else { removeIf('yc-gqr-s3'); }
 
     /* S1 结果页：常驻小卡 + 交卷/出分后自动弹（受频控） */

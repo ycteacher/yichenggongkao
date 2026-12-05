@@ -216,7 +216,7 @@
 /* ===== Tab bar v1 ===== */
 .page-shell-bottom { padding-bottom: 78px !important; }
 .yc-tabbar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 80; display: flex; background: rgba(255,255,255,.97); border-top: 1px solid #E8E4DB; padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px)); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-.yc-tabbar button { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 2px 2px; border: none; background: none; font-size: 11px; line-height: 1.2; color: #8A8378; cursor: pointer; white-space: nowrap; }
+.yc-tabbar button { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 2px 6px; margin: -4px 0; border: none; background: none; font-size: 11px; line-height: 1.2; color: #8A8378; cursor: pointer; white-space: nowrap; }
 .yc-tabbar button.on { color: #DC2626; font-weight: 600; }
 .yc-tabbar .material-icons { font-size: 22px; }
 /* 宽屏：底栏收窄居中悬浮，网页端更精致 */
@@ -2137,14 +2137,14 @@ document.addEventListener('click', function(e){
 (function(){
   var DONE='ycgk.fbinvite.done', ACC='ycgk.fbinvite.sec';
   try{if(localStorage.getItem(DONE))return}catch(e){return}
-  var acc=0,last=Date.now(),timing=false;
+  var acc=0,last=Date.now(),timing=false,invited=false;
   try{acc=parseInt(localStorage.getItem(ACC)||'0',10)||0}catch(e){}
   function tick(){
     var now=Date.now();
     if(!document.hidden&&timing){ acc+=Math.min(10,Math.round((now-last)/1000)); }
     last=now;
     try{localStorage.setItem(ACC,String(acc))}catch(e){}
-    if(acc>=600){ showInvite(); }
+    if(acc>=600&&!invited){ invited=true; tryInvite(); }
   }
   /* 用户点了刷题按钮后开始计时 */
   document.addEventListener('click',function(e){
@@ -2155,11 +2155,36 @@ document.addEventListener('click', function(e){
     if(/(顺序刷|随机刷|开始刷题|继续刷题|第\d+套$)/.test(t)){timing=true;last=Date.now();}
   },true);
   setInterval(tick,1000);
+  /* 修复「下次再说」点不到：安全公告/体验官/喜报/模考计划层等系统弹窗可见时延迟重试，
+     避免调研弹窗被更高层弹窗盖住导致按钮点击被截走；实际弹出前不写 DONE。 */
+  function blockersVisible(){
+    try{
+      var ids=['secMask','tyenMask','xibaoMask','ycVerAnnMask'];
+      for(var i=0;i<ids.length;i++){
+        var el=document.getElementById(ids[i]);
+        if(el&&getComputedStyle(el).display!=='none')return true;
+      }
+      var ob=document.querySelector('.yc-ob-mask');
+      if(ob&&ob.classList.contains('on'))return true;
+    }catch(e){}
+    return false;
+  }
+  function quizActive(){
+    try{
+      return !!document.querySelector('[data-testid="quiz-exit"],[data-testid="pick-exit"],[data-testid="essay-exit"],[data-testid="mixpick-exit"],[data-testid="topic-exit"],[data-testid="option-0"]');
+    }catch(e){ return false; }
+  }
+  function tryInvite(){
+    /* 刷题进行中不弹（P0修复：弹窗卡住刷题流程），退出刷题后再等60秒 */
+    if(quizActive()){ setTimeout(tryInvite,60000); return; }
+    if(blockersVisible()){ setTimeout(tryInvite,30000); return; }
+    showInvite();
+  }
   function showInvite(){
     try{localStorage.setItem(DONE,'1')}catch(e){}
     try{new Image().src="https://visitor-badge.laobi.icu/badge?page_id=ycgk.fbinvite&r="+Date.now()}catch(e){}
     var ov=document.createElement('div');
-    ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10000;display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;transition:opacity .25s';
+    ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;transition:opacity .25s';
     ov.innerHTML='<div style="background:#fff;border-radius:20px;width:100%;max-width:400px;padding:26px 22px 22px;box-shadow:0 16px 48px rgba(0,0,0,.28);position:relative;text-align:center">'+
       '<button id="ycFbX" style="position:absolute;top:12px;right:16px;font-size:24px;color:#aaa;background:none;border:none;line-height:1">×</button>'+
       '<div style="font-size:34px;line-height:1">🎁</div>'+
@@ -2176,8 +2201,9 @@ document.addEventListener('click', function(e){
     document.body.appendChild(ov);
     setTimeout(function(){ov.style.opacity='1'},10);
     function close(){ov.style.opacity='0';setTimeout(function(){ov.remove()},250)}
-    ov.querySelector('#ycFbX').onclick=close;
-    ov.querySelector('#ycFbNo').onclick=close;
+    /* P0加固：addEventListener 绑定，防被后续脚本覆盖 */
+    ov.querySelector('#ycFbX').addEventListener('click',close);
+    ov.querySelector('#ycFbNo').addEventListener('click',close);
     ov.addEventListener('click',function(e){if(e.target===ov)close()});
   }
 })();
@@ -2363,6 +2389,18 @@ document.addEventListener('click', function(e){
     ov.appendChild(card);document.body.appendChild(ov);
     ov.addEventListener("click",function(e){if(e.target===ov)ov.classList.remove("on")});
   }
+  /* P0修复：同步弹窗补右上角关闭按钮（每次重渲染后补挂，点✕直接关弹层） */
+  function addSyncCloseX(){
+    if(!card)return;
+    var old=card.querySelector("#ycSyncX"); if(old)old.remove();
+    var x=document.createElement("button");
+    x.id="ycSyncX";x.type="button";x.setAttribute("aria-label","关闭");
+    x.style.cssText="position:absolute;top:10px;right:12px;width:32px;height:32px;border:none;background:none;font-size:22px;line-height:1;color:#94a3b8;cursor:pointer;padding:0";
+    x.textContent="✕";
+    x.addEventListener("click",function(){ov.classList.remove("on")});
+    card.style.position="relative";
+    card.insertBefore(x,card.firstChild);
+  }
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function openModal(){
     ensureUI();
@@ -2486,6 +2524,7 @@ document.addEventListener('click', function(e){
         }
       });
     }
+    addSyncCloseX();
     ov.classList.add("on");
   }
   function tryGen(n,cb){
@@ -4419,7 +4458,7 @@ document.addEventListener('click', function(e){
 (function(){
   /* 修改点（P0-0c）：精简模式跳过增强脚本，降级预案不加载非核心脚本 */
   try{ if(localStorage.getItem('yc-lite')==='1') return; }catch(e){}
-  var V='28'; /* v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v28：yc-enhance.js v25 报错池双源合并上报（修报错停在49条） */
+  var V='30'; /* v30：yc-enhance.js 全页面统一一键报错（独立页面 lite 模式）；v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v28：yc-enhance.js v25 报错池双源合并上报（修报错停在49条） */
   function load(src){ var s=document.createElement('script'); s.src=src; s.async=false; document.head.appendChild(s); }
   function loadFallback(name){
     var cos=(window.ycAsset?window.ycAsset('./assets/'+name):'./assets/'+name)+'?v='+V;
