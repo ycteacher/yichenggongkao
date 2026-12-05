@@ -1,0 +1,309 @@
+/* ============================================================
+   亿成公考 · 四Tab底栏注入层样式（纸墨教研体系 · 真机版 v2）
+   风险点落实：
+   ① 衬线字体仅 html.yc4-ios 启用（Songti SC/STSong/Georgia），
+      安卓默认走无衬线 800 字重，避免回退丑陋系统宋体；
+   ② 宫格按压取消 scale，改淡底色高亮（防发丝分割线抖动）；
+   ③ 阴影收敛：profile 卡 0 8px 20px rgba(22,52,95,.22)，
+      面板阴影极淡，真机观感以实际渲染为准。
+   命名空间：全部类名带 yc4- 前缀；DOM 由 yc-fourtab.js 注入。
+   ============================================================ */
+
+/* ---------- 设计变量 ---------- */
+.yc4-bar, .yc4-mine {
+  --yc4-ink: #2456A6;
+  --yc4-ink-deep: #16345F;
+  --yc4-ink-soft: #4A7BD0;
+  --yc4-ink-tint: #E8EFF9;
+  --yc4-ink-line: #C9D8EE;
+  --yc4-accent: #FF7A29;
+  --yc4-accent-deep: #B4530A;
+  --yc4-accent-tint: #FDEFE3;
+  --yc4-paper: #F4F2ED;
+  --yc4-paper-deep: #ECE9E1;
+  --yc4-card: #FDFCF9;
+  --yc4-g1: #211E19;
+  --yc4-g2: #4C4A44;
+  --yc4-g3: #8B887F;
+  --yc4-g4: #C0BDB4;
+  --yc4-hairline: #E3E0D8;
+  --yc4-hairline-deep: #D5D1C6;
+  /* 衬线仅 iOS 可用字体；安卓端 --yc4-serif 由 html.yc4-ios 规则覆盖，
+     未命中时回退到 --yc4-sans，绝不落到系统宋体 */
+  --yc4-serif: "Songti SC", "STSong", Georgia, "Times New Roman", serif;
+  --yc4-sans: -apple-system, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+  --yc4-sab: env(safe-area-inset-bottom, 0px);
+  --yc4-sat: env(safe-area-inset-top, 0px);
+}
+/* 风险点①：仅 iOS 设备启用衬线标题（JS 加 UA 判定类） */
+html.yc4-ios .yc4-bar, html.yc4-ios .yc4-mine {
+  --yc4-serif: "Songti SC", "STSong", Georgia, "Times New Roman", serif;
+}
+/* 非 iOS（安卓/桌面）：衬线变量直接指向无衬线族，标题用 800 字重撑住版面 */
+html:not(.yc4-ios) .yc4-bar, html:not(.yc4-ios) .yc4-mine {
+  --yc4-serif: var(--yc4-sans);
+}
+
+/* ---------- 底栏 ---------- */
+.yc4-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2147482000;
+  display: flex;
+  background: rgba(253, 252, 249, .96);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--yc4-hairline-deep);
+  padding: 7px 6px calc(9px + var(--yc4-sab));
+  font-family: var(--yc4-sans);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (min-width: 680px) {
+  .yc4-bar { left: 50%; right: auto; transform: translateX(-50%); max-width: 680px; border: 1px solid var(--yc4-hairline-deep); border-radius: 10px 10px 0 0; }
+}
+.yc4-bar button {
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  border: none;
+  background: none;
+  padding: 4px 2px 0;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--yc4-g3);
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.yc4-bar button svg { width: 23px; height: 23px; display: block; }
+.yc4-bar button.on { color: var(--yc4-ink); font-weight: 800; }
+.yc4-bar button.on::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 3px;
+  background: var(--yc4-ink);
+  border-radius: 0 0 2px 2px;
+}
+/* 底栏按压：图标轻微下沉反馈（无分割线，不受抖动影响） */
+.yc4-bar button svg { transition: transform .12s ease; }
+.yc4-bar button:active svg { transform: scale(.9); }
+
+/* 原底栏退场（四Tab层激活后） */
+body.yc4-on .yc-tabbar { display: none !important; }
+/* 答题/选岗/申论等全屏视图：React 移除原底栏时，新底栏同步隐藏 */
+body.yc4-nobar .yc4-bar { display: none !important; }
+
+/* ---------- 我的页（覆盖层） ---------- */
+.yc4-mine {
+  position: fixed;
+  inset: 0;
+  z-index: 2147481000;
+  background: var(--yc4-paper);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  font-family: var(--yc4-sans);
+  color: var(--yc4-g1);
+  padding: calc(14px + var(--yc4-sat)) 16px calc(96px + var(--yc4-sab));
+  display: none;
+}
+.yc4-mine.on { display: block; }
+/* 我的页打开时隐藏悬浮同步芯片，避免压在覆盖层上 */
+body.yc4-mine-open #ycChipAcc { display: none !important; }
+/* 我的页右上角收起按钮 */
+.yc4-m-close {
+  position: fixed;
+  top: calc(10px + var(--yc4-sat));
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--yc4-hairline-deep);
+  border-radius: 50%;
+  background: rgba(253, 252, 249, .9);
+  color: var(--yc4-g2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.yc4-m-close svg { width: 16px; height: 16px; }
+.yc4-mine .yc4-m-hello {
+  font-family: var(--yc4-serif);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin: 2px 0 14px;
+}
+
+/* 资料卡：墨蓝证书式（阴影收敛：0 8px 20px） */
+.yc4-m-profile {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(155deg, #1C3E77, #2456A6 58%, #2E5FA8);
+  border-radius: 8px;
+  padding: 16px;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(22, 52, 95, .22);
+  overflow: hidden;
+}
+.yc4-m-profile::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(245, 239, 226, .28);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.yc4-m-profile .yc4-av {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(245, 239, 226, .18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex: none;
+}
+.yc4-m-profile .yc4-av svg { width: 24px; height: 24px; }
+.yc4-m-profile .yc4-m-l { display: flex; gap: 12px; align-items: center; position: relative; min-width: 0; }
+.yc4-m-profile b {
+  font-family: var(--yc4-serif);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.yc4-m-profile small { font-size: 11.5px; opacity: .78; }
+.yc4-m-profile b.yc4-nick-empty { color: rgba(255, 255, 255, .75); font-weight: 500; }
+
+/* 同步状态胶囊：四态（已同步/同步中/同步失败/离线模式），状态由同步层实时镜像 */
+.yc4-sync-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(13, 30, 58, .3);
+  border: 1px solid rgba(245, 239, 226, .3);
+  border-radius: 4px;
+  padding: 5px 12px;
+  font-size: 11.5px;
+  color: #fff;
+  flex: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.yc4-sync-pill:active { background: rgba(13, 30, 58, .42); }
+.yc4-sync-pill .yc4-dot { width: 7px; height: 7px; border-radius: 50%; background: #5EE08C; flex: none; }
+.yc4-sync-pill[data-st="busy"] .yc4-dot { background: #F2C037; }
+.yc4-sync-pill[data-st="err"] .yc4-dot { background: #E5484D; }
+.yc4-sync-pill[data-st="off"] .yc4-dot { background: #9AA5A1; }
+
+/* 宫格：表格式发丝线分区，非图标墙 */
+.yc4-m-panel {
+  background: var(--yc4-card);
+  border: 1px solid var(--yc4-hairline);
+  border-radius: 6px;
+  box-shadow: 0 1px 1px rgba(33, 30, 25, .03);
+  margin-top: 14px;
+  overflow: hidden;
+}
+.yc4-mgrid { display: grid; grid-template-columns: repeat(3, 1fr); }
+.yc4-mg {
+  padding: 15px 4px 13px;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+/* 风险点②：按压改淡底色高亮，禁用 scale，防发丝分割线抖动 */
+.yc4-mg:active { background: rgba(36, 86, 166, .07); }
+.yc4-mgrid .yc4-mg:not(:nth-child(3n)) { border-right: 1px solid var(--yc4-hairline); }
+.yc4-mgrid .yc4-mg:nth-child(-n+3) { border-bottom: 1px solid var(--yc4-hairline); }
+.yc4-mg .yc4-ig {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  margin: 0 auto 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.yc4-mg .yc4-ig svg { width: 21px; height: 21px; }
+.yc4-mg .yc4-ig.blue { background: var(--yc4-ink-tint); color: var(--yc4-ink); }
+.yc4-mg .yc4-ig.orange { background: var(--yc4-accent-tint); color: var(--yc4-accent); }
+.yc4-mg .yc4-ig.green { background: #E7F2EA; color: #2E7D4F; }
+.yc4-mg .yc4-ig.gray { background: #ECEEF2; color: var(--yc4-g2); }
+.yc4-mg span { font-size: 12px; color: var(--yc4-g2); font-weight: 600; letter-spacing: .3px; display: block; }
+
+/* 列表行：发丝线 + 零装饰（按压同为淡底，不用位移/缩放） */
+.yc4-mrow { margin-top: 14px; }
+.yc4-mrow .yc4-r {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 2px;
+  border-bottom: 1px solid var(--yc4-hairline);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.yc4-mrow .yc4-r:last-child { border-bottom: none; }
+.yc4-mrow .yc4-r:active { background: rgba(33, 30, 25, .035); }
+.yc4-mrow .yc4-l { display: flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 600; color: var(--yc4-g1); }
+.yc4-mrow .yc4-l svg { width: 19px; height: 19px; color: var(--yc4-ink); flex: none; }
+.yc4-mrow .yc4-r > svg { width: 15px; height: 15px; color: var(--yc4-g4); flex: none; }
+.yc4-mrow small { font-size: 11.5px; color: var(--yc4-g3); margin-right: 6px; }
+
+/* 区块标题：衬线（仅iOS）+ 墨规线；安卓为无衬线 800 字重 */
+.yc4-sec-title {
+  font-family: var(--yc4-serif);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--yc4-g1);
+  margin: 22px 2px 10px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  letter-spacing: .5px;
+}
+.yc4-sec-title::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 15px;
+  background: var(--yc4-ink);
+  margin-right: 9px;
+  border-radius: 1px;
+}
+
+/* 空状态：数据未就绪时的占位（不写死假数据） */
+.yc4-empty { font-size: 12px; color: var(--yc4-g3); }
+
+/* ---------- 视频页挂底栏 ---------- */
+body.yc4-videos { padding-bottom: calc(72px + var(--yc4-sab, 0px)) !important; }
+
+/* ---------- 动效克制 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .yc4-bar button svg { transition: none !important; }
+  .yc4-bar button:active svg { transform: none !important; }
+}
