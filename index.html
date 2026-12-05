@@ -237,7 +237,7 @@
 /* ===== Tab bar v1 ===== */
 .page-shell-bottom { padding-bottom: 78px !important; }
 .yc-tabbar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 80; display: flex; background: rgba(255,255,255,.97); border-top: 1px solid #E8E4DB; padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px)); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-.yc-tabbar button { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 2px 2px; border: none; background: none; font-size: 11px; line-height: 1.2; color: #8A8378; cursor: pointer; white-space: nowrap; }
+.yc-tabbar button { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 2px 6px; margin: -4px 0; border: none; background: none; font-size: 11px; line-height: 1.2; color: #8A8378; cursor: pointer; white-space: nowrap; }
 .yc-tabbar button.on { color: #DC2626; font-weight: 600; }
 .yc-tabbar .material-icons { font-size: 22px; }
 /* 宽屏：底栏收窄居中悬浮，网页端更精致 */
@@ -604,26 +604,14 @@ body.yc-ui { padding-top: 60px !important; }
 .yc-sk-dots i:nth-child(3){animation-delay:.4s}
 @keyframes ycsk{0%,100%{opacity:.25}50%{opacity:1}}
 </style><style>
-/* 窄屏顶栏防挤压：品牌行固定，功能按钮换行横向滚动 */
+/* 窄屏顶栏防挤压：品牌行固定，功能按钮固定布局（P1改版：取消横向滚动） */
 @media (max-width:700px){
   .yc-topbar{flex-wrap:wrap;row-gap:5px;padding-top:8px;padding-bottom:8px}
   .yc-brand{flex:0 0 auto}
   .yc-brand-sub{display:none}
   .yc-brand-name{white-space:nowrap}
-  .yc-top-actions{flex:1 1 100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .yc-top-actions::-webkit-scrollbar{display:none}
+  .yc-top-actions{flex:1 1 100%;overflow:visible;scrollbar-width:none}
   body.yc-ui{padding-top:92px!important}
-}
-/* 首页筛选标签优化：一键更新/选择方向/积分提到行首可视区（order 不改 DOM，注入按钮不受影响） */
-@media (max-width:700px){
-  .yc-top-actions #ycChipUpd{order:-30}
-  .yc-top-actions #ycChipDir{order:-20}
-  .yc-top-actions #ycChipPts{order:-10}
-}
-/* 滚动容器右缘溢出视觉暗示：还有更多标签时右缘 26px 渐隐，滚到尽头自动取消（JS 加/去 yc-ta-more 类） */
-.yc-top-actions.yc-ta-more{
-  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent);
-  mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent);
 }
 </style><style>
 /* ===== 修改点④：顶部空白修复（保守方案） =====
@@ -893,30 +881,15 @@ document.addEventListener('click', function(e){
     '<div class="yc-brand-sub">亿成老师团队倾心打造 · 题库持续更新</div></div></div>' +
     '<div class="yc-top-actions">' +
     '<div class="yc-chip" id="ycChipPts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15.5s-4.8-3-4.8-6.4A2.7 2.7 0 0 1 12 7.4a2.7 2.7 0 0 1 4.8 1.7c0 3.4-4.8 6.4-4.8 6.4z"/></svg><span id="ycPtsShort">0</span></div>' +
-    '<div class="yc-chip" id="ycChipDir"><span id="ycChipDirText">选择方向</span><span class="yc-arrow">▼</span></div>' +
-    '<div class="yc-chip yc-chip-upd" id="ycChipUpd" role="button" aria-label="一键更新：卡顿、打不开或数据不新时，点这里刷新整个应用到最新版" title="一键更新：卡顿、打不开或数据不新时，点这里刷新整个应用到最新版">⟳ 一键更新</div>' +
     '</div>';
   document.body.appendChild(topbar);
   document.body.classList.add("yc-ui");
-
-  /* 首页筛选标签溢出暗示：窄屏下标签栏可横向滚动，右侧还有内容时加 yc-ta-more（右缘渐隐），滚到尽头自动取消 */
-  (function(){
-    var ta = topbar.querySelector(".yc-top-actions");
-    if (!ta) return;
-    function updTaMore(){
-      var more = ta.scrollWidth > ta.clientWidth + 2 && ta.scrollLeft + ta.clientWidth < ta.scrollWidth - 2;
-      ta.classList.toggle("yc-ta-more", more);
-    }
-    ta.addEventListener("scroll", updTaMore, {passive:true});
-    window.addEventListener("resize", updTaMore);
-    setTimeout(updTaMore, 300);
-    setTimeout(updTaMore, 1600);
-  })();
 
   function refreshChips(){
     var s = getState();
     var t = document.getElementById("ycChipDirText");
     var chip = document.getElementById("ycChipDir");
+    if (!t || !chip) return;
     if (s.province && s.examType) {
       t.textContent = s.province + " · " + s.examType;
       chip.classList.add("yc-chip-done");
@@ -994,7 +967,8 @@ document.addEventListener('click', function(e){
     mask.classList.add("on"); modal.classList.add("on");
   }
 
-  document.getElementById("ycChipDir").addEventListener("click", function(){
+  var dirChip = document.getElementById("ycChipDir");
+  if (dirChip) dirChip.addEventListener("click", function(){
     var s = getState();
     if (s.province && s.examType) openAdvice(); else openSheet();
   });
@@ -2043,7 +2017,8 @@ document.addEventListener('click', function(e){
     c.addEventListener("click", function(){
       window.location.href = "yiyuan.html";
     });
-    shell.insertBefore(c, shell.firstChild);
+    /* P1改版：营销卡后移出首屏，挂到首页内容末尾 */
+    shell.appendChild(c);
   }
 
   /* ---------- 体验官活动卡（1元课卡下方） ---------- */
@@ -2066,10 +2041,11 @@ document.addEventListener('click', function(e){
       try{ if (window.YCTrack) YCTrack.track('ty_home_card'); }catch(e){}
       window.location.href = "tiyan.html";
     });
+    /* P1改版：营销卡后移出首屏，挂到首页内容末尾（紧跟1元课卡） */
     var yy = document.getElementById("yc-yiyuan-card");
     if (yy && yy.nextSibling) shell.insertBefore(c, yy.nextSibling);
     else if (yy) yy.after(c);
-    else shell.insertBefore(c, shell.firstChild);
+    else shell.appendChild(c);
   }
 
   /* ---------- 启动 ---------- */
@@ -2347,7 +2323,14 @@ document.addEventListener('click', function(e){
     }catch(e){}
     return false;
   }
+  function quizActive(){
+    try{
+      return !!document.querySelector('[data-testid="quiz-exit"],[data-testid="pick-exit"],[data-testid="essay-exit"],[data-testid="mixpick-exit"],[data-testid="topic-exit"],[data-testid="option-0"]');
+    }catch(e){ return false; }
+  }
   function tryInvite(){
+    /* 刷题进行中不弹（P0修复：弹窗卡住刷题流程），退出刷题后再等60秒 */
+    if(quizActive()){ setTimeout(tryInvite,60000); return; }
     if(blockersVisible()){ setTimeout(tryInvite,30000); return; }
     showInvite();
   }
@@ -2372,8 +2355,9 @@ document.addEventListener('click', function(e){
     document.body.appendChild(ov);
     setTimeout(function(){ov.style.opacity='1'},10);
     function close(){ov.style.opacity='0';setTimeout(function(){ov.remove()},250)}
-    ov.querySelector('#ycFbX').onclick=close;
-    ov.querySelector('#ycFbNo').onclick=close;
+    /* P0加固：onclick + addEventListener 双绑定，防被后续脚本覆盖；触屏 click 由浏览器合成，无需额外 touch 处理 */
+    ov.querySelector('#ycFbX').addEventListener('click',close);
+    ov.querySelector('#ycFbNo').addEventListener('click',close);
     ov.addEventListener('click',function(e){if(e.target===ov)close()});
   }
 })();
@@ -2737,6 +2721,18 @@ document.addEventListener('click', function(e){
     ov.appendChild(card);document.body.appendChild(ov);
     ov.addEventListener("click",function(e){if(e.target===ov)ov.classList.remove("on")});
   }
+  /* P0修复：同步弹窗补右上角关闭按钮（每次重渲染后补挂，点✕直接关弹层） */
+  function addSyncCloseX(){
+    if(!card)return;
+    var old=card.querySelector("#ycSyncX"); if(old)old.remove();
+    var x=document.createElement("button");
+    x.id="ycSyncX";x.type="button";x.setAttribute("aria-label","关闭");
+    x.style.cssText="position:absolute;top:10px;right:12px;width:32px;height:32px;border:none;background:none;font-size:22px;line-height:1;color:#94a3b8;cursor:pointer;padding:0";
+    x.textContent="✕";
+    x.addEventListener("click",function(){ov.classList.remove("on")});
+    card.style.position="relative";
+    card.insertBefore(x,card.firstChild);
+  }
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function toast(msg){try{var t=document.createElement("div");t.textContent=msg;t.style.cssText="position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:2147483000;background:#1F2937;color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;box-shadow:0 6px 22px rgba(0,0,0,.32);font-family:inherit";document.body.appendChild(t);setTimeout(function(){t.style.transition="opacity .4s";t.style.opacity="0"},2400);setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t)},2900)}catch(e){}}
   function openModal(){
@@ -2831,6 +2827,7 @@ document.addEventListener('click', function(e){
         wr(SYNC_FLAG,{});setChip("");openModal();
       });
     }
+    addSyncCloseX();
     ov.classList.add("on");
   }
   function addChip(){
@@ -4019,12 +4016,12 @@ document.addEventListener('click', function(e){
       }
       picked=seededShuffle(picked,paper.seed+3).slice(0,paper.total);
       if(!picked.length){ alert('题库还在加载，请稍等几秒再试'); return; }
-      runQuiz(picked,paper.name,function(res){ saveResult(paper,res); screenResult(res,paper); });
+      runQuiz(picked,paper.name,function(res){ saveResult(paper,res); screenResult(res,paper); },{countdownMin:Math.round(paper.total*1.2)});
     });
   }
   function saveResult(paper,res){
     var recs=getJSON(K_MOCK,[]);
-    recs.push({pid:paper.id,name:paper.name,score:res.score,correct:res.correct,total:res.total,rate:res.rate,mods:res.mods,ts:Date.now()});
+    recs.push({pid:paper.id,name:paper.name,score:res.score,correct:res.correct,total:res.total,rate:res.rate,mods:res.mods,secs:res.elapsed||null,ts:Date.now()});
     if(recs.length>60) recs=recs.slice(-60);
     setJSON(K_MOCK,recs); badge('ycgk.v2.mocksave');
   }
@@ -4037,21 +4034,34 @@ document.addEventListener('click', function(e){
 
   /* ---------- 屏幕5：答题 ---------- */
   var MODN={changshi:'常识',yanyu:'言语',panduan:'判断',shuliang:'数量',ziliao:'资料',tuitui:'图推',jundui:'军队',liuda:'六大'};
-  function runQuiz(qs,title,onFinish){
+  function runQuiz(qs,title,onFinish,opts){
     /* 强制注册 v2：未注册不能刷题（含套卷/今日任务入口），直接弹注册面板 */
     try{ if(window.YCGuestCap&&!window.YCGuestCap.isReg()){ ycForceReg(); return; } }catch(e){}
-    var idx=0,answers=new Array(qs.length);
+    var idx=0,answers=new Array(qs.length),t0=Date.now();
+    /* 套卷倒计时（v1）：仅套卷模式启用，按建议时长倒数；到点只提醒不强制交卷 */
+    var cdMin=(opts&&opts.countdownMin)||0, cdLeft=cdMin*60, cdIv=null;
+    function fmtCd(s){ var m=Math.floor(s/60),r=s%60; return (m<10?'0':'')+m+':'+(r<10?'0':'')+r; }
+    if(cdMin&&!cdIv){
+      cdIv=setInterval(function(){
+        cdLeft--;
+        var el=document.getElementById('ycObCd');
+        if(!el) return;
+        if(cdLeft<=0){ el.textContent='⏱ 时间到，建议交卷'; el.style.color='#dc2626'; el.style.fontWeight='700'; clearInterval(cdIv); cdIv=null; }
+        else { el.textContent='⏱ '+fmtCd(cdLeft); if(cdLeft<=60) el.style.color='#dc2626'; }
+      },1000);
+    }
     function render(){
-      var q=qs[idx],opts='',letters=['A','B','C','D'];
+      var q=qs[idx],opts2='',letters=['A','B','C','D'];
       for(var i=0;i<q.options.length;i++){
-        opts+='<div class="yc-ob-opt'+(answers[idx]===i?' sel':'')+'" data-o="'+i+'"><span class="k">'+letters[i]+'</span><span>'+esc(q.options[i])+'</span></div>';
+        opts2+='<div class="yc-ob-opt'+(answers[idx]===i?' sel':'')+'" data-o="'+i+'"><span class="k">'+letters[i]+'</span><span>'+esc(q.options[i])+'</span></div>';
       }
       var pct=Math.round((idx)/qs.length*100);
+      var cdHtml=cdMin?'<span id="ycObCd">⏱ '+fmtCd(cdLeft)+'</span>':'';
       var html='<div class="yc-ob-h" style="font-size:17px">'+esc(title)+'</div>'+
-        '<div class="yc-ob-prog"><span>第 '+(idx+1)+' / '+qs.length+' 题</span><span>'+esc(MODN[q.module]||'综合')+'</span></div>'+
+        '<div class="yc-ob-prog"><span>第 '+(idx+1)+' / '+qs.length+' 题</span><span>'+esc(MODN[q.module]||'综合')+'</span>'+cdHtml+'</div>'+
         '<div class="yc-ob-bar"><i style="width:'+pct+'%"></i></div>'+
         '<div class="yc-ob-q">'+esc(q.prompt)+'</div>'+qImage(q)+
-        opts+
+        opts2+
         '<div class="yc-ob-nav"><button class="prev" id="qPrev"'+(idx===0?' disabled':'')+'>‹ 上一题</button>'+
         '<button class="next" id="qNext">'+(idx===qs.length-1?'交卷看分 ›':'下一题 ›')+'</button></div>'+
         '<div class="yc-ob-foot">选好选项会自动记录 · 可返回修改</div>';
@@ -4069,13 +4079,14 @@ document.addEventListener('click', function(e){
       });
     }
     function finish(){
+      if(cdIv){ clearInterval(cdIv); cdIv=null; }
       var correct=0,mods={};
       for(var i=0;i<qs.length;i++){
         var m=qs[i].module||'other'; mods[m]=mods[m]||{c:0,t:0}; mods[m].t++;
         if(answers[i]===qs[i].answer){ correct++; mods[m].c++; }
       }
       var rate=Math.round(correct/qs.length*100);
-      onFinish({correct:correct,total:qs.length,rate:rate,score:rate,mods:mods,qs:qs,answers:answers,title:title});
+      onFinish({correct:correct,total:qs.length,rate:rate,score:rate,mods:mods,qs:qs,answers:answers,title:title,elapsed:Math.round((Date.now()-t0)/1000)});
     }
     render();
   }
@@ -4094,7 +4105,7 @@ document.addEventListener('click', function(e){
       rows+='<div class="yc-ob-row"><span>'+esc(MODN[m]||'综合')+'</span><span><b>'+v.c+'/'+v.t+'</b> · <span class="'+(r>=70?'g':'r')+'">'+r+'%</span></span></div>';
     }
     var html='<div class="yc-ob-h">判分结果</div><div class="yc-ob-sub">'+esc(res.title)+'</div>'+
-      '<div class="yc-ob-score"><div class="n">'+res.score+'</div><div class="t">分 · 答对 '+res.correct+'/'+res.total+' 题</div><div class="yc-ob-level">'+level+'</div></div>'+
+      '<div class="yc-ob-score"><div class="n">'+res.score+'</div><div class="t">分 · 答对 '+res.correct+'/'+res.total+' 题'+(res.elapsed?' · 用时 '+Math.floor(res.elapsed/60)+' 分 '+(res.elapsed%60)+' 秒':'')+'</div><div class="yc-ob-level">'+level+'</div></div>'+
       '<div style="background:#F7F5F0;border-radius:12px;padding:11px 14px;font-size:13px;color:#5b5560;line-height:1.7;margin-bottom:12px">💡 '+advice+'</div>'+
       '<div style="font-size:13px;font-weight:900;color:#374151;margin-bottom:4px">各模块正确率</div>'+rows+
       '<div class="yc-ob-nav"><button class="prev" id="rReview">看错题</button><button class="next" id="rPlan">按结果优化计划</button></div>'+
@@ -4847,7 +4858,7 @@ document.addEventListener('click', function(e){
 (function(){
   /* 修改点（P0-0c）：精简模式跳过增强脚本，降级预案不加载非核心脚本 */
   try{ if(localStorage.getItem('yc-lite')==='1') return; }catch(e){}
-  var V='29'; /* v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v25：yc-draft.js v3 修草稿纸长按弹剪切粘贴框（整页禁选+touch-callout+contextmenu拦截+手掌防误触）；v26：yc-draft.js v3 真实落地（v161仅升参数漏改文件）+国考喜报弹窗；v27：yc-draft.js v4 手机端彻底停用草稿纸（触屏短边<600px 判手机直接退出，平板/电脑保留）；v28：yc-enhance.js v25 报错池双源合并上报（修报错停在49条）；v29：yc-enhance.js 表格题报错抓取保留竖线结构（修报错快照挤连文本） */
+  var V='30'; /* v30：yc-enhance.js 全页面统一一键报错（独立页面 lite 模式，固定右下角，走同一报错池）；v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v25：yc-draft.js v3 修草稿纸长按弹剪切粘贴框（整页禁选+touch-callout+contextmenu拦截+手掌防误触）；v26：yc-draft.js v3 真实落地（v161仅升参数漏改文件）+国考喜报弹窗；v27：yc-draft.js v4 手机端彻底停用草稿纸（触屏短边<600px 判手机直接退出，平板/电脑保留）；v28：yc-enhance.js v25 报错池双源合并上报（修报错停在49条）；v29：yc-enhance.js 表格题报错抓取保留竖线结构（修报错快照挤连文本） */
   function load(src){ var s=document.createElement('script'); s.src=src; s.async=false; document.head.appendChild(s); }
   function loadFallback(name){
     var cos=(window.ycAsset?window.ycAsset('./assets/'+name):'./assets/'+name)+'?v='+V;
