@@ -4066,14 +4066,30 @@ document.addEventListener('click', function(e){
     try{ var pm=localStorage.getItem('ycgk.timer.pref'); if(pm==='up'||pm==='down') timerMode=pm; }catch(e){}
     var warned10=false,warned3=false;
     function fmtCd(s){ var m=Math.floor(s/60),r=s%60; return (m<10?'0':'')+m+':'+(r<10?'0':'')+r; }
-    /* 语音提示（浏览器 TTS，zh-CN）。替换点：后续可换成亿成老师录音（new Audio('音频地址').play()） */
-    function ycSpeak(text){
+    /* 语音提示：优先播放亿成老师录音（本站 assets/voice/，失败回退 COS，再回退浏览器 TTS zh-CN） */
+    var YC_VOICE_BASE='assets/voice/';
+    var YC_VOICE_CDN='https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/voice/';
+    var YC_VOICE_MAP={'欢迎参加本次练习，现在准备开始作答，3、2、1，请作答':'yc-kai.mp3','你的考试时间还有10分钟，请抓紧作答':'yc-10min.mp3','你的时间已经不多了，请把握答题节奏':'yc-3min.mp3'};
+    function ycSpeakTTS(text){
       try{
         if(!window.speechSynthesis) return;
         var u=new SpeechSynthesisUtterance(text);
         u.lang='zh-CN'; u.rate=1;
         speechSynthesis.cancel(); speechSynthesis.speak(u);
       }catch(e){}
+    }
+    function ycPlayFile(src,text,fromCdn){
+      try{
+        var a=new Audio(src);
+        a.onerror=function(){ if(!fromCdn){ ycPlayFile(YC_VOICE_CDN+YC_VOICE_MAP[text],text,true); } else { ycSpeakTTS(text); } };
+        try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+        a.play();
+      }catch(e){ ycSpeakTTS(text); }
+    }
+    function ycSpeak(text){
+      var f=YC_VOICE_MAP[text];
+      if(f){ ycPlayFile(YC_VOICE_BASE+f,text,false); return; }
+      ycSpeakTTS(text);
     }
     function startTick(){
       if(cdIv) clearInterval(cdIv);
