@@ -63,7 +63,13 @@
   function fetchTable(){
     var urls = [];
     try{ urls.push((window.ycAsset ? window.ycAsset(TABLE_LOCAL) : TABLE_LOCAL)); }catch(e){ urls.push(TABLE_LOCAL); }
-    return fetch(urls[0]).then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+    try{ if(window.ycCdnFallback) urls.push(window.ycCdnFallback(TABLE_LOCAL)); }catch(e){}
+    var i = 0;
+    function tryOne(){
+      return fetch(urls[i]).then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .catch(function(e){ i++; if (i < urls.length) return tryOne(); throw e; });
+    }
+    return tryOne();
   }
   function ledgerGet(){
     var gets = ['https://textdb.online/' + LEDGER_KEY, 'https://textdb.dev/api/data/' + LEDGER_KEY];

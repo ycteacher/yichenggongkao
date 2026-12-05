@@ -248,7 +248,7 @@
     tState.started = true;
     tState.end = Date.now() + tState.total * 60000;
     saveTimer(); renderTimer();
-    showToast('计时开始：每题 ' + SEC_PER_Q + ' 秒 × 共 ' + tState.total + ' 题');
+    if (!document.querySelector('[data-testid="quiz-timer"]')) showToast('计时开始：每题 ' + SEC_PER_Q + ' 秒 × 共 ' + tState.total + ' 题');
   }
   /* 刷题屏内的任何作答交互（点选项/上一题/下一题/答题卡）触发计时；退出与收藏不触发 */
   document.addEventListener('click', function(e){
@@ -501,7 +501,10 @@
         }
       }
       if (total > 0){
-        timerEl.style.display = 'flex'; renderTimer();
+        /* qp 顶栏计时（v244起）已覆盖时，浮动胶囊隐藏，避免双计时显示与规则冲突 */
+        var qpT = document.querySelector('[data-testid="quiz-timer"]');
+        timerEl.style.display = qpT ? 'none' : 'flex';
+        if (!qpT) renderTimer();
         /* 修改点：计时规则不再以浮层展示（挡题目）；规则信息保留在计时器长按提示与开始计时提示里 */
         ruleEl.style.display = 'none';
         /* 用时跟踪：作答开始后建会话，翻题即结算上一题用时 */

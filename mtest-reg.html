@@ -7,7 +7,11 @@
     /* ===== COS 加速：静态大文件走腾讯云 COS（国内节点），失败自动回退本站地址 =====
        ycAsset('./assets/xxx.js') 返回 COS 完整地址；COS 不可用时各加载点回退 './' 原地址。 */
     window.__YC_CDN = 'https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com';
+    /* 2026-12-06 用户拍板：资产改为 github.io（本站）优先，COS 降级为回退通道（ycCdnFallback） */
     window.ycAsset = function(p){
+      try{ return String(p).replace(/^\.\//,''); }catch(e){ return p; }
+    };
+    window.ycCdnFallback = function(p){
       try{ return window.__YC_CDN + '/' + String(p).replace(/^\.\//,''); }catch(e){ return p; }
     };
     /* ===== 修改点②：新增 ycFetch 请求兜底 + 题库失败占位 =====
@@ -112,17 +116,17 @@
             var nt=document.createElement('script');
             nt.src='./assets/yc-notify.js?v='+v;
             /* 修改点（P0-0c）：yc-notify 也补 COS 失败回退本站，与主JS/CSS/base.js/yc-enhance 对齐 */
-            nt.onerror=function(){ try{ var n2=document.createElement('script'); n2.src='./assets/yc-notify.js?v='+v; document.head.appendChild(n2); }catch(e){} };
+            nt.onerror=function(){ try{ var n2=document.createElement('script'); n2.src=(window.ycCdnFallback?window.ycCdnFallback('./assets/yc-notify.js'):'./assets/yc-notify.js')+'?v='+v; document.head.appendChild(n2); }catch(e){} };
             document.head.appendChild(nt);
             var sc=document.createElement('script');
             sc.type='module';sc.async=false;sc.crossOrigin='';
             sc.src=(window.ycAsset&&!ycSkipCdn()?window.ycAsset('./assets/index-b34.js'):'./assets/index-b34.js')+'?v='+v;
-            sc.onerror=function(){ try{ var s2=document.createElement('script'); s2.type='module'; s2.async=false; s2.crossOrigin=''; s2.src='./assets/index-b34.js?v='+v; document.head.appendChild(s2); }catch(e){} };
+            sc.onerror=function(){ try{ var s2=document.createElement('script'); s2.type='module'; s2.async=false; s2.crossOrigin=''; s2.src=(window.ycCdnFallback?window.ycCdnFallback('./assets/index-b34.js'):'./assets/index-b34.js')+'?v='+v; document.head.appendChild(s2); }catch(e){} };
             document.head.appendChild(sc);
             var lk=document.createElement('link');
             lk.rel='stylesheet';lk.crossOrigin='';
             lk.href=(window.ycAsset&&!ycSkipCdn()?window.ycAsset('./assets/index-C2M5URtc.css'):'./assets/index-C2M5URtc.css')+'?v='+v;
-            lk.onerror=function(){ try{ var l2=document.createElement('link'); l2.rel='stylesheet'; l2.crossOrigin=''; l2.href='./assets/index-C2M5URtc.css?v='+v; document.head.appendChild(l2); }catch(e){} };
+            lk.onerror=function(){ try{ var l2=document.createElement('link'); l2.rel='stylesheet'; l2.crossOrigin=''; l2.href=(window.ycCdnFallback?window.ycCdnFallback('./assets/index-C2M5URtc.css'):'./assets/index-C2M5URtc.css')+'?v='+v; document.head.appendChild(l2); }catch(e){} };
             document.head.appendChild(lk);
             if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',function(){ fixIcons(v); }); }
             else { fixIcons(v); }
@@ -206,7 +210,7 @@
       var s=document.createElement('script');
       if(window.ycAsset){
         s.src=window.ycAsset('./base.js');
-        s.onerror=function(){ var s2=document.createElement('script'); s2.src='base.js'; document.head.appendChild(s2); };
+        s.onerror=function(){ var s2=document.createElement('script'); s2.src=(window.ycCdnFallback?window.ycCdnFallback('./base.js'):'base.js'); document.head.appendChild(s2); };
       } else { s.src='base.js'; }
       document.head.appendChild(s);
     })();
@@ -4461,11 +4465,12 @@ document.addEventListener('click', function(e){
   var V='31'; /* v31：yc-enhance.js 报错自动带题型；v30：yc-enhance.js 全页面统一一键报错（独立页面 lite 模式）；v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v28：yc-enhance.js v25 报错池双源合并上报（修报错停在49条） */
   function load(src){ var s=document.createElement('script'); s.src=src; s.async=false; document.head.appendChild(s); }
   function loadFallback(name){
-    var cos=(window.ycAsset?window.ycAsset('./assets/'+name):'./assets/'+name)+'?v='+V;
+    /* 2026-12-06 用户拍板：本站（github.io）优先，COS 降为回退 */
     var local='./assets/'+name+'?v='+V;
-    var s1=document.createElement('script'); s1.src=cos; s1.async=false;
+    var cos=(window.ycCdnFallback?window.ycCdnFallback('./assets/'+name):'./assets/'+name)+'?v='+V;
+    var s1=document.createElement('script'); s1.src=local; s1.async=false;
     s1.onerror=function(){
-      var s2=document.createElement('script'); s2.src=local; s2.async=false;
+      var s2=document.createElement('script'); s2.src=cos; s2.async=false;
       s2.onerror=function(){ try{ sessionStorage.setItem('yc-skip-cdn','1'); }catch(e){} load(local+'&r=2'); };
       document.head.appendChild(s2);
     };
