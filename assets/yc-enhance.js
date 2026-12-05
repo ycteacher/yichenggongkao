@@ -71,6 +71,21 @@
     var h = document.querySelector('h1');
     return h ? h.textContent.trim() : '';
   }
+  /* v31：报错自动带题型——优先取刷题进度行里的模块名（言语/资料/图推等），
+     其次从页面标题匹配模块关键词，最后退回页面文件名 */
+  function quizCat(){
+    var CATS = ['言语','判断','数量','资料','常识','图推','申论','综应','面试','政治理论','公基','军队','事业','法律','政治'];
+    try {
+      var spans = document.querySelectorAll('span');
+      for (var i = 0; i < spans.length; i++){
+        var t = (spans[i].textContent || '').trim();
+        if (CATS.indexOf(t) > -1) return t;
+      }
+    } catch(e){}
+    var hay = (quizTitle() || '') + ' ' + (document.title || '');
+    for (var j = 0; j < CATS.length; j++){ if (hay.indexOf(CATS[j]) > -1) return CATS[j]; }
+    try { return (location.pathname.split('/').pop() || '').replace(/\.html?$/i, '') || '未知'; } catch(e){ return '未知'; }
+  }
   function quizPrompt(){
     /* v4: 表格题按行保留「|」结构，避免抓成挤连文本（此前 md-tbl 被 textContent 拆散） */
     try {
@@ -405,7 +420,7 @@
       q = '申诉-订单 ' + appeal.oids.join('、') + '（请在此补充申诉说明）';
     }
     if (!confirm('向亿成老师反馈这道题的问题？\n\n类型：' + type + '\n会一起带上：' + title + ' 第' + (pos || '?') + '题' + (qid ? '（编号 ' + qid + '）' : '') + '\n「' + q.slice(0, 50) + '…」')) return;
-    var rep = { t: new Date().toLocaleString('zh-CN', { hour12: false }), type: type, title: title, pos: pos || '', id: qid, q: q, ua: (navigator.userAgent || '').slice(0, 80) };
+    var rep = { t: new Date().toLocaleString('zh-CN', { hour12: false }), type: type, title: title, pos: pos || '', id: qid, cat: quizCat(), q: q, ua: (navigator.userAgent || '').slice(0, 80) };
     /* 紧急级别自动判定：白屏/打不开/兑换支付类 = 紧急（dash 顶部红幅提醒），题目内容类 = 普通 */
     rep.sev = /白屏|打不开|无法打开|闪退|兑换|支付/.test(type + ' ' + q) ? 'urgent' : 'normal';
     if (appeal && appeal.tag === 'appeal'){ rep.tag = 'appeal'; rep.oids = appeal.oids; try { localStorage.removeItem('yicheng-gk-appeal-prefill-v1'); } catch(e){} }

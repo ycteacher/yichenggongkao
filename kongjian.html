@@ -162,6 +162,7 @@ body{
         <button class="btn red" id="btnFold" type="button">折叠 ▸</button>
         <button class="btn ghost" id="btnReset" type="button">重置视角</button>
         <button class="btn ghost" id="btnSpin" type="button">自动旋转</button>
+        <button class="btn ghost" id="btnVoice" type="button">🔊 语音讲解</button>
       </div>
       <div class="pairline" id="pairline"></div>
       <div class="pairs" id="pairs"></div>
@@ -178,6 +179,7 @@ body{
       <div class="ctl">
         <button class="btn ghost" id="btnVoxReset" type="button">重置视角</button>
         <button class="btn ghost" id="btnVoxSpin" type="button">自动旋转</button>
+        <button class="btn ghost" id="btnVoxVoice" type="button">🔊 语音讲解</button>
       </div>
       <div class="hint" id="voxHint" style="margin-top:8px">做下面三视图题时点「3D 查看」，模型会装进这里。</div>
     </div>
@@ -552,8 +554,27 @@ updScore();
 /* 初始：装第一张展开图（折叠态） */
 if(FOLD_QS.length) buildCube(FOLD_QS[0]._net, FOLD_QS[0]._sym_of);
 if(VOX_QS.length) buildVoxels(VOX_QS[0]._voxels);
+
+/* ================= 语音讲解（翻转观察做题思路） =================
+   浏览器 TTS（zh-CN）。替换点：后续可换成亿成老师录音（new Audio('音频地址').play()） */
+function kjSpeak(text){
+  try{
+    if(!window.speechSynthesis) return;
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='zh-CN'; u.rate=1;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+var voiceBtn=document.getElementById('btnVoice');
+voiceBtn.addEventListener('click',function(){
+  kjSpeak('做空间折叠题，先拖动旋转，把立方体转到顺眼的视角；再点任意一个面，它的对面会高亮三秒。找对面口诀：同行或同列，隔一个面是对面；Z字形两端，是对面。拿不准的时候，点折叠按钮，看展开图一步步折成立体的全过程，再对照题目图案的位置逐一核对，就能锁定答案。');
+});
+var voxVoiceBtn=document.getElementById('btnVoxVoice');
+voxVoiceBtn.addEventListener('click',function(){
+  kjSpeak('做三视图题，先拖动旋转模型。正对着你的面是主视图，从左边看是左视图，从上往下看是俯视图。把三个方向看到的形状和选项逐一对照，被挡住的面要在脑子里补全，特别注意隐藏的方块数量，别数漏。');
+});
 })();
 </script>
-<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-enhance.js?v=30" onerror="var s=document.createElement('script');s.src='./assets/yc-enhance.js?v=30';document.head.appendChild(s);"></script><!-- 全页面统一一键报错（P1-6 lite 模式） -->
+<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-enhance.js?v=31" onerror="var s=document.createElement('script');s.src='./assets/yc-enhance.js?v=31';document.head.appendChild(s);"></script><!-- 全页面统一一键报错（P1-6 lite 模式） -->
 </body>
 </html>

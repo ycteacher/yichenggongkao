@@ -4038,17 +4038,44 @@ document.addEventListener('click', function(e){
     /* 强制注册 v2：未注册不能刷题（含套卷/今日任务入口），直接弹注册面板 */
     try{ if(window.YCGuestCap&&!window.YCGuestCap.isReg()){ ycForceReg(); return; } }catch(e){}
     var idx=0,answers=new Array(qs.length),t0=Date.now();
-    /* 套卷倒计时（v1）：仅套卷模式启用，按建议时长倒数；到点只提醒不强制交卷 */
-    var cdMin=(opts&&opts.countdownMin)||0, cdLeft=cdMin*60, cdIv=null;
+    /* 套卷计时（v2）：正/倒计时自由切换（记忆偏好 ycgk.timer.pref）+ 语音提示（开考播报+剩10分钟预警）。
+       到点只提醒不强制交卷；事业编/国考/省考全部套卷共用本框架。 */
+    var cdMin=(opts&&opts.countdownMin)||0, cdTotal=cdMin*60, elapsed=0, cdIv=null;
+    var timerMode='down';
+    try{ var pm=localStorage.getItem('ycgk.timer.pref'); if(pm==='up'||pm==='down') timerMode=pm; }catch(e){}
+    var warned10=false;
     function fmtCd(s){ var m=Math.floor(s/60),r=s%60; return (m<10?'0':'')+m+':'+(r<10?'0':'')+r; }
-    if(cdMin&&!cdIv){
+    /* 语音提示（浏览器 TTS，zh-CN）。替换点：后续可换成亿成老师录音（new Audio('音频地址').play()） */
+    function ycSpeak(text){
+      try{
+        if(!window.speechSynthesis) return;
+        var u=new SpeechSynthesisUtterance(text);
+        u.lang='zh-CN'; u.rate=1;
+        speechSynthesis.cancel(); speechSynthesis.speak(u);
+      }catch(e){}
+    }
+    function startTick(){
+      if(cdIv) clearInterval(cdIv);
       cdIv=setInterval(function(){
-        cdLeft--;
+        elapsed++;
         var el=document.getElementById('ycObCd');
         if(!el) return;
-        if(cdLeft<=0){ el.textContent='⏱ 时间到，建议交卷'; el.style.color='#dc2626'; el.style.fontWeight='700'; clearInterval(cdIv); cdIv=null; }
-        else { el.textContent='⏱ '+fmtCd(cdLeft); if(cdLeft<=60) el.style.color='#dc2626'; }
+        var remain=cdTotal-elapsed;
+        if(timerMode==='down'&&cdTotal){
+          if(remain<=0){ el.textContent='⏱ 时间到，建议交卷'; el.style.color='#dc2626'; el.style.fontWeight='700'; clearInterval(cdIv); cdIv=null; return; }
+          el.textContent='⏱ '+fmtCd(remain);
+          el.style.color=(remain<=60)?'#dc2626':'';
+        } else {
+          el.textContent='⏱ 已用 '+fmtCd(elapsed);
+          el.style.color='';
+        }
+        /* 倒计时剩10分钟语音预警（只报一次；切到正计时也按建议时长提醒） */
+        if(!warned10&&cdTotal>=600&&remain<=600&&remain>0){ warned10=true; ycSpeak('你的考试时间还有10分钟，请抓紧作答'); }
       },1000);
+    }
+    if(cdMin){
+      startTick();
+      ycSpeak('欢迎参加本次模考，现在准备开始作答，3、2、1，请作答');
     }
     function render(){
       var q=qs[idx],opts2='',letters=['A','B','C','D'];
@@ -4056,7 +4083,12 @@ document.addEventListener('click', function(e){
         opts2+='<div class="yc-ob-opt'+(answers[idx]===i?' sel':'')+'" data-o="'+i+'"><span class="k">'+letters[i]+'</span><span>'+esc(q.options[i])+'</span></div>';
       }
       var pct=Math.round((idx)/qs.length*100);
-      var cdHtml=cdMin?'<span id="ycObCd">⏱ '+fmtCd(cdLeft)+'</span>':'';
+      var cdHtml='';
+      if(cdMin){
+        var remain0=Math.max(0,cdTotal-elapsed);
+        cdHtml='<span id="ycObCd">⏱ '+(timerMode==='down'?fmtCd(remain0):'已用 '+fmtCd(elapsed))+'</span>'+
+          '<button type="button" id="ycObCdSw" style="border:none;background:rgba(0,0,0,.07);border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700;color:#6B6558;cursor:pointer;font-family:inherit;white-space:nowrap">'+(timerMode==='down'?'倒计时':'正计时')+'</button>';
+      }
       var html='<div class="yc-ob-h" style="font-size:17px">'+esc(title)+'</div>'+
         '<div class="yc-ob-prog"><span>第 '+(idx+1)+' / '+qs.length+' 题</span><span>'+esc(MODN[q.module]||'综合')+'</span>'+cdHtml+'</div>'+
         '<div class="yc-ob-bar"><i style="width:'+pct+'%"></i></div>'+
@@ -4067,6 +4099,18 @@ document.addEventListener('click', function(e){
         '<div class="yc-ob-foot">选好选项会自动记录 · 可返回修改</div>';
       openCard('ycObQuiz',html,{closable:true,wide:true});
       var ovEl=$('ycObQuiz');
+      var swBtn=$('ycObCdSw');
+      if(swBtn) swBtn.addEventListener('click',function(){
+        timerMode=(timerMode==='down')?'up':'down';
+        try{ localStorage.setItem('ycgk.timer.pref',timerMode); }catch(e){}
+        swBtn.textContent=(timerMode==='down'?'倒计时':'正计时');
+        var el=$('ycObCd');
+        if(el){
+          el.style.color='';
+          if(timerMode==='down'&&cdTotal){ el.textContent='⏱ '+fmtCd(Math.max(0,cdTotal-elapsed)); if(cdTotal-elapsed<=60) el.style.color='#dc2626'; }
+          else { el.textContent='⏱ 已用 '+fmtCd(elapsed); }
+        }
+      });
       ovEl.addEventListener('click',function(e){
         var o=e.target.closest?e.target.closest('[data-o]'):null;
         if(o){ answers[idx]=parseInt(o.getAttribute('data-o'),10); var all=ovEl.querySelectorAll('.yc-ob-opt'); for(var k=0;k<all.length;k++)all[k].classList.remove('sel'); o.classList.add('sel'); }
@@ -4080,6 +4124,7 @@ document.addEventListener('click', function(e){
     }
     function finish(){
       if(cdIv){ clearInterval(cdIv); cdIv=null; }
+      try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
       var correct=0,mods={};
       for(var i=0;i<qs.length;i++){
         var m=qs[i].module||'other'; mods[m]=mods[m]||{c:0,t:0}; mods[m].t++;
@@ -4848,6 +4893,58 @@ document.addEventListener('click', function(e){
   else boot();
 })();
 </script>
+<script>
+/* ---------- 速算手写板增强（v1） ----------
+   1) 手写板上方常驻提示：草稿练习区，务必写最终答案，否则 AI 无法判分；
+   2) 落笔锁定：手写落笔期间锁定页面其他按钮，提笔恢复（防误触提交/切模式）；
+   3) 手掌防误触：已有笔迹未提笔时，忽略第二触点（手掌压画布不再产生多余笔迹）。
+   纯注入层实现，不改 React bundle；AI 判错结果自带「查看标准列式」折叠解析，无需另做。 */
+(function(){
+  var HINT_ID='yc-hand-hint';
+  function ensureHint(board){
+    var wrap=board.parentNode;
+    if(!wrap||!wrap.parentNode) return;
+    if(wrap.parentNode.querySelector('#'+HINT_ID)) return;
+    var p=document.createElement('p');
+    p.id=HINT_ID;
+    p.style.cssText='margin:0 0 6px;font-size:11.5px;line-height:1.6;color:#B45309;background:#FFF7E6;border:1px solid #F1D9A8;border-radius:8px;padding:6px 9px;';
+    p.textContent='手写板是草稿练习区，请务必写下最终答案，否则 AI 无法判分';
+    wrap.parentNode.insertBefore(p,wrap);
+  }
+  /* 落笔状态跟踪（独立监听层，不干扰 React 笔迹处理） */
+  var drawing=false, activePid=null;
+  document.addEventListener('pointerdown',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('[data-testid="speed-hand-board"]'):null;
+    if(!b) return;
+    if(drawing&&activePid!==e.pointerId){
+      /* 手掌防误触：已有笔迹在画，第二触点（手掌）不再起笔 */
+      e.preventDefault(); e.stopPropagation();
+      return;
+    }
+    drawing=true; activePid=e.pointerId;
+  },true);
+  function endStroke(e){
+    if(activePid===null) return;
+    if(e&&e.pointerId!==undefined&&e.pointerId!==activePid) return;
+    drawing=false; activePid=null;
+  }
+  document.addEventListener('pointerup',endStroke,true);
+  document.addEventListener('pointercancel',endStroke,true);
+  /* 落笔期间锁定页面其他按钮（画布本身除外），提笔恢复 */
+  document.addEventListener('click',function(e){
+    if(!drawing) return;
+    var t=e.target;
+    if(t&&t.closest&&t.closest('[data-testid="speed-hand-board"]')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+  },true);
+  var mo=new MutationObserver(function(){
+    var b=document.querySelector('[data-testid="speed-hand-board"]');
+    if(b) ensureHint(b);
+  });
+  function boot(){ if(document.body) mo.observe(document.body,{childList:true,subtree:true}); else setTimeout(boot,300); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+</script>
 <script src="./assets/yc-paper-link.js?v=3" defer></script><!-- 深链：?paper=<id> 直达套卷；?bank=<分片>&from=video 视频配套一键刷题（v3） -->
 <script src="./assets/yc-group-qr.js?v=6" defer></script><!-- 内测群二维码投放：数据源 assets/group_qr_config.json，改配置即全站换码 -->
 <script src="./assets/yc-notice.js?v=3" defer></script><!-- 通用强推通知栏：云端 ycgk-notice-v1 单一数据源，强推一次+两按钮反馈+点击统计，后台看板「通知反馈」卡展示 -->
@@ -4858,7 +4955,7 @@ document.addEventListener('click', function(e){
 (function(){
   /* 修改点（P0-0c）：精简模式跳过增强脚本，降级预案不加载非核心脚本 */
   try{ if(localStorage.getItem('yc-lite')==='1') return; }catch(e){}
-  var V='30'; /* v30：yc-enhance.js 全页面统一一键报错（独立页面 lite 模式，固定右下角，走同一报错池）；v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v25：yc-draft.js v3 修草稿纸长按弹剪切粘贴框（整页禁选+touch-callout+contextmenu拦截+手掌防误触）；v26：yc-draft.js v3 真实落地（v161仅升参数漏改文件）+国考喜报弹窗；v27：yc-draft.js v4 手机端彻底停用草稿纸（触屏短边<600px 判手机直接退出，平板/电脑保留）；v28：yc-enhance.js v25 报错池双源合并上报（修报错停在49条）；v29：yc-enhance.js 表格题报错抓取保留竖线结构（修报错快照挤连文本） */
+  var V='31'; /* v31：yc-enhance.js 报错自动带题型（cat 字段，模块名/标题/路径三级识别）；v30：yc-enhance.js 全页面统一一键报错（独立页面 lite 模式，固定右下角，走同一报错池）；v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v25：yc-draft.js v3 修草稿纸长按弹剪切粘贴框（整页禁选+touch-callout+contextmenu拦截+手掌防误触）；v26：yc-draft.js v3 真实落地（v161仅升参数漏改文件）+国考喜报弹窗；v27：yc-draft.js v4 手机端彻底停用草稿纸（触屏短边<600px 判手机直接退出，平板/电脑保留）；v28：yc-enhance.js v25 报错池双源合并上报（修报错停在49条）；v29：yc-enhance.js 表格题报错抓取保留竖线结构（修报错快照挤连文本） */
   function load(src){ var s=document.createElement('script'); s.src=src; s.async=false; document.head.appendChild(s); }
   function loadFallback(name){
     var cos=(window.ycAsset?window.ycAsset('./assets/'+name):'./assets/'+name)+'?v='+V;
