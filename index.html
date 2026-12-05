@@ -630,6 +630,20 @@ body.yc-ui { padding-top: 60px !important; }
 /* 内容区顶部间距：打包运行时注入的 88px 假安全区变量会把 page-shell 顶出大片空白，直接定死 */
 .page-shell{padding-top:20px!important}
 .page-shell-compact{padding-top:16px!important}
+
+/* ---------- 全站响应式适配（P2）：平板/电脑端加宽内容区、放大字号，页面撑满屏幕 ---------- */
+@media (min-width:768px){
+  body{ font-size:16px; }
+  .page-shell,.page-shell-compact{ max-width:760px; margin-left:auto; margin-right:auto; }
+  /* React 页容器（tailwind max-w-3xl=48rem）同步加宽 */
+  .mx-auto.max-w-3xl{ max-width:760px; }
+}
+@media (min-width:1024px){
+  .page-shell,.page-shell-compact{ max-width:1000px; }
+  .mx-auto.max-w-3xl{ max-width:1000px; }
+  /* 电脑端基础字号再抬一档，阅读更舒展 */
+  body{ font-size:16.5px; }
+}
 </style></head>
   <body>
     <div id="root"></div>
@@ -4043,7 +4057,7 @@ document.addEventListener('click', function(e){
     var cdMin=(opts&&opts.countdownMin)||0, cdTotal=cdMin*60, elapsed=0, cdIv=null;
     var timerMode='down';
     try{ var pm=localStorage.getItem('ycgk.timer.pref'); if(pm==='up'||pm==='down') timerMode=pm; }catch(e){}
-    var warned10=false;
+    var warned10=false,warned3=false;
     function fmtCd(s){ var m=Math.floor(s/60),r=s%60; return (m<10?'0':'')+m+':'+(r<10?'0':'')+r; }
     /* 语音提示（浏览器 TTS，zh-CN）。替换点：后续可换成亿成老师录音（new Audio('音频地址').play()） */
     function ycSpeak(text){
@@ -4071,11 +4085,13 @@ document.addEventListener('click', function(e){
         }
         /* 倒计时剩10分钟语音预警（只报一次；切到正计时也按建议时长提醒） */
         if(!warned10&&cdTotal>=600&&remain<=600&&remain>0){ warned10=true; ycSpeak('你的考试时间还有10分钟，请抓紧作答'); }
+        /* 倒计时剩2-3分钟语音预警（只报一次） */
+        if(!warned3&&cdTotal&&remain<=180&&remain>0){ warned3=true; ycSpeak('你的时间已经不多了，请把握答题节奏'); }
       },1000);
     }
     if(cdMin){
       startTick();
-      ycSpeak('欢迎参加本次模考，现在准备开始作答，3、2、1，请作答');
+      ycSpeak('欢迎参加本次练习，现在准备开始作答，3、2、1，请作答');
     }
     function render(){
       var q=qs[idx],opts2='',letters=['A','B','C','D'];
@@ -4956,6 +4972,7 @@ document.addEventListener('click', function(e){
   /* 修改点（P0-0c）：精简模式跳过增强脚本，降级预案不加载非核心脚本 */
   try{ if(localStorage.getItem('yc-lite')==='1') return; }catch(e){}
   var V='31'; /* v31：yc-enhance.js 报错自动带题型（cat 字段，模块名/标题/路径三级识别）；v30：yc-enhance.js 全页面统一一键报错（独立页面 lite 模式，固定右下角，走同一报错池）；v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v25：yc-draft.js v3 修草稿纸长按弹剪切粘贴框（整页禁选+touch-callout+contextmenu拦截+手掌防误触）；v26：yc-draft.js v3 真实落地（v161仅升参数漏改文件）+国考喜报弹窗；v27：yc-draft.js v4 手机端彻底停用草稿纸（触屏短边<600px 判手机直接退出，平板/电脑保留）；v28：yc-enhance.js v25 报错池双源合并上报（修报错停在49条）；v29：yc-enhance.js 表格题报错抓取保留竖线结构（修报错快照挤连文本） */
+  /* 本批（v244，2026-12-06 现场核验整改）：①计时全域接入 qp 组件（专项刷题/整套卷子/随机组卷），正/倒计时切换+50秒/题+开考播报+剩10分钟/2-3分钟预警；②营销卡对比度修复（副标题/徽章/登录态）；③响应式 ≥768px/≥1024px 容器加宽；④一键报错链路实测正常（textdb.dev）；⑤index.html 原生 runQuiz 路径开考播报文案统一为「欢迎参加本次练习…」并补剩2-3分钟预警；题目数据零改动；qk-kongjian-01.js 不随本批 */ /* v31：yc-enhance.js 报错自动带题型（cat 字段，模块名/标题/路径三级识别）；v30：yc-enhance.js 全页面统一一键报错（独立页面 lite 模式，固定右下角，走同一报错池）；v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v25：yc-draft.js v3 修草稿纸长按弹剪切粘贴框（整页禁选+touch-callout+contextmenu拦截+手掌防误触）；v26：yc-draft.js v3 真实落地（v161仅升参数漏改文件）+国考喜报弹窗；v27：yc-draft.js v4 手机端彻底停用草稿纸（触屏短边<600px 判手机直接退出，平板/电脑保留）；v28：yc-enhance.js v25 报错池双源合并上报（修报错停在49条）；v29：yc-enhance.js 表格题报错抓取保留竖线结构（修报错快照挤连文本） */
   function load(src){ var s=document.createElement('script'); s.src=src; s.async=false; document.head.appendChild(s); }
   function loadFallback(name){
     var cos=(window.ycAsset?window.ycAsset('./assets/'+name):'./assets/'+name)+'?v='+V;
@@ -5120,26 +5137,26 @@ document.addEventListener('click', function(e){
 #yc-tyen-card .yc-ty-s{ color:rgba(255,255,255,.85); font-size:11px; margin-top:3px; line-height:1.5; display:block; }
 #yc-tyen-card .yc-ty-go{ flex:none; background:linear-gradient(135deg,#f5d78e,#e8b44a); color:#7a1a12; font-size:13px; font-weight:900; padding:10px 14px; border-radius:999px; letter-spacing:.03em; }
 
-/* ---------- 营销卡视觉弱化（保留入口与功能，降低对学习动线的干扰） ---------- */
+/* ---------- 营销卡视觉弱化（保留入口与功能，降低对学习动线的干扰；配色保证清晰可读） ---------- */
 #yc-yiyuan-card{ padding:9px 14px; box-shadow:none; }
 #yc-yiyuan-card::before{ height:2px; }
-#yc-yiyuan-card .yc-yy-price{ width:40px; height:40px; border-radius:11px; }
+#yc-yiyuan-card .yc-yy-price{ width:40px; height:40px; border-radius:11px; background:rgba(0,0,0,.28); border:1px solid rgba(255,224,138,.75); color:#FFE08A; }
 #yc-yiyuan-card .yc-yy-price b{ font-size:16px; }
-#yc-yiyuan-card .yc-yy-t{ font-size:13.5px; font-weight:700; }
-#yc-yiyuan-card .yc-yy-s{ font-size:10px; color:rgba(255,255,255,.72); }
-#yc-yiyuan-card .yc-yy-cd{ margin-top:3px; padding:1px 8px; font-size:9.5px; }
-#yc-yiyuan-card .yc-yy-go{ padding:7px 12px; font-size:12px; font-weight:700; }
+#yc-yiyuan-card .yc-yy-t{ font-size:13.5px; font-weight:800; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.3); }
+#yc-yiyuan-card .yc-yy-s{ font-size:10.5px; color:#FFEFDF; text-shadow:0 1px 1.5px rgba(0,0,0,.28); }
+#yc-yiyuan-card .yc-yy-cd{ margin-top:3px; padding:1px 8px; font-size:9.5px; background:rgba(0,0,0,.34); color:#FFE08A; }
+#yc-yiyuan-card .yc-yy-go{ padding:7px 12px; font-size:12px; font-weight:800; }
 @media (min-width:640px){ #yc-yiyuan-card{padding:11px 16px} #yc-yiyuan-card .yc-yy-t{font-size:14.5px} }
 #yc-tyen-card{ padding:9px 14px; box-shadow:none; }
 #yc-tyen-card::before{ height:2px; }
-#yc-tyen-card .yc-ty-price{ width:40px; height:40px; border-radius:11px; }
+#yc-tyen-card .yc-ty-price{ width:40px; height:40px; border-radius:11px; background:rgba(0,0,0,.28); border:1px solid rgba(255,224,138,.75); color:#FFE08A; }
 #yc-tyen-card .yc-ty-price b{ font-size:15px; }
-#yc-tyen-card .yc-ty-t{ font-size:13px; font-weight:700; }
-#yc-tyen-card .yc-ty-s{ font-size:10px; color:rgba(255,255,255,.72); }
-#yc-tyen-card .yc-ty-go{ padding:7px 12px; font-size:12px; font-weight:700; }
-/* 登录用户：营销卡进一步降存在感（半透明+降饱和），游客保持弱化版正常展示 */
+#yc-tyen-card .yc-ty-t{ font-size:13px; font-weight:800; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.3); }
+#yc-tyen-card .yc-ty-s{ font-size:10.5px; color:#FFEFDF; text-shadow:0 1px 1.5px rgba(0,0,0,.28); }
+#yc-tyen-card .yc-ty-go{ padding:7px 12px; font-size:12px; font-weight:800; }
+/* 登录用户：营销卡轻度降存在感（保证文字清晰可读，不再发灰） */
 body.yc-logged-in #yc-yiyuan-card,
-body.yc-logged-in #yc-tyen-card{ opacity:.55; filter:saturate(.55); }
+body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 </style>
 
 <!-- ============ 2027国考喜报弹窗（只弹一次，localStorage: ycgk.xibao.2027gk） ============ -->
