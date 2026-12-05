@@ -217,6 +217,7 @@
 <link rel="icon" type="image/png" href="./assets/ycicon-512-a.png?v=4">
     <link rel="apple-touch-icon" href="./assets/ycicon-512-a.png?v=4">
     <link rel="manifest" href="./manifest.json?v=1">
+    <link rel="stylesheet" href="./assets/yc-fourtab.css?v=1">
         <link href="./assets/material-icons.css?v=1" rel="stylesheet">
     <script>
     /* base.js 走 COS（国内秒下），失败回退本站；顶层代码自带 DOM 就绪判断，异步执行安全 */
@@ -4753,7 +4754,7 @@ document.addEventListener('click', function(e){
     if (el) el.textContent = d + ' 天 ' + pad(h) + ' 时 ' + pad(m) + ' 分 ' + pad(s) + ' 秒';
     return true;
   }
-  if (DEADLINE - new Date() <= 0) return; /* 同步码已取消：不渲染 */
+  if (DEADLINE - new Date() > 0) { /* 同步码未取消才渲染 banner；下方 ?goto= 深链代码独立执行，不随 banner 过期失效 */
   var banner = document.createElement('a');
   banner.id = 'yc-sprint-banner';
   banner.href = './sprint.html';
@@ -4790,6 +4791,7 @@ document.addEventListener('click', function(e){
   if (window.MutationObserver){
     new MutationObserver(schedule).observe(document.getElementById('root'), {childList:true, subtree:true, attributes:true, attributeFilter:['class']});
   }
+  } /* end banner 未过期条件块 */
   /* ===== ?goto= 快捷深链：sprint.html 等页面的「错题本 / 卷子」直达入口 =====
      读参暂存后清参（版本重载丢参时按暂存恢复），等底部标签栏渲染后点击对应页签；
      点击成功即清暂存，避免下次无参打开重复跳转。 */
@@ -5128,4 +5130,6 @@ document.addEventListener('click', function(e){
   document.getElementById('secGo').addEventListener('click',function(){ track('sec_pop_open'); try{ window.location.href='sec-notice.html'; }catch(e){} });
 })();
 </script>
+<script src="./assets/yc-fourtab.js?v=1" defer></script>
+
 </body></html>
