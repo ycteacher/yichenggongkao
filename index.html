@@ -152,9 +152,11 @@
         function ycSkipCdn(){ try{ return sessionStorage.getItem('yc-skip-cdn')==='1'; }catch(e){ return false; } }
         function ycIdxUrls(){
           var u=(window.ycAsset?window.ycAsset('./assets/qbank-index.json'):'./assets/qbank-index.json');
-          /* v258：COS镜像滞后期间退出索引赛跑（旧版本号抢先返回会触发版本replace，学生端来回跳）。
-             镜像与线上对齐后，恢复 urls.push(window.ycCdnFallback('./assets/qbank-index.json')) 双源赛跑。 */
-          return [u];
+          /* v259：COS镜像已对齐（2026-12-06深夜全量补传42文件并逐个md5核验一致），恢复双源赛跑。
+             版本不一致已改静默记账（v258），COS即使短暂滞后也不再打断使用中页面。 */
+          var urls=[u];
+          if(window.ycCdnFallback) urls.push(window.ycCdnFallback('./assets/qbank-index.json'));
+          return urls;
         }
         function ycRaceIdx(urls){
           return new Promise(function(resolve,reject){
