@@ -29,6 +29,7 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 .qcard{background:#FFFDF8;border:1.5px solid #F0E4D4;border-radius:16px;padding:14px 15px;margin-top:10px;box-shadow:0 2px 10px rgba(32,32,32,.04)}
 .qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .qno{font-size:11px;font-weight:800;color:#fff;background:#0F766E;border-radius:99px;padding:3px 10px}
+.qno.lk{background:#B48A2E}
 .qsrc{font-size:10.5px;color:#B3AC9E}
 .qt{font-size:14px;line-height:1.8;margin-top:9px;color:#3a3630;white-space:pre-wrap}
 .opts{margin-top:9px;display:flex;flex-direction:column;gap:5px}
@@ -68,20 +69,20 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
   <div class="foot">内容由智能抓取的网友回忆整理，仅供参考，以官方公布为准</div>
 </div>
 
-<script src="./assets/dui-sheng2027.js?v=4"></script>
+<script src="./assets/dui-sheng2027.js?v=5"></script>
 <script>
 (function(){
   var data = window.DUI_SHENG || {};
   var provinces = data.provinces || [];
+  function realItems(p){ var n=0; (p.groups||[]).forEach(function(g){ if(!g.lookup) n += (g.items||[]).length; }); return n; }
   var total = 0;
-  provinces.forEach(function(p){ (p.groups||[]).forEach(function(g){ total += (g.items||[]).length; }); });
+  provinces.forEach(function(p){ total += realItems(p); });
   if (data.updated) document.getElementById("upTime").textContent = "更新时间：" + data.updated;
   if (total) document.getElementById("cnt").textContent = "已整理 " + total + " 题";
   var list = document.getElementById("list");
   var no = 0;
   provinces.forEach(function(p){
-    var cnt = 0;
-    (p.groups||[]).forEach(function(g){ cnt += (g.items||[]).length; });
+    var cnt = realItems(p);
     var t = document.createElement("div");
     t.className = "prov-t";
     t.innerHTML = "<i></i>" + (p.name || "省份") +
@@ -100,8 +101,15 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
       gt.className = "grp-t";
       gt.innerHTML = "<i></i>" + (g.name || "题目");
       list.appendChild(gt);
+      var isLookup = !!g.lookup;
       (g.items||[]).forEach(function(it){
-        no++;
+        var head;
+        if (isLookup) {
+          head = '<span class="qno lk">速查</span><span class="qsrc">答案速查 · 非题目</span>';
+        } else {
+          no++;
+          head = '<span class="qno">' + p.name + ' · 第' + no + '题</span><span class="qsrc">网友回忆版</span>';
+        }
         var card = document.createElement("div");
         card.className = "qcard";
         var opts = (it.opts||[]).map(function(o, i){
@@ -109,7 +117,7 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
           return '<div class="opt' + (right ? ' right' : '') + '">' + "ABCD"[i] + '. ' + o + '</div>';
         }).join("");
         card.innerHTML =
-          '<div class="qhead"><span class="qno">' + p.name + ' · 第' + no + '题</span><span class="qsrc">网友回忆版</span></div>' +
+          '<div class="qhead">' + head + '</div>' +
           '<div class="qt">' + (it.q || "") + '</div>' +
           '<div class="opts">' + opts + '</div>' +
           '<div class="ansbar"><span class="ans">参考答案 ' + (it.ans || "—") + '</span>' +
