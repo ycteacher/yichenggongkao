@@ -2627,7 +2627,15 @@ document.addEventListener('click', function(e){
     /* points：balance 云端+增量、ledger 并集（按条目去重，防止重复拉取叠加翻倍，自测 S1 抓出） */
     var lpt=loc["yicheng-gk-points-v1"]||{balance:0,ledger:[]},cpt=d["yicheng-gk-points-v1"]||{balance:0,ledger:[]};
     var ledSeen={},ledOut=[];(cpt.ledger||[]).concat((lpt.ledger||[]).slice(-200)).forEach(function(x){var k=JSON.stringify(x);if(!ledSeen[k]){ledSeen[k]=1;ledOut.push(x)}});
-    out["yicheng-gk-points-v1"]={balance:(cpt.balance||0)+ch.delta.balance,ledger:ledOut.slice(-500)};
+    /* 负积分修复③：兑换前有余额校验，正常使用余额不会为负；负值=同步漂移损坏，
+       合并时归零自愈并随下次推送写回云端（受影响学员打开应用约90秒内自动恢复为0） */
+    /* 负积分修复⑤：合并时保留今日打卡标记（取日期较新的两端状态）——
+       旧逻辑重建对象时丢掉 todayDate/todayEarned，导致每轮同步后每日打卡重复触发（每90秒多+2） */
+    var _ptD=(function(){var a=lpt.todayDate||"",b=cpt.todayDate||"";return a>b?a:b})();
+    var _ptE=(function(){var a=lpt.todayDate||"",b=cpt.todayDate||"";
+      if(a>b)return lpt.todayEarned||0; if(b>a)return cpt.todayEarned||0;
+      return Math.max(lpt.todayEarned||0,cpt.todayEarned||0)})();
+    out["yicheng-gk-points-v1"]={balance:Math.max(0,(cpt.balance||0)+ch.delta.balance),ledger:ledOut.slice(-500),todayDate:_ptD,todayEarned:_ptE};
     /* skzone / yuce：deepMax（进度型映射） */
     function deepMax(a,b){
       if(a===null||a===undefined)return b;
@@ -2666,12 +2674,18 @@ document.addEventListener('click', function(e){
       var s=getSync();
       var cloudRev=cloud.v||0,localRev=s.appliedRev||0;
       if(cloudRev<localRev){pullBusy=false;cb&&cb(null,cloud);return}  /* 云端回滚/落后：以本地为准，等下次推送追平 */
+      /* 负积分修复①：基线为空（首次登录/清过同步状态）时先以云端快照为基线再算增量，
+         防止本地全量余额被当作未推送增量叠加到云端（换设备登录积分翻倍根因） */
+      if(!localStorage.getItem(BASELINE_FLAG)) setBaseline(cloud.d||{});
       var ch=diffChanges();
       var merged=mergeCloud(cloud,ch);
       var before=snapStr();
       applyToLocals(merged);
       s.appliedRev=cloudRev;s.appliedTs=cloud.ts||Date.now();s.lastLocalTs=Date.now();setSync(s);
-      if(!ch.dirty){setBaseline(snapshot())}  /* 无未推送变更时，基线对齐云端覆盖后的状态 */
+      /* 负积分修复②：基线一律对齐本次读到的云端快照（云端当前持有的就是 d）。
+         旧逻辑在有未推送变更时基线不动，导致每轮 pull 都把「云端-旧基线」差值重复叠加，
+         每90秒漂移一次、无限放大（学员积分变负几万的根因）；对齐后增量恒定、收敛。 */
+      setBaseline(cloud.d||{});
       pullBusy=false;
       cb&&cb(null,snapStr()!==before?{changed:true}:null);
     });
@@ -2698,6 +2712,12 @@ document.addEventListener('click', function(e){
     cloudRead(function(e,cloud){
       if(e){netRetry();return}
       var base=cloud||{v:0,ts:0,d:{}};
+      /* 负积分修复④：首推且基线为空时，先以云端快照为基线重算增量，防止本地全量被重复累加 */
+      if(!localStorage.getItem(BASELINE_FLAG)){
+        setBaseline(base.d||{});
+        ch=diffChanges();
+        if(!ch.dirty){pushing=false;setBaseline(snapshot());setChip("ok");cb&&cb(null);return}
+      }
       /* 云端格式为 {v,ts,w,d:快照}：mergeCloud 产出的是快照本身，必须包进 d 再写云，
          否则下次 pull 读到 d 为空会把本地当空合并（自测 S1 抓出） */
       var out=mergeCloud(base,ch);
