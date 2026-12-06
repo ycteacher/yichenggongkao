@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0元上课资格登记 · 亿成公考</title>
+<style>
+  :root{
+    --red:#A3151C; --red-deep:#7C0F14; --gold:#C9973F; --gold-light:#E8C87E;
+    --paper:#FFF8F0; --cream:#FDF3E7; --ink:#4A1512; --muted:#8A6A55; --line:#EBD9C0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  html,body{background:var(--paper); color:var(--ink);
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; line-height:1.6;}
+  .wrap{padding:0 20px; max-width:520px; margin:0 auto;}
+  .topbar{background:var(--red-dark); color:#fff; font-size:12.5px; text-align:center; padding:8px 14px; letter-spacing:1px;}
+  .topbar b{color:var(--gold-light);}
+  .hero{text-align:center; padding:26px 0 6px;}
+  .hero .emoji{font-size:44px; line-height:1;}
+  .hero h1{font-size:22px; margin:8px 0 4px; color:var(--red);}
+  .hero p{font-size:13px; color:var(--muted);}
+  .card{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 16px 18px; margin:14px 0;}
+  .card h3{font-size:15px; margin-bottom:10px;}
+  .course{background:var(--cream); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:13px; line-height:2;}
+  .course b{color:var(--red);}
+  .price{font-size:15px; font-weight:800; color:var(--red);}
+  .price s{color:var(--muted); font-weight:400; font-size:13px; margin-right:6px;}
+  .fld{margin:16px 0 0;}
+  .fld label{display:block; font-size:13.5px; font-weight:700; margin-bottom:7px;}
+  .fld label .req{color:var(--red);}
+  input[type=text],input[type=tel],input[type=number]{width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; font-size:15px; background:#fff; color:var(--ink); outline:none;}
+  input:focus{border-color:var(--gold);}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{padding:8px 14px; border:1.5px solid var(--line); border-radius:999px; font-size:13.5px; cursor:pointer; background:#fff; color:var(--ink); user-select:none;}
+  .chip.on{border-color:var(--red); background:var(--red); color:#fff; font-weight:700;}
+  .err{display:none; color:var(--red); font-size:12.5px; margin-top:14px; text-align:center;}
+  .err.show{display:block;}
+  .submit{display:block; width:100%; margin-top:22px; padding:13px 0; border:none; border-radius:999px;
+    background:linear-gradient(180deg,var(--red),var(--red-deep)); color:#fff; font-size:16px; font-weight:800;
+    letter-spacing:1px; cursor:pointer; box-shadow:0 6px 18px rgba(163,21,28,.35);}
+  .submit:disabled{opacity:.6;}
+  .note{font-size:12px; color:var(--muted); margin-top:12px; line-height:1.8; text-align:center;}
+  .okview{display:none; text-align:center; padding:30px 0 10px;}
+  .okview .emoji{font-size:52px;}
+  .okview h2{font-size:20px; color:var(--red); margin:10px 0 8px;}
+  .okview .steps{text-align:left; background:var(--cream); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:13.5px; line-height:2.1; margin-top:14px;}
+  .home{display:block; text-align:center; margin:18px auto 30px; color:var(--muted); font-size:13px;}
+</style>
+</head>
+<body>
+<div class="topbar">亿成公考 · <b>0元上课资格</b> · 名额有限</div>
+
+<div class="wrap" id="formView">
+  <div class="hero">
+    <div class="emoji">🎁</div>
+    <h1>恭喜你，占位登记</h1>
+    <p>《3天刷题技巧课》原价199元 · 你0元上</p>
+  </div>
+
+  <div class="card">
+    <div class="course">
+      · 亿成老师亲自直播，<b>12月7日（周一）晚19:00</b>开课，连上3天<br>
+      · 3天讲透六大模块 <b>153个秒题技巧</b><br>
+      · 独家<b>蒙题技巧</b>，不会做的题也能抢分<br>
+      · 课后按你的考试类型，<b>一对一整理针对性资料</b>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>填写登记信息 <span style="font-weight:400;font-size:12px;color:var(--muted)">（全部必填，约1分钟）</span></h3>
+
+    <div class="fld">
+      <label>手机号 <span class="req">*</span> <span style="font-weight:400;font-size:12px;color:var(--muted)">用于接收开课短信，请务必填写真实号码</span></label>
+      <input type="tel" id="fPhone" maxlength="11" inputmode="numeric" placeholder="11位手机号">
+    </div>
+
+    <div class="fld">
+      <label>考试类型 <span class="req">*</span></label>
+      <div class="chips" id="fExam">
+        <span class="chip" data-v="国考">国考</span>
+        <span class="chip" data-v="省考">省考</span>
+        <span class="chip" data-v="事业单位">事业单位</span>
+        <span class="chip" data-v="其他">其他</span>
+      </div>
+    </div>
+
+    <div class="fld">
+      <label>地区（省份） <span class="req">*</span></label>
+      <div class="chips" id="fRegion"></div>
+    </div>
+
+    <div class="fld">
+      <label>预计什么时候考试 <span class="req">*</span></label>
+      <div class="chips" id="fWhen">
+        <span class="chip" data-v="2027年国考">2027年国考</span>
+        <span class="chip" data-v="2027年3月省考">2027年3月省考</span>
+        <span class="chip" data-v="事业单位待定">事业单位（待定）</span>
+        <span class="chip" data-v="还没定">还没定</span>
+      </div>
+    </div>
+
+    <div class="fld">
+      <label>考试底子 <span class="req">*</span></label>
+      <div class="chips" id="fBase">
+        <span class="chip" data-v="零基础">零基础</span>
+        <span class="chip" data-v="做过一些题">做过一些题</span>
+        <span class="chip" data-v="刷过大量题">刷过大量题</span>
+      </div>
+    </div>
+
+    <div class="fld">
+      <label>年龄 <span class="req">*</span></label>
+      <input type="number" id="fAge" min="15" max="60" inputmode="numeric" placeholder="周岁">
+    </div>
+
+    <div class="fld">
+      <label>是否上过亿成老师的课（含微信小程序） <span class="req">*</span></label>
+      <div class="chips" id="fTook">
+        <span class="chip" data-v="上过">上过</span>
+        <span class="chip" data-v="没上过">没上过</span>
+      </div>
+    </div>
+
+    <div class="err" id="fErr"></div>
+    <button class="submit" id="fGo">提交登记，锁定名额</button>
+    <div class="note">提交后，开课短信将发到你的手机；<br>收到短信后按提示添加老师企业微信，由老师为你安排课程和一对一资料。</div>
+  </div>
+</div>
+
+<div class="wrap okview" id="okView">
+  <div class="emoji">🎉</div>
+  <h2>登记成功，名额已锁定！</h2>
+  <div class="steps">
+    <b>接下来你只需要做三件事：</b><br>
+    1. 留意手机短信，开课前会发到你登记的号码；<br>
+    2. 收到短信后，按提示添加<b>老师的企业微信</b>；<br>
+    3. 老师会根据你填的情况，给你安排课程和<b>一对一针对性资料</b>。<br>
+    <b>12月7日（周一）晚19:00</b>，准时开课，连上3天。
+  </div>
+  <a class="home" href="index.html">返回亿成公考首页 ›</a>
+</div>
+
+<script>
+(function(){
+  var KEY="ycgk-gift-v1";
+  var REGIONS=["北京","天津","河北","山西","内蒙古","辽宁","吉林","黑龙江","上海","江苏","浙江","安徽","福建","江西","山东","河南","湖北","湖南","广东","广西","海南","重庆","四川","贵州","云南","西藏","陕西","甘肃","青海","宁夏","新疆"];
+
+  function accInfo(){
+    try{ var a=JSON.parse(localStorage.getItem("yicheng-gk-account-v1")||"null");
+      if(a) return {tail:String(a.tail||""), ph:String(a.ph||a.phone||""), nick:String(a.nick||"")};
+    }catch(e){}
+    return {tail:"",ph:"",nick:""};
+  }
+  function myCode(){
+    try{ var s=JSON.parse(localStorage.getItem("yicheng-gk-sync-v1")||"null"); if(s&&s.code) return String(s.code); }catch(e){}
+    return "";
+  }
+  function now(){ return new Date().toLocaleString("zh-CN",{hour12:false}).slice(0,16); }
+
+  /* 预填手机号 */
+  (function(){ var a=accInfo(); if(a.ph) document.getElementById("fPhone").value=a.ph; })();
+
+  /* 省份chips */
+  (function(){
+    var box=document.getElementById("fRegion");
+    REGIONS.forEach(function(r){
+      var s=document.createElement("span"); s.className="chip"; s.setAttribute("data-v",r); s.textContent=r;
+      box.appendChild(s);
+    });
+  })();
+
+  /* chip 单选 */
+  function bindChips(id){
+    var box=document.getElementById(id);
+    box.addEventListener("click",function(e){
+      var c=e.target.closest(".chip"); if(!c) return;
+      box.querySelectorAll(".chip").forEach(function(x){ x.classList.remove("on"); });
+      c.classList.add("on");
+    });
+  }
+  ["fExam","fRegion","fWhen","fBase","fTook"].forEach(bindChips);
+  function chipVal(id){
+    var on=document.querySelector("#"+id+" .chip.on");
+    return on?on.getAttribute("data-v"):"";
+  }
+
+  function poolRead(cb){
+    var urls=["https://textdb.online/"+KEY,"https://textdb.dev/api/data/"+KEY];
+    var i=0;
+    (function next(){
+      if(i>=urls.length){ cb(null); return; }
+      fetch(urls[i]+"?t="+Date.now(),{cache:"no-store"})
+        .then(function(r){ return r.text(); })
+        .then(function(t){ var d=null; try{ d=JSON.parse(t); }catch(e){} cb(d&&d.v===1&&d.l?d:{v:1,l:[]}); })
+        .catch(function(){ i++; next(); });
+    })();
+  }
+  function poolWrite(rec,cb){
+    poolRead(function(cur){
+      var d=(cur&&cur.v===1&&cur.l)?cur:{v:1,l:[]};
+      d.l.push(rec);
+      if(d.l.length>800) d.l=d.l.slice(-800);
+      var body=JSON.stringify(d), ok=false, done=0;
+      function fin(){ done++; if(done>=2&&cb) cb(ok); }
+      fetch("https://textdb.dev/api/data/"+KEY,{method:"POST",headers:{"Content-Type":"text/plain"},body:body})
+        .then(function(r){ if(r.ok) ok=true; fin(); },fin);
+      if(body.length<1500){
+        fetch("https://textdb.online/update/?key="+encodeURIComponent(KEY)+"&value="+encodeURIComponent(body)).then(fin,fin);
+      }else{ fin(); }
+    });
+  }
+
+  var acc=accInfo();
+  document.getElementById("fGo").addEventListener("click",function(){
+    var err=document.getElementById("fErr");
+    function fail(msg){ err.textContent=msg; err.classList.add("show"); }
+    var phone=(document.getElementById("fPhone").value||"").replace(/\D/g,"");
+    var exam=chipVal("fExam"), region=chipVal("fRegion"), when=chipVal("fWhen"),
+        base=chipVal("fBase"), took=chipVal("fTook"),
+        age=(document.getElementById("fAge").value||"").replace(/\D/g,"");
+    if(!/^1\d{10}$/.test(phone)) return fail("请填写11位真实手机号，开课短信要发到这个号");
+    if(!exam) return fail("请选择考试类型");
+    if(!region) return fail("请选择地区");
+    if(!when) return fail("请选择预计考试时间");
+    if(!base) return fail("请选择考试底子");
+    if(!age||+age<15||+age>60) return fail("请填写年龄（15-60周岁）");
+    if(!took) return fail("请选择是否上过亿成老师的课（必选）");
+    err.classList.remove("show");
+    var btn=document.getElementById("fGo");
+    btn.disabled=true; btn.textContent="提交中…";
+    poolWrite({k:"sub",phone:phone,exam:exam,region:region,when:when,base:base,age:+age,took:took,
+      code:myCode(),tail:acc.tail,nick:acc.nick,at:now()},function(ok){
+      if(ok===false){
+        btn.disabled=false; btn.textContent="提交登记，锁定名额";
+        return fail("网络不太顺畅，请再点一次提交");
+      }
+      try{ localStorage.setItem("ycgk.gift.v1",JSON.stringify({a:"yes",at:Date.now()})); }catch(e){}
+      document.getElementById("formView").style.display="none";
+      document.getElementById("okView").style.display="block";
+      try{ window.scrollTo(0,0); }catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
