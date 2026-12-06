@@ -3926,6 +3926,7 @@ document.addEventListener('click', function(e){
       var mods=wm.length?wm:['changshi','yanyu','panduan','shuliang','ziliao'];
       ensureBank(function(){
         var qs=pickByModules(mods,Math.min(plan.daily,30),77);
+        if(!(window.__ycTtAdmin&&window.__ycTtAdmin())) qs=qs.filter(function(q){return q.module!=='tuitui'&&q.module!=='kongjian'});
         if(!qs.length){ alert('题库还在加载，请稍等几秒再试'); return; }
         runQuiz(qs,'今日任务 · '+plan.daily+' 题',function(res){ closeCard(true,true); screenResult(res,null); });
       });
