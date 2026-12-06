@@ -4107,11 +4107,7 @@ document.addEventListener('click', function(e){
         a.play();
       }catch(e){ ycSpeakTTS(text); }
     }
-    function ycSpeak(text){
-      var f=YC_VOICE_MAP[text];
-      if(f){ ycPlayFile(YC_VOICE_BASE+f,text,false); return; }
-      ycSpeakTTS(text);
-    }
+    function ycSpeak(text){ /* v252：语音播报已按站长要求取消（2026-12-06） */ }
     function startTick(){
       if(cdIv) clearInterval(cdIv);
       cdIv=setInterval(function(){
@@ -4121,7 +4117,7 @@ document.addEventListener('click', function(e){
         var remain=cdTotal-elapsed;
         if(timerMode==='down'&&cdTotal){
           if(remain<=0){ el.textContent='⏱ 时间到，建议交卷'; el.style.color='#dc2626'; el.style.fontWeight='700'; clearInterval(cdIv); cdIv=null; return; }
-          el.textContent='⏱ '+fmtCd(remain);
+          el.textContent='⏱ 剩 '+fmtCd(remain);
           el.style.color=(remain<=60)?'#dc2626':'';
         } else {
           el.textContent='⏱ 已用 '+fmtCd(elapsed);
@@ -4146,8 +4142,11 @@ document.addEventListener('click', function(e){
       var cdHtml='';
       if(cdMin){
         var remain0=Math.max(0,cdTotal-elapsed);
-        cdHtml='<span id="ycObCd">⏱ '+(timerMode==='down'?fmtCd(remain0):'已用 '+fmtCd(elapsed))+'</span>'+
-          '<button type="button" id="ycObCdSw" style="border:none;background:rgba(0,0,0,.07);border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700;color:#6B6558;cursor:pointer;font-family:inherit;white-space:nowrap">'+(timerMode==='down'?'倒计时':'正计时')+'</button>';
+        cdHtml='<span id="ycObCd">⏱ '+(timerMode==='down'?'剩 '+fmtCd(remain0):'已用 '+fmtCd(elapsed))+'</span>'+
+          '<span style="display:inline-flex;overflow:hidden;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);vertical-align:middle">'+
+          '<button type="button" id="ycObCdDown" style="border:none;padding:3px 10px;font-size:10.5px;font-weight:700;font-family:inherit;cursor:pointer;background:'+(timerMode==='down'?'#2456A6':'transparent')+';color:'+(timerMode==='down'?'#fff':'#8A8378')+'">倒计时</button>'+
+          '<button type="button" id="ycObCdUp" style="border:none;padding:3px 10px;font-size:10.5px;font-weight:700;font-family:inherit;cursor:pointer;background:'+(timerMode==='up'?'#2456A6':'transparent')+';color:'+(timerMode==='up'?'#fff':'#8A8378')+'">正计时</button>'+
+          '</span>';
       }
       var html='<div class="yc-ob-h" style="font-size:17px">'+esc(title)+'</div>'+
         '<div class="yc-ob-prog"><span>第 '+(idx+1)+' / '+qs.length+' 题</span><span>'+esc(MODN[q.module]||'综合')+'</span>'+cdHtml+'</div>'+
@@ -4159,18 +4158,21 @@ document.addEventListener('click', function(e){
         '<div class="yc-ob-foot">选好选项会自动记录 · 可返回修改</div>';
       openCard('ycObQuiz',html,{closable:true,wide:true});
       var ovEl=$('ycObQuiz');
-      var swBtn=$('ycObCdSw');
-      if(swBtn) swBtn.addEventListener('click',function(){
-        timerMode=(timerMode==='down')?'up':'down';
-        try{ localStorage.setItem('ycgk.timer.pref',timerMode); }catch(e){}
-        swBtn.textContent=(timerMode==='down'?'倒计时':'正计时');
-        var el=$('ycObCd');
+      function ycObSetMode(m){
+        timerMode=m;
+        try{ localStorage.setItem('ycgk.timer.pref',m); }catch(e){}
+        var dn=$('ycObCdDown'),up=$('ycObCdUp'),el=$('ycObCd');
+        if(dn){ dn.style.background=(m==='down')?'#2456A6':'transparent'; dn.style.color=(m==='down')?'#fff':'#8A8378'; }
+        if(up){ up.style.background=(m==='up')?'#2456A6':'transparent'; up.style.color=(m==='up')?'#fff':'#8A8378'; }
         if(el){
           el.style.color='';
-          if(timerMode==='down'&&cdTotal){ el.textContent='⏱ '+fmtCd(Math.max(0,cdTotal-elapsed)); if(cdTotal-elapsed<=60) el.style.color='#dc2626'; }
+          if(m==='down'&&cdTotal){ el.textContent='⏱ 剩 '+fmtCd(Math.max(0,cdTotal-elapsed)); if(cdTotal-elapsed<=60) el.style.color='#dc2626'; }
           else { el.textContent='⏱ 已用 '+fmtCd(elapsed); }
         }
-      });
+      }
+      var dnBtn=$('ycObCdDown'),upBtn=$('ycObCdUp');
+      if(dnBtn) dnBtn.addEventListener('click',function(){ ycObSetMode('down'); });
+      if(upBtn) upBtn.addEventListener('click',function(){ ycObSetMode('up'); });
       ovEl.addEventListener('click',function(e){
         var o=e.target.closest?e.target.closest('[data-o]'):null;
         if(o){ answers[idx]=parseInt(o.getAttribute('data-o'),10); var all=ovEl.querySelectorAll('.yc-ob-opt'); for(var k=0;k<all.length;k++)all[k].classList.remove('sel'); o.classList.add('sel'); }
