@@ -1134,6 +1134,88 @@ document.addEventListener('click', function(e){
       document.getElementById("ycCompOk").addEventListener("click",function(){ m.remove(); });
     }catch(e){}
   }
+  /* ---------- 惊喜弹窗 v1：0元3天刷题技巧课（注册且未报1元课学员，一次性，12-06） ---------- */
+  var GIFT_KEY="ycgk-gift-v1";
+  var GIFT_FLAG="ycgk.gift.v1";
+  function giftIds(){
+    try{
+      var acc=null; try{ acc=JSON.parse(localStorage.getItem("yicheng-gk-account-v1")||"null"); }catch(e){}
+      if(!acc||!acc.tail) return null;
+      return {tail:String(acc.tail), ph:String(acc.ph||acc.phone||""), code:rdSyncCode(), nick:rdNick()};
+    }catch(e){ return null; }
+  }
+  function giftPoolRead(cb){
+    var urls=["https://textdb.dev/api/data/"+GIFT_KEY,"https://textdb.online/"+GIFT_KEY];
+    var i=0;
+    (function next(){
+      if(i>=urls.length){ cb(null); return; }
+      fetch(urls[i]+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
+        var d=null; try{ d=JSON.parse(t); }catch(e){}
+        cb(d&&d.v===1&&d.l?d:{v:1,l:[]});
+      }).catch(function(){ i++; next(); });
+    })();
+  }
+  function giftPoolWrite(rec){
+    giftPoolRead(function(cur){
+      var d=(cur&&cur.v===1&&cur.l)?cur:{v:1,l:[]};
+      d.l.push(rec);
+      if(d.l.length>800) d.l=d.l.slice(-800);
+      var body=JSON.stringify(d);
+      try{ fetch("https://textdb.dev/api/data/"+GIFT_KEY,{method:"POST",headers:{"Content-Type":"text/plain"},body:body}).catch(function(){}); }catch(e){}
+      try{ if(body.length<1500){ fetch("https://textdb.online/update/?key="+encodeURIComponent(GIFT_KEY)+"&value="+encodeURIComponent(body)).catch(function(){}); } }catch(e){}
+    });
+  }
+  function giftNotice(){
+    try{
+      var ids=giftIds(); if(!ids) return; /* 仅注册学员 */
+      var st=null; try{ st=JSON.parse(localStorage.getItem(GIFT_FLAG)||"null"); }catch(e){}
+      if(st&&st.a) return; /* 已点过需要/不需要，永不再弹 */
+      if(st&&st.seen&&Date.now()-st.seen<86400000) return; /* 弹过未点，24小时后再试 */
+      if(document.querySelector('div[id^="ycOb"],[data-testid="quiz-exit"],[data-testid="option-0"]')) return; /* 答题视图不弹 */
+      try{ if(window.YCNotify&&YCNotify.inExamView&&YCNotify.inExamView()) return; }catch(e){}
+      /* 排除已报1元课：完整手机号或尾号命中付费名单即跳过 */
+      fetch("https://textdb.dev/api/data/ycgk-paid-v1?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
+        var paid=null; try{ paid=JSON.parse(t); }catch(e){}
+        var pl=(paid&&paid.v===1&&paid.p)?paid.p:{};
+        if(ids.ph&&pl[ids.ph]) return;
+        for(var k in pl){ if(String(k).slice(-4)===ids.tail) return; }
+        try{ localStorage.setItem(GIFT_FLAG,JSON.stringify({seen:Date.now()})); }catch(e){}
+        giftPoolWrite({k:"seen",code:ids.code,tail:ids.tail,nick:ids.nick,at:rdTime()});
+        showGiftPopup(ids);
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function showGiftPopup(ids){
+    try{
+      var m=document.createElement("div"); m.id="ycGiftMask";
+      m.style.cssText="position:fixed;inset:0;z-index:2147483800;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px";
+      var box=document.createElement("div");
+      box.style.cssText="background:#fff;border-radius:16px;max-width:360px;width:100%;padding:22px 20px;font-family:inherit;box-shadow:0 12px 40px rgba(0,0,0,.4);text-align:center;position:relative";
+      box.innerHTML='<div style="position:absolute;top:10px;right:14px;font-size:18px;color:#9ca3af;cursor:pointer" id="ycGiftX">✕</div>'+
+        '<div style="font-size:38px;line-height:1">🎁</div>'+
+        '<div style="font-size:18px;font-weight:800;color:#DC2626;margin:10px 0 2px">恭喜你，被抽中了！</div>'+
+        '<div style="font-size:12px;color:#6b7280;margin-bottom:10px">系统随机抽取近期活跃学员送出上课资格</div>'+
+        '<div style="background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;padding:12px 12px;text-align:left;font-size:13px;line-height:1.9;color:#374151">'+
+        '<div style="font-size:15px;font-weight:800;color:#9A3412">《3天刷题技巧课》<span style="color:#DC2626">原价199元，你0元上</span></div>'+
+        '· 亿成老师亲自直播，<b>12月7日（周一）晚19:00</b>开课，连上3天<br>'+
+        '· 3天讲透六大模块 <b>153个秒题技巧</b><br>'+
+        '· 独家<b>蒙题技巧</b>，不会做的题也能抢分<br>'+
+        '· 课后按你的考试类型，<b>一对一整理针对性资料</b></div>'+
+        '<button id="ycGiftYes" style="margin-top:14px;width:100%;padding:12px 0;border:none;border-radius:10px;background:#DC2626;color:#fff;font-size:15px;font-weight:800;cursor:pointer">需要，马上占位</button>'+
+        '<button id="ycGiftNo" style="margin-top:8px;width:100%;padding:10px 0;border:none;border-radius:10px;background:#f3f4f6;color:#6b7280;font-size:13px;cursor:pointer">不需要，谢谢</button>'+
+        '<div style="font-size:11px;color:#9ca3af;margin-top:8px;line-height:1.6">手机号仅用于接收开课短信，短信内会告知如何添加老师企业微信，由老师为你安排课程和资料</div>';
+      m.appendChild(box); document.body.appendChild(m);
+      function done(a){
+        try{ localStorage.setItem(GIFT_FLAG,JSON.stringify({a:a,at:Date.now()})); }catch(e){}
+        giftPoolWrite({k:a,code:ids.code,tail:ids.tail,nick:ids.nick,at:rdTime()});
+        m.remove();
+        if(a==="yes"){ try{ window.location.href="gift.html?from=pop"; }catch(e){} }
+      }
+      document.getElementById("ycGiftYes").addEventListener("click",function(){ done("yes"); });
+      document.getElementById("ycGiftNo").addEventListener("click",function(){ done("no"); });
+      document.getElementById("ycGiftX").addEventListener("click",function(){ m.remove(); });
+    }catch(e){}
+  }
   function cheatLoop(){
     try{
       if(!detectCheat()) return;
@@ -2072,6 +2154,8 @@ document.addEventListener('click', function(e){
   /* ---------- 启动 ---------- */
   function boot(){
     replaceIcons(); hideProfileCard(); refreshChips(); refreshPtsShort(); dailyBonus(); watchAnswers(); compensateNotice(); cheatLoop(); frozenNotice();
+    /* 惊喜弹窗：延迟4秒，错开启动期其他弹层 */
+    setTimeout(giftNotice, 4000);
     function tagGrids(){
     document.querySelectorAll(".page-shell .grid.grid-cols-2").forEach(function(g){
       if (g.textContent.indexOf("国考专题页") > -1) g.classList.add("yc-grid-3");
