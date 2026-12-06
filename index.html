@@ -152,10 +152,9 @@
         function ycSkipCdn(){ try{ return sessionStorage.getItem('yc-skip-cdn')==='1'; }catch(e){ return false; } }
         function ycIdxUrls(){
           var u=(window.ycAsset?window.ycAsset('./assets/qbank-index.json'):'./assets/qbank-index.json');
-          if(ycSkipCdn()||u.indexOf(location.origin)===0) return [u];
-          var urls=[u];
-          if(window.ycCdnFallback) urls.push(window.ycCdnFallback('./assets/qbank-index.json'));
-          return urls;
+          /* v258：COS镜像滞后期间退出索引赛跑（旧版本号抢先返回会触发版本replace，学生端来回跳）。
+             镜像与线上对齐后，恢复 urls.push(window.ycCdnFallback('./assets/qbank-index.json')) 双源赛跑。 */
+          return [u];
         }
         function ycRaceIdx(urls){
           return new Promise(function(resolve,reject){
@@ -175,13 +174,10 @@
           var v=idx&&idx.v?String(idx.v):'';
           if(!v) return;
           if(v===usedV) return; /* 版本一致：后台校验通过，什么都不做 */
-          /* 版本不一致：先写新版本号、后执行 replace；写入失败（隐私模式/配额满）try/catch 兜底并放弃刷新，杜绝无限刷新循环 */
+          /* v258：版本不一致改为「静默记账、下次打开生效」——不再当场 location.replace 打断使用中的页面
+             （学生反馈的「打开之后乱跳」主因：版本重载在使用中触发）。本会话继续用已加载资源，
+             新版本号已写入，下次打开 boot 时按新版本拉取。深链参数天然保留，无需 ycv 重写。 */
           try{ localStorage.setItem(K,v); }catch(eW){ return; }
-          /* 强制注册 v2：重载时保留原有查询参数（?reg=1 等深链不被版本重载冲掉），仅替换 ycv 值 */
-          try{
-            var qs=location.search.replace(/^\?/,'').split('&').filter(function(x){return x&&!/^ycv=/.test(x);}).join('&');
-            location.replace(location.pathname+"?ycv="+v+"_"+Date.now()+(qs?("&"+qs):""));
-          }catch(eQ){ location.replace(location.pathname+"?ycv="+v+"_"+Date.now()); }
         }).catch(function(){ window.__ycIdxState='fail'; }).then(function(){
           /* 修改点（P1 bug②）：索引请求 finally 触发一次失败判定（settle 带防重入，见骨架屏脚本） */
           try{ if(window.__ycBootSettle) window.__ycBootSettle(); else window.__ycIdxSettlePending=true; }catch(e){}
