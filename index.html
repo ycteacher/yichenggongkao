@@ -3357,6 +3357,46 @@ document.addEventListener('click', function(e){
 </script>
 
 <script>
+/* 图形推理模块临时关闭 —— 点击任意图推入口弹「系统维护正在升级」提示，模块与数据不下线
+   拦截范围：①专项刷题模块卡片 module-tuitui ②专项练习列表项 topic-item-pd-tx
+   ③文本含「图形推理」的按钮（判断推理子标签/每日计划任务等），排除空间构造3D工具(module-kongjian)。
+   捕获阶段拦截，阻止 React 合成事件；幂等（data-yc-ttlock 标记）。 */
+(function(){
+  if(window.__ycTtLock) return; window.__ycTtLock = true;
+  var MSG = '图形推理模块系统维护正在升级，敬请期待';
+  var toast = document.createElement('div');
+  toast.style.cssText = 'position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147483646;background:#1F2937;color:#fff;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;box-shadow:0 6px 22px rgba(0,0,0,.35);font-family:inherit;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none;max-width:92vw;overflow:hidden;text-overflow:ellipsis;';
+  document.body.appendChild(toast);
+  var tm = null;
+  function showToast(msg){
+    toast.textContent = msg; toast.style.opacity = '1';
+    clearTimeout(tm);
+    tm = setTimeout(function(){ toast.style.opacity = '0'; }, 2600);
+  }
+  function isTtTarget(el){
+    if(!el || !el.closest) return false;
+    if(el.closest('[data-testid="module-kongjian"]')) return false; /* 空间构造3D工具保留 */
+    if(el.closest('[data-testid="module-tuitui"]')) return true;
+    if(el.closest('[data-testid="topic-item-pd-tx"]')) return true;
+    var btn = el.closest('button,[role="button"],a');
+    if(btn){
+      var t = (btn.textContent || '').replace(/\s+/g,'');
+      if(t.indexOf('图形推理') > -1) return true;
+    }
+    return false;
+  }
+  document.addEventListener('click', function(e){
+    try{
+      if(isTtTarget(e.target)){
+        e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
+        showToast(MSG);
+      }
+    }catch(err){}
+  }, true);
+})();
+</script>
+
+<script>
 /* 14-install-button: 常驻「安装/保存到本地」入口 —— Edge/Chrome 一键安装(PWA) + 图文兜底 */
 (function(){
   var deferred=null, canPrompt=false, installed=false;
