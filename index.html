@@ -106,7 +106,7 @@
       /* 版本统一来源：assets/qbank-index.json 的 v 字段；禁止在页面多处手写版本号 */
       try{
         var K="yc-page-ver";
-        var FALLBACK="tt153"; /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt152→tt153 对齐当前线上版本） /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt136→tt137 对齐当前线上版本） /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt131→tt133 对齐当前线上版本） /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt130→tt131 对齐当前线上版本）；历史：tt116→tt117 对齐当前线上版本，避免新用户首屏后触发多余 replace 刷新） */ /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt98→tt99 对齐当前线上版本，避免新用户首屏后触发多余 replace 刷新） */
+        var FALLBACK="tt154"; /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt153→tt154 对齐当前线上版本） /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt136→tt137 对齐当前线上版本） /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt131→tt133 对齐当前线上版本） /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt130→tt131 对齐当前线上版本）；历史：tt116→tt117 对齐当前线上版本，避免新用户首屏后触发多余 replace 刷新） */ /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt98→tt99 对齐当前线上版本，避免新用户首屏后触发多余 replace 刷新） */
         function fixIcons(v){
           try{
             var i1=document.querySelector('link[rel="icon"]'),i2=document.querySelector('link[rel="apple-touch-icon"]'),og=document.querySelector('meta[property="og:image"]');
@@ -4021,6 +4021,7 @@ document.addEventListener('click', function(e){
       var mods=wm.length?wm:['changshi','yanyu','panduan','shuliang','ziliao'];
       ensureBank(function(){
         var qs=pickByModules(mods,Math.min(plan.daily,30),77);
+        if(!(window.__ycTtAdmin&&window.__ycTtAdmin())) qs=qs.filter(function(q){return q.module!=='tuitui'&&q.module!=='kongjian'});
         if(!qs.length){ alert('题库还在加载，请稍等几秒再试'); return; }
         runQuiz(qs,'今日任务 · '+plan.daily+' 题',function(res){ closeCard(true,true); screenResult(res,null); });
       });
