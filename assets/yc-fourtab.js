@@ -136,6 +136,7 @@
       '<div class="yc4-r" data-act="sync"><div class="yc4-l">' + ICONS.grid.sync + '学习码多设备同步</div>' + ICONS.grid.chev + '</div>' +
       '<div class="yc4-r" data-act="plan"><div class="yc4-l">' + ICONS.grid.plan + '学习计划与方向</div>' + ICONS.grid.chev + '</div>' +
       '<div class="yc4-r" data-act="pref"><div class="yc4-l">' + ICONS.grid.gear + '偏好设置</div>' + ICONS.grid.chev + '</div>' +
+      '<div class="yc4-r" data-act="logout" style="color:#dc2626;"><div class="yc4-l">' + ICONS.grid.gear + '退出登录 / 切换账号</div>' + ICONS.grid.chev + '</div>' +
     '</div>';
   doc.body.appendChild(mine);
 
@@ -257,6 +258,18 @@
       closeMine();
       var p = doc.getElementById('ycPlanTopBtn');
       if (p) p.click();
+    } else if (act === 'logout') {
+      /* v17 配套：与 yc-account.js 退出登录同款清理（含 v16 Cookie 兜底副本），
+         修复安卓「退出后一刷新老账号原样回来、换号切不过去」 */
+      if (!confirm('退出后清除本机登录状态，再次进入将变为访客；用同一手机号重新登录，进度自动接回。确定退出？')) return;
+      try {
+        var outKeys = ['yicheng-gk-account-v1', 'yicheng-gk-sync-v1', 'yicheng-gk-mig-v1', 'ycgk-bk2',
+          'ycgk.user.bump.pv', 'ycgk.user.bump.qz', 'ycgk.user.bump.vid', 'yicheng-gk-user-v1'];
+        outKeys.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+        try { document.cookie = 'ycgk.acc.v1=;max-age=0;path=/;SameSite=Lax'; } catch (e) {}
+        try { sessionStorage.removeItem('yc-acc-welcome'); } catch (e) {}
+      } catch (e) {}
+      location.reload();
     }
   });
 

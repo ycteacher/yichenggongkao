@@ -1,4 +1,4 @@
-/* yc-account.js v16: Cookie 兜底——部分学生浏览器「每次关闭清空 localStorage」，账号与同步码丢失导致反复登录、积分清零、弹窗重弹。现写账号时同步写一份 Cookie 副本（180 天，不含明文手机号），localStorage 缺失时从 Cookie 恢复账号并接回同步码，走既有云端绑定自愈合并，学生无感
+/* yc-account.js v17: 退出登录补清 Cookie 兜底副本（ycgk.acc.v1）与 yicheng-gk-user-v1 显示兜底——修复「退出后一刷新老账号原样回来、安卓换号切不过去」（v16 兜底恢复逻辑与退出清理未同步导致）；v16: Cookie 兜底——部分学生浏览器「每次关闭清空 localStorage」，账号与同步码丢失导致反复登录、积分清零、弹窗重弹。现写账号时同步写一份 Cookie 副本（180 天，不含明文手机号），localStorage 缺失时从 Cookie 恢复账号并接回同步码，走既有云端绑定自愈合并，学生无感
    v15: 注册修复+面板改进——①cloudGet 区分「键不存在」与「网络故障」（v14 误判空响应为故障，12-01 18:02 起新用户全部注册失败，本版修复）；②账号面板补「退出登录」入口（与同步面板同款逻辑，两处都有退出）；③登录/注册页签对调，登录在前、注册在后；④首访强制公告弹窗下架（用户明确要求）
    v14: 同步检修——①注册/登录查云端绑定时网络失败改为重试+明确报错（fail-closed，杜绝网络抖动窗口生成新学习码造成一号两码数据分家）；②启动自愈：本机同步码与云端绑定不一致时（历史裂号设备）自动改绑到绑定码并触发拉取合并，老数据接回
    v12: 注册/登录面板拆双页签——「注册（新用户）」与「登录（老账号）」独立入口，登录只填手机号即接回账号；登录模式填到未注册手机号时自动切回注册视图并预填手机号
@@ -687,8 +687,11 @@
       /* v15：账号面板补退出入口（与同步面板同款逻辑），两处都有退出 */
       $('ycAccOut').addEventListener('click',function(){
         if(confirm("退出后清除本机登录状态，再次进入将变为访客；用同一手机号重新登录，进度自动接回。确定退出？")){
-          var outKeys=["yicheng-gk-account-v1","yicheng-gk-sync-v1","yicheng-gk-mig-v1","ycgk-bk2","ycgk.user.bump.pv","ycgk.user.bump.qz","ycgk.user.bump.vid"];
+          var outKeys=["yicheng-gk-account-v1","yicheng-gk-sync-v1","yicheng-gk-mig-v1","ycgk-bk2","ycgk.user.bump.pv","ycgk.user.bump.qz","ycgk.user.bump.vid","yicheng-gk-user-v1"];
           outKeys.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+          /* v17 关键修复：同步清除 v16 Cookie 兜底副本——否则 getAcc() 在 localStorage 清空后
+             从 Cookie 恢复老账号并自动重新登录，退出形同虚设，安卓换号永远切不过去 */
+          try{ document.cookie=ACC_CK+'=;max-age=0;path=/;SameSite=Lax'; }catch(e){}
           try{ sessionStorage.removeItem("yc-acc-welcome"); }catch(e){}
           closePanel();
           location.reload();
