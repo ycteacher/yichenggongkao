@@ -7,15 +7,16 @@
     /* ===== COS 加速：静态大文件走腾讯云 COS（国内节点），失败自动回退本站地址 =====
        ycAsset('./assets/xxx.js') 返回 COS 完整地址；COS 不可用时各加载点回退 './' 原地址。 */
     window.__YC_CDN = 'https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com';
-    /* 2026-12-06 用户拍板：资产改为 github.io（本站）优先，COS 降级为回退通道（ycCdnFallback）。
-       原因：COS 密钥失效后镜像停在 12-05，学生端长期拿不到新版本；本站每次发布即时生效。 */
+    /* 2026-12-08 用户拍板：COS 镜像已补齐至 HEAD（v265/tt156，14文件md5核验一致），切回 COS 优先。
+       github.io（Fastly）国内访问极不稳定（实测成功也要12s+、常超时），COS 国内节点 0.3s 秒回；
+       ycCdnFallback 降级为本站回退通道，COS 偶发故障时自动兜底。 */
     window.ycAsset = function(p){
       try{ /* 本地开发守卫：127.0.0.1/localhost 一律走本站绝对地址，避免相对路径被 base 带到 github.io */
         if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) return location.origin + '/' + String(p).replace(/^\.\//,'');
-        return String(p).replace(/^\.\//,''); }catch(e){ return p; }
+        return window.__YC_CDN + '/' + String(p).replace(/^\.\//,''); }catch(e){ return p; }
     };
     window.ycCdnFallback = function(p){
-      try{ return window.__YC_CDN + '/' + String(p).replace(/^\.\//,''); }catch(e){ return p; }
+      try{ return String(p).replace(/^\.\//,''); }catch(e){ return p; }
     };
     /* ===== 修改点②：新增 ycFetch 请求兜底 + 题库失败占位 =====
        3 秒超时（AbortController）+ 失败自动重试 1 次（间隔 600ms）；两次都失败时回调 onFail，
@@ -106,7 +107,7 @@
       /* 版本统一来源：assets/qbank-index.json 的 v 字段；禁止在页面多处手写版本号 */
       try{
         var K="yc-page-ver";
-        var FALLBACK="tt155"; /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt154→tt155 对齐当前线上版本，SVG矢量图推600道批次） */ /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt153→tt154 对齐当前线上版本） /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt136→tt137 对齐当前线上版本） /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt131→tt133 对齐当前线上版本） /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt130→tt131 对齐当前线上版本）；历史：tt116→tt117 对齐当前线上版本，避免新用户首屏后触发多余 replace 刷新） */ /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt98→tt99 对齐当前线上版本，避免新用户首屏后触发多余 replace 刷新） */
+        var FALLBACK="tt156"; /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt155→tt156 对齐当前线上版本，图推同质化修复批） */ /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt154→tt155 对齐当前线上版本，SVG矢量图推600道批次） */ /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt153→tt154 对齐当前线上版本） /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt136→tt137 对齐当前线上版本） /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt131→tt133 对齐当前线上版本） /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt130→tt131 对齐当前线上版本）；历史：tt116→tt117 对齐当前线上版本，避免新用户首屏后触发多余 replace 刷新） */ /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（修改点：tt98→tt99 对齐当前线上版本，避免新用户首屏后触发多余 replace 刷新） */
         function fixIcons(v){
           try{
             var i1=document.querySelector('link[rel="icon"]'),i2=document.querySelector('link[rel="apple-touch-icon"]'),og=document.querySelector('meta[property="og:image"]');
@@ -158,28 +159,44 @@
           if(window.ycCdnFallback) urls.push(window.ycCdnFallback('./assets/qbank-index.json'));
           return urls;
         }
-        function ycRaceIdx(urls){
+        function ycRaceIdx(urls,onAll){
           return new Promise(function(resolve,reject){
-            var done=false,fails=0;
+            var done=false,fails=0,left=urls.length,results=[];
+            function fin(idx){
+              left--;
+              if(idx)results.push(idx);
+              if(left===0&&onAll)onAll(results);
+            }
             urls.forEach(function(u){
-              window.ycFetch(u,{cache:"no-store"}).then(function(r){
-                if(done){ return; }
-                done=true;resolve(r);
-              }).catch(function(){ fails++; if(fails===urls.length&&!done){ reject(new Error('all-index-src-fail')); } });
+              window.ycFetch(u,{cache:"no-store"}).then(function(r){return r.json()}).then(function(idx){
+                if(!done){ done=true;resolve(idx); }
+                fin(idx);
+              }).catch(function(){ fails++; if(fails===urls.length&&!done){ reject(new Error('all-index-src-fail')); } fin(null); });
             });
           });
         }
-        ycRaceIdx(ycIdxUrls()).then(function(r){return r.json()}).then(function(idx){
+        /* v266：版本记账改为双源都取回后取版本号最大值（防降级）——
+           原逻辑用赛跑胜者的版本号记账，若 COS 滞后且抢先返回旧版本号，会把学生端降级到旧版本。
+           索引仅数KB，等双源齐再比较只影响后台记账时机，不影响首屏（骨架屏判定仍由先返回者驱动）。 */
+        function ycIdxMax(results){
+          function vn(idx){ var m=/^tt(\d+)$/.exec(String((idx&&idx.v)||'')); return m?parseInt(m[1],10):-1; }
+          var best=null;
+          results.forEach(function(idx){ if(!best||vn(idx)>vn(best)) best=idx; });
+          return best;
+        }
+        ycRaceIdx(ycIdxUrls(),function(results){
+          var best=ycIdxMax(results);
+          if(!best) return;
           window.__ycIdxState='ok';
           /* 本地开发守卫：127.0.0.1/localhost 下跳过版本重载（CDN 索引与本地版本号不一致会按 base 跳到 github.io） */
           if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) return;
-          var v=idx&&idx.v?String(idx.v):'';
+          var v=best&&best.v?String(best.v):'';
           if(!v) return;
           if(v===usedV) return; /* 版本一致：后台校验通过，什么都不做 */
           /* v258：版本不一致改为「静默记账、下次打开生效」——不再当场 location.replace 打断使用中的页面
              （学生反馈的「打开之后乱跳」主因：版本重载在使用中触发）。本会话继续用已加载资源，
              新版本号已写入，下次打开 boot 时按新版本拉取。深链参数天然保留，无需 ycv 重写。 */
-          try{ localStorage.setItem(K,v); }catch(eW){ return; }
+          try{ localStorage.setItem(K,v); }catch(eW){}
         }).catch(function(){ window.__ycIdxState='fail'; }).then(function(){
           /* 修改点（P1 bug②）：索引请求 finally 触发一次失败判定（settle 带防重入，见骨架屏脚本） */
           try{ if(window.__ycBootSettle) window.__ycBootSettle(); else window.__ycIdxSettlePending=true; }catch(e){}
@@ -435,11 +452,12 @@ body.yc-ui { padding-top: 60px !important; }
 .yc-ledger { margin-top: 14px; }
 .yc-ledger-item { display: flex; justify-content: space-between; padding: 9px 2px; border-bottom: 1px dashed var(--yc-line); font-size: 12px; }
 .yc-ledger-item .yc-lr { color: var(--yc-green); font-weight: 700; }
+.yc-ledger-item .yc-lr-neg { color: #DC2626; } /* v266：支出红色（兑换扣分），收入保持绿色 */
 
 /* 积分兑换商城 */
 .yc-rule-shop { cursor: pointer; border-color: rgba(21,128,61,.35); background: linear-gradient(135deg, rgba(21,128,61,.08), rgba(21,128,61,.03)); }
 .yc-rule-shop b { color: var(--yc-green); }
-.yc-shop-list { margin-top: 12px; max-height: 46vh; overflow-y: auto; }
+.yc-shop-list { margin-top: 12px; max-height: none; overflow: visible; } /* v266：去掉内层独立滚动——安卓 WebView 嵌套滚动容器内层经常滚不动，10个商品下半部分够不着；改由外层 .yc-modal（max-height:78vh）统一滚动，openRedeems 同步受益 */
 .yc-shop-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 2px; border-bottom: 1px dashed var(--yc-line); }
 .yc-shop-nm { font-size: 13.5px; font-weight: 700; color: var(--yc-ink); }
 .yc-shop-tag { font-style: normal; font-size: 10px; color: #4F46E5; background: #EEF2FF; border-radius: 5px; padding: 1px 5px; margin-left: 4px; vertical-align: 1px; }
@@ -1359,7 +1377,11 @@ document.addEventListener('click', function(e){
   function openPoints(){
     var p = getPoints();
     var ledger = (p.ledger || []).slice(0, 8).map(function(l){
-      return '<div class="yc-ledger-item"><span>' + l.time + " · " + l.reason + '</span><span class="yc-lr">+' + l.amount + "</span></div>";
+      /* v266：收入绿 +N / 支出红 −N 分色，附明细（原负数显示成 "+-100" 且无明细） */
+      var amt = l.amount || 0;
+      var cls = amt < 0 ? "yc-lr yc-lr-neg" : "yc-lr";
+      var txt = amt < 0 ? "−" + Math.abs(amt) : "+" + amt;
+      return '<div class="yc-ledger-item"><span>' + l.time + " · " + l.reason + (l.detail ? "（" + esc(l.detail) + "）" : "") + '</span><span class="' + cls + '">' + txt + "</span></div>";
     }).join("");
     modal.innerHTML =
       '<h3>积分中心</h3><span class="yc-tagline">坚持刷题，积分自然涨</span>' +
@@ -2466,7 +2488,7 @@ document.addEventListener('click', function(e){
   var BASELINE_FLAG="yicheng-gk-sync-baseline-v1";   /* lastPushed 基线快照 */
   var WRONGDEL_FLAG="yicheng-gk-wrongdel-v1";        /* 错题删除墓碑（随云同步） */
   var BASE="https://textdb.online", PRE="ycgkS1-", CHUNK_ENC=5000;
-  var KEYS=["yicheng-gk-fav-v1","yicheng-gk-last-v1","yicheng-gk-profile-v1","yicheng-gk-study-v1","yicheng-gk-speed-v1","yicheng-gk-points-v1","yc-quiz-resume-v1","yc-paper-resume-v1","ycgk.skzone.v3","ycgk.yuce.v1","yicheng-gk-wrongdel-v1"];
+  var KEYS=["yicheng-gk-fav-v1","yicheng-gk-last-v1","yicheng-gk-profile-v1","yicheng-gk-study-v1","yicheng-gk-speed-v1","yicheng-gk-points-v1","yc-quiz-resume-v1","yc-paper-resume-v1","ycgk.skzone.v3","ycgk.yuce.v1","yicheng-gk-wrongdel-v1","yc-quiz-progress-v2"];
   var CODE_CHARS="0123456789";
   var CODE_OFF_TS=Date.UTC(2026,10,30,15,59,59);
   function codeOff(){ try{ if(new URLSearchParams(location.search).has("ycofftest")) return true; }catch(e){} return Date.now()>=CODE_OFF_TS; }
@@ -2607,8 +2629,8 @@ document.addEventListener('click', function(e){
       if(da||dc){ch.moduleDelta[mk]={answered:da,correct:dc};mDirty=true}
     }
     if(mDirty)ch.dirty=true;
-    /* 其余键内容变化（last/profile/resume/skzone/yuce/ledger） */
-    ["yicheng-gk-last-v1","yicheng-gk-profile-v1","yc-quiz-resume-v1","yc-paper-resume-v1","ycgk.skzone.v3","ycgk.yuce.v1"].forEach(function(k){
+    /* 其余键内容变化（last/profile/resume/skzone/yuce/progress） */
+    ["yicheng-gk-last-v1","yicheng-gk-profile-v1","yc-quiz-resume-v1","yc-paper-resume-v1","ycgk.skzone.v3","ycgk.yuce.v1","yc-quiz-progress-v2"].forEach(function(k){
       if(JSON.stringify(cur[k]||null)!==JSON.stringify(base[k]||null))ch.dirty=true;
     });
     var cl=(cur["yicheng-gk-points-v1"]||{}).ledger||[],bl=(bpt.ledger||[]);
@@ -2702,6 +2724,28 @@ document.addEventListener('click', function(e){
     }
     out["ycgk.skzone.v3"]=deepMax(loc["ycgk.skzone.v3"]||{},d["ycgk.skzone.v3"]||{});
     out["ycgk.yuce.v1"]=deepMax(loc["ycgk.yuce.v1"]||{},d["ycgk.yuce.v1"]||{});
+    /* v266：逐题作答记录（{v:2,done:{题id:{c,w,t}},up}）跨设备同步——
+       修复「PC 做的题手机端看不到做过」。合并规则：done 映射按题并集，
+       每题 c/w/t 三分量各取最大（c/w 仅用于「做过该题」展示，max 幂等防重复拉取叠加；
+       计数总量已由 study-v1 增量机制另行维护，不在此处求和）；up 取两端较大值。
+       体积控制：done 上限保留最近 4000 题（约 200KB），超出按 t 从旧到新裁剪，
+       防止同步快照分块数随题库无限膨胀。 */
+    (function(){
+      var lqp=loc["yc-quiz-progress-v2"]||{},cqp=d["yc-quiz-progress-v2"]||{};
+      var ld=(lqp&&lqp.done)||{},cd=(cqp&&cqp.done)||{},done={},k;
+      function qmax(a,b){return (a&&a>(b||0))?a:(b||0)}
+      for(k in ld){done[k]={c:qmax(ld[k]&&ld[k].c,0),w:qmax(ld[k]&&ld[k].w,0),t:qmax(ld[k]&&ld[k].t,0)}}
+      for(k in cd){
+        var o=done[k]||{c:0,w:0,t:0},cv=cd[k]||{};
+        done[k]={c:qmax(cv.c,o.c),w:qmax(cv.w,o.w),t:qmax(cv.t,o.t)};
+      }
+      var keys=Object.keys(done);
+      if(keys.length>4000){
+        keys.sort(function(a,b){return (done[a].t||0)-(done[b].t||0)});
+        keys.slice(0,keys.length-4000).forEach(function(kk){delete done[kk]});
+      }
+      out["yc-quiz-progress-v2"]={v:2,done:done,up:qmax(lqp&&lqp.up,cqp&&cqp.up)};
+    })();
     return out;
   }
 
@@ -4919,7 +4963,7 @@ document.addEventListener('click', function(e){
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-invite.js?v=5" onerror="var s=document.createElement('script');s.src='./assets/yc-invite.js?v=5';document.head.appendChild(s);"></script>
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=9" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=9';document.head.appendChild(s);"></script>
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-guestcap.js?v=2" onerror="var s=document.createElement('script');s.src='./assets/yc-guestcap.js?v=2';document.head.appendChild(s);"></script>
-<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-account.js?v=16" onerror="var s=document.createElement('script');s.src='./assets/yc-account.js?v=16';document.head.appendChild(s);"></script>
+<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-account.js?v=17" onerror="var s=document.createElement('script');s.src='./assets/yc-account.js?v=17';document.head.appendChild(s);"></script>
 <script>
 /* ---------- 全板块登录权限管控（v1） ----------
    规则：首页允许游客浏览；视频/刷题/速算/错题本/专项练习/空间构造等所有学习板块
@@ -5373,6 +5417,6 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 </script>
 
 <script src="./assets/yc-verann.js?v=1" defer></script><!-- 版本更新公告弹窗：云端 ycgk-verann-v1 单一数据源（ver/title/feats/off，时效性文案只走云端），本地 yc-ver-ack-v1 存已确认版本字符串，版本不等才弹，点确定永不再弹；深链/答题/拉取失败不弹 -->
-<script src="./assets/yc-fourtab.js?v=1" defer></script>
+<script src="./assets/yc-fourtab.js?v=2" defer></script>
 
 </body></html>
