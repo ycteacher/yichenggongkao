@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第3集 集合推理与三段论 · 讲义</title>
+<style>:root{--bg:#0c121c;--card:#131d2b;--line:#23324a;--gold:#e8b04b;--cyan:#4fd1c5;--red:#ff6b6b;--purple:#a78bfa;--ink:#eef2f7;--sub:#a9b8c9;--dim:#74889e}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:22px}
+.top a{color:var(--cyan);text-decoration:none;font-size:14px}
+h1{font-size:26px;line-height:1.35;margin-bottom:6px}
+.sub{color:var(--sub);font-size:14px;margin-bottom:18px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.stats span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--gold)}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:26px;scroll-margin-top:16px}
+.blk h2{font-size:19px;margin-bottom:4px}
+.blk .meta{color:var(--sub);font-size:13px;margin-bottom:12px}
+.blk .meta b{color:var(--cyan);font-weight:600}
+.blk video{width:100%;border-radius:10px;background:#000;aspect-ratio:16/9;display:block}
+.blk .desc{color:var(--sub);font-size:14px;margin:12px 0 14px}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+.links a{display:inline-block;padding:8px 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;background:rgba(255,255,255,.03)}
+.links a.hl{border-color:var(--gold);color:var(--gold)}
+.foot{color:var(--dim);font-size:12px;text-align:center;margin-top:30px}
+/* 讲义页 */
+.doc h2{color:var(--gold);font-size:20px;margin:26px 0 10px}
+.doc h3{color:var(--cyan);font-size:16px;margin:20px 0 8px}
+.doc p{margin:8px 0;color:var(--ink)}
+.doc li{margin:6px 0 6px 20px}
+.doc table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:rgba(232,176,75,.12);color:var(--gold);font-weight:600}
+.doc td{color:var(--ink)}
+.doc strong{color:var(--gold)}
+.doc code{background:rgba(255,255,255,.06);padding:2px 6px;border-radius:4px;font-size:13px}
+.doc hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+.hero{padding:6px 0 18px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.hero .tag{display:inline-block;background:rgba(79,209,197,.15);color:var(--cyan);border-radius:6px;padding:2px 10px;font-size:12px;margin-bottom:10px}
+@media print{body{background:#fff;color:#111}.top,.foot{display:none}.blk,.doc h2,.doc h3,.doc td,.doc th,.doc p,.doc li,.doc strong{color:#111}.doc th{background:#f3f4f6}.doc table{break-inside:avoid}.blk{background:#fff;border-color:#ccc;break-inside:avoid}.blk video{display:none}.stats span{background:#f9f9f9;border-color:#ddd;color:#8a5a00}.links a{border-color:#ccc;color:#111}}</style>
+</head>
+<body>
+<div class="wrap doc">
+  <div class="top"><span style="color:var(--sub);font-size:13px">判断推理 · 能套技巧的题型全解 · 配套讲义</span><a href="../index.html#b3">← 返回课程页</a></div>
+  <div class="hero">
+    <span class="tag">第 3 块 · 逻辑判断</span>
+    <h1>集合推理与三段论</h1>
+  </div>
+  <p>第 03 块 · 逻辑判断 · 配套讲义</p>
+<h1>集合推理与三段论</h1>
+<p>画圈法 + 换位规则｜所有、有的，一句话判完</p>
+<p>识别标志：题干出现「所有、凡是、任何、有的、有些、至少有一个」，问「可以推出 / 一定为真」。</p>
+<p><strong>本块心法：</strong>所有画包含，有的画交叉，两个「有的」串不动。</p>
+<p><strong>本块内容：</strong>8 屏讲解 · 3 道例题 · 每题逐条解析</p>
+<h2>一、四种句式的翻译与换位（必背）</h2>
+<table>
+<thead>
+<tr>
+<th>规则 / 题型</th>
+<th>等价式 / 技巧</th>
+<th>说明 / 陷阱</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>所有 A 是 B</td>
+<td>A → B</td>
+<td>可换位得「有的 B 是 A」（默认 A 存在）</td>
+</tr>
+<tr>
+<td>所有 A 不是 B</td>
+<td>A → ¬B</td>
+<td>可换位得「所有 B 不是 A」（全称否定可互换）</td>
+</tr>
+<tr>
+<td>有的 A 是 B</td>
+<td>有的 A → B</td>
+<td>可换位得「有的 B 是 A」</td>
+</tr>
+<tr>
+<td>有的 A 不是 B</td>
+<td>有的 A → ¬B</td>
+<td>不能换位！不能推出「有的 B 不是 A」</td>
+</tr>
+</tbody>
+</table>
+<h2>二、画圈法（文氏图三笔画完）</h2>
+<ul>
+<li><strong>「所有 A 是 B」</strong> —— 把 A 圈整个画进 B 圈里（包含）</li>
+<li><strong>「所有 A 不是 B」</strong> —— 两圈完全分开（全异）</li>
+<li><strong>「有的 A 是 B」</strong> —— 两圈画成相交，交集里点一个点（表示至少一个）</li>
+<li><strong>「有的 A 不是 B」</strong> —— A 圈里、B 圈外点一个点；两圈关系不强行画死</li>
+<li><strong>判定原则</strong> —— 只有「所有画法下都成立」的结论才是必然真；只要能画出一种反例图，选项就排除</li>
+</ul>
+<h2>三、串联规则 + 三段论速排</h2>
+<ul>
+<li><strong>能串</strong> —— 所有 + 所有、所有 + 有的（有的在前）、有的 + 所有 → 结论带「有的」</li>
+<li><strong>不能串</strong> —— 两个「有的」开头的条件，得不出任何结论（「有的 A 是 B，有的 B 是 C」✗）</li>
+<li><strong>三段论速排（先排除再细看）</strong> —— ① 只能有三个概念，出现第四个直接排除</li>
+<li><strong>② 前提有一个否定，结论必否定；两个否定无结论</strong> —— ③ 前提有一个「有的」，结论必「有的」；两个「有的」无结论</li>
+<li><strong>④ 中项至少周延一次</strong> —— 「所有 A 是 B」中 B 不周延，「所有 A 不是 B」「有的 A 是 B」的中项要小心</li>
+<li><strong>⑤ 结论中出现的前提没有的概念，一律排除</strong> —— 话题一致原则</li>
+</ul>
+<h2>例题 1 · 换位规则</h2>
+<p><strong>【题干】</strong>已知：①所有优秀员工都获得了奖金；②有的获得奖金的是新入职员工。根据上述条件，可以推出？</p>
+<p>A. A. 有的优秀员工是新入职员工</p>
+<p>B. B. 有的新入职员工获得了奖金</p>
+<p>C. C. 所有优秀员工都是新入职员工</p>
+<p>D. D. 有的新入职员工不是优秀员工</p>
+<p>正确答案：B</p>
+<h3>逐条详细解析（怎么简单怎么来）</h3>
+<ol>
+<li>① 优秀 → 奖金；② 有的奖金 → 新入职，按「有的 A 是 B 可换位」得 有的新入职 → 奖金，即 B。</li>
+<li>A 错：① 的后件是「奖金」，② 是「有的奖金…」，两个条件的连接点是「奖金」，但 ② 是「有的」，与 ① 串起来只能得「有的奖金…」，推不到「优秀员工」与「新入职」的交集（画圈法：让优秀圈与新员工圈完全分开也满足全部条件，故 A 不必然）。</li>
+<li>C 错：明显超出条件；D 错：同样不必然，可画成新员工全是优秀员工的图满足题干。</li>
+<li>一句话技巧：看到「有的…是…」先做换位，再看选项里有没有换完的原句；凡是强行把两个圈接起来的，先画反例图。</li>
+</ol>
+<p><strong>本类技巧：</strong>「有的 A 是 B」⇔「有的 B 是 A」；交集不必然</p>
+<p><strong>讲解实录：</strong>例题一。所有优秀员工都拿了奖金；有的拿奖金的是新员工。第二句是「有的 A 是 B」，可以直接换位成：有的新员工拿了奖金，也就是 B 选项。A 说有的优秀员工是新员工，看着顺，其实不必然——你把优秀员工圈和新员工圈画成完全分开，题干两句话照样成立，所以 A 不能选。技巧就一句：看到「有的什么是什么」先换位，再拿画圈法去检验有没有强行把两个圈接起来。</p>
+<h2>例题 2 · 串联规则</h2>
+<p><strong>【题干】</strong>已知：①所有参加过培训的员工都通过了考核；②有的通过考核的员工获得了晋升；③凡获得晋升的员工都加了薪。可以推出？</p>
+<p>A. A. 所有参加培训的员工都加了薪</p>
+<p>B. B. 有的参加培训的员工加了薪</p>
+<p>C. C. 有的通过考核的员工加了薪</p>
+<p>D. D. 有的参加培训的员工获得了晋升</p>
+<p>正确答案：C</p>
+<h3>逐条详细解析（怎么简单怎么来）</h3>
+<ol>
+<li>翻译：培训 → 考核；有的考核 → 晋升；晋升 → 加薪。</li>
+<li>能串的是「有的考核 → 晋升 → 加薪」⇒ 有的考核 → 加薪，即 C。</li>
+<li>① 与 ② 的连接点是「考核」，但 ② 是「有的考核」，方向是从考核往晋升，不能由「培训→考核」倒着接上去（肯后无效），故 A、B、D 都不必然。</li>
+<li>A 错在把「所有培训→考核」直接接到了只覆盖「部分考核」的条件上；D 错在把「有的考核→晋升」安到了培训者头上。</li>
+<li>一句话技巧：串链条时盯住「有的」——它只能顺着箭头往后带，不能把前面「所有」那截倒接过来。</li>
+</ol>
+<p><strong>本类技巧：</strong>「有的」只能顺推，不能回接全称前件</p>
+<p><strong>讲解实录：</strong>例题二。培训推考核；有的考核推晋升；晋升推加薪。能串起来的是后两句：有的考核、推晋升、推加薪，得到有的考核的人加了薪，选 C。A 和 B 都错在想把「所有培训的人」接到这条链上，可中间那句是「有的考核」，只是部分，接不上去。记住：链条里一旦出现「有的」，它只能顺着箭头往后带，前面那截全称条件不能倒着接回来。</p>
+<h2>例题 3 · 三段论速排法</h2>
+<p><strong>【题干】</strong>已知：有些医生是党员，所有党员都遵纪守法。据此，下列哪项一定为真？</p>
+<p>A. A. 有些遵纪守法的是医生</p>
+<p>B. B. 所有医生都遵纪守法</p>
+<p>C. C. 有些医生不遵纪守法</p>
+<p>D. D. 所有遵纪守法的人都是党员</p>
+<p>正确答案：A</p>
+<h3>逐条详细解析（怎么简单怎么来）</h3>
+<ol>
+<li>标准串联：有的医生 → 党员 → 遵纪守法 ⇒ 有的医生遵纪守法，再换位得「有的遵纪守法的是医生」，即 A。</li>
+<li>B 错：前提有「有的」，结论只能是「有的」，不能是「所有」（三段论速排规则③）。</li>
+<li>C 错：两个前提都肯定，结论不能否定（规则②）。</li>
+<li>D 错：「所有 S 是 P」不能倒过来成「所有 P 是 S」，且「遵纪守法」在前提中作为谓项不周延；另可用速排规则⑤：结论把范围扩大到全体遵纪守法者。</li>
+<li>一句话技巧：先按「前提有特称结论必特称、前提全肯定结论不否定」砍掉 B、C，再按换位选 A，全程不用画圈。</li>
+</ol>
+<p><strong>本类技巧：</strong>一特称必特称、两肯定不否定、全称肯定不倒推</p>
+<p><strong>讲解实录：</strong>例题三，用速排法。有些医生是党员，所有党员都遵纪守法。前提里有一个「有的」，结论就只能是「有的」，B 说所有医生，直接砍；两个前提都是肯定，结论不能是否定，C 直接砍；D 把「所有党员都遵纪守法」倒过来说，全称肯定不能倒推，砍。剩下 A：有的医生遵纪守法，再换个位，就是有的遵纪守法的是医生。你会发现，四条速排规则砍完，连圈都不用画。</p>
+<h2>本块收口 · 口诀</h2>
+<ul>
+<li><strong>翻译</strong> —— 所有 A 是 B ＝ A→B；有的 A 是 B 可换位；有的 A 不是 B 不能换位</li>
+<li><strong>画圈</strong> —— 所有画包含，有的画交叉；能画出反例图的选项一律排除</li>
+<li><strong>串联</strong> —— 两个「有的」串不动；「有的」只能顺推</li>
+<li><strong>速排</strong> —— 三个概念、一否结否、一特结特、两否两特无结论、中项周延一次</li>
+<li><strong>口诀</strong> —— 所有可串、有的顺串；两特无解、两否无解；全称肯定不倒推。</li>
+</ul>
+<p>判断推理 · 能套技巧的题型全解　|　第 03 块 集合推理与三段论　|　配套视频与同步字幕见课程主页</p>
+  <div class="foot">判断推理 · 能套技巧的题型全解 · 第 3/10 块 · 讲义可打印</div>
+</div>
+</body>
+</html>
