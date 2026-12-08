@@ -121,7 +121,9 @@
   /* ---- 播放页 ---- */
   .card { background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 2px 12px rgba(32,32,32,.06); margin-bottom:20px; }
   .video-box { position:relative; width:100%; aspect-ratio:16/9; background:#000; }
+  .video-box.doc-box { aspect-ratio:auto; height:82vh; background:#fff; }
   .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .vc-doc { font-size:20px; line-height:1; }
   .load-ov { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:#000; z-index:2; }
   .load-txt { color:#fff; font-size:14px; letter-spacing:1px; opacity:.9; }
   .load-sub { color:#fff; font-size:12px; opacity:.7; margin-top:8px; text-align:center; line-height:1.7; padding:0 16px; }
@@ -283,11 +285,9 @@ var CAT_ETA = {
    d = 上新日期（月-日），t = 上了什么，m = 在哪个模块看
    首页横幅每次打开都会来这里取最新一条，不用再改首页代码 */
 var YCGK_NEWS = [
+  {"d":"12-09","t":"数量关系·工程问题第1批上新：V001～V005 五集图文课（讲义＋16题×5＋逐题解析），每集约1～1.5小时，点开即学。","m":"数量关系"},
   {"d":"12-01","t":"12月8省考试专区江苏分栏上线：A/B/C三类全真预测卷精讲21节 + 21份配套讲义试卷｜12·6八省同日笔试，其余四省制作中｜本课程只讲考点规律与方法，不押题、不保过。","m":"12月8省考试专区"},
-  {"d":"11-30","t":"12月8省考试专区北京分栏上线：两套全卷精讲12节 + 14份配套讲义｜12·6八省同日笔试，其余五省制作中｜本课程只讲考点规律与方法，不押题、不保过。","m":"12月8省考试专区"},
-  {"d":"11-30","t":"12月8省考试专区上海分栏上线：六大模块 + 配套讲义｜12·6八省同日笔试，其余六省制作中｜本课程只讲考点规律与方法，不押题、不保过。","m":"12月8省考试专区"},
-  {"d":"11-29","t":"12月8省考试专区上线：广东卷全卷精讲25段｜12·6四川/广东/上海/江苏/北京/山东/浙江/天津同日笔试，其余七省制作中｜本课程只讲考点规律与方法，不押题、不保过。","m":"12月8省考试专区"},
-  {"d":"11-26","t":"《判断推理300题》逐题精讲（定义/类比/逻辑三模块+完整版）","m":"判断推理"}
+  {"d":"11-30","t":"12月8省考试专区北京分栏上线：两套全卷精讲12节 + 14份配套讲义｜12·6八省同日笔试，其余五省制作中｜本课程只讲考点规律与方法，不押题、不保过。","m":"12月8省考试专区"}
 ];
 
 var VIDEOS = [
@@ -542,6 +542,21 @@ var VIDEOS = [
     pdfs: [
       { name: "小题精讲12讲总讲义", file: "files/" + encodeURIComponent("小题精讲12讲总讲义.pdf") }
     ] },
+  { doc: "kejian/gongcheng-v001.html",
+    cat: "数量关系", title: "工程问题·第1批 V001：三量关系直接计算与单位换算", desc: "工程问题第1批第1集：题干给出三量中两个具体数值，直接套 W=P×t 求第三个量；单位换算、多人合效率、分段效率一次讲清，配套讲义＋16题＋逐题解析。", pic: "",
+    kicker: "工程问题·第1批", big: "V001 三量关系直接计算", sub: "图文课·约1～1.5小时·16题精讲" },
+  { doc: "kejian/gongcheng-v002.html",
+    cat: "数量关系", title: "工程问题·第1批 V002：条件综合型·列方程与分段追踪", desc: "工程问题第1批第2集：三个量散落在多个时间段，设未知数列方程、沿时间轴分段追踪；「先做后停」「同时结束」类题型的通用解法，配套讲义＋16题＋逐题解析。", pic: "",
+    kicker: "工程问题·第1批", big: "V002 列方程与分段追踪", sub: "图文课·约1～1.5小时·16题精讲" },
+  { doc: "kejian/gongcheng-v003.html",
+    cat: "数量关系", title: "工程问题·第1批 V003：给定时间型·多人完工与合作", desc: "工程问题第1批第3集：专治「只给完工时间」——赋值法把总量设成完工时间的公倍数，效率全变整数；多人合作是工程问题的主力得分点，配套讲义＋16题＋逐题解析。", pic: "",
+    kicker: "工程问题·第1批", big: "V003 赋值法与合作", sub: "图文课·约1～1.5小时·16题精讲" },
+  { doc: "kejian/gongcheng-v004.html",
+    cat: "数量关系", title: "工程问题·第1批 V004：中途加入退出与先后开工", desc: "工程问题第1批第4集：中途加入、中途退出、先后开工、同时结束——赋值法＋时间轴分段，人员一变合效率重新加一次，配套讲义＋16题＋逐题解析。", pic: "",
+    kicker: "工程问题·第1批", big: "V004 中途加入退出", sub: "图文课·约1～1.5小时·16题精讲" },
+  { doc: "kejian/gongcheng-v005.html",
+    cat: "数量关系", title: "工程问题·第1批 V005：休息停工与效率突变", desc: "工程问题第1批第5集：休息、停工、效率突变——赋值法＋工作量守恒方程，反着问「休息了几天」也会解，配套讲义＋16题＋逐题解析。", pic: "",
+    kicker: "工程问题·第1批", big: "V005 休息停工与突变", sub: "图文课·约1～1.5小时·16题精讲" },
   { oss: ["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/wdsz-jc-01.mp4"],
     srcs: ["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/wdsz-jc-01.mp4"],
     cat: "12月五大自主命题省考·精讲长课", title: "第01段_开篇钩子", desc: "开场三问点破常见误区：以为省考都差不多、觉得国考准备好省考顺带考、瞄准江浙沪京沪优质岗。讲清四件事：自主命题与联考的本质区别、逐省拆解题型考点、五省横向对比、备考优先级。本课程只讲考点规律与方法，不押题、不保过。", pic: "https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/wdsz-jc-01.jpg",
@@ -1505,7 +1520,7 @@ function catOf(name){
 }
 function videosOf(cat){
   var out = [];
-  for (var i = 0; i < VIDEOS.length; i++) if (VIDEOS[i] && (VIDEOS[i].bvid || VIDEOS[i].oss || VIDEOS[i].srcs) && VIDEOS[i].cat === cat) out.push(i);
+  for (var i = 0; i < VIDEOS.length; i++) if (VIDEOS[i] && (VIDEOS[i].bvid || VIDEOS[i].oss || VIDEOS[i].srcs || VIDEOS[i].doc) && VIDEOS[i].cat === cat) out.push(i);
   return out;
 }
 
@@ -1817,7 +1832,7 @@ function renderModule(){
         '<div class="vc-big">' + esc(v.big || v.title || "视频讲解") + '</div>' +
         '<div class="vc-sub">' + esc(v.sub || "") + '</div>' +
       '</div>' +
-      '<div class="vc-corner"><span class="vc-play"></span><span class="vc-num">' + num + '</span></div>';
+      '<div class="vc-corner">' + (v.doc ? '<span class="vc-doc">📖</span>' : '<span class="vc-play"></span>') + '<span class="vc-num">' + num + '</span></div>';
     html += '<div class="vcard" data-idx="' + list[k] + '">' +
       '<div class="vcover" style="background:linear-gradient(135deg,' + cc.c1 + ',' + cc.c2 + ');">' +
         (v.pic ? '<img src="' + esc(v.pic) + '" alt="">' : '') +
@@ -1852,8 +1867,9 @@ function renderPlay(){
   var v = VIDEOS[state.idx] || {};
   vtrack.add("open");
   var c = catOf(v.cat);
+  var isDoc = !!v.doc && !v.oss && !v.srcs && !v.bvid;
   document.getElementById("pageTitle").textContent = c.name;
-  document.getElementById("pageSub").textContent = "视频播放 · 右下角⚙️可调倍速";
+  document.getElementById("pageSub").textContent = isDoc ? "图文课 · 上下滑动阅读" : "视频播放 · 右下角⚙️可调倍速";
   document.getElementById("navBack").style.visibility = "visible";
   document.getElementById("navBack").setAttribute("data-mode", "inner");
   var pdfs = v.pdfs || (v.pdf ? [{ name: "配套试卷", file: v.pdf }] : []);
@@ -1876,13 +1892,16 @@ function renderPlay(){
       '<span>📄 ' + esc(L.name || "配套讲义") + '</span><span class="arr">›</span></a>';
   }
   if (pdfHtml) pdfHtml += '<p class="pdf-note">点开可预览，页内有「一键保存」按钮，文件存到哪了会告诉你</p>';
-  else pdfHtml = '<p class="no-pdf">本视频无配套试卷，直接看就行</p>';
+  else pdfHtml = '<p class="no-pdf">' + (isDoc ? '本集为图文课，讲义、16 道配套题与逐题解析都在上方图文里' : '本视频无配套试卷，直接看就行') + '</p>';
   var playerHtml;
   if (v.oss || v.srcs) {
     playerHtml = '<video id="localPlayer" controls playsinline webkit-playsinline preload="metadata" ' +
       'controlslist="nodownload" disablepictureinpicture disableremoteplayback ' +
       'oncontextmenu="return false" ondragstart="return false" ' +
       'style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;"></video>';
+  } else if (isDoc) {
+    playerHtml = '<iframe src="' + esc(v.doc) + '" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;" ' +
+      'title="' + esc(v.title || "图文课") + '"></iframe>';
   } else {
     playerHtml = '<iframe src="https://player.bilibili.com/player.html?bvid=' +
       encodeURIComponent(v.bvid || "") + '&page=1&high_quality=1&danmaku=0&autoplay=0" ' +
@@ -1907,7 +1926,7 @@ function renderPlay(){
   var quizHtml = (v.quiz && hasDoc) ? '<button type="button" class="quiz-btn big" id="playQuizBtn">📝 一键刷题 · ' + esc(v.quiz.label || "") + '</button>' : '';
   document.getElementById("view").innerHTML =
     '<div class="card">' +
-      '<div class="video-box" oncontextmenu="return false">' + playerHtml + '</div>' +
+      '<div class="video-box' + (isDoc ? ' doc-box' : '') + '" oncontextmenu="return false">' + playerHtml + '</div>' +
       '<div class="body">' +
         '<h2>' + esc(v.title || "视频讲解") + '</h2>' +
         (v.desc ? '<p class="desc">' + esc(v.desc) + '</p>' : '') +

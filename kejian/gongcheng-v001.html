@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V001 · 三量关系直接计算与单位换算 · 工程问题第1批 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#BE185D; --c2:#F472B6; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#FBEFF5; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🔢 数量关系 · 工程问题 · 第1批</div>
+  <h1>V001 · 三量关系直接计算与单位换算</h1>
+  <div class="meta">所属主干：A 工程问题　｜　小题型：M01 基础公式与三量关系型　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>这一集只解决一件事：题干把「工作总量 W、工作效率 P、工作时间 t」三个量中的两个以具体数值给出，直接套三量关系求出第三个量。</p>
+<p>识别信号：出现"每天修 80 米""每小时加工 24 个""这批零件共 1200 个"这类带单位的具体数值，而且不是只给完工时间。</p>
+<p>本集不讲：赋值法（那是 V003～V005 的内容）、效率比、轮流交替、统筹优化——遇到"只给甲 10 天乙 15 天"就跳到 V003。</p>
+<p>录课落点：先用 4 个公式把骨架立起来 → 5 道单位换算题打底 → 多主体效率相加 → 最后用"分段效率/提前几天"收口。</p>
+<p>考场地位：这一类是工程问题里最基础的送分题，也是后面所有赋值法的地基，必须做到不假思索。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 一条骨架、四个公式</p>
+<p>工程问题全部围绕三量关系：</p>
+<p>工作总量 W = 工作效率 P × 工作时间 t</p>
+<table><tr><th>求什么</th><th>怎么用</th></tr><tr><td>工作总量</td><td>W = P × t</td></tr><tr><td>工作效率</td><td>P = W ÷ t</td></tr><tr><td>工作时间</td><td>t = W ÷ P</td></tr><tr><td>多人/多管合作</td><td>合效率 = 各主体效率相加，时间不能相加</td></tr></table>
+<p>若把总量看作 1，则效率 = 1 ÷ 完工时间，合作效率就是各分率之和（如 1/12 + 1/18 = 5/36）。</p>
+<p>2. 三秒识别</p>
+<p>看题干给了几个量：</p>
+<p>给了 P 和 t → 求 W，直接乘；</p>
+<p>给了 W 和 P → 求 t，直接除；</p>
+<p>给了 W 和 t → 求 P，直接除；</p>
+<p>只给完工时间（"甲单独 10 天、乙单独 15 天"）→ 不是本集，转 V003 赋值法。</p>
+<p>3. 标准解题四步</p>
+<ol class="steps"><li>圈三量：把 W、P、t 分别标出来，看缺哪个。</li><li>统一单位：天/小时、分钟/小时、平方米/分钟、吨/小时，先换成同一套再动笔。这是本集第一大坑。</li><li>找不变量：多数题目里总量不变（同一条路、同一批零件），或单人效率不变。</li><li>列式：单主体直接套公式；多主体先求合效率；分段就一段一段算完再拼。</li></ol>
+<p>4. 四个高频易错点</p>
+<table><tr><th>坑</th><th>正解</th></tr><tr><td>单位没统一就乘除</td><td>如"每小时 1.2 吨、总量 36 吨"没问题，但"每分钟 30 个、总量按小时算"必须先换算</td></tr><tr><td>"每天多修 50 米"当成新效率</td><td>新效率 = 原效率 + 50，不是 50</td></tr><tr><td>多人合作把时间相加</td><td>合作时效率相加、时间共用，绝不把各自单独做的时间加起来</td></tr><tr><td>问"提前几天"答成实际天数</td><td>提前天数 = 原计划天数 − 实际天数，要再减一次</td></tr></table>
+<p>5. 两类常配小题</p>
+<p>分率效率型：把总量设为 1，效率写成分数，合作就是分数加法，注意通分。</p>
+<p>分段追踪型：前一段按原效率、后一段按新效率，分别算工作量，用总量卡住求时间。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>某车间一条生产线每分钟生产 18 件产品，连续运行 45 分钟，共生产多少件？</p>
+<div class="opts"><p>A. 780 件</p><p>B. 840 件</p><p>C. 810 件</p><p>D. 900 件</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★</div>
+<p>一项管道铺设工程总量为 1200 米，某施工队每天铺 80 米，需要多少天完成？</p>
+<div class="opts"><p>A. 12 天</p><p>B. 16 天</p><p>C. 15 天</p><p>D. 18 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★</div>
+<p>甲队 5 天修路 360 米，按此效率，修 900 米的路需要多少天？</p>
+<div class="opts"><p>A. 12.5 天</p><p>B. 12 天</p><p>C. 13 天</p><p>D. 15 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★</div>
+<p>一台机器 3 小时加工 216 个零件，照此速度，加工 504 个零件需要多少小时？</p>
+<div class="opts"><p>A. 6 小时</p><p>B. 8 小时</p><p>C. 7 小时</p><p>D. 9 小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★</div>
+<p>某打印机每分钟打印 45 页，一份 1080 页的文件需要多少分钟打完？</p>
+<div class="opts"><p>A. 20 分钟</p><p>B. 22 分钟</p><p>C. 24 分钟</p><p>D. 26 分钟</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★</div>
+<p>一个容积为 36 立方米的水池，进水管每小时注水 1.2 立方米，注满需要多少小时？</p>
+<div class="opts"><p>A. 24 小时</p><p>B. 30 小时</p><p>C. 28 小时</p><p>D. 36 小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★</div>
+<p>甲、乙两人共同录入一份 3600 字的稿件，甲每分钟录 60 字，乙每分钟录 40 字，两人合录需要多少分钟？</p>
+<div class="opts"><p>A. 30 分钟</p><p>B. 32 分钟</p><p>C. 40 分钟</p><p>D. 36 分钟</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★</div>
+<p>某工程队 6 天完成全工程的 3/8，按此效率完成整个工程共需多少天？</p>
+<div class="opts"><p>A. 16 天</p><p>B. 12 天</p><p>C. 14 天</p><p>D. 18 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>一台抽水机 4 小时抽水 200 立方米，若要抽 550 立方米的水，需要多少小时？</p>
+<div class="opts"><p>A. 10 小时</p><p>B. 10.5 小时</p><p>C. 12 小时</p><p>D. 11 小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★</div>
+<p>某工厂 8 名工人 5 天生产 400 件产品，若 10 名工人按相同效率生产 600 件产品，需要多少天？</p>
+<div class="opts"><p>A. 5 天</p><p>B. 7 天</p><p>C. 8 天</p><p>D. 6 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★</div>
+<p>甲、乙、丙三人的修剪效率分别为 30、40、60 平方米/分钟，三人共同修剪一块 5850 平方米的草坪，需要多少分钟？</p>
+<div class="opts"><p>A. 40 分钟</p><p>B. 42 分钟</p><p>C. 48 分钟</p><p>D. 45 分钟</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★</div>
+<p>甲管每小时注水 12 吨，乙管每小时注水 8 吨，一个容量为 150 吨的水池，两管齐开注满需要多少小时？</p>
+<div class="opts"><p>A. 7 小时</p><p>B. 7.5 小时</p><p>C. 8 小时</p><p>D. 8.5 小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★</div>
+<p>甲每小时完成工程的 1/12，乙每小时完成工程的 1/18，两人合作 1 小时能完成全工程的几分之几？</p>
+<div class="opts"><p>A. 5/36</p><p>B. 1/6</p><p>C. 1/8</p><p>D. 7/36</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★</div>
+<p>某装订车间每天装订 250 本，12 天装订完一批书。若每天多装订 50 本，可以提前几天完成？</p>
+<div class="opts"><p>A. 1 天</p><p>B. 2 天</p><p>C. 3 天</p><p>D. 4 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★</div>
+<p>甲、乙两队合修一条 1800 米的路，甲队每天修 60 米，乙队每天修 40 米。合修 6 天后甲队调走，余下由乙队单独完成，完成整条路共需多少天？</p>
+<div class="opts"><p>A. 30 天</p><p>B. 36 天</p><p>C. 32 天</p><p>D. 40 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>某生产线原计划每天生产 120 台，25 天完成订单。实际前 5 天按原效率生产，之后把效率提高到每天 150 台，实际共用多少天完成订单？</p>
+<div class="opts"><p>A. 21 天</p><p>B. 20 天</p><p>C. 22 天</p><p>D. 24 天</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.C　2.C　3.A　4.C　5.C　6.B　7.D　8.A　9.D　10.D　11.D　12.B　13.A　14.B　15.B　16.A</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：C</div>
+<p>三量中给了效率 P = 18 件/分钟、时间 t = 45 分钟，求总量，直接相乘：W = P × t = 18 × 45 = 810 件。单位都是“分钟—件”，无需换算。</p>
+<p><b>技巧点：</b>给了 P 和 t 就求 W，这是三量关系最正的一次用法。</p>
+<p class="ans-line">答案：C（810 件）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★　正确答案：C</div>
+<p>给了总量 W = 1200 米、效率 P = 80 米/天，求时间：t = W ÷ P = 1200 ÷ 80 = 15 天。注意“每天”与总量单位“米”是配套的。</p>
+<p><b>技巧点：</b>求时间一律用总量除以效率，别反过来。</p>
+<p class="ans-line">答案：C（15 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★　正确答案：A</div>
+<p>先由第一组数据求效率：P = 360 ÷ 5 = 72 米/天。效率不变，再用新总量求时间：t = 900 ÷ 72 = 12.5 天。也可以列比例 360 : 5 = 900 : t，解得 t = 12.5。</p>
+<p><b>技巧点：</b>两组数据里“效率不变”是桥梁，先求出 P 再求 t。</p>
+<p class="ans-line">答案：A（12.5 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★　正确答案：C</div>
+<p>效率 P = 216 ÷ 3 = 72 个/小时；所需时间 t = 504 ÷ 72 = 7 小时。验算：72 × 7 = 504，与题干一致。</p>
+<p><b>技巧点：</b>求出的效率记得代回验算一次，能挡住一半的计算失误。</p>
+<p class="ans-line">答案：C（7 小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★　正确答案：C</div>
+<p>t = W ÷ P = 1080 ÷ 45 = 24 分钟。若换算成小时是 24 ÷ 60 = 0.4 小时，但题目问分钟，直接给 24 即可。</p>
+<p><b>技巧点：</b>答案单位跟着题目问的单位走，别自作主张换算。</p>
+<p class="ans-line">答案：C（24 分钟）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★　正确答案：B</div>
+<p>注水问题本质上就是工程问题：水池容积即工作总量，注水速度即效率。t = 36 ÷ 1.2 = 30 小时。</p>
+<p><b>技巧点：</b>出现“注水/抽水/排水”不要慌，套的还是 W = P × t。</p>
+<p class="ans-line">答案：B（30 小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★　正确答案：D</div>
+<p>两人同时做、共用同一段时间，所以先求合效率：P = 60 + 40 = 100 字/分钟。再用总量求时间：t = 3600 ÷ 100 = 36 分钟。注意不能把 3600÷60 与 3600÷40 相加，那是各自单独做的时间。</p>
+<p><b>技巧点：</b>合作题：效率相加、时间共用；把时间相加是最典型的错误。</p>
+<p class="ans-line">答案：D（36 分钟）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★　正确答案：A</div>
+<p>把总量看作 1，6 天完成 3/8，则每天完成 (3/8) ÷ 6 = 1/16，即效率为 1/16。完成整个工程的时间 t = 1 ÷ (1/16) = 16 天。更快的写法：6 天对应 3/8，那么总量对应 6 ÷ (3/8) = 16 天。</p>
+<p><b>技巧点：</b>已知“部分量 + 对应时间”，用 时间 ÷ 所占分率 一步得总时间。</p>
+<p class="ans-line">答案：A（16 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：D</div>
+<p>效率 P = 200 ÷ 4 = 50 立方米/小时；t = 550 ÷ 50 = 11 小时。</p>
+<p><b>技巧点：</b>先归一（求单位时间效率），再求总量对应的时间，这类题统称“归一问题”。</p>
+<p class="ans-line">答案：D（11 小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★　正确答案：D</div>
+<p>先求单人单天效率：400 ÷ (8 × 5) = 10 件/人·天。10 名工人的合效率 = 10 × 10 = 100 件/天。所需时间 t = 600 ÷ 100 = 6 天。</p>
+<p><b>技巧点：</b>出现“人数 × 天数”时，先把效率归一到“每人每天”，再乘新人数。</p>
+<p class="ans-line">答案：D（6 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★　正确答案：D</div>
+<p>三人合效率 = 30 + 40 + 60 = 130 平方米/分钟；t = 5850 ÷ 130 = 45 分钟。验算：130 × 45 = 5850。</p>
+<p><b>技巧点：</b>多主体合作先把所有效率加起来，一步除法收尾。</p>
+<p class="ans-line">答案：D（45 分钟）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★　正确答案：B</div>
+<p>合注水效率 = 12 + 8 = 20 吨/小时；t = 150 ÷ 20 = 7.5 小时（即 7 小时 30 分钟）。</p>
+<p><b>技巧点：</b>结果不是整数时保留小数或写成“7 小时 30 分”，别强行取整。</p>
+<p class="ans-line">答案：B（7.5 小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★　正确答案：A</div>
+<p>把总量看作 1，两人效率就是 1/12 与 1/18，合作效率相加：1/12 + 1/18 = 3/36 + 2/36 = 5/36。所以合作 1 小时完成全工程的 5/36。顺带可得两人合作完成整项工程需 1 ÷ (5/36) = 36/5 = 7.2 小时。</p>
+<p><b>技巧点：</b>分率型效率直接通分相加，这是赋值法的雏形。</p>
+<p class="ans-line">答案：A（5/36）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★　正确答案：B</div>
+<p>总量 W = 250 × 12 = 3000 本。新效率 P = 250 + 50 = 300 本/天，实际用时 t = 3000 ÷ 300 = 10 天。提前天数 = 12 − 10 = 2 天。</p>
+<p><b>技巧点：</b>问“提前几天”必须再做一次减法；“每天多 50”是加在原效率上。</p>
+<p class="ans-line">答案：B（2 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★　正确答案：B</div>
+<p>前 6 天两队合修：合效率 60 + 40 = 100 米/天，完成 100 × 6 = 600 米。剩余 1800 − 600 = 1200 米由乙单独修，需 1200 ÷ 40 = 30 天。总共 6 + 30 = 36 天。</p>
+<p><b>技巧点：</b>分段题画一条时间轴：先算合作段工作量，再用总量减去它，最后按新效率求剩余时间。</p>
+<p class="ans-line">答案：B（36 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：A</div>
+<p>订单总量 W = 120 × 25 = 3000 台。前 5 天完成 120 × 5 = 600 台，剩余 3000 − 600 = 2400 台。提效后每天 150 台，需 2400 ÷ 150 = 16 天。实际共用 5 + 16 = 21 天（比原计划提前 4 天）。</p>
+<p><b>技巧点：</b>凡是“中途改变效率”，一律按段切：总量不变，逐段扣减，最后把各段时间相加。</p>
+<p class="ans-line">答案：A（21 天）</p>
+</div>
+</main>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</body>
+</html>
