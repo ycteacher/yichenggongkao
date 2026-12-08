@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第2集 真假推理（含两真两假） · 讲义</title>
+<style>:root{--bg:#0c121c;--card:#131d2b;--line:#23324a;--gold:#e8b04b;--cyan:#4fd1c5;--red:#ff6b6b;--purple:#a78bfa;--ink:#eef2f7;--sub:#a9b8c9;--dim:#74889e}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:22px}
+.top a{color:var(--cyan);text-decoration:none;font-size:14px}
+h1{font-size:26px;line-height:1.35;margin-bottom:6px}
+.sub{color:var(--sub);font-size:14px;margin-bottom:18px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.stats span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--gold)}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:26px;scroll-margin-top:16px}
+.blk h2{font-size:19px;margin-bottom:4px}
+.blk .meta{color:var(--sub);font-size:13px;margin-bottom:12px}
+.blk .meta b{color:var(--cyan);font-weight:600}
+.blk video{width:100%;border-radius:10px;background:#000;aspect-ratio:16/9;display:block}
+.blk .desc{color:var(--sub);font-size:14px;margin:12px 0 14px}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+.links a{display:inline-block;padding:8px 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;background:rgba(255,255,255,.03)}
+.links a.hl{border-color:var(--gold);color:var(--gold)}
+.foot{color:var(--dim);font-size:12px;text-align:center;margin-top:30px}
+/* 讲义页 */
+.doc h2{color:var(--gold);font-size:20px;margin:26px 0 10px}
+.doc h3{color:var(--cyan);font-size:16px;margin:20px 0 8px}
+.doc p{margin:8px 0;color:var(--ink)}
+.doc li{margin:6px 0 6px 20px}
+.doc table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:rgba(232,176,75,.12);color:var(--gold);font-weight:600}
+.doc td{color:var(--ink)}
+.doc strong{color:var(--gold)}
+.doc code{background:rgba(255,255,255,.06);padding:2px 6px;border-radius:4px;font-size:13px}
+.doc hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+.hero{padding:6px 0 18px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.hero .tag{display:inline-block;background:rgba(79,209,197,.15);color:var(--cyan);border-radius:6px;padding:2px 10px;font-size:12px;margin-bottom:10px}
+@media print{body{background:#fff;color:#111}.top,.foot{display:none}.blk,.doc h2,.doc h3,.doc td,.doc th,.doc p,.doc li,.doc strong{color:#111}.doc th{background:#f3f4f6}.doc table{break-inside:avoid}.blk{background:#fff;border-color:#ccc;break-inside:avoid}.blk video{display:none}.stats span{background:#f9f9f9;border-color:#ddd;color:#8a5a00}.links a{border-color:#ccc;color:#111}}</style>
+</head>
+<body>
+<div class="wrap doc">
+  <div class="top"><span style="color:var(--sub);font-size:13px">判断推理 · 能套技巧的题型全解 · 配套讲义</span><a href="../index.html#b2">← 返回课程页</a></div>
+  <div class="hero">
+    <span class="tag">第 2 块 · 逻辑判断</span>
+    <h1>真假推理（含两真两假）</h1>
+  </div>
+  <p>第 02 块 · 逻辑判断 · 配套讲义</p>
+<h1>真假推理（含两真两假）</h1>
+<p>含「两真两假」｜一找矛盾、二看其余、三回矛盾</p>
+<p>识别标志：题干给几句话，然后说「其中只有一句真 / 只有一句假 / 两真两假 / 至少一真」，问能推出什么。</p>
+<p><strong>本块心法：</strong>一找矛盾、二看其余、三回矛盾。</p>
+<p><strong>本块内容：</strong>9 屏讲解 · 3 道例题 · 每题逐条解析</p>
+<h2>一、固定三步法</h2>
+<ul>
+<li><strong>第 1 步：找矛盾</strong> —— 矛盾命题必一真一假 → 真话/假话一定在这两句里</li>
+<li><strong>第 2 步：绕开矛盾看其余</strong> —— 「只有一真」→ 其余全假；「只有一假」→ 其余全真（其余句是突破口）</li>
+<li><strong>第 3 步：回头判矛盾</strong> —— 用第 2 步得到的事实，判定矛盾两句谁真谁假</li>
+<li><strong>没有矛盾时</strong> —— 用反对关系、包容关系，或直接假设法</li>
+</ul>
+<h2>二、矛盾关系对照表（必背）</h2>
+<table>
+<thead>
+<tr>
+<th>规则 / 题型</th>
+<th>等价式 / 技巧</th>
+<th>说明 / 陷阱</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>¬A</td>
+<td>一真一假</td>
+</tr>
+<tr>
+<td>所有 S 都是 P</td>
+<td>有的 S 不是 P</td>
+<td>一真一假（「有的」＝至少有一个）</td>
+</tr>
+<tr>
+<td>所有 S 都不是 P</td>
+<td>有的 S 是 P</td>
+<td>一真一假</td>
+</tr>
+<tr>
+<td>A → B</td>
+<td>A ∧ ¬B</td>
+<td>一真一假（前真且后假）</td>
+</tr>
+<tr>
+<td>A ∧ B</td>
+<td>¬A ∨ ¬B</td>
+<td>一真一假（德摩根）</td>
+</tr>
+<tr>
+<td>A ∨ B</td>
+<td>¬A ∧ ¬B</td>
+<td>一真一假（德摩根）</td>
+</tr>
+</tbody>
+</table>
+<h2>三、反对关系与包容关系</h2>
+<ul>
+<li><strong>上反对：所有是 / 所有不是</strong> —— 不能同真、可以同假 → 至少一假</li>
+<li><strong>下反对：有的是 / 有的不是</strong> —— 不能同假、可以同真 → 至少一真</li>
+<li><strong>包容：所有 S 是 P → 有的 S 是 P → 某个 S 是 P</strong> —— 上层真则下层必真；下层假则上层必假</li>
+<li><strong>用途</strong> —— 「只有一真」时，凡有包容关系的上层句必假；下反对至少一真，可锁定真话范围</li>
+</ul>
+<h2>四、专攻「两真两假」</h2>
+<ul>
+<li><strong>情形 A：两组矛盾</strong> —— 甲↔丙矛盾、乙↔丁矛盾 → 天然两真两假，此时必须再找「确定信息」定谁真</li>
+<li><strong>情形 B：一组矛盾 + 两句其余</strong> —— 矛盾组占一真一假 → 剩下两句也必须一真一假，用假设法或题干确定信息判</li>
+<li><strong>情形 C：无矛盾</strong> —— 直接假设某句为真，往下推；推出矛盾则该假设不成立</li>
+<li><strong>关键动作</strong> —— 把「真话数量」当成条件用：先分离出必占一真一假的矛盾组，再分配剩余真话名额</li>
+<li><strong>验证</strong> —— 定完真假设回原句数一遍，真话数必须正好等于题目要求</li>
+</ul>
+<h2>例题 1 · 只有一真（三步法标准演示）</h2>
+<p><strong>【题干】</strong>甲：全班同学都会游泳。乙：班长会游泳。丙：有人不会游泳。已知三句话中只有一句为真，可以推出？</p>
+<p>A. A. 全班都会游泳</p>
+<p>B. B. 全班都不会游泳</p>
+<p>C. C. 班长不会游泳</p>
+<p>D. D. 只有班长会游泳</p>
+<p>正确答案：C</p>
+<h3>逐条详细解析（怎么简单怎么来）</h3>
+<ol>
+<li>第 1 步找矛盾：甲「所有都会」与丙「有的不会」是矛盾关系，必一真一假，真话被这两句包下。</li>
+<li>第 2 步看其余：乙必为假 → 「班长会游泳」是假话 ⇒ 班长不会游泳。</li>
+<li>第 3 步回矛盾：班长不会游泳 ⇒ 确实「有人不会游泳」⇒ 丙真、甲假。</li>
+<li>验证真话数：甲假、乙假、丙真，恰好一句，符合题干。</li>
+<li>A 错：甲已判假；B 错：「有人不会」推不出「所有人都不会」；D 错：与推出的「班长不会游泳」直接相反。</li>
+<li>一句话技巧：矛盾组外的那句「某个具体对象如何」最好用——它为假，立刻给出一个确定事实，这个事实往往正好能判定矛盾组中的特称句。</li>
+</ol>
+<p><strong>本类技巧：</strong>矛盾必居其一 → 其余句全假 → 用事实定矛盾 → 再数一遍真话数</p>
+<p><strong>补充辨析 / 陷阱提醒：</strong>结构提示（真题最爱用的模板）：矛盾组是「所有 S 是 P / 有的 S 不是 P」，第三句写成「某个具体对象是 P」。第三句为假就得到「某个具体对象不是 P」，它直接蕴含「有的 S 不是 P」，于是矛盾组瞬间定案。反过来，如果第三句写成「某个具体对象不是 P」，则它为假只能得到「该对象是 P」，无法判定矛盾组，题目就会出现两个解——这就是命题人常用的干扰结构，实战中遇到要立刻警觉、回题干找补充确定信息。</p>
+<p><strong>讲解实录：</strong>看例题一，这是标准三步法。甲说全班都会游泳，丙说有人不会，这两句矛盾，真话被它俩包下，所以剩下的乙一定是假话，班长其实不会游泳。回头判矛盾：班长不会游泳，就说明确实有人不会，丙真、甲假。数一遍：甲假、乙假、丙真，正好一句真，答案 C，班长不会游泳。这题的结构要记牢：矛盾组外面放一句「某个具体的人怎么样」，它是假话，就能给出一个确定事实，这个事实正好定住矛盾组。</p>
+<h2>例题 2 · 两真两假（你点名的题型）</h2>
+<p><strong>【题干】</strong>甲：我们四人都没拿。乙：我们四人中有人拿了。丙：乙和丁至少有一人没拿。丁：我没拿。已知四人中恰有两句真、两句假，且只有一人拿了东西，问谁拿了？</p>
+<p>A. A. 甲</p>
+<p>B. B. 乙</p>
+<p>C. C. 丙</p>
+<p>D. D. 丁</p>
+<p>正确答案：D</p>
+<h3>逐条详细解析（怎么简单怎么来）</h3>
+<ol>
+<li>第 1 步找矛盾：甲「四人都没拿」与乙「有人拿了」是矛盾关系，必占一真一假。</li>
+<li>第 2 步分配名额：总共两真两假，矛盾组占掉一真一假 → 剩下的丙、丁也必须一真一假。</li>
+<li>第 3 步用确定信息：题干给「只有一人拿了」。丙说「乙和丁至少有一人没拿」＝ ¬(乙拿 ∧ 丁拿)。只有一人拿，不可能乙和丁都拿，所以丙这句必然为真。</li>
+<li>第 4 步：丙真 → 丁必假 → 「丁没拿」为假 ⇒ 丁拿了。</li>
+<li>第 5 步验证：丁拿了 ⇒ 乙「有人拿了」真、甲「都没拿」假、丙真、丁假 → 恰好两真（乙、丙）两假（甲、丁），符合。</li>
+<li>一句话技巧：两真两假先拆出矛盾组占掉名额，再用「只有一人」这类确定信息把剩下两句里必真的那句找出来，剩下那句的真假就自动定了。</li>
+</ol>
+<p><strong>本类技巧：</strong>矛盾组占 1 真 1 假 → 其余两句也 1 真 1 假 → 用确定信息定必真句</p>
+<p><strong>讲解实录：</strong>例题二，正经的两真两假。甲说四人都没拿，乙说有人拿了，这两句矛盾，占掉一真一假。总共要两真两假，那剩下的丙和丁，也必须一真一假。接着用题干的确定信息：只有一个人拿了东西。丙说，乙和丁至少有一人没拿，只有一个人的情况下，乙和丁不可能都拿，所以丙这句一定是真的。丙真，那丁就只能是假，丁说我没拿是假话，所以拿东西的就是丁，选 D。代回去数一下：乙真、丙真、甲假、丁假，正好两真两假。这类题的通用动作就是：矛盾组先占名额，再用确定信息找必真句。</p>
+<h2>例题 3 · 下反对「至少一真」</h2>
+<p><strong>【题干】</strong>甲：有人会开车。乙：有人不会开车。丙：小王会开车。已知三句话中只有一句为真，可以推出？</p>
+<p>A. A. 所有人都会开车</p>
+<p>B. B. 所有人都不会开车</p>
+<p>C. C. 只有小王会开车</p>
+<p>D. D. 小王会开车</p>
+<p>正确答案：B</p>
+<h3>逐条详细解析（怎么简单怎么来）</h3>
+<ol>
+<li>甲乙是下反对关系（有的是 / 有的不是）：不能同假，至少一真。</li>
+<li>真话必在甲乙之中 → 丙必假 → 小王不会开车。</li>
+<li>丙假 ⇒ 存在不会开车的人 ⇒ 乙「有人不会开车」为真。</li>
+<li>只有一真 ⇒ 甲必假 ⇒ 「有人会开车」为假 ⇒ 所有人都不会开车。选 B。</li>
+<li>一句话技巧：看到「有的…是 / 有的…不是」同时出现，先写下「至少一真」，真话范围立刻锁死。</li>
+</ol>
+<p><strong>本类技巧：</strong>下反对至少一真 → 真话锁在两句里 → 第三句必假</p>
+<p><strong>讲解实录：</strong>例题三，练下反对。甲说有人会开车，乙说有人不会开车，这两句是下反对，不能同假，至少有一句真。既然真话一定在它俩里面，丙就必假，小王不会开车。小王不会开车，说明乙「有人不会」是真的。题目说只有一真，那甲就得是假的，有人会开车为假，就是所有人都不会开车，选 B。看到「有的…是」和「有的…不是」一起出现，先写四个字：至少一真，真话范围马上锁死。</p>
+<h2>本块收口 · 关系表 + 口诀</h2>
+<ul>
+<li><strong>矛盾：必一真一假</strong> —— 所有是↔有的不是；所有不是↔有的是；A→B ↔ A且¬B</li>
+<li><strong>上反对：至少一假</strong> —— 所有是 / 所有不是</li>
+<li><strong>下反对：至少一真</strong> —— 有的是 / 有的不是</li>
+<li><strong>包容：所有 → 有的 → 某个</strong> —— 上层真则下层真，下层假则上层假</li>
+<li><strong>口诀</strong> —— 一找矛盾、二看其余、三回矛盾；两真两假先分名额，再用确定信息卡；「有的」永远当「至少一个」讲。</li>
+</ul>
+<p>判断推理 · 能套技巧的题型全解　|　第 02 块 真假推理（含两真两假）　|　配套视频与同步字幕见课程主页</p>
+  <div class="foot">判断推理 · 能套技巧的题型全解 · 第 2/10 块 · 讲义可打印</div>
+</div>
+</body>
+</html>
