@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第4集 分析推理（排序/匹配） · 讲义</title>
+<style>:root{--bg:#0c121c;--card:#131d2b;--line:#23324a;--gold:#e8b04b;--cyan:#4fd1c5;--red:#ff6b6b;--purple:#a78bfa;--ink:#eef2f7;--sub:#a9b8c9;--dim:#74889e}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:22px}
+.top a{color:var(--cyan);text-decoration:none;font-size:14px}
+h1{font-size:26px;line-height:1.35;margin-bottom:6px}
+.sub{color:var(--sub);font-size:14px;margin-bottom:18px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.stats span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--gold)}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:26px;scroll-margin-top:16px}
+.blk h2{font-size:19px;margin-bottom:4px}
+.blk .meta{color:var(--sub);font-size:13px;margin-bottom:12px}
+.blk .meta b{color:var(--cyan);font-weight:600}
+.blk video{width:100%;border-radius:10px;background:#000;aspect-ratio:16/9;display:block}
+.blk .desc{color:var(--sub);font-size:14px;margin:12px 0 14px}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+.links a{display:inline-block;padding:8px 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;background:rgba(255,255,255,.03)}
+.links a.hl{border-color:var(--gold);color:var(--gold)}
+.foot{color:var(--dim);font-size:12px;text-align:center;margin-top:30px}
+/* 讲义页 */
+.doc h2{color:var(--gold);font-size:20px;margin:26px 0 10px}
+.doc h3{color:var(--cyan);font-size:16px;margin:20px 0 8px}
+.doc p{margin:8px 0;color:var(--ink)}
+.doc li{margin:6px 0 6px 20px}
+.doc table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:rgba(232,176,75,.12);color:var(--gold);font-weight:600}
+.doc td{color:var(--ink)}
+.doc strong{color:var(--gold)}
+.doc code{background:rgba(255,255,255,.06);padding:2px 6px;border-radius:4px;font-size:13px}
+.doc hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+.hero{padding:6px 0 18px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.hero .tag{display:inline-block;background:rgba(79,209,197,.15);color:var(--cyan);border-radius:6px;padding:2px 10px;font-size:12px;margin-bottom:10px}
+@media print{body{background:#fff;color:#111}.top,.foot{display:none}.blk,.doc h2,.doc h3,.doc td,.doc th,.doc p,.doc li,.doc strong{color:#111}.doc th{background:#f3f4f6}.doc table{break-inside:avoid}.blk{background:#fff;border-color:#ccc;break-inside:avoid}.blk video{display:none}.stats span{background:#f9f9f9;border-color:#ddd;color:#8a5a00}.links a{border-color:#ccc;color:#111}}</style>
+</head>
+<body>
+<div class="wrap doc">
+  <div class="top"><span style="color:var(--sub);font-size:13px">判断推理 · 能套技巧的题型全解 · 配套讲义</span><a href="../index.html#b4">← 返回课程页</a></div>
+  <div class="hero">
+    <span class="tag">第 4 块 · 逻辑判断</span>
+    <h1>分析推理（排序/匹配）</h1>
+  </div>
+  <p>第 04 块 · 逻辑判断 · 配套讲义</p>
+<h1>分析推理（排序 / 匹配）</h1>
+<p>排序题 · 匹配题｜代入排除、最大信息、列表法、假设法</p>
+<p>识别标志：题干给几个人/几个对象 + 若干条件，问对应关系、名次顺序、谁是谁。</p>
+<p><strong>本块心法：</strong>先看选项：能代入就绝不硬推。</p>
+<p><strong>本块内容：</strong>7 屏讲解 · 3 道例题 · 每题逐条解析</p>
+<h2>一、四把武器（按优先级用）</h2>
+<ul>
+<li><strong>① 代入排除（首选）</strong> —— 选项把对应关系写全了 → 拿选项逐条验条件，违反一条就划掉，通常 30 秒出答案</li>
+<li><strong>② 最大信息优先</strong> —— 统计每个对象/每类信息出现次数，从出现最多、约束最密的那个入手</li>
+<li><strong>③ 列表法</strong> —— 对象做行、属性做列，条件逐条打 √ 打 ×；每行每列只能有一个 √，剩下的自动补齐</li>
+<li><strong>④ 假设法</strong> —— 没有确定信息时，假设某条件为真往下推；推出自相矛盾，则假设不成立</li>
+<li><strong>补充信号</strong> —— 「恰好」「相邻」「不相邻」「比…高/早」→ 排队定位；「各一个」→ 列表</li>
+</ul>
+<h2>二、代入排除为什么最省时间</h2>
+<ul>
+<li><strong>适用判断</strong> —— 选项 = 一套完整对应/完整排序 → 直接代入</li>
+<li><strong>操作</strong> —— 只读题干条件，不推结论；把选项代进去，找第一个被违反的条件</li>
+<li><strong>常见排除点</strong> —— 「甲不是…」「…比乙年长」「某两人不相邻」「恰有一人」</li>
+<li><strong>不适用</strong> —— 选项只给部分信息、或问「以下哪项一定为真」→ 改用列表法/最大信息</li>
+<li><strong>心态</strong> —— 这类题不需要「想明白」，只需要「验得准」</li>
+</ul>
+<h2>例题 1 · 代入排除（30 秒）</h2>
+<p><strong>【题干】</strong>甲、乙、丙、丁四人参加比赛，分获第 1～4 名（无并列）。已知：①甲不是第 1 名；②乙的名次比丙靠前；③丁的名次比乙靠前；④丙不是第 4 名。问下列哪项是可能的完整排名？</p>
+<p>A. A. 丁第1、乙第2、丙第3、甲第4</p>
+<p>B. B. 甲第1、丁第2、乙第3、丙第4</p>
+<p>C. C. 丁第1、丙第2、乙第3、甲第4</p>
+<p>D. D. 乙第1、丁第2、甲第3、丙第4</p>
+<p>正确答案：A</p>
+<h3>逐条详细解析（怎么简单怎么来）</h3>
+<ol>
+<li>选项已给完整排名 → 直接逐条验条件，不硬推。</li>
+<li>验 B：甲第 1，违反① → 排除。</li>
+<li>验 C：乙第 3、丙第 2，乙比丙靠后，违反② → 排除。</li>
+<li>验 D：丁第 2、乙第 1，丁比乙靠后，违反③；且丙第 4 违反④ → 排除。</li>
+<li>验 A：甲第4（满足①）、乙2 在丙3 前（②）、丁1 在乙2 前（③）、丙3 不是第4（④），四条全过 → 选 A。</li>
+<li>一句话技巧：四个条件、四个选项，平均每个选项只要找到一个违反点就能划掉，比正向推导快得多。</li>
+</ol>
+<p><strong>本类技巧：</strong>选项完整 → 只核对不推导；找「第一个违反点」</p>
+<p><strong>讲解实录：</strong>例题一，练代入排除。四个选项都是完整排名，那就一条条验。B 里甲是第一名，违反条件一，划掉。C 里乙第三、丙第二，乙反而比丙靠后，违反条件二，划掉。D 里丁第二、乙第一，丁比乙靠后，违反条件三，而且丙还是第四，又违反条件四，划掉。A 四条全过，选 A。你看，全程没推过一次，只是核对。四个条件对四个选项，平均每个选项找到一个违反点就够了。</p>
+<h2>例题 2 · 最大信息 + 列表法</h2>
+<p><strong>【题干】</strong>甲、乙、丙三人分别喜欢红、黄、蓝三种颜色（各一种）。已知：①甲不喜欢红色；②乙不喜欢红色；③乙不喜欢蓝色。问三人各喜欢什么颜色？</p>
+<p>A. A. 甲红、乙黄、丙蓝</p>
+<p>B. B. 甲蓝、乙黄、丙红</p>
+<p>C. C. 甲黄、乙蓝、丙红</p>
+<p>D. D. 甲蓝、乙红、丙黄</p>
+<p>正确答案：B</p>
+<h3>逐条详细解析（怎么简单怎么来）</h3>
+<ol>
+<li>列表：行是甲乙丙，列是红黄蓝，每行每列恰一个 √。</li>
+<li>① 甲×红、② 乙×红 → 红色只能是丙（这就是「最大信息/确定信息」：关于红的两条否定合成一个确定结论）。</li>
+<li>③ 乙×蓝，且乙已不能是红（丙占了红）→ 乙只能是黄。</li>
+<li>剩下甲只能是蓝。故：甲蓝、乙黄、丙红，选 B。</li>
+<li>验证：B 满足全部三条；A 违反①②；C 违反③；D 违反②。</li>
+<li>一句话技巧：不要逐条件推，先把「同一属性上的多条否定」合并 → 立刻得到确定信息。</li>
+</ol>
+<p><strong>本类技巧：</strong>多条否定先合并 → 得确定信息 → 列表自动补齐</p>
+<p><strong>讲解实录：</strong>例题二，列表法。行是甲乙丙，列是红黄蓝。条件一甲不红，条件二乙不红，这两条都指向同一个属性，合起来就是：红色只能是丙。这就是最大信息的用法，把同一处的多条否定先合并，马上得到一个确定结论。再看条件三，乙不蓝，红又被丙占了，那乙只能是黄，剩下甲只能是蓝。答案 B。技巧：别一条条顺着推，先把否定合并。</p>
+<h2>例题 3 · 假设法（无确定信息时）</h2>
+<p><strong>【题干】</strong>甲说：「乙在说谎。」乙说：「丙在说谎。」丙说：「甲和乙都在说谎。」已知三人中只有一人说真话，问谁说真话？</p>
+<p>A. A. 甲</p>
+<p>B. B. 乙</p>
+<p>C. C. 丙</p>
+<p>D. D. 无法确定</p>
+<p>正确答案：B</p>
+<h3>逐条详细解析（怎么简单怎么来）</h3>
+<ol>
+<li>题干没有任何确定信息 → 用假设法，从「说得最绝对/牵涉最多」的丙入手。</li>
+<li>假设丙真：则甲、乙都说谎。乙说谎 ⇒ 「丙在说谎」为假 ⇒ 丙说真话，与假设一致；但甲说谎 ⇒ 「乙在说谎」为假 ⇒ 乙说真话，与「甲、乙都说谎」矛盾 → 丙不可能真。</li>
+<li>故丙假 ⇒ 「甲和乙都在说谎」为假 ⇒ 甲、乙中至少一人说真话。而只有一人说真话 ⇒ 真话者在甲、乙之中。</li>
+<li>假设甲真：则乙说谎 ⇒ 「丙在说谎」为假 ⇒ 丙说真话，与已推出的丙假矛盾 → 甲不可能真。</li>
+<li>故乙真：乙真 ⇒ 丙说谎（与丙假一致）；甲说「乙在说谎」为假 ⇒ 甲假。恰一真（乙），两假（甲、丙），全部自洽 → 选 B。</li>
+<li>一句话技巧：假设要挑「一假设就能带出最多结论」的那句；一旦推出自相矛盾，立刻反取。</li>
+</ol>
+<p><strong>本类技巧：</strong>假设 → 推矛盾 → 反取；优先假设牵涉面最广的句子</p>
+<p><strong>讲解实录：</strong>例题三，假设法。题目没给任何确定信息，那就假设。挑哪句？挑牵涉最多的丙。假设丙说真话，那甲乙都在说谎；可甲说谎，就意味着「乙在说谎」这句话是假的，也就是乙说真话，跟「甲乙都说谎」打起来了，矛盾，所以丙必假。丙假，说明甲乙至少有一个真，真话就在甲乙里。再假设甲真，那乙说谎，乙说「丙在说谎」是假话，就变成丙说真话，又跟丙假矛盾，所以甲也假。剩下乙真，选 B。假设法的要领：挑一句能带出最多结论的，推出矛盾就立刻反取。</p>
+<h2>本块收口 · 做题顺序</h2>
+<ul>
+<li><strong>① 先看选项</strong> —— 完整对应 → 代入排除，找第一个违反点</li>
+<li><strong>② 再找确定信息</strong> —— 同一属性上的多条否定先合并；出现次数最多的对象先入手</li>
+<li><strong>③ 画表</strong> —— 对象×属性，打 √ 打 ×，行列唯一性自动补齐</li>
+<li><strong>④ 都不行才假设</strong> —— 挑牵涉最广的句子假设，推矛盾即反取</li>
+<li><strong>口诀</strong> —— 能代入不硬推，先合并再列表，没信息才假设。</li>
+</ul>
+<p>判断推理 · 能套技巧的题型全解　|　第 04 块 分析推理（排序 / 匹配）　|　配套视频与同步字幕见课程主页</p>
+  <div class="foot">判断推理 · 能套技巧的题型全解 · 第 4/10 块 · 讲义可打印</div>
+</div>
+</body>
+</html>
