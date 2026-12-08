@@ -1,4 +1,4 @@
-/* yc-notice.js v2: 通用强推通知栏（长期复用）
+/* yc-notice.js v4: 通用强推通知栏（长期复用）
    数据源：云端 ycgk-notice-v1（textdb），站长后台/看板可增发通知
    格式：{list:[{id,title,img,btns:[{k,t}],stats:{},at}]}
    行为：打开应用延迟拉取 → 最新一条未确认通知强推全屏弹层（图片+按钮）
@@ -65,7 +65,11 @@
       btn.textContent=b.t||b.k;
       btn.style.cssText='flex:1;padding:12px 6px;border-radius:10px;border:none;font-size:14px;font-weight:600;cursor:pointer;'+
         (i===0?'background:#c0392b;color:#fff;':'background:#f3f4f6;color:#374151;');
-      btn.addEventListener('click',function(){ vote(n,b.k); });
+      btn.addEventListener('click',function(){
+        vote(n,b.k);
+        /* v4：按钮支持 u 字段——点击反馈后跳转指定页面（如活动页） */
+        if(b.u){ setTimeout(function(){ try{ location.href=b.u; }catch(e){} }, 350); }
+      });
       bar.appendChild(btn);
     });
     box.appendChild(img); box.appendChild(bar);
