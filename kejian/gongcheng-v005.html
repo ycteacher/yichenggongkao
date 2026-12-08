@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V005 · 休息停工与效率突变 · 工程问题第1批 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#BE185D; --c2:#F472B6; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#FBEFF5; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🔢 数量关系 · 工程问题 · 第1批</div>
+  <h1>V005 · 休息停工与效率突变</h1>
+  <div class="meta">所属主干：A 工程问题　｜　小题型：M02 给定时间型　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>这一集专治「工程被中断」：雨天停工、有人休息、两人休息日不重合、中途效率突变，以及反着问「休息了几天」。</p>
+<p>识别信号：完工时间之外带「休息了几天」「停工几天」「雨天不施工」「效率提高到原来的几倍」「共用了多少天（含休息）」。</p>
+<p>核心工具：赋值法 + 工作量守恒方程 Σ Pᵢ(t − rᵢ) = W，直接推出通解 t = (W + Σ Pᵢrᵢ) ÷ 合效率。</p>
+<p>与 V004 的区别：V004 是人员加入/退出改变「谁在做」；本集是时间被切断或效率突变，人还在、活没干。</p>
+<p>与 V007 / V009 的边界：本集效率变化按倍数给（提高到 2 倍）；V007 专攻百分数、分数提效；V009 讲周期性轮流歇班。</p>
+<p>录课落点：先推通解公式 → 全体停工与部分人休息的差别 → 反求休息天数 → 停工 + 提效的复合压轴。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 一个通解吃下所有「有人休息」题</p>
+<p>设总工期为 t 天，第 i 个人效率 Pᵢ、休息 rᵢ 天，则他实际工作 (t − rᵢ) 天。由工作量守恒：</p>
+<p>Σ Pᵢ × (t − rᵢ) = W</p>
+<p>展开即 (ΣPᵢ) · t = W + Σ Pᵢrᵢ，所以</p>
+<p>t = ( W + Σ Pᵢrᵢ ) ÷ 合效率</p>
+<p>记忆法：把「休息掉的工作量」补回到总量上，再除以合效率，就是含休息的总工期。</p>
+<p>2. 三种中断，三种处理</p>
+<table><tr><th>情形</th><th>处理</th></tr><tr><td>全体同时停工 k 天</td><td>不产生任何工作量，总工期 = 纯工作天数 + k</td></tr><tr><td>只有部分人休息</td><td>只有该人少做，其他人按 t 天做满；用上面的通解</td></tr><tr><td>中途效率突变</td><td>按段切：旧效率段算一段，新效率段算一段，工作量之和 = W</td></tr></table>
+<p>3. 反着问「休息了几天」</p>
+<p>先由没休息的人算出他完成的工作量，用 W 减去它得到休息者实际完成量，除以他的效率得到实际工作天数，最后用总工期一减即得休息天数。</p>
+<p>4. 四个坑</p>
+<table><tr><th>坑</th><th>正解</th></tr><tr><td>把停工天数当工作天数算工作量</td><td>停工段完成量为 0，只加天数</td></tr><tr><td>部分人休息却让全体少做</td><td>只扣那个人的时间，其他人照常做满</td></tr><tr><td>效率变了还用原合效率</td><td>提效/降效后重新加一次合效率</td></tr><tr><td>问「共用了多少天」忘了加休息日</td><td>总工期含休息、停工，工作天数不含</td></tr></table>
+<p>口诀：停工只加天数不加量；有人休息按人扣时间；补回休息掉的量，再除合效率。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★★</div>
+<p>一项工程，甲单独需 10 天，乙单独需 15 天。两人合作期间甲休息了 5 天（乙始终工作），完成整个工程共用了多少天？</p>
+<div class="opts"><p>A. 8 天</p><p>B. 10 天</p><p>C. 9 天</p><p>D. 12 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★</div>
+<p>一项工程，甲单独需 12 天，乙单独需 18 天。合作期间乙休息了 2 天（甲未休息），完成整个工程共用了多少天？</p>
+<div class="opts"><p>A. 7 天</p><p>B. 9 天</p><p>C. 10 天</p><p>D. 8 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★</div>
+<p>一项工程，甲单独需 20 天，乙单独需 30 天。两人合作期间因雨天同时停工 2 天，完成整个工程共用了多少天？</p>
+<div class="opts"><p>A. 14 天</p><p>B. 12 天</p><p>C. 13 天</p><p>D. 16 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>一项工程，甲单独需 15 天，乙单独需 10 天。两人合作 2 天后共同休息 1 天，之后继续合作完成。从开工到完工共用了多少天（含休息）？</p>
+<div class="opts"><p>A. 6 天</p><p>B. 7 天</p><p>C. 8 天</p><p>D. 9 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★</div>
+<p>一项工程，甲单独需 12 天，乙单独需 24 天。合作期间甲休息 1 天、乙休息 4 天（两人休息日不重合），完成整个工程共用了多少天？</p>
+<div class="opts"><p>A. 8 天</p><p>B. 10 天</p><p>C. 9 天</p><p>D. 12 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★</div>
+<p>一项工程，甲单独需 18 天，乙单独需 9 天。合作期间甲因故停工 3 天，乙始终工作。乙一共工作了多少天？</p>
+<div class="opts"><p>A. 6 天</p><p>B. 7 天</p><p>C. 8 天</p><p>D. 9 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★</div>
+<p>一项工程，甲单独需 12 天，乙单独需 24 天。两人合作 3 天后因故停工 2 天，复工后甲的效率提高到原来的 2 倍，继续合作完成。从开工到完工共用了多少天（含停工）？</p>
+<div class="opts"><p>A. 7 天</p><p>B. 9 天</p><p>C. 8 天</p><p>D. 10 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★</div>
+<p>一项工程，甲单独需 10 天，乙单独需 15 天。合作期间甲、乙各休息 1 天，且休息日不重合，完成整个工程共用了多少天？</p>
+<div class="opts"><p>A. 6 天</p><p>B. 8 天</p><p>C. 9 天</p><p>D. 7 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>一项工程甲单独做需 20 天。甲做了 4 天后休息 2 天，之后把效率提高到原来的 2 倍继续做。从开工到完工共用了多少天（含休息）？</p>
+<div class="opts"><p>A. 14 天</p><p>B. 12 天</p><p>C. 13 天</p><p>D. 16 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★</div>
+<p>甲、乙合作 12 天可完成一项工程，甲单独做需 20 天。合作期间甲休息 5 天，乙未休息，完成整个工程共用了多少天？</p>
+<div class="opts"><p>A. 13 天</p><p>B. 14 天</p><p>C. 16 天</p><p>D. 15 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★</div>
+<p>一项工程，甲单独需 10 天，乙单独需 15 天。合作期间乙休息了 5 天，甲始终工作，完成整个工程共用了多少天？</p>
+<div class="opts"><p>A. 7 天</p><p>B. 9 天</p><p>C. 8 天</p><p>D. 10 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★</div>
+<p>一项工程，甲单独需 10 天，乙单独需 15 天。两人合作完成，期间甲休息了若干天（乙始终工作），已知从开工到完工共用了 9 天。甲休息了多少天？</p>
+<div class="opts"><p>A. 3 天</p><p>B. 4 天</p><p>C. 5 天</p><p>D. 6 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★</div>
+<p>一项工程，甲单独需 20 天，乙单独需 30 天。两人合作期间因雨天同时停工 3 天，完成整个工程共用了多少天？</p>
+<div class="opts"><p>A. 15 天</p><p>B. 13 天</p><p>C. 14 天</p><p>D. 18 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★</div>
+<p>一项工程，甲单独需 12 天，乙单独需 24 天。合作期间甲、乙各休息 2 天（休息日不重合），完成整个工程共用了多少天？</p>
+<div class="opts"><p>A. 8 天</p><p>B. 10 天</p><p>C. 9 天</p><p>D. 12 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★</div>
+<p>一项工程甲单独做需 15 天。甲做了 3 天后休息 2 天，之后效率降低为原来的一半继续做。从开工到完工共用了多少天（含休息）？</p>
+<div class="opts"><p>A. 26 天</p><p>B. 27 天</p><p>C. 30 天</p><p>D. 29 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>一项工程，甲、乙、丙单独完成分别需 10 天、15 天、30 天。三人合作 2 天后丙停工 3 天（甲、乙继续），之后丙复工，三人合作完成。完成整个工程共用了多少天？</p>
+<div class="opts"><p>A. 5.5 天</p><p>B. 5 天</p><p>C. 6 天</p><p>D. 6.5 天</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.C　2.D　3.A　4.B　5.B　6.B　7.C　8.D　9.A　10.D　11.C　12.C　13.A　14.B　15.D　16.A</div>
+<div class="q">
+<div class="qh">第 1 题　★★　正确答案：C</div>
+<p>设总量 30，甲效率 3、乙效率 2，合效率 5。甲休息 5 天少做 3 × 5 = 15 的量，把它补回总量：(30 + 15) ÷ 5 = 9 天。验算：乙做 9 天共 18，甲做 4 天共 12，合计 30。</p>
+<p><b>技巧点：</b>通解：t = (总量 + 休息者效率 × 休息天数) ÷ 合效率。</p>
+<p class="ans-line">答案：C（9 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★　正确答案：D</div>
+<p>设总量 36，甲效率 3、乙效率 2，合效率 5。乙休息 2 天少做 4，补回后 (36 + 4) ÷ 5 = 8 天。验算：甲 8 天做 24，乙 6 天做 12，合计 36。</p>
+<p><b>技巧点：</b>谁休息就补谁「效率 × 休息天数」的量，别补错人。</p>
+<p class="ans-line">答案：D（8 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★　正确答案：A</div>
+<p>设总量 60，甲效率 3、乙效率 2，合效率 5。纯工作天数 = 60 ÷ 5 = 12 天，再加上全体停工的 2 天，共 14 天。</p>
+<p><b>技巧点：</b>全体停工不产生工作量，只在最后把天数加上去。</p>
+<p class="ans-line">答案：A（14 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：B</div>
+<p>设总量 30，合效率 5。合作 2 天完成 10，剩余 20，需 20 ÷ 5 = 4 天。总天数 = 2（前段合作）+ 1（休息）+ 4（后段合作）= 7 天。</p>
+<p><b>技巧点：</b>按时间轴分三段，休息段只计天数不计工作量。</p>
+<p class="ans-line">答案：B（7 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★　正确答案：B</div>
+<p>设总量 24，甲效率 2、乙效率 1，合效率 3。甲少做 2 × 1 = 2、乙少做 1 × 4 = 4，共补回 6，故 t = (24 + 6) ÷ 3 = 10 天。验算：甲做 9 天共 18，乙做 6 天共 6，合计 24。</p>
+<p><b>技巧点：</b>多人分别休息时，把每个人少做的量都补回来，一次除以合效率即可。</p>
+<p class="ans-line">答案：B（10 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★　正确答案：B</div>
+<p>设总量 18，甲效率 1、乙效率 2，合效率 3。甲少做 1 × 3 = 3，补回后 t = (18 + 3) ÷ 3 = 7 天。乙全程未休，故乙工作了 7 天。验算：甲做 4 天共 4，乙做 7 天共 14，合计 18。</p>
+<p><b>技巧点：</b>乙没休息，总工期就是乙的工作天数，不必再减。</p>
+<p class="ans-line">答案：B（7 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★　正确答案：C</div>
+<p>设总量 24，甲效率 2、乙效率 1，原合效率 3。前 3 天完成 9，剩余 24 − 9 = 15。复工后甲效率变为 4，新合效率 = 4 + 1 = 5，需 15 ÷ 5 = 3 天。总天数 = 3 + 2（停工）+ 3 = 8 天。</p>
+<p><b>技巧点：</b>效率突变要重算合效率；停工段只加天数不加量。</p>
+<p class="ans-line">答案：C（8 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★　正确答案：D</div>
+<p>设总量 30，甲效率 3、乙效率 2，合效率 5。甲少做 3、乙少做 2，共补 5，t = (30 + 5) ÷ 5 = 7 天。验算：甲做 6 天共 18，乙做 6 天共 12，合计 30。</p>
+<p><b>技巧点：</b>「休息日不重合」意味着两人各自少做 1 天，通解照用。</p>
+<p class="ans-line">答案：D（7 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：A</div>
+<p>设总量 20，甲原效率 1。前 4 天完成 4，剩余 16。提效后效率为 2，需 16 ÷ 2 = 8 天。总天数 = 4 + 2（休息）+ 8 = 14 天。</p>
+<p><b>技巧点：</b>单人题同样分段：先扣已完成量，再按新效率求剩余时间，最后加休息天数。</p>
+<p class="ans-line">答案：A（14 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★　正确答案：D</div>
+<p>设总量 60，甲乙合效率 = 60 ÷ 12 = 5，甲效率 = 60 ÷ 20 = 3（乙效率 2）。甲少做 3 × 5 = 15，t = (60 + 15) ÷ 5 = 15 天。验算：甲做 10 天共 30，乙做 15 天共 30，合计 60。</p>
+<p><b>技巧点：</b>先由「合作时间 + 单人时间」换算出各自效率，再套通解。</p>
+<p class="ans-line">答案：D（15 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★　正确答案：C</div>
+<p>设总量 30，甲效率 3、乙效率 2，合效率 5。乙少做 2 × 5 = 10，t = (30 + 10) ÷ 5 = 8 天。验算：甲 8 天做 24，乙 3 天做 6，合计 30。</p>
+<p><b>技巧点：</b>与「甲休 5 天」对照：休息者效率不同，补回的量不同，总工期也不同。</p>
+<p class="ans-line">答案：C（8 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★　正确答案：C</div>
+<p>设总量 30，甲效率 3、乙效率 2。乙工作 9 天完成 2 × 9 = 18，剩余 30 − 18 = 12 由甲完成，甲实际工作 12 ÷ 3 = 4 天。故甲休息 9 − 4 = 5 天。</p>
+<p><b>技巧点：</b>反求休息天数：先由没休息的人定工作量，再倒推休息者的实际工作时长。</p>
+<p class="ans-line">答案：C（5 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★　正确答案：A</div>
+<p>设总量 60，合效率 5，纯工作天数 = 60 ÷ 5 = 12 天，加上停工 3 天，共 15 天。</p>
+<p><b>技巧点：</b>全体停工类只需两步：求纯工作天数，再加停工天数。</p>
+<p class="ans-line">答案：A（15 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★　正确答案：B</div>
+<p>设总量 24，甲效率 2、乙效率 1，合效率 3。甲少做 4、乙少做 2，共补 6，t = (24 + 6) ÷ 3 = 10 天。验算：甲做 8 天共 16，乙做 8 天共 8，合计 24。</p>
+<p><b>技巧点：</b>两人休息天数相同时，可等价理解为「各少做 r 天」，通解一步到位。</p>
+<p class="ans-line">答案：B（10 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★　正确答案：D</div>
+<p>设总量 15，甲原效率 1。前 3 天完成 3，剩余 12。降效后效率为 0.5，需 12 ÷ 0.5 = 24 天。总天数 = 3 + 2（休息）+ 24 = 29 天。</p>
+<p><b>技巧点：</b>效率减半意味着时间翻倍，剩余 12 的量按原效率只需 12 天，现在要 24 天。</p>
+<p class="ans-line">答案：D（29 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：A</div>
+<p>设总量 30，甲效率 3、乙效率 2、丙效率 1；三人合效率 6，甲乙合效率 5。前 2 天完成 12；丙停工的 3 天里甲乙完成 5 × 3 = 15；累计 27，剩余 3，三人合作需 3 ÷ 6 = 0.5 天。总共 2 + 3 + 0.5 = 5.5 天。</p>
+<p><b>技巧点：</b>压轴三段式：三人 → 两人 → 三人，每段重算合效率，最后把三段时间相加。</p>
+<p class="ans-line">答案：A（5.5 天）</p>
+</div>
+</main>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</body>
+</html>

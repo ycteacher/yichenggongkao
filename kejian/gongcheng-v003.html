@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V003 · 给定时间型：多人完工与合作 · 工程问题第1批 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#BE185D; --c2:#F472B6; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#FBEFF5; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🔢 数量关系 · 工程问题 · 第1批</div>
+  <h1>V003 · 给定时间型：多人完工与合作</h1>
+  <div class="meta">所属主干：A 工程问题　｜　小题型：M02 给定时间型　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>这一集是工程问题的主力得分点，专治「只给完工时间」的题：甲单独 10 天、乙单独 15 天、丙单独 30 天……通篇没有任何一个具体工作量。</p>
+<p>识别信号：全题只有「多少天完成」，没有「每天修多少米」「共多少个零件」「效率是多少」。</p>
+<p>核心方法：赋值法（特值法）——把工作总量设成各完工时间的最小公倍数，让每个人的效率都变成整数。</p>
+<p>为什么能这么设：题目只给了时间，所求也是时间，工作总量取多少都不影响答案（总量与效率同比例放大，商不变）。</p>
+<p>本集不讲：按效率比赋值（V006）、效率提高/降低百分数（V007）、轮流交替（V009）。</p>
+<p>录课落点：先讲清「凭什么能赋值」→ 标准三步 → 五个高频变式（求合作、求某人单独、两两求三人、中途离开、先单独后合作）。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 什么时候必须用赋值法</p>
+<table><tr><th>题干给的信息</th><th>该用啥</th></tr><tr><td>只给完工时间（甲 10 天、乙 15 天）</td><td>赋值法（本集）</td></tr><tr><td>给了具体效率或总量数值</td><td>直接套 W = P × t（V001、V002）</td></tr><tr><td>给了效率之比 3∶4∶5</td><td>按比值赋效率（V006）</td></tr></table>
+<p>2. 标准三步</p>
+<p>第 1 步：设工作总量 W = 各完工时间的最小公倍数（也可取整十整百数）。</p>
+<p>第 2 步：每人效率 P = W ÷ 他的完工时间。</p>
+<p>第 3 步：按题意算——合作就加效率，求时间就 W ÷ 合效率。</p>
+<p>例：甲 10 天、乙 15 天 → 设 W = 30，甲效率 3、乙效率 2，合效率 5，合作需 30 ÷ 5 = 6 天。</p>
+<p>3. 五个高频变式</p>
+<table><tr><th>变式</th><th>落笔</th></tr><tr><td>求合作时间</td><td>W ÷ (各效率之和)</td></tr><tr><td>已知合作时间，求某人单独</td><td>那人效率 = 合效率 − 另一人效率，再 W ÷ 该效率</td></tr><tr><td>两两合作求三人</td><td>三组效率相加后 ÷ 2，再 W ÷ 三人合效率</td></tr><tr><td>合作若干天后有人离开</td><td>先算已完成量，W 减去它，再除以剩余人的合效率</td></tr><tr><td>先单独做几天再合作</td><td>同理，先扣掉先做的工作量</td></tr></table>
+<p>4. 分率法（可替代，但更易错）</p>
+<p>把总量设为 1，则效率为 1/10、1/15 等，合效率为 1/10 + 1/15 = 1/6，时间为 6 天。建议新手一律用整数公倍数，避开通分错误；熟练后再用分率法提速。</p>
+<p>5. 四个坑</p>
+<table><tr><th>坑</th><th>正解</th></tr><tr><td>设总量为 1 后通分算错</td><td>改用公倍数，效率全是整数</td></tr><tr><td>给「所求的答案」赋值</td><td>只能赋工作总量，绝不能赋效率或时间</td></tr><tr><td>多人合作把完工时间相加</td><td>效率相加、时间共用</td></tr><tr><td>时间出现 2.5 天、1.5 小时</td><td>总量取大一点（如 60、120），保证效率仍是整数</td></tr></table>
+<p>口诀：只给时间就赋值，赋公倍数效率整；合作效率相加，时间不能相加；两两求和除以二。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>一项工程，甲单独做需 6 天完成，乙单独做需 3 天完成。两人合作需要多少天？</p>
+<div class="opts"><p>A. 2 天</p><p>B. 1.5 天</p><p>C. 2.5 天</p><p>D. 3 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★</div>
+<p>一项工程，甲单独做需 10 天，乙单独做需 15 天。两人合作需要多少天完成？</p>
+<div class="opts"><p>A. 5 天</p><p>B. 7 天</p><p>C. 8 天</p><p>D. 6 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★</div>
+<p>一项工作，甲、乙、丙单独完成分别需 12 天、24 天、8 天。三人合作需要多少天？</p>
+<div class="opts"><p>A. 3 天</p><p>B. 5 天</p><p>C. 4 天</p><p>D. 6 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>一项工程，甲单独做需 20 天，甲、乙合作需 12 天完成。乙单独做需要多少天？</p>
+<div class="opts"><p>A. 24 天</p><p>B. 30 天</p><p>C. 28 天</p><p>D. 36 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★</div>
+<p>一项工程，甲单独 8 天完成，乙单独 12 天完成。两人合作 4 天后甲离开，余下由乙单独完成，乙还需要多少天？</p>
+<div class="opts"><p>A. 2 天</p><p>B. 1.5 天</p><p>C. 2.5 天</p><p>D. 3 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★</div>
+<p>甲、乙合作 6 天可完成一项工程，甲单独做需 10 天。乙单独做需要多少天？</p>
+<div class="opts"><p>A. 12 天</p><p>B. 18 天</p><p>C. 20 天</p><p>D. 15 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★</div>
+<p>一项工程，甲、乙、丙单独完成分别需 15 天、10 天、6 天。三人合作需要多少天？</p>
+<div class="opts"><p>A. 2 天</p><p>B. 4 天</p><p>C. 3 天</p><p>D. 5 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★</div>
+<p>一项工程，甲单独 9 天完成，乙单独 18 天完成。两人合作 4 天后甲离开，余下由乙单独完成，乙还需多少天？</p>
+<div class="opts"><p>A. 6 天</p><p>B. 4 天</p><p>C. 5 天</p><p>D. 8 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★</div>
+<p>甲、乙合作 12 天完成一项工程，乙、丙合作 18 天完成，甲、丙合作 9 天完成。三人合作需要多少天？</p>
+<div class="opts"><p>A. 6 天</p><p>B. 8 天</p><p>C. 9 天</p><p>D. 10 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★</div>
+<p>一项工程，甲队单独需 30 天，乙队单独需 20 天。两队合作 8 天后乙队调走，剩下由甲队单独完成，甲队还需多少天？</p>
+<div class="opts"><p>A. 8 天</p><p>B. 12 天</p><p>C. 15 天</p><p>D. 10 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★</div>
+<p>一项工程，甲单独 12 天完成，乙单独 24 天完成。两人合作完成工程的一半需要多少天？</p>
+<div class="opts"><p>A. 3 天</p><p>B. 5 天</p><p>C. 4 天</p><p>D. 6 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★</div>
+<p>一项工程，甲、乙、丙单独完成分别需 12 天、24 天、8 天。三人合作 2 天后丙离开，余下由甲、乙完成。完成整个工程共需多少天？</p>
+<div class="opts"><p>A. 5 天</p><p>B. 6 天</p><p>C. 7 天</p><p>D. 8 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★</div>
+<p>一项工程，甲单独需 18 天，乙单独需 9 天。甲先单独做 3 天后乙加入，两人合作还需要多少天完成？</p>
+<div class="opts"><p>A. 4 天</p><p>B. 6 天</p><p>C. 5 天</p><p>D. 7 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★</div>
+<p>甲、乙合作 20 天完成一项工程，甲单独做需 30 天。若甲先单独做 6 天，然后乙加入合作，完成整个工程共需多少天？</p>
+<div class="opts"><p>A. 22 天</p><p>B. 16 天</p><p>C. 18 天</p><p>D. 20 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★</div>
+<p>一项工程，甲、乙、丙单独完成分别需 10 天、15 天、30 天。三人合作 2 天后甲离开，余下由乙、丙完成。完成整个工程共需多少天？</p>
+<div class="opts"><p>A. 7 天</p><p>B. 8 天</p><p>C. 9 天</p><p>D. 10 天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>一项工程，甲、乙、丙单独完成分别需 25 天、20 天、50 天。三人合作 5 天后丙离开，余下由甲、乙完成。完成整个工程共需多少天？</p>
+<div class="opts"><p>A. 8 天</p><p>B. 9 天</p><p>C. 12 天</p><p>D. 10 天</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.A　2.D　3.C　4.B　5.A　6.D　7.C　8.A　9.B　10.D　11.C　12.B　13.C　14.A　15.B　16.D</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：A</div>
+<p>只给了完工时间，用赋值法。设总量为 6 与 3 的最小公倍数 6，则甲效率 = 6 ÷ 6 = 1，乙效率 = 6 ÷ 3 = 2，合效率 = 3。合作时间 = 6 ÷ 3 = 2 天。</p>
+<p><b>技巧点：</b>两步：赋总量 → 求效率；最后一步永远是用总量除以合效率。</p>
+<p class="ans-line">答案：A（2 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★　正确答案：D</div>
+<p>设总量为 10 与 15 的最小公倍数 30，甲效率 = 30 ÷ 10 = 3，乙效率 = 30 ÷ 15 = 2，合效率 = 5。合作时间 = 30 ÷ 5 = 6 天。</p>
+<p><b>技巧点：</b>公倍数取最小公倍数即可，取 60、90 也对，只是数大一些。</p>
+<p class="ans-line">答案：D（6 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★　正确答案：C</div>
+<p>设总量为 12、24、8 的最小公倍数 24，则甲效率 2、乙效率 1、丙效率 3，合效率 = 6。合作时间 = 24 ÷ 6 = 4 天。</p>
+<p><b>技巧点：</b>三个以上主体也一样，把所有效率先加起来。</p>
+<p class="ans-line">答案：C（4 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：B</div>
+<p>设总量为 20 与 12 的最小公倍数 60，甲效率 = 60 ÷ 20 = 3，甲乙合效率 = 60 ÷ 12 = 5，所以乙效率 = 5 − 3 = 2。乙单独需 60 ÷ 2 = 30 天。</p>
+<p><b>技巧点：</b>已知合作求单人：用「合效率 − 已知那人效率」求出未知效率，再除回去。</p>
+<p class="ans-line">答案：B（30 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★　正确答案：A</div>
+<p>设总量 24，甲效率 3、乙效率 2，合效率 5。合作 4 天完成 5 × 4 = 20，剩余 24 − 20 = 4，由乙单独做需 4 ÷ 2 = 2 天。</p>
+<p><b>技巧点：</b>有人离开就分段：先扣已完成量，再按剩下的人的合效率算。</p>
+<p class="ans-line">答案：A（2 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★　正确答案：D</div>
+<p>设总量 30，甲乙合效率 = 30 ÷ 6 = 5，甲效率 = 30 ÷ 10 = 3，故乙效率 = 5 − 3 = 2。乙单独需 30 ÷ 2 = 15 天。</p>
+<p><b>技巧点：</b>「合作时间」与「单人时间」混给时，先统一换算成效率再相减。</p>
+<p class="ans-line">答案：D（15 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★　正确答案：C</div>
+<p>设总量 30，甲效率 2、乙效率 3、丙效率 5，合效率 = 10。合作时间 = 30 ÷ 10 = 3 天。</p>
+<p><b>技巧点：</b>数值凑得巧的时候，合效率正好等于总量除以 3，答案一眼可见。</p>
+<p class="ans-line">答案：C（3 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★　正确答案：A</div>
+<p>设总量 18，甲效率 2、乙效率 1，合效率 3。合作 4 天完成 3 × 4 = 12，剩余 18 − 12 = 6，乙单独需 6 ÷ 1 = 6 天。</p>
+<p><b>技巧点：</b>注意问的是「乙还需几天」而不是「共需几天」，别多加上合作的 4 天。</p>
+<p class="ans-line">答案：A（6 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★　正确答案：B</div>
+<p>设总量 72，则 (甲+乙) = 6、(乙+丙) = 4、(甲+丙) = 8。三式相加 = 18，等于 2 × (甲+乙+丙)，故三人合效率 = 9。合作时间 = 72 ÷ 9 = 8 天。</p>
+<p><b>技巧点：</b>两两合作求三人，三组效率相加后必须除以 2；赋值 72 可让每组效率都是整数。</p>
+<p class="ans-line">答案：B（8 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★　正确答案：D</div>
+<p>设总量 60，甲效率 2、乙效率 3，合效率 5。合作 8 天完成 5 × 8 = 40，剩余 60 − 40 = 20，甲单独需 20 ÷ 2 = 10 天。</p>
+<p><b>技巧点：</b>「余下由某人单独做」＝剩余工作量 ÷ 那个人的效率。</p>
+<p class="ans-line">答案：D（10 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★　正确答案：C</div>
+<p>设总量 24，甲效率 2、乙效率 1，合效率 3。一半工作量 = 12，所需时间 = 12 ÷ 3 = 4 天。</p>
+<p><b>技巧点：</b>求「完成几分之几」的时间，就用那个分率乘以总量再除以合效率。</p>
+<p class="ans-line">答案：C（4 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★　正确答案：B</div>
+<p>设总量 24，甲效率 2、乙效率 1、丙效率 3，三人合效率 6。前 2 天完成 6 × 2 = 12，剩余 12；甲乙合效率 = 3，需 12 ÷ 3 = 4 天。总共 2 + 4 = 6 天。</p>
+<p><b>技巧点：</b>问「共需多少天」要把前后两段时间相加，问「还需几天」则不加。</p>
+<p class="ans-line">答案：B（6 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★　正确答案：C</div>
+<p>设总量 18，甲效率 1、乙效率 2，合效率 3。甲先做 3 天完成 3，剩余 18 − 3 = 15，合作需 15 ÷ 3 = 5 天。</p>
+<p><b>技巧点：</b>「先单独后合作」先扣掉先做的量，再用合效率收尾。</p>
+<p class="ans-line">答案：C（5 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★　正确答案：A</div>
+<p>设总量 60，甲乙合效率 = 60 ÷ 20 = 3，甲效率 = 60 ÷ 30 = 2（故乙效率 1）。甲先做 6 天完成 2 × 6 = 12，剩余 60 − 12 = 48，两人合作需 48 ÷ 3 = 16 天。总共 6 + 16 = 22 天。</p>
+<p><b>技巧点：</b>本题问「共需」，务必把先单独做的 6 天加回去；只答 16 天是最高频的失分。</p>
+<p class="ans-line">答案：A（22 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★　正确答案：B</div>
+<p>设总量 30，甲效率 3、乙效率 2、丙效率 1，三人合效率 6。合作 2 天完成 12，剩余 30 − 12 = 18；乙丙合效率 = 3，需 18 ÷ 3 = 6 天。总共 2 + 6 = 8 天。</p>
+<p><b>技巧点：</b>三人变两人时，合效率要重新加一次，别沿用原来的 6。</p>
+<p class="ans-line">答案：B（8 天）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：D</div>
+<p>设总量 100，甲效率 4、乙效率 5、丙效率 2，三人合效率 11。合作 5 天完成 55，剩余 100 − 55 = 45；甲乙合效率 = 9，需 45 ÷ 9 = 5 天。总共 5 + 5 = 10 天。</p>
+<p><b>技巧点：</b>完工时间含 25、50 时，取 100 比取 50 更省心，效率仍是整数。</p>
+<p class="ans-line">答案：D（10 天）</p>
+</div>
+</main>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</body>
+</html>
