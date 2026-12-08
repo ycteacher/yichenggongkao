@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第1集 翻译推理 · 讲义</title>
+<style>:root{--bg:#0c121c;--card:#131d2b;--line:#23324a;--gold:#e8b04b;--cyan:#4fd1c5;--red:#ff6b6b;--purple:#a78bfa;--ink:#eef2f7;--sub:#a9b8c9;--dim:#74889e}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:22px}
+.top a{color:var(--cyan);text-decoration:none;font-size:14px}
+h1{font-size:26px;line-height:1.35;margin-bottom:6px}
+.sub{color:var(--sub);font-size:14px;margin-bottom:18px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.stats span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--gold)}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:26px;scroll-margin-top:16px}
+.blk h2{font-size:19px;margin-bottom:4px}
+.blk .meta{color:var(--sub);font-size:13px;margin-bottom:12px}
+.blk .meta b{color:var(--cyan);font-weight:600}
+.blk video{width:100%;border-radius:10px;background:#000;aspect-ratio:16/9;display:block}
+.blk .desc{color:var(--sub);font-size:14px;margin:12px 0 14px}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+.links a{display:inline-block;padding:8px 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;background:rgba(255,255,255,.03)}
+.links a.hl{border-color:var(--gold);color:var(--gold)}
+.foot{color:var(--dim);font-size:12px;text-align:center;margin-top:30px}
+/* 讲义页 */
+.doc h2{color:var(--gold);font-size:20px;margin:26px 0 10px}
+.doc h3{color:var(--cyan);font-size:16px;margin:20px 0 8px}
+.doc p{margin:8px 0;color:var(--ink)}
+.doc li{margin:6px 0 6px 20px}
+.doc table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:rgba(232,176,75,.12);color:var(--gold);font-weight:600}
+.doc td{color:var(--ink)}
+.doc strong{color:var(--gold)}
+.doc code{background:rgba(255,255,255,.06);padding:2px 6px;border-radius:4px;font-size:13px}
+.doc hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+.hero{padding:6px 0 18px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.hero .tag{display:inline-block;background:rgba(79,209,197,.15);color:var(--cyan);border-radius:6px;padding:2px 10px;font-size:12px;margin-bottom:10px}
+@media print{body{background:#fff;color:#111}.top,.foot{display:none}.blk,.doc h2,.doc h3,.doc td,.doc th,.doc p,.doc li,.doc strong{color:#111}.doc th{background:#f3f4f6}.doc table{break-inside:avoid}.blk{background:#fff;border-color:#ccc;break-inside:avoid}.blk video{display:none}.stats span{background:#f9f9f9;border-color:#ddd;color:#8a5a00}.links a{border-color:#ccc;color:#111}}</style>
+</head>
+<body>
+<div class="wrap doc">
+  <div class="top"><span style="color:var(--sub);font-size:13px">判断推理 · 能套技巧的题型全解 · 配套讲义</span><a href="../index.html#b1">← 返回课程页</a></div>
+  <div class="hero">
+    <span class="tag">第 1 块 · 逻辑判断</span>
+    <h1>翻译推理</h1>
+  </div>
+  <p>第 01 块 · 逻辑判断 · 配套讲义</p>
+<h1>翻译推理</h1>
+<p>把题干翻成箭头，串成链，答案自己掉出来</p>
+<p>识别标志：题干出现「如果…那么…」「只有…才…」「除非…否则…」「…是…的必要条件/充分条件」，选项问「可以推出 / 无法推出 / 一定为假」。</p>
+<p><strong>本块心法：</strong>不读意思，只翻符号。</p>
+<p><strong>本块内容：</strong>9 屏讲解 · 3 道例题 · 每题逐条解析</p>
+<h2>一、什么题用这套技巧</h2>
+<ul>
+<li><strong>看到关联词就动笔</strong> —— 「如果、只要、只有、除非、必须、才、就、都、凡是」→ 立刻写箭头</li>
+<li><strong>选项问「可以推出」</strong> —— 考的是确定性推理，不是理解、不是常识</li>
+<li><strong>题干给一堆条件</strong> —— 条件越多越简单，串成链条即可</li>
+<li><strong>选项里出现「或者」「并非」</strong> —— 必考德摩根律与等价转换</li>
+</ul>
+<h2>二、四个翻译公式（背下来，直接套）</h2>
+<table>
+<thead>
+<tr>
+<th>规则 / 题型</th>
+<th>等价式 / 技巧</th>
+<th>说明 / 陷阱</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>如果 A，那么 B / 只要 A 就 B / 凡是 A 都 B / A 是 B 的充分条件</td>
+<td>A → B</td>
+<td>「前推后」：关联词前面的推后面的</td>
+</tr>
+<tr>
+<td>只有 A，才 B / 不 A 不 B / A 是 B 的必要条件 / 必须 A 才能 B</td>
+<td>B → A</td>
+<td>「后推前」：谁是必要条件，谁放箭头后</td>
+</tr>
+<tr>
+<td>除非 A，否则 B / 除非 A，否则不 B</td>
+<td>¬A → B / ¬A → ¬B</td>
+<td>「否前推后」：除非后面先取否定</td>
+</tr>
+<tr>
+<td>A 且 B / A 或者 B</td>
+<td>A ∧ B / A ∨ B</td>
+<td>且：全真才真；或：一真即真</td>
+</tr>
+</tbody>
+</table>
+<h2>三、两条推理规则 + 一个等价式</h2>
+<ul>
+<li><strong>肯前必肯后</strong> —— A→B，已知 A，必有 B（有效）</li>
+<li><strong>否后必否前</strong> —— A→B，已知 ¬B，必有 ¬A（有效，也叫逆否）</li>
+<li><strong>否前、肯后 → 不确定</strong> —— 已知 ¬A，B 可真可假；已知 B，A 可真可假（最大陷阱）</li>
+<li><strong>A→B 等价于 ¬A ∨ B</strong> —— 选项出现「或者」时用；A→B 的矛盾是 A ∧ ¬B</li>
+<li><strong>链条</strong> —— A→B→C→D，则 A→D；也能 ¬D→¬A</li>
+</ul>
+<h2>四、德摩根律（看到「并非」就套）</h2>
+<table>
+<thead>
+<tr>
+<th>规则 / 题型</th>
+<th>等价式 / 技巧</th>
+<th>说明 / 陷阱</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¬(A ∧ B)</td>
+<td>¬A ∨ ¬B</td>
+<td>并非「既…又…」＝ 两个至少有一个不成立</td>
+</tr>
+<tr>
+<td>¬(A ∨ B)</td>
+<td>¬A ∧ ¬B</td>
+<td>并非「…或者…」＝ 两个都不成立</td>
+</tr>
+<tr>
+<td>¬(A → B)</td>
+<td>A ∧ ¬B</td>
+<td>并非「如果…那么…」＝ 前真且后假</td>
+</tr>
+<tr>
+<td>要么 A 要么 B</td>
+<td>(A∨B) ∧ ¬(A∧B)</td>
+<td>二者恰好一个，常与「A 或 B」混淆</td>
+</tr>
+</tbody>
+</table>
+<h2>例题 1 · 串链条（基础必拿分）</h2>
+<p><strong>【题干】</strong>已知：①如果下雨，地面就湿；②只有地面湿，才会有人打伞；③没人打伞就不出门。若小李出门了，可以推出？</p>
+<p>A. A. 下雨了</p>
+<p>B. B. 地面湿了</p>
+<p>C. C. 没下雨</p>
+<p>D. D. 没人打伞</p>
+<p>正确答案：B</p>
+<h3>逐条详细解析（怎么简单怎么来）</h3>
+<ol>
+<li>逐句翻译：①雨 → 湿；②「只有湿，才打伞」→ 打伞 → 湿（后推前，别写反）；③「没人打伞就不出门」→ ¬伞 → ¬出门，逆否得 出门 → 伞。</li>
+<li>串链条：出门 → 打伞 → 地面湿。已知「小李出门」，肯前必肯后，一路推到底，得到「地面湿」。</li>
+<li>A 错：地面湿是「雨 → 湿」的后件，肯后推不出下雨，这是典型陷阱。C 错：同理推不出没下雨。D 错：与推出的「打伞」直接相反。</li>
+<li>一句话技巧：先翻译、再串联、最后只走「肯前 / 否后」两个方向，凡是要你「从结果倒推原因」的选项，直接划掉。</li>
+</ol>
+<p><strong>本类技巧：</strong>「只有…才…」后推前 + 串链条 + 肯后无效</p>
+<p><strong>讲解实录：</strong>看例题一。三句话，逐句翻：如果下雨地面就湿，雨推湿；只有地面湿才打伞，是打伞推湿，注意别写反；没人打伞就不出门，逆否一下就是出门推打伞。串起来：出门、推打伞、推地面湿。题干给出门了，肯前必肯后，答案就是地面湿了，选 B。A 说下雨了，错，因为地面湿是后件，肯后推不出原因，这个坑每套卷子都有。做这类题就三步：翻译、串联、只肯前或否后。</p>
+<h2>例题 2 · 德摩根 + 否后否前</h2>
+<p><strong>【题干】</strong>已知：①并非「小张既会日语又会韩语」；②如果小张会韩语，那么他会英语。现知小张不会英语，可以推出？</p>
+<p>A. A. 小张会日语</p>
+<p>B. B. 小张不会日语</p>
+<p>C. C. 小张不会韩语</p>
+<p>D. D. 小张会英语</p>
+<p>正确答案：C</p>
+<h3>逐条详细解析（怎么简单怎么来）</h3>
+<ol>
+<li>①「并非既…又…」立刻套德摩根：¬(日 ∧ 韩) ＝ ¬日 ∨ ¬韩，即日语、韩语至少有一个不会。</li>
+<li>②韩 → 英。已知 ¬英，对 ② 用「否后必否前」，直接得 ¬韩（不会韩语）。</li>
+<li>此时「¬日 ∨ ¬韩」因为 ¬韩 已经为真而自动成立，¬日 真假不定 → 日语会不会都推不出，A、B 都不能选。D 与题干 ¬英 矛盾。</li>
+<li>一句话技巧：¬(且) 先拆成「或」，再用确定信息去满足它；只要「或」的一边已经为真，另一边就别再纠缠。</li>
+</ol>
+<p><strong>本类技巧：</strong>「并非…且…」→ 或；否定后件 → 否定前件</p>
+<p><strong>讲解实录：</strong>例题二。第一句「并非既会日语又会韩语」，看到并非，套德摩根，变成不会日语、或者不会韩语。第二句，会韩语推会英语。现在告诉你会英语这件事没有发生，也就是否后，立刻否前，得到不会韩语，选 C。为什么 A 和 B 不选？因为「或」只要有一边成立就够了，不会韩语已经成立，日语会不会根本不知道。记住：拆完的「或」，被满足之后，另一边就别再推了，推了就掉坑。</p>
+<h2>例题 3 · 除非否则 + 必要条件</h2>
+<p><strong>【题干】</strong>已知：①只有年满 18 周岁，才有选举权；②除非有选举权，否则不能参加投票。小李参加了投票，可以推出？</p>
+<p>A. A. 小李年满 18 周岁</p>
+<p>B. B. 小李有选举权，但未必满 18 周岁</p>
+<p>C. C. 凡是年满 18 周岁的人都会去投票</p>
+<p>D. D. 小李没有选举权</p>
+<p>正确答案：A</p>
+<h3>逐条详细解析（怎么简单怎么来）</h3>
+<ol>
+<li>①「只有 18 才有选举权」→ 选举权 → 18（后推前）。</li>
+<li>②「除非有选举权，否则不能投票」→ ¬选举权 → ¬投票，逆否得 投票 → 选举权。</li>
+<li>串链条：投票 → 选举权 → 年满 18。题干给「小李投票」，肯前到底，得 A 正确。</li>
+<li>B 错：与链条后半段矛盾。C 错：18 → 投票 是「否前/肯后」方向的无效推理，且题干没给。D 错：与推出的「有选举权」矛盾。</li>
+<li>一句话技巧：把「除非 A 否则不 B」统一写成 B → A，全题就只剩一条链。</li>
+</ol>
+<p><strong>本类技巧：</strong>除非 A 否则不 B ＝ B → A；必要条件站箭头后</p>
+<p><strong>讲解实录：</strong>例题三，专门练两个最容易翻反的句式。只有年满十八才有选举权，写成选举权推十八，必要条件站箭头后面。除非有选举权否则不能投票，写成投票推选举权。串起来：投票、选举权、年满十八。题干说小李投票了，一路肯前，答案 A，年满十八。C 选项说年满十八的都会去投票，看着很像，但方向反了，属于肯后无效，直接排除。记住：除非 A 否则不 B，一律翻成 B 推 A，全题就只剩一条链。</p>
+<h2>本块收口 · 三步法 + 口诀</h2>
+<ul>
+<li><strong>第 1 步 翻译</strong> —— 关联词 → 箭头；「只有才」后推前，「除非否则」否前推后</li>
+<li><strong>第 2 步 串联</strong> —— 把共用项接成 A→B→C→D</li>
+<li><strong>第 3 步 用规则</strong> —— 只走肯前、否后；否前肯后一律「不确定」</li>
+<li><strong>口诀</strong> —— 前推后、后推前；只有才，后推前；除非否则否前推后；肯前否后能确定，否前肯后不确定。</li>
+<li><strong>常见陷阱</strong> —— 把「只有…才…」写成前推后；用常识脑补；对「或」的另一边强行推断</li>
+</ul>
+<p>判断推理 · 能套技巧的题型全解　|　第 01 块 翻译推理　|　配套视频与同步字幕见课程主页</p>
+  <div class="foot">判断推理 · 能套技巧的题型全解 · 第 1/10 块 · 讲义可打印</div>
+</div>
+</body>
+</html>
