@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第9集 图形推理 · 讲义</title>
+<style>:root{--bg:#0c121c;--card:#131d2b;--line:#23324a;--gold:#e8b04b;--cyan:#4fd1c5;--red:#ff6b6b;--purple:#a78bfa;--ink:#eef2f7;--sub:#a9b8c9;--dim:#74889e}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:22px}
+.top a{color:var(--cyan);text-decoration:none;font-size:14px}
+h1{font-size:26px;line-height:1.35;margin-bottom:6px}
+.sub{color:var(--sub);font-size:14px;margin-bottom:18px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.stats span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--gold)}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:26px;scroll-margin-top:16px}
+.blk h2{font-size:19px;margin-bottom:4px}
+.blk .meta{color:var(--sub);font-size:13px;margin-bottom:12px}
+.blk .meta b{color:var(--cyan);font-weight:600}
+.blk video{width:100%;border-radius:10px;background:#000;aspect-ratio:16/9;display:block}
+.blk .desc{color:var(--sub);font-size:14px;margin:12px 0 14px}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+.links a{display:inline-block;padding:8px 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;background:rgba(255,255,255,.03)}
+.links a.hl{border-color:var(--gold);color:var(--gold)}
+.foot{color:var(--dim);font-size:12px;text-align:center;margin-top:30px}
+/* 讲义页 */
+.doc h2{color:var(--gold);font-size:20px;margin:26px 0 10px}
+.doc h3{color:var(--cyan);font-size:16px;margin:20px 0 8px}
+.doc p{margin:8px 0;color:var(--ink)}
+.doc li{margin:6px 0 6px 20px}
+.doc table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:rgba(232,176,75,.12);color:var(--gold);font-weight:600}
+.doc td{color:var(--ink)}
+.doc strong{color:var(--gold)}
+.doc code{background:rgba(255,255,255,.06);padding:2px 6px;border-radius:4px;font-size:13px}
+.doc hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+.hero{padding:6px 0 18px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.hero .tag{display:inline-block;background:rgba(79,209,197,.15);color:var(--cyan);border-radius:6px;padding:2px 10px;font-size:12px;margin-bottom:10px}
+@media print{body{background:#fff;color:#111}.top,.foot{display:none}.blk,.doc h2,.doc h3,.doc td,.doc th,.doc p,.doc li,.doc strong{color:#111}.doc th{background:#f3f4f6}.doc table{break-inside:avoid}.blk{background:#fff;border-color:#ccc;break-inside:avoid}.blk video{display:none}.stats span{background:#f9f9f9;border-color:#ddd;color:#8a5a00}.links a{border-color:#ccc;color:#111}}</style>
+</head>
+<body>
+<div class="wrap doc">
+  <div class="top"><span style="color:var(--sub);font-size:13px">判断推理 · 能套技巧的题型全解 · 配套讲义</span><a href="../index.html#b9">← 返回课程页</a></div>
+  <div class="hero">
+    <span class="tag">第 9 块 · 图形推理</span>
+    <h1>图形推理</h1>
+  </div>
+  <p>第 09 块 · 图形推理 · 配套讲义</p>
+<h1>图形推理</h1>
+<p>固定看图顺序 + 五类规律速查｜含示意图演示</p>
+<p>识别标志：给一组图形或九宫格，问「填入问号处 / 分为两组 / 哪一个不同」。</p>
+<p><strong>本块心法：</strong>一对二曲三数、四位五样六立——按固定顺序扫，别乱猜。</p>
+<p><strong>本块内容：</strong>9 屏讲解 · 3 道例题 · 每题逐条解析</p>
+<h2>一、固定扫描顺序（六步）</h2>
+<ul>
+<li><strong>① 看对称</strong> —— 轴对称 / 中心对称；对称轴的条数与方向（横、竖、斜、旋转 45°）</li>
+<li><strong>② 看曲直开闭</strong> —— 全直线 / 全曲线 / 曲直交替；开放 / 封闭、封闭区域个数</li>
+<li><strong>③ 看数量</strong> —— 点（交点）、线（直线数/笔画）、面（封闭区域）、角（直角/锐角）、素（元素种类与个数）；常考等差、常数、加减运算</li>
+<li><strong>④ 看位置</strong> —— 平移（方向 + 步数，常是黑白块）、旋转（顺/逆 + 角度）、翻转</li>
+<li><strong>⑤ 看样式</strong> —— 叠加：去同存异 / 加同去异；黑白运算；遍历（每行每列元素各出现一次）</li>
+<li><strong>⑥ 看立体</strong> —— 展开图相对面、相邻面公共边法、时针法；截面图、三视图</li>
+<li><strong>先看整体形态定方向</strong> —— 图形整齐相似 → 位置/样式；图形凌乱、元素多 → 数量；明显对称 → 属性</li>
+</ul>
+<h2>二、五类规律速查 + 三个必杀技</h2>
+<table>
+<thead>
+<tr>
+<th>规则 / 题型</th>
+<th>等价式 / 技巧</th>
+<th>说明 / 陷阱</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数量类</td>
+<td>面数 / 线条数 / 交点数 / 元素个数递增、恒定、相加</td>
+<td>图形凌乱、元素小而多</td>
+</tr>
+<tr>
+<td>位置类</td>
+<td>平移步数恒定、旋转 90°/45°、翻转</td>
+<td>图形组成相同、只是位置变了</td>
+</tr>
+<tr>
+<td>样式类</td>
+<td>去同存异、黑白运算、遍历</td>
+<td>图形相似、有叠加/黑白块</td>
+</tr>
+<tr>
+<td>属性类</td>
+<td>对称、曲直、开闭、一笔画</td>
+<td>图形规整、差异明显</td>
+</tr>
+<tr>
+<td>立体类</td>
+<td>相对面、公共边、时针法</td>
+<td>出现展开图或立体图</td>
+</tr>
+<tr>
+<td>必杀技 ① 一笔画</td>
+<td>连通图 且 奇点（发出奇数条线的点）为 0 或 2 个 → 可一笔画</td>
+<td></td>
+</tr>
+<tr>
+<td>必杀技 ② 黑白运算</td>
+<td>相同位置逐格叠加：先由前两行归纳「黑+黑、黑+白、白+白」的结果，再套第三行</td>
+<td></td>
+</tr>
+<tr>
+<td>必杀技 ③ 相对面</td>
+<td>展开图中「同行隔一个」「Z 字两端」的两面相对；立体题先找相对面再用排除法</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>三、数量类演示 · 数「面」看差值</h2>
+<p>[示意图：见视频画面]</p>
+<ul>
+<li>圆内画 1 条弦 → 2 个区域；2 条相交弦 → 4 个区域；3 条两两相交且无三线共点的弦 → 7 个区域</li>
+<li>区域数：2、4、7、( ? )，相邻差为 2、3、4 → 下一项 7+4 = 11</li>
+<li>技巧：数不清规律时，先做一次差；差值是等差数列，就叫「二级等差」</li>
+<li>同类高频：封闭面数 1/2/3/4 递增、直线数 3/4/5/6、交点数恒定</li>
+</ul>
+<h2>例题 1 · 数量类（对应上图）</h2>
+<p><strong>【题干】</strong>圆内依次画 1、2、3 条弦（任意两条相交、任意三条不共点），封闭区域数依次为 2、4、7。按此规律，画 4 条弦时封闭区域数为？</p>
+<p>A. A. 9</p>
+<p>B. B. 10</p>
+<p>C. C. 11</p>
+<p>D. D. 12</p>
+<p>正确答案：C</p>
+<h3>逐条详细解析（怎么简单怎么来）</h3>
+<ol>
+<li>第 1 步：把图形转成数字 → 2、4、7、( ? )（这一步就是「数量类」的入口）。</li>
+<li>第 2 步：做差 → 2、3、( 4 )，差值成等差 ⇒ 下一项 7 + 4 = 11。</li>
+<li>原理印证：平面内 n 条弦两两相交且无三线共点，新增第 n 条弦被前面 n-1 条弦分成 n 段，多出 n 个区域，故 R(n)=R(n-1)+n，R(4)=7+4=11。</li>
+<li>A、B、D 分别是按「+2、+3、+5」或只数弦不数区域得到的错误结果。</li>
+<li>一句话技巧：图形题先「翻译」成数列，再套等差/二级等差/求和，别盯着图形硬看。</li>
+</ol>
+<p><strong>本类技巧：</strong>图形 → 数列 → 做差 → 二级等差</p>
+<p><strong>讲解实录：</strong>例题一，就是刚才那张图。先把图形翻译成数字：二、四、七。做差：二、三，下一个差是四，所以十一，选 C。原理也顺一下：每新增一条弦，被前面几条切成几段，就多出几个区域。技巧一句话：图形题先翻译成数列，再套等差、二级等差或者求和，别盯着图硬看。</p>
+<h2>四、样式类演示 · 黑白运算</h2>
+<p>[示意图：见视频画面]</p>
+<ul>
+<li>第一行给出规则：同色叠加 → 白，异色叠加 → 黑（即「异或」）</li>
+<li>第二行验证：按同一规则算出的结果与给出图形一致 → 规则确认</li>
+<li>第三行套用：逐格对照，得到问号处图形</li>
+<li>技巧：黑白运算题永远「先归纳规则、再逐格代入」，一格一格算，不靠整体感觉</li>
+</ul>
+<h2>例题 2 · 黑白运算（对应上图）</h2>
+<p><strong>【题干】</strong>九宫格中每个图形为 2×2 小方格，第三列图形由同排前两图按同一规则叠加得到。已知第一排：图1（黑、白 / 黑、白）、图2（黑、黑 / 白、白）→ 图3（白、黑 / 黑、白）；第三排：图1（黑、黑 / 白、白）、图2（白、黑 / 黑、白）。问第三排图3是？</p>
+<p>A. A. 黑、白 / 黑、白</p>
+<p>B. B. 白、黑 / 白、黑</p>
+<p>C. C. 黑、黑 / 白、白</p>
+<p>D. D. 白、白 / 黑、黑</p>
+<p>正确答案：A</p>
+<h3>逐条详细解析（怎么简单怎么来）</h3>
+<ol>
+<li>第 1 步归纳规则（用第一排）：黑+黑=白、白+白=白、黑+白=黑、白+黑=黑 ⇒ 同色为白、异色为黑。</li>
+<li>第 2 步逐格代入第三排：左上 黑+白=黑；右上 黑+黑=白；左下 白+黑=黑；右下 白+白=白。</li>
+<li>结果：（黑、白 / 黑、白）＝ A。</li>
+<li>B 是把「同色为白、异色为黑」记反了的结果；C、D 分别是只照抄图1、图2 的干扰项。</li>
+<li>一句话技巧：黑白运算四句规则写在草稿纸上，四个格子一个个套，绝不心算整体。</li>
+</ol>
+<p><strong>本类技巧：</strong>先归纳四句运算规则 → 逐格代入 → 别照抄原图</p>
+<p><strong>讲解实录：</strong>例题二，对应刚才那张九宫格。先拿第一排归纳规则：黑加黑得白、白加白得白、黑加白得黑，也就是同色为白、异色为黑。然后第三排逐格套：左上黑加白是黑，右上黑加黑是白，左下白加黑是黑，右下白加白是白，得到黑白、黑白，选 A。B 是把规则记反了，C、D 是照抄原图。技巧：四句规则写在草稿上，四个格子一个个套，别心算整体。</p>
+<h2>例题 3 · 立体类 · 相对面</h2>
+<p><strong>【题干】</strong>正方体展开图为「1-4-1」型：中间一行从左到右依次为 A、B、C、D，A 的上方为 E，B 的下方为 F。下列各组面中，互为相对面的是？</p>
+<p>A. A. A 与 B</p>
+<p>B. B. A 与 C</p>
+<p>C. C. B 与 F</p>
+<p>D. D. C 与 E</p>
+<p>正确答案：B</p>
+<h3>逐条详细解析（怎么简单怎么来）</h3>
+<ol>
+<li>必杀技：展开图中「同行隔一个」的两面相对 → A 与 C 之间隔了 B，故 A↔C 相对；B 与 D 之间隔了 C，故 B↔D 相对。</li>
+<li>上下的两个「1」面互为相对面 → E↔F 相对。</li>
+<li>故相对面只有三组：A-C、B-D、E-F，选 B。A、C、D 三组均为相邻面。</li>
+<li>进阶：若题目给立体图问哪个能折成，先用「相对面不能同时出现」排除，再用公共边法或时针法判定三个相邻面的顺序。</li>
+<li>一句话技巧：立体题第一步永远是先找相对面，能排掉的先排掉，不急着想象折叠。</li>
+</ol>
+<p><strong>本类技巧：</strong>同行隔一相对、Z 字两端相对；相对面不能相邻出现</p>
+<p><strong>讲解实录：</strong>例题三，立体展开图。必杀技：中间一行四个面，同行隔一个的两面相对，A 和 C 中间隔着 B，所以 A 对 C 相对；B 和 D 隔着 C，相对；上下那两个单独的面 E 和 F 也互为相对面。三组相对面：A 对 C、B 对 D、E 对 F，选 B。进阶用法：题目给立体图问哪个能折成，先用「相对面不能同时出现」排掉一批，再用公共边法、时针法看顺序。技巧：立体题第一步永远是先找相对面，别急着在脑子里折。</p>
+<h2>本块收口 · 口诀</h2>
+<ul>
+<li><strong>顺序</strong> —— 一对二曲三数、四位五样六立</li>
+<li><strong>先手判断</strong> —— 整齐相似 → 位置/样式；凌乱多元素 → 数量；明显对称 → 属性</li>
+<li><strong>三个必杀</strong> —— 一笔画（奇点 0 或 2）、黑白运算（先归纳再逐格）、相对面（同行隔一 / Z 字两端）</li>
+<li><strong>通法</strong> —— 把图形「翻译」成数列或规则，再算；不靠感觉硬看</li>
+<li><strong>口诀</strong> —— 按顺序扫一遍，先翻译再计算；相对面先排除，一笔画数奇点。</li>
+</ul>
+<p>判断推理 · 能套技巧的题型全解　|　第 09 块 图形推理　|　配套视频与同步字幕见课程主页</p>
+  <div class="foot">判断推理 · 能套技巧的题型全解 · 第 9/10 块 · 讲义可打印</div>
+</div>
+</body>
+</html>
