@@ -1910,7 +1910,11 @@ function renderPlay(){
       'oncontextmenu="return false" ondragstart="return false" ' +
       'style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;"></video>';
   } else if (isDoc) {
-    playerHtml = '<iframe src="' + esc(v.doc) + '" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;" ' +
+    var docSrc = String(v.doc || '');
+    if (!/^https?:\/\//.test(docSrc)) {
+      docSrc = (window.__YC_CDN || 'https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com') + '/' + docSrc.replace(/^\.\//, '');
+    }
+    playerHtml = '<iframe src="' + esc(docSrc) + '" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;" ' +
       'title="' + esc(v.title || "图文课") + '"></iframe>';
   } else {
     playerHtml = '<iframe src="https://player.bilibili.com/player.html?bvid=' +
