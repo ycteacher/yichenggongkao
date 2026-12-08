@@ -76,6 +76,143 @@ const RE_PATH = /<path[\s\S]*?\/>/g;
 
 function cellOf(cx, cy) { return Math.round((cx - 20) / 40) + 3 * Math.round((cy - 20) / 40); }
 
+// ---------- 闸口1d：布局硬机检（2026-12-08：12-07总任务批107道溢出/8道空题干由人工抽样漏掉，渲染后几何测量机器化） ----------
+// 范围：题干非空下限 + SVG几何越界（circle/ellipse/rect/line/polygon/polyline/path端点，留stroke余量）
+// 已知边界：rotate(a,cx,cy)绕中心旋转按原坐标近似判定（生成器仅绕元素中心旋转，不改变包络）；分组分类排版断裂仍靠目检
+const LAYOUT_TOL = 2;        // 严格容差：覆盖stroke-width余量
+const LAYOUT_CTL_TOL = 14;   // path控制点宽松容差：曲线在控制点凸包内，控制点略出界不代表出界
+const MIN_PROMPT_LEN = 10;
+
+function attrOf(tag) {
+  const o = {};
+  for (const m of tag.matchAll(/([\w-]+)="([^"]*)"/g)) o[m[1]] = m[2];
+  return o;
+}
+function num(v) { return v === undefined || v === '' ? null : +v; }
+function svgViewBox(svg) {
+  const m = svg.match(/viewBox="0\s+0\s+([\d.]+)\s+([\d.]+)"/);
+  return m ? [+m[1], +m[2]] : [120, 120];
+}
+function outOf(x, y, tol, W, H) { return x < -tol || y < -tol || x > W + tol || y > H + tol; }
+
+// path d 属性解析：端点严格判定，C/S/Q控制点宽松判定（含相对指令与H/V）
+function pathViolations(d, W, H) {
+  const bad = [];
+  const re = /([MLHVCSQTAZmlhvcsqtaz])([^MLHVCSQTAZmlhvcsqtaz]*)/g;
+  let cx = 0, cy = 0, sx = 0, sy = 0, m;
+  while ((m = re.exec(d))) {
+    const cmd0 = m[1];
+    const args = (m[2].match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi) || []).map(Number);
+    let cmd = cmd0, i = 0;
+    while (i < args.length || cmd === 'Z' || cmd === 'z') {
+      switch (cmd) {
+        case 'M': case 'L': case 'T':
+          cx = args[i++]; cy = args[i++];
+          if (cmd === 'M') { sx = cx; sy = cy; cmd = 'L'; }
+          if (outOf(cx, cy, LAYOUT_TOL, W, H)) bad.push(`${cmd0}(${cx},${cy})`);
+          break;
+        case 'm': case 'l': case 't':
+          cx += args[i++]; cy += args[i++];
+          if (cmd === 'm') { sx = cx; sy = cy; cmd = 'l'; }
+          if (outOf(cx, cy, LAYOUT_TOL, W, H)) bad.push(`${cmd0}(${cx},${cy})`);
+          break;
+        case 'H': cx = args[i++]; if (outOf(cx, cy, LAYOUT_TOL, W, H)) bad.push(`H(${cx})`); break;
+        case 'h': cx += args[i++]; if (outOf(cx, cy, LAYOUT_TOL, W, H)) bad.push(`h(${cx})`); break;
+        case 'V': cy = args[i++]; if (outOf(cx, cy, LAYOUT_TOL, W, H)) bad.push(`V(${cy})`); break;
+        case 'v': cy += args[i++]; if (outOf(cx, cy, LAYOUT_TOL, W, H)) bad.push(`v(${cy})`); break;
+        case 'C': case 'c': {
+          const pts = [];
+          for (let k = 0; k < 3; k++) pts.push([args[i++] + (cmd === 'c' ? cx : 0), args[i++] + (cmd === 'c' ? cy : 0)]);
+          for (const p of pts.slice(0, 2)) if (outOf(p[0], p[1], LAYOUT_CTL_TOL, W, H)) bad.push(`${cmd0}ctrl(${p[0]},${p[1]})`);
+          if (outOf(pts[2][0], pts[2][1], LAYOUT_TOL, W, H)) bad.push(`${cmd0}(${pts[2][0]},${pts[2][1]})`);
+          cx = pts[2][0]; cy = pts[2][1];
+          break;
+        }
+        case 'S': case 's': case 'Q': case 'q': {
+          const rel = (cmd === 's' || cmd === 'q');
+          const p1 = [args[i++] + (rel ? cx : 0), args[i++] + (rel ? cy : 0)];
+          const p2 = [args[i++] + (rel ? cx : 0), args[i++] + (rel ? cy : 0)];
+          if (outOf(p1[0], p1[1], LAYOUT_CTL_TOL, W, H)) bad.push(`${cmd0}ctrl(${p1[0]},${p1[1]})`);
+          if (outOf(p2[0], p2[1], LAYOUT_TOL, W, H)) bad.push(`${cmd0}(${p2[0]},${p2[1]})`);
+          cx = p2[0]; cy = p2[1];
+          break;
+        }
+        case 'A': case 'a': {
+          const rel = cmd === 'a';
+          const x = args[i + 5] + (rel ? cx : 0), y = args[i + 6] + (rel ? cy : 0);
+          i += 7;
+          if (outOf(x, y, LAYOUT_TOL, W, H)) bad.push(`${cmd0}(${x},${y})`);
+          cx = x; cy = y;
+          break;
+        }
+        case 'Z': case 'z': cx = sx; cy = sy; break;
+        default: i = args.length;
+      }
+      if (cmd === 'Z' || cmd === 'z') break;
+    }
+  }
+  return bad;
+}
+
+// 单个SVG的越界元素清单（空数组=通过）
+function svgLayoutViolations(svg) {
+  const [W, H] = svgViewBox(svg);
+  const bad = [];
+  for (const m of svg.matchAll(/<circle\s[^>]*>/g)) {
+    const a = attrOf(m[0]);
+    const r = num(a.r), cx = num(a.cx), cy = num(a.cy);
+    if ([r, cx, cy].some(v => v === null)) { bad.push('circle属性缺失'); continue; }
+    if (outOf(cx - r, cy - r, LAYOUT_TOL, W, H) || outOf(cx + r, cy + r, LAYOUT_TOL, W, H)) bad.push(`circle(${cx},${cy},r${r})`);
+  }
+  for (const m of svg.matchAll(/<ellipse\s[^>]*>/g)) {
+    const a = attrOf(m[0]);
+    const rx = num(a.rx), ry = num(a.ry), cx = num(a.cx), cy = num(a.cy);
+    if ([rx, ry, cx, cy].some(v => v === null)) { bad.push('ellipse属性缺失'); continue; }
+    if (outOf(cx - rx, cy - ry, LAYOUT_TOL, W, H) || outOf(cx + rx, cy + ry, LAYOUT_TOL, W, H)) bad.push(`ellipse(${cx},${cy})`);
+  }
+  for (const m of svg.matchAll(/<rect\s[^>]*>/g)) {
+    const a = attrOf(m[0]);
+    const x = num(a.x), y = num(a.y), w = num(a.width), h = num(a.height);
+    if ([x, y, w, h].some(v => v === null)) { bad.push('rect属性缺失'); continue; }
+    if (outOf(x, y, LAYOUT_TOL, W, H) || outOf(x + w, y + h, LAYOUT_TOL, W, H)) bad.push(`rect(${x},${y},${w}x${h})`);
+  }
+  for (const m of svg.matchAll(/<line\s[^>]*>/g)) {
+    const a = attrOf(m[0]);
+    const v = [a.x1, a.y1, a.x2, a.y2].map(num);
+    if (v.some(x => x === null)) { bad.push('line属性缺失'); continue; }
+    if (outOf(Math.min(v[0], v[2]), Math.min(v[1], v[3]), LAYOUT_TOL, W, H) || outOf(Math.max(v[0], v[2]), Math.max(v[1], v[3]), LAYOUT_TOL, W, H)) bad.push(`line(${v.join(',')})`);
+  }
+  for (const m of svg.matchAll(/<(polygon|polyline)\s[^>]*points="([^"]*)"[^>]*>/g)) {
+    for (const p of m[2].trim().split(/\s+/)) {
+      const [x, y] = p.split(',').map(Number);
+      if (!isFinite(x) || !isFinite(y)) { bad.push('poly坐标解析失败'); continue; }
+      if (outOf(x, y, LAYOUT_TOL, W, H)) { bad.push(`${m[1]}(${p})`); break; }
+    }
+  }
+  for (const m of svg.matchAll(/<path\s[^>]*d="([^"]*)"[^>]*>/g)) {
+    for (const v of pathViolations(m[1], W, H)) bad.push(`path:${v}`);
+  }
+  return bad;
+}
+
+// 闸口1d主入口：返回原因数组（空=通过）
+function layoutCheck(q) {
+  const why = [];
+  const p = String(q.prompt || '').trim();
+  if (!p) why.push('布局机检:题干为空');
+  else if (p.length < MIN_PROMPT_LEN) why.push(`布局机检:题干过短(${p.length}<${MIN_PROMPT_LEN})`);
+  const parts = [];
+  if (q.fig !== '') parts.push(['fig', q.fig]);
+  q.options.forEach((o, i) => parts.push(['选项' + 'ABCD'[i], String(o)]));
+  for (const [name, s] of parts) {
+    if (!/<svg[\s\S]*<\/svg>/.test(s)) { why.push(`布局机检:${name}无SVG`); continue; }
+    for (const sv of (s.match(/<svg[\s\S]*?<\/svg>/g) || [])) {
+      for (const v of svgLayoutViolations(sv)) why.push(`布局机检:${name}越界 ${v}`);
+    }
+  }
+  return why;
+}
+
 // 通用：数列解算（frames 数值等差，选项中恰好一个等于下一项）
 function solveSeq(frameVals, optVals, opts) {
   const d = frameVals[1] - frameVals[0];
@@ -401,6 +538,8 @@ for (const q of questions) {
   // 闸口1c：批次考点配额（2026-12-07 同质化修复：tag超限直接丢弃）
   const qTag = tagOfSub(q);
   if (TAG_CAPS[qTag] !== undefined && (tagPassed[qTag] || 0) >= TAG_CAPS[qTag]) why.push('考点配额超限:' + qTag);
+  // 闸口1d：布局硬机检（2026-12-08：题干下限+SVG几何越界，防12-07批溢出/空题干类事故复发）
+  if (why.length === 0) why.push(...layoutCheck(q));
   // 闸口2：机器解算
   if (why.length === 0) {
     try {
