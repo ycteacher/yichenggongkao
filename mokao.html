@@ -837,6 +837,7 @@
       prov: fProv.value || '',
       camp: fCamp.checked ? 1 : 0,
       ref: inRef || '',
+      src: (function(){ try{ return localStorage.getItem('yc-mock-src') || ''; }catch(e){ return ''; } })(),
       code: ''
     };
     /* ① 查付费池（0元/1元课）：命中则自动取消训练营勾选，只报模考；② 查本活动池：重复提交提示「数据重复」，不能重复参与 */
