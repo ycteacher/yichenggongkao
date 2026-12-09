@@ -185,6 +185,19 @@
   }
   .share-tip { flex-basis: 100%; font-size: 12.5px; font-weight: 700; color: #8a1010; display: none; }
   .share-tip.show { display: block; }
+  /* ===== 专属邀请二维码弹窗 ===== */
+  .qr-mask { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 999; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .qr-mask.show { display: flex; }
+  .qr-card { background: #fff; border-radius: 18px; max-width: 340px; width: 100%; padding: 22px 20px 18px; text-align: center; position: relative; max-height: 86vh; overflow-y: auto; }
+  .qr-card h3 { margin: 0 0 4px; font-size: 18px; font-weight: 900; color: #1a1a1a; }
+  .qr-card .qr-sub { font-size: 12.5px; color: #8a6a1a; font-weight: 700; margin: 0 0 12px; line-height: 1.6; }
+  .qr-box svg { width: 210px; height: 210px; display: block; margin: 0 auto; background: #fff; }
+  .qr-code-tag { display: inline-block; margin: 8px auto 2px; background: #fff; border: 2px dashed var(--gold); border-radius: 10px; padding: 4px 16px; font-size: 17px; font-weight: 900; letter-spacing: 2px; color: var(--accent); }
+  .qr-inv { font-size: 13.5px; font-weight: 800; color: #1a7f5a; margin: 8px 0 2px; }
+  .qr-inv b { font-size: 20px; color: #c8102e; }
+  .qr-hint { font-size: 12.5px; color: #555; line-height: 1.8; margin: 8px 0 12px; text-align: left; }
+  .qr-copy { width: 100%; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); font-weight: 800; font-size: 14px; border-radius: 999px; padding: 9px 0; }
+  .qr-close { position: absolute; top: 6px; right: 12px; border: none; background: none; font-size: 24px; color: #999; padding: 4px; line-height: 1; }
   /* ===== 报名表单 ===== */
   .mock-form { background: #fff; border-radius: 18px; padding: 20px 18px 22px; margin-top: 14px; box-shadow: 0 6px 24px rgba(176,42,42,.10); text-align: left; }
   .mock-form h3 { font-size: 19px; margin-bottom: 4px; }
@@ -289,7 +302,7 @@
 <div class="share-bar" id="shareBar">
   <div>
     <p class="share-t">📣 转发有礼 · 邀同学一起考</p>
-    <span class="share-s">每邀 5 名同学报名且刷题满 100 题，送<strong>得力考公备考包（价值 39.9 元）京东包邮到家</strong>；微信里转发：点右上角「···」发给朋友或分享朋友圈</span>
+    <span class="share-s">每邀 5 名同学报名且刷题满 100 题，送<strong>得力考公备考包（价值 39.9 元）京东包邮到家</strong>；点「转发给同学」弹出你的<strong>专属邀请二维码</strong>，截图发到 QQ 群 / 微信群，同学扫码直接报名</span>
   </div>
   <button class="share-go" id="topShare" type="button">转发给同学</button>
   <p class="share-tip" id="shareTip"></p>
@@ -462,7 +475,7 @@
           <path d="M234 64 l4 5 8 -9"/><path d="M234 82 l4 5 8 -9"/><path d="M234 100 l4 5 8 -9"/>
         </g>
       </svg>
-      <p class="ok-s" style="margin-top:6px"><strong>分享报名奖励</strong>：邀请 <strong>5 名</strong>同学通过你的专属链接注册报名，且每人<strong>刷题量达到 100 题</strong>（系统自动监测有效，作弊刷量不计入），即送<strong>得力考公备考包（价值 39.9 元）</strong>，<strong>免费包邮到家</strong>。</p>
+      <p class="ok-s" style="margin-top:6px"><strong>分享报名奖励</strong>：邀请 <strong>5 名</strong>同学通过你的专属二维码/链接注册报名，且每人<strong>刷题量达到 100 题</strong>（系统自动监测有效，作弊刷量不计入），即送<strong>得力考公备考包（价值 39.9 元）</strong>，<strong>免费包邮到家</strong>。</p>
       <p class="ok-s" style="margin-top:4px;font-size:12px">此产品由京东商城提供，感谢京东的大力支持。</p>
     </div>
     <p style="margin:8px 0 0">已成功邀请 <span class="inv-num" id="invNum">0</span> 名有效同学（注册 + 刷题满 100）</p>
@@ -757,6 +770,91 @@
 })();
 </script>
 
+<div class="qr-mask" id="qrMask" role="dialog" aria-modal="true">
+  <div class="qr-card">
+    <button class="qr-close" id="qrClose" type="button" aria-label="关闭">×</button>
+    <h3>📣 我的专属邀请二维码</h3>
+    <p class="qr-sub">截图发到 QQ 群 / 微信群，同学扫码直接进报名页</p>
+    <div class="qr-box" id="qrBox"></div>
+    <div class="qr-code-tag" id="qrCodeTag">未报名</div>
+    <p class="qr-inv">已成功邀请 <b id="qrInvNum">0</b> 人 · 邀满 5 人送备考包</p>
+    <p class="qr-hint">· 同学扫这个码报名，系统自动记为<strong>你邀请的</strong>，不用发链接<br>· 邀请满 5 人且每人刷题满 100 题，得力考公备考包京东包邮到家<br>· 微信里也可以点右上角「···」把本页面发给朋友或朋友圈</p>
+    <button class="qr-copy" id="qrCopy" type="button">复制邀请链接（备用）</button>
+  </div>
+</div>
+<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-qrcode.min.js" onerror="var s=document.createElement('script');s.src='./assets/yc-qrcode.min.js';document.head.appendChild(s);"></script>
+<script>
+/* ===== 专属邀请二维码弹窗：本地生成（qrcode-generator），扫码带 ref 归因，邀请数实时统计 ===== */
+(function(){
+  var POOL = 'ycgk-mock-signup-v1';
+  var mask = document.getElementById('qrMask');
+  if (!mask) return;
+  function myCode(){
+    try { var r = JSON.parse(localStorage.getItem('yc-mock-mine-v1') || 'null'); return (r && r.code) ? r.code : ''; } catch(e){ return ''; }
+  }
+  function inviteLink(code){ return location.origin + location.pathname + (code ? '?ref=' + code : ''); }
+  function renderQr(url){
+    var box = document.getElementById('qrBox');
+    if (!box) return;
+    if (typeof qrcode !== 'function') {
+      box.innerHTML = '<p style="font-size:13px;color:#999;padding:30px 0">二维码生成中，请关闭后重试</p>';
+      return;
+    }
+    try {
+      var qr = qrcode(0, 'M');
+      qr.addData(url); qr.make();
+      box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2 });
+    } catch(e) {
+      box.innerHTML = '<p style="font-size:13px;color:#999;padding:30px 0">二维码生成失败，请用下方链接</p>';
+    }
+  }
+  function refreshInv(code){
+    var el = document.getElementById('qrInvNum');
+    if (!el) return;
+    if (!code) { el.textContent = '0'; return; }
+    el.textContent = '…';
+    var urls = ['https://textdb.online/' + POOL, 'https://textdb.dev/api/data/' + POOL];
+    var i = 0;
+    (function next(){
+      if (i >= urls.length){ el.textContent = el.textContent === '…' ? '0' : el.textContent; return; }
+      fetch(urls[i] + '?t=' + Date.now(), {cache:'no-store'})
+        .then(function(r){ return r.text(); })
+        .then(function(t){
+          var d = null; try { d = JSON.parse(t); } catch(e) {}
+          var n = 0;
+          if (d && d.v === 1 && d.p) {
+            Object.keys(d.p).forEach(function(k){ if (d.p[k] && d.p[k].ref === code) n++; });
+          }
+          el.textContent = n;
+        })
+        .catch(function(){ i++; next(); });
+    })();
+  }
+  function openPopup(){
+    var code = myCode();
+    document.getElementById('qrCodeTag').textContent = code || '报名后生成';
+    renderQr(inviteLink(code));
+    refreshInv(code);
+    mask.classList.add('show');
+    try { if (window.YCTrack && YCTrack.track) YCTrack.track('share_qr_show', {code: code || ''}); } catch(e) {}
+  }
+  window.__openShareQr = openPopup;
+  document.getElementById('qrClose').addEventListener('click', function(){ mask.classList.remove('show'); });
+  mask.addEventListener('click', function(e){ if (e.target === mask) mask.classList.remove('show'); });
+  document.getElementById('qrCopy').addEventListener('click', function(){
+    var code = myCode(), link = inviteLink(code), btn = this;
+    function ok(){ btn.textContent = '✅ 已复制，去粘贴给同学'; setTimeout(function(){ btn.textContent = '复制邀请链接（备用）'; }, 4000); }
+    function fb(){
+      var ta = document.createElement('textarea');
+      ta.value = link; ta.style.cssText = 'position:fixed;opacity:0;left:-999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch(e) { btn.textContent = '复制失败，请手动复制：' + link; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(ok, fb); else fb();
+  });
+})();
+</script>
 <script>
 /* ===== 顶部转发拉新：复制邀请链接 + 微信转发指引 ===== */
 (function(){
@@ -778,6 +876,7 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fb); else fb();
   }
   btn.addEventListener('click', function(){
+    if (window.__openShareQr) { window.__openShareQr(); return; }
     var code = myCode(), base = location.origin + location.pathname;
     if (code) {
       copyText(base + '?ref=' + code, '✅ 你的专属邀请链接已复制：去微信粘贴发给同学，或点右上角「···」转发朋友圈；每邀 5 人报名且刷题满 100 题就送备考包！');
@@ -889,9 +988,11 @@
     });
     /* 分享按钮 */
     var btn = document.getElementById('shareBtn');
+    btn.textContent = '📣 我的专属邀请二维码';
     btn.onclick = function(){
+      if (window.__openShareQr) { window.__openShareQr(); return; }
       var link = location.origin + location.pathname + '?ref=' + rec.code;
-      function ok1(){ btn.textContent = '已复制 · 发给同学吧'; setTimeout(function(){ btn.textContent = '复制我的专属链接'; }, 4000); }
+      function ok1(){ btn.textContent = '已复制 · 发给同学吧'; setTimeout(function(){ btn.textContent = '📣 我的专属邀请二维码'; }, 4000); }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(link).then(ok1, function(){ fallback(); });
       } else fallback();
