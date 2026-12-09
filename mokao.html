@@ -184,6 +184,8 @@
     display: inline-block; margin-top: 12px; background: linear-gradient(135deg, #f5d78e, #e8b44a); color: #7a1a12;
     font-size: 15px; font-weight: 900; padding: 11px 26px; border-radius: 999px; cursor: pointer; border: none; font-family: inherit;
   }
+  .mock-done .gift-pack { margin-top: 14px; background: #fff; border: 1.5px solid #f0d9a8; border-radius: 14px; padding: 12px 10px 8px; }
+  .mock-done .gift-pack svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
   .mock-done .camp-tip { margin-top: 14px; background: rgba(200,16,46,.07); border-radius: 12px; padding: 11px 14px; font-size: 13px; line-height: 1.7; color: var(--ink); text-align: left; }
   /* ===== 公众号引导 ===== */
   .gzh-box { margin-top: 14px; background: #fff; border-radius: 16px; padding: 18px 16px; text-align: center; box-shadow: 0 4px 18px rgba(122,50,30,.08); }
@@ -332,8 +334,40 @@
     <div class="ok-t" id="doneT">报名成功！</div>
     <div>你的专属分享码</div>
     <div class="ok-code" id="doneCode">MC0000</div>
-    <p class="ok-s">把下面的专属链接分享给同学，对方通过链接报名成功即计入你的邀请；<br>每邀请 <strong>1 人</strong>报名成功计 <strong>1</strong> 名，满 <strong>5 名</strong>即达成「分享报名」奖励：<br><strong>京东得力备考全套工具（价值 39.9 元）</strong>，模考当天凭本页领取。</p>
-    <p style="margin:8px 0 0">已成功邀请 <span class="inv-num" id="invNum">0</span> 人</p>
+    <div class="gift-pack">
+      <svg viewBox="0 0 260 170" width="240" role="img" aria-label="得力考公备考包 14 件套">
+        <defs>
+          <linearGradient id="bagG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f2f4f8" stop-opacity=".92"/>
+            <stop offset="1" stop-color="#dde3ec" stop-opacity=".92"/>
+          </linearGradient>
+        </defs>
+        <path d="M88 52 C88 22 172 22 172 52" fill="none" stroke="#aab4c2" stroke-width="5" stroke-linecap="round"/>
+        <rect x="42" y="50" width="176" height="104" rx="12" fill="url(#bagG)" stroke="#aab4c2" stroke-width="2.5"/>
+        <rect x="54" y="62" width="70" height="30" rx="5" fill="#c8102e"/>
+        <text x="89" y="76" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="11" font-weight="800" fill="#fff">得力 × 央视网</text>
+        <text x="89" y="88" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="9" fill="#ffd9d0">联名款</text>
+        <rect x="66" y="100" width="7" height="42" rx="3" fill="#e8eef5" stroke="#9aa6b5"/>
+        <rect x="80" y="100" width="7" height="42" rx="3" fill="#c8102e"/>
+        <rect x="94" y="100" width="7" height="42" rx="3" fill="#e8eef5" stroke="#9aa6b5"/>
+        <rect x="112" y="98" width="10" height="46" rx="2" fill="#f5c542" stroke="#c99a1e"/>
+        <path d="M136 142 L150 100" stroke="#c8102e" stroke-width="4" stroke-linecap="round"/>
+        <path d="M136 142 L158 104" stroke="#9aa6b5" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="136" cy="144" r="4" fill="#7a1a12"/>
+        <rect x="170" y="118" width="26" height="14" rx="4" fill="#f7b8c0" stroke="#d98a95"/>
+        <rect x="172" y="138" width="30" height="8" rx="3" fill="#e8eef5" stroke="#9aa6b5"/>
+        <text x="130" y="166" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" font-weight="800" fill="#7a1a12">考公备考包 · 14 件套</text>
+        <g font-family="-apple-system,'PingFang SC',sans-serif" font-size="11" font-weight="700" fill="#1a7f5a">
+          <text x="196" y="70">无金属</text><text x="196" y="88">全透明</text><text x="196" y="106">不断墨</text>
+        </g>
+        <g stroke="#1a7f5a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M234 64 l4 5 8 -9"/><path d="M234 82 l4 5 8 -9"/><path d="M234 100 l4 5 8 -9"/>
+        </g>
+      </svg>
+      <p class="ok-s" style="margin-top:6px"><strong>分享报名奖励</strong>：邀请 <strong>5 名</strong>同学通过你的专属链接注册报名，且每人<strong>刷题量达到 100 题</strong>（系统自动监测有效，作弊刷量不计入），即送<strong>得力考公备考包（价值 39.9 元）</strong>，<strong>免费包邮到家</strong>。</p>
+      <p class="ok-s" style="margin-top:4px;font-size:12px">此产品由京东商城提供，感谢京东的大力支持。</p>
+    </div>
+    <p style="margin:8px 0 0">已成功邀请 <span class="inv-num" id="invNum">0</span> 名有效同学（注册 + 刷题满 100）</p>
     <button class="share-btn" id="shareBtn" type="button">复制我的专属链接</button>
     <div class="camp-tip" id="campTip"><strong>训练营提醒：</strong>第 1 天 <time data-event-date datetime="2026-12-10">2026年12月10日</time>（明晚）开课！勾选了训练营的同学，24 小时内留意邀约短信，按短信指引进课；没勾的同学现在还可以在上方表单补勾再提交一次。</div>
   </div>
@@ -352,7 +386,7 @@
   <div class="gzh-box" id="gzh">
     <p class="gzh-t">唯一官方渠道：微信公众号「考公上岸圈」</p>
     <p class="gzh-s">报名、参赛、领奖、训练营上课如有任何问题，都通过公众号联系我们；<br>报名前请先扫码关注，开考提醒、放榜通知、领奖安排都在公众号发布。</p>
-    <div class="gzh-qr" id="gzhQrBox">公众号二维码<br>即将上线<br>可先在微信搜索：考公上岸圈</div>
+    <div class="gzh-qr"><img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_9adaffdc44b14837bf40710bf1f3585c.jpg" alt="微信公众号 考公上岸圈 二维码" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
