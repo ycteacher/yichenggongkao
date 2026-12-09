@@ -246,6 +246,7 @@
     .prize + .prize { margin-top: 0; }
   }
 </style>
+<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=9"></script><!-- 埋点层：报名成功写 mock_signup 台账事件（防云池覆盖丢数），弹窗展示/点击也走这里 -->
 </head>
 <body data-visualization-style="lifestyle-consumption">
 
@@ -857,11 +858,15 @@
         }
         rec.code = makeCode(phone);
         poolRead(POOL, function(cur){
-          var dd = (cur && cur.v === 1 && cur.p) ? cur : {v:1, p:{}};
+          /* 读不到云端现有数据时绝不写入（防止整池覆盖丢报名），提示稍后再试 */
+          if (!cur || cur.v !== 1 || !cur.p) { showErr('网络繁忙，请稍后再试'); return; }
+          var dd = cur;
           dd.p[phone] = rec;
           poolWrite(POOL, dd, function(ok){
             if (!ok) { showErr('网络繁忙，请稍后再试'); return; }
             try { localStorage.setItem(LS_MINE, JSON.stringify(rec)); } catch(e) {}
+            /* 台账事件：即使云池再被覆盖，埋点池也有完整报名流水可对账 */
+            try { if (window.YCTrack && YCTrack.track) YCTrack.track('mock_signup', {code: rec.code, camp: rec.camp, dir: rec.dir, src: rec.src || ''}); } catch(e) {}
             showDone(rec, false);
           });
         });
