@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>亿成公考 · 模考大赛活动专区</title>
+<style>
+  :root { --red:#c8102e; --dred:#a00d24; --gold:#e8b44a; --ink:#2b1d0e; --sub:#8a7a5c; --bg:#f6f1e6; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,'PingFang SC','Noto Sans SC',sans-serif; background:var(--bg); color:var(--ink); padding:18px 14px 40px; }
+  .top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+  h1 { font-size:20px; color:var(--dred); }
+  .top .r { display:flex; gap:8px; align-items:center; }
+  .meta { font-size:12px; color:var(--sub); }
+  button { font-family:inherit; cursor:pointer; border:none; border-radius:999px; font-weight:800; }
+  .btn { background:var(--red); color:#fff; font-size:13px; padding:8px 18px; }
+  .btn.gray { background:#e5ddca; color:#6b5c3d; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:16px; }
+  .card { background:#fff; border-radius:14px; padding:14px 12px; text-align:center; box-shadow:0 2px 10px rgba(122,50,30,.06); }
+  .card .n { font-size:26px; font-weight:900; color:var(--red); font-variant-numeric:tabular-nums; }
+  .card .t { font-size:12px; color:var(--sub); margin-top:3px; }
+  section { background:#fff; border-radius:16px; padding:16px 14px; margin-bottom:16px; box-shadow:0 2px 10px rgba(122,50,30,.06); overflow-x:auto; }
+  section h2 { font-size:15px; color:var(--dred); margin-bottom:10px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  section h2 .btn { padding:5px 14px; font-size:12px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; min-width:560px; }
+  th, td { padding:8px 10px; border-bottom:1px solid #f0e8d5; text-align:left; white-space:nowrap; }
+  th { color:var(--sub); font-weight:700; font-size:12px; background:#fbf7ec; }
+  td.num { font-variant-numeric:tabular-nums; font-weight:700; letter-spacing:.5px; }
+  .tag { display:inline-block; background:#fdeaea; color:var(--red); border-radius:99px; padding:2px 9px; font-size:11px; font-weight:700; }
+  .tag.gray { background:#f0ecdf; color:#8a7a5c; }
+  .empty { color:var(--sub); font-size:13px; padding:14px 4px; }
+  .warn { background:#fff7e0; border:1px solid var(--gold); border-radius:10px; padding:8px 12px; font-size:12px; color:#7a5b12; margin-bottom:14px; line-height:1.7; }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>模考大赛 · 活动专区</h1>
+  <div class="r">
+    <span class="meta" id="updAt">--</span>
+    <button class="btn gray" id="refreshBtn" type="button">刷新数据</button>
+  </div>
+</div>
+<p class="warn">本页仅站长使用，含完整手机号，勿外传链接。数据来源：报名云池 + 报名流水台账（两边合并去重，台账用于对账防丢）。</p>
+
+<div class="cards">
+  <div class="card"><div class="n" id="stTotal">--</div><div class="t">总报名人数</div></div>
+  <div class="card"><div class="n" id="stCamp">--</div><div class="t">参与训练营</div></div>
+  <div class="card"><div class="n" id="stShow">--</div><div class="t">弹窗展示人数</div></div>
+  <div class="card"><div class="n" id="stClick">--</div><div class="t">弹窗点击人数</div></div>
+  <div class="card"><div class="n" id="stCvr">--</div><div class="t">弹窗报名转化率</div></div>
+</div>
+
+<section>
+  <h2>训练营参与手机号（单独名单）<button class="btn" id="copyCamp" type="button">复制名单</button></h2>
+  <div id="campList" class="empty">加载中…</div>
+</section>
+
+<section>
+  <h2>全部报名手机号（完整号码）<button class="btn" id="copyAll" type="button">复制全部号码</button></h2>
+  <div id="allList" class="empty">加载中…</div>
+</section>
+
+<script>
+(function(){
+  var POOL = 'ycgk-mock-signup-v1', TRACK = 'ycgk-track-v1';
+  function get(u, cb){
+    fetch(u, {cache:'no-store'}).then(function(r){ return r.text(); }).then(function(t){ cb(t); }).catch(function(){ cb(''); });
+  }
+  function poolGet(key, cb){
+    var done = false, results = [];
+    var urls = ['https://textdb.online/'+key, 'https://textdb.dev/api/data/'+key];
+    var pending = urls.length;
+    urls.forEach(function(u){
+      get(u+'?t='+Date.now(), function(t){
+        results.push(t);
+        if (--pending === 0 && !done) { done = true; cb(mergeRaw(results)); }
+      });
+    });
+    setTimeout(function(){ if (!done) { done = true; cb(mergeRaw(results)); } }, 8000);
+  }
+  function mergeRaw(list){
+    for (var i = 0; i < list.length; i++) {
+      var t = (list[i]||'').trim();
+      if (t) { try { var d = JSON.parse(t); if (d && d.v === 1 && d.p) return d; } catch(e){} }
+    }
+    return null;
+  }
+  function fmtT(t){ var d = new Date(t); return (d.getMonth()+1)+'-'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
+  function dedupEvents(evs){
+    var seen = {}, out = [];
+    (evs||[]).forEach(function(e){
+      if (!e || !e.e) return;
+      var k = e.t+'|'+e.e+'|'+(e.a||'');
+      if (!seen[k]) { seen[k] = 1; out.push(e); }
+    });
+    return out;
+  }
+  function uniqCount(evs, name, keyField){
+    var s = {};
+    evs.forEach(function(e){ if (e.e === name) { var k = (e.x && e.x[keyField]) || e.a || Math.random(); s[k] = 1; } });
+    return Object.keys(s).length;
+  }
+
+  function render(pool, evs){
+    var recs = (pool && pool.p) ? pool.p : {};
+    /* 台账对账：池里没有的 code 补进来（只有台账数据，无手机号，不进号码表） */
+    var ledgerCodes = {};
+    evs.forEach(function(e){ if (e.e === 'mock_signup' && e.x && e.x.code) ledgerCodes[e.x.code] = e; });
+
+    var rows = Object.keys(recs).map(function(phone){
+      var r = recs[phone] || {};
+      return { phone: phone, t: r.t || 0, dir: r.dir || '-', prov: r.prov || '-', camp: !!r.camp, src: r.src || '', code: r.code || '' };
+    });
+    rows.sort(function(a,b){ return b.t - a.t; });
+
+    document.getElementById('stTotal').textContent = rows.length;
+    var campRows = rows.filter(function(r){ return r.camp; });
+    document.getElementById('stCamp').textContent = campRows.length;
+    var showN = uniqCount(evs, 'mock_popup_show', 'a');
+    var clickN = uniqCount(evs, 'mock_popup_click', 'a');
+    document.getElementById('stShow').textContent = showN;
+    document.getElementById('stClick').textContent = clickN;
+    var popupSignups = {};
+    rows.forEach(function(r){ if (r.src === 'popup' && r.code) popupSignups[r.code] = 1; });
+    evs.forEach(function(e){ if (e.e === 'mock_signup' && e.x && e.x.src === 'popup' && e.x.code) popupSignups[e.x.code] = 1; });
+    var popupSignupN = Object.keys(popupSignups).length;
+    document.getElementById('stCvr').textContent = showN ? Math.round(popupSignupN * 1000 / showN) / 10 + '%' : '--';
+
+    /* 训练营名单 */
+    var campBox = document.getElementById('campList');
+    if (campRows.length) {
+      campBox.innerHTML = '<table><tr><th>#</th><th>手机号</th><th>报名时间</th><th>备考方向</th><th>确认状态</th></tr>' +
+        campRows.map(function(r, i){
+          return '<tr><td>'+(i+1)+'</td><td class="num">'+r.phone+'</td><td>'+fmtT(r.t)+'</td><td>'+r.dir+'</td><td><span class="tag">已预约</span></td></tr>';
+        }).join('') + '</table>';
+      window.__campPhones = campRows.map(function(r){ return r.phone; });
+    } else {
+      campBox.innerHTML = '<div class="empty">暂无训练营参与记录</div>';
+      window.__campPhones = [];
+    }
+
+    /* 全部报名 */
+    var allBox = document.getElementById('allList');
+    if (rows.length) {
+      allBox.innerHTML = '<table><tr><th>#</th><th>手机号</th><th>报名时间</th><th>备考方向</th><th>省份</th><th>训练营</th><th>来源</th><th>报名码</th></tr>' +
+        rows.map(function(r, i){
+          var srcTxt = r.src === 'popup' ? '活动弹窗' : (r.ref ? '同学邀请' : '自然访问');
+          return '<tr><td>'+(i+1)+'</td><td class="num">'+r.phone+'</td><td>'+fmtT(r.t)+'</td><td>'+r.dir+'</td><td>'+(r.prov||'-')+'</td><td>'+(r.camp ? '<span class="tag">参加</span>' : '<span class="tag gray">不参加</span>')+'</td><td>'+srcTxt+'</td><td>'+r.code+'</td></tr>';
+        }).join('') + '</table>';
+      window.__allPhones = rows.map(function(r){ return r.phone; });
+    } else {
+      allBox.innerHTML = '<div class="empty">暂无报名记录（台账流水 '+Object.keys(ledgerCodes).length+' 条仅含报名码，无手机号）</div>';
+      window.__allPhones = [];
+    }
+
+    document.getElementById('updAt').textContent = '更新于 ' + fmtT(Date.now()) + ' · 台账事件 ' + evs.length + ' 条';
+  }
+
+  function copyText(text, btn, okText){
+    function ok(){ var old = btn.textContent; btn.textContent = okText; setTimeout(function(){ btn.textContent = old; }, 2500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, function(){ fb(); }); } else fb();
+    function fb(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;left:-999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch(e) { alert('复制失败，请手动复制'); }
+      document.body.removeChild(ta);
+    }
+  }
+  document.getElementById('copyCamp').addEventListener('click', function(){
+    copyText((window.__campPhones||[]).join('\n'), this, '✅ 已复制 '+(window.__campPhones||[]).length+' 个号码');
+  });
+  document.getElementById('copyAll').addEventListener('click', function(){
+    copyText((window.__allPhones||[]).join('\n'), this, '✅ 已复制 '+(window.__allPhones||[]).length+' 个号码');
+  });
+
+  function load(){
+    poolGet(POOL, function(pool){
+      poolGet(TRACK, function(tp){
+        var evs = (tp && tp.ev) ? dedupEvents(tp.ev) : [];
+        render(pool, evs);
+      });
+    });
+  }
+  document.getElementById('refreshBtn').addEventListener('click', load);
+  load();
+  setInterval(load, 60000);
+})();
+</script>
+</body>
+</html>
