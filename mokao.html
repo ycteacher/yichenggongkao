@@ -446,7 +446,7 @@
       <br>· 第 1 天（12月10日晚）· 言语理解 + 判断推理
       <br>· 第 2 天（12月11日晚）· 常识 + 政治理论
       <br>· 第 3 天（12月12日晚）· 数量关系 + 资料分析
-      <br><strong>怎么上课</strong>：24 小时内留意邀约短信，收到后<strong>按短信提示反向添加助教老师的企业微信</strong>，留言「领取亿成老师直播代练课和资料」即可进班上课。
+      <br><strong>怎么上课</strong>：24 小时内留意邀约短信，收到后<strong>按短信提示反向添加助教老师的企业微信</strong>，留言「领取亿成老师的技巧直播课」即可进班上课。
       <div class="gift-pack" style="margin-top:10px;">
         <svg viewBox="0 0 300 112" role="img" aria-label="免费备考资料包：真题汇编、考点手册、秒题技巧、时政速记">
           <path d="M14 30 h34 l8 10 h44 a6 6 0 0 1 6 6 v46 a6 6 0 0 1 -6 6 H14 a6 6 0 0 1 -6 -6 V36 a6 6 0 0 1 6 -6 z" fill="#fdf3dd" stroke="#e8b44a" stroke-width="2.5" stroke-linejoin="round"/>
@@ -465,6 +465,8 @@
         <p class="ok-s" style="margin-top:6px"><strong>备考资料免费送</strong>：加上助教老师企业微信后，上面这些针对性备考资料直接发你，<strong>不用再到处买资料</strong>。</p>
       </div>
       <button class="camp-ok" id="campOk" type="button">✅ 确定，12月10日晚19:00开课见</button>
+      <p class="ok-s" id="campOkMsg" style="display:none;margin-top:8px;background:#fff;border:1.5px solid #1a7f5a;border-radius:10px;padding:8px 12px;"><strong style="color:#1a7f5a;">✅ 已确认参加！</strong>开课前你会<strong>收到一条邀约短信</strong>，按短信提示添加助教老师企业微信，领取<strong>亿成老师的技巧直播课</strong>和备考资料，到点上课就行。</p>
+      <p class="ok-s" style="margin-top:8px;font-size:12px;color:#8a7a5c;">训练营课程跟本次模考大赛<strong>没有任何关联</strong>，不参加也一样正常考试、正常排名、正常领奖；听完课回来做题，<strong>希望大家把大奖抱回家</strong>！</p>
     </div>
   </div>
 
@@ -789,13 +791,16 @@
     /* 训练营确认按钮：点一次即确认，状态记住 */
     var campOkBtn = document.getElementById('campOk');
     if (campOkBtn) {
+      var campMsg = document.getElementById('campOkMsg');
+      function showCampMsg(){ if (campMsg) campMsg.style.display = 'block'; }
       var campConfirmed = false;
       try { campConfirmed = localStorage.getItem('yc-mock-camp-ok') === '1'; } catch(e) {}
-      if (campConfirmed) { campOkBtn.classList.add('confirmed'); campOkBtn.textContent = '✅ 已确认 · 12月10日晚19:00开课见！'; }
+      if (campConfirmed) { campOkBtn.classList.add('confirmed'); campOkBtn.textContent = '✅ 已确认 · 12月10日晚19:00开课见！'; showCampMsg(); }
       campOkBtn.onclick = function(){
         if (campOkBtn.classList.contains('confirmed')) return;
         campOkBtn.classList.add('confirmed');
         campOkBtn.textContent = '✅ 已确认 · 12月10日晚19:00开课见！';
+        showCampMsg();
         try { localStorage.setItem('yc-mock-camp-ok', '1'); } catch(e) {}
       };
     }
