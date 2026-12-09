@@ -193,6 +193,13 @@
   .qr-card .qr-sub { font-size: 12.5px; color: #8a6a1a; font-weight: 700; margin: 0 0 12px; line-height: 1.6; }
   .qr-box svg { width: 210px; height: 210px; display: block; margin: 0 auto; background: #fff; }
   .qr-code-tag { display: inline-block; margin: 8px auto 2px; background: #fff; border: 2px dashed var(--gold); border-radius: 10px; padding: 4px 16px; font-size: 17px; font-weight: 900; letter-spacing: 2px; color: var(--accent); }
+  .qr-prog { position: relative; height: 14px; background: #f3e3d0; border-radius: 999px; overflow: hidden; margin: 8px 0 2px; }
+  .qr-prog-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: linear-gradient(90deg,#c8102e,#e84545); border-radius: 999px; transition: width .5s ease; }
+  .qr-prog-txt { font-size: 12px; font-weight: 800; color: #8a6a1a; margin: 4px 0 6px; }
+  .qr-prize { background: #fdf3dd; border: 1.5px dashed #e8b44a; border-radius: 12px; padding: 8px 8px 2px; margin: 4px 0 10px; }
+  .qr-prize svg { width: 170px; height: auto; display: block; margin: 0 auto; }
+  .qr-prize .pz-t { font-size: 13px; font-weight: 900; color: #a06a12; margin: 2px 0 6px; }
+  .qr-prize .pz-t b { color: #c8102e; }
   .qr-inv { font-size: 13.5px; font-weight: 800; color: #1a7f5a; margin: 8px 0 2px; }
   .qr-inv b { font-size: 20px; color: #c8102e; }
   .qr-hint { font-size: 12.5px; color: #555; line-height: 1.8; margin: 8px 0 12px; text-align: left; }
@@ -777,7 +784,35 @@
     <p class="qr-sub">截图发到 QQ 群 / 微信群，同学扫码直接进报名页</p>
     <div class="qr-box" id="qrBox"></div>
     <div class="qr-code-tag" id="qrCodeTag">未报名</div>
-    <p class="qr-inv">已成功邀请 <b id="qrInvNum">0</b> 人 · 邀满 5 人送备考包</p>
+    <p class="qr-inv">已成功邀请 <b id="qrInvNum">0</b> 人</p>
+    <div class="qr-prog"><div class="qr-prog-fill" id="qrProgFill"></div></div>
+    <p class="qr-prog-txt" id="qrProgTxt">再邀 5 人，得力备考包免费包邮到家</p>
+    <div class="qr-prize">
+      <svg viewBox="0 0 260 170" role="img" aria-label="得力考公备考包 14 件套">
+        <defs>
+          <linearGradient id="bagG2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f2f4f8" stop-opacity=".92"/>
+            <stop offset="1" stop-color="#dde3ec" stop-opacity=".92"/>
+          </linearGradient>
+        </defs>
+        <path d="M88 52 C88 22 172 22 172 52" fill="none" stroke="#aab4c2" stroke-width="5" stroke-linecap="round"/>
+        <rect x="42" y="50" width="176" height="104" rx="12" fill="url(#bagG2)" stroke="#aab4c2" stroke-width="2.5"/>
+        <rect x="54" y="62" width="70" height="30" rx="5" fill="#c8102e"/>
+        <text x="89" y="76" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="11" font-weight="800" fill="#fff">得力 × 央视网</text>
+        <text x="89" y="88" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="9" fill="#ffd9d0">联名款</text>
+        <rect x="66" y="100" width="7" height="42" rx="3" fill="#e8eef5" stroke="#9aa6b5"/>
+        <rect x="80" y="100" width="7" height="42" rx="3" fill="#c8102e"/>
+        <rect x="94" y="100" width="7" height="42" rx="3" fill="#e8eef5" stroke="#9aa6b5"/>
+        <rect x="112" y="98" width="10" height="46" rx="2" fill="#f5c542" stroke="#c99a1e"/>
+        <path d="M136 142 L150 100" stroke="#c8102e" stroke-width="4" stroke-linecap="round"/>
+        <path d="M136 142 L158 104" stroke="#9aa6b5" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="136" cy="144" r="4" fill="#7a1a12"/>
+        <rect x="170" y="118" width="26" height="14" rx="4" fill="#f7b8c0" stroke="#d98a95"/>
+        <rect x="172" y="138" width="30" height="8" rx="3" fill="#e8eef5" stroke="#9aa6b5"/>
+        <text x="130" y="166" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" font-weight="800" fill="#7a1a12">考公备考包 · 14 件套</text>
+      </svg>
+      <p class="pz-t">邀满 5 人（每人刷题满 100 题）送<strong>得力考公备考包（价值 39.9 元）京东包邮到家</strong></p>
+    </div>
     <p class="qr-hint">· 同学扫这个码报名，系统自动记为<strong>你邀请的</strong>，不用发链接<br>· 邀请满 5 人且每人刷题满 100 题，得力考公备考包京东包邮到家<br>· 微信里也可以点右上角「···」把本页面发给朋友或朋友圈</p>
     <button class="qr-copy" id="qrCopy" type="button">复制邀请链接（备用）</button>
   </div>
@@ -811,7 +846,13 @@
   function refreshInv(code){
     var el = document.getElementById('qrInvNum');
     if (!el) return;
-    if (!code) { el.textContent = '0'; return; }
+    if (!code) {
+      el.textContent = '0';
+      var f0 = document.getElementById('qrProgFill'), t0 = document.getElementById('qrProgTxt');
+      if (f0) f0.style.width = '0%';
+      if (t0) t0.textContent = '报名后开始邀请，邀满 5 人送得力备考包';
+      return;
+    }
     el.textContent = '…';
     var urls = ['https://textdb.online/' + POOL, 'https://textdb.dev/api/data/' + POOL];
     var i = 0;
@@ -826,6 +867,9 @@
             Object.keys(d.p).forEach(function(k){ if (d.p[k] && d.p[k].ref === code) n++; });
           }
           el.textContent = n;
+          var fill = document.getElementById('qrProgFill'), txt = document.getElementById('qrProgTxt');
+          if (fill) fill.style.width = Math.min(n / 5, 1) * 100 + '%';
+          if (txt) txt.textContent = n >= 5 ? '🎁 已达标！得力备考包安排上了，坐等收货' : '再邀 ' + (5 - n) + ' 人，得力备考包免费包邮到家';
         })
         .catch(function(){ i++; next(); });
     })();
