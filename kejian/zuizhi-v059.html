@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V059 · 抽屉原理与保证性问题 · 最值构造与周期 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#334155; --c2:#94A3B8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🏗️ 数量关系 · 最值构造与周期 · 精讲</div>
+  <h1>V059 · 抽屉原理与保证性问题</h1>
+  <div class="meta">所属主干：H 最值构造与周期　｜　小题型：M28 抽屉原理　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>「n+1 个物品放入 n 个抽屉，至少一个抽屉 ≥2」是抽屉原理的原型。 公考考的是「构造抽屉」。</p>
+<p>识别信号：至少…人同月/同日/同班、保证…相同、一定存在…</p>
+<p>核心公式：物品数 &gt; 抽屉数 ×(k−1) 时，必有一个抽屉 ≥k；反过来求「至少要几个物品」= 抽屉数×(k−1)+1。</p>
+<p>录课落点：抽屉要「造」出来（按月份、按性别、按余数分类），构造能力比公式更重要。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 抽屉原理</p>
+<table><tr><th>结论</th><th>表达</th></tr><tr><td>基本型</td><td>n+1 个物品进 n 个抽屉，必有一个抽屉 ≥2</td></tr><tr><td>一般型</td><td>物品数 &gt; 抽屉数×(k−1) 时，必有抽屉 ≥k</td></tr><tr><td>反求物品</td><td>保证 ≥k 同抽屉：抽屉数×(k−1)+1</td></tr></table>
+<p>2. 常见抽屉</p>
+<table><tr><th>题目</th><th>抽屉</th></tr><tr><td>同月生日</td><td>12 个月</td></tr><tr><td>同星期几</td><td>7 天</td></tr><tr><td>同性别</td><td>2 种</td></tr><tr><td>同余数</td><td>除数那么多个</td></tr><tr><td>同颜色</td><td>颜色数</td></tr></table>
+<p>3. 保证「至少 k 个相同」</p>
+<p>最坏每抽屉 k−1 个：答案 = 抽屉数×(k−1) + 1。</p>
+<p>口诀：抽屉原理造抽屉，多一必重记心间；保证 k 个先减一，乘上抽屉再加一。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>把 5 个苹果放入 4 个抽屉，至少有一个抽屉里苹果数不少于（　）个。</p>
+<div class="opts"><p>A. 2个</p><p>B. 1个</p><p>C. 3个</p><p>D. 5个</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★</div>
+<p>至少（　）人中，才能保证有 2 人在同一个月过生日。</p>
+<div class="opts"><p>A. 12人</p><p>B. 24人</p><p>C. 13人</p><p>D. 11人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★</div>
+<p>至少（　）人中，才能保证有 2 人的生日（月、日）相同（按 366 种算）。</p>
+<div class="opts"><p>A. 366人</p><p>B. 367人</p><p>C. 365人</p><p>D. 300人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>把 10 个球放入 3 个盒子，至少有一个盒子的球数不少于（　）个。</p>
+<div class="opts"><p>A. 3个</p><p>B. 4个</p><p>C. 5个</p><p>D. 2个</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★</div>
+<p>20 人分成 5 组，至少有一组人数不少于（　）人。</p>
+<div class="opts"><p>A. 5人</p><p>B. 4人</p><p>C. 3人</p><p>D. 6人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★</div>
+<p>50 本书放入 4 层书架，至少有一层不少于（　）本。</p>
+<div class="opts"><p>A. 12本</p><p>B. 14本</p><p>C. 10本</p><p>D. 13本</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★</div>
+<p>至少（　）人中，才能保证有 3 人性别相同。</p>
+<div class="opts"><p>A. 3人</p><p>B. 4人</p><p>C. 5人</p><p>D. 6人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★</div>
+<p>人类血型共 4 种，至少（　）人中才能保证有 2 人血型相同。</p>
+<div class="opts"><p>A. 5人</p><p>B. 4人</p><p>C. 8人</p><p>D. 2人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★</div>
+<p>一副扑克 4 种花色，至少抽（　）张才能保证有 4 张同花色。</p>
+<div class="opts"><p>A. 4张</p><p>B. 12张</p><p>C. 16张</p><p>D. 13张</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★</div>
+<p>任取 11 个整数，其中必有 2 个数的差是 10 的倍数，因为末位数字共（　）种。</p>
+<div class="opts"><p>A. 10种</p><p>B. 11种</p><p>C. 20种</p><p>D. 5种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★</div>
+<p>25 人分在 5 列，至少有一列不少于（　）人。</p>
+<div class="opts"><p>A. 4人</p><p>B. 6人</p><p>C. 5人</p><p>D. 25人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★</div>
+<p>黑、白两色数字牌各 10 张（数字 1～10），至少摸（　）张才能保证有 2 张数字相同。</p>
+<div class="opts"><p>A. 11张</p><p>B. 10张</p><p>C. 20张</p><p>D. 2张</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★</div>
+<p>10 人住 4 个房间，至少有一个房间不少于（　）人。</p>
+<div class="opts"><p>A. 2人</p><p>B. 4人</p><p>C. 5人</p><p>D. 3人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★</div>
+<p>年龄按整岁计（1～100 岁），至少（　）人中才能保证有 2 人同岁。</p>
+<div class="opts"><p>A. 50人</p><p>B. 100人</p><p>C. 101人</p><p>D. 366人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★</div>
+<p>至少（　）个自然数中，才能保证有 2 个数奇偶性相同。</p>
+<div class="opts"><p>A. 2个</p><p>B. 3个</p><p>C. 4个</p><p>D. 5个</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>至少（　）人中，才能保证有 3 人在同一个月过生日。</p>
+<div class="opts"><p>A. 17人</p><p>B. 13人</p><p>C. 36人</p><p>D. 25人</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.A　2.C　3.B　4.B　5.B　6.D　7.C　8.A　9.D　10.A　11.C　12.A　13.D　14.C　15.B　16.D</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：A</div>
+<p>5 = 4×1 + 1，必有一个抽屉 ≥2。</p>
+<p><b>技巧点：</b>n+1 个物品进 n 个抽屉。</p>
+<p class="ans-line">答案：A（2个）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★　正确答案：C</div>
+<p>12 个月 = 12 个抽屉，12+1 = 13。</p>
+<p><b>技巧点：</b>月份做抽屉。</p>
+<p class="ans-line">答案：C（13人）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★　正确答案：B</div>
+<p>366 种月日 = 366 个抽屉，366+1 = 367。</p>
+<p><b>技巧点：</b>按月日构造抽屉。</p>
+<p class="ans-line">答案：B（367人）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：B</div>
+<p>10 ÷ 3 = 3 余 1，必有盒子 ≥4。</p>
+<p><b>技巧点：</b>物品数÷抽屉数向上取整。</p>
+<p class="ans-line">答案：B（4个）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★　正确答案：B</div>
+<p>20÷5 = 4，必有组 ≥4。</p>
+<p><b>技巧点：</b>平均分组时取到等号。</p>
+<p class="ans-line">答案：B（4人）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★　正确答案：D</div>
+<p>50÷4 = 12 余 2，必有层 ≥13。</p>
+<p><b>技巧点：</b>向上取整。</p>
+<p class="ans-line">答案：D（13本）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★　正确答案：C</div>
+<p>性别 2 个抽屉，每屉 2 人共 4 人；第 5 人必使某性别 ≥3。</p>
+<p><b>技巧点：</b>抽屉数×(k−1)+1 = 2×2+1。</p>
+<p class="ans-line">答案：C（5人）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★　正确答案：A</div>
+<p>4+1 = 5。</p>
+<p><b>技巧点：</b>种类数 + 1。</p>
+<p class="ans-line">答案：A（5人）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★　正确答案：D</div>
+<p>每花色 3 张共 12 张是极限；第 13 张必使某花色达 4 张。</p>
+<p><b>技巧点：</b>花色数×(k−1)+1 = 4×3+1。</p>
+<p class="ans-line">答案：D（13张）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★　正确答案：A</div>
+<p>末位 0～9 共 10 种，11 个数必有 2 个同末位，差被 10 整除。</p>
+<p><b>技巧点：</b>按末位（余数）构造抽屉。</p>
+<p class="ans-line">答案：A（10种）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★　正确答案：C</div>
+<p>25÷5 = 5，必有列 ≥5。</p>
+<p><b>技巧点：</b>平均分配取等号。</p>
+<p class="ans-line">答案：C（5人）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★　正确答案：A</div>
+<p>数字 10 种；最坏 10 张数字各不同；第 11 张必重复。</p>
+<p><b>技巧点：</b>按数字构造抽屉。</p>
+<p class="ans-line">答案：A（11张）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★　正确答案：D</div>
+<p>10÷4 = 2 余 2，必有房间 ≥3。</p>
+<p><b>技巧点：</b>向上取整。</p>
+<p class="ans-line">答案：D（3人）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★　正确答案：C</div>
+<p>100 种年龄 = 100 个抽屉，100+1 = 101。</p>
+<p><b>技巧点：</b>按年龄构造抽屉。</p>
+<p class="ans-line">答案：C（101人）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★　正确答案：B</div>
+<p>奇偶 2 个抽屉，2+1 = 3。</p>
+<p><b>技巧点：</b>按奇偶分类。</p>
+<p class="ans-line">答案：B（3个）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：D</div>
+<p>12 个月，每月最多 2 人共 24 人；第 25 人必使某月 ≥3 人。</p>
+<p><b>技巧点：</b>12×(3−1)+1 = 25。</p>
+<p class="ans-line">答案：D（25人）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

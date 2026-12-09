@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V020 · 火车过桥、队伍长度与错车问题 · 行程问题 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#1D4ED8; --c2:#60A5FA; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🚗 数量关系 · 行程问题 · 精讲</div>
+  <h1>V020 · 火车过桥、队伍长度与错车问题</h1>
+  <div class="meta">所属主干：B 行程问题　｜　小题型：M08 环形与火车　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>火车题的唯一难点：路程要算「车头到车尾」。 过桥是「车长 + 桥长」，错车是「两车长之和」，超车也是「两车长之和」。</p>
+<p>识别信号：火车过桥/隧道/电线杆、两列火车错车/超车、队伍行进。</p>
+<p>核心公式：完全通过 = (车长 + 桥长) ÷ 速度；错车 = (两车长和) ÷ 速度和；超车 = (两车长和) ÷ 速度差。</p>
+<p>过电线杆/人：只算车长。</p>
+<p>录课落点：先讲「为什么加车长」，再用「两桥两次通过」求车速与车长，最后练错车超车。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 三种「路程」</p>
+<table><tr><th>场景</th><th>路程</th></tr><tr><td>火车完全通过桥/隧道</td><td>车长 + 桥长</td></tr><tr><td>火车通过电线杆、站立的人</td><td>车长</td></tr><tr><td>两车相向错车</td><td>两车长之和</td></tr><tr><td>两车同向超车</td><td>两车长之和</td></tr></table>
+<p>2. 公式</p>
+<p>过桥时间 = (车长 + 桥长) ÷ 车速</p>
+<p>错车时间 = (两车长之和) ÷ 两车速度和</p>
+<p>超车时间 = (两车长之和) ÷ 两车速度差</p>
+<p>3. 两次过桥求车长与车速</p>
+<p>同一列车以不同速度（或不同桥长）通过两次：</p>
+<p>车速 = (桥长差) ÷ (时间差)；</p>
+<p>车长 = 车速 × 时间 − 桥长。</p>
+<p>4. 三个坑</p>
+<table><tr><th>坑</th><th>正解</th></tr><tr><td>过桥只算桥长</td><td>必须加车长</td></tr><tr><td>错车用速度差</td><td>相向错车用速度和</td></tr><tr><td>超车用速度和</td><td>同向超车用速度差</td></tr></table>
+<p>口诀：过桥加车长，过杆只算车；错车用和，超车用差。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>一列火车长 200 米，以 20 米/秒的速度完全通过一座长 600 米的桥，需要多少秒？</p>
+<div class="opts"><p>A. 40秒</p><p>B. 48秒</p><p>C. 32秒</p><p>D. 60秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★</div>
+<p>一列火车长 150 米，以 15 米/秒的速度完全通过一座长 450 米的桥，需要多少秒？</p>
+<div class="opts"><p>A. 48秒</p><p>B. 32秒</p><p>C. 60秒</p><p>D. 40秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★</div>
+<p>两列火车相向而行，甲车长 200 米、速度 20 米/秒，乙车长 150 米、速度 15 米/秒。两车错车需要多少秒？</p>
+<div class="opts"><p>A. 10秒</p><p>B. 12秒</p><p>C. 8秒</p><p>D. 15秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>两列火车同向而行，快车长 200 米、速度 25 米/秒，慢车长 150 米、速度 15 米/秒。快车超过慢车需要多少秒？</p>
+<div class="opts"><p>A. 42秒</p><p>B. 28秒</p><p>C. 35秒</p><p>D. 52.5秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★</div>
+<p>一列长 300 米的火车以 20 米/秒的速度通过一根电线杆，需要多少秒？</p>
+<div class="opts"><p>A. 18秒</p><p>B. 12秒</p><p>C. 22.5秒</p><p>D. 15秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★</div>
+<p>一列火车以 20 米/秒的速度完全通过一座长 500 米的桥用了 40 秒。这列火车长多少米？</p>
+<div class="opts"><p>A. 360米</p><p>B. 240米</p><p>C. 300米</p><p>D. 450米</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★</div>
+<p>一列火车长 200 米，以 15 米/秒的速度完全通过一条长 1000 米的隧道，需要多少秒？</p>
+<div class="opts"><p>A. 96秒</p><p>B. 64秒</p><p>C. 120秒</p><p>D. 80秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★</div>
+<p>一列火车完全通过长 450 米的桥用 30 秒，完全通过长 750 米的桥用 45 秒。这列火车的速度是多少米/秒？</p>
+<div class="opts"><p>A. 20米/秒</p><p>B. 24米/秒</p><p>C. 16米/秒</p><p>D. 30米/秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>一列火车长 200 米，以 25 米/秒的速度完全通过一座长 800 米的桥，需要多少秒？</p>
+<div class="opts"><p>A. 48秒</p><p>B. 32秒</p><p>C. 40秒</p><p>D. 60秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★</div>
+<p>两列火车相向而行，甲车长 180 米、速度 18 米/秒，乙车长 120 米、速度 12 米/秒。错车需要多少秒？</p>
+<div class="opts"><p>A. 12秒</p><p>B. 10秒</p><p>C. 8秒</p><p>D. 15秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★</div>
+<p>一列火车通过 400 米长的桥用 25 秒，通过 700 米长的桥用 40 秒。这列火车长多少米？</p>
+<div class="opts"><p>A. 120米</p><p>B. 100米</p><p>C. 80米</p><p>D. 150米</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★</div>
+<p>一列长 160 米的火车以 20 米/秒的速度完全通过一座桥用了 30 秒。这座桥长多少米？</p>
+<div class="opts"><p>A. 528米</p><p>B. 440米</p><p>C. 352米</p><p>D. 660米</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★</div>
+<p>一列长 180 米的火车以 20 米/秒的速度完全通过一个长 320 米的站台，需要多少秒？</p>
+<div class="opts"><p>A. 30秒</p><p>B. 25秒</p><p>C. 20秒</p><p>D. 37.5秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★</div>
+<p>两列火车同向而行，快车长 200 米、速度 30 米/秒，慢车长 300 米、速度 20 米/秒。快车超过慢车需要多少秒？</p>
+<div class="opts"><p>A. 60秒</p><p>B. 40秒</p><p>C. 50秒</p><p>D. 75秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★</div>
+<p>一列长 250 米的火车以 25 米/秒的速度完全通过一条长 1250 米的隧道，需要多少秒？</p>
+<div class="opts"><p>A. 72秒</p><p>B. 48秒</p><p>C. 90秒</p><p>D. 60秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>一列火车通过 1200 米长的桥用 60 秒，通过 800 米长的桥用 44 秒。这列火车长多少米？</p>
+<div class="opts"><p>A. 300米</p><p>B. 360米</p><p>C. 240米</p><p>D. 450米</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.A　2.D　3.A　4.C　5.D　6.C　7.D　8.A　9.C　10.B　11.B　12.B　13.B　14.C　15.D　16.A</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：A</div>
+<p>路程 = 200 + 600 = 800 米；时间 = 800 ÷ 20 = 40 秒。</p>
+<p><b>技巧点：</b>完全通过要加车长。</p>
+<p class="ans-line">答案：A（40秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★　正确答案：D</div>
+<p>路程 600 米；时间 = 600 ÷ 15 = 40 秒。</p>
+<p><b>技巧点：</b>车长 + 桥长。</p>
+<p class="ans-line">答案：D（40秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★　正确答案：A</div>
+<p>路程 = 两车长之和 350 米；速度和 35 米/秒；时间 = 10 秒。</p>
+<p><b>技巧点：</b>错车用速度和。</p>
+<p class="ans-line">答案：A（10秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：C</div>
+<p>路程 = 350 米；速度差 10 米/秒；时间 = 35 秒。</p>
+<p><b>技巧点：</b>超车用速度差。</p>
+<p class="ans-line">答案：C（35秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★　正确答案：D</div>
+<p>通过电线杆只算车长：300 ÷ 20 = 15 秒。</p>
+<p><b>技巧点：</b>电线杆没有长度，只算车长。</p>
+<p class="ans-line">答案：D（15秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★　正确答案：C</div>
+<p>总路程 = 20 × 40 = 800 米；车长 = 800 − 500 = 300 米。</p>
+<p><b>技巧点：</b>总路程减桥长得车长。</p>
+<p class="ans-line">答案：C（300米）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★　正确答案：D</div>
+<p>路程 1200 米；时间 = 1200 ÷ 15 = 80 秒。</p>
+<p><b>技巧点：</b>隧道与桥同理。</p>
+<p class="ans-line">答案：D（80秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★　正确答案：A</div>
+<p>两次路程差 = 300 米，时间差 15 秒；车速 = 300 ÷ 15 = 20 米/秒。</p>
+<p><b>技巧点：</b>两次过桥：桥长差 ÷ 时间差 = 车速。</p>
+<p class="ans-line">答案：A（20米/秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：C</div>
+<p>路程 1000 米；时间 = 40 秒。</p>
+<p><b>技巧点：</b>先加后除。</p>
+<p class="ans-line">答案：C（40秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★　正确答案：B</div>
+<p>路程 300 米；速度和 30 米/秒；时间 10 秒。</p>
+<p><b>技巧点：</b>错车用两车长和除以速度和。</p>
+<p class="ans-line">答案：B（10秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★　正确答案：B</div>
+<p>车速 = (700−400) ÷ (40−25) = 300 ÷ 15 = 20 米/秒；车长 = 20 × 25 − 400 = 100 米。</p>
+<p><b>技巧点：</b>先求车速，再回代求车长。</p>
+<p class="ans-line">答案：B（100米）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★　正确答案：B</div>
+<p>总路程 600 米；桥长 = 600 − 160 = 440 米。</p>
+<p><b>技巧点：</b>总路程减车长。</p>
+<p class="ans-line">答案：B（440米）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★　正确答案：B</div>
+<p>路程 500 米；时间 25 秒。</p>
+<p><b>技巧点：</b>站台按桥处理。</p>
+<p class="ans-line">答案：B（25秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★　正确答案：C</div>
+<p>路程 500 米；速度差 10 米/秒；时间 50 秒。</p>
+<p><b>技巧点：</b>超车用速度差。</p>
+<p class="ans-line">答案：C（50秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★　正确答案：D</div>
+<p>路程 1500 米；时间 60 秒。</p>
+<p><b>技巧点：</b>隧道加车长。</p>
+<p class="ans-line">答案：D（60秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：A</div>
+<p>车速 = (1200−800) ÷ (60−44) = 400 ÷ 16 = 25 米/秒；车长 = 25 × 60 − 1200 = 300 米。</p><p>C 经济利润问题（8 集）</p>
+<p><b>技巧点：</b>两次过桥先求车速。</p>
+<p class="ans-line">答案：A（300米）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

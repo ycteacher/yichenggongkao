@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V060 · 和定最值与数列构造（求最大/最小项） · 最值构造与周期 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#334155; --c2:#94A3B8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🏗️ 数量关系 · 最值构造与周期 · 精讲</div>
+  <h1>V060 · 和定最值与数列构造（求最大/最小项）</h1>
+  <div class="meta">所属主干：H 最值构造与周期　｜　小题型：M29 和定最值　｜　配套题量：18 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>「和一定」的最值：求谁最大，就让别人最小；求谁最小，就让别人最大。 极端分配是唯一思想。</p>
+<p>识别信号：几个数之和固定，求最大项最大/最小、最小项最大、第 k 大最值。</p>
+<p>核心口诀：求最大项的最大 → 其他全取最小；求最大项的最小 → 尽量平均；「互不相同」时相邻取值。</p>
+<p>录课落点：「互不相同」是分水岭——允许相同取 1、1、1…，不允许相同取 1、2、3…。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 和定最值对照表（和为 S，共 n 项，均为正整数）</p>
+<table><tr><th>问</th><th>策略</th><th>结果</th></tr><tr><td>最大项最大</td><td>其余全取 1</td><td>S − (n−1)</td></tr><tr><td>最大项最小</td><td>尽量平均</td><td>⌈S/n⌉</td></tr><tr><td>最小项最小</td><td>其余全取最大</td><td>同上反向</td></tr><tr><td>最小项最大</td><td>尽量平均</td><td>⌊S/n⌋</td></tr></table>
+<p>2. 「互不相同」版本</p>
+<table><tr><th>问</th><th>策略</th></tr><tr><td>最大项最大</td><td>其余取 1,2,3,…,n−1</td></tr><tr><td>最大项最小</td><td>连续或尽量平均的一串数</td></tr></table>
+<p>3. 第 k 大的最值</p>
+<p>求第 3 大最大：前两大尽量大（等于第 3 大）、其余尽量小。</p>
+<p>口诀：和定求大让其余小，和定求小让平均；不同就往连续凑，极端构造走两边。</p>
+<h2 class="sec">三、配套题目（共 18 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>5 个正整数之和为 30，最大的数最大是（　）。</p>
+<div class="opts"><p>A. 6</p><p>B. 30</p><p>C. 26</p><p>D. 25</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★</div>
+<p>5 个正整数之和为 30，最大的数最小是（　）。</p>
+<div class="opts"><p>A. 5</p><p>B. 7</p><p>C. 6</p><p>D. 25</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★★</div>
+<p>5 个互不相同的正整数之和为 30，最大的数最小是（　）。</p>
+<div class="opts"><p>A. 8</p><p>B. 20</p><p>C. 6</p><p>D. 7</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★★</div>
+<p>5 个互不相同的正整数之和为 30，最大的数最大是（　）。</p>
+<div class="opts"><p>A. 26</p><p>B. 20</p><p>C. 8</p><p>D. 30</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★</div>
+<p>8 个正整数之和为 100，最大的数最大是（　）。</p>
+<div class="opts"><p>A. 13</p><p>B. 100</p><p>C. 93</p><p>D. 12</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★</div>
+<p>8 个正整数之和为 100，最大的数最小是（　）。</p>
+<div class="opts"><p>A. 12</p><p>B. 14</p><p>C. 13</p><p>D. 25</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★</div>
+<p>5 个连续自然数之和为 35，其中最大的数是（　）。</p>
+<div class="opts"><p>A. 9</p><p>B. 7</p><p>C. 11</p><p>D. 8</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★</div>
+<p>5 个互不相同的自然数之和为 40，最小的数最大是（　）。</p>
+<div class="opts"><p>A. 5</p><p>B. 6</p><p>C. 8</p><p>D. 10</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★</div>
+<p>5 个互不相同的自然数之和为 40，最小的数最小是（　）。</p>
+<div class="opts"><p>A. 0</p><p>B. 1</p><p>C. 6</p><p>D. 10</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★</div>
+<p>10 个正整数之和为 100，最大的数最小是（　）。</p>
+<div class="opts"><p>A. 9</p><p>B. 10</p><p>C. 11</p><p>D. 100</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★</div>
+<p>7 个正整数之和为 50，最大的数最大是（　）。</p>
+<div class="opts"><p>A. 8</p><p>B. 50</p><p>C. 7</p><p>D. 44</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★</div>
+<p>5 个正整数之和为 50，按从大到小排列，第 3 大的数最大是（　）。</p>
+<div class="opts"><p>A. 10</p><p>B. 50</p><p>C. 17</p><p>D. 16</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★</div>
+<p>5 个正整数之和为 50，按从大到小排列，第 3 大的数最小是（　）。</p>
+<div class="opts"><p>A. 10</p><p>B. 16</p><p>C. 12</p><p>D. 8</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★</div>
+<p>9 个正整数之和为 100，最大的数最小是（　）。</p>
+<div class="opts"><p>A. 11</p><p>B. 13</p><p>C. 100</p><p>D. 12</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★</div>
+<p>4 个互不相同的正整数之和为 30，第 2 大的数最大是（　）。</p>
+<div class="opts"><p>A. 15</p><p>B. 14</p><p>C. 10</p><p>D. 13</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★</div>
+<p>6 个正整数之和为 50，最大的数最小是（　）。</p>
+<div class="opts"><p>A. 9</p><p>B. 8</p><p>C. 10</p><p>D. 41</p></div>
+</div>
+<div class="q">
+<div class="qh">第 17 题　★★★</div>
+<p>5 个互不相同的正整数之和为 30，其中位数（第 3 大）最大是（　）。</p>
+<div class="opts"><p>A. 10</p><p>B. 8</p><p>C. 6</p><p>D. 7</p></div>
+</div>
+<div class="q">
+<div class="qh">第 18 题　★★★</div>
+<p>5 个正整数之和为 30，最大数与最小数之差最大是（　）。</p>
+<div class="opts"><p>A. 26</p><p>B. 25</p><p>C. 29</p><p>D. 24</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.C　2.C　3.A　4.B　5.C　6.C　7.A　8.B　9.A　10.B　11.D　12.D　13.A　14.D　15.D　16.A　17.B　18.B</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：C</div>
+<p>其余 4 个全取 1，最大 = 30 − 4 = 26。</p>
+<p><b>技巧点：</b>其余取最小 1。</p>
+<p class="ans-line">答案：C（26）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★　正确答案：C</div>
+<p>30÷5 = 6，五个 6 即可，最大最小为 6。</p>
+<p><b>技巧点：</b>尽量平均。</p>
+<p class="ans-line">答案：C（6）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★★　正确答案：A</div>
+<p>取 4、5、6、7、8，和恰为 30，最大为 8。</p>
+<p><b>技巧点：</b>互不相同要连续取。</p>
+<p class="ans-line">答案：A（8）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★★　正确答案：B</div>
+<p>其余 4 个互不相同且最小取 1、2、3、4 共 10，最大 = 30 − 10 = 20。</p>
+<p><b>技巧点：</b>互不相同时其余取 1,2,3,4。</p>
+<p class="ans-line">答案：B（20）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★　正确答案：C</div>
+<p>其余 7 个全取 1，最大 = 100 − 7 = 93。</p>
+<p><b>技巧点：</b>其余全 1。</p>
+<p class="ans-line">答案：C（93）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★　正确答案：C</div>
+<p>100÷8 = 12 余 4，即 4 个 13、4 个 12，最大最小为 13。</p>
+<p><b>技巧点：</b>尽量平均后向上取整。</p>
+<p class="ans-line">答案：C（13）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★　正确答案：A</div>
+<p>中间数 = 35÷5 = 7，最大 = 7+2 = 9。</p>
+<p><b>技巧点：</b>连续数列中间数 = 平均数。</p>
+<p class="ans-line">答案：A（9）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★　正确答案：B</div>
+<p>尽量平均的连续数 6、7、8、9、10 和为 40，最小为 6。</p>
+<p><b>技巧点：</b>求最小最大也走平均。</p>
+<p class="ans-line">答案：B（6）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★　正确答案：A</div>
+<p>自然数含 0：取 0、1、2、3、34？0+1+2+3+x = 40，x = 34；最小为 0。</p>
+<p><b>技巧点：</b>自然数从 0 起，最小可取 0。</p>
+<p class="ans-line">答案：A（0）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★　正确答案：B</div>
+<p>100÷10 = 10，十个 10，最大最小为 10。</p>
+<p><b>技巧点：</b>平均分配。</p>
+<p class="ans-line">答案：B（10）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★　正确答案：D</div>
+<p>其余 6 个全取 1，最大 = 50 − 6 = 44。</p>
+<p><b>技巧点：</b>其余全 1。</p>
+<p class="ans-line">答案：D（44）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★　正确答案：D</div>
+<p>让前两大 = 第 3 大，后两小取 1：3x + 2 = 50，x = 16。</p>
+<p><b>技巧点：</b>前几名拉平、后几名压到最小。</p>
+<p class="ans-line">答案：D（16）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★　正确答案：A</div>
+<p>尽量平均：10、10、10、10、10，第 3 大为 10。</p>
+<p><b>技巧点：</b>求第 k 大最小 → 平均分配。</p>
+<p class="ans-line">答案：A（10）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★　正确答案：D</div>
+<p>100÷9 = 11 余 1，即 1 个 12、8 个 11，最大最小为 12。</p>
+<p><b>技巧点：</b>向上取整。</p>
+<p class="ans-line">答案：D（12）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★　正确答案：D</div>
+<p>最大 = 第 2 大 + 1，后两小取 2、1：(b+1) + b + 2 + 1 = 30，b = 13。</p>
+<p><b>技巧点：</b>第 2 大最大时最大数只比它大 1。</p>
+<p class="ans-line">答案：D（13）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★　正确答案：A</div>
+<p>50÷6 = 8 余 2，即 2 个 9、4 个 8，最大最小为 9。</p>
+<p><b>技巧点：</b>平均后取上限。</p>
+<p class="ans-line">答案：A（9）</p>
+</div>
+<div class="q">
+<div class="qh">第 17 题　★★★　正确答案：B</div>
+<p>取 1、2、8、9、10，和为 30，中位数 8。</p>
+<p><b>技巧点：</b>两大紧贴中位数、两小取 1、2。</p>
+<p class="ans-line">答案：B（8）</p>
+</div>
+<div class="q">
+<div class="qh">第 18 题　★★★　正确答案：B</div>
+<p>最小取 1、其余取 1、1、1、26，差 = 26 − 1 = 25。</p>
+<p><b>技巧点：</b>拉开两头、压扁中间。</p>
+<p class="ans-line">答案：B（25）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

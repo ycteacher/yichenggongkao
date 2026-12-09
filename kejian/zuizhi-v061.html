@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V061 · 多集合最值、排队与编号构造 · 最值构造与周期 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#334155; --c2:#94A3B8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🏗️ 数量关系 · 最值构造与周期 · 精讲</div>
+  <h1>V061 · 多集合最值、排队与编号构造</h1>
+  <div class="meta">所属主干：H 最值构造与周期　｜　小题型：M29 构造计数　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>编号、排队、多重条件的构造与计数，是和定最值的「场景化」考法。 数字特性 + 极端思维组合出题。</p>
+<p>识别信号：编号满足某条件的个数、排队次序、多集合人数最值、选数使和最大/最小。</p>
+<p>常用工具：整除/余数分类、容斥计数、排列对称性（甲在乙前 = 一半）。</p>
+<p>录课落点：编号计数用「分位置数」；排队最值用「把受限位置先放最不想要的」。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 编号计数</p>
+<table><tr><th>问</th><th>法</th></tr><tr><td>1～N 中 k 的倍数</td><td>⌊N/k⌋</td></tr><tr><td>含某数字</td><td>分位置数或补集</td></tr><tr><td>含 0 / 不含 0</td><td>逐位排（首位非 0）</td></tr></table>
+<p>2. 排队构造</p>
+<table><tr><th>问</th><th>法</th></tr><tr><td>甲在乙前</td><td>总排法 ÷ 2</td></tr><tr><td>甲不站两端</td><td>两端先排别人</td></tr><tr><td>相邻 / 不相邻</td><td>捆绑 / 插空（见 V038）</td></tr></table>
+<p>3. 多集合最值</p>
+<p>交集最大 = 最小集合；</p>
+<p>至少一项最少 = 最大集合；</p>
+<p>都不最多 = 总 − 最大集合。</p>
+<p>4. 选数最值</p>
+<p>和最大：挑最大的几个；</p>
+<p>和最小：挑最小的几个；</p>
+<p>编号和为定值：先配对。</p>
+<p>口诀：编号计数分位置，排队对称减一半；多集合最值走极端，选数大小两头挑。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>1～50 中，5 的倍数有（　）个。</p>
+<div class="opts"><p>A. 5个</p><p>B. 20个</p><p>C. 10个</p><p>D. 11个</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★</div>
+<p>1～100 中，是 3 的倍数或 5 的倍数的数有（　）个。</p>
+<div class="opts"><p>A. 53个</p><p>B. 47个</p><p>C. 40个</p><p>D. 46个</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★</div>
+<p>5 个人排成一排，甲、乙相邻的排法有（　）种。</p>
+<div class="opts"><p>A. 24种</p><p>B. 48种</p><p>C. 120种</p><p>D. 72种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>5 个人排成一排，甲不站在两端的排法有（　）种。</p>
+<div class="opts"><p>A. 72种</p><p>B. 96种</p><p>C. 24种</p><p>D. 120种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★</div>
+<p>1～100 中，含数字 1 的数有（　）个。</p>
+<div class="opts"><p>A. 19个</p><p>B. 20个</p><p>C. 21个</p><p>D. 11个</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★</div>
+<p>从 1～20 中任取 3 个不同的数，和最小是（　）。</p>
+<div class="opts"><p>A. 3</p><p>B. 9</p><p>C. 6</p><p>D. 10</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★</div>
+<p>从 1～20 中任取 3 个不同的数，和最大是（　）。</p>
+<div class="opts"><p>A. 54</p><p>B. 60</p><p>C. 57</p><p>D. 20</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★</div>
+<p>5 个连续偶数之和为 50，其中最大的数是（　）。</p>
+<div class="opts"><p>A. 12</p><p>B. 16</p><p>C. 10</p><p>D. 14</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>一个 5 项等差数列（公差为 2）之和为 40，最大的一项是（　）。</p>
+<div class="opts"><p>A. 12</p><p>B. 16</p><p>C. 8</p><p>D. 10</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★</div>
+<p>编号 1～50 中，是 3 的倍数或个位是 3 的编号共有（　）个。</p>
+<div class="opts"><p>A. 16个</p><p>B. 21个</p><p>C. 20个</p><p>D. 19个</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★</div>
+<p>6 个人排队，甲排在乙前面的排法有（　）种。</p>
+<div class="opts"><p>A. 360种</p><p>B. 720种</p><p>C. 120种</p><p>D. 240种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★</div>
+<p>A、B、C、D 四个集合各有 30 人（总 100 人），至少参加一项的人数最少是（　）人。</p>
+<div class="opts"><p>A. 120人</p><p>B. 30人</p><p>C. 0人</p><p>D. 25人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★</div>
+<p>1～99 中，既不能被 2 整除也不能被 3 整除的数有（　）个。</p>
+<div class="opts"><p>A. 49个</p><p>B. 66个</p><p>C. 47个</p><p>D. 33个</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★</div>
+<p>三位数中，各位数字均不含 0 的有（　）个。</p>
+<div class="opts"><p>A. 729个</p><p>B. 900个</p><p>C. 999个</p><p>D. 1000个</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★</div>
+<p>从编号 1～20 中选 2 人，使两人编号之和为 21 的选法有（　）种。</p>
+<div class="opts"><p>A. 20种</p><p>B. 9种</p><p>C. 10种</p><p>D. 19种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★</div>
+<p>1～100 中，能被 7 整除的数有（　）个。</p>
+<div class="opts"><p>A. 7个</p><p>B. 15个</p><p>C. 21个</p><p>D. 14个</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.C　2.B　3.B　4.A　5.B　6.C　7.C　8.D　9.A　10.D　11.A　12.B　13.D　14.A　15.C　16.D</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：C</div>
+<p>50÷5 = 10 个。</p>
+<p><b>技巧点：</b>整除计数直接除。</p>
+<p class="ans-line">答案：C（10个）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★　正确答案：B</div>
+<p>33 + 20 − 6 = 47（6 的倍数 6 个被重复算）。</p>
+<p><b>技巧点：</b>容斥计数。</p>
+<p class="ans-line">答案：B（47个）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★　正确答案：B</div>
+<p>捆绑：2×4! = 48。</p>
+<p><b>技巧点：</b>相邻用捆绑法。</p>
+<p class="ans-line">答案：B（48种）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：A</div>
+<p>甲站中间 3 个位置之一，其余全排：3×4! = 72。</p>
+<p><b>技巧点：</b>特殊元素优先。</p>
+<p class="ans-line">答案：A（72种）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★　正确答案：B</div>
+<p>1～9 含 1 个（1）；10～19 共 10 个全含；20～99 中 21、31、41、51、61、71、81、91 共 8 个；100 含 1 个：1+10+8+1 = 20。</p>
+<p><b>技巧点：</b>分段数数最稳妥。</p>
+<p class="ans-line">答案：B（20个）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★　正确答案：C</div>
+<p>取最小三个 1、2、3，和为 6。</p>
+<p><b>技巧点：</b>和最小挑最小的。</p>
+<p class="ans-line">答案：C（6）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★　正确答案：C</div>
+<p>取最大三个 20、19、18，和为 57。</p>
+<p><b>技巧点：</b>和最大挑最大的。</p>
+<p class="ans-line">答案：C（57）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★　正确答案：D</div>
+<p>中间偶数 = 50÷5 = 10，最大 = 10+4 = 14（6、8、10、12、14）。</p>
+<p><b>技巧点：</b>连续偶数中间项 = 平均。</p>
+<p class="ans-line">答案：D（14）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：A</div>
+<p>中间项 = 8，公差 2，最大 = 8+4 = 12（4、6、8、10、12）。</p>
+<p><b>技巧点：</b>等差数列中间项即平均。</p>
+<p class="ans-line">答案：A（12）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★　正确答案：D</div>
+<p>3 的倍数 16 个；个位 3 的 5 个（3、13、23、33、43），其中 3、33 已计入，去重后 16+3 = 19。</p>
+<p><b>技巧点：</b>容斥去重。</p>
+<p class="ans-line">答案：D（19个）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★　正确答案：A</div>
+<p>甲乙相对顺序对称，6!÷2 = 360。</p>
+<p><b>技巧点：</b>对称性直接除以 2。</p>
+<p class="ans-line">答案：A（360种）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★　正确答案：B</div>
+<p>四个集合完全重叠时并集 = 30。</p>
+<p><b>技巧点：</b>极端构造：全挤在一起。</p>
+<p class="ans-line">答案：B（30人）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★　正确答案：D</div>
+<p>99 − 49 − 33 + 16 = 33。</p>
+<p><b>技巧点：</b>容斥求补集。</p>
+<p class="ans-line">答案：D（33个）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★　正确答案：A</div>
+<p>每位 1～9 共 9 种：9³ = 729。</p>
+<p><b>技巧点：</b>分步乘法。</p>
+<p class="ans-line">答案：A（729个）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★　正确答案：C</div>
+<p>配对 (1,20)(2,19)…(10,11) 共 10 对。</p>
+<p><b>技巧点：</b>先配对再计数。</p>
+<p class="ans-line">答案：C（10种）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★　正确答案：D</div>
+<p>100 ÷ 7 = 14 余 2，共 14 个（7,14,…,98）。</p>
+<p><b>技巧点：</b>整除计数取整数商。</p>
+<p class="ans-line">答案：D（14个）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

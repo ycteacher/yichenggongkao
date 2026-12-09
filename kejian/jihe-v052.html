@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V052 · 几何计数、植树方阵与函数图像 · 几何问题 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#0F766E; --c2:#2DD4BF; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">📐 数量关系 · 几何问题 · 精讲</div>
+  <h1>V052 · 几何计数、植树方阵与函数图像</h1>
+  <div class="meta">所属主干：F 几何问题　｜　小题型：M24 计数与函数　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>线段计数、植树、方阵、一次函数图像——几何里的「杂题包」，全是固定公式。</p>
+<p>识别信号：数线段/角/交点、路上栽树、方阵人数、一次函数过点。</p>
+<p>必背公式：</p>
+<p>n 点线段数 = C(n,2)；n 射线角数 = C(n,2)；n 直线交点 = C(n,2)；</p>
+<p>植树：全长 ÷ 间隔 ±1；圆形 = 全长 ÷ 间隔；方阵最外层 = 4n−4。</p>
+<p>录课落点：植树「三端情形」对比表必须给；方阵公式推一遍（4(n−1)）。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 计数公式</p>
+<table><tr><th>对象</th><th>总数</th></tr><tr><td>n 个点的线段</td><td>C(n,2) = n(n−1)/2</td></tr><tr><td>一点引 n 条射线的角</td><td>C(n,2)</td></tr><tr><td>n 条直线（无平行无三线共点）交点</td><td>C(n,2)</td></tr></table>
+<p>2. 植树问题</p>
+<table><tr><th>情形</th><th>棵数</th></tr><tr><td>两端都栽</td><td>全长÷间隔 + 1</td></tr><tr><td>两端都不栽</td><td>全长÷间隔 − 1</td></tr><tr><td>只栽一端</td><td>全长÷间隔</td></tr><tr><td>封闭图形</td><td>全长÷间隔</td></tr></table>
+<p>3. 方阵</p>
+<table><tr><th>结论</th><th>公式</th></tr><tr><td>实心方阵总人数</td><td>n²</td></tr><tr><td>最外层人数</td><td>4n − 4</td></tr><tr><td>空心方阵</td><td>外层 n² − 内层 m²</td></tr></table>
+<p>4. 一次函数</p>
+<p>y = kx + b：b 是与 y 轴交点 (0,b)；与 x 轴交点 (−b/k, 0)。过点则代入求 k。</p>
+<p>口诀：点点成段用组合，植树三端差一个；方阵外层减四，函数交点代零算。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>一条线段上有 5 个点（含端点），以这些点为端点的线段共有（　）条。</p>
+<div class="opts"><p>A. 5条</p><p>B. 15条</p><p>C. 10条</p><p>D. 20条</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★</div>
+<p>一条线段上有 10 个点，以这些点为端点的线段共有（　）条。</p>
+<div class="opts"><p>A. 45条</p><p>B. 10条</p><p>C. 90条</p><p>D. 55条</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★</div>
+<p>一条 100 米长的道路一边，每隔 5 米栽一棵树，两端都栽，共栽（　）棵。</p>
+<div class="opts"><p>A. 21棵</p><p>B. 20棵</p><p>C. 22棵</p><p>D. 25棵</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★</div>
+<p>一条 100 米长的道路一边，每隔 5 米栽一棵树，两端都不栽，共栽（　）棵。</p>
+<div class="opts"><p>A. 20棵</p><p>B. 19棵</p><p>C. 18棵</p><p>D. 21棵</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★</div>
+<p>一条 100 米长的道路一边，每隔 5 米栽一棵树，只栽一端，共栽（　）棵。</p>
+<div class="opts"><p>A. 21棵</p><p>B. 20棵</p><p>C. 19棵</p><p>D. 25棵</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★</div>
+<p>圆形花坛周长 60 米，每隔 3 米栽一棵花，共栽（　）棵。</p>
+<div class="opts"><p>A. 21棵</p><p>B. 19棵</p><p>C. 18棵</p><p>D. 20棵</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★</div>
+<p>5×5 的实心方阵共有（　）人。</p>
+<div class="opts"><p>A. 20人</p><p>B. 25人</p><p>C. 30人</p><p>D. 16人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★</div>
+<p>每边 5 人的实心方阵，最外层共有（　）人。</p>
+<div class="opts"><p>A. 20人</p><p>B. 15人</p><p>C. 16人</p><p>D. 25人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★</div>
+<p>一个实心方阵共有 36 人，每边有（　）人。</p>
+<div class="opts"><p>A. 12人</p><p>B. 8人</p><p>C. 6人</p><p>D. 18人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★</div>
+<p>外层每边 6 人、内层每边 4 人的空心方阵，共有（　）人。</p>
+<div class="opts"><p>A. 16人</p><p>B. 24人</p><p>C. 20人</p><p>D. 12人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★</div>
+<p>一次函数 y = 2x + 1 的图像与 y 轴的交点是（　）。</p>
+<div class="opts"><p>A. (1,0)</p><p>B. (0,1)</p><p>C. (0,2)</p><p>D. (0.5,0)</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★</div>
+<p>一次函数 y = −x + 4 的图像与 x 轴的交点是（　）。</p>
+<div class="opts"><p>A. (0,4)</p><p>B. (0,0)</p><p>C. (−4,0)</p><p>D. (4,0)</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★</div>
+<p>从一点引出 5 条射线，组成的角（小于 180°）共有（　）个。</p>
+<div class="opts"><p>A. 5个</p><p>B. 20个</p><p>C. 4个</p><p>D. 10个</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★</div>
+<p>平面上 6 条直线，其中任意两条都相交且无三线共点，共有（　）个交点。</p>
+<div class="opts"><p>A. 12个</p><p>B. 30个</p><p>C. 6个</p><p>D. 15个</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★</div>
+<p>一次函数 y = kx + 2 的图像过点 (1,4)，则 k 等于（　）。</p>
+<div class="opts"><p>A. 2</p><p>B. 3</p><p>C. 1</p><p>D. 4</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★</div>
+<p>某实心方阵最外层有 20 人，这个方阵共有（　）人。</p>
+<div class="opts"><p>A. 36人</p><p>B. 25人</p><p>C. 30人</p><p>D. 16人</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.C　2.A　3.A　4.B　5.B　6.D　7.B　8.C　9.C　10.C　11.B　12.D　13.D　14.D　15.A　16.A</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：C</div>
+<p>C(5,2) = 10。</p>
+<p><b>技巧点：</b>n 个点的线段数 = n(n−1)/2。</p>
+<p class="ans-line">答案：C（10条）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★　正确答案：A</div>
+<p>C(10,2) = 45。</p>
+<p><b>技巧点：</b>直接代组合数。</p>
+<p class="ans-line">答案：A（45条）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★　正确答案：A</div>
+<p>100÷5 + 1 = 21 棵。</p>
+<p><b>技巧点：</b>两端都栽加 1。</p>
+<p class="ans-line">答案：A（21棵）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★　正确答案：B</div>
+<p>100÷5 − 1 = 19 棵。</p>
+<p><b>技巧点：</b>两端都不栽减 1。</p>
+<p class="ans-line">答案：B（19棵）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★　正确答案：B</div>
+<p>100÷5 = 20 棵。</p>
+<p><b>技巧点：</b>只栽一端不加不减。</p>
+<p class="ans-line">答案：B（20棵）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★　正确答案：D</div>
+<p>封闭图形：60÷3 = 20 棵。</p>
+<p><b>技巧点：</b>圆形首尾相连不加不减。</p>
+<p class="ans-line">答案：D（20棵）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★　正确答案：B</div>
+<p>n² = 5² = 25 人。</p>
+<p><b>技巧点：</b>实心方阵人数 = 边长²。</p>
+<p class="ans-line">答案：B（25人）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★　正确答案：C</div>
+<p>4×5 − 4 = 16 人。</p>
+<p><b>技巧点：</b>最外层 = 4n − 4 = 4(n−1)。</p>
+<p class="ans-line">答案：C（16人）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★　正确答案：C</div>
+<p>√36 = 6。</p>
+<p><b>技巧点：</b>人数开方得边长。</p>
+<p class="ans-line">答案：C（6人）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★　正确答案：C</div>
+<p>6² − 4² = 36 − 16 = 20 人。</p>
+<p><b>技巧点：</b>空心 = 外实心 − 内实心。</p>
+<p class="ans-line">答案：C（20人）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★　正确答案：B</div>
+<p>令 x = 0 得 y = 1，交点 (0,1)。</p>
+<p><b>技巧点：</b>与 y 轴交点令 x = 0。</p>
+<p class="ans-line">答案：B（(0,1)）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★　正确答案：D</div>
+<p>令 y = 0 得 x = 4，交点 (4,0)。</p>
+<p><b>技巧点：</b>与 x 轴交点令 y = 0。</p>
+<p class="ans-line">答案：D（(4,0)）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★　正确答案：D</div>
+<p>C(5,2) = 10。</p>
+<p><b>技巧点：</b>角的计数同线段组合。</p>
+<p class="ans-line">答案：D（10个）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★　正确答案：D</div>
+<p>C(6,2) = 15。</p>
+<p><b>技巧点：</b>每两条直线一个交点。</p>
+<p class="ans-line">答案：D（15个）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★　正确答案：A</div>
+<p>代入 4 = k×1 + 2，得 k = 2。</p>
+<p><b>技巧点：</b>过点则代入解方程。</p>
+<p class="ans-line">答案：A（2）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★　正确答案：A</div>
+<p>4n − 4 = 20，n = 6；总人数 6² = 36。</p><p>G 容斥与集合（5 集）</p>
+<p><b>技巧点：</b>由外层反求边长再平方。</p>
+<p class="ans-line">答案：A（36人）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

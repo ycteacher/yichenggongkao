@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V024 · 价格变动与销量变化（二次函数求最值） · 经济利润问题 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#047857; --c2:#34D399; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">💰 数量关系 · 经济利润问题 · 精讲</div>
+  <h1>V024 · 价格变动与销量变化（二次函数求最值）</h1>
+  <div class="meta">所属主干：C 经济利润问题　｜　小题型：M10 折扣与定价　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>这一集是利润题的压轴：降价能多卖，但每件赚得少，求总利润最大。 总利润 = 单件利润 × 销量，而两者都随降价变化，构成一个二次函数。</p>
+<p>识别信号：「每降价 1 元，销量增加 k 件」「求最大利润」「定价多少时利润最大」。</p>
+<p>建模：设降价 x 元，单件利润 = 原单件利润 − x，销量 = 原销量 + kx，总利润 W = (p−x)(q+kx)。</p>
+<p>求最值：展开后用顶点公式 x = (k·原单件利润 − q) ÷ (2k)，或配方。</p>
+<p>边界注意：x 不能为负（不能涨价假设）且不能超过原单件利润；若顶点在负区间，最大值在 x=0。</p>
+<p>录课落点：先建函数，再讲顶点公式，最后讲「顶点为负取端点」的陷阱。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 建模三步</p>
+<p>设原售价 p、成本 c、原销量 q，每降价 1 元销量增加 k 件，降价 x 元：</p>
+<p>单件利润 = (p − c) − x</p>
+<p>销量 = q + kx</p>
+<p>总利润 W(x) = [(p − c) − x] · (q + kx)</p>
+<p>2. 求最值</p>
+<p>展开：W = −k x² + [k(p−c) − q] x + (p−c)q。</p>
+<p>对称轴：</p>
+<p>x = [k(p−c) − q] ÷ (2k)</p>
+<p>若 x &gt; 0，最大利润在 x 处；若 x ≤ 0，说明降价不划算，最大值在 x = 0（按原价卖）。</p>
+<p>3. 答案的两种问法</p>
+<p>问「定价多少」：定价 = p − x；</p>
+<p>问「最大利润」：把 x 代回 W(x)。</p>
+<p>4. 三个坑</p>
+<table><tr><th>坑</th><th>正解</th></tr><tr><td>用「售价 × 销量」当利润</td><td>要用「单件利润 × 销量」</td></tr><tr><td>降价 x 元但销量写成 q + x</td><td>增量系数是 k</td></tr><tr><td>顶点为负仍取顶点</td><td>取 x = 0 的端点值</td></tr></table>
+<p>口诀：单件利润乘销量，降价增销建二次；顶点公式定降幅，顶点为负按原价。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★★★</div>
+<p>某商品成本 40 元，原售价 60 元，原销量 100 件。若每降价 1 元，销量增加 10 件。降价多少元时总利润最大？</p>
+<div class="opts"><p>A. 6元</p><p>B. 4元</p><p>C. 5元</p><p>D. 7.5元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★★</div>
+<p>某商品成本 40 元，原售价 60 元，原销量 100 件。若每降价 1 元，销量增加 10 件。总利润最大是多少元？</p>
+<div class="opts"><p>A. 2250元</p><p>B. 2700元</p><p>C. 1800元</p><p>D. 3375元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★★</div>
+<p>某商品成本 50 元，原售价 80 元，原销量 200 件。若每降价 1 元，销量增加 20 件。降价多少元时总利润最大？</p>
+<div class="opts"><p>A. 12元</p><p>B. 8元</p><p>C. 10元</p><p>D. 15元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★★</div>
+<p>某商品成本 50 元，原售价 80 元，原销量 200 件。若每降价 1 元，销量增加 20 件。最大总利润是多少元？</p>
+<div class="opts"><p>A. 8000元</p><p>B. 9600元</p><p>C. 6400元</p><p>D. 12000元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★</div>
+<p>某商品成本 100 元，原售价 150 元，原销量 50 件。若每降价 1 元，销量增加 5 件。降价多少元时总利润最大？</p>
+<div class="opts"><p>A. 20元</p><p>B. 24元</p><p>C. 16元</p><p>D. 30元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★★</div>
+<p>某商品成本 100 元，原售价 150 元，原销量 50 件。若每降价 1 元，销量增加 5 件。最大总利润是多少元？</p>
+<div class="opts"><p>A. 5400元</p><p>B. 3600元</p><p>C. 6750元</p><p>D. 4500元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★</div>
+<p>某商品成本 20 元，原售价 40 元，原销量 60 件。若每降价 1 元，销量增加 5 件。降价多少元时总利润最大？</p>
+<div class="opts"><p>A. 4.8元</p><p>B. 4元</p><p>C. 3.2元</p><p>D. 6元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★</div>
+<p>某商品成本 20 元，原售价 40 元，原销量 60 件。若每降价 1 元，销量增加 5 件。最大总利润是多少元？</p>
+<div class="opts"><p>A. 1536元</p><p>B. 1280元</p><p>C. 1024元</p><p>D. 1920元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★</div>
+<p>某商品成本 60 元，原售价 100 元，原销量 80 件。若每降价 1 元，销量增加 4 件。降价多少元时总利润最大？</p>
+<div class="opts"><p>A. 12元</p><p>B. 8元</p><p>C. 10元</p><p>D. 15元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★</div>
+<p>某商品成本 60 元，原售价 100 元，原销量 80 件。若每降价 1 元，销量增加 4 件。最大总利润是多少元？</p>
+<div class="opts"><p>A. 4320元</p><p>B. 2880元</p><p>C. 5400元</p><p>D. 3600元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★</div>
+<p>某商品成本 80 元，原售价 120 元，原销量 100 件。若每降价 1 元，销量增加 10 件。降价多少元时总利润最大？</p>
+<div class="opts"><p>A. 18元</p><p>B. 12元</p><p>C. 22.5元</p><p>D. 15元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★</div>
+<p>某商品成本 80 元，原售价 120 元，原销量 100 件。若每降价 1 元，销量增加 10 件。最大总利润是多少元？</p>
+<div class="opts"><p>A. 7500元</p><p>B. 5000元</p><p>C. 9375元</p><p>D. 6250元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★</div>
+<p>某商品成本 40 元，原售价 70 元，原销量 60 件。若每降价 1 元，销量增加 6 件。降价多少元时总利润最大？</p>
+<div class="opts"><p>A. 12元</p><p>B. 8元</p><p>C. 10元</p><p>D. 15元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★</div>
+<p>某商品成本 40 元，原售价 70 元，原销量 60 件。若每降价 1 元，销量增加 6 件。最大总利润是多少元？</p>
+<div class="opts"><p>A. 2880元</p><p>B. 2400元</p><p>C. 1920元</p><p>D. 3600元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★</div>
+<p>某商品成本 100 元，原售价 160 元，原销量 40 件。若每降价 1 元，销量增加 4 件。降价多少元时总利润最大？</p>
+<div class="opts"><p>A. 30元</p><p>B. 25元</p><p>C. 20元</p><p>D. 37.5元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>某商品成本 100 元，原售价 160 元，原销量 40 件。若每降价 1 元，销量增加 4 件。最大总利润是多少元？</p>
+<div class="opts"><p>A. 4900元</p><p>B. 5880元</p><p>C. 3920元</p><p>D. 7350元</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.C　2.A　3.C　4.A　5.A　6.D　7.B　8.B　9.C　10.D　11.D　12.D　13.C　14.B　15.B　16.A</div>
+<div class="q">
+<div class="qh">第 1 题　★★★　正确答案：C</div>
+<p>单件利润 20 元。设降价 x 元，W = (20−x)(100+10x)，对称轴 x = (10×20−100)/(2×10) = 5 元。</p>
+<p><b>技巧点：</b>顶点公式 x = (k·单件利润 − 销量)/(2k)。</p>
+<p class="ans-line">答案：C（5元）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★★　正确答案：A</div>
+<p>x = 5 时，单件利润 15 元，销量 150 件，总利润 = 15 × 150 = 2250 元。</p>
+<p><b>技巧点：</b>先求最优降价，再代回总利润。</p>
+<p class="ans-line">答案：A（2250元）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★★　正确答案：C</div>
+<p>单件利润 30 元，x = (20×30−200)/(2×20) = 400/40 = 10 元。</p>
+<p><b>技巧点：</b>套顶点公式。</p>
+<p class="ans-line">答案：C（10元）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★★　正确答案：A</div>
+<p>x = 10 时，单件利润 20 元，销量 400 件，总利润 8000 元。</p>
+<p><b>技巧点：</b>代回 W = 单件利润 × 销量。</p>
+<p class="ans-line">答案：A（8000元）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★　正确答案：A</div>
+<p>单件利润 50 元，x = (5×50−50)/(2×5) = 200/10 = 20 元。</p>
+<p><b>技巧点：</b>先算原单件利润，再套公式。</p>
+<p class="ans-line">答案：A（20元）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★★　正确答案：D</div>
+<p>x = 20 时，单件利润 30 元，销量 150 件，总利润 4500 元。</p>
+<p><b>技巧点：</b>最优降价后代回。</p>
+<p class="ans-line">答案：D（4500元）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★　正确答案：B</div>
+<p>单件利润 20 元，x = (5×20−60)/(2×5) = 40/10 = 4 元。</p>
+<p><b>技巧点：</b>顶点公式。</p>
+<p class="ans-line">答案：B（4元）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★　正确答案：B</div>
+<p>x = 4 时，单件利润 16 元，销量 80 件，总利润 1280 元。</p>
+<p><b>技巧点：</b>代回计算。</p>
+<p class="ans-line">答案：B（1280元）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★　正确答案：C</div>
+<p>单件利润 40 元，x = (4×40−80)/(2×4) = 80/8 = 10 元。</p>
+<p><b>技巧点：</b>顶点公式。</p>
+<p class="ans-line">答案：C（10元）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★　正确答案：D</div>
+<p>x = 10 时，单件利润 30 元，销量 120 件，总利润 3600 元。</p>
+<p><b>技巧点：</b>代回。</p>
+<p class="ans-line">答案：D（3600元）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★　正确答案：D</div>
+<p>单件利润 40 元，x = (10×40−100)/(2×10) = 300/20 = 15 元。</p>
+<p><b>技巧点：</b>套公式。</p>
+<p class="ans-line">答案：D（15元）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★　正确答案：D</div>
+<p>x = 15 时，单件利润 25 元，销量 250 件，总利润 6250 元。</p>
+<p><b>技巧点：</b>代回。</p>
+<p class="ans-line">答案：D（6250元）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★　正确答案：C</div>
+<p>单件利润 30 元，x = (6×30−60)/(2×6) = 120/12 = 10 元。</p>
+<p><b>技巧点：</b>顶点公式。</p>
+<p class="ans-line">答案：C（10元）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★　正确答案：B</div>
+<p>x = 10 时，单件利润 20 元，销量 120 件，总利润 2400 元。</p>
+<p><b>技巧点：</b>代回。</p>
+<p class="ans-line">答案：B（2400元）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★　正确答案：B</div>
+<p>单件利润 60 元，x = (4×60−40)/(2×4) = 200/8 = 25 元。</p>
+<p><b>技巧点：</b>套公式。</p>
+<p class="ans-line">答案：B（25元）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：A</div>
+<p>x = 25 时，单件利润 35 元，销量 140 件，总利润 4900 元。</p>
+<p><b>技巧点：</b>代回。</p>
+<p class="ans-line">答案：A（4900元）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

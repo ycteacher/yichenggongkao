@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V018 · 自动扶梯、顺风逆风与相对运动 · 行程问题 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#1D4ED8; --c2:#60A5FA; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🚗 数量关系 · 行程问题 · 精讲</div>
+  <h1>V018 · 自动扶梯、顺风逆风与相对运动</h1>
+  <div class="meta">所属主干：B 行程问题　｜　小题型：M07 流水行船　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>这一集是「流水行船」的孪生兄弟。 自动扶梯的梯速、风对飞机的作用，结构与水速完全一样，只是换了个场景。</p>
+<p>识别信号：自动扶梯上行走、飞机顺风逆风飞行、传送带。</p>
+<p>核心关系：同向 = 人速 + 梯速（或机速 + 风速）；反向 = 人速 − 梯速。</p>
+<p>扶梯特有问法：「站着不动用几秒」「扶梯不动时走上去用几秒」，用「速度倒数相减」。</p>
+<p>录课落点：先做「水流 → 扶梯 → 风」的类比迁移，再专门讲扶梯的「级数守恒」。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 和水流一模一样的结构</p>
+<table><tr><th>场景</th><th>合速度</th></tr><tr><td>人在向上运动的扶梯上往上走</td><td>人速 + 梯速</td></tr><tr><td>人在向下运动的扶梯上往上走</td><td>人速 − 梯速</td></tr><tr><td>飞机顺风飞</td><td>机速 + 风速</td></tr><tr><td>飞机逆风飞</td><td>机速 − 风速</td></tr></table>
+<p>2. 扶梯的「级数守恒」</p>
+<p>扶梯静止时可见级数 N 固定。设人速 v、梯速 u：</p>
+<p>人顺着扶梯走上去用时 t，则 (v + u)·t = N；</p>
+<p>人站着不动被扶梯送上去用时 t₀，则 u·t₀ = N；</p>
+<p>扶梯不动时人走上去用时 t₁，则 v·t₁ = N。</p>
+<p>于是 1/t = 1/t₁ + 1/t₀，可用来互推。</p>
+<p>3. 顺风逆风</p>
+<p>顺风速度 = 机速 + 风速；逆风速度 = 机速 − 风速；</p>
+<p>机速 = (顺 + 逆)/2；风速 = (顺 − 逆)/2；</p>
+<p>同距离往返，平均速度仍是调和平均。</p>
+<p>4. 两个坑</p>
+<table><tr><th>坑</th><th>正解</th></tr><tr><td>扶梯题把「人走的级数」当成总级数</td><td>总级数 = (人速 + 梯速) × 时间</td></tr><tr><td>顺风逆风直接算术平均</td><td>求平均速度要除以总时间</td></tr></table>
+<p>口诀：扶梯风力和水流，同向相加反向减；级数守恒看总长，时间倒数来互推。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>某自动扶梯以 1 级/秒的速度向上运行，一个人以 2 级/秒的速度沿扶梯向上走。人相对地面的上行速度是多少级/秒？</p>
+<div class="opts"><p>A. 3级/秒</p><p>B. 3.6级/秒</p><p>C. 2.4级/秒</p><p>D. 4.5级/秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★</div>
+<p>一架飞机在无风时的速度为 300 千米/小时，风速为 30 千米/小时。飞机顺风飞行的速度是多少千米/小时？</p>
+<div class="opts"><p>A. 330千米/小时</p><p>B. 396千米/小时</p><p>C. 264千米/小时</p><p>D. 495千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★</div>
+<p>一架飞机在无风时的速度为 300 千米/小时，风速为 30 千米/小时。飞机逆风飞行的速度是多少千米/小时？</p>
+<div class="opts"><p>A. 324千米/小时</p><p>B. 216千米/小时</p><p>C. 270千米/小时</p><p>D. 405千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>一架飞机顺风飞行 3 小时、逆风飞行 4 小时，飞过同一段距离。若飞机在无风时的速度为 210 千米/小时，风速为 30 千米/小时，这段距离是多少千米？</p>
+<div class="opts"><p>A. 864千米</p><p>B. 576千米</p><p>C. 1080千米</p><p>D. 720千米</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★</div>
+<p>某人站在匀速上行的自动扶梯上，从底部到顶部需要 30 秒；若扶梯不动，他走上去需要 60 秒。他沿运动方向走上去需要多少秒？</p>
+<div class="opts"><p>A. 24秒</p><p>B. 16秒</p><p>C. 20秒</p><p>D. 30秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★</div>
+<p>一架飞机顺风飞行速度为 600 千米/小时，逆风飞行速度为 540 千米/小时。飞机在无风时的速度是多少千米/小时？</p>
+<div class="opts"><p>A. 684千米/小时</p><p>B. 570千米/小时</p><p>C. 456千米/小时</p><p>D. 855千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★</div>
+<p>某人在匀速上行的自动扶梯上向上走，用 20 秒到达顶部；若站着不动，用 30 秒到达顶部。扶梯不动时，他走上去需要多少秒？</p>
+<div class="opts"><p>A. 72秒</p><p>B. 48秒</p><p>C. 60秒</p><p>D. 90秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★</div>
+<p>一架飞机顺风飞行 1200 千米用了 4 小时，风速为 50 千米/小时。飞机在无风时的速度是多少千米/小时？</p>
+<div class="opts"><p>A. 250千米/小时</p><p>B. 300千米/小时</p><p>C. 200千米/小时</p><p>D. 375千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>一架飞机逆风飞行 900 千米用了 3 小时，风速为 30 千米/小时。飞机在无风时的速度是多少千米/小时？</p>
+<div class="opts"><p>A. 330千米/小时</p><p>B. 396千米/小时</p><p>C. 264千米/小时</p><p>D. 495千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★</div>
+<p>一架飞机顺风飞行 2000 千米用 4 小时，风速为 50 千米/小时。若逆风飞行同样的距离，需要多少小时？</p>
+<div class="opts"><p>A. 6小时</p><p>B. 5小时</p><p>C. 4小时</p><p>D. 7.5小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★</div>
+<p>一架飞机顺风飞行与逆风飞行的速度之比为 5∶3，风速为 30 千米/小时，则无风时飞机速度与风速之比为（　）。</p>
+<div class="opts"><p>A. 5∶3</p><p>B. 3∶2</p><p>C. 9∶1</p><p>D. 4∶1</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★</div>
+<p>某自动扶梯静止时有 60 级，人以 1.5 级/秒的速度沿上行扶梯向上走，扶梯速度为 0.5 级/秒。人到达顶部需要多少秒？</p>
+<div class="opts"><p>A. 36秒</p><p>B. 24秒</p><p>C. 45秒</p><p>D. 30秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★</div>
+<p>一架飞机顺风飞行 2000 千米用 4 小时，逆风飞行 2000 千米用 5 小时，则风速是多少千米/小时？</p>
+<div class="opts"><p>A. 60千米/小时</p><p>B. 40千米/小时</p><p>C. 75千米/小时</p><p>D. 50千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★</div>
+<p>一架飞机在无风时的速度为 270 千米/小时，风速为 30 千米/小时。它顺风飞行 1200 千米需要多少小时？</p>
+<div class="opts"><p>A. 4.8小时</p><p>B. 3.2小时</p><p>C. 4小时</p><p>D. 6小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★</div>
+<p>一架飞机顺风速度与逆风速度之比为 5∶4，风速为 30 千米/小时。飞机在无风时的速度是多少千米/小时？</p>
+<div class="opts"><p>A. 324千米/小时</p><p>B. 270千米/小时</p><p>C. 216千米/小时</p><p>D. 405千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★</div>
+<p>某自动扶梯静止时有 90 级，人以 2 级/秒的速度沿上行扶梯向上走，扶梯速度为 1 级/秒。人到达顶部需要多少秒？</p>
+<div class="opts"><p>A. 36秒</p><p>B. 30秒</p><p>C. 24秒</p><p>D. 45秒</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.A　2.A　3.C　4.D　5.C　6.B　7.C　8.A　9.A　10.B　11.D　12.D　13.D　14.C　15.B　16.B</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：A</div>
+<p>同向叠加：2 + 1 = 3 级/秒。</p>
+<p><b>技巧点：</b>人向上、梯向上，速度相加。</p>
+<p class="ans-line">答案：A（3级/秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★　正确答案：A</div>
+<p>顺风速度 = 300 + 30 = 330 千米/小时。</p>
+<p><b>技巧点：</b>顺风相加。</p>
+<p class="ans-line">答案：A（330千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★　正确答案：C</div>
+<p>逆风速度 = 300 − 30 = 270 千米/小时。</p>
+<p><b>技巧点：</b>逆风相减。</p>
+<p class="ans-line">答案：C（270千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：D</div>
+<p>顺风 240 千米/小时，3 小时飞 720 千米；逆风 180 千米/小时，4 小时也飞 720 千米。</p>
+<p><b>技巧点：</b>用顺风那一段算距离即可，另一段用来验证。</p>
+<p class="ans-line">答案：D（720千米）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★　正确答案：C</div>
+<p>设总级数 N，则梯速 = N/30，人速 = N/60；合速度 = N/20，故需 20 秒。</p>
+<p><b>技巧点：</b>合速度的倒数是两个分速度倒数之和的倒数。</p>
+<p class="ans-line">答案：C（20秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★　正确答案：B</div>
+<p>机速 = (600 + 540) ÷ 2 = 570 千米/小时。</p>
+<p><b>技巧点：</b>顺逆速度和的一半是无风速度。</p>
+<p class="ans-line">答案：B（570千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★　正确答案：C</div>
+<p>设总级数 N，人速 + 梯速 = N/20，梯速 = N/30，故人速 = N/20 − N/30 = N/60，需 60 秒。</p>
+<p><b>技巧点：</b>1/20 − 1/30 = 1/60。</p>
+<p class="ans-line">答案：C（60秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★　正确答案：A</div>
+<p>顺风速度 = 1200 ÷ 4 = 300；机速 = 300 − 50 = 250 千米/小时。</p>
+<p><b>技巧点：</b>先求顺风速度，再减风速。</p>
+<p class="ans-line">答案：A（250千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：A</div>
+<p>逆风速度 = 900 ÷ 3 = 300；机速 = 300 + 30 = 330 千米/小时。</p>
+<p><b>技巧点：</b>逆风加速回风速。</p>
+<p class="ans-line">答案：A（330千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★　正确答案：B</div>
+<p>顺风 500，机速 450，逆风 400；时间 = 2000 ÷ 400 = 5 小时。</p>
+<p><b>技巧点：</b>先求机速，再求逆风速度。</p>
+<p class="ans-line">答案：B（5小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★　正确答案：D</div>
+<p>设机速 v，(v+30)/(v−30) = 5/3，得 3v + 90 = 5v − 150，2v = 240，v = 120；v∶30 = 120∶30 = 4∶1。</p>
+<p><b>技巧点：</b>先解出机速，再与风速作比。</p>
+<p class="ans-line">答案：D（4∶1）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★　正确答案：D</div>
+<p>合速度 = 2 级/秒；时间 = 60 ÷ 2 = 30 秒。</p>
+<p><b>技巧点：</b>总级数 ÷ 合速度。</p>
+<p class="ans-line">答案：D（30秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★　正确答案：D</div>
+<p>顺风速度 = 2000 ÷ 4 = 500，逆风速度 = 2000 ÷ 5 = 400；风速 = (500 − 400) ÷ 2 = 50 千米/小时。</p>
+<p><b>技巧点：</b>顺逆速度差的一半是风速。</p>
+<p class="ans-line">答案：D（50千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★　正确答案：C</div>
+<p>顺风速度 = 300 千米/小时；时间 = 1200 ÷ 300 = 4 小时。</p>
+<p><b>技巧点：</b>顺风先加。</p>
+<p class="ans-line">答案：C（4小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★　正确答案：B</div>
+<p>(v+30)/(v−30) = 5/4，得 4v + 120 = 5v − 150，v = 270 千米/小时。</p>
+<p><b>技巧点：</b>比例式交叉相乘。</p>
+<p class="ans-line">答案：B（270千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★　正确答案：B</div>
+<p>合速度 3 级/秒；时间 = 90 ÷ 3 = 30 秒。</p>
+<p><b>技巧点：</b>级数 ÷ (人速 + 梯速)。</p>
+<p class="ans-line">答案：B（30秒）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

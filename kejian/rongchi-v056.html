@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V056 · 三集合非标准型（只满足两项等） · 容斥与集合 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#B91C1C; --c2:#F87171; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🔵 数量关系 · 容斥与集合 · 精讲</div>
+  <h1>V056 · 三集合非标准型（只满足两项等）</h1>
+  <div class="meta">所属主干：G 容斥与集合　｜　小题型：M26 三集合非标准　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>当题目不给两两交，只给「只两项」「恰好一项」时，用 ΣA 分解法。 这是三集合的进阶考法。</p>
+<p>识别信号：「恰好参加两项」「只满足两个条件」「恰好一项」，没有两两交数据。</p>
+<p>核心关系：</p>
+<p>ΣA = 恰好一项 + 2×恰好两项 + 3×三项；</p>
+<p>至少一项 = 恰好一项 + 恰好两项 + 三项。</p>
+<p>录课落点：这两个等式推一遍（每个只两项的人被两个 A 计入），再做题。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 两个核心等式</p>
+<p>设 x = 恰好一项人数，y = 恰好两项人数，z = 三项人数：</p>
+<table><tr><th>等式</th><th>含义</th></tr><tr><td>A+B+C = x + 2y + 3z</td><td>每人被计入的次数</td></tr><tr><td>至少一项 = x + y + z</td><td>人数不重复计</td></tr><tr><td>都不 = 总 − (x + y + z)</td><td>尾差</td></tr></table>
+<p>2. 与两两交的换算</p>
+<p>恰好两项 = AB + BC + AC − 3×ABC；</p>
+<p>至少两项 = AB + BC + AC − 2×ABC。</p>
+<p>3. 解题套路</p>
+<p>题目给 ΣA 与 y、z 时：</p>
+<ol class="steps"><li>由第一个等式求 x；</li><li>由第二个等式求至少一项；</li><li>尾差得都不。</li></ol>
+<p>口诀：恰好两项算两遍，恰好一项算一遍；ΣA 分解记心间，两个等式连着干。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★★</div>
+<p>60 人参加三项活动，恰好一项的 30 人、恰好两项的 15 人、三项都参加的 5 人，一项都没参加的有（　）人。</p>
+<div class="opts"><p>A. 20人</p><p>B. 10人</p><p>C. 0人</p><p>D. 5人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★</div>
+<p>AB 12 人、BC 9 人、AC 8 人，三样都参加 3 人，恰好参加两项的有（　）人。</p>
+<div class="opts"><p>A. 29人</p><p>B. 11人</p><p>C. 20人</p><p>D. 5人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★★</div>
+<p>100 人中，A 40 人、B 35 人、C 30 人，AB 15 人、BC 12 人、AC 10 人，ABC 5 人，恰好参加一项的有（　）人。</p>
+<div class="opts"><p>A. 54人</p><p>B. 46人</p><p>C. 36人</p><p>D. 51人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>100 人中，恰好一项的 50 人、恰好两项的 30 人、三项都参加的 10 人，一项都没参加的有（　）人。</p>
+<div class="opts"><p>A. 20人</p><p>B. 10人</p><p>C. 0人</p><p>D. 5人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★</div>
+<p>50 人中，至少参加一项的 45 人，其中恰好一项 25 人、恰好两项 15 人，三项都参加的有（　）人。</p>
+<div class="opts"><p>A. 10人</p><p>B. 0人</p><p>C. 45人</p><p>D. 5人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★</div>
+<p>AB 10 人、BC 8 人、AC 6 人，三样都参加 2 人，恰好参加两项的有（　）人。</p>
+<div class="opts"><p>A. 24人</p><p>B. 12人</p><p>C. 6人</p><p>D. 18人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★</div>
+<p>A 35 人、B 33 人、C 32 人，恰好两项的 20 人，三项都参加 8 人，恰好一项的有（　）人。</p>
+<div class="opts"><p>A. 60人</p><p>B. 28人</p><p>C. 36人</p><p>D. 44人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★</div>
+<p>A 50 人、B 45 人、C 40 人，恰好两项 20 人、三项都参加 10 人，恰好一项的有（　）人。</p>
+<div class="opts"><p>A. 60人</p><p>B. 65人</p><p>C. 70人</p><p>D. 95人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★</div>
+<p>60 人中，一项都没参加的 5 人，三样都参加 6 人，恰好两项 18 人，恰好一项的有（　）人。</p>
+<div class="opts"><p>A. 37人</p><p>B. 25人</p><p>C. 43人</p><p>D. 31人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★</div>
+<p>60 人中，恰好两项 18 人、恰好一项 30 人、三项 5 人，至少参加一项的有（　）人。</p>
+<div class="opts"><p>A. 48人</p><p>B. 45人</p><p>C. 53人</p><p>D. 7人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★</div>
+<p>AB 20 人、BC 18 人、AC 15 人，ABC 8 人，恰好参加两项的有（　）人。</p>
+<div class="opts"><p>A. 29人</p><p>B. 53人</p><p>C. 37人</p><p>D. 21人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★</div>
+<p>90 人中，一项都没参加的 0 人，恰好两项 12 人、三项 5 人，恰好一项的有（　）人。</p>
+<div class="opts"><p>A. 73人</p><p>B. 83人</p><p>C. 88人</p><p>D. 65人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★</div>
+<p>某次调查中，恰好一项 30 人、恰好两项 12 人、三项都 5 人，至少参加一项的共（　）人。</p>
+<div class="opts"><p>A. 47人</p><p>B. 42人</p><p>C. 37人</p><p>D. 5人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★</div>
+<p>恰好参加两项 18 人、三项都参加 5 人，至少参加两项的有（　）人。</p>
+<div class="opts"><p>A. 18人</p><p>B. 33人</p><p>C. 23人</p><p>D. 13人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★</div>
+<p>A 26 人、B 24 人、C 22 人，恰好两项 16 人、三项 4 人，一项都没参加的有（　）人（总 50 人）。</p>
+<div class="opts"><p>A. 48人</p><p>B. 8人</p><p>C. 0人</p><p>D. 2人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>ΣA 为人次之和 120，恰好两项 30 人、三项 10 人，恰好一项的有（　）人。</p>
+<div class="opts"><p>A. 30人</p><p>B. 60人</p><p>C. 90人</p><p>D. 50人</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.B　2.C　3.B　4.B　5.D　6.D　7.C　8.B　9.D　10.C　11.A　12.A　13.A　14.C　15.D　16.A</div>
+<div class="q">
+<div class="qh">第 1 题　★★　正确答案：B</div>
+<p>至少 = 30+15+5 = 50；都不 = 60−50 = 10。</p>
+<p><b>技巧点：</b>至少 = x+y+z。</p>
+<p class="ans-line">答案：B（10人）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★　正确答案：C</div>
+<p>只两项 = (12−3)+(9−3)+(8−3) = 20。</p>
+<p><b>技巧点：</b>只两项 = AB+BC+AC−3×ABC。</p>
+<p class="ans-line">答案：C（20人）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★★　正确答案：B</div>
+<p>只 A = 40−15−10+5 = 20，只 B = 35−15−12+5 = 13，只 C = 30−12−10+5 = 13；合计 46。</p>
+<p><b>技巧点：</b>逐个算「只」再相加。</p>
+<p class="ans-line">答案：B（46人）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：B</div>
+<p>至少 = 50+30+10 = 90；都不 = 100−90 = 10。</p>
+<p><b>技巧点：</b>x+y+z 再尾差。</p>
+<p class="ans-line">答案：B（10人）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★　正确答案：D</div>
+<p>z = 45 − 25 − 15 = 5。</p>
+<p><b>技巧点：</b>至少 = x+y+z 反求 z。</p>
+<p class="ans-line">答案：D（5人）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★　正确答案：D</div>
+<p>(10−2)+(8−2)+(6−2) = 18。</p>
+<p><b>技巧点：</b>两两交各减三交再加。</p>
+<p class="ans-line">答案：D（18人）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★　正确答案：C</div>
+<p>ΣA = 100 = x + 2×20 + 3×8，x = 100 − 40 − 24 = 36。</p>
+<p><b>技巧点：</b>ΣA = x+2y+3z。</p>
+<p class="ans-line">答案：C（36人）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★　正确答案：B</div>
+<p>ΣA = 50+45+40 = 135；由 ΣA = x+2y+3z 得 135 = x + 2×20 + 3×10，x = 135 − 70 = 65。</p>
+<p><b>技巧点：</b>ΣA = x+2y+3z 反求 x。</p>
+<p class="ans-line">答案：B（65人）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★　正确答案：D</div>
+<p>至少 = 60−5 = 55；x = 55 − 18 − 6 = 31。</p>
+<p><b>技巧点：</b>先求至少再分解。</p>
+<p class="ans-line">答案：D（31人）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★　正确答案：C</div>
+<p>30+18+5 = 53。</p>
+<p><b>技巧点：</b>x+y+z。</p>
+<p class="ans-line">答案：C（53人）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★　正确答案：A</div>
+<p>(20−8)+(18−8)+(15−8) = 29。</p>
+<p><b>技巧点：</b>两两交减三交。</p>
+<p class="ans-line">答案：A（29人）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★　正确答案：A</div>
+<p>至少 = 90；x = 90 − 12 − 5 = 73。</p>
+<p><b>技巧点：</b>至少 = 总 − 都不。</p>
+<p class="ans-line">答案：A（73人）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★　正确答案：A</div>
+<p>30+12+5 = 47。</p>
+<p><b>技巧点：</b>直接相加。</p>
+<p class="ans-line">答案：A（47人）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★　正确答案：C</div>
+<p>至少两项 = 18 + 5 = 23。</p>
+<p><b>技巧点：</b>至少两项 = 只两项 + 三交。</p>
+<p class="ans-line">答案：C（23人）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★　正确答案：D</div>
+<p>ΣA = 72 = x+2×16+3×4，x = 72−32−12 = 28；至少 = 28+16+4 = 48；都不 = 50−48 = 2。</p>
+<p><b>技巧点：</b>ΣA 分解后尾差。</p>
+<p class="ans-line">答案：D（2人）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：A</div>
+<p>120 = x + 60 + 30，x = 30。</p>
+<p><b>技巧点：</b>ΣA = x+2y+3z。</p>
+<p class="ans-line">答案：A（30人）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

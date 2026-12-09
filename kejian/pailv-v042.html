@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V042 · 取球、抽签与「至少」问题（正难则反） · 排列组合与概率 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#6D28D9; --c2:#A78BFA; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🎲 数量关系 · 排列组合与概率 · 精讲</div>
+  <h1>V042 · 取球、抽签与「至少」问题（正难则反）</h1>
+  <div class="meta">所属主干：E 排列组合与概率　｜　小题型：M19 古典概型　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>「至少」题一律正难则反：P(至少一个) = 1 − P(一个都没有)。 取球与抽签是古典概型最高频的外壳。</p>
+<p>识别信号：至少一个/至少 k 个、保证…至少…、不放回取球、抽签公平性。</p>
+<p>两大工具：① 正难则反（至少 ↔ 全不）② 最不利构造（保证类问题，见 H 主干 M28，本集先埋伏笔）。</p>
+<p>标准流程：先问「反面是什么」→ 算反面概率 → 1 减之。</p>
+<p>录课落点：对比「任取至少一个」（概率问题）与「保证至少一个」（构造问题），两种「至少」完全不同。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 两种「至少」，本质不同</p>
+<table><tr><th>提问</th><th>类型</th><th>解法</th></tr><tr><td>任取若干个，至少 1 个红球的概率</td><td>概率</td><td>正难则反：1 − P(无红)</td></tr><tr><td>至少取几个，才能保证有红球</td><td>构造</td><td>最不利情况 + 1</td></tr></table>
+<p>2. 正难则反三件套</p>
+<table><tr><th>原问题</th><th>反面</th></tr><tr><td>至少 1 个次品</td><td>1 个次品都没有</td></tr><tr><td>至少 2 个成双</td><td>不成双（全是单只）</td></tr><tr><td>至少 1 次中靶</td><td>一次都没中</td></tr></table>
+<p>3. 抽签公平性</p>
+<p>不放回抽签：第 1 个与最后 1 个中奖概率完全相同，与顺序无关。这是可以直接当结论用的。</p>
+<p>4. 取球口诀</p>
+<p>分母：C(总球数, 取个数)；</p>
+<p>分子：看条件数；至少问题先算反面。</p>
+<p>口诀：至少问题算反面，1 减反面得正面；抽签不分先和后，保证问题最不利。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★★</div>
+<p>袋中 5 红 3 白共 8 球，任取 2 个，至少 1 个红球的概率是（　）。</p>
+<div class="opts"><p>A. 3/28</p><p>B. 5/8</p><p>C. 15/28</p><p>D. 25/28</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★</div>
+<p>袋中 4 红 4 白共 8 球，任取 2 个，至少 1 个红球的概率是（　）。</p>
+<div class="opts"><p>A. 3/14</p><p>B. 11/14</p><p>C. 1/2</p><p>D. 6/7</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★</div>
+<p>袋中 5 白 4 黑共 9 球，任取 3 个，至少 1 个白球的概率是（　）。</p>
+<div class="opts"><p>A. 5/42</p><p>B. 37/42</p><p>C. 5/7</p><p>D. 31/42</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>红、蓝、白三种颜色的球各 5 个，至少摸出几个才能保证有 2 个同色的球？</p>
+<div class="opts"><p>A. 4.8个</p><p>B. 3.2个</p><p>C. 4个</p><p>D. 6个</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★</div>
+<p>袋中红球 6 个、黄球 4 个，至少取几个才能保证取到 1 个红球？</p>
+<div class="opts"><p>A. 6个</p><p>B. 4个</p><p>C. 5个</p><p>D. 7.5个</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★★</div>
+<p>袋中红球 6 个、黄球 4 个，至少取几个才能保证取到 2 个红球？</p>
+<div class="opts"><p>A. 7.2个</p><p>B. 4.8个</p><p>C. 6个</p><p>D. 9个</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★</div>
+<p>10 张奖券只有 2 张有奖，甲先抽、乙后抽（不放回），乙中奖的概率是（　）。</p>
+<div class="opts"><p>A. 与甲相同</p><p>B. 比甲小</p><p>C. 比甲大</p><p>D. 无法确定</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★</div>
+<p>10 件产品中有 2 件次品，任取 3 件，至少 1 件次品的概率是（　）。</p>
+<div class="opts"><p>A. 8/15</p><p>B. 7/15</p><p>C. 1/5</p><p>D. 2/5</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★</div>
+<p>5 双不同的鞋（共 10 只）任取 2 只，恰好成双的概率是（　）。</p>
+<div class="opts"><p>A. 1/5</p><p>B. 1/9</p><p>C. 2/9</p><p>D. 5/9</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★</div>
+<p>5 双不同的鞋（共 10 只）任取 2 只，不成双的概率是（　）。</p>
+<div class="opts"><p>A. 1/9</p><p>B. 4/9</p><p>C. 8/9</p><p>D. 5/9</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★</div>
+<p>口袋中有 5 红 3 白 2 黑共 10 球，任取 2 个，至少 1 个红球的概率是（　）。</p>
+<div class="opts"><p>A. 2/9</p><p>B. 7/9</p><p>C. 5/9</p><p>D. 8/9</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★</div>
+<p>红、黄、蓝、绿四种球各 5 个，至少摸出几个才能保证有 3 个同色球？</p>
+<div class="opts"><p>A. 10.8个</p><p>B. 7.2个</p><p>C. 13.5个</p><p>D. 9个</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★</div>
+<p>9 件产品含 3 件次品，任取 2 件，至少 1 件次品的概率是（　）。</p>
+<div class="opts"><p>A. 7/12</p><p>B. 5/12</p><p>C. 1/2</p><p>D. 3/4</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★</div>
+<p>掷一枚骰子 3 次，至少出现 1 次 6 点的概率是（　）。</p>
+<div class="opts"><p>A. 25/216</p><p>B. 1/6</p><p>C. 125/216</p><p>D. 91/216</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★</div>
+<p>8 张奖券有 3 张有奖，第 4 个抽奖的人中奖概率是（　）。</p>
+<div class="opts"><p>A. 3/8</p><p>B. 1/8</p><p>C. 1/2</p><p>D. 5/8</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>袋中 4 红 4 白，任取 4 个，恰好 2 红 2 白的概率是（　）。</p>
+<div class="opts"><p>A. 12/35</p><p>B. 17/35</p><p>C. 1/2</p><p>D. 18/35</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.D　2.B　3.B　4.C　5.C　6.C　7.A　8.A　9.B　10.C　11.B　12.D　13.A　14.D　15.A　16.D</div>
+<div class="q">
+<div class="qh">第 1 题　★★　正确答案：D</div>
+<p>P = 1 − 全白 = 1 − C(3,2)/C(8,2) = 1 − 3/28 = 25/28。</p>
+<p><b>技巧点：</b>至少 1 红 = 1 − 一个红都没有。</p>
+<p class="ans-line">答案：D（25/28）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★　正确答案：B</div>
+<p>P = 1 − C(4,2)/C(8,2) = 1 − 6/28 = 22/28 = 11/14。</p>
+<p><b>技巧点：</b>先约分再对选项。</p>
+<p class="ans-line">答案：B（11/14）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★　正确答案：B</div>
+<p>P = 1 − 全黑 = 1 − C(4,3)/C(9,3) = 1 − 10/84 = 74/84 = 37/42。</p>
+<p><b>技巧点：</b>全黑 = 从 4 黑里取 3 个。</p>
+<p class="ans-line">答案：B（37/42）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：C</div>
+<p>最不利情况：摸出 3 个恰好三种颜色各 1 个；再摸 1 个必然与已有同色，故至少 4 个。</p>
+<p><b>技巧点：</b>保证类 = 最不利情况 + 1。</p>
+<p class="ans-line">答案：C（4个）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★　正确答案：C</div>
+<p>最不利：把 4 个黄球全取走仍未见红；再取 1 个必为红，故至少 5 个。</p>
+<p><b>技巧点：</b>保证取到红 = 先取完所有非红 + 1。</p>
+<p class="ans-line">答案：C（5个）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★★　正确答案：C</div>
+<p>最不利：4 个黄球全取走 + 1 个红球 = 5 个时红球仍只有 1 个；再取 1 个必为红，故至少 6 个。</p>
+<p><b>技巧点：</b>保证 k 个红 = 全部非红 + (k−1) 个红 + 1。</p>
+<p class="ans-line">答案：C（6个）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★　正确答案：A</div>
+<p>不放回抽签与顺序无关，甲、乙中奖概率都为 2/10 = 1/5。</p>
+<p><b>技巧点：</b>抽签公平性结论可直接用。</p>
+<p class="ans-line">答案：A（与甲相同）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★　正确答案：A</div>
+<p>P = 1 − 全正品 = 1 − C(8,3)/C(10,3) = 1 − 56/120 = 64/120 = 8/15。</p>
+<p><b>技巧点：</b>全正品从 8 件正品里取。</p>
+<p class="ans-line">答案：A（8/15）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★　正确答案：B</div>
+<p>分母 C(10,2) = 45；成双 = 从 5 双里选 1 双，分子 5；P = 5/45 = 1/9。</p>
+<p><b>技巧点：</b>成双 = 整双取走。</p>
+<p class="ans-line">答案：B（1/9）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★　正确答案：C</div>
+<p>P = 1 − 成双 = 1 − 1/9 = 8/9。</p>
+<p><b>技巧点：</b>不成双 = 1 − 成双。</p>
+<p class="ans-line">答案：C（8/9）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★　正确答案：B</div>
+<p>非红球共 5 个；P = 1 − C(5,2)/C(10,2) = 1 − 10/45 = 35/45 = 7/9。</p>
+<p><b>技巧点：</b>非红 = 白 + 黑合并数。</p>
+<p class="ans-line">答案：B（7/9）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★　正确答案：D</div>
+<p>最不利：每种颜色各摸 2 个，共 8 个时每色都只有 2 个；再摸 1 个必使某色达到 3 个，故至少 9 个。</p>
+<p><b>技巧点：</b>保证 k 个同色 = 色数 ×(k−1) + 1。</p>
+<p class="ans-line">答案：D（9个）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★　正确答案：A</div>
+<p>P = 1 − 全正品 = 1 − C(6,2)/C(9,2) = 1 − 15/36 = 21/36 = 7/12。</p>
+<p><b>技巧点：</b>正品 6 件。</p>
+<p class="ans-line">答案：A（7/12）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★　正确答案：D</div>
+<p>P = 1 − (5/6)³ = 1 − 125/216 = 91/216。</p>
+<p><b>技巧点：</b>三次独立，至少一次 6 = 1 − 全不是 6。</p>
+<p class="ans-line">答案：D（91/216）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★　正确答案：A</div>
+<p>不放回抽签公平，每个人中奖概率都是 3/8。</p>
+<p><b>技巧点：</b>顺序不影响中奖概率。</p>
+<p class="ans-line">答案：A（3/8）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：D</div>
+<p>分母 C(8,4) = 70；分子 C(4,2)×C(4,2) = 36；P = 36/70 = 18/35。</p>
+<p><b>技巧点：</b>恰好各半 = 两个组合相乘。</p>
+<p class="ans-line">答案：D（18/35）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

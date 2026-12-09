@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V049 · 勾股定理与相似三角形 · 几何问题 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#0F766E; --c2:#2DD4BF; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">📐 数量关系 · 几何问题 · 精讲</div>
+  <h1>V049 · 勾股定理与相似三角形</h1>
+  <div class="meta">所属主干：F 几何问题　｜　小题型：M23 勾股与相似　｜　配套题量：18 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>勾股定理 + 相似比，是几何计算的两把钥匙。 公考爱考「整数勾股数」和「面积比 = 相似比平方」。</p>
+<p>识别信号：直角三角形求边长、等腰直角三角形、相似三角形面积/边长关系。</p>
+<p>必背勾股数：3-4-5、5-12-13、8-15-17、7-24-25、9-40-41（及其整数倍）。</p>
+<p>核心结论：相似比 k ⇒ 边长比 k、周长比 k、面积比 k²、对应高比 k。</p>
+<p>录课落点：勾股数要背到条件反射；相似三角形先找对应边，再套倍数。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 勾股定理</p>
+<p>直角三角形两直角边 a、b，斜边 c：a² + b² = c²。</p>
+<p>2. 常用勾股数（背熟）</p>
+<table><tr><th>勾股数</th><th>倍数示例</th></tr><tr><td>3-4-5</td><td>6-8-10、9-12-15</td></tr><tr><td>5-12-13</td><td>10-24-26</td></tr><tr><td>8-15-17</td><td>—</td></tr><tr><td>7-24-25</td><td>—</td></tr><tr><td>9-40-41</td><td>—</td></tr></table>
+<p>3. 特殊直角三角形</p>
+<table><tr><th>三角形</th><th>关系</th></tr><tr><td>等腰直角</td><td>斜边 = 直角边×√2</td></tr><tr><td>30°-60° 直角</td><td>30° 对边 = 斜边一半</td></tr></table>
+<p>4. 相似三角形</p>
+<p>相似比 k ⇒ 对应边比 k、对应高比 k、周长比 k、面积比 k²。</p>
+<table><tr><th>已知</th><th>求</th></tr><tr><td>面积比</td><td>开方得相似比</td></tr><tr><td>相似比</td><td>平方得面积比</td></tr></table>
+<p>口诀：勾股数组背三组，相似平方别记错；面积比是边比方，对应关系先锁定。</p>
+<h2 class="sec">三、配套题目（共 18 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>直角三角形两直角边分别为 3 和 4，斜边长是（　）。</p>
+<div class="opts"><p>A. 6</p><p>B. 7</p><p>C. 25</p><p>D. 5</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★</div>
+<p>直角三角形斜边长 13，一条直角边长 5，另一条直角边长是（　）。</p>
+<div class="opts"><p>A. 12</p><p>B. 8</p><p>C. 13</p><p>D. 17</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★</div>
+<p>直角三角形两直角边分别为 6 和 8，斜边长是（　）。</p>
+<div class="opts"><p>A. 12</p><p>B. 10</p><p>C. 14</p><p>D. 48</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★</div>
+<p>直角三角形两直角边分别为 5 和 12，斜边长是（　）。</p>
+<div class="opts"><p>A. 17</p><p>B. 15</p><p>C. 13</p><p>D. 60</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★</div>
+<p>直角三角形斜边长 25，一条直角边长 7，另一条直角边长是（　）。</p>
+<div class="opts"><p>A. 20</p><p>B. 26</p><p>C. 24</p><p>D. 25</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★</div>
+<p>直角三角形两直角边分别为 9 和 12，斜边长是（　）。</p>
+<div class="opts"><p>A. 18</p><p>B. 20</p><p>C. 108</p><p>D. 15</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★</div>
+<p>直角三角形两直角边分别为 8 和 15，斜边长是（　）。</p>
+<div class="opts"><p>A. 23</p><p>B. 13</p><p>C. 20</p><p>D. 17</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★</div>
+<p>等腰直角三角形的腰长为 4，斜边长是（　）。</p>
+<div class="opts"><p>A. 4√2</p><p>B. 2√2</p><p>C. 8</p><p>D. 4√3</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>等腰直角三角形的斜边长为 10，腰长是（　）。</p>
+<div class="opts"><p>A. 5</p><p>B. 5√2</p><p>C. 10</p><p>D. 5√3</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★</div>
+<p>两个相似三角形的相似比为 2∶3，则它们的面积比是（　）。</p>
+<div class="opts"><p>A. 4∶9</p><p>B. 2∶3</p><p>C. 8∶27</p><p>D. 16∶81</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★</div>
+<p>两个相似三角形的面积比为 1∶4，则相似比是（　）。</p>
+<div class="opts"><p>A. 1∶2</p><p>B. 1∶4</p><p>C. 1∶8</p><p>D. 1∶16</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★</div>
+<p>两个相似三角形的面积比为 9∶25，则相似比是（　）。</p>
+<div class="opts"><p>A. 3∶5</p><p>B. 9∶25</p><p>C. 5∶3</p><p>D. 81∶625</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★</div>
+<p>三边长分别为 3、4、5 的三角形，其面积是（　）。</p>
+<div class="opts"><p>A. 12</p><p>B. 6</p><p>C. 7.5</p><p>D. 10</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★</div>
+<p>含 30° 角的直角三角形中，斜边长为 10，则 30° 角所对的直角边长是（　）。</p>
+<div class="opts"><p>A. 10</p><p>B. 5</p><p>C. 6</p><p>D. 8</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★</div>
+<p>含 30° 角的直角三角形中，30° 角所对边长为 6，则斜边长是（　）。</p>
+<div class="opts"><p>A. 6</p><p>B. 18</p><p>C. 12</p><p>D. 24</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★</div>
+<p>三角形三边长分别为 6、8、10，这个三角形是（　）。</p>
+<div class="opts"><p>A. 锐角三角形</p><p>B. 直角三角形</p><p>C. 钝角三角形</p><p>D. 无法判断</p></div>
+</div>
+<div class="q">
+<div class="qh">第 17 题　★★</div>
+<p>两个相似三角形的相似比为 2∶3，则对应高之比是（　）。</p>
+<div class="opts"><p>A. 4∶9</p><p>B. 3∶2</p><p>C. 8∶27</p><p>D. 2∶3</p></div>
+</div>
+<div class="q">
+<div class="qh">第 18 题　★★</div>
+<p>直角三角形两直角边分别为 9 和 40，斜边长是（　）。</p>
+<div class="opts"><p>A. 49</p><p>B. 31</p><p>C. 41</p><p>D. 35</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.D　2.A　3.B　4.C　5.C　6.D　7.D　8.A　9.B　10.A　11.A　12.A　13.B　14.B　15.C　16.B　17.D　18.C</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：D</div>
+<p>c = √(3²+4²) = √25 = 5。</p>
+<p><b>技巧点：</b>3-4-5 是最基本的勾股数。</p>
+<p class="ans-line">答案：D（5）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★　正确答案：A</div>
+<p>b = √(13²−5²) = √144 = 12。</p>
+<p><b>技巧点：</b>5-12-13 勾股数。</p>
+<p class="ans-line">答案：A（12）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★　正确答案：B</div>
+<p>c = √(36+64) = √100 = 10。</p>
+<p><b>技巧点：</b>3-4-5 的 2 倍。</p>
+<p class="ans-line">答案：B（10）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★　正确答案：C</div>
+<p>c = √(25+144) = √169 = 13。</p>
+<p><b>技巧点：</b>5-12-13 勾股数。</p>
+<p class="ans-line">答案：C（13）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★　正确答案：C</div>
+<p>b = √(625−49) = √576 = 24。</p>
+<p><b>技巧点：</b>7-24-25 勾股数。</p>
+<p class="ans-line">答案：C（24）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★　正确答案：D</div>
+<p>c = √(81+144) = √225 = 15。</p>
+<p><b>技巧点：</b>3-4-5 的 3 倍。</p>
+<p class="ans-line">答案：D（15）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★　正确答案：D</div>
+<p>c = √(64+225) = √289 = 17。</p>
+<p><b>技巧点：</b>8-15-17 勾股数。</p>
+<p class="ans-line">答案：D（17）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★　正确答案：A</div>
+<p>斜边 = 4×√2 = 4√2。</p>
+<p><b>技巧点：</b>等腰直角三角形斜边 = 腰×√2。</p>
+<p class="ans-line">答案：A（4√2）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：B</div>
+<p>腰 = 10÷√2 = 5√2。</p>
+<p><b>技巧点：</b>斜边 ÷ √2 = 腰。</p>
+<p class="ans-line">答案：B（5√2）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★　正确答案：A</div>
+<p>面积比 = 相似比² = 2²∶3² = 4∶9。</p>
+<p><b>技巧点：</b>面积比是相似比的平方。</p>
+<p class="ans-line">答案：A（4∶9）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★　正确答案：A</div>
+<p>相似比 = √面积比 = 1∶2。</p>
+<p><b>技巧点：</b>面积比开方得相似比。</p>
+<p class="ans-line">答案：A（1∶2）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★　正确答案：A</div>
+<p>相似比 = √(9∶25) = 3∶5。</p>
+<p><b>技巧点：</b>先开方再化简。</p>
+<p class="ans-line">答案：A（3∶5）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★　正确答案：B</div>
+<p>3²+4²=5²，是直角三角形，S = 3×4÷2 = 6。</p>
+<p><b>技巧点：</b>先判断直角三角形。</p>
+<p class="ans-line">答案：B（6）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★　正确答案：B</div>
+<p>30° 角所对直角边 = 斜边一半 = 10÷2 = 5。</p>
+<p><b>技巧点：</b>30° 对边 = 斜边/2。</p>
+<p class="ans-line">答案：B（5）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★　正确答案：C</div>
+<p>斜边 = 6×2 = 12。</p>
+<p><b>技巧点：</b>反向用 30° 结论。</p>
+<p class="ans-line">答案：C（12）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★　正确答案：B</div>
+<p>6²+8² = 36+64 = 100 = 10²，满足勾股定理，是直角三角形。</p>
+<p><b>技巧点：</b>验证 a²+b² 是否等于 c²。</p>
+<p class="ans-line">答案：B（直角三角形）</p>
+</div>
+<div class="q">
+<div class="qh">第 17 题　★★　正确答案：D</div>
+<p>对应高之比等于相似比 2∶3。</p>
+<p><b>技巧点：</b>对应线段之比都是相似比。</p>
+<p class="ans-line">答案：D（2∶3）</p>
+</div>
+<div class="q">
+<div class="qh">第 18 题　★★　正确答案：C</div>
+<p>c = √(81+1600) = √1681 = 41。</p>
+<p><b>技巧点：</b>9-40-41 勾股数。</p>
+<p class="ans-line">答案：C（41）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

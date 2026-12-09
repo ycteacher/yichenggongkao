@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V054 · 图示标数法与多层条件 · 容斥与集合 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#B91C1C; --c2:#F87171; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🔵 数量关系 · 容斥与集合 · 精讲</div>
+  <h1>V054 · 图示标数法与多层条件</h1>
+  <div class="meta">所属主干：G 容斥与集合　｜　小题型：M25 标数法　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>条件一多，公式容易乱，标数法从内到外一套就出来。 本集专练「只 A、只 B、都、都不」四格填空。</p>
+<p>识别信号：给出只参加/都参加/至少/多层条件，求任意格子；条件交叉较多。</p>
+<p>标数口诀：先标交集，再标「只」，最后算都不。</p>
+<p>录课落点：让学员亲手画两个圆，把数字填进四个区域，再对照公式验证。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 文氏图四格</p>
+<table><tr><th>区域</th><th>含义</th><th>算法</th></tr><tr><td>都</td><td>A∩B</td><td>题目给或反求</td></tr><tr><td>只 A</td><td>A − 都</td><td>A 减交</td></tr><tr><td>只 B</td><td>B − 都</td><td>B 减交</td></tr><tr><td>都不</td><td>总 − 三者和</td><td>尾差</td></tr></table>
+<p>2. 标数三步</p>
+<ol class="steps"><li>标交集（最里面的格子）；</li><li>标只 A、只 B（用 A、B 减去交集）；</li><li>算都不（总 − 只A − 只B − 交）。</li></ol>
+<p>3. 多层条件</p>
+<p>题目给「只 A = 20」「只 B = 15」这种时，先反求 A = 只 A + 都，再进公式。</p>
+<p>4. 与公式的互验</p>
+<p>标数结果必满足：只A + 只B + 都 + 都不 = 总。做完验一遍。</p>
+<p>口诀：先标交集后标只，最后算都不；四格相加等于总，标数公式互相验。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>100 人中，A 60 人、B 55 人，两种都参加 30 人，两种都没参加的有（　）人。</p>
+<div class="opts"><p>A. 20人</p><p>B. 15人</p><p>C. 10人</p><p>D. 5人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★</div>
+<p>80 人中，参加甲 45 人、参加乙 40 人，只参加甲的 20 人，两种都参加的有（　）人。</p>
+<div class="opts"><p>A. 25人</p><p>B. 20人</p><p>C. 15人</p><p>D. 30人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★</div>
+<p>60 人中，A 35 人、B 28 人，只参加 A 的 20 人，两种都参加的有（　）人。</p>
+<div class="opts"><p>A. 20人</p><p>B. 15人</p><p>C. 10人</p><p>D. 25人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>50 人中，A 30 人、B 25 人，两种都参加 10 人，两种都没参加的有（　）人。</p>
+<div class="opts"><p>A. 10人</p><p>B. 5人</p><p>C. 0人</p><p>D. 15人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★</div>
+<p>50 人中，喜欢数学 30 人、喜欢语文 25 人，两科都喜欢 10 人，只喜欢数学的有（　）人。</p>
+<div class="opts"><p>A. 30人</p><p>B. 20人</p><p>C. 10人</p><p>D. 25人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★</div>
+<p>70 人中，会开车 40 人、会英语 50 人，两样都会 30 人，至少会一样的有（　）人。</p>
+<div class="opts"><p>A. 60人</p><p>B. 70人</p><p>C. 50人</p><p>D. 20人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★</div>
+<p>90 人订阅两种报刊，订 A 的 55 人、订 B 的 50 人，只订 A 的 30 人，两种都订的有（　）人。</p>
+<div class="opts"><p>A. 30人</p><p>B. 20人</p><p>C. 25人</p><p>D. 15人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★</div>
+<p>40 人中，参加社团 A 的 22 人、B 的 20 人，只参加 A 的 12 人，只参加 B 的 10 人，两种都参加的有（　）人，两种都没参加的有（　）人。</p>
+<div class="opts"><p>A. 12人</p><p>B. 4人</p><p>C. 8人</p><p>D. 6人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★</div>
+<p>60 人中，A 40 人、B 35 人，只参加 A 的 22 人，只参加 B 的 17 人，两种都没参加的有（　）人。</p>
+<div class="opts"><p>A. 8人</p><p>B. 0人</p><p>C. 5人</p><p>D. 3人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★</div>
+<p>120 人中，A 70 人、B 65 人，两种都没参加的 20 人，两种都参加的有（　）人。</p>
+<div class="opts"><p>A. 30人</p><p>B. 40人</p><p>C. 35人</p><p>D. 25人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★</div>
+<p>80 人中，会 P 的 50 人、会 Q 的 45 人，两样都会 25 人，只会 P 的有（　）人。</p>
+<div class="opts"><p>A. 50人</p><p>B. 45人</p><p>C. 20人</p><p>D. 25人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★</div>
+<p>35 人选课，选数学 25 人、选英语 20 人，两科都选 10 人，一门都没选的有（　）人。</p>
+<div class="opts"><p>A. 5人</p><p>B. 10人</p><p>C. 0人</p><p>D. 2人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★</div>
+<p>100 份问卷中，有效问卷 70 份，涉及 A 的 45 份、B 的 40 份，AB 都涉及的 25 份，有效但与 AB 都无关的有（　）份。</p>
+<div class="opts"><p>A. 15份</p><p>B. 5份</p><p>C. 20份</p><p>D. 10份</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★</div>
+<p>50 人中，A 28 人、B 24 人，只 A 18 人、只 B 14 人，只参加一种的共（　）人。</p>
+<div class="opts"><p>A. 32人</p><p>B. 52人</p><p>C. 22人</p><p>D. 42人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★</div>
+<p>60 人中，至少参加一科的有 55 人，两科都没参加的有（　）人。</p>
+<div class="opts"><p>A. 10人</p><p>B. 55人</p><p>C. 15人</p><p>D. 5人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>90 人中，A 50 人、B 45 人，只参加 A 的 30 人，两种都没参加的有（　）人。</p>
+<div class="opts"><p>A. 15人</p><p>B. 10人</p><p>C. 20人</p><p>D. 5人</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.B　2.A　3.B　4.B　5.B　6.A　7.C　8.C　9.D　10.C　11.D　12.C　13.D　14.A　15.D　16.A</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：B</div>
+<p>只 A = 30，只 B = 25，都不 = 100 − 30 − 25 − 30 = 15。</p>
+<p><b>技巧点：</b>标数：先标交 30，再标只，最后尾差。</p>
+<p class="ans-line">答案：B（15人）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★　正确答案：A</div>
+<p>都 = 甲 − 只甲 = 45 − 20 = 25。</p>
+<p><b>技巧点：</b>都 = A − 只 A。</p>
+<p class="ans-line">答案：A（25人）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★　正确答案：B</div>
+<p>都 = 35 − 20 = 15。</p>
+<p><b>技巧点：</b>反向用 A − 只 A。</p>
+<p class="ans-line">答案：B（15人）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：B</div>
+<p>只 A = 20，只 B = 15，都不 = 50 − 20 − 15 − 10 = 5。</p>
+<p><b>技巧点：</b>四格尾差。</p>
+<p class="ans-line">答案：B（5人）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★　正确答案：B</div>
+<p>只数学 = 30 − 10 = 20。</p>
+<p><b>技巧点：</b>只 A = A − AB。</p>
+<p class="ans-line">答案：B（20人）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★　正确答案：A</div>
+<p>并 = 40+50−30 = 60。</p>
+<p><b>技巧点：</b>先算并集。</p>
+<p class="ans-line">答案：A（60人）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★　正确答案：C</div>
+<p>都 = 55 − 30 = 25。</p>
+<p><b>技巧点：</b>A − 只 A。</p>
+<p class="ans-line">答案：C（25人）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★　正确答案：C</div>
+<p>都 = 22 − 12 = 10（也等于 20 − 10）；都不 = 40 − 12 − 10 − 10 = 8。</p>
+<p><b>技巧点：</b>两个途径反求都，验算一致。</p>
+<p class="ans-line">答案：C（8人）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★　正确答案：D</div>
+<p>都 = 40−22 = 18（= 35−17）；都不 = 60 − 22 − 17 − 18 = 3。</p>
+<p><b>技巧点：</b>先标交再尾差。</p>
+<p class="ans-line">答案：D（3人）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★　正确答案：C</div>
+<p>并 = 120−20 = 100；都 = 70+65−100 = 35。</p>
+<p><b>技巧点：</b>都不 → 并 → 交。</p>
+<p class="ans-line">答案：C（35人）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★　正确答案：D</div>
+<p>只 P = 50 − 25 = 25。</p>
+<p><b>技巧点：</b>只 = 总会 − 都会。</p>
+<p class="ans-line">答案：D（25人）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★　正确答案：C</div>
+<p>并 = 25+20−10 = 35；都不 = 35−35 = 0。</p>
+<p><b>技巧点：</b>并集恰好等于总数。</p>
+<p class="ans-line">答案：C（0人）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★　正确答案：D</div>
+<p>并 = 45+40−25 = 60；无关 = 70 − 60 = 10。</p>
+<p><b>技巧点：</b>把有效问卷当总人数。</p>
+<p class="ans-line">答案：D（10份）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★　正确答案：A</div>
+<p>只 A + 只 B = 18 + 14 = 32。</p>
+<p><b>技巧点：</b>只一种 = 只 A + 只 B。</p>
+<p class="ans-line">答案：A（32人）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★　正确答案：D</div>
+<p>都不 = 60 − 55 = 5。</p>
+<p><b>技巧点：</b>尾差即都不。</p>
+<p class="ans-line">答案：D（5人）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：A</div>
+<p>都 = 50−30 = 20；只 B = 45−20 = 25；都不 = 90 − 30 − 25 − 20 = 15。</p>
+<p><b>技巧点：</b>标数三步走。</p>
+<p class="ans-line">答案：A（15人）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

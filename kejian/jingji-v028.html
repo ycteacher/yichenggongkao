@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V028 · 利润最值与函数最值（涨价减销的对偶模型） · 经济利润问题 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#047857; --c2:#34D399; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">💰 数量关系 · 经济利润问题 · 精讲</div>
+  <h1>V028 · 利润最值与函数最值（涨价减销的对偶模型）</h1>
+  <div class="meta">所属主干：C 经济利润问题　｜　小题型：M12 方案与最值　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>V024 讲「降价多卖」，这一集讲「涨价少卖」，两者是同一个二次函数的两面。 涨价提高单件利润但减少销量，同样用顶点公式求最优点。</p>
+<p>识别信号：「每涨价 1 元，销量减少 k 件」「求最大利润」。</p>
+<p>建模：设涨价 x 元，单件利润 = 原单件利润 + x，销量 = 原销量 − kx，W = (a+x)(q−kx)。</p>
+<p>顶点：x = (q − k·a) ÷ (2k)；若 x ≤ 0，说明涨价不划算，取 x = 0。</p>
+<p>与 V024 对照：降价模型顶点是 (ka − q)/(2k)，涨价模型是 (q − ka)/(2k)，符号相反。</p>
+<p>录课落点：先对照两个模型，再讲顶点为负取端点，最后练「直接问最大利润」。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 涨价减销模型</p>
+<p>设原单件利润 a = 售价 − 成本，原销量 q，每涨价 1 元销量减少 k 件，涨价 x 元：</p>
+<p>W(x) = (a + x)(q − kx) = −k x² + (q − ka)x + aq</p>
+<p>顶点：</p>
+<p>x = (q − ka) ÷ (2k)</p>
+<p>x &gt; 0：按 x 涨价最优；</p>
+<p>x ≤ 0：涨价即减利，最优是不涨（x = 0）。</p>
+<p>2. 与降价模型对照</p>
+<table><tr><th>模型</th><th>单件利润</th><th>销量</th><th>顶点</th></tr><tr><td>降价多卖</td><td>a − x</td><td>q + kx</td><td>(ka − q)/(2k)</td></tr><tr><td>涨价少卖</td><td>a + x</td><td>q − kx</td><td>(q − ka)/(2k)</td></tr></table>
+<p>3. 答案形式</p>
+<p>问「涨多少」：x；</p>
+<p>问「定价」：原价 + x；</p>
+<p>问「最大利润」：代回 W(x)。</p>
+<p>4. 三个坑</p>
+<table><tr><th>坑</th><th>正解</th></tr><tr><td>涨价仍按原销量算</td><td>销量要减 kx</td></tr><tr><td>顶点为负仍涨价</td><td>取 x=0</td></tr><tr><td>用「售价×销量」当利润</td><td>用「单件利润×销量」</td></tr></table>
+<p>口诀：涨价加利润、减销量；顶点 q 减 ka 除以 2k；顶点为负不涨价。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★★★</div>
+<p>某商品成本 40 元，售价 60 元，月销量 300 件。若每涨价 1 元，月销量减少 10 件。涨价多少元时利润最大？</p>
+<div class="opts"><p>A. 5元</p><p>B. 6元</p><p>C. 4元</p><p>D. 7.5元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★★</div>
+<p>某商品成本 40 元，售价 60 元，月销量 300 件。若每涨价 1 元，月销量减少 10 件。最大月利润是多少元？</p>
+<div class="opts"><p>A. 7500元</p><p>B. 6250元</p><p>C. 5000元</p><p>D. 9375元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★★</div>
+<p>某商品成本 50 元，售价 80 元，月销量 400 件。若每涨价 1 元，月销量减少 10 件。涨价多少元时利润最大？</p>
+<div class="opts"><p>A. 5元</p><p>B. 6元</p><p>C. 4元</p><p>D. 7.5元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★★</div>
+<p>某商品成本 50 元，售价 80 元，月销量 400 件。若每涨价 1 元，月销量减少 10 件。最大月利润是多少元？</p>
+<div class="opts"><p>A. 12250元</p><p>B. 14700元</p><p>C. 9800元</p><p>D. 18375元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★</div>
+<p>某商品成本 100 元，售价 150 元，月销量 600 件。若每涨价 1 元，月销量减少 10 件。涨价多少元时利润最大？</p>
+<div class="opts"><p>A. 6元</p><p>B. 5元</p><p>C. 4元</p><p>D. 7.5元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★★</div>
+<p>某商品成本 100 元，售价 150 元，月销量 600 件。若每涨价 1 元，月销量减少 10 件。最大月利润是多少元？</p>
+<div class="opts"><p>A. 36300元</p><p>B. 24200元</p><p>C. 30250元</p><p>D. 45375元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★</div>
+<p>某商品成本 200 元，售价 300 元，月销量 1200 件。若每涨价 1 元，月销量减少 10 件。涨价多少元时利润最大？</p>
+<div class="opts"><p>A. 12元</p><p>B. 8元</p><p>C. 10元</p><p>D. 15元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★</div>
+<p>某商品成本 200 元，售价 300 元，月销量 1200 件。若每涨价 1 元，月销量减少 10 件。最大月利润是多少元？</p>
+<div class="opts"><p>A. 145200元</p><p>B. 96800元</p><p>C. 181500元</p><p>D. 121000元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★</div>
+<p>某商品成本 40 元，售价 70 元，月销量 400 件。若每涨价 1 元，月销量减少 20 件。涨价多少元时利润最大？</p>
+<div class="opts"><p>A. 6元</p><p>B. 4元</p><p>C. 5元</p><p>D. 7.5元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★</div>
+<p>某商品成本 40 元，售价 70 元，月销量 400 件。若每涨价 1 元，月销量减少 20 件。最大月利润是多少元？</p>
+<div class="opts"><p>A. 14400元</p><p>B. 9600元</p><p>C. 18000元</p><p>D. 12000元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★</div>
+<p>某商品成本 80 元，售价 120 元，月销量 500 件。若每涨价 1 元，月销量减少 10 件。涨价多少元时利润最大？</p>
+<div class="opts"><p>A. 6元</p><p>B. 5元</p><p>C. 4元</p><p>D. 7.5元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★</div>
+<p>某商品成本 80 元，售价 120 元，月销量 500 件。若每涨价 1 元，月销量减少 10 件。最大月利润是多少元？</p>
+<div class="opts"><p>A. 24300元</p><p>B. 20250元</p><p>C. 16200元</p><p>D. 30375元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★</div>
+<p>某商品成本 10 元，售价 30 元，月销量 250 件。若每涨价 1 元，月销量减少 5 件。涨价多少元时利润最大？</p>
+<div class="opts"><p>A. 15元</p><p>B. 18元</p><p>C. 12元</p><p>D. 22.5元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★</div>
+<p>某商品成本 10 元，售价 30 元，月销量 250 件。若每涨价 1 元，月销量减少 5 件。最大月利润是多少元？</p>
+<div class="opts"><p>A. 7350元</p><p>B. 4900元</p><p>C. 6125元</p><p>D. 9187.5元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★</div>
+<p>某商品成本 150 元，售价 250 元，月销量 1100 件。若每涨价 1 元，月销量减少 10 件。涨价多少元时利润最大？</p>
+<div class="opts"><p>A. 6元</p><p>B. 4元</p><p>C. 7.5元</p><p>D. 5元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>某商品成本 150 元，售价 250 元，月销量 1100 件。若每涨价 1 元，月销量减少 10 件。最大月利润是多少元？</p>
+<div class="opts"><p>A. 132300元</p><p>B. 88200元</p><p>C. 165375元</p><p>D. 110250元</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.A　2.B　3.A　4.A　5.B　6.C　7.C　8.D　9.C　10.D　11.B　12.B　13.A　14.C　15.D　16.D</div>
+<div class="q">
+<div class="qh">第 1 题　★★★　正确答案：A</div>
+<p>单件利润 a = 20，q = 300，k = 10；x = (300 − 10×20)/(2×10) = 100/20 = 5 元。</p>
+<p><b>技巧点：</b>套涨价模型顶点公式。</p>
+<p class="ans-line">答案：A（5元）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★★　正确答案：B</div>
+<p>x = 5 时，单件利润 25 元，销量 250 件，利润 = 6250 元。</p>
+<p><b>技巧点：</b>最优涨价后单件利润 25、销量 250。</p>
+<p class="ans-line">答案：B（6250元）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★★　正确答案：A</div>
+<p>a = 30，q = 400，k = 10；x = (400 − 300)/20 = 5 元。</p>
+<p><b>技巧点：</b>a 是原单件利润。</p>
+<p class="ans-line">答案：A（5元）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★★　正确答案：A</div>
+<p>x = 5 时，单件利润 35，销量 350，利润 = 12250 元。</p>
+<p><b>技巧点：</b>代回 W。</p>
+<p class="ans-line">答案：A（12250元）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★　正确答案：B</div>
+<p>a = 50，q = 600，k = 10；x = (600 − 500)/20 = 5 元。</p>
+<p><b>技巧点：</b>套公式。</p>
+<p class="ans-line">答案：B（5元）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★★　正确答案：C</div>
+<p>x = 5 时，单件利润 55，销量 550，利润 = 30250 元。</p>
+<p><b>技巧点：</b>代回。</p>
+<p class="ans-line">答案：C（30250元）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★　正确答案：C</div>
+<p>a = 100，q = 1200，k = 10；x = (1200 − 1000)/20 = 10 元。</p>
+<p><b>技巧点：</b>套公式。</p>
+<p class="ans-line">答案：C（10元）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★　正确答案：D</div>
+<p>x = 10 时，单件利润 110，销量 1100，利润 = 121000 元。</p>
+<p><b>技巧点：</b>代回。</p>
+<p class="ans-line">答案：D（121000元）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★　正确答案：C</div>
+<p>a = 30，q = 400，k = 20；x = (400 − 600)/40 = −5，故取 x = 0，不涨价。</p>
+<p><b>技巧点：</b>顶点为负时取端点 0。</p>
+<p class="ans-line">答案：C（5元）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★　正确答案：D</div>
+<p>x = 0 时，单件利润 30，销量 400，利润 = 12000 元。</p>
+<p><b>技巧点：</b>不涨价时利润最大。</p>
+<p class="ans-line">答案：D（12000元）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★　正确答案：B</div>
+<p>a = 40，q = 500，k = 10；x = (500 − 400)/20 = 5 元。</p>
+<p><b>技巧点：</b>套公式。</p>
+<p class="ans-line">答案：B（5元）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★　正确答案：B</div>
+<p>x = 5 时，单件利润 45，销量 450，利润 = 20250 元。</p>
+<p><b>技巧点：</b>代回。</p>
+<p class="ans-line">答案：B（20250元）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★　正确答案：A</div>
+<p>a = 20，q = 250，k = 5；x = (250 − 100)/10 = 15 元。</p>
+<p><b>技巧点：</b>套公式。</p>
+<p class="ans-line">答案：A（15元）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★　正确答案：C</div>
+<p>x = 15 时，单件利润 35，销量 175，利润 = 6125 元。</p>
+<p><b>技巧点：</b>代回。</p>
+<p class="ans-line">答案：C（6125元）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★　正确答案：D</div>
+<p>a = 100，q = 1100，k = 10；x = (1100 − 1000)/20 = 5 元。</p>
+<p><b>技巧点：</b>套公式。</p>
+<p class="ans-line">答案：D（5元）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：D</div>
+<p>x = 5 时，单件利润 105，销量 1050，利润 = 110250 元。</p><p>D 和差倍比与计算（8 集）</p>
+<p><b>技巧点：</b>代回。</p>
+<p class="ans-line">答案：D（110250元）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

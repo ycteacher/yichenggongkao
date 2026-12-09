@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V041 · 古典概型与分步/分类概率 · 排列组合与概率 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#6D28D9; --c2:#A78BFA; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🎲 数量关系 · 排列组合与概率 · 精讲</div>
+  <h1>V041 · 古典概型与分步/分类概率</h1>
+  <div class="meta">所属主干：E 排列组合与概率　｜　小题型：M19 古典概型　｜　配套题量：18 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>古典概型 = 满足条件的等可能结果数 ÷ 总结果数。 公考概率题九成是古典概型，本质是「计数 + 相除」。</p>
+<p>识别信号：随机抽取、任取、任意摸、概率是多少。</p>
+<p>核心公式：P(A) = A 包含的结果数 ÷ 全部等可能结果数。</p>
+<p>标准流程：① 定总结果数（分母，常用排列组合）→ ② 定满足条件的结果数（分子）→ ③ 相除约分。</p>
+<p>录课落点：强调「等可能」前提；分子分母必须同为有序或同为无序；结合分类/分步计数是主要考法。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 公式与前提</p>
+<p>P(A) = 事件 A 包含的基本事件数 ÷ 基本事件总数，前提是每个基本事件等可能。</p>
+<p>2. 三步流程</p>
+<table><tr><th>步骤</th><th>做什么</th><th>常用工具</th></tr><tr><td>① 定分母</td><td>全部等可能结果数</td><td>排列 A / 组合 C / 分步乘法</td></tr><tr><td>② 定分子</td><td>满足条件的结果数</td><td>分类加法、特殊元素优先</td></tr><tr><td>③ 相除</td><td>约分成最简分数</td><td>先约分再对选项</td></tr></table>
+<p>3. 两个铁律</p>
+<table><tr><th>铁律</th><th>说明</th></tr><tr><td>分子分母口径一致</td><td>分母用组合（无序），分子也必须按无序数</td></tr><tr><td>不是所有计数都要用排列</td><td>「取出来看结果」一般用组合；「排队/填位」用排列</td></tr></table>
+<p>4. 常用速算</p>
+<p>两枚骰子：总结果 36 种，和为 7 有 6 种（最常考），和为 8 有 5 种。</p>
+<p>摸球：C(总数, 取法) 做分母，C(满足, 取法) 做分子。</p>
+<p>口诀：古典概型先定母，再定分子要同序；约分化简再比对，等可能前提交代清。</p>
+<h2 class="sec">三、配套题目（共 18 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>一枚均匀骰子掷一次，出现偶数点的概率是（　）。</p>
+<div class="opts"><p>A. 1/6</p><p>B. 1/2</p><p>C. 1/3</p><p>D. 2/3</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★</div>
+<p>两枚硬币同时抛掷，恰好一正一反的概率是（　）。</p>
+<div class="opts"><p>A. 1/4</p><p>B. 1/3</p><p>C. 1/2</p><p>D. 3/4</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★</div>
+<p>从 52 张扑克牌中随机抽 1 张，抽到红桃的概率是（　）。</p>
+<div class="opts"><p>A. 1/13</p><p>B. 1/2</p><p>C. 3/4</p><p>D. 1/4</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★</div>
+<p>掷两枚骰子，点数之和为 7 的概率是（　）。</p>
+<div class="opts"><p>A. 1/6</p><p>B. 1/12</p><p>C. 1/9</p><p>D. 5/36</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★</div>
+<p>掷两枚骰子，点数之和为 8 的概率是（　）。</p>
+<div class="opts"><p>A. 1/6</p><p>B. 5/36</p><p>C. 1/9</p><p>D. 7/36</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★</div>
+<p>3 名男生、2 名女生中随机选 2 人，恰好一男一女的概率是（　）。</p>
+<div class="opts"><p>A. 3/10</p><p>B. 3/5</p><p>C. 1/2</p><p>D. 2/5</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★</div>
+<p>袋中有 3 红 2 白共 5 个球，任取 2 个，都是红球的概率是（　）。</p>
+<div class="opts"><p>A. 3/5</p><p>B. 1/2</p><p>C. 2/5</p><p>D. 3/10</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★</div>
+<p>一枚骰子先后掷两次，两次点数相同的概率是（　）。</p>
+<div class="opts"><p>A. 1/36</p><p>B. 1/6</p><p>C. 1/12</p><p>D. 5/6</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>在 0～9 这 10 个数字中随机取 1 个，取到 3 的倍数的概率是（　）。</p>
+<div class="opts"><p>A. 2/5</p><p>B. 1/5</p><p>C. 3/10</p><p>D. 1/2</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★</div>
+<p>写有 1、2、3、4 的四张卡片随机抽 2 张，两数之和为偶数的概率是（　）。</p>
+<div class="opts"><p>A. 1/3</p><p>B. 1/6</p><p>C. 1/2</p><p>D. 2/3</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★</div>
+<p>5 本不同的书随机选 2 本，其中包含某本指定书的概率是（　）。</p>
+<div class="opts"><p>A. 2/5</p><p>B. 1/5</p><p>C. 1/2</p><p>D. 2/3</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★</div>
+<p>从 1、2、3、4、5 中随机取两个不同的数，两数都是奇数的概率是（　）。</p>
+<div class="opts"><p>A. 2/5</p><p>B. 1/2</p><p>C. 3/5</p><p>D. 3/10</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★</div>
+<p>一枚骰子掷一次，点数大于 3 的概率是（　）。</p>
+<div class="opts"><p>A. 1/3</p><p>B. 1/2</p><p>C. 2/3</p><p>D. 1/6</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★</div>
+<p>3 个球随机放入 4 个盒子（可空盒），某指定盒子空着的概率是（　）。</p>
+<div class="opts"><p>A. 1/4</p><p>B. 3/16</p><p>C. 27/64</p><p>D. 37/64</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★</div>
+<p>两人独立射击，命中率分别为 0.8 和 0.5，至少一人命中的概率是（　）。</p>
+<div class="opts"><p>A. 0.4</p><p>B. 0.5</p><p>C. 0.9</p><p>D. 0.8</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>从 3 男 4 女中随机选 3 人，至少有 1 名男生的概率是（　）。</p>
+<div class="opts"><p>A. 4/35</p><p>B. 29/35</p><p>C. 33/35</p><p>D. 31/35</p></div>
+</div>
+<div class="q">
+<div class="qh">第 17 题　★★★</div>
+<p>掷两枚骰子，至少一枚出现 6 点的概率是（　）。</p>
+<div class="opts"><p>A. 5/36</p><p>B. 1/6</p><p>C. 11/36</p><p>D. 25/36</p></div>
+</div>
+<div class="q">
+<div class="qh">第 18 题　★★</div>
+<p>5 张奖券只有 1 张有奖，3 人依次各抽 1 张（不放回），第 1 人与第 3 人中奖概率的关系是（　）。</p>
+<div class="opts"><p>A. 一样大</p><p>B. 第 1 人大</p><p>C. 第 3 人大</p><p>D. 无法比较</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.B　2.C　3.D　4.A　5.B　6.B　7.D　8.B　9.A　10.A　11.A　12.D　13.B　14.C　15.C　16.D　17.C　18.A</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：B</div>
+<p>偶数点为 2、4、6 共 3 种，总结果 6 种，P = 3/6 = 1/2。</p>
+<p><b>技巧点：</b>先数满足条件的点数个数，再除以 6。</p>
+<p class="ans-line">答案：B（1/2）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★　正确答案：C</div>
+<p>总结果 4 种（正正、正反、反正、反反），一正一反有 2 种，P = 2/4 = 1/2。</p>
+<p><b>技巧点：</b>两枚硬币要区分（或不区分但口径一致）。</p>
+<p class="ans-line">答案：C（1/2）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★　正确答案：D</div>
+<p>红桃 13 张，P = 13/52 = 1/4。</p>
+<p><b>技巧点：</b>整副牌每花色 13 张。</p>
+<p class="ans-line">答案：D（1/4）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★　正确答案：A</div>
+<p>总结果 36 种；和为 7 的组合 (1,6)(2,5)(3,4)(4,3)(5,2)(6,1) 共 6 种，P = 6/36 = 1/6。</p>
+<p><b>技巧点：</b>和为 7 的组合最多（6 种），是最高频考法。</p>
+<p class="ans-line">答案：A（1/6）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★　正确答案：B</div>
+<p>和为 8 的组合 (2,6)(3,5)(4,4)(5,3)(6,2) 共 5 种，P = 5/36。</p>
+<p><b>技巧点：</b>和为 8 只有 5 种，比和为 7 少 1 种。</p>
+<p class="ans-line">答案：B（5/36）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★　正确答案：B</div>
+<p>分母 C(5,2) = 10；分子 C(3,1)×C(2,1) = 6；P = 6/10 = 3/5。</p>
+<p><b>技巧点：</b>男女混合用乘法组合。</p>
+<p class="ans-line">答案：B（3/5）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★　正确答案：D</div>
+<p>分母 C(5,2) = 10，分子 C(3,2) = 3，P = 3/10。</p>
+<p><b>技巧点：</b>都是红 = 从红球里取够个数。</p>
+<p class="ans-line">答案：D（3/10）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★　正确答案：B</div>
+<p>总结果 36 种，相同有 (1,1)…(6,6) 共 6 种，P = 6/36 = 1/6。</p>
+<p><b>技巧点：</b>两次独立，共 6×6 种。</p>
+<p class="ans-line">答案：B（1/6）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：A</div>
+<p>3 的倍数有 0、3、6、9 共 4 个（0 = 3×0），P = 4/10 = 2/5。</p>
+<p><b>技巧点：</b>0 是任何非零整数的倍数，易漏。</p>
+<p class="ans-line">答案：A（2/5）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★　正确答案：A</div>
+<p>分母 C(4,2) = 6；和为偶 = 同奇或同偶，C(2,2)+C(2,2) = 2；P = 2/6 = 1/3。</p>
+<p><b>技巧点：</b>和为偶 ⇔ 同奇偶。</p>
+<p class="ans-line">答案：A（1/3）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★　正确答案：A</div>
+<p>分母 C(5,2) = 10；含指定那本 = 再从剩下 4 本选 1 本，分子 4；P = 4/10 = 2/5。</p>
+<p><b>技巧点：</b>含指定元素 = 剩下随便挑。</p>
+<p class="ans-line">答案：A（2/5）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★　正确答案：D</div>
+<p>分母 C(5,2) = 10；奇数有 1、3、5，C(3,2) = 3；P = 3/10。</p>
+<p><b>技巧点：</b>先数奇偶各几个。</p>
+<p class="ans-line">答案：D（3/10）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★　正确答案：B</div>
+<p>大于 3 的点数为 4、5、6 共 3 种，P = 3/6 = 1/2。</p>
+<p><b>技巧点：</b>大于 3 不含 3。</p>
+<p class="ans-line">答案：B（1/2）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★　正确答案：C</div>
+<p>每个球避开该盒有 3 种选择，总 4^3 = 64 种，避开的有 3^3 = 27 种，P = 27/64。</p>
+<p><b>技巧点：</b>独立分步，用乘方计数。</p>
+<p class="ans-line">答案：C（27/64）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★　正确答案：C</div>
+<p>P = 1 − (1−0.8)(1−0.5) = 1 − 0.2×0.5 = 1 − 0.1 = 0.9。</p>
+<p><b>技巧点：</b>至少一个 = 1 − 全都没有。</p>
+<p class="ans-line">答案：C（0.9）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：D</div>
+<p>P = 1 − 全女 = 1 − C(4,3)/C(7,3) = 1 − 4/35 = 31/35。</p>
+<p><b>技巧点：</b>至少一个常用正难则反。</p>
+<p class="ans-line">答案：D（31/35）</p>
+</div>
+<div class="q">
+<div class="qh">第 17 题　★★★　正确答案：C</div>
+<p>P = 1 − 两枚都不是 6 = 1 − (5/6)² = 1 − 25/36 = 11/36。</p>
+<p><b>技巧点：</b>至少一个 6 = 1 − 一个 6 都没有。</p>
+<p class="ans-line">答案：C（11/36）</p>
+</div>
+<div class="q">
+<div class="qh">第 18 题　★★　正确答案：A</div>
+<p>抽签公平性：不放回抽签与顺序无关，每人中奖概率都是 1/5。</p>
+<p><b>技巧点：</b>不放回抽签人人机会均等，是高频结论。</p>
+<p class="ans-line">答案：A（一样大）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

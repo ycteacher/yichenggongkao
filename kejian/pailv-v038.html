@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V038 · 相邻捆绑、不相邻插空、特殊元素优先 · 排列组合与概率 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#6D28D9; --c2:#A78BFA; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🎲 数量关系 · 排列组合与概率 · 精讲</div>
+  <h1>V038 · 相邻捆绑、不相邻插空、特殊元素优先</h1>
+  <div class="meta">所属主干：E 排列组合与概率　｜　小题型：M17 基础排列组合　｜　配套题量：18 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>排列组合的三大套路：相邻用捆绑、不相邻用插空、特殊元素优先安排。 掌握这三招，八成「有限制条件」的排列题都能拿下。</p>
+<p>识别信号：「必须相邻」「不能相邻」「甲必须站两端」「女生不能站一起」。</p>
+<p>捆绑法：把相邻元素看成一个整体，先内部排列，再整体参与排列。</p>
+<p>插空法：先排无限制元素，再把不相邻元素插入空隙（含两端）。</p>
+<p>优先法：有特殊位置要求的人先安排。</p>
+<p>录课落点：先讲捆绑，再讲插空，最后讲「相邻 + 不相邻」混合。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 捆绑法（必须相邻）</p>
+<p>步骤：</p>
+<ol class="steps"><li>把相邻的 k 个元素捆成 1 个整体；</li><li>整体与其余元素一起排列；</li><li>乘上整体内部的排列数 k!。例：4 人排队，甲乙必须相邻 → 3! × 2! = 12。</li></ol>
+<p>2. 插空法（不能相邻）</p>
+<p>步骤：</p>
+<ol class="steps"><li>先排没有限制的元素；</li><li>数出空隙（含两端，共 n+1 个）；</li><li>从空隙中选位置插入不相邻元素并排列。例：3 女 2 男，女生互不相邻 → 先排 2 男（2!），有 3 个空，插入 3 女排列 A(3,3) = 6，共 2 × 6 = 12。</li></ol>
+<p>3. 特殊元素优先</p>
+<p>甲必须站两端：先给甲选 2 个端点之一，其余全排列。</p>
+<p>4. 三个坑</p>
+<table><tr><th>坑</th><th>正解</th></tr><tr><td>捆绑后忘记乘内部排列</td><td>要乘 k!</td></tr><tr><td>插空时漏掉两端</td><td>空隙数是 n+1</td></tr><tr><td>先插空再排主体</td><td>先排主体，再插空</td></tr></table>
+<p>口诀：相邻捆绑乘内部，不相邻先排再插空；特殊位置先安排。</p>
+<h2 class="sec">三、配套题目（共 18 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★★</div>
+<p>4 个人排成一排，甲、乙两人必须相邻，有多少种排法？</p>
+<div class="opts"><p>A. 14.4种</p><p>B. 12种</p><p>C. 9.6种</p><p>D. 18种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★</div>
+<p>4 个人排成一排，甲、乙两人不能相邻，有多少种排法？</p>
+<div class="opts"><p>A. 14.4种</p><p>B. 9.6种</p><p>C. 18种</p><p>D. 12种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★</div>
+<p>5 个人排成一排，甲、乙两人必须相邻，有多少种排法？</p>
+<div class="opts"><p>A. 57.6种</p><p>B. 38.4种</p><p>C. 48种</p><p>D. 72种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>5 个人排成一排，甲、乙两人不能相邻，有多少种排法？</p>
+<div class="opts"><p>A. 72种</p><p>B. 86.4种</p><p>C. 57.6种</p><p>D. 108种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★</div>
+<p>3 名女生和 2 名男生排成一排，3 名女生必须站在一起，有多少种排法？</p>
+<div class="opts"><p>A. 36种</p><p>B. 43.2种</p><p>C. 28.8种</p><p>D. 54种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★★</div>
+<p>3 名女生和 2 名男生排成一排，3 名女生互不相邻，有多少种排法？</p>
+<div class="opts"><p>A. 14.4种</p><p>B. 9.6种</p><p>C. 12种</p><p>D. 18种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★</div>
+<p>4 名男生和 3 名女生排成一排，3 名女生互不相邻，有多少种排法？</p>
+<div class="opts"><p>A. 1440种</p><p>B. 1728种</p><p>C. 1152种</p><p>D. 2160种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★</div>
+<p>5 个人排成一排，甲、乙、丙三人必须相邻，有多少种排法？</p>
+<div class="opts"><p>A. 43.2种</p><p>B. 28.8种</p><p>C. 36种</p><p>D. 54种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>5 个人排成一排，甲必须站在两端之一，有多少种排法？</p>
+<div class="opts"><p>A. 57.6种</p><p>B. 38.4种</p><p>C. 48种</p><p>D. 72种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★</div>
+<p>5 个人排成一排，甲不能站在两端，有多少种排法？</p>
+<div class="opts"><p>A. 72种</p><p>B. 86.4种</p><p>C. 57.6种</p><p>D. 108种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★</div>
+<p>6 个人排成一排，甲、乙必须相邻，丙、丁必须相邻，有多少种排法？</p>
+<div class="opts"><p>A. 96种</p><p>B. 115.2种</p><p>C. 76.8种</p><p>D. 144种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★</div>
+<p>3 名女生和 3 名男生排成一排，3 名女生必须站在一起，有多少种排法？</p>
+<div class="opts"><p>A. 172.8种</p><p>B. 115.2种</p><p>C. 216种</p><p>D. 144种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★</div>
+<p>4 个人排成一排，甲不站排头，有多少种排法？</p>
+<div class="opts"><p>A. 21.6种</p><p>B. 14.4种</p><p>C. 27种</p><p>D. 18种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★</div>
+<p>5 个人排成一排，甲、乙相邻且甲在乙左边，有多少种排法？</p>
+<div class="opts"><p>A. 28.8种</p><p>B. 24种</p><p>C. 19.2种</p><p>D. 36种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★</div>
+<p>2 名女生和 3 名男生排成一排，2 名女生不相邻，有多少种排法？</p>
+<div class="opts"><p>A. 86.4种</p><p>B. 72种</p><p>C. 57.6种</p><p>D. 108种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>4 个人排成一排，甲、乙两人相邻，丙不站排头，有多少种排法？</p>
+<div class="opts"><p>A. 9.6种</p><p>B. 6.4种</p><p>C. 12种</p><p>D. 8种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 17 题　★★★</div>
+<p>5 个人排成一排，甲、乙相邻，丙、丁不相邻，有多少种排法？</p>
+<div class="opts"><p>A. 28.8种</p><p>B. 24种</p><p>C. 19.2种</p><p>D. 36种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 18 题　★★</div>
+<p>3 个人排成一排，甲必须站中间，有多少种排法？</p>
+<div class="opts"><p>A. 2.4种</p><p>B. 2种</p><p>C. 1.6种</p><p>D. 3种</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.B　2.D　3.C　4.A　5.A　6.C　7.A　8.C　9.C　10.A　11.A　12.D　13.D　14.B　15.B　16.D　17.B　18.B</div>
+<div class="q">
+<div class="qh">第 1 题　★★　正确答案：B</div>
+<p>甲乙捆绑成 1 个整体，与其余 2 人共 3 个元素排列：3! = 6；内部 2! = 2；共 12 种。</p>
+<p><b>技巧点：</b>捆绑后乘内部排列。</p>
+<p class="ans-line">答案：B（12种）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★　正确答案：D</div>
+<p>总排法 4! = 24；相邻 12 种；不相邻 24 − 12 = 12 种。</p>
+<p><b>技巧点：</b>不相邻可用「总数 − 相邻」。</p>
+<p class="ans-line">答案：D（12种）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★　正确答案：C</div>
+<p>捆绑后 4 个元素：4! = 24；内部 2! = 2；共 48 种。</p>
+<p><b>技巧点：</b>捆绑法。</p>
+<p class="ans-line">答案：C（48种）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：A</div>
+<p>总 120；相邻 48；不相邻 72 种。</p>
+<p><b>技巧点：</b>总数减相邻。</p>
+<p class="ans-line">答案：A（72种）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★　正确答案：A</div>
+<p>3 女捆绑成 1 个整体，与 2 男共 3 个元素：3! = 6；女生内部 3! = 6；共 36 种。</p>
+<p><b>技巧点：</b>整体排列 × 内部排列。</p>
+<p class="ans-line">答案：A（36种）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★★　正确答案：C</div>
+<p>先排 2 男（2! = 2），形成 3 个空；3 女插入并排列 A(3,3) = 6；共 12 种。</p>
+<p><b>技巧点：</b>插空法，空隙数 = 2+1 = 3。</p>
+<p class="ans-line">答案：C（12种）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★　正确答案：A</div>
+<p>先排 4 男（4! = 24），形成 5 个空；选 3 个空插入女生并排列 C(5,3)×3! = 10×6 = 60；共 1440 种。</p>
+<p><b>技巧点：</b>插空：先选空再排序。</p>
+<p class="ans-line">答案：A（1440种）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★　正确答案：C</div>
+<p>三人捆绑成 1 个整体，与其余 2 人共 3 个元素：3! = 6；内部 3! = 6；共 36 种。</p>
+<p><b>技巧点：</b>多人捆绑同样乘内部全排列。</p>
+<p class="ans-line">答案：C（36种）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：C</div>
+<p>甲有 2 个端点可选；其余 4 人全排列 4! = 24；共 48 种。</p>
+<p><b>技巧点：</b>特殊元素优先。</p>
+<p class="ans-line">答案：C（48种）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★　正确答案：A</div>
+<p>总 120；甲站两端 48；甲不站两端 72 种。</p>
+<p><b>技巧点：</b>正难则反。</p>
+<p class="ans-line">答案：A（72种）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★　正确答案：A</div>
+<p>甲乙捆绑、丙丁捆绑，与其余 2 人共 4 个元素：4! = 24；两个内部各 2!；共 96 种。</p>
+<p><b>技巧点：</b>两组捆绑分别乘内部。</p>
+<p class="ans-line">答案：A（96种）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★　正确答案：D</div>
+<p>女生捆绑成 1 个整体，与 3 男共 4 个元素：4! = 24；女生内部 3! = 6；共 144 种。</p>
+<p><b>技巧点：</b>捆绑法。</p>
+<p class="ans-line">答案：D（144种）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★　正确答案：D</div>
+<p>总 24；甲站排头 3! = 6；共 18 种。</p>
+<p><b>技巧点：</b>正难则反。</p>
+<p class="ans-line">答案：D（18种）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★　正确答案：B</div>
+<p>甲乙捆绑且顺序固定（只有 1 种内部顺序）；4! = 24 种。</p>
+<p><b>技巧点：</b>相邻但顺序固定，不再乘 2。</p>
+<p class="ans-line">答案：B（24种）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★　正确答案：B</div>
+<p>先排 3 男（3! = 6），形成 4 个空；2 女插入排列 A(4,2) = 12；共 72 种。</p>
+<p><b>技巧点：</b>插空法。</p>
+<p class="ans-line">答案：B（72种）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：D</div>
+<p>甲乙捆绑后与丙、丁共 3 个元素：3!×2 = 12；其中丙站排头的情况：甲乙整体与丁排后两位 2!×2 = 4，故 12 − 4 = 8 种。</p>
+<p><b>技巧点：</b>先捆绑再排除不合条件。</p>
+<p class="ans-line">答案：D（8种）</p>
+</div>
+<div class="q">
+<div class="qh">第 17 题　★★★　正确答案：B</div>
+<p>甲乙捆绑后与丙、丁、戊共 4 个元素，先排含甲乙整体、戊（2 个主体）再插丙丁：2!×2×A(3,2) = 2×2×6 = 24 种。</p>
+<p><b>技巧点：</b>混合捆绑与插空，先处理相邻再处理不相邻。</p>
+<p class="ans-line">答案：B（24种）</p>
+</div>
+<div class="q">
+<div class="qh">第 18 题　★★　正确答案：B</div>
+<p>甲固定中间，其余 2 人排列 2! = 2 种。</p>
+<p><b>技巧点：</b>特殊位置优先。</p>
+<p class="ans-line">答案：B（2种）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

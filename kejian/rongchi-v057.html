@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V057 · 交集最大最小与多集合反向构造 · 容斥与集合 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#B91C1C; --c2:#F87171; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🔵 数量关系 · 容斥与集合 · 精讲</div>
+  <h1>V057 · 交集最大最小与多集合反向构造</h1>
+  <div class="meta">所属主干：G 容斥与集合　｜　小题型：M27 最值与反向构造　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>容斥的最值题只考两个方向：交集的最值、并集（都不）的最值。 极端思维是唯一解法。</p>
+<p>识别信号：求「都参加最多/最少」「至少参加一项最少/最多」「都不最多」。</p>
+<p>核心结论：</p>
+<p>A∩B 最大 = min(A,B)；最小 = max(0, A+B−总)；</p>
+<p>并集最小 = max(A,B)（被包含时）；最多 = min(总, A+B−…)；</p>
+<p>都不最多 = 总 − 并集最小 = 总 − max(A,B)。</p>
+<p>录课落点：构造极端情况（一个集合完全包含另一个），让学员看到「最值是怎么取到的」。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 二集合最值表</p>
+<table><tr><th>问</th><th>答</th><th>取到条件</th></tr><tr><td>A∩B 最大</td><td>min(A,B)</td><td>小集合被包含</td></tr><tr><td>A∩B 最小</td><td>max(0, A+B−总)</td><td>尽量不重叠</td></tr><tr><td>A∪B 最大</td><td>min(总, A+B)</td><td>尽量不重叠</td></tr><tr><td>A∪B 最小</td><td>max(A,B)</td><td>一个包含另一个</td></tr><tr><td>都不 最大</td><td>总 − max(A,B)</td><td>并集最小时</td></tr></table>
+<p>2. 三集合最值</p>
+<table><tr><th>问</th><th>答</th></tr><tr><td>A∩B∩C 最大</td><td>min(A,B,C)</td></tr><tr><td>至少一项最少</td><td>max(A,B,C)</td></tr><tr><td>至少一项最多</td><td>min(总, A+B+C)</td></tr></table>
+<p>3. 反向构造思路</p>
+<p>问「都不最多」⇒ 想「并集最少」⇒ 想「大集合包住小集合」。</p>
+<p>问「至少一项最少」⇒ 想「尽量都挤在一个集合里」。</p>
+<p>口诀：交集最大取最小，交集最小补到总；并集最小被包住，都不最多减最大。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>80 人中，A 40 人、B 35 人，两种都参加的人数最多是（　）人。</p>
+<div class="opts"><p>A. 40人</p><p>B. 75人</p><p>C. 0人</p><p>D. 35人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★</div>
+<p>100 人中，A 60 人、B 55 人，两种都参加的人数最少是（　）人。</p>
+<div class="opts"><p>A. 15人</p><p>B. 20人</p><p>C. 10人</p><p>D. 0人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★</div>
+<p>100 人中，A 60 人、B 55 人，两种都参加的人数最多是（　）人。</p>
+<div class="opts"><p>A. 60人</p><p>B. 100人</p><p>C. 55人</p><p>D. 115人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>50 人中，A 30 人、B 28 人，两种都参加的人数最少是（　）人。</p>
+<div class="opts"><p>A. 58人</p><p>B. 2人</p><p>C. 0人</p><p>D. 8人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★</div>
+<p>三集合 A 40 人、B 35 人、C 30 人，三样都参加的人数最多是（　）人。</p>
+<div class="opts"><p>A. 30人</p><p>B. 40人</p><p>C. 105人</p><p>D. 0人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★★</div>
+<p>100 人中，A 60 人、B 55 人，两种都没参加的人数最多是（　）人。</p>
+<div class="opts"><p>A. 45人</p><p>B. 30人</p><p>C. 40人</p><p>D. 50人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★</div>
+<p>80 人中，A 50 人、B 45 人、C 40 人，至少参加一项的人数最少是（　）人。</p>
+<div class="opts"><p>A. 135人</p><p>B. 30人</p><p>C. 50人</p><p>D. 25人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★</div>
+<p>80 人中，A 50 人、B 45 人、C 40 人，至少参加一项的人数最多是（　）人。</p>
+<div class="opts"><p>A. 135人</p><p>B. 55人</p><p>C. 25人</p><p>D. 80人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>70 人中，A 45 人、B 40 人，两种都参加的人数最少是（　）人。</p>
+<div class="opts"><p>A. 0人</p><p>B. 25人</p><p>C. 15人</p><p>D. 85人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★</div>
+<p>70 人中，A 45 人、B 40 人，两种都参加的人数最多是（　）人。</p>
+<div class="opts"><p>A. 40人</p><p>B. 45人</p><p>C. 70人</p><p>D. 85人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★</div>
+<p>三集合 A 50 人、B 45 人、C 40 人（总 100 人），至少参加一项的人数最少是（　）人。</p>
+<div class="opts"><p>A. 135人</p><p>B. 0人</p><p>C. 35人</p><p>D. 50人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★</div>
+<p>60 人中，A 35 人、B 32 人，两种都没参加的人数最多是（　）人。</p>
+<div class="opts"><p>A. 25人</p><p>B. 60人</p><p>C. 28人</p><p>D. 13人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★</div>
+<p>80 人中，A 50 人、B 48 人，两种都参加的人数最少是（　）人。</p>
+<div class="opts"><p>A. 0人</p><p>B. 18人</p><p>C. 32人</p><p>D. 98人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★</div>
+<p>70 人中，A 50 人、B 45 人，两种都参加的人数最少是（　）人。</p>
+<div class="opts"><p>A. 0人</p><p>B. 25人</p><p>C. 20人</p><p>D. 45人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★</div>
+<p>100 人中，A 55 人、B 50 人、C 45 人，三种都没参加的人数最多是（　）人。</p>
+<div class="opts"><p>A. 55人</p><p>B. 45人</p><p>C. 0人</p><p>D. 50人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>120 人中，A 60 人、B 55 人、C 50 人，至少参加一项的人数最少是（　）人。</p>
+<div class="opts"><p>A. 165人</p><p>B. 60人</p><p>C. 0人</p><p>D. 45人</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.D　2.A　3.C　4.D　5.A　6.C　7.C　8.D　9.C　10.A　11.D　12.A　13.B　14.B　15.B　16.B</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：D</div>
+<p>交集最大 = min(40,35) = 35（B 全含于 A 时）。</p>
+<p><b>技巧点：</b>交集最大 = 小集合人数。</p>
+<p class="ans-line">答案：D（35人）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★　正确答案：A</div>
+<p>最小 = 60+55−100 = 15。</p>
+<p><b>技巧点：</b>交集最小 = A+B−总。</p>
+<p class="ans-line">答案：A（15人）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★　正确答案：C</div>
+<p>最大 = min(60,55) = 55。</p>
+<p><b>技巧点：</b>小集合被包含时最大。</p>
+<p class="ans-line">答案：C（55人）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：D</div>
+<p>30+28−50 = 8。</p>
+<p><b>技巧点：</b>补到总数。</p>
+<p class="ans-line">答案：D（8人）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★　正确答案：A</div>
+<p>三交最大 = min(40,35,30) = 30。</p>
+<p><b>技巧点：</b>三交最大取最小集合。</p>
+<p class="ans-line">答案：A（30人）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★★　正确答案：C</div>
+<p>都不最多 = 总 − 并最少 = 100 − max(60,55) = 40。</p>
+<p><b>技巧点：</b>并集最少 = 大集合人数。</p>
+<p class="ans-line">答案：C（40人）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★　正确答案：C</div>
+<p>至少一项最少 = max(50,45,40) = 50（三个集合尽量重叠）。</p>
+<p><b>技巧点：</b>尽量挤在一起。</p>
+<p class="ans-line">答案：C（50人）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★　正确答案：D</div>
+<p>最多不超过总人数 80。</p>
+<p><b>技巧点：</b>上限是总数。</p>
+<p class="ans-line">答案：D（80人）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：C</div>
+<p>45+40−70 = 15。</p>
+<p><b>技巧点：</b>补到总数。</p>
+<p class="ans-line">答案：C（15人）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★　正确答案：A</div>
+<p>min(45,40) = 40。</p>
+<p><b>技巧点：</b>小集合被包含。</p>
+<p class="ans-line">答案：A（40人）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★　正确答案：D</div>
+<p>max(50,45,40) = 50。</p>
+<p><b>技巧点：</b>极端构造：大集合吃掉小集合。</p>
+<p class="ans-line">答案：D（50人）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★　正确答案：A</div>
+<p>都不最多 = 60 − max(35,32) = 25。</p>
+<p><b>技巧点：</b>并集最小时都不最大。</p>
+<p class="ans-line">答案：A（25人）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★　正确答案：B</div>
+<p>50+48−80 = 18。</p>
+<p><b>技巧点：</b>A+B−总。</p>
+<p class="ans-line">答案：B（18人）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★　正确答案：B</div>
+<p>50+45−70 = 25。</p>
+<p><b>技巧点：</b>补到总数。</p>
+<p class="ans-line">答案：B（25人）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★　正确答案：B</div>
+<p>都不最多 = 100 − max(55,50,45) = 100 − 55 = 45。</p>
+<p><b>技巧点：</b>三集合同样反向构造。</p>
+<p class="ans-line">答案：B（45人）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：B</div>
+<p>max(60,55,50) = 60。</p><p>H 最值、构造与周期（6 集）</p>
+<p><b>技巧点：</b>极端情况全挤进 A。</p>
+<p class="ans-line">答案：B（60人）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V039 · 分组分配（均匀/非均匀、去重） · 排列组合与概率 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#6D28D9; --c2:#A78BFA; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🎲 数量关系 · 排列组合与概率 · 精讲</div>
+  <h1>V039 · 分组分配（均匀/非均匀、去重）</h1>
+  <div class="meta">所属主干：E 排列组合与概率　｜　小题型：M18 分组分配　｜　配套题量：17 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>分组分配的最大坑是「均匀分组要去重」。 把 6 人平均分成 3 组，直接 C(6,2)C(4,2)C(2,2) 会把同一分组重复算 3! 次。</p>
+<p>识别信号：「平均分成几组」「每组几人」「分给几个不同的…」。</p>
+<p>非均匀分组：各组人数不同，直接连乘，不除。</p>
+<p>均匀分组：各组人数相同，要除以组数的阶乘去重。</p>
+<p>分配：分给不同对象时，再乘对象数的排列。</p>
+<p>录课落点：先讲非均匀，再讲均匀去重，最后讲「分组 + 分配」两步走。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 两类分组</p>
+<table><tr><th>类型</th><th>特征</th><th>做法</th></tr><tr><td>非均匀分组</td><td>各组人数不同（如 1、2、3）</td><td>直接 C 连乘</td></tr><tr><td>均匀分组</td><td>各组人数相同（如 2、2、2）</td><td>C 连乘后 ÷ 组数!</td></tr></table>
+<p>2. 为什么要除</p>
+<p>6 人分 3 组每组 2 人：C(6,2)C(4,2)C(2,2) = 15 × 6 × 1 = 90。</p>
+<p>但「先选 AB 组、再选 CD 组」与「先选 CD 组、再选 AB 组」是同一种分法，重复了 3! = 6 次。</p>
+<p>故实际分组数 = 90 ÷ 6 = 15。</p>
+<p>3. 分组后再分配</p>
+<p>若分给 3 个不同的人/岗位，再乘 3!。</p>
+<p>例：6 人平均分 3 组，分给 3 个不同任务 = 15 × 6 = 90。</p>
+<p>4. 三个坑</p>
+<table><tr><th>坑</th><th>正解</th></tr><tr><td>均匀分组不除</td><td>除以组数阶乘</td></tr><tr><td>非均匀也去除</td><td>只在组大小相同时除</td></tr><tr><td>分组分配漏乘对象排列</td><td>分给不同对象要乘</td></tr></table>
+<p>口诀：非均匀直接乘，均匀分组除以阶乘；分给不同对象，再乘对象排列。</p>
+<h2 class="sec">三、配套题目（共 17 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★★★</div>
+<p>6 个人平均分成 3 组，每组 2 人，有多少种分法？</p>
+<div class="opts"><p>A. 18种</p><p>B. 12种</p><p>C. 15种</p><p>D. 22.5种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★</div>
+<p>6 个人分成 1 人、2 人、3 人三组，有多少种分法？</p>
+<div class="opts"><p>A. 72种</p><p>B. 48种</p><p>C. 90种</p><p>D. 60种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★★</div>
+<p>6 个人平均分成 3 组，每组 2 人，再分给 3 个不同的任务，有多少种分配方法？</p>
+<div class="opts"><p>A. 108种</p><p>B. 72种</p><p>C. 135种</p><p>D. 90种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>4 个人平均分成 2 组，每组 2 人，有多少种分法？</p>
+<div class="opts"><p>A. 3.6种</p><p>B. 2.4种</p><p>C. 4.5种</p><p>D. 3种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★</div>
+<p>5 个人分成 2 人、2 人、1 人三组，有多少种分法？</p>
+<div class="opts"><p>A. 18种</p><p>B. 15种</p><p>C. 12种</p><p>D. 22.5种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★★</div>
+<p>10 个人平均分成 2 组，每组 5 人，有多少种分法？</p>
+<div class="opts"><p>A. 151.2种</p><p>B. 100.8种</p><p>C. 126种</p><p>D. 189种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★</div>
+<p>9 个人平均分成 3 组，每组 3 人，有多少种分法？</p>
+<div class="opts"><p>A. 336种</p><p>B. 280种</p><p>C. 224种</p><p>D. 420种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★</div>
+<p>4 个人分成 1 人、3 人两组，有多少种分法？</p>
+<div class="opts"><p>A. 4种</p><p>B. 4.8种</p><p>C. 3.2种</p><p>D. 6种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>5 个人中选 2 人组成一组，其余 3 人组成另一组，有多少种分法？</p>
+<div class="opts"><p>A. 12种</p><p>B. 10种</p><p>C. 8种</p><p>D. 15种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★</div>
+<p>8 个人平均分成 4 组，每组 2 人，有多少种分法？</p>
+<div class="opts"><p>A. 126种</p><p>B. 105种</p><p>C. 84种</p><p>D. 157.5种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★</div>
+<p>6 个人分成 2 人、4 人两组，有多少种分法？</p>
+<div class="opts"><p>A. 18种</p><p>B. 12种</p><p>C. 15种</p><p>D. 22.5种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★</div>
+<p>6 个人平均分成 3 组，每组 2 人，再从 3 组中选 1 组去打扫卫生，有多少种选法？</p>
+<div class="opts"><p>A. 45种</p><p>B. 54种</p><p>C. 36种</p><p>D. 67.5种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★</div>
+<p>4 个不同的小球平均分成 2 堆，每堆 2 个，有多少种分法？</p>
+<div class="opts"><p>A. 3.6种</p><p>B. 2.4种</p><p>C. 4.5种</p><p>D. 3种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★</div>
+<p>5 个人分成 2 人、3 人两组，再分给 2 个不同任务，有多少种分配方法？</p>
+<div class="opts"><p>A. 20种</p><p>B. 24种</p><p>C. 16种</p><p>D. 30种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★</div>
+<p>12 个人平均分成 3 组，每组 4 人，有多少种分法？</p>
+<div class="opts"><p>A. 5775种</p><p>B. 6930种</p><p>C. 4620种</p><p>D. 8662.5种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>3 个人分成 1 人、1 人、1 人三组，有多少种分法？</p>
+<div class="opts"><p>A. 1种</p><p>B. 1.2种</p><p>C. 0.8种</p><p>D. 1.5种</p></div>
+</div>
+<div class="q">
+<div class="qh">第 17 题　★★</div>
+<p>7 个人分成 3 人、4 人两组，有多少种分法？</p>
+<div class="opts"><p>A. 42种</p><p>B. 28种</p><p>C. 35种</p><p>D. 52.5种</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.C　2.D　3.D　4.D　5.B　6.C　7.B　8.A　9.B　10.B　11.C　12.A　13.D　14.A　15.A　16.A　17.C</div>
+<div class="q">
+<div class="qh">第 1 题　★★★　正确答案：C</div>
+<p>C(6,2)C(4,2)C(2,2) ÷ 3! = 90 ÷ 6 = 15 种。</p>
+<p><b>技巧点：</b>均匀分组要除以组数阶乘。</p>
+<p class="ans-line">答案：C（15种）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★　正确答案：D</div>
+<p>C(6,1)C(5,2)C(3,3) = 6 × 10 × 1 = 60 种。</p>
+<p><b>技巧点：</b>非均匀分组直接连乘。</p>
+<p class="ans-line">答案：D（60种）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★★　正确答案：D</div>
+<p>分组 15 种；分给 3 个不同任务乘 3! = 6；共 90 种。</p>
+<p><b>技巧点：</b>先分组再分配。</p>
+<p class="ans-line">答案：D（90种）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：D</div>
+<p>C(4,2) ÷ 2! = 6 ÷ 2 = 3 种。</p>
+<p><b>技巧点：</b>两组人数相同，除以 2!。</p>
+<p class="ans-line">答案：D（3种）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★　正确答案：B</div>
+<p>C(5,2)C(3,2)C(1,1) ÷ 2! = 10 × 3 ÷ 2 = 15 种。</p>
+<p><b>技巧点：</b>只有两组人数相同，除以 2!。</p>
+<p class="ans-line">答案：B（15种）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★★　正确答案：C</div>
+<p>C(10,5) ÷ 2! = 252 ÷ 2 = 126 种。</p>
+<p><b>技巧点：</b>两组相同，除以 2!。</p>
+<p class="ans-line">答案：C（126种）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★　正确答案：B</div>
+<p>C(9,3)C(6,3)C(3,3) ÷ 3! = 84 × 20 ÷ 6 = 280 种。</p>
+<p><b>技巧点：</b>均匀分组除以 3!。</p>
+<p class="ans-line">答案：B（280种）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★　正确答案：A</div>
+<p>C(4,1) = 4 种。</p>
+<p><b>技巧点：</b>非均匀分组直接选。</p>
+<p class="ans-line">答案：A（4种）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：B</div>
+<p>C(5,2) = 10 种。</p>
+<p><b>技巧点：</b>非均匀（2 人与 3 人）不用除。</p>
+<p class="ans-line">答案：B（10种）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★　正确答案：B</div>
+<p>C(8,2)C(6,2)C(4,2)C(2,2) ÷ 4! = 28×15×6×1 ÷ 24 = 2520 ÷ 24 = 105 种。</p>
+<p><b>技巧点：</b>四组均匀，除以 4!。</p>
+<p class="ans-line">答案：B（105种）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★　正确答案：C</div>
+<p>C(6,2) = 15 种。</p>
+<p><b>技巧点：</b>非均匀，直接选。</p>
+<p class="ans-line">答案：C（15种）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★　正确答案：A</div>
+<p>分组 15 种；选 1 组 3 种；共 45 种。</p>
+<p><b>技巧点：</b>先分组再选组。</p>
+<p class="ans-line">答案：A（45种）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★　正确答案：D</div>
+<p>C(4,2) ÷ 2! = 3 种。</p>
+<p><b>技巧点：</b>小球不同，分组同样去重。</p>
+<p class="ans-line">答案：D（3种）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★　正确答案：A</div>
+<p>分组 C(5,2) = 10；分给 2 个任务乘 2! = 2；共 20 种。</p>
+<p><b>技巧点：</b>分组后分配。</p>
+<p class="ans-line">答案：A（20种）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★　正确答案：A</div>
+<p>C(12,4)C(8,4)C(4,4) ÷ 3! = 495×70×1 ÷ 6 = 34650 ÷ 6 = 5775 种。</p>
+<p><b>技巧点：</b>均匀分组去重。</p>
+<p class="ans-line">答案：A（5775种）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：A</div>
+<p>三组人数相同，C(3,1)C(2,1)C(1,1) ÷ 3! = 6 ÷ 6 = 1 种。</p>
+<p><b>技巧点：</b>每人一组只有 1 种分法。</p>
+<p class="ans-line">答案：A（1种）</p>
+</div>
+<div class="q">
+<div class="qh">第 17 题　★★　正确答案：C</div>
+<p>C(7,3) = 35 种。</p>
+<p><b>技巧点：</b>非均匀分组。</p>
+<p class="ans-line">答案：C（35种）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

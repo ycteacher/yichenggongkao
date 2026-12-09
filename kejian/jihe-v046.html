@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V046 · 割补、等积变形与阴影面积 · 几何问题 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#0F766E; --c2:#2DD4BF; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">📐 数量关系 · 几何问题 · 精讲</div>
+  <h1>V046 · 割补、等积变形与阴影面积</h1>
+  <div class="meta">所属主干：F 几何问题　｜　小题型：M21 平面进阶　｜　配套题量：18 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>阴影面积 = 整体 − 空白；同底等高的三角形面积相等。 割补思想是几何题的「动手能力」。</p>
+<p>识别信号：求阴影部分面积、图形被切割/挖去、中点连线、等积变形。</p>
+<p>两大工具：① 割补（平移拼接、整体减空白）② 等积变形（同底等高、中线平分）。</p>
+<p>标准流程：先看能不能整体减空白 → 再看能否平移拼接 → 最后用等积变形转化。</p>
+<p>录课落点：画图意识要强；圆环、叶形、四角空白圆是固定套路。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 割补三招</p>
+<table><tr><th>招</th><th>适用</th></tr><tr><td>整体 − 空白</td><td>正方形挖圆、矩形挖小矩形</td></tr><tr><td>平移拼接</td><td>L 形、阶梯形拼成规则图形</td></tr><tr><td>对称复制</td><td>叶形、花瓣形</td></tr></table>
+<p>2. 等积变形结论</p>
+<p>同底等高的三角形面积相等；</p>
+<p>三角形一条中线把它分成两个等积三角形；</p>
+<p>平行四边形对角线分成两个等积三角形；</p>
+<p>矩形四边中点连线得菱形，面积为矩形的一半。</p>
+<p>3. 高频阴影模型</p>
+<table><tr><th>模型</th><th>结果</th></tr><tr><td>圆环</td><td>S = π(R² − r²)</td></tr><tr><td>正方形内最大圆外</td><td>S = a² − π(a/2)²</td></tr><tr><td>四角四分之一圆（合成一个圆）</td><td>S = a² − πr²</td></tr><tr><td>相邻等腰直角三角形拼接</td><td>直接割补成长方形</td></tr></table>
+<p>口诀：阴影先想减空白，等积就看同底高；中线中点有结论，圆环大平小减掉。</p>
+<h2 class="sec">三、配套题目（共 18 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>边长为 4 的正方形，四个角各剪去一个边长为 1 的小正方形，剩余部分面积是（　）。</p>
+<div class="opts"><p>A. 16</p><p>B. 8</p><p>C. 14</p><p>D. 12</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★</div>
+<p>长 10、宽 6 的长方形，中间挖去一个长 4、宽 2 的小长方形，剩余面积是（　）。</p>
+<div class="opts"><p>A. 52</p><p>B. 60</p><p>C. 56</p><p>D. 48</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★</div>
+<p>大圆半径为 4，内含同心小圆半径为 2，圆环面积是（　）。</p>
+<div class="opts"><p>A. 12π</p><p>B. 4π</p><p>C. 8π</p><p>D. 16π</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>边长为 4 的正方形内部作一个最大的圆，圆外部分（阴影）面积是（　）。</p>
+<div class="opts"><p>A. 16−2π</p><p>B. 16−4π</p><p>C. 4π</p><p>D. 8−4π</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★</div>
+<p>三角形 ABC 中，D 是 BC 边的中点，若△ABC 面积为 30，则△ABD 面积是（　）。</p>
+<div class="opts"><p>A. 30</p><p>B. 15</p><p>C. 10</p><p>D. 20</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★</div>
+<p>平行四边形被一条对角线分成两个三角形，若平行四边形面积为 28，则每个三角形面积是（　）。</p>
+<div class="opts"><p>A. 28</p><p>B. 7</p><p>C. 14</p><p>D. 21</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★</div>
+<p>长 8、宽 4 的矩形，依次连接四边中点得到一个四边形，其面积是（　）。</p>
+<div class="opts"><p>A. 32</p><p>B. 8</p><p>C. 12</p><p>D. 16</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★</div>
+<p>边长为 6 的正方形，四个角各画一个半径为 1 的四分之一圆（空白），阴影面积是（　）。</p>
+<div class="opts"><p>A. 36−π</p><p>B. 36−4π</p><p>C. 36−2π</p><p>D. 32−π</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>三角形底边不变，高变为原来的 3 倍，若原面积为 10，则新面积是（　）。</p>
+<div class="opts"><p>A. 10</p><p>B. 20</p><p>C. 40</p><p>D. 30</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★</div>
+<p>梯形 ABCD 中 AB∥CD，AB = 10、CD = 6、高为 4，连接 AC，则△ACD 的面积是（　）。</p>
+<div class="opts"><p>A. 24</p><p>B. 12</p><p>C. 20</p><p>D. 16</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★</div>
+<p>圆的半径为 3，其内接正方形的面积是（　）。</p>
+<div class="opts"><p>A. 18</p><p>B. 36</p><p>C. 9</p><p>D. 12</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★</div>
+<p>长 5、宽 3 的长方形，顺次连接各边中点所得四边形的面积是（　）。</p>
+<div class="opts"><p>A. 15</p><p>B. 10</p><p>C. 7.5</p><p>D. 8</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★</div>
+<p>边长为 2 的正方形，一边向外作一个腰长为 2 的等腰直角三角形，组合图形面积是（　）。</p>
+<div class="opts"><p>A. 4</p><p>B. 8</p><p>C. 5</p><p>D. 6</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★</div>
+<p>直径为 8 的半圆面积是（　）。</p>
+<div class="opts"><p>A. 2π</p><p>B. 4π</p><p>C. 8π</p><p>D. 16π</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★</div>
+<p>同心圆半径分别为 3 和 5，圆环面积是（　）。</p>
+<div class="opts"><p>A. 8π</p><p>B. 16π</p><p>C. 12π</p><p>D. 34π</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★</div>
+<p>直角三角形两直角边分别为 6 和 8，面积是（　）。</p>
+<div class="opts"><p>A. 48</p><p>B. 24</p><p>C. 28</p><p>D. 20</p></div>
+</div>
+<div class="q">
+<div class="qh">第 17 题　★</div>
+<p>平行四边形面积为 42，底边长为 7，则对应的高是（　）。</p>
+<div class="opts"><p>A. 6</p><p>B. 7</p><p>C. 8</p><p>D. 12</p></div>
+</div>
+<div class="q">
+<div class="qh">第 18 题　★</div>
+<p>边长为 5 的正方形，剪去一个边长为 3 的小正方形（一角），剩余面积是（　）。</p>
+<div class="opts"><p>A. 25</p><p>B. 9</p><p>C. 16</p><p>D. 20</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.D　2.A　3.A　4.B　5.B　6.C　7.D　8.A　9.D　10.B　11.A　12.C　13.D　14.C　15.B　16.B　17.A　18.C</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：D</div>
+<p>S = 4×4 − 4×1×1 = 16 − 4 = 12。</p>
+<p><b>技巧点：</b>整体减去剪掉的部分。</p>
+<p class="ans-line">答案：D（12）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★　正确答案：A</div>
+<p>S = 10×6 − 4×2 = 60 − 8 = 52。</p>
+<p><b>技巧点：</b>整体减空白。</p>
+<p class="ans-line">答案：A（52）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★　正确答案：A</div>
+<p>S = π(4² − 2²) = π(16−4) = 12π。</p>
+<p><b>技巧点：</b>圆环 = 大圆减小圆。</p>
+<p class="ans-line">答案：A（12π）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：B</div>
+<p>正方形 16，最大圆半径 2 面积 4π；阴影 = 16 − 4π。</p>
+<p><b>技巧点：</b>最大圆直径 = 正方形边长。</p>
+<p class="ans-line">答案：B（16−4π）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★　正确答案：B</div>
+<p>中线平分面积：S(ABD) = 30/2 = 15。</p>
+<p><b>技巧点：</b>中线把三角形分成两个等积三角形。</p>
+<p class="ans-line">答案：B（15）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★　正确答案：C</div>
+<p>对角线平分：28/2 = 14。</p>
+<p><b>技巧点：</b>平行四边形对角线分出两个等积三角形。</p>
+<p class="ans-line">答案：C（14）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★　正确答案：D</div>
+<p>中点四边形为菱形，面积 = 矩形的一半 = 8×4/2 = 16。</p>
+<p><b>技巧点：</b>四边中点连线面积为原图形一半。</p>
+<p class="ans-line">答案：D（16）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★　正确答案：A</div>
+<p>四个四分之一圆拼成一个半径 1 的整圆，面积 π；阴影 = 36 − π。</p>
+<p><b>技巧点：</b>四角四分之一圆合成一个圆。</p>
+<p class="ans-line">答案：A（36−π）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：D</div>
+<p>S 与高成正比：10×3 = 30。</p>
+<p><b>技巧点：</b>等积变形看底与高的倍数。</p>
+<p class="ans-line">答案：D（30）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★　正确答案：B</div>
+<p>S(ACD) = CD×高÷2 = 6×4÷2 = 12。</p>
+<p><b>技巧点：</b>△ACD 以 CD 为底、梯形高为高。</p>
+<p class="ans-line">答案：B（12）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★　正确答案：A</div>
+<p>内接正方形对角线 = 6，S = 对角线²/2 = 36/2 = 18。</p>
+<p><b>技巧点：</b>内接正方形对角线就是圆直径。</p>
+<p class="ans-line">答案：A（18）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★　正确答案：C</div>
+<p>中点四边形面积 = 5×3/2 = 7.5。</p>
+<p><b>技巧点：</b>直接取原面积一半。</p>
+<p class="ans-line">答案：C（7.5）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★　正确答案：D</div>
+<p>正方形 2×2 = 4，三角形 2×2÷2 = 2，合计 6。</p>
+<p><b>技巧点：</b>组合图形面积相加。</p>
+<p class="ans-line">答案：D（6）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★　正确答案：C</div>
+<p>半径 4，整圆 16π，半圆 8π。</p>
+<p><b>技巧点：</b>先求整圆再除以 2。</p>
+<p class="ans-line">答案：C（8π）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★　正确答案：B</div>
+<p>S = π(25−9) = 16π。</p>
+<p><b>技巧点：</b>大圆减小圆。</p>
+<p class="ans-line">答案：B（16π）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★　正确答案：B</div>
+<p>S = 6×8÷2 = 24。</p>
+<p><b>技巧点：</b>直角边互为底高。</p>
+<p class="ans-line">答案：B（24）</p>
+</div>
+<div class="q">
+<div class="qh">第 17 题　★　正确答案：A</div>
+<p>h = 42÷7 = 6。</p>
+<p><b>技巧点：</b>面积除以底。</p>
+<p class="ans-line">答案：A（6）</p>
+</div>
+<div class="q">
+<div class="qh">第 18 题　★　正确答案：C</div>
+<p>S = 5×5 − 3×3 = 25 − 9 = 16。</p>
+<p><b>技巧点：</b>整体减空白。</p>
+<p class="ans-line">答案：C（16）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V053 · 二集合公式法（总 − 都不 = A + B − AB） · 容斥与集合 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#B91C1C; --c2:#F87171; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🔵 数量关系 · 容斥与集合 · 精讲</div>
+  <h1>V053 · 二集合公式法（总 − 都不 = A + B − AB）</h1>
+  <div class="meta">所属主干：G 容斥与集合　｜　小题型：M25 二集合　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>二集合容斥只有一个公式，考的是「认量、代入、反求」。 本集把公式的五种变形全部练熟。</p>
+<p>识别信号：两种标准、两类人、两科、两种爱好，求都参加/都不/只一种。</p>
+<p>核心公式：总 = 只A + 只B + 都参加 + 都不 = A + B − AB + 都不。</p>
+<p>五种问法：求都不、求都参加、求只 A、求至少一个、求总人数。</p>
+<p>录课落点：画一个简单文氏图辅助理解，但计算一律用公式（更快）。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 二集合公式</p>
+<p>总 = A + B − AB + 都不</p>
+<p>变形：</p>
+<table><tr><th>求</th><th>公式</th></tr><tr><td>都不</td><td>总 − (A + B − AB)</td></tr><tr><td>都参加 AB</td><td>A + B − (总 − 都不)</td></tr><tr><td>只 A</td><td>A − AB</td></tr><tr><td>只 B</td><td>B − AB</td></tr><tr><td>至少一个</td><td>A + B − AB = 总 − 都不</td></tr></table>
+<p>2. 四个圈层</p>
+<p>只 A、只 B、都参加、都不，加起来正好是总人数。</p>
+<p>3. 易错点</p>
+<table><tr><th>坑</th><th>正解</th></tr><tr><td>A + B 直接当总</td><td>A+B 重复算了 AB，必须减一次</td></tr><tr><td>「至少一个」与「都」混淆</td><td>至少一个 = 并集，都 = 交集</td></tr></table>
+<p>口诀：二集合来一个式，加一加来减一减；求都不就总减并，只求 A 用 A 减交。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>某班 50 人，订阅 A 杂志 30 人，订阅 B 杂志 25 人，两种都订 10 人，两种都没订的有（　）人。</p>
+<div class="opts"><p>A. 5人</p><p>B. 15人</p><p>C. 10人</p><p>D. 20人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★</div>
+<p>某班 40 人，参加 A 活动 22 人，参加 B 活动 18 人，至少参加一个的有 30 人，两种都参加的有（　）人。</p>
+<div class="opts"><p>A. 8人</p><p>B. 10人</p><p>C. 12人</p><p>D. 6人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★</div>
+<p>60 人中，至少参加一科培训的 50 人，参加 A 科 35 人、B 科 30 人，两科都参加的有（　）人。</p>
+<div class="opts"><p>A. 20人</p><p>B. 10人</p><p>C. 25人</p><p>D. 15人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>100 人中，选 A 的 60 人、选 B 的 50 人，两种都没选的 20 人，两种都选的有（　）人。</p>
+<div class="opts"><p>A. 25人</p><p>B. 35人</p><p>C. 30人</p><p>D. 40人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★</div>
+<p>某班 40 人参加两个社团，参加 A 社团 40 人中的——只参加 A 的有 25 人，两种都参加的有 15 人，则参加 A 社团的共（　）人。</p>
+<div class="opts"><p>A. 25人</p><p>B. 40人</p><p>C. 15人</p><p>D. 55人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★</div>
+<p>80 人中，只参加 A 的 30 人、只参加 B 的 20 人、两种都参加的 10 人，两种都没参加的有（　）人。</p>
+<div class="opts"><p>A. 15人</p><p>B. 25人</p><p>C. 20人</p><p>D. 10人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★</div>
+<p>50 人中，至少参加一项活动的有 45 人，两项都没参加的有（　）人。</p>
+<div class="opts"><p>A. 10人</p><p>B. 45人</p><p>C. 15人</p><p>D. 5人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★</div>
+<p>喜欢吃苹果的 60 人，喜欢吃香蕉的 55 人，两种都喜欢的 30 人，至少喜欢一种的有（　）人。</p>
+<div class="opts"><p>A. 85人</p><p>B. 115人</p><p>C. 55人</p><p>D. 50人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>40 人中，会英语 25 人、会日语 15 人、两种都会 5 人，两种都不会的有（　）人。</p>
+<div class="opts"><p>A. 5人</p><p>B. 10人</p><p>C. 0人</p><p>D. 15人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★</div>
+<p>60 人喜欢两种球类，喜欢篮球 35 人，两种都喜欢 15 人，只喜欢篮球的有（　）人。</p>
+<div class="opts"><p>A. 35人</p><p>B. 20人</p><p>C. 15人</p><p>D. 25人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★</div>
+<p>70 人中，选 A 的 40 人、选 B 的 35 人、都没选的 10 人，两种都选的有（　）人。</p>
+<div class="opts"><p>A. 10人</p><p>B. 15人</p><p>C. 20人</p><p>D. 25人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★</div>
+<p>50 人中，至少参加一科的有 40 人，两科都没参加的有（　）人。</p>
+<div class="opts"><p>A. 40人</p><p>B. 30人</p><p>C. 10人</p><p>D. 15人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★</div>
+<p>90 人中，参加 A 的 50 人、参加 B 的 45 人，两种都参加 25 人，至少参加一种的有（　）人。</p>
+<div class="opts"><p>A. 95人</p><p>B. 60人</p><p>C. 20人</p><p>D. 70人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★</div>
+<p>60 人中，只参加 A 的 25 人，两种都参加的 15 人，参加 A 的共（　）人。</p>
+<div class="opts"><p>A. 40人</p><p>B. 25人</p><p>C. 15人</p><p>D. 55人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★</div>
+<p>100 人报名两个项目，报甲 65 人、报乙 55 人，至少报一个的 85 人，两个都报的有（　）人。</p>
+<div class="opts"><p>A. 30人</p><p>B. 40人</p><p>C. 25人</p><p>D. 35人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★</div>
+<p>某班参加 B 项目的 30 人，两种都参加的 12 人，只参加 B 项目的有（　）人。</p>
+<div class="opts"><p>A. 30人</p><p>B. 12人</p><p>C. 18人</p><p>D. 42人</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.A　2.B　3.D　4.C　5.B　6.C　7.D　8.A　9.A　10.B　11.B　12.C　13.D　14.A　15.D　16.C</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：A</div>
+<p>都不 = 50 − (30+25−10) = 50 − 45 = 5。</p>
+<p><b>技巧点：</b>总 − (A+B−AB)。</p>
+<p class="ans-line">答案：A（5人）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★　正确答案：B</div>
+<p>AB = 22+18−30 = 10。</p>
+<p><b>技巧点：</b>都参加 = A+B−并集。</p>
+<p class="ans-line">答案：B（10人）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★　正确答案：D</div>
+<p>AB = 35+30−50 = 15。</p>
+<p><b>技巧点：</b>并集 = A+B−交。</p>
+<p class="ans-line">答案：D（15人）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：C</div>
+<p>并集 = 100−20 = 80；AB = 60+50−80 = 30。</p>
+<p><b>技巧点：</b>先由都不求并集。</p>
+<p class="ans-line">答案：C（30人）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★　正确答案：B</div>
+<p>只 A = A − AB，故 A = 只 A + AB = 25 + 15 = 40。</p>
+<p><b>技巧点：</b>A = 只 A + AB。</p>
+<p class="ans-line">答案：B（40人）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★　正确答案：C</div>
+<p>都不 = 80 − 30 − 20 − 10 = 20。</p>
+<p><b>技巧点：</b>总减去三个圈层。</p>
+<p class="ans-line">答案：C（20人）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★　正确答案：D</div>
+<p>都不 = 50 − 45 = 5。</p>
+<p><b>技巧点：</b>都不 = 总 − 并集。</p>
+<p class="ans-line">答案：D（5人）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★　正确答案：A</div>
+<p>并集 = 60+55−30 = 85。</p>
+<p><b>技巧点：</b>并 = A+B−交。</p>
+<p class="ans-line">答案：A（85人）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：A</div>
+<p>并 = 25+15−5 = 35；都不 = 40−35 = 5。</p>
+<p><b>技巧点：</b>两步走：先并集后都不。</p>
+<p class="ans-line">答案：A（5人）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★　正确答案：B</div>
+<p>只篮球 = 35 − 15 = 20。</p>
+<p><b>技巧点：</b>只 A = A − AB。</p>
+<p class="ans-line">答案：B（20人）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★　正确答案：B</div>
+<p>并 = 70−10 = 60；AB = 40+35−60 = 15。</p>
+<p><b>技巧点：</b>先求并集再求交。</p>
+<p class="ans-line">答案：B（15人）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★　正确答案：C</div>
+<p>50 − 40 = 10。</p>
+<p><b>技巧点：</b>都不 = 总 − 并。</p>
+<p class="ans-line">答案：C（10人）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★　正确答案：D</div>
+<p>并 = 50+45−25 = 70。</p>
+<p><b>技巧点：</b>直接套并集公式。</p>
+<p class="ans-line">答案：D（70人）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★　正确答案：A</div>
+<p>A = 25 + 15 = 40。</p>
+<p><b>技巧点：</b>A = 只 A + AB。</p>
+<p class="ans-line">答案：A（40人）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★　正确答案：D</div>
+<p>AB = 65+55−85 = 35。</p>
+<p><b>技巧点：</b>交 = A+B−并。</p>
+<p class="ans-line">答案：D（35人）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★　正确答案：C</div>
+<p>只 B = 30 − 12 = 18。</p>
+<p><b>技巧点：</b>只 B = B − AB。</p>
+<p class="ans-line">答案：C（18人）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

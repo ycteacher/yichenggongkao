@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V019 · 环形相遇与追及（周长 × 次数） · 行程问题 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#1D4ED8; --c2:#60A5FA; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🚗 数量关系 · 行程问题 · 精讲</div>
+  <h1>V019 · 环形相遇与追及（周长 × 次数）</h1>
+  <div class="meta">所属主干：B 行程问题　｜　小题型：M08 环形与火车　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>环形跑道的关键：把「一圈」当成一个周期。 反向走是相遇（速度和），同向走是追及（速度差）；每相遇/追上 n 次，路程和/差就是 n 个周长。</p>
+<p>识别信号：环形跑道、圆形湖、操场；「同时同地出发」「第一次相遇」「追上」。</p>
+<p>核心公式：反向相遇 (v₁+v₂)t = nC；同向追及 (v₁−v₂)t = nC（C 为周长）。</p>
+<p>同时同地反向：第一次相遇合走 1 圈；第 n 次合走 n 圈。</p>
+<p>同时同地同向：第一次追上，快者比慢者多走 1 圈；第 n 次多走 n 圈。</p>
+<p>录课落点：先画圈标方向，再区分「和」与「差」，最后练「已知相遇/追及时间反推速度比」。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 两个公式</p>
+<p>反向（相遇）：(v₁ + v₂) · t = nC</p>
+<p>同向（追及）：(v₁ − v₂) · t = nC</p>
+<p>其中 C 是一圈周长，n 是相遇/追上的次数。</p>
+<p>2. 同时同地出发</p>
+<p>反向：第一次相遇两人合走 1 圈；第 n 次合走 n 圈。</p>
+<p>同向：第一次追上快者多走 1 圈；第 n 次多走 n 圈。</p>
+<p>3. 已知两种时间，反推速度比</p>
+<p>若反向 a 分钟相遇、同向 b 分钟追上：</p>
+<p>(v₁+v₂)a = C，(v₁−v₂)b = C；</p>
+<p>联立得 v₁∶v₂ = (a+b)∶(b−a)（设 a&lt;b）。</p>
+<p>4. 三个坑</p>
+<table><tr><th>坑</th><th>正解</th></tr><tr><td>同向也用速度和</td><td>同向是追及，用速度差</td></tr><tr><td>第 n 次相遇用 1 圈</td><td>应为 n 圈</td></tr><tr><td>周长单位与速度单位不统一</td><td>统一成米/秒 或 千米/小时</td></tr></table>
+<p>口诀：环形反向和，同向差；一次一圈，n 次 n 圈。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>环形跑道周长 400 米，甲、乙两人同时同地反向而行，甲速 5 米/秒，乙速 3 米/秒。两人第一次相遇需要多少秒？</p>
+<div class="opts"><p>A. 60秒</p><p>B. 40秒</p><p>C. 50秒</p><p>D. 75秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★</div>
+<p>环形跑道周长 400 米，甲、乙两人同时同地同向而行，甲速 5 米/秒，乙速 3 米/秒。甲第一次追上乙需要多少秒？</p>
+<div class="opts"><p>A. 240秒</p><p>B. 160秒</p><p>C. 300秒</p><p>D. 200秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★</div>
+<p>环形跑道周长 600 米，甲、乙两人同时同地反向而行，速度分别为 6 米/秒和 4 米/秒。第一次相遇需要多少秒？</p>
+<div class="opts"><p>A. 60秒</p><p>B. 72秒</p><p>C. 48秒</p><p>D. 90秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>环形跑道周长 600 米，甲、乙两人同时同地同向而行，速度分别为 6 米/秒和 4 米/秒。甲第一次追上乙需要多少秒？</p>
+<div class="opts"><p>A. 360秒</p><p>B. 240秒</p><p>C. 300秒</p><p>D. 450秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★</div>
+<p>环形跑道周长 400 米，甲、乙两人同时同地反向而行，速度分别为 6 米/秒和 4 米/秒。第二次相遇需要多少秒？</p>
+<div class="opts"><p>A. 96秒</p><p>B. 80秒</p><p>C. 64秒</p><p>D. 120秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★★</div>
+<p>甲、乙两人在环形跑道上同时同地出发，反向而行 2 分钟相遇，同向而行 6 分钟甲追上乙，则甲、乙速度之比为（　）。</p>
+<div class="opts"><p>A. 3∶1</p><p>B. 3∶2</p><p>C. 2∶1</p><p>D. 4∶3</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★</div>
+<p>环形跑道周长 300 米，甲、乙两人同时同地同向而行，甲速 5 米/秒，乙速 3 米/秒。甲第一次追上乙需要多少秒？</p>
+<div class="opts"><p>A. 180秒</p><p>B. 120秒</p><p>C. 225秒</p><p>D. 150秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★</div>
+<p>环形跑道周长 800 米，甲、乙两人同时同地反向而行，速度分别为 10 米/秒和 6 米/秒。第一次相遇需要多少秒？</p>
+<div class="opts"><p>A. 50秒</p><p>B. 60秒</p><p>C. 40秒</p><p>D. 75秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>环形跑道周长 400 米，甲速 6 米/秒，乙速 4 米/秒，两人同时同地同向而行。甲第一次追上乙需要多少秒？</p>
+<div class="opts"><p>A. 240秒</p><p>B. 200秒</p><p>C. 160秒</p><p>D. 300秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★</div>
+<p>环形跑道周长 400 米，甲、乙两人同时同地反向而行，速度分别为 6 米/秒和 4 米/秒。10 分钟内两人相遇多少次？</p>
+<div class="opts"><p>A. 18次</p><p>B. 12次</p><p>C. 15次</p><p>D. 22.5次</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★</div>
+<p>环形跑道周长 600 米，甲、乙两人同时同地同向而行，速度分别为 8 米/秒和 4 米/秒。甲第二次追上乙需要多少秒？</p>
+<div class="opts"><p>A. 360秒</p><p>B. 240秒</p><p>C. 450秒</p><p>D. 300秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★</div>
+<p>甲、乙两人在环形跑道上同时同地出发，反向而行 2 分钟相遇，同向而行 8 分钟甲追上乙，则甲、乙速度之比为（　）。</p>
+<div class="opts"><p>A. 2∶1</p><p>B. 5∶3</p><p>C. 3∶2</p><p>D. 3∶1</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★</div>
+<p>环形跑道周长 400 米，甲、乙两人同时同地同向而行，甲速 6 米/秒，乙速 2 米/秒。甲第一次追上乙时，甲跑了多少米？</p>
+<div class="opts"><p>A. 720米</p><p>B. 480米</p><p>C. 900米</p><p>D. 600米</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★</div>
+<p>环形跑道周长 400 米，甲、乙两人同时同地反向而行，速度分别为 4 米/秒和 6 米/秒。第一次相遇需要多少秒？</p>
+<div class="opts"><p>A. 40秒</p><p>B. 48秒</p><p>C. 32秒</p><p>D. 60秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★</div>
+<p>环形跑道周长 900 米，甲、乙两人同时同地同向而行，速度分别为 7 米/秒和 2 米/秒。甲第一次追上乙需要多少秒？</p>
+<div class="opts"><p>A. 180秒</p><p>B. 216秒</p><p>C. 144秒</p><p>D. 270秒</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>环形跑道周长 400 米，甲、乙两人同时同地同向而行，速度分别为 5 米/秒和 3 米/秒。甲第二次追上乙需要多少秒？</p>
+<div class="opts"><p>A. 480秒</p><p>B. 400秒</p><p>C. 320秒</p><p>D. 600秒</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.C　2.D　3.A　4.C　5.B　6.C　7.D　8.A　9.B　10.C　11.D　12.B　13.D　14.A　15.A　16.B</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：C</div>
+<p>反向用速度和：5 + 3 = 8 米/秒；t = 400 ÷ 8 = 50 秒。</p>
+<p><b>技巧点：</b>反向相遇合走 1 圈。</p>
+<p class="ans-line">答案：C（50秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★　正确答案：D</div>
+<p>同向用速度差：5 − 3 = 2 米/秒；t = 400 ÷ 2 = 200 秒。</p>
+<p><b>技巧点：</b>同向追及多走 1 圈。</p>
+<p class="ans-line">答案：D（200秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★　正确答案：A</div>
+<p>速度和 10 米/秒；t = 600 ÷ 10 = 60 秒。</p>
+<p><b>技巧点：</b>反向用和。</p>
+<p class="ans-line">答案：A（60秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：C</div>
+<p>速度差 2 米/秒；t = 600 ÷ 2 = 300 秒。</p>
+<p><b>技巧点：</b>同向用差。</p>
+<p class="ans-line">答案：C（300秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★　正确答案：B</div>
+<p>第二次相遇合走 2 圈 = 800 米；t = 800 ÷ 10 = 80 秒。</p>
+<p><b>技巧点：</b>第 n 次相遇合走 n 圈。</p>
+<p class="ans-line">答案：B（80秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★★　正确答案：C</div>
+<p>反向：(v甲+v乙)×2 = C；同向：(v甲−v乙)×6 = C。联立得 2(v甲+v乙) = 6(v甲−v乙)，即 v甲+v乙 = 3v甲−3v乙，4v乙 = 2v甲，v甲∶v乙 = 2∶1。</p>
+<p><b>技巧点：</b>两种时间联立，消去周长。</p>
+<p class="ans-line">答案：C（2∶1）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★　正确答案：D</div>
+<p>速度差 2 米/秒；t = 300 ÷ 2 = 150 秒。</p>
+<p><b>技巧点：</b>同向追及。</p>
+<p class="ans-line">答案：D（150秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★　正确答案：A</div>
+<p>速度和 16 米/秒；t = 800 ÷ 16 = 50 秒。</p>
+<p><b>技巧点：</b>反向用和。</p>
+<p class="ans-line">答案：A（50秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：B</div>
+<p>速度差 2 米/秒；t = 400 ÷ 2 = 200 秒。</p>
+<p><b>技巧点：</b>同向追及多走一圈。</p>
+<p class="ans-line">答案：B（200秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★　正确答案：C</div>
+<p>每次相遇用 400 ÷ 10 = 40 秒；10 分钟 = 600 秒；600 ÷ 40 = 15 次。</p>
+<p><b>技巧点：</b>先求单次相遇时间，再除总时间。</p>
+<p class="ans-line">答案：C（15次）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★　正确答案：D</div>
+<p>第二次追上多走 2 圈 = 1200 米；t = 1200 ÷ 4 = 300 秒。</p>
+<p><b>技巧点：</b>第 n 次追上多走 n 圈。</p>
+<p class="ans-line">答案：D（300秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★　正确答案：B</div>
+<p>由 2(v甲+v乙)=8(v甲−v乙) 得 2v甲+2v乙=8v甲−8v乙，10v乙=6v甲，v甲∶v乙 = 5∶3。</p>
+<p><b>技巧点：</b>联立两个等式消去周长。</p>
+<p class="ans-line">答案：B（5∶3）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★　正确答案：D</div>
+<p>速度差 4 米/秒，追及时间 = 400 ÷ 4 = 100 秒；甲跑 6 × 100 = 600 米。</p>
+<p><b>技巧点：</b>追上时甲比乙多跑一圈。</p>
+<p class="ans-line">答案：D（600米）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★　正确答案：A</div>
+<p>速度和 10 米/秒；t = 400 ÷ 10 = 40 秒。</p>
+<p><b>技巧点：</b>反向用和。</p>
+<p class="ans-line">答案：A（40秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★　正确答案：A</div>
+<p>速度差 5 米/秒；t = 900 ÷ 5 = 180 秒。</p>
+<p><b>技巧点：</b>同向追及一圈。</p>
+<p class="ans-line">答案：A（180秒）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：B</div>
+<p>第二次追上多走 2 圈 = 800 米；速度差 2 米/秒；t = 400 秒。</p>
+<p><b>技巧点：</b>第 n 次追上多走 n 圈。</p>
+<p class="ans-line">答案：B（400秒）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

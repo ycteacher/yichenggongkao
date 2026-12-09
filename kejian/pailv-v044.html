@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V044 · 期望、几何概型与概率最值 · 排列组合与概率 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#6D28D9; --c2:#A78BFA; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🎲 数量关系 · 排列组合与概率 · 精讲</div>
+  <h1>V044 · 期望、几何概型与概率最值</h1>
+  <div class="meta">所属主干：E 排列组合与概率　｜　小题型：M20 概率应用　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>期望 = 加权平均；几何概型 = 靶区 ÷ 总区；概率最值 = 用容斥上下界。 这三类是概率题的「应用变体」。</p>
+<p>识别信号：平均收益/期望得分、随机取点/随机相约（几何概型）、求概率最大/最小。</p>
+<p>核心公式：E = Σ xᵢpᵢ；几何概型 P = 靶区长度(面积) ÷ 总长度(面积)；P(A∪B) = P(A)+P(B)−P(AB) 定上下界。</p>
+<p>录课落点：期望就按加权平均教，别讲随机变量；几何概型强调「等可能」转成长度/面积比。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 期望（加权平均）</p>
+<p>E = 各结果 × 各概率 再求和。例：100 元概率 1/10、10 元概率 9/10，期望 = 10 + 9 = 19 元。</p>
+<p>2. 几何概型</p>
+<table><tr><th>类型</th><th>P =</th></tr><tr><td>一维（时间/长度）</td><td>满足的长度 ÷ 总长度</td></tr><tr><td>二维（面积）</td><td>满足的面积 ÷ 总面积</td></tr></table>
+<p>经典题：两人 1 小时内随机到达、等 10 分钟见面 ⇒ P = 1 − (50/60)² = 11/36。</p>
+<p>3. 概率最值</p>
+<table><tr><th>问</th><th>用</th></tr><tr><td>P(AB) 最小</td><td>max(0, P(A)+P(B)−1)</td></tr><tr><td>P(AB) 最大</td><td>min(P(A), P(B))</td></tr><tr><td>P(B) 最小（给定 A∪B）</td><td>max(0, P(A∪B) − P(A))</td></tr></table>
+<p>4. 记忆点</p>
+<p>掷骰子期望点数 = 3.5；</p>
+<p>互斥时 P(A∪B) 取得最大值 = P(A)+P(B)。</p>
+<p>口诀：期望就是加权均，几何概型量长度；最值交给容斥管，上下界里找端点。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>掷一枚均匀骰子一次，出现点数的数学期望是（　）。</p>
+<div class="opts"><p>A. 3</p><p>B. 3.5</p><p>C. 2.5</p><p>D. 4</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★</div>
+<p>某彩票中奖概率 1/100，奖金 500 元，花 5 元买一张，收益的期望是（　）。</p>
+<div class="opts"><p>A. 5元</p><p>B. 10元</p><p>C. 0元</p><p>D. 50元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★</div>
+<p>在区间 [0,1] 上随机取一个实数，取到的数小于 0.3 的概率是（　）。</p>
+<div class="opts"><p>A. 0.2</p><p>B. 0.5</p><p>C. 0.7</p><p>D. 0.3</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>一根 10 米长的绳子随机剪一刀，两段都超过 2 米的概率是（　）。</p>
+<div class="opts"><p>A. 0.2</p><p>B. 0.4</p><p>C. 0.8</p><p>D. 0.6</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★</div>
+<p>两人约定 10:00～11:00 之间随机到达，先到者等 10 分钟便离开，两人相遇的概率是（　）。</p>
+<div class="opts"><p>A. 1/3</p><p>B. 11/36</p><p>C. 1/6</p><p>D. 25/36</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★</div>
+<p>随机变量 X 等概率取 1、2、3，其数学期望是（　）。</p>
+<div class="opts"><p>A. 2</p><p>B. 1.5</p><p>C. 2.5</p><p>D. 3</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★</div>
+<p>在边长为 2 的正方形内随机取一点，该点落在其内切圆内的概率是（　）。</p>
+<div class="opts"><p>A. π/4</p><p>B. 1/4</p><p>C. π/2</p><p>D. 1/2</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★</div>
+<p>同时掷两枚骰子，点数之积的数学期望是（　）。</p>
+<div class="opts"><p>A. 12.25</p><p>B. 10</p><p>C. 12</p><p>D. 14</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>袋中 3 红 2 白，摸到红球得 2 分、白球得 5 分，摸 1 个球得分的期望是（　）。</p>
+<div class="opts"><p>A. 3分</p><p>B. 2.8分</p><p>C. 4分</p><p>D. 3.2分</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★</div>
+<p>在 1～100 中随机取一个整数，取到质数的概率是（　）。</p>
+<div class="opts"><p>A. 0.2</p><p>B. 0.23</p><p>C. 0.25</p><p>D. 0.5</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★</div>
+<p>已知 P(A) = 0.3，P(B) = 0.5，则 P(AB) 的最小值是（　）。</p>
+<div class="opts"><p>A. 0.2</p><p>B. 0.3</p><p>C. 0</p><p>D. 0.5</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★</div>
+<p>事件 A、B 相互独立，P(A) = 0.4，P(B) = 0.5，则 P(AB) 等于（　）。</p>
+<div class="opts"><p>A. 0.1</p><p>B. 0.2</p><p>C. 0.4</p><p>D. 0.9</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★</div>
+<p>抽奖箱内有 1 张 100 元、3 张 20 元奖券，随机抽 1 张，所得金额的期望是（　）。</p>
+<div class="opts"><p>A. 30元</p><p>B. 45元</p><p>C. 50元</p><p>D. 40元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★</div>
+<p>在边长为 2 的正方形内随机取一点，该点到各边距离均超过 1 的概率是（　）。</p>
+<div class="opts"><p>A. 0.12</p><p>B. 0.33</p><p>C. 0.25</p><p>D. 0.5</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★</div>
+<p>已知 P(A∪B) = 0.8，P(A) = 0.5，则 P(B) 的最小值是（　）。</p>
+<div class="opts"><p>A. 0.3</p><p>B. 0.2</p><p>C. 0.5</p><p>D. 0.8</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★</div>
+<p>某次考试成绩为 90 分的概率 0.3、80 分的概率 0.5、70 分的概率 0.2，成绩期望是（　）。</p>
+<div class="opts"><p>A. 80分</p><p>B. 81分</p><p>C. 78分</p><p>D. 82分</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.B　2.C　3.D　4.D　5.B　6.A　7.A　8.A　9.D　10.C　11.C　12.B　13.D　14.C　15.A　16.B</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：B</div>
+<p>E = (1+2+3+4+5+6)/6 = 21/6 = 3.5。</p>
+<p><b>技巧点：</b>骰子期望固定为 3.5。</p>
+<p class="ans-line">答案：B（3.5）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★　正确答案：C</div>
+<p>期望收益 = 500×1/100 − 5 = 5 − 5 = 0 元。</p>
+<p><b>技巧点：</b>期望收益要把成本减掉。</p>
+<p class="ans-line">答案：C（0元）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★　正确答案：D</div>
+<p>几何概型：P = 0.3 ÷ 1 = 0.3。</p>
+<p><b>技巧点：</b>一维几何概型 = 长度比。</p>
+<p class="ans-line">答案：D（0.3）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：D</div>
+<p>断点需落在 (2,8) 内，长度 6；P = 6/10 = 0.6。</p>
+<p><b>技巧点：</b>两段都超过 2 米 ⇔ 断点距两端均超过 2 米。</p>
+<p class="ans-line">答案：D（0.6）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★　正确答案：B</div>
+<p>不相遇区域两个三角形各 (50/60)²/2，合计 25/36；P = 1 − 25/36 = 11/36。</p>
+<p><b>技巧点：</b>会面问题：画正方形减去两个三角形。</p>
+<p class="ans-line">答案：B（11/36）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★　正确答案：A</div>
+<p>E = (1+2+3)/3 = 2。</p>
+<p><b>技巧点：</b>等概率时就是算术平均。</p>
+<p class="ans-line">答案：A（2）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★　正确答案：A</div>
+<p>正方形面积 4，内切圆半径 1 面积 π；P = π/4。</p>
+<p><b>技巧点：</b>二维几何概型 = 面积比。</p>
+<p class="ans-line">答案：A（π/4）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★　正确答案：A</div>
+<p>两枚独立：E(积) = E×E = 3.5×3.5 = 12.25。</p>
+<p><b>技巧点：</b>独立时积的期望等于期望的积。</p>
+<p class="ans-line">答案：A（12.25）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：D</div>
+<p>E = (3×2 + 2×5)/5 = 16/5 = 3.2。</p>
+<p><b>技巧点：</b>加权平均按个数加权。</p>
+<p class="ans-line">答案：D（3.2分）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★　正确答案：C</div>
+<p>100 以内质数共 25 个（2,3,5,…,97），P = 25/100 = 0.25。</p>
+<p><b>技巧点：</b>记住 100 以内质数 25 个。</p>
+<p class="ans-line">答案：C（0.25）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★　正确答案：C</div>
+<p>P(AB) ≥ P(A)+P(B)−1 = 0.8−1 = −0.2，但概率非负，故最小为 0（A、B 互斥时取到）。</p>
+<p><b>技巧点：</b>交集最小 = max(0, P(A)+P(B)−1)。</p>
+<p class="ans-line">答案：C（0）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★　正确答案：B</div>
+<p>P(AB) = 0.4×0.5 = 0.2。</p>
+<p><b>技巧点：</b>独立相乘。</p>
+<p class="ans-line">答案：B（0.2）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★　正确答案：D</div>
+<p>E = (100 + 3×20)/4 = 160/4 = 40 元。</p>
+<p><b>技巧点：</b>总金额除以张数。</p>
+<p class="ans-line">答案：D（40元）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★　正确答案：C</div>
+<p>满足条件的区域是中心 1×1 的小正方形，面积 1；P = 1/4 = 0.25。</p>
+<p><b>技巧点：</b>把条件画成图形再算面积比。</p>
+<p class="ans-line">答案：C（0.25）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★　正确答案：A</div>
+<p>P(A∪B) ≤ P(A) + P(B)，故 P(B) ≥ 0.8 − 0.5 = 0.3。</p>
+<p><b>技巧点：</b>并集给定时，另一个的最小值 = 两者之差。</p>
+<p class="ans-line">答案：A（0.3）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★　正确答案：B</div>
+<p>E = 90×0.3 + 80×0.5 + 70×0.2 = 27 + 40 + 14 = 81。</p><p>F 几何问题（8 集）</p>
+<p><b>技巧点：</b>期望 = Σ 成绩 × 概率。</p>
+<p class="ans-line">答案：B（81分）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>
