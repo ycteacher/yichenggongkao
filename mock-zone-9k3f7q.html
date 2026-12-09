@@ -46,10 +46,16 @@
 <div class="cards">
   <div class="card"><div class="n" id="stTotal">--</div><div class="t">总报名人数</div></div>
   <div class="card"><div class="n" id="stCamp">--</div><div class="t">参与训练营</div></div>
+  <div class="card"><div class="n" id="stCampOk">--</div><div class="t">已确认参加课程</div></div>
   <div class="card"><div class="n" id="stShow">--</div><div class="t">弹窗展示人数</div></div>
   <div class="card"><div class="n" id="stClick">--</div><div class="t">弹窗点击人数</div></div>
   <div class="card"><div class="n" id="stCvr">--</div><div class="t">弹窗报名转化率</div></div>
 </div>
+
+<section>
+  <h2>已确认参加课程 · 手机号名单<button class="btn" id="copyCampOk" type="button">复制名单</button></h2>
+  <div id="campOkList" class="empty">加载中…</div>
+</section>
 
 <section>
   <h2>训练营参与手机号（单独名单）<button class="btn" id="copyCamp" type="button">复制名单</button></h2>
@@ -63,7 +69,7 @@
 
 <script>
 (function(){
-  var POOL = 'ycgk-mock-signup-v1', TRACK = 'ycgk-track-v1';
+  var POOL = 'ycgk-mock-signup-v1', TRACK = 'ycgk-track-v1', CAMPOK = 'ycgk-mock-campok-v1';
   function get(u, cb){
     fetch(u, {cache:'no-store'}).then(function(r){ return r.text(); }).then(function(t){ cb(t); }).catch(function(){ cb(''); });
   }
@@ -102,7 +108,7 @@
     return Object.keys(s).length;
   }
 
-  function render(pool, evs){
+  function render(pool, evs, campok){
     var recs = (pool && pool.p) ? pool.p : {};
     /* 台账对账：池里没有的 code 补进来（只有台账数据，无手机号，不进号码表） */
     var ledgerCodes = {};
@@ -114,9 +120,26 @@
     });
     rows.sort(function(a,b){ return b.t - a.t; });
 
+    /* 已确认参加课程：确认池 {v:1,c:{code:t}} + 台账 mock_camp_ok 合并（按报名码，取最早确认时间） */
+    var confirmed = {};
+    if (campok && campok.c) Object.keys(campok.c).forEach(function(c){ confirmed[c] = campok.c[c]; });
+    evs.forEach(function(e){
+      if (e.e === 'mock_camp_ok' && e.x && e.x.code) {
+        var t = e.t || 0;
+        if (!confirmed[e.x.code] || confirmed[e.x.code] > t) confirmed[e.x.code] = t;
+      }
+    });
+    var byCode = {};
+    rows.forEach(function(r){ if (r.code) byCode[r.code] = r; });
+
     document.getElementById('stTotal').textContent = rows.length;
     var campRows = rows.filter(function(r){ return r.camp; });
     document.getElementById('stCamp').textContent = campRows.length;
+    var campOkRows = Object.keys(confirmed).map(function(c){
+      var r = byCode[c];
+      return { code: c, t: confirmed[c], phone: r ? r.phone : '', dir: r ? r.dir : '-' };
+    }).sort(function(a,b){ return b.t - a.t; });
+    document.getElementById('stCampOk').textContent = campOkRows.length;
     var showN = uniqCount(evs, 'mock_popup_show', 'a');
     var clickN = uniqCount(evs, 'mock_popup_click', 'a');
     document.getElementById('stShow').textContent = showN;
@@ -127,12 +150,26 @@
     var popupSignupN = Object.keys(popupSignups).length;
     document.getElementById('stCvr').textContent = showN ? Math.round(popupSignupN * 1000 / showN) / 10 + '%' : '--';
 
+    /* 已确认参加课程名单 */
+    var campOkBox = document.getElementById('campOkList');
+    if (campOkRows.length) {
+      campOkBox.innerHTML = '<table><tr><th>#</th><th>手机号</th><th>确认时间</th><th>备考方向</th><th>报名码</th></tr>' +
+        campOkRows.map(function(r, i){
+          return '<tr><td>'+(i+1)+'</td><td class="num">'+(r.phone || '<span class="tag gray">待对码</span>')+'</td><td>'+fmtT(r.t)+'</td><td>'+r.dir+'</td><td>'+r.code+'</td></tr>';
+        }).join('') + '</table>';
+      window.__campOkPhones = campOkRows.filter(function(r){ return r.phone; }).map(function(r){ return r.phone; });
+    } else {
+      campOkBox.innerHTML = '<div class="empty">暂无确认记录（学员在报名页点「确定，开课见」后出现在这里）</div>';
+      window.__campOkPhones = [];
+    }
+
     /* 训练营名单 */
     var campBox = document.getElementById('campList');
     if (campRows.length) {
       campBox.innerHTML = '<table><tr><th>#</th><th>手机号</th><th>报名时间</th><th>备考方向</th><th>确认状态</th></tr>' +
         campRows.map(function(r, i){
-          return '<tr><td>'+(i+1)+'</td><td class="num">'+r.phone+'</td><td>'+fmtT(r.t)+'</td><td>'+r.dir+'</td><td><span class="tag">已预约</span></td></tr>';
+          var ok = r.code && confirmed[r.code];
+          return '<tr><td>'+(i+1)+'</td><td class="num">'+r.phone+'</td><td>'+fmtT(r.t)+'</td><td>'+r.dir+'</td><td>'+(ok ? '<span class="tag">已确认</span>' : '<span class="tag gray">待确认</span>')+'</td></tr>';
         }).join('') + '</table>';
       window.__campPhones = campRows.map(function(r){ return r.phone; });
     } else {
@@ -174,12 +211,17 @@
   document.getElementById('copyAll').addEventListener('click', function(){
     copyText((window.__allPhones||[]).join('\n'), this, '✅ 已复制 '+(window.__allPhones||[]).length+' 个号码');
   });
+  document.getElementById('copyCampOk').addEventListener('click', function(){
+    copyText((window.__campOkPhones||[]).join('\n'), this, '✅ 已复制 '+(window.__campOkPhones||[]).length+' 个号码');
+  });
 
   function load(){
     poolGet(POOL, function(pool){
       poolGet(TRACK, function(tp){
-        var evs = (tp && tp.ev) ? dedupEvents(tp.ev) : [];
-        render(pool, evs);
+        poolGet(CAMPOK, function(ck){
+          var evs = (tp && tp.ev) ? dedupEvents(tp.ev) : [];
+          render(pool, evs, ck);
+        });
       });
     });
   }
