@@ -77,14 +77,15 @@
   .special p { font-size: 15px; color: var(--sub); margin-top: 4px; }
   .special + .special { margin-top: 22px; }
   .rules { list-style: none; counter-reset: r; }
-  .rules li { counter-increment: r; position: relative; padding: 10px 0 10px 40px; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .rules li { counter-increment: r; position: relative; padding: 10px 0 10px 52px; border-bottom: 1px solid var(--line); font-size: 15px; }
   .rules li:last-child { border-bottom: none; }
   .rules li::before {
     content: counter(r, cjk-ideographic);
     position: absolute; left: 0; top: 12px;
-    width: 26px; height: 26px; border-radius: 50%;
+    min-width: 26px; height: 26px; padding: 0 7px;
+    border-radius: 999px;
     background: var(--accent-soft); color: var(--accent);
-    font-size: 14px; font-weight: 700;
+    font-size: 14px; font-weight: 700; white-space: nowrap;
     display: flex; align-items: center; justify-content: center;
   }
   .rules li strong { color: var(--ink); }
@@ -143,6 +144,25 @@
   }
   .disclaimer strong { display: block; font-size: 14.5px; letter-spacing: 2px; margin-bottom: 4px; color: #ffe9a8; }
   .disclaimer em { font-style: normal; color: #ffe9a8; font-weight: 700; }
+  /* ===== 顶部开考倒计时 ===== */
+  .exam-bar {
+    margin: 12px auto 0; max-width: 720px; width: calc(100% - 32px);
+    background: linear-gradient(135deg, #a40d24, #c8102e);
+    border-radius: 14px; padding: 12px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    color: #fff; box-shadow: 0 6px 18px rgba(164,13,36,.28);
+  }
+  .exam-bar .cd-t { font-size: 13px; color: #ffe9a8; letter-spacing: 2px; }
+  .exam-bar .cd-v { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 1px; line-height: 1.3; }
+  .exam-go {
+    border: none; cursor: pointer; font-family: inherit; flex: none;
+    background: linear-gradient(135deg, #f5d78e, #e8b44a); color: #7a1a12;
+    font-size: 16px; font-weight: 900; letter-spacing: 2px; padding: 11px 28px; border-radius: 999px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.22);
+  }
+  .exam-go:disabled { filter: grayscale(.55); cursor: default; }
+  .exam-note { flex-basis: 100%; font-size: 12.5px; color: #ffe9a8; display: none; }
+  .exam-note.show { display: block; }
   /* ===== 报名表单 ===== */
   .mock-form { background: #fff; border-radius: 18px; padding: 20px 18px 22px; margin-top: 14px; box-shadow: 0 6px 24px rgba(176,42,42,.10); text-align: left; }
   .mock-form h3 { font-size: 19px; margin-bottom: 4px; }
@@ -160,8 +180,10 @@
   }
   .mock-form .radio-row label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 800; }
   .mock-form .radio-row input { margin-right: 5px; accent-color: var(--accent); }
-  .mock-form .camp-row { display: flex; align-items: flex-start; gap: 9px; margin-top: 16px; background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.6; color: var(--ink); }
+  .mock-form .camp-row { display: flex; align-items: flex-start; gap: 9px; margin-top: 16px; background: #fdecea; border: 1.5px solid var(--accent); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.6; color: #8a1010; }
+  .mock-form .camp-row strong { color: var(--accent); }
   .mock-form .camp-row input { margin-top: 3px; accent-color: var(--accent); width: 17px; height: 17px; flex: none; }
+  .mock-form .camp-row.off { opacity: .6; border-style: dashed; }
   .mock-form .submit-btn {
     display: block; width: 100%; margin-top: 18px; border: none; cursor: pointer;
     background: linear-gradient(135deg, #c8102e, #e0452e); color: #fff;
@@ -200,6 +222,15 @@
 </style>
 </head>
 <body data-visualization-style="lifestyle-consumption">
+
+<div class="exam-bar" id="examBar">
+  <div>
+    <div class="cd-t" id="cdT">距开考</div>
+    <div class="cd-v" id="cdV">--天--:--:--</div>
+  </div>
+  <button class="exam-go" id="examGo" type="button">开始考试</button>
+  <p class="exam-note" id="examNote"></p>
+</div>
 
 <div class="disclaimer" id="top-notice">
   <strong>活动主办声明</strong>
@@ -302,9 +333,7 @@
   <h2>立即报名</h2>
   <div class="mock-form" id="mockForm">
     <h3>免费报名 · 一人一号</h3>
-    <p class="form-sub">填对手机号最重要：成绩、排名、奖品、训练营邀课都靠它</p>
-    <label class="fld" for="fName">称呼（选填，用于成绩单与获奖公示）</label>
-    <input type="text" id="fName" maxlength="20" placeholder="怎么称呼你，例如：小成">
+    <p class="form-sub">填对手机号最重要：成绩、排名、奖品、训练营邀课都靠它；称呼以你站内注册信息为准，无需填写</p>
     <label class="fld">备考方向（单选）</label>
     <div class="radio-row">
       <label><input type="radio" name="fDir" value="省考" checked>省考</label>
@@ -323,7 +352,7 @@
     </select>
     <label class="fld" for="fPhone">手机号（必填，须与站内注册一致）</label>
     <input type="tel" id="fPhone" maxlength="11" inputmode="numeric" placeholder="请输入 11 位手机号">
-    <label class="camp-row"><input type="checkbox" id="fCamp" checked><span><strong>参加 3 天刷题训练营</strong>（强烈推荐）：12 月 10–12 日连续三晚，亿成老师直播带练；勾选后 24 小时内收到邀约短信，凭手机号建档排课</span></label>
+    <label class="camp-row" id="campRow"><input type="checkbox" id="fCamp" checked><span><strong>参加 3 天刷题训练营（默认参加）</strong>：12 月 10–12 日连续三晚，亿成老师直播带练；勾选后 24 小时内收到邀约短信，凭手机号建档排课。参加过 0 元体验课 / 1 元课的手机号提交时会自动取消本项，只报模考。</span></label>
     <button class="submit-btn" id="fGo" type="button">立即报名</button>
     <p class="form-err" id="fErr"></p>
     <p class="form-sub" style="margin-top:12px;text-align:center">报名截止：<time data-event-date datetime="2026-12-13">2026年12月13日</time> 13:00 · 开考前 10 分钟进场</p>
@@ -368,24 +397,25 @@
       <p class="ok-s" style="margin-top:4px;font-size:12px">此产品由京东商城提供，感谢京东的大力支持。</p>
     </div>
     <p style="margin:8px 0 0">已成功邀请 <span class="inv-num" id="invNum">0</span> 名有效同学（注册 + 刷题满 100）</p>
+    <p class="ok-s" style="margin-top:8px;color:#c8102e;font-weight:700;">重要：现在就关注公众号「考公上岸圈」——考试链接、开考提醒、获奖名单、中奖信息都只在公众号发布，不关注会错过考试和领奖！</p>
     <button class="share-btn" id="shareBtn" type="button">复制我的专属链接</button>
     <div class="camp-tip" id="campTip"><strong>训练营提醒：</strong>第 1 天 <time data-event-date datetime="2026-12-10">2026年12月10日</time>（明晚）开课！勾选了训练营的同学，24 小时内留意邀约短信，按短信指引进课；没勾的同学现在还可以在上方表单补勾再提交一次。</div>
   </div>
 
   <h2 style="margin-top:26px;">报名要填什么</h2>
   <ul class="meta-list">
-    <li><span class="k">称呼</span><span class="v">选填，用于成绩单与获奖公示展示</span></li>
     <li><span class="k">手机号</span><span class="v"><strong>必填，且须为站内已注册手机号</strong>，注册过的自动带入；还没注册的先注册再报名，一人一号仅报一次</span></li>
     <li><span class="k">备考方向</span><span class="v">单选：省考 / 事业编 / 两者都考，方便赛后给你推针对性解析</span></li>
     <li><span class="k">所在省份</span><span class="v">选填，用于赛后分省数据统计</span></li>
-    <li><span class="k">训练营</span><span class="v">默认勾选「参加 3 天刷题训练营」，不需要可取消；<strong>24 小时内收到邀约短信</strong>，老师对接排课；手机号本单必填，训练营同样凭它建档</span></li>
+    <li><span class="k">训练营</span><span class="v">默认勾选「参加 3 天刷题训练营」（标红默认参加），不需要可取消；<strong>24 小时内收到邀约短信</strong>，老师对接排课；参加过 0 元体验课 / 1 元课的手机号，提交时自动取消本项，直接报模考</span></li>
     <li><span class="k">报名截止</span><span class="v"><time data-event-date datetime="2026-12-13">2026年12月13日</time> 13:00 截止报名，报上名记得提前 10 分钟进场</span></li>
     <li><span class="k">开考准备</span><span class="v">手机充满电、连稳 Wi-Fi、开启免打扰；考试中页面不要关闭，意外断网重新进入可续考</span></li>
   </ul>
 
   <div class="gzh-box" id="gzh">
-    <p class="gzh-t">唯一官方渠道：微信公众号「考公上岸圈」</p>
-    <p class="gzh-s">报名、参赛、领奖、训练营上课如有任何问题，都通过公众号联系我们；<br>报名前请先扫码关注，开考提醒、放榜通知、领奖安排都在公众号发布。</p>
+    <p class="gzh-t" style="color:#c8102e;">⚠️ 参赛必做：关注微信公众号「考公上岸圈」</p>
+    <p class="gzh-s" style="color:#c8102e;font-weight:700;">考试链接、开考提醒、获奖名单、中奖信息等所有重要信息，都只在公众号发布——不关注会错过考试和领奖！</p>
+    <p class="gzh-s">报名、参赛、领奖、训练营上课如有任何问题，都通过公众号联系我们；<br>现在就扫码关注，开考前再核对一遍关注状态。</p>
     <div class="gzh-qr"><img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_9adaffdc44b14837bf40710bf1f3585c.jpg" alt="微信公众号 考公上岸圈 二维码" loading="lazy" decoding="async"></div>
   </div>
 </section>
@@ -395,7 +425,7 @@
   <p>光考一场不够？报名时勾选「参加训练营」，即可预约亿成老师的 3 天冲刺带练课——<strong><time data-event-date datetime="2026-12-10">2026年12月10日</time>、<time data-event-date datetime="2026-12-11">2026年12月11日</time>、<time data-event-date datetime="2026-12-12">2026年12月12日</time>连续三晚</strong>，老师带你疯狂刷题、狂学技巧，考前把状态拉满，直奔 2027 年 3 月省考和事业编。</p>
   <div class="prize">
     <p class="rank">主讲 · 亿成老师</p>
-    <div class="figure" style="max-width:280px;">
+    <div class="figure" style="max-width:280px;margin-left:auto;margin-right:auto;">
       <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_9bd01febd6974be58dd8d23585963d34.png" alt="亿成老师">
     </div>
     <p class="spec">新浪教育评选「全国最佳公考讲师」· 深耕公考教研 <strong>10 年</strong> · 主编《行测秒题技巧一本通》（广东人民出版社出版）。行内公认的大咖级讲师，技巧打法，讲得直白；数量关系、资料分析等理科弱项，课上重点带练。</p>
@@ -408,7 +438,7 @@
     <li><strong>怎么上课</strong>：报名时勾选训练营并<strong>填对手机号</strong>，填完 24 小时内会收到邀课短信，按短信指引进课即可</li>
     <li><strong>完课福利</strong>：3 天全勤完课的同学，额外获得一份完课专属冲刺福利，具体以开营公布为准</li>
   </ul>
-  <p class="note">已参加过 0 元体验课或 1 元课的手机号，报名时会提示「重复报名」，无需重复提交；仅未报过的同学可报。训练营报名单独建档统计，信息逐条核对。</p>
+  <p class="note">已参加过 0 元体验课或 1 元课的手机号，报名时系统会自动取消训练营勾选，直接报名模考即可，无需重复报课；训练营报名单独建档统计，信息逐条核对。</p>
   <p class="note">本活动与课程没有任何绑定关系：不参加训练营、不购买任何课程，同样可以正常参赛、正常排名、正常领奖。对活动有疑问的同学，可通过页面下方「关注微信公众号」联系我们。</p>
 </section>
 
@@ -451,7 +481,7 @@
     <li><strong>报名了但没考，算缺考吗？</strong>算缺考，不影响后续参加下一场，但本次成绩和排名为空。</li>
     <li><strong>对成绩有异议怎么办？</strong>公示期内提出申诉，我们逐条复核并回复结果。</li>
     <li><strong>训练营收费吗？什么时候上课？</strong>训练营为 1 元课，<time data-event-date datetime="2026-12-10">2026年12月10日</time>至 <time data-event-date datetime="2026-12-12">2026年12月12日</time>连续三晚开课；报名时勾选并填对手机号，24 小时内收到邀约短信，全勤完课另有专属福利。</li>
-    <li><strong>之前参加过 1 元课或 0 元体验课，还能再报训练营吗？</strong>无需重复参加。同一手机号提交时会提示「重复报名」，仅未报过的同学可报。</li>
+    <li><strong>之前参加过 1 元课或 0 元体验课，还能再报训练营吗？</strong>无需重复参加。报名时系统会自动取消训练营勾选，直接报名模考即可。</li>
     <li><strong>活动和课程有关系吗？不买课能参赛吗？</strong>没有任何绑定关系。不参加训练营、不购买任何课程，同样正常参赛、正常排名、正常领奖；训练营是给想考前冲刺的同学另备的加餐。</li>
     <li><strong>报名抽奖怎么抽？</strong>报名即自动获得资格，全场随机抽取 10 名同学送价值 1,980 元技巧课（近 120 课时，覆盖行测、职测全部板块），获奖名单随获奖公示一起公布。</li>
     <li><strong>对活动有疑问找谁？</strong>通过页面下方「关注微信公众号」联系我们，逐条回复。</li>
@@ -474,7 +504,7 @@
     </table>
     <p class="note">价格为撰写方案时的电商参考价，下单以实际页面价为准；名额与预算可再调。</p>
   </div>
-  <p class="note">训练营报名单独建统计池：手机号、勾选项逐条核对，确保信息准确；已参加过 1 元课 / 0 元体验课的手机号自动判重，不重复入池。</p>
+  <p class="note">训练营报名单独建统计池：手机号、勾选项逐条核对，确保信息准确；已参加过 1 元课 / 0 元体验课的手机号自动取消训练营勾选，不重复入池；重复提交的手机号提示「数据重复」，不能重复参与。</p>
 </section>
 
 <section class="sponsor" data-image-unit data-image-state="available">
@@ -565,13 +595,74 @@
 </script>
 
 <script>
+/* ===== 顶部开考倒计时 + 开始考试入口 ===== */
+(function(){
+  var START = new Date('2026-12-13T14:00:00+08:00').getTime();
+  var END = new Date('2026-12-13T16:00:00+08:00').getTime();
+  var EXAM_URL = 'kaoshi.html'; /* 试卷做好后按此文件名上传，到点按钮自动可进考场 */
+  var cdT = document.getElementById('cdT'), cdV = document.getElementById('cdV'),
+      go = document.getElementById('examGo'), note = document.getElementById('examNote');
+  var lastState = '';
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function tick(){
+    var now = Date.now(), st;
+    if (now < START) {
+      var s = Math.floor((START - now) / 1000);
+      var d = Math.floor(s / 86400); s %= 86400;
+      var h = Math.floor(s / 3600); s %= 3600;
+      var m = Math.floor(s / 60); var sec = s % 60;
+      cdT.textContent = '距开考';
+      cdV.textContent = (d > 0 ? d + '天 ' : '') + pad(h) + ':' + pad(m) + ':' + pad(sec);
+      go.textContent = '开始考试';
+      st = 'before';
+    } else if (now <= END) {
+      cdT.textContent = '考试进行中';
+      cdV.textContent = '14:00–16:00';
+      go.textContent = '进入考场';
+      st = 'during';
+    } else {
+      cdT.textContent = '本场考试';
+      cdV.textContent = '已结束';
+      go.textContent = '已收卷';
+      go.disabled = true;
+      st = 'after';
+    }
+    return st;
+  }
+  tick();
+  setInterval(function(){
+    var st = tick();
+    /* 页面开着跨到开考时刻：自动进入考场 */
+    if (st === 'during' && lastState === 'before') {
+      note.textContent = '开考了！正在进入考场…';
+      note.classList.add('show');
+      setTimeout(function(){ window.location.href = EXAM_URL; }, 2500);
+    }
+    lastState = st;
+  }, 1000);
+  lastState = tick();
+  go.addEventListener('click', function(){
+    var st = tick();
+    if (st === 'before') {
+      note.textContent = '还没开考！2026年12月13日（周日）14:00 准时开考，先在下方报名并关注公众号「考公上岸圈」等开考。';
+      note.classList.add('show');
+      setTimeout(function(){ note.classList.remove('show'); }, 6000);
+    } else if (st === 'during') {
+      window.location.href = EXAM_URL;
+    }
+  });
+})();
+</script>
+
+<script>
 /* ===== 模考报名 v1：云池 ycgk-mock-signup-v1（textdb 双源）+ 分享邀请统计 ===== */
 (function(){
   var POOL = 'ycgk-mock-signup-v1', PAID = 'ycgk-paid-v1';
   var LS_REF = 'yc-mock-ref', LS_MINE = 'yc-mock-mine-v1';
-  var fPhone = document.getElementById('fPhone'), fName = document.getElementById('fName'),
+  var fPhone = document.getElementById('fPhone'),
       fProv = document.getElementById('fProv'), fGo = document.getElementById('fGo'),
       fErr = document.getElementById('fErr'), formBox = document.getElementById('mockForm'),
+      fCamp = document.getElementById('fCamp'), campRow = document.getElementById('campRow'),
       doneBox = document.getElementById('mockDone');
 
   /* 读取邀请码：URL ?ref= 优先，其次本地记忆 */
@@ -652,22 +743,25 @@
     var dir = (document.querySelector('input[name="fDir"]:checked') || {}).value || '省考';
     var rec = {
       t: Date.now(),
-      name: (fName.value || '').trim().slice(0, 20),
       dir: dir,
       prov: fProv.value || '',
-      camp: document.getElementById('fCamp').checked ? 1 : 0,
+      camp: fCamp.checked ? 1 : 0,
       ref: inRef || '',
       code: ''
     };
-    /* 先查本活动池：已报名 → 直接展示已有记录；再查付费池（0元/1元课）→ 判重 */
-    poolRead(POOL, function(d){
-      if (d && d.v === 1 && d.p && d.p[phone] && d.p[phone].code) {
-        showDone(d.p[phone], true);
-        return;
+    /* ① 查付费池（0元/1元课）：命中则自动取消训练营勾选，只报模考；② 查本活动池：重复提交提示「数据重复」，不能重复参与 */
+    poolRead(PAID, function(pd){
+      var paidHit = !!(pd && pd.v === 1 && pd.p && pd.p[phone]);
+      if (paidHit) {
+        rec.camp = 0;
+        fCamp.checked = false; fCamp.disabled = true;
+        campRow.classList.add('off');
+        fErr.textContent = '检测到你已参加过 0 元体验课 / 1 元课，已自动取消训练营勾选，本次只报模考，正在提交…';
+        fErr.classList.add('show');
       }
-      poolRead(PAID, function(pd){
-        if (pd && pd.v === 1 && pd.p && pd.p[phone]) {
-          showErr('该手机号已参加过 0 元体验课或 1 元课，本活动仅限未报过的同学报名');
+      poolRead(POOL, function(d){
+        if (d && d.v === 1 && d.p && d.p[phone] && d.p[phone].code) {
+          showErr('数据重复：该手机号已报名过本场模考，不能重复参与');
           return;
         }
         rec.code = makeCode(phone);
