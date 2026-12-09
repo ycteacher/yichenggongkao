@@ -7,13 +7,15 @@
     /* ===== COS 加速：静态大文件走腾讯云 COS（国内节点），失败自动回退本站地址 =====
        ycAsset('./assets/xxx.js') 返回 COS 完整地址；COS 不可用时各加载点回退 './' 原地址。 */
     window.__YC_CDN = 'https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com';
-    /* 2026-12-08 用户拍板：COS 镜像已补齐至 HEAD（v265/tt156，14文件md5核验一致），切回 COS 优先。
-       github.io（Fastly）国内访问极不稳定（实测成功也要12s+、常超时），COS 国内节点 0.3s 秒回；
-       ycCdnFallback 降级为本站回退通道，COS 偶发故障时自动兜底。 */
+    /* 2026-12-10 站长指令清图推残留：COS 镜像严重滞后（索引停在 tt156，仍含 2600 道图推与 31 个旧分片），
+       且无密钥无法删除 COS 上的旧文件；学生设备因 COS 响应快一直吃旧数据，看到已删除的一百七十多道图推。
+       故 ycAsset 切回本站（GitHub 主通道）直通，索引与分片全部走主通道（tt162 图推已归零）；
+       __YC_CDN 保留定义，待密钥到位同步镜像并物理清除 COS 旧分片后再恢复 COS 优先加速。
+       ycCdnFallback 不变。 */
     window.ycAsset = function(p){
       try{ /* 本地开发守卫：127.0.0.1/localhost 一律走本站绝对地址，避免相对路径被 base 带到 github.io */
         if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) return location.origin + '/' + String(p).replace(/^\.\//,'');
-        return window.__YC_CDN + '/' + String(p).replace(/^\.\//,''); }catch(e){ return p; }
+        return String(p).replace(/^\.\//,''); }catch(e){ return p; }
     };
     window.ycCdnFallback = function(p){
       try{ return String(p).replace(/^\.\//,''); }catch(e){ return p; }
