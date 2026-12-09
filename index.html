@@ -638,7 +638,12 @@ html[data-theme="dark"] body.yc-ui{ background:#121417 !important; }
 html[data-theme="dark"] .yc-topbar{ background:rgba(24,26,30,.95) !important; border-bottom-color:#2a2d33 !important; }
 html[data-theme="dark"] .yc-brand-name, html[data-theme="dark"] .yc-sk-name{ color:#e5e7eb !important; }
 html[data-theme="dark"] .yc-brand-sub, html[data-theme="dark"] .yc-sk-sub{ color:#9ca3af !important; }
-html[data-theme="dark"] .yc-dash-card, html[data-theme="dark"] .yc-checkin-card{ background:#1d2025 !important; }
+html[data-theme="dark"] .yc-dash-card, html[data-theme="dark"] .yc-checkin-card, html[data-theme="dark"] .yc-daily-card{ background:#1d2025 !important; }
+html[data-theme="dark"] .yc-daily-cell{ background:#26292f !important; border-color:#33363c !important; }
+html[data-theme="dark"] .yc-daily-cell.on{ background:rgba(198,40,40,.18) !important; }
+html[data-theme="dark"] .yc-daily-detail{ background:#26292f !important; color:#d1d5db !important; }
+html[data-theme="dark"] .yc-daily-detail .ds{ color:#9ca3af !important; }
+html[data-theme="dark"] .yc-daily-ask input{ background:#1d2025 !important; color:#e5e7eb !important; border-color:#33363c !important; }
 html[data-theme="dark"] .yc-dash-title, html[data-theme="dark"] .yc-ck-title{ color:#e5e7eb !important; }
 html[data-theme="dark"] .yc-dash-sub, html[data-theme="dark"] .yc-ck-sub{ color:#9ca3af !important; }
 html[data-theme="dark"] .yc-ob-card{ background:#1d2025 !important; }
@@ -674,6 +679,23 @@ html[data-theme="eye"] .yc-theme-btn{ background:#F3FAF3; border-color:#b2d4b6; 
 .yc-ck-dot{ width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; background:#F1EEE7; color:#B7B0A6; }
 .yc-ck-dot.on{ background:linear-gradient(135deg,#C62828,#E05555); color:#fff; box-shadow:0 3px 8px rgba(198,40,40,.3); }
 .yc-ck-dot.today{ outline:2px solid rgba(198,40,40,.35); outline-offset:2px; }
+/* ---------- 每日积累（数据源 assets/daily-content.json，每日更新） ---------- */
+.yc-daily-card{ border-radius:14px; padding:14px 16px; margin:12px 0 4px; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.05); }
+.yc-daily-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-top:11px; }
+.yc-daily-cell{ border:1px solid #EFECE5; background:#F7F5F0; border-radius:10px; padding:9px 2px 7px; text-align:center; cursor:pointer; font-family:inherit; }
+.yc-daily-cell:active{ background:#EFECE5; }
+.yc-daily-cell.on{ border-color:rgba(198,40,40,.4); background:rgba(198,40,40,.05); }
+.yc-daily-ic{ font-size:17px; line-height:1; }
+.yc-daily-nm{ font-size:10.5px; font-weight:800; color:#374151; margin-top:4px; }
+.yc-daily-detail{ margin-top:10px; background:#F7F5F0; border-radius:10px; padding:11px 12px; font-size:12.5px; line-height:1.8; color:#3a3630; }
+.yc-daily-detail .dt{ font-weight:800; color:#C62828; font-size:13px; }
+.yc-daily-detail .ds{ color:#6b655f; margin-top:4px; }
+.yc-daily-detail .dsrc{ margin-top:6px; font-size:11px; color:#8A8378; }
+.yc-daily-detail a{ color:#C62828; font-weight:700; text-decoration:none; }
+.yc-daily-ask{ display:flex; gap:6px; margin-top:8px; }
+.yc-daily-ask input{ flex:1; min-width:0; border:1px solid #E4DACA; border-radius:999px; padding:7px 12px; font-size:12.5px; font-family:inherit; background:#fff; }
+.yc-daily-ask button{ border:none; border-radius:999px; background:#C62828; color:#fff; font-size:12px; font-weight:800; padding:7px 13px; cursor:pointer; font-family:inherit; flex:none; }
+.yc-daily-ask button:disabled{ opacity:.55; cursor:default; }
 /* ---------- 今日计划悬浮按钮 ---------- */
 .yc-fab{ position:fixed; right:14px; bottom:76px; z-index:2147483500; width:auto; height:auto; padding:12px 18px; border-radius:999px; border:none; cursor:pointer; background:linear-gradient(135deg,#C62828,#E05555); color:#fff; font-size:14px; font-weight:800; letter-spacing:.5px; box-shadow:0 6px 18px rgba(198,40,40,.4); display:flex; align-items:center; justify-content:center; font-family:inherit; }
 .yc-fab:active{ transform:scale(.94); }
@@ -2089,6 +2111,7 @@ document.addEventListener('click', function(e){
     /* 学习驾驶舱 + 打卡周历：可重复渲染（存在则只更新内容，保持数据新鲜） */
     ycDashRender();
     ycCheckinRender();
+    ycDailyRender();
     if (document.getElementById("yc-materials-card")) return;
     var entry = document.querySelector('[data-testid="papers-entry"]');
     if (!entry) return;
@@ -2209,6 +2232,120 @@ document.addEventListener('click', function(e){
       '<div class="yc-ck-week">'+cells+'</div>';
     /* 同驾驶舱：先建串再比对，内容不变不写 DOM，防 MutationObserver 循环 */
     if (el.__ycLast !== ckHtml) { el.__ycLast = ckHtml; el.innerHTML = ckHtml; }
+  }
+
+  /* ---------- 每日积累（数据源 assets/daily-content.json，每日更新；成语格接入 AI 随问随查） ---------- */
+  function ycDailyEsc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  var ycDailyEp = null, ycDailyEpTried = false;
+  function ycDailyLoadEp(){
+    if (ycDailyEpTried) return Promise.resolve(!!ycDailyEp);
+    ycDailyEpTried = true;
+    var COS_EP = "https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/ai-endpoint.json";
+    function get(u){ return fetch(u, {cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("404"); return r.json(); }); }
+    return get("./assets/ai-endpoint.json?t=" + Date.now())
+      .catch(function(){ return get(COS_EP + "?t=" + Date.now()); })
+      .then(function(j){ if (j && j.url && j.key) ycDailyEp = j; return !!ycDailyEp; })
+      .catch(function(){ return false; });
+  }
+  function ycDailyAsk(q, btn, out){
+    q = (q||"").trim();
+    if (!q) { out.innerHTML = '<div class="ds">先输入想问的成语或词语。</div>'; return; }
+    try{ window.YCTrack && window.YCTrack.track("yc_daily_ask", { q: q.slice(0, 20) }); }catch(e){}
+    btn.disabled = true; var old = btn.textContent; btn.textContent = "问AI中…";
+    ycDailyLoadEp().then(function(got){
+      if (!got) { btn.disabled = false; btn.textContent = old; out.innerHTML = '<div class="ds">AI 服务连接不上，稍后再试。</div>'; return; }
+      fetch(ycDailyEp.url, { method:"POST",
+          headers:{ "Content-Type":"application/json", "Authorization":"Bearer " + ycDailyEp.key },
+          body: JSON.stringify({ model: ycDailyEp.model, temperature: 0.3, stream: false,
+            messages: [{ role:"user", content: "请解释「" + q + "」：读音、释义、出处、易混近义辨析，最后给一个公务员考试行测逻辑填空风格的例句并附答案。分点简洁作答。" }] }) })
+        .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error((d && d.error && d.error.message) || ("HTTP " + r.status)); return d; }); })
+        .then(function(d){
+          btn.disabled = false; btn.textContent = old;
+          var t = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+          out.innerHTML = t ? '<div class="ds">' + ycDailyEsc(t) + '</div>' : '<div class="ds">AI 没返回内容，稍后再试。</div>';
+        })
+        .catch(function(){ btn.disabled = false; btn.textContent = old; out.innerHTML = '<div class="ds">网络不通畅，再点一次就行。</div>'; });
+    });
+  }
+  function ycDailyPaint(el, d){
+    var CELLS = [
+      ["shizheng","📰","每日时政"], ["hot","🔥","新闻热榜"], ["shishi","🏛️","今日史事"],
+      ["chengyu","🧧","每日成语"], ["changshi","💡","常识一条"]
+    ];
+    var grid = "";
+    for (var i=0;i<CELLS.length;i++){
+      grid += '<button type="button" class="yc-daily-cell" data-k="'+CELLS[i][0]+'"><span class="yc-daily-ic">'+CELLS[i][1]+'</span><span class="yc-daily-nm">'+CELLS[i][2]+'</span></button>';
+    }
+    var head = '<div class="yc-dash-head"><span class="yc-dash-title">📖 每日积累</span>'+
+      (d.date ? '<span class="yc-dash-streak">'+ycDailyEsc(d.date.slice(4,7).replace(/^0/,""))+'月'+parseInt(d.date.slice(7,9),10)+'日</span>' : '')+'</div>'+
+      '<div class="yc-dash-sub">时政 · 热榜 · 史事 · 成语 · 常识，每天几分钟</div>'+
+      '<div class="yc-daily-grid">'+grid+'</div><div id="yc-daily-detail"></div>';
+    if (el.__ycLast !== head) {
+      el.__ycLast = head; el.innerHTML = head; el.__ycData = d;
+      /* 监听只在重写 DOM 时挂一次：本卡片会被 MutationObserver 重复渲染，
+         挂在外面会重复绑定——点一下先展开又被第二个监听收起 */
+      Array.prototype.forEach.call(el.querySelectorAll(".yc-daily-cell"), function(c){
+        c.addEventListener("click", function(){
+          var k = c.getAttribute("data-k");
+          if (c.className.indexOf(" on") > -1) { /* 再点一次收起 */
+            c.className = "yc-daily-cell"; detail.innerHTML = ""; return;
+          }
+          paintDetail(k);
+        });
+      });
+    }
+    el.style.display = "block";
+    var detail = document.getElementById("yc-daily-detail");
+    if (!detail) return;
+    function paintDetail(k){
+      var dd = el.__ycData || d, html = "", cellEls = el.querySelectorAll(".yc-daily-cell");
+      Array.prototype.forEach.call(cellEls, function(c){ c.className = "yc-daily-cell" + (c.getAttribute("data-k")===k ? " on" : ""); });
+      try{ window.YCTrack && window.YCTrack.track("yc_daily_cell", { cell: k }); }catch(e){}
+      if (k === "shizheng" && dd.shizheng) {
+        html = '<div class="dt">'+ycDailyEsc(dd.shizheng.title)+'</div><div class="ds">'+ycDailyEsc(dd.shizheng.summary)+'</div>'+
+          '<div class="dsrc">来源：'+ycDailyEsc(dd.shizheng.source)+(dd.shizheng.url?' · <a href="'+ycDailyEsc(dd.shizheng.url)+'" target="_blank" rel="noopener">读原文 ›</a>':'')+'</div>';
+      } else if (k === "hot" && Array.isArray(dd.hot)) {
+        for (var h=0;h<dd.hot.length;h++){
+          html += '<div class="dt">'+ycDailyEsc(dd.hot[h].title)+'</div><div class="ds">'+ycDailyEsc(dd.hot[h].summary)+'</div>'+
+            '<div class="dsrc">来源：'+ycDailyEsc(dd.hot[h].source)+(dd.hot[h].url?' · <a href="'+ycDailyEsc(dd.hot[h].url)+'" target="_blank" rel="noopener">读原文 ›</a>':'')+'</div>'+(h<dd.hot.length-1?'<div style="height:1px;background:#ECE8DF;margin:8px 0"></div>':'');
+        }
+      } else if (k === "shishi" && dd.shishi) {
+        html = '<div class="dt">'+ycDailyEsc(dd.shishi.title)+'</div><div class="ds">'+ycDailyEsc(dd.shishi.text)+'</div>'+
+          '<div class="dsrc">来源：'+ycDailyEsc(dd.shishi.source)+(dd.shishi.url?' · <a href="'+ycDailyEsc(dd.shishi.url)+'" target="_blank" rel="noopener">读原文 ›</a>':'')+'</div>';
+      } else if (k === "chengyu" && dd.chengyu) {
+        html = '<div class="dt">'+ycDailyEsc(dd.chengyu.word)+' <span style="font-weight:400;font-size:11.5px;color:#8A8378">'+ycDailyEsc(dd.chengyu.pinyin)+'</span></div>'+
+          '<div class="ds">'+ycDailyEsc(dd.chengyu.meaning)+'</div>'+
+          '<div class="dsrc">出处：'+ycDailyEsc(dd.chengyu.origin)+'</div>'+
+          '<div class="yc-daily-ask"><input id="yc-daily-ask-in" placeholder="想问哪个成语/词语？输入后问AI" maxlength="20"><button type="button" id="yc-daily-ask-go">问 AI</button></div>'+
+          '<div id="yc-daily-ask-out"></div>';
+      } else if (k === "changshi" && dd.changshi) {
+        html = '<div class="dt">💡 常识一条</div><div class="ds">'+ycDailyEsc(dd.changshi.text)+'</div>'+
+          '<div class="dsrc">来源：'+ycDailyEsc(dd.changshi.source)+(dd.changshi.url?' · <a href="'+ycDailyEsc(dd.changshi.url)+'" target="_blank" rel="noopener">读原文 ›</a>':'')+'</div>';
+      }
+      detail.innerHTML = html;
+      if (k === "chengyu") {
+        var go = document.getElementById("yc-daily-ask-go");
+        if (go) go.addEventListener("click", function(){
+          ycDailyAsk(document.getElementById("yc-daily-ask-in").value, go, document.getElementById("yc-daily-ask-out"));
+        });
+      }
+      if (html) detail.scrollIntoView({behavior:"smooth", block:"nearest"});
+    }
+  }
+  function ycDailyRender(){
+    var entry = document.querySelector('[data-testid="papers-entry"]');
+    if (!entry || !entry.parentNode) return;
+    var el = document.getElementById("yc-daily-card");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "yc-daily-card";
+      el.className = "yc-daily-card";
+      entry.parentNode.insertBefore(el, entry);
+    }
+    fetch("./assets/daily-content.json?t=" + Date.now(), {cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("404"); return r.json(); })
+      .then(function(d){ if (d && d.date) ycDailyPaint(el, d); else if (!el.__ycLast) el.style.display = "none"; })
+      .catch(function(){ if (!el.__ycLast) el.style.display = "none"; }); /* 数据没到手不打扰用户 */
   }
 
   /* ---------- 今日计划悬浮按钮（FAB + 弹层，图推题库已清零，任务列表用类比推理替代） ---------- */
