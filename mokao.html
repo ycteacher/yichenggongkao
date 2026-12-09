@@ -117,6 +117,80 @@
     .sponsor-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; max-width: 900px; }
     .sponsor-card { padding: 18px 10px 14px; }
   }
+  /* ===== 桌面适配：窄栏居中 + 喜庆底色，手机端不受影响 ===== */
+  body {
+    background: linear-gradient(180deg, #fbe9d8 0%, #f6d7c4 30%, #fbe9d8 70%, #f6d7c4 100%);
+  }
+  body > * { max-width: 720px; margin-left: auto; margin-right: auto; }
+  .hero { padding-top: 16px; }
+  .hero img { border-radius: 18px; box-shadow: 0 12px 34px rgba(122,50,30,.20); }
+  .title-block, section, footer, .sponsor {
+    background: rgba(255,251,246,.72);
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(122,50,30,.06);
+  }
+  .title-block { padding: 18px 20px 6px; margin-top: 16px; }
+  section { padding: 18px 20px; margin-top: 16px; }
+  .sponsor { margin-top: 16px; }
+  footer { margin-top: 16px; padding: 6px 20px 44px; }
+  /* ===== 顶部主办声明 ===== */
+  .disclaimer {
+    margin: 12px auto 0; max-width: 720px; width: calc(100% - 32px);
+    background: linear-gradient(135deg, #a40d24, #c8102e);
+    color: #fff; border-radius: 14px; padding: 12px 16px;
+    font-size: 13px; line-height: 1.75; text-align: center;
+    box-shadow: 0 6px 18px rgba(164,13,36,.28);
+  }
+  .disclaimer strong { display: block; font-size: 14.5px; letter-spacing: 2px; margin-bottom: 4px; color: #ffe9a8; }
+  .disclaimer em { font-style: normal; color: #ffe9a8; font-weight: 700; }
+  /* ===== 报名表单 ===== */
+  .mock-form { background: #fff; border-radius: 18px; padding: 20px 18px 22px; margin-top: 14px; box-shadow: 0 6px 24px rgba(176,42,42,.10); text-align: left; }
+  .mock-form h3 { font-size: 19px; margin-bottom: 4px; }
+  .mock-form .form-sub { font-size: 13px; color: var(--sub); margin-bottom: 6px; }
+  .mock-form label.fld { display: block; font-size: 13px; font-weight: 700; color: var(--ink); margin: 14px 0 6px; }
+  .mock-form input[type=text], .mock-form input[type=tel], .mock-form select {
+    width: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px;
+    font-size: 16px; background: #fffdf8; font-family: inherit; color: var(--ink);
+  }
+  .mock-form input:focus, .mock-form select:focus { outline: none; border-color: var(--accent); }
+  .mock-form .radio-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .mock-form .radio-row label {
+    flex: 1; min-width: 96px; margin: 0; border: 1.5px solid var(--line); border-radius: 12px;
+    padding: 10px 6px; text-align: center; cursor: pointer; font-size: 14px; color: var(--ink);
+  }
+  .mock-form .radio-row label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  .mock-form .radio-row input { margin-right: 5px; accent-color: var(--accent); }
+  .mock-form .camp-row { display: flex; align-items: flex-start; gap: 9px; margin-top: 16px; background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.6; color: var(--ink); }
+  .mock-form .camp-row input { margin-top: 3px; accent-color: var(--accent); width: 17px; height: 17px; flex: none; }
+  .mock-form .submit-btn {
+    display: block; width: 100%; margin-top: 18px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #c8102e, #e0452e); color: #fff;
+    font-size: 18px; font-weight: 800; letter-spacing: 6px; text-indent: 6px;
+    padding: 14px 0; border-radius: 999px; font-family: inherit;
+    box-shadow: 0 6px 0 #8a620833, 0 8px 20px rgba(200,16,46,.30);
+  }
+  .mock-form .submit-btn:disabled { filter: grayscale(.5); cursor: default; }
+  .mock-form .form-err { display: none; margin-top: 10px; font-size: 13px; color: #c8102e; font-weight: 700; text-align: center; }
+  .mock-form .form-err.show { display: block; }
+  /* ===== 报名成功卡片 ===== */
+  .mock-done { display: none; background: linear-gradient(160deg, #fffdf6, #fdf3e0); border: 2px solid #e8b44a; border-radius: 18px; padding: 22px 18px; margin-top: 14px; text-align: center; }
+  .mock-done.show { display: block; }
+  .mock-done .ok-ico { font-size: 40px; }
+  .mock-done .ok-t { font-size: 20px; font-weight: 900; color: #1a7f5a; margin-top: 6px; }
+  .mock-done .ok-code { margin: 12px auto 4px; display: inline-block; background: #fff; border: 2px dashed var(--gold); border-radius: 12px; padding: 8px 22px; font-size: 22px; font-weight: 900; letter-spacing: 3px; color: var(--accent); }
+  .mock-done .ok-s { font-size: 13px; color: var(--sub); line-height: 1.7; }
+  .mock-done .inv-num { font-size: 15px; font-weight: 900; color: var(--accent); }
+  .mock-done .share-btn {
+    display: inline-block; margin-top: 12px; background: linear-gradient(135deg, #f5d78e, #e8b44a); color: #7a1a12;
+    font-size: 15px; font-weight: 900; padding: 11px 26px; border-radius: 999px; cursor: pointer; border: none; font-family: inherit;
+  }
+  .mock-done .camp-tip { margin-top: 14px; background: rgba(200,16,46,.07); border-radius: 12px; padding: 11px 14px; font-size: 13px; line-height: 1.7; color: var(--ink); text-align: left; }
+  /* ===== 公众号引导 ===== */
+  .gzh-box { margin-top: 14px; background: #fff; border-radius: 16px; padding: 18px 16px; text-align: center; box-shadow: 0 4px 18px rgba(122,50,30,.08); }
+  .gzh-box .gzh-t { font-size: 15.5px; font-weight: 800; color: var(--ink); }
+  .gzh-box .gzh-s { font-size: 13px; color: var(--sub); margin-top: 5px; line-height: 1.7; }
+  .gzh-qr { width: 168px; height: 168px; margin: 12px auto 4px; border: 2px dashed var(--gold); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 13px; line-height: 1.7; padding: 10px; text-align: center; }
+  .gzh-qr img { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; }
   @media (min-width: 640px) {
     .prizes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
     .prize + .prize { margin-top: 0; }
@@ -124,6 +198,11 @@
 </style>
 </head>
 <body data-visualization-style="lifestyle-consumption">
+
+<div class="disclaimer" id="top-notice">
+  <strong>活动主办声明</strong>
+  本活动由<em>亿成公考平台独立主办</em>，与任何机构、任何个人、任何团队均无任何关系；冲刺课程及助教老师与本活动<em>无任何绑定关系</em>。本活动唯一官方渠道为微信公众号「<em>考公上岸圈</em>」，报名、参赛、领奖如有任何问题，请通过公众号咨询，其他任何渠道均与本活动无关。
+</div>
 
 <div class="hero" data-image-unit data-image-state="available">
   <span class="hero-badge">报名已开启 · <time data-event-date datetime="2026-12-13">2026年12月13日</time>开考</span>
@@ -143,8 +222,8 @@
   <h2>考试安排</h2>
   <ul class="meta-list">
     <li><span class="k">首场时间</span><span class="v"><time data-event-date datetime="2026-12-13">2026年12月13日</time>（周日）14:00–16:00，全网统一开考，到点自动收卷</span></li>
-    <li><span class="k">卷型</span><span class="v">省考 + 事业编混合卷，130 题 / 120 分钟：言语理解 30 题、判断推理 30 题、数量关系 15 题、资料分析 15 题、常识与公共基础知识 40 题</span></li>
-    <li><span class="k">题目来源</span><span class="v">从近一年国省考、事业编真题中甄选拼凑，逐题标注来源与考点；原题与改写题分开标注</span></li>
+    <li><span class="k">卷型</span><span class="v">省考 + 事业编混合卷，130 题 / 120 分钟：言语理解 30 题、判断推理 30 题、数量关系 15 题、<strong>资料分析 20 题（4 篇大题 · 20 小题）</strong>、常识与公共基础知识 35 题</span></li>
+    <li><span class="k">题目来源</span><span class="v">全部题目从<strong>近一年国考、省考、事业编及各类公职考试真题</strong>中甄选拼凑，不出模拟原创题；逐题标注来源与考点，考完对答案时来源一目了然</span></li>
     <li><span class="k">谁能参加</span><span class="v">备考国考、省考、事业编、军队文职、三支一扶、央国企的同学都可以参加，免费报名</span></li>
     <li><span class="k">报名方式</span><span class="v">本页底部报名入口已开启，绑定手机号即可，一人一号仅可参考一次</span></li>
     <li><span class="k">出分方式</span><span class="v">交卷即出个人成绩；名次与获奖名单在复核完成后统一公布，逐题解析同步开放</span></li>
@@ -218,16 +297,63 @@
 </section>
 
 <section id="baoming">
-  <h2>报名要填什么</h2>
+  <h2>立即报名</h2>
+  <div class="mock-form" id="mockForm">
+    <h3>免费报名 · 一人一号</h3>
+    <p class="form-sub">填对手机号最重要：成绩、排名、奖品、训练营邀课都靠它</p>
+    <label class="fld" for="fName">称呼（选填，用于成绩单与获奖公示）</label>
+    <input type="text" id="fName" maxlength="20" placeholder="怎么称呼你，例如：小成">
+    <label class="fld">备考方向（单选）</label>
+    <div class="radio-row">
+      <label><input type="radio" name="fDir" value="省考" checked>省考</label>
+      <label><input type="radio" name="fDir" value="事业编">事业编</label>
+      <label><input type="radio" name="fDir" value="两者都考">两者都考</label>
+    </div>
+    <label class="fld" for="fProv">所在省份（选填，用于赛后分省统计）</label>
+    <select id="fProv">
+      <option value="">不填</option>
+      <option>北京</option><option>天津</option><option>河北</option><option>山西</option><option>内蒙古</option>
+      <option>辽宁</option><option>吉林</option><option>黑龙江</option><option>上海</option><option>江苏</option>
+      <option>浙江</option><option>安徽</option><option>福建</option><option>江西</option><option>山东</option>
+      <option>河南</option><option>湖北</option><option>湖南</option><option>广东</option><option>广西</option>
+      <option>海南</option><option>重庆</option><option>四川</option><option>贵州</option><option>云南</option>
+      <option>西藏</option><option>陕西</option><option>甘肃</option><option>青海</option><option>宁夏</option><option>新疆</option>
+    </select>
+    <label class="fld" for="fPhone">手机号（必填，须与站内注册一致）</label>
+    <input type="tel" id="fPhone" maxlength="11" inputmode="numeric" placeholder="请输入 11 位手机号">
+    <label class="camp-row"><input type="checkbox" id="fCamp" checked><span><strong>参加 3 天刷题训练营</strong>（强烈推荐）：12 月 10–12 日连续三晚，亿成老师直播带练；勾选后 24 小时内收到邀约短信，凭手机号建档排课</span></label>
+    <button class="submit-btn" id="fGo" type="button">立即报名</button>
+    <p class="form-err" id="fErr"></p>
+    <p class="form-sub" style="margin-top:12px;text-align:center">报名截止：<time data-event-date datetime="2026-12-13">2026年12月13日</time> 13:00 · 开考前 10 分钟进场</p>
+  </div>
+
+  <div class="mock-done" id="mockDone">
+    <div class="ok-ico">🎉</div>
+    <div class="ok-t" id="doneT">报名成功！</div>
+    <div>你的专属分享码</div>
+    <div class="ok-code" id="doneCode">MC0000</div>
+    <p class="ok-s">把下面的专属链接分享给同学，对方通过链接报名成功即计入你的邀请；<br>每邀请 <strong>1 人</strong>报名成功计 <strong>1</strong> 名，满 <strong>5 名</strong>即达成「分享报名」奖励：<br><strong>京东得力备考全套工具（价值 39.9 元）</strong>，模考当天凭本页领取。</p>
+    <p style="margin:8px 0 0">已成功邀请 <span class="inv-num" id="invNum">0</span> 人</p>
+    <button class="share-btn" id="shareBtn" type="button">复制我的专属链接</button>
+    <div class="camp-tip" id="campTip"><strong>训练营提醒：</strong>第 1 天 <time data-event-date datetime="2026-12-10">2026年12月10日</time>（明晚）开课！勾选了训练营的同学，24 小时内留意邀约短信，按短信指引进课；没勾的同学现在还可以在上方表单补勾再提交一次。</div>
+  </div>
+
+  <h2 style="margin-top:26px;">报名要填什么</h2>
   <ul class="meta-list">
-    <li><span class="k">称呼</span><span class="v">已注册的同学自动带入站内昵称，可修改，用于成绩单与获奖公示展示</span></li>
+    <li><span class="k">称呼</span><span class="v">选填，用于成绩单与获奖公示展示</span></li>
     <li><span class="k">手机号</span><span class="v"><strong>必填，且须为站内已注册手机号</strong>，注册过的自动带入；还没注册的先注册再报名，一人一号仅报一次</span></li>
     <li><span class="k">备考方向</span><span class="v">单选：省考 / 事业编 / 两者都考，方便赛后给你推针对性解析</span></li>
     <li><span class="k">所在省份</span><span class="v">选填，用于赛后分省数据统计</span></li>
-    <li><span class="k">训练营</span><span class="v">选填：勾选「参加 3 天刷题训练营」即完成预约，<strong>24 小时内收到邀约短信</strong>，老师对接排课；手机号本单必填，训练营同样凭它建档</span></li>
+    <li><span class="k">训练营</span><span class="v">默认勾选「参加 3 天刷题训练营」，不需要可取消；<strong>24 小时内收到邀约短信</strong>，老师对接排课；手机号本单必填，训练营同样凭它建档</span></li>
     <li><span class="k">报名截止</span><span class="v"><time data-event-date datetime="2026-12-13">2026年12月13日</time> 13:00 截止报名，报上名记得提前 10 分钟进场</span></li>
     <li><span class="k">开考准备</span><span class="v">手机充满电、连稳 Wi-Fi、开启免打扰；考试中页面不要关闭，意外断网重新进入可续考</span></li>
   </ul>
+
+  <div class="gzh-box" id="gzh">
+    <p class="gzh-t">唯一官方渠道：微信公众号「考公上岸圈」</p>
+    <p class="gzh-s">报名、参赛、领奖、训练营上课如有任何问题，都通过公众号联系我们；<br>报名前请先扫码关注，开考提醒、放榜通知、领奖安排都在公众号发布。</p>
+    <div class="gzh-qr" id="gzhQrBox">公众号二维码<br>即将上线<br>可先在微信搜索：考公上岸圈</div>
+  </div>
 </section>
 
 <section>
@@ -368,7 +494,7 @@
 </section>
 
 <footer>
-  <p>亿成公考 · 首届模考大赛。对活动有任何疑问，可通过「关注微信公众号」联系我们；本活动与任何课程购买无绑定关系。</p>
+  <p>亿成公考 · 首届模考大赛。本活动由亿成公考平台独立主办，与任何机构、个人、团队无关；唯一官方渠道为微信公众号「考公上岸圈」，有任何问题请通过公众号咨询。本活动与任何课程购买无绑定关系。</p>
 </footer>
 
 <script>
@@ -401,6 +527,134 @@
     if (!document.hidden) refresh(true);
   });
   window.addEventListener('pageshow', () => refresh(true));
+})();
+</script>
+
+<script>
+/* ===== 模考报名 v1：云池 ycgk-mock-signup-v1（textdb 双源）+ 分享邀请统计 ===== */
+(function(){
+  var POOL = 'ycgk-mock-signup-v1', PAID = 'ycgk-paid-v1';
+  var LS_REF = 'yc-mock-ref', LS_MINE = 'yc-mock-mine-v1';
+  var fPhone = document.getElementById('fPhone'), fName = document.getElementById('fName'),
+      fProv = document.getElementById('fProv'), fGo = document.getElementById('fGo'),
+      fErr = document.getElementById('fErr'), formBox = document.getElementById('mockForm'),
+      doneBox = document.getElementById('mockDone');
+
+  /* 读取邀请码：URL ?ref= 优先，其次本地记忆 */
+  var inRef = '';
+  try {
+    var m = location.search.match(/[?&]ref=([A-Za-z0-9\-]+)/);
+    if (m) { inRef = m[1]; localStorage.setItem(LS_REF, inRef); }
+    else inRef = localStorage.getItem(LS_REF) || '';
+  } catch(e) {}
+
+  function poolRead(key, cb){
+    var urls = ['https://textdb.online/'+key, 'https://textdb.dev/api/data/'+key];
+    var i = 0;
+    (function next(){
+      if (i >= urls.length){ cb(null); return; }
+      fetch(urls[i] + '?t=' + Date.now(), {cache:'no-store'})
+        .then(function(r){ return r.text(); })
+        .then(function(t){ var d = null; try{ d = JSON.parse(t); }catch(e){} cb(d); })
+        .catch(function(){ i++; next(); });
+    })();
+  }
+  function poolWrite(key, data, cb){
+    var body = JSON.stringify(data), ok = false, done = 0;
+    function fin(){ done++; if (done >= 2 && cb) cb(ok); }
+    fetch('https://textdb.dev/api/data/'+key, {method:'POST', headers:{'Content-Type':'text/plain'}, body:body})
+      .then(function(r){ if (r.ok) ok = true; fin(); }, fin);
+    if (body.length < 1500) {
+      fetch('https://textdb.online/update/?key='+encodeURIComponent(key)+'&value='+encodeURIComponent(body))
+        .then(fin, fin);
+    } else fin();
+  }
+  function showErr(msg){ fErr.textContent = msg; fErr.classList.add('show'); fGo.disabled = false; fGo.textContent = '立即报名'; }
+
+  function makeCode(phone){
+    var seed = 0, s = phone + 'ycmock';
+    for (var i = 0; i < s.length; i++) seed = (seed * 31 + s.charCodeAt(i)) >>> 0;
+    return 'MC' + phone.slice(-4) + seed.toString(36).slice(0,3).toUpperCase();
+  }
+
+  function showDone(rec, mine){
+    formBox.style.display = 'none';
+    doneBox.classList.add('show');
+    document.getElementById('doneCode').textContent = rec.code;
+    document.getElementById('doneT').textContent = mine ? '你已报名过，无需重复提交' : '报名成功！';
+    document.getElementById('campTip').style.display = rec.camp ? 'block' : 'none';
+    try { localStorage.setItem(LS_MINE, JSON.stringify(rec)); } catch(e) {}
+    /* 邀请统计 */
+    poolRead(POOL, function(d){
+      var n = 0;
+      if (d && d.v === 1 && d.p) {
+        Object.keys(d.p).forEach(function(k){ if (d.p[k] && d.p[k].ref === rec.code) n++; });
+      }
+      document.getElementById('invNum').textContent = n + (n >= 5 ? '（已达标 🎁）' : '');
+    });
+    /* 分享按钮 */
+    var btn = document.getElementById('shareBtn');
+    btn.onclick = function(){
+      var link = location.origin + location.pathname + '?ref=' + rec.code;
+      function ok1(){ btn.textContent = '已复制 · 发给同学吧'; setTimeout(function(){ btn.textContent = '复制我的专属链接'; }, 4000); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(ok1, function(){ fallback(); });
+      } else fallback();
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = link; ta.style.cssText = 'position:fixed;opacity:0;left:-999px';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok1(); } catch(e) { btn.textContent = '复制失败，请手动复制：' + link; }
+        document.body.removeChild(ta);
+      }
+    };
+  }
+
+  fGo.addEventListener('click', function(){
+    var phone = (fPhone.value || '').replace(/\D/g, '');
+    if (!/^1\d{10}$/.test(phone)) { showErr('请输入正确的 11 位手机号'); try{ fPhone.focus(); }catch(e){} return; }
+    fErr.classList.remove('show');
+    fGo.disabled = true; fGo.textContent = '提交中…';
+    var dir = (document.querySelector('input[name="fDir"]:checked') || {}).value || '省考';
+    var rec = {
+      t: Date.now(),
+      name: (fName.value || '').trim().slice(0, 20),
+      dir: dir,
+      prov: fProv.value || '',
+      camp: document.getElementById('fCamp').checked ? 1 : 0,
+      ref: inRef || '',
+      code: ''
+    };
+    /* 先查本活动池：已报名 → 直接展示已有记录；再查付费池（0元/1元课）→ 判重 */
+    poolRead(POOL, function(d){
+      if (d && d.v === 1 && d.p && d.p[phone] && d.p[phone].code) {
+        showDone(d.p[phone], true);
+        return;
+      }
+      poolRead(PAID, function(pd){
+        if (pd && pd.v === 1 && pd.p && pd.p[phone]) {
+          showErr('该手机号已参加过 0 元体验课或 1 元课，本活动仅限未报过的同学报名');
+          return;
+        }
+        rec.code = makeCode(phone);
+        poolRead(POOL, function(cur){
+          var dd = (cur && cur.v === 1 && cur.p) ? cur : {v:1, p:{}};
+          dd.p[phone] = rec;
+          poolWrite(POOL, dd, function(ok){
+            if (!ok) { showErr('网络繁忙，请稍后再试'); return; }
+            try { localStorage.setItem(LS_MINE, JSON.stringify(rec)); } catch(e) {}
+            showDone(rec, false);
+          });
+        });
+      });
+    });
+  });
+
+  /* 回访：本地有报名记录则直接展示 */
+  try {
+    var mine = JSON.parse(localStorage.getItem(LS_MINE) || 'null');
+    if (mine && mine.code) showDone(mine, true);
+  } catch(e) {}
 })();
 </script>
 </body>
