@@ -56,7 +56,7 @@ textarea#ocrText{width:100%;min-height:120px;border:1.5px solid #E4DACA;border-r
 <div class="wrap">
   <a class="home" href="./index.html">‹ 返回首页</a>
   <h1>📷 拍题讲解</h1>
-  <p class="sub">拍一道题 → 框住题目 → 点提交，AI 直接看图认题、讲解：这是什么题、最简单的解法、过程和答案。真题卷、练习册、讲义上的题都能拍。</p>
+  <p class="sub">拍一道题 → 框住题目 → AI 先认出题目文字给你核对 → 确认无误再讲解：这是什么题、最简单的解法、过程和答案。认错的字随手改掉，讲得才准。真题卷、练习册、讲义上的题都能拍。</p>
 
   <div class="card">
     <label class="lb">第 1 步 · 拍题或选照片</label>
@@ -84,9 +84,13 @@ textarea#ocrText{width:100%;min-height:120px;border:1.5px solid #E4DACA;border-r
   </div>
 
   <div class="card" id="step2" style="display:none">
-    <label class="lb">第 3 步 · 点提交，AI 直接看图讲解</label>
-    <textarea id="ocrText" placeholder="想补充或修改题目文字可以写在这里（可选，不填也行，AI 以照片为准）"></textarea>
+    <label class="lb">第 3 步 · 点提交，AI 先认字，你核对后再讲解</label>
+    <textarea id="ocrText" placeholder="AI 认出的题目文字会出现在这里，认错的地方直接改；也可以手动输入题目文字"></textarea>
     <button class="btn btn-p" id="goAi" style="margin-top:12px;width:100%">✦ 提交 · AI 讲解这道题</button>
+    <div id="confirmBar" style="display:none;margin-top:10px;background:#FDF6E3;border:1.5px solid #EAD9A8;border-radius:12px;padding:10px 12px">
+      <p style="font-size:12.5px;font-weight:700;color:#8A6D1F;line-height:1.7">上面是 AI 认出的题目文字，请核对一遍：认错字直接改对，没问题再点下面按钮——文字对了，讲解才不会跑偏。</p>
+      <button class="btn btn-p" id="confirmGo" style="margin-top:8px;width:100%">✓ 没错，开始讲解</button>
+    </div>
     <div id="aiOut"></div>
   </div>
 
@@ -180,6 +184,11 @@ textarea#ocrText{width:100%;min-height:120px;border:1.5px solid #E4DACA;border-r
   }
   document.getElementById('cropRepick').addEventListener('click', function(){ file.click(); });
   var lastCropCanvas = null; /* 裁剪后的画布，AI 直接看图用 */
+  var pendingTrans = false; /* 本张照片是否已完成转写、等学生确认 */
+  function resetConfirm(){
+    pendingTrans = false;
+    document.getElementById('confirmBar').style.display = 'none';
+  }
   document.getElementById('cropOk').addEventListener('click', function(){
     var wrap = document.getElementById('cropWrap');
     var nat = cropImgEl.naturalWidth, dispW = cropImgEl.clientWidth;
@@ -192,14 +201,29 @@ textarea#ocrText{width:100%;min-height:120px;border:1.5px solid #E4DACA;border-r
     var maxSide = 2000, k = Math.min(1, maxSide / Math.max(sw, sh));
     cv.width = Math.round(sw * k); cv.height = Math.round(sh * k);
     cv.getContext('2d').drawImage(cropImgEl, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+    /* 质量预检：选区太小或照片太暗，先提醒再放行，别让 AI 对着废图硬认 */
+    if (Math.min(cv.width, cv.height) < 120) {
+      if (!confirm('框住的区域太小了，AI 可能认不准。建议把选框拉大一点，框住整道题。\n\n仍要用这个小区域吗？')) return;
+    }
+    try {
+      var px = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+      var sum = 0, n = px.length / 4;
+      for (var i = 0; i < px.length; i += 4) { sum += 0.299*px[i] + 0.587*px[i+1] + 0.114*px[i+2]; }
+      if (sum / n < 60) {
+        if (!confirm('照片太暗了，AI 很可能认错字。建议到光线好的地方重拍一张。\n\n仍要用这张照片吗？')) return;
+      }
+    } catch (e) { /* 像素读取失败不拦路，交给后面的转写确认兜底 */ }
     document.getElementById('cropCard').style.display = 'none';
     afterCrop(cv);
   });
 
-  /* 裁剪完成：不再本地认字（旧识别引擎对中文印刷题识别差、还要下载十几MB词库），
-     直接进第3步，AI 讲解时以照片为准——认题、讲题一步完成 */
+  /* 裁剪完成：进第3步。有图时先「转写」再「讲解」两步走——
+     单步让 AI 看图直接讲，认错字没有任何拦截机会，一路错到底（乱码根因）；
+     现在先只转写题面文字给学生核对，确认后讲解以确认文字为准 */
   function afterCrop(cv){
     lastCropCanvas = cv;
+    resetConfirm();
+    document.getElementById('goAi').textContent = '✦ 提交 · 先认题面文字';
     document.getElementById('step2').style.display = 'block';
     document.getElementById('step2').scrollIntoView({behavior:'smooth'});
   }
@@ -240,6 +264,9 @@ textarea#ocrText{width:100%;min-height:120px;border:1.5px solid #E4DACA;border-r
         var r = a[parseInt(el.getAttribute('data-i'), 10)];
         if (!r) return;
         document.getElementById('ocrText').value = r.q;
+        lastCropCanvas = null; /* 历史记录是纯文字，直接讲解，不拿旧照片重新认字 */
+        resetConfirm();
+        document.getElementById('goAi').textContent = '✦ 提交 · AI 讲解这道题';
         document.getElementById('step2').style.display = 'block';
         curRec = r;
         document.getElementById('step2').scrollIntoView({behavior:'smooth'});
@@ -328,35 +355,68 @@ textarea#ocrText{width:100%;min-height:120px;border:1.5px solid #E4DACA;border-r
       })
       .catch(function(e){ if(done) return; done=true; clearTimeout(timer); btn.disabled=false; btn.textContent=old; fail(netErrMsg(e) + '，再点一次提交就行'); });
   }
-  document.getElementById('goAi').addEventListener('click', function(){
-    var q = document.getElementById('ocrText').value.trim();
-    var out = document.getElementById('aiOut'), btn = this;
+  /* 讲解：以学生确认过的文字为准，照片仅作参考 */
+  function doExplain(q, btn){
+    var out = document.getElementById('aiOut');
     var hasImg = !!lastCropCanvas;
-    if (q.length < 6 && !hasImg) { out.innerHTML = '<p class="none">先拍一张题目照片，或在上面手动输入题目文字。</p>'; return; }
     track('yc_scan_ai');
     if (!curRec) {
       var a = histLoad();
       curRec = { t: Date.now(), q: q || '（拍照题）', ai: null };
       a.push(curRec); histSave(a); histRender();
     }
-    var prompt = '你是公务员考试资深讲师。学生用手机拍了一道题目，照片见附图（以图片内容为准）。' +
-      (q.length >= 6 ? '学生补充的文字（如有出入以图片为准）：\n' + q + '\n' : '') +
-      '请先看清图片中的题目，然后按以下格式输出，注意【答案】必须放在最后，且必须与前面过程的计算结论完全一致：\n' +
+    var prompt = '你是公务员考试资深讲师。学生用手机拍了一道题目，照片见附图（仅作参考）。' +
+      (q.length >= 6 ? '学生已核对确认的题目文字（以此为准，若与照片有出入以文字为准）：\n' + q + '\n' : '') +
+      '请按以下格式输出，注意【答案】必须放在最后，且必须与前面过程的计算结论完全一致：\n' +
       '【题目】先把题目完整、准确地转写出来\n' +
       '【过程】一步步写清解题过程，含用到的公式/考点，算出最终结果\n' +
       '【易错点】一句话点出这类题最容易错在哪\n' +
       '【考点】所属模块与考点名\n' +
       '【答案】根据上面过程的结果，给出正确答案（如有选项写选项字母和内容）\n' +
       '用最简单、最快的方法讲（有秒杀技巧优先），让基础一般的学生一遍看懂。输出中不要出现犹豫、改口、自我纠错等过程。';
-    out.innerHTML = '<p class="none">正在看图、认题、写讲解…（一般十几秒内出结果）</p>';
+    out.innerHTML = '<p class="none">正在写讲解…（一般十几秒内出结果）</p>';
     callAI(prompt, function(text){
-      out.innerHTML = '<div class="match"><div class="mh"><span class="mt">✦ AI 讲解</span><span class="ms">AI 直接看图讲解</span></div>' +
+      out.innerHTML = '<div class="match"><div class="mh"><span class="mt">✦ AI 讲解</span><span class="ms">' + (hasImg ? '按你确认的文字讲解' : '按你输入的文字讲解') + '</span></div>' +
         '<div class="ai-out">' + esc(text) + '</div></div>';
-      track('yc_scan_ai_done', { len: text.length, mode: hasImg ? 'vision' : 'text' });
+      track('yc_scan_ai_done', { len: text.length, mode: hasImg ? 'vision_confirm' : 'text' });
       histUpdateAi(text);
+      document.getElementById('confirmBar').style.display = 'none';
     }, function(err){
       out.innerHTML = '<p class="none">这次没讲成（' + esc(err) + '）。</p>';
     }, btn, hasImg ? lastCropCanvas : null);
+  }
+  document.getElementById('goAi').addEventListener('click', function(){
+    var q = document.getElementById('ocrText').value.trim();
+    var out = document.getElementById('aiOut'), btn = this;
+    var hasImg = !!lastCropCanvas;
+    if (q.length < 6 && !hasImg) { out.innerHTML = '<p class="none">先拍一张题目照片，或在上面手动输入题目文字。</p>'; return; }
+    /* 有图且还没转写：第一步只认字不解题，认错字由学生拦截 */
+    if (hasImg && !pendingTrans) {
+      track('yc_scan_transcribe');
+      out.innerHTML = '<p class="none">正在认图里的题目文字…（几秒内出结果）</p>';
+      var tp = '你是文字录入员。请只把图片中的题目文字一字不差地转写出来，包括题干、选项、材料，不要解题、不要解释、不要添加任何说明。' +
+        '图片模糊或某处无法辨认时，只输出一行：【无法辨认】并简述原因（如：照片太暗/太模糊/题目不完整）。';
+      callAI(tp, function(text){
+        if (text.indexOf('无法辨认') > -1) {
+          out.innerHTML = '<p class="none">这张照片认不清（' + esc(text.replace(/^【无法辨认】[:：]?/, '').trim() || '画面不清晰') + '）。建议重拍一张更清晰的照片，或在上面手动输入题目文字。</p>';
+          return;
+        }
+        document.getElementById('ocrText').value = text.trim();
+        pendingTrans = true;
+        out.innerHTML = '';
+        var bar = document.getElementById('confirmBar');
+        bar.style.display = 'block';
+        bar.scrollIntoView({behavior:'smooth'});
+      }, function(err){
+        out.innerHTML = '<p class="none">这次没认出来（' + esc(err) + '）。</p>';
+      }, btn, lastCropCanvas);
+      return;
+    }
+    doExplain(q, btn);
+  });
+  document.getElementById('confirmGo').addEventListener('click', function(){
+    track('yc_scan_confirm');
+    doExplain(document.getElementById('ocrText').value.trim(), this);
   });
 })();
 </script>
