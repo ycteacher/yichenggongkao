@@ -203,6 +203,9 @@
   .qr-inv { font-size: 13.5px; font-weight: 800; color: #1a7f5a; margin: 8px 0 2px; }
   .qr-inv b { font-size: 20px; color: #c8102e; }
   .qr-hint { font-size: 12.5px; color: #555; line-height: 1.8; margin: 8px 0 12px; text-align: left; }
+  .qr-shot { display: flex; align-items: flex-start; gap: 8px; background: #fff4e0; border: 1.5px solid #f0b429; border-radius: 12px; padding: 9px 12px; margin: 10px 0 4px; text-align: left; font-size: 13px; line-height: 1.7; color: #7a4a08; }
+  .qr-shot b { color: #c8102e; }
+  .qr-box img { width: 210px; height: 210px; display: block; margin: 0 auto; background: #fff; }
   .qr-copy { width: 100%; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); font-weight: 800; font-size: 14px; border-radius: 999px; padding: 9px 0; }
   .qr-close { position: absolute; top: 6px; right: 12px; border: none; background: none; font-size: 24px; color: #999; padding: 4px; line-height: 1; }
   /* ===== 报名表单 ===== */
@@ -781,8 +784,9 @@
   <div class="qr-card">
     <button class="qr-close" id="qrClose" type="button" aria-label="关闭">×</button>
     <h3>📣 我的专属邀请二维码</h3>
-    <p class="qr-sub">截图发到 QQ 群 / 微信群，同学扫码直接进报名页</p>
+    <p class="qr-sub">同学扫码直接进报名页，不用发链接</p>
     <div class="qr-box" id="qrBox"></div>
+    <div class="qr-shot">📱 <span>手机<b>截图这张图</b> → 发给好友或丢进 QQ 群 / 微信群 → 好友扫码就能报名，自动算你邀请的！<br>（长按二维码也可以直接保存图片）</span></div>
     <div class="qr-code-tag" id="qrCodeTag">未报名</div>
     <p class="qr-inv">已成功邀请 <b id="qrInvNum">0</b> 人</p>
     <div class="qr-prog"><div class="qr-prog-fill" id="qrProgFill"></div></div>
@@ -813,7 +817,7 @@
       </svg>
       <p class="pz-t">邀满 5 人（每人刷题满 100 题）送<strong>得力考公备考包（价值 39.9 元）京东包邮到家</strong></p>
     </div>
-    <p class="qr-hint">· 同学扫这个码报名，系统自动记为<strong>你邀请的</strong>，不用发链接<br>· 邀请满 5 人且每人刷题满 100 题，得力考公备考包京东包邮到家<br>· 微信里也可以点右上角「···」把本页面发给朋友或朋友圈</p>
+    <p class="qr-hint">· 很多群发链接会被拦截，<strong>发上面这张图最稳</strong>，同学扫码报名自动记为你邀请的<br>· 邀请满 5 人且每人刷题满 100 题，得力考公备考包京东包邮到家<br>· 微信里也可以点右上角「···」把本页面发给朋友或朋友圈</p>
     <button class="qr-copy" id="qrCopy" type="button">复制邀请链接（备用）</button>
   </div>
 </div>
@@ -838,7 +842,7 @@
     try {
       var qr = qrcode(0, 'M');
       qr.addData(url); qr.make();
-      box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2 });
+      box.innerHTML = qr.createImgTag({ cellSize: 6, margin: 2 });
     } catch(e) {
       box.innerHTML = '<p style="font-size:13px;color:#999;padding:30px 0">二维码生成失败，请用下方链接</p>';
     }
