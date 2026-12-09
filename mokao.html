@@ -842,7 +842,7 @@
     try {
       var qr = qrcode(0, 'M');
       qr.addData(url); qr.make();
-      box.innerHTML = qr.createImgTag({ cellSize: 6, margin: 2 });
+      box.innerHTML = qr.createImgTag(6, 2);
     } catch(e) {
       box.innerHTML = '<p style="font-size:13px;color:#999;padding:30px 0">二维码生成失败，请用下方链接</p>';
     }
