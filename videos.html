@@ -2435,7 +2435,8 @@ function renderPlay(){
   } else if (isDoc) {
     var docSrc = String(v.doc || '');
     if (!/^https?:\/\//.test(docSrc)) {
-      docSrc = (window.__YC_CDN || 'https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com') + '/' + docSrc.replace(/^\.\//, '');
+      /* 2026-12-10：图文课改走主站同通道加载——COS 镜像缺新页（密钥失效未补传）致学生端 NoSuchKey，先同源直通，密钥到位补齐镜像后再评估切回 */
+      docSrc = './' + docSrc.replace(/^\.\//, '');
     }
     playerHtml = '<iframe src="' + esc(docSrc) + '" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;" ' +
       'title="' + esc(v.title || "图文课") + '"></iframe>';
