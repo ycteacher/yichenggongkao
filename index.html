@@ -109,7 +109,7 @@
       /* 版本统一来源：assets/qbank-index.json 的 v 字段；禁止在页面多处手写版本号 */
       try{
         var K="yc-page-ver";
-        var FALLBACK="tt162"; /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（历史版本注释已折叠：此前多轮追加的未闭合注释导致本脚本块语法错误、FALLBACK 实际未定义，2026-12-10 修复） */
+        var FALLBACK="tt163"; /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（历史版本注释已折叠：此前多轮追加的未闭合注释导致本脚本块语法错误、FALLBACK 实际未定义，2026-12-10 修复） */
         function fixIcons(v){
           try{
             var i1=document.querySelector('link[rel="icon"]'),i2=document.querySelector('link[rel="apple-touch-icon"]'),og=document.querySelector('meta[property="og:image"]');
@@ -3682,9 +3682,8 @@ document.addEventListener('click', function(e){
 </script>
 
 <script>
-/* 图形推理+空间构造模块维护上闸（2026-12-09 用户指令）—— 点击任一图形类入口弹「系统维护正在升级」提示
-   拦截范围：①专项刷题模块卡片 module-tuitui / module-kongjian ②专项练习列表项 topic-item-pd-tx
-   ③文本含「图形推理」或「空间构造」的按钮（判断推理子标签/每日计划任务等）。
+/* 空间构造模块维护上闸（2026-12-09 用户指令；2026-12-10 图推388道真题上架后放行图形推理，仅保留空间构造拦截）
+   拦截范围：①专项刷题模块卡片 module-kongjian ②文本含「空间构造」的按钮。
    白名单放行：测试号 18521094888 / 19128852034 及管理员账号（本地账号锚点识别）。
    捕获阶段拦截，阻止 React 合成事件；幂等（data-yc-ttlock 标记）。 */
 (function(){
@@ -3698,7 +3697,7 @@ document.addEventListener('click', function(e){
     }catch(e){}
     return false;
   }
-  var MSG = '图形推理模块系统维护正在升级，敬请期待';
+  var MSG = '空间构造模块系统维护正在升级，敬请期待';
   var toast = document.createElement('div');
   toast.style.cssText = 'position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147483646;background:#1F2937;color:#fff;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;box-shadow:0 6px 22px rgba(0,0,0,.35);font-family:inherit;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none;max-width:92vw;overflow:hidden;text-overflow:ellipsis;';
   function arm(){ document.body.appendChild(toast); }
@@ -3711,13 +3710,10 @@ document.addEventListener('click', function(e){
   }
   function isTtTarget(el){
     if(!el || !el.closest) return false;
-    if(el.closest('[data-testid="module-tuitui"]')) return true;
     if(el.closest('[data-testid="module-kongjian"]')) return true;
-    if(el.closest('[data-testid="topic-item-pd-tx"]')) return true;
     var btn = el.closest('button,[role="button"],a');
     if(btn){
       var t = (btn.textContent || '').replace(/\s+/g,'');
-      if(t.indexOf('图形推理') > -1) return true;
       if(t.indexOf('空间构造') > -1) return true;
     }
     return false;
