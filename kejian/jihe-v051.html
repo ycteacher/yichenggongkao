@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V051 · 几何最值与动点问题 · 几何问题 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#0F766E; --c2:#2DD4BF; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">📐 数量关系 · 几何问题 · 精讲</div>
+  <h1>V051 · 几何最值与动点问题</h1>
+  <div class="meta">所属主干：F 几何问题　｜　小题型：M24 几何最值　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>几何最值 = 「两点之间线段最短」+「三角形三边关系」。 将军饮马是最值题的代表模型。</p>
+<p>识别信号：求最短路径、第三边取值范围、动点位置使距离和最小/差最大。</p>
+<p>两大模型：</p>
+<p>将军饮马：同侧两点到直线上一点距离和最小 → 作对称点后连直线，最小值 = 对称后两点距离；</p>
+<p>三边关系：|a−b| &lt; c &lt; a+b。</p>
+<p>录课落点：对称思想必须画图讲；「距离差最大」是连线延长（反向）。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 三大最短依据</p>
+<table><tr><th>原理</th><th>结论</th></tr><tr><td>两点之间</td><td>线段最短</td></tr><tr><td>点到直线</td><td>垂线段最短</td></tr><tr><td>三角形三边</td><td>两边之和大于第三边、两边之差小于第三边</td></tr></table>
+<p>2. 将军饮马（距离和最小）</p>
+<p>A、B 在直线 l 同侧，在 l 上找 P 使 AP+PB 最小：</p>
+<ol class="steps"><li>作 A 关于 l 的对称点 A′；</li><li>连 A′B，与 l 的交点即 P；</li><li>最小值 = A′B。</li></ol>
+<p>3. 距离差最大</p>
+<p>|AP − PB| 最大时，P 是直线 AB 与 l 的交点（A、B 异侧时直接连线）。</p>
+<p>4. 三边取值范围</p>
+<p>两边 a、b（a ≤ b）：b−a &lt; c &lt; a+b。求「整数解个数」逐个数。</p>
+<p>口诀：和最小来作对称，差最大来找延长；三边范围记两边，取值个数细数清。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>直线外一点 A 到直线 l 的距离为 4，B 是 l 上一点且 AB = 5，则 B 到 A 在 l 上垂足的距离是（　）。</p>
+<div class="opts"><p>A. 3</p><p>B. 1</p><p>C. 4</p><p>D. 5</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★</div>
+<p>在直线 l 同侧有 A、B 两点，A 到 l 的距离为 3，B 到 l 的距离为 6，AB 平行于 l 且水平距离为 12。在 l 上取一点 P，AP+PB 的最小值是（　）。</p>
+<div class="opts"><p>A. 12</p><p>B. 15</p><p>C. 9</p><p>D. 21</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★</div>
+<p>在直线 l 同侧有 A、B 两点，A 到 l 距离为 2，B 到 l 距离为 3，水平距离为 12。AP+PB 的最小值是（　）。</p>
+<div class="opts"><p>A. 12</p><p>B. 5</p><p>C. 17</p><p>D. 13</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★</div>
+<p>三角形两边长分别为 3 和 8，则第三边的取值范围是（　）。</p>
+<div class="opts"><p>A. 5＜第三边＜10</p><p>B. 5＜第三边＜11</p><p>C. 3＜第三边＜8</p><p>D. 0＜第三边＜11</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★</div>
+<p>三角形两边长分别为 5 和 9，则第三边可能取的整数值有（　）个。</p>
+<div class="opts"><p>A. 10</p><p>B. 8</p><p>C. 12</p><p>D. 9</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★</div>
+<p>三角形两边长分别为 4 和 7，第三边为偶数，则第三边可能取值有（　）个。</p>
+<div class="opts"><p>A. 3</p><p>B. 4</p><p>C. 5</p><p>D. 2</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★</div>
+<p>点 A 到直线 l 的距离为 5，B 是 l 上的动点，则 AB 的最小值是（　）。</p>
+<div class="opts"><p>A. 4</p><p>B. 6</p><p>C. 5</p><p>D. 10</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★</div>
+<p>边长为 3 的正方形，动点 P 沿它的四条边走一整圈，P 走过的路程是（　）。</p>
+<div class="opts"><p>A. 12</p><p>B. 9</p><p>C. 6</p><p>D. 24</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★</div>
+<p>长 6、宽 4 的长方形，从一个顶点沿边走到对角顶点的最短路程是（　）。</p>
+<div class="opts"><p>A. 10</p><p>B. 12</p><p>C. 8</p><p>D. 24</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★</div>
+<p>三角形两边长分别为 6 和 8，则第三边（整数）的最大值是（　）。</p>
+<div class="opts"><p>A. 14</p><p>B. 12</p><p>C. 13</p><p>D. 15</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★</div>
+<p>直角三角形面积为 24，两直角边均为整数，则两直角边之和的最小值是（　）。</p>
+<div class="opts"><p>A. 12</p><p>B. 16</p><p>C. 13</p><p>D. 14</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★</div>
+<p>周长为 20 的长方形中，面积的最大值是（　）。</p>
+<div class="opts"><p>A. 20</p><p>B. 24</p><p>C. 25</p><p>D. 36</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★</div>
+<p>直角三角形斜边长为 10，则斜边上高的最大值是（　）。</p>
+<div class="opts"><p>A. 4</p><p>B. 6</p><p>C. 5</p><p>D. 10</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★</div>
+<p>在直线 l 上找一点 P，使 |AP − PB| 最大（A、B 在 l 同侧），则 P 是（　）。</p>
+<div class="opts"><p>A. 直线AB与l的交点</p><p>B. 对称点连线中点</p><p>C. AB中点</p><p>D. A到l的垂足</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★</div>
+<p>三角形两边长分别为 2 和 3，夹角为 60°，则第三边长是（　）。</p>
+<div class="opts"><p>A. √5</p><p>B. √7</p><p>C. √13</p><p>D. √19</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★</div>
+<p>边长为 2 的正方形，其中心到顶点的距离是（　）。</p>
+<div class="opts"><p>A. 1</p><p>B. √3</p><p>C. 2</p><p>D. √2</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.A　2.B　3.D　4.B　5.D　6.B　7.C　8.A　9.A　10.C　11.D　12.C　13.C　14.A　15.B　16.D</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：A</div>
+<p>构成直角三角形：3-4-5，投影长 = √(5²−4²) = 3。</p>
+<p><b>技巧点：</b>垂线段与斜线段构成直角三角形。</p>
+<p class="ans-line">答案：A（3）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★　正确答案：B</div>
+<p>作 A 关于 l 的对称点 A′，则 A′B = √(12²+(3+6)²) = √(144+81) = √225 = 15。</p>
+<p><b>技巧点：</b>将军饮马：对称后两点距离即最小值。</p>
+<p class="ans-line">答案：B（15）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★　正确答案：D</div>
+<p>A′B = √(12²+(2+3)²) = √(144+25) = √169 = 13。</p>
+<p><b>技巧点：</b>对称点竖直距离相加。</p>
+<p class="ans-line">答案：D（13）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★　正确答案：B</div>
+<p>8−3 &lt; c &lt; 8+3，即 5 &lt; c &lt; 11。</p>
+<p><b>技巧点：</b>两边之差 &lt; 第三边 &lt; 两边之和。</p>
+<p class="ans-line">答案：B（5＜第三边＜11）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★　正确答案：D</div>
+<p>4 &lt; c &lt; 14，整数为 5,6,…,13 共 9 个。</p>
+<p><b>技巧点：</b>先定范围再数整数。</p>
+<p class="ans-line">答案：D（9）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★　正确答案：B</div>
+<p>3 &lt; c &lt; 11，偶数为 4、6、8、10 共 4 个。</p>
+<p><b>技巧点：</b>范围里筛偶数。</p>
+<p class="ans-line">答案：B（4）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★　正确答案：C</div>
+<p>垂线段最短，最小值即点到直线距离 5。</p>
+<p><b>技巧点：</b>动点问题先找垂线段。</p>
+<p class="ans-line">答案：C（5）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★　正确答案：A</div>
+<p>周长 = 4×3 = 12。</p>
+<p><b>技巧点：</b>动点路径就是周长。</p>
+<p class="ans-line">答案：A（12）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★　正确答案：A</div>
+<p>沿边走只能 6+4 = 10（两种走法一样）。</p>
+<p><b>技巧点：</b>沿边走不是空间直线。</p>
+<p class="ans-line">答案：A（10）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★　正确答案：C</div>
+<p>c &lt; 6+8 = 14，最大整数 13。</p>
+<p><b>技巧点：</b>取不到 14。</p>
+<p class="ans-line">答案：C（13）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★　正确答案：D</div>
+<p>ab = 48，整数对 (6,8) 和最小为 14（其他如 (4,12) 和为 16）。</p>
+<p><b>技巧点：</b>乘积定值时两边相等（最接近）和最小。</p>
+<p class="ans-line">答案：D（14）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★　正确答案：C</div>
+<p>长 + 宽 = 10，面积 ≤ (10/2)² = 25（正方形时取到）。</p>
+<p><b>技巧点：</b>周长一定，正方形面积最大。</p>
+<p class="ans-line">答案：C（25）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★　正确答案：C</div>
+<p>面积 = 斜边×高÷2 = 5h；面积最大时（等腰直角）为 25，此时 h = 5。</p>
+<p><b>技巧点：</b>斜边固定时等腰直角面积最大。</p>
+<p class="ans-line">答案：C（5）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★　正确答案：A</div>
+<p>距离差最大时，P 为 AB 延长线与 l 的交点（两边之差等于第三边时取等）。</p>
+<p><b>技巧点：</b>距离和最小作对称，距离差最大找延长。</p>
+<p class="ans-line">答案：A（直线AB与l的交点）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★　正确答案：B</div>
+<p>余弦定理：c² = 4+9−2×2×3×cos60° = 13−6 = 7，c = √7。</p>
+<p><b>技巧点：</b>60° 余弦是 1/2。</p>
+<p class="ans-line">答案：B（√7）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★　正确答案：D</div>
+<p>中心到顶点 = 对角线一半 = 2√2÷2 = √2。</p>
+<p><b>技巧点：</b>正方形对角线 = 边长×√2。</p>
+<p class="ans-line">答案：D（√2）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

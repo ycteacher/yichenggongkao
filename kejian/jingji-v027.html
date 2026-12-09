@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V027 · 方案择优与费用最省（购物、出行、工程统筹） · 经济利润问题 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#047857; --c2:#34D399; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">💰 数量关系 · 经济利润问题 · 精讲</div>
+  <h1>V027 · 方案择优与费用最省（购物、出行、工程统筹）</h1>
+  <div class="meta">所属主干：C 经济利润问题　｜　小题型：M12 方案与最值　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>方案题不考复杂计算，考「把每种方案都算出来再比」。 关键是列全方案、不漏项，并注意「临界点」（如满减的凑单门槛）。</p>
+<p>识别信号：「哪种方案更省」「最低费用」「怎样购买最划算」。</p>
+<p>核心方法：枚举可行方案 → 分别算总价 → 取最小。</p>
+<p>三类模型：折扣 vs 满减、团体票 vs 个人票、大车 vs 小车（整数规划）。</p>
+<p>临界点：满减要看「凑到门槛是否更省」，有时多买反而更便宜。</p>
+<p>录课落点：先讲「列全方案」，再讲「临界凑单」，最后讲租车类的整数搭配。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 通用步骤</p>
+<ol class="steps"><li>列出所有可行方案（通常 2～4 种）。</li><li>每种方案算出总费用。</li><li>比较取最小；若问「省多少」，用原价减最低价。</li></ol>
+<p>2. 三类常见模型</p>
+<table><tr><th>模型</th><th>要点</th></tr><tr><td>折扣 vs 满减</td><td>满减要判断是否凑单到门槛</td></tr><tr><td>团体票 vs 个人票</td><td>算「团体票人数下限」是否够</td></tr><tr><td>大车 vs 小车</td><td>尽量装满，比较每座单价，枚举组合</td></tr></table>
+<p>3. 临界凑单</p>
+<p>满 200 减 50：买 180 元不达门槛，若加 20 元凑到 200，实付 150，反而比 180 更少。</p>
+<p>判断：凑单后实付 &lt; 不凑单实付 才凑。</p>
+<p>4. 三个坑</p>
+<table><tr><th>坑</th><th>正解</th></tr><tr><td>只算一种方案</td><td>必须列全再比</td></tr><tr><td>团体票忽略「人数不够」</td><td>不够人数不能买</td></tr><tr><td>租车只看单价</td><td>要按座位数搭配，避免空座浪费</td></tr></table>
+<p>口诀：方案题先列全，逐项算完再比小；满减看门槛，租车看座位。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>某商品定价 300 元。甲店打 8 折，乙店满 200 元减 50 元。在哪家买更便宜，最低多少元？</p>
+<div class="opts"><p>A. 240元</p><p>B. 288元</p><p>C. 192元</p><p>D. 360元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★</div>
+<p>某商品定价 200 元。甲店打 7 折，乙店满 100 元减 30 元。最低需要多少元？</p>
+<div class="opts"><p>A. 168元</p><p>B. 112元</p><p>C. 210元</p><p>D. 140元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★</div>
+<p>某景点门票每人 100 元，10 人以上（含 10 人）可购团体票，团体票打 8 折。12 人购票最少需要多少元？</p>
+<div class="opts"><p>A. 960元</p><p>B. 1152元</p><p>C. 768元</p><p>D. 1440元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★★</div>
+<p>某活动需运送 100 人。大车每辆可坐 40 人、租金 800 元；小车每辆可坐 25 人、租金 500 元。最少需要租金多少元？</p>
+<div class="opts"><p>A. 2400元</p><p>B. 2000元</p><p>C. 1600元</p><p>D. 3000元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★</div>
+<p>某商品单价 100 元，商店有两种优惠：①买 3 送 1；②打 7 折。若需要 4 件，最少花多少元？</p>
+<div class="opts"><p>A. 336元</p><p>B. 224元</p><p>C. 280元</p><p>D. 420元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★</div>
+<p>某工程甲队单独做需 10 天、每天费用 0.6 万元；乙队单独做需 15 天、每天费用 0.5 万元。只选一个队，最低费用是多少万元？</p>
+<div class="opts"><p>A. 7.2万元</p><p>B. 4.8万元</p><p>C. 6万元</p><p>D. 9万元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★</div>
+<p>从甲地到乙地 400 千米。自驾每千米油费 0.6 元，另需过路费 200 元；高铁每人 150 元。两人同行，哪种方式更省，最低多少元？</p>
+<div class="opts"><p>A. 360元</p><p>B. 240元</p><p>C. 300元</p><p>D. 450元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★</div>
+<p>某健身房年卡 200 元，持卡每次消费打 8 折；不办卡每次 50 元。一年去 10 次，最少花多少元？</p>
+<div class="opts"><p>A. 600元</p><p>B. 500元</p><p>C. 400元</p><p>D. 750元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>某商品单价 10 元，有两种优惠：①买 10 送 1；②打 9 折。若需要 11 件，最少花多少元？</p>
+<div class="opts"><p>A. 99元</p><p>B. 118.8元</p><p>C. 79.2元</p><p>D. 148.5元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★</div>
+<p>某复印店：甲店每页 0.2 元；乙店 100 页以上每页 0.15 元。复印 500 页，最少花多少元？</p>
+<div class="opts"><p>A. 90元</p><p>B. 60元</p><p>C. 75元</p><p>D. 112.5元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★</div>
+<p>某活动需运送 90 人。大巴每辆坐 50 人、租金 1000 元；中巴每辆坐 30 人、租金 700 元。最少租金是多少元？</p>
+<div class="opts"><p>A. 2400元</p><p>B. 2000元</p><p>C. 1600元</p><p>D. 3000元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★</div>
+<p>某商品定价 400 元，有两种优惠：①满 300 减 60；②打 8 折。最低需要多少元？</p>
+<div class="opts"><p>A. 384元</p><p>B. 256元</p><p>C. 480元</p><p>D. 320元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★</div>
+<p>某手机套餐 A：月租 58 元含 10G 流量，超出每 G 5 元；套餐 B：月租 88 元含 20G 流量。某月用 15G，选哪个套餐更省，费用多少元？</p>
+<div class="opts"><p>A. 99.6元</p><p>B. 83元</p><p>C. 66.4元</p><p>D. 124.5元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★</div>
+<p>某工程甲队单独需 12 天、每天费用 0.5 万元；乙队单独需 8 天、每天费用 0.9 万元。只选一个队，最低费用是多少万元？</p>
+<div class="opts"><p>A. 6万元</p><p>B. 7.2万元</p><p>C. 4.8万元</p><p>D. 9万元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★</div>
+<p>某商品单价 30 元，有两种优惠：①买二送一；②打 7 折。若需要 3 件，最少花多少元？</p>
+<div class="opts"><p>A. 72元</p><p>B. 48元</p><p>C. 90元</p><p>D. 60元</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★</div>
+<p>某快递 A：首重 10 元，续重每千克 5 元；B：首重 8 元，续重每千克 6 元。寄 3 千克，最低多少元？</p>
+<div class="opts"><p>A. 24元</p><p>B. 16元</p><p>C. 30元</p><p>D. 20元</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.A　2.D　3.A　4.B　5.C　6.C　7.C　8.B　9.A　10.C　11.B　12.D　13.B　14.A　15.D　16.D</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：A</div>
+<p>甲店：300 × 0.8 = 240 元；乙店：300 − 50 = 250 元。最低 240 元。</p>
+<p><b>技巧点：</b>两家分别算，取小。</p>
+<p class="ans-line">答案：A（240元）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★　正确答案：D</div>
+<p>甲店：200 × 0.7 = 140 元；乙店：200 − 2×30 = 140 元。最低 140 元。</p>
+<p><b>技巧点：</b>满 100 减 30，200 元可减 60。</p>
+<p class="ans-line">答案：D（140元）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★　正确答案：A</div>
+<p>12 × 100 × 0.8 = 960 元。</p>
+<p><b>技巧点：</b>人数达到团体票门槛，直接打 8 折。</p>
+<p class="ans-line">答案：A（960元）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★★　正确答案：B</div>
+<p>4 辆小车：100 座，租金 2000 元；2 大 1 小：105 座，租金 2100 元；2 大 2 小更贵。最低 2000 元。</p>
+<p><b>技巧点：</b>枚举组合，比较总租金。</p>
+<p class="ans-line">答案：B（2000元）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★　正确答案：C</div>
+<p>买 3 送 1：付 3 件 300 元得 4 件；打 7 折：4 × 100 × 0.7 = 280 元。最低 280 元。</p>
+<p><b>技巧点：</b>买赠按「付几件的钱得几件」算。</p>
+<p class="ans-line">答案：C（280元）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★　正确答案：C</div>
+<p>甲：10 × 0.6 = 6 万元；乙：15 × 0.5 = 7.5 万元。最低 6 万元。</p>
+<p><b>技巧点：</b>总费用 = 工期 × 日费用。</p>
+<p class="ans-line">答案：C（6万元）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★　正确答案：C</div>
+<p>自驾：400 × 0.6 + 200 = 440 元；高铁：2 × 150 = 300 元。最低 300 元。</p>
+<p><b>技巧点：</b>自驾费用与人数无关，高铁按人头。</p>
+<p class="ans-line">答案：C（300元）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★　正确答案：B</div>
+<p>办卡：200 + 10 × 50 × 0.8 = 200 + 400 = 600 元；不办卡：10 × 50 = 500 元。最低 500 元。</p>
+<p><b>技巧点：</b>办卡有固定成本，次数少时不划算。</p>
+<p class="ans-line">答案：B（500元）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：A</div>
+<p>买 10 送 1：付 100 元得 11 件；打 9 折：11 × 10 × 0.9 = 99 元。最低 99 元。</p>
+<p><b>技巧点：</b>买赠的「送」不计价。</p>
+<p class="ans-line">答案：A（99元）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★　正确答案：C</div>
+<p>甲：500 × 0.2 = 100 元；乙：500 × 0.15 = 75 元。最低 75 元。</p>
+<p><b>技巧点：</b>达到乙店门槛，按 0.15 元。</p>
+<p class="ans-line">答案：C（75元）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★　正确答案：B</div>
+<p>3 辆中巴：90 座，2100 元；2 辆大巴：100 座，2000 元；1 大巴 2 中巴：110 座，2400 元。最低 2000 元。</p>
+<p><b>技巧点：</b>宁可略有空座，也要比总价。</p>
+<p class="ans-line">答案：B（2000元）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★　正确答案：D</div>
+<p>满减：400 − 60 = 340 元；打 8 折：400 × 0.8 = 320 元。最低 320 元。</p>
+<p><b>技巧点：</b>满减只减一次时不如折扣。</p>
+<p class="ans-line">答案：D（320元）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★　正确答案：B</div>
+<p>A：58 + 5 × 5 = 83 元；B：88 元。最低 83 元。</p>
+<p><b>技巧点：</b>先算超出流量，再比月租。</p>
+<p class="ans-line">答案：B（83元）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★　正确答案：A</div>
+<p>甲：12 × 0.5 = 6 万元；乙：8 × 0.9 = 7.2 万元。最低 6 万元。</p>
+<p><b>技巧点：</b>总费用比较，不看单价。</p>
+<p class="ans-line">答案：A（6万元）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★　正确答案：D</div>
+<p>买二送一：付 2 件 60 元得 3 件；打 7 折：3 × 30 × 0.7 = 63 元。最低 60 元。</p>
+<p><b>技巧点：</b>买二送一相当于 2/3 价，约 6.7 折。</p>
+<p class="ans-line">答案：D（60元）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★　正确答案：D</div>
+<p>A：10 + 2 × 5 = 20 元；B：8 + 2 × 6 = 20 元。最低 20 元。</p>
+<p><b>技巧点：</b>两家相同，取 20 元。</p>
+<p class="ans-line">答案：D（20元）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

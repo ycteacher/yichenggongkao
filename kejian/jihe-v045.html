@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V045 · 平面图形周长面积公式与单位换算 · 几何问题 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#0F766E; --c2:#2DD4BF; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">📐 数量关系 · 几何问题 · 精讲</div>
+  <h1>V045 · 平面图形周长面积公式与单位换算</h1>
+  <div class="meta">所属主干：F 几何问题　｜　小题型：M21 平面基础　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>公式要熟到不用想，单位换算是丢分点。 本集是几何问题的「识记层」，也是后续割补、相似的地基。</p>
+<p>识别信号：直接求周长/面积、单位换算（平方单位）、给面积求高。</p>
+<p>必背公式：三角形 S = ah/2；矩形 S = ab；梯形 S = (a+b)h/2；圆 S = πr²、C = 2πr；菱形 S = 对角线积/2。</p>
+<p>录课落点：先默写公式表，再练「给面积反求边长」的逆用，最后过单位换算（1 公顷 = 10000 ㎡，1 ㎡ = 10000 c㎡）。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 公式速查表</p>
+<table><tr><th>图形</th><th>周长</th><th>面积</th></tr><tr><td>三角形</td><td>三边之和</td><td>S = ah/2</td></tr><tr><td>矩形</td><td>2(a+b)</td><td>S = ab</td></tr><tr><td>正方形</td><td>4a</td><td>S = a²</td></tr><tr><td>梯形</td><td>—</td><td>S = (a+b)h/2</td></tr><tr><td>圆</td><td>C = 2πr = πd</td><td>S = πr²</td></tr><tr><td>菱形</td><td>—</td><td>S = 对角线乘积/2</td></tr><tr><td>扇形</td><td>—</td><td>S = (n/360)πr²</td></tr></table>
+<p>2. 单位换算（平方单位）</p>
+<table><tr><th>换算</th><th>值</th></tr><tr><td>1 ㎡</td><td>10000 c㎡</td></tr><tr><td>1 公顷</td><td>10000 ㎡</td></tr><tr><td>1 k㎡</td><td>100 公顷 = 10⁶ ㎡</td></tr></table>
+<p>3. 逆用公式</p>
+<p>给面积求高：h = 2S/a；</p>
+<p>给面积求边长：a = √S（正方形）；</p>
+<p>给周长求面积（正方形）：a = C/4，S = C²/16。</p>
+<p>4. 常见坑</p>
+<table><tr><th>坑</th><th>正解</th></tr><tr><td>半径直径混用</td><td>先写 r = d/2</td></tr><tr><td>单位换算按长度进率</td><td>面积进率要平方（10000）</td></tr></table>
+<p>口诀：公式逆用是常态，单位换算要平方；半径直径先理清，梯形别忘除以二。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>长 8 厘米、宽 5 厘米的长方形，面积是（　）。</p>
+<div class="opts"><p>A. 48平方厘米</p><p>B. 32平方厘米</p><p>C. 40平方厘米</p><p>D. 60平方厘米</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★</div>
+<p>三角形的底为 6 厘米、高为 4 厘米，面积是（　）。</p>
+<div class="opts"><p>A. 14.4平方厘米</p><p>B. 12平方厘米</p><p>C. 9.6平方厘米</p><p>D. 18平方厘米</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★</div>
+<p>半径为 2 的圆，面积是（　）。</p>
+<div class="opts"><p>A. 2π</p><p>B. 8π</p><p>C. 4π</p><p>D. 16π</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★</div>
+<p>梯形上底 3 厘米、下底 7 厘米、高 4 厘米，面积是（　）。</p>
+<div class="opts"><p>A. 24平方厘米</p><p>B. 16平方厘米</p><p>C. 20平方厘米</p><p>D. 30平方厘米</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★</div>
+<p>正方形边长为 6，其周长与面积的数值之比是（　）。</p>
+<div class="opts"><p>A. 1∶1</p><p>B. 2∶3</p><p>C. 3∶2</p><p>D. 4∶9</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★</div>
+<p>5 平方米等于（　）平方厘米。</p>
+<div class="opts"><p>A. 500</p><p>B. 5000</p><p>C. 500000</p><p>D. 50000</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★</div>
+<p>长方形周长为 30，长是宽的 2 倍，其面积是（　）。</p>
+<div class="opts"><p>A. 40</p><p>B. 60</p><p>C. 100</p><p>D. 50</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★</div>
+<p>平行四边形底为 8 厘米、高为 5 厘米，面积是（　）。</p>
+<div class="opts"><p>A. 20平方厘米</p><p>B. 35平方厘米</p><p>C. 45平方厘米</p><p>D. 40平方厘米</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★</div>
+<p>直径为 10 的圆，其周长是（　）。</p>
+<div class="opts"><p>A. 10π</p><p>B. 5π</p><p>C. 20π</p><p>D. 25π</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★</div>
+<p>直角三角形两直角边分别为 3 和 4，其面积是（　）。</p>
+<div class="opts"><p>A. 12</p><p>B. 6</p><p>C. 7.5</p><p>D. 10</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★</div>
+<p>菱形两条对角线分别为 6 和 8，其面积是（　）。</p>
+<div class="opts"><p>A. 24</p><p>B. 48</p><p>C. 20</p><p>D. 12</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★</div>
+<p>半径为 6 的圆中，圆心角为 60° 的扇形面积是（　）。</p>
+<div class="opts"><p>A. 3π</p><p>B. 6π</p><p>C. 12π</p><p>D. 36π</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★</div>
+<p>1 公顷等于（　）平方米。</p>
+<div class="opts"><p>A. 10000</p><p>B. 100</p><p>C. 1000</p><p>D. 100000</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★</div>
+<p>梯形面积为 56，上底 6、下底 10，则高是（　）。</p>
+<div class="opts"><p>A. 6</p><p>B. 8</p><p>C. 14</p><p>D. 7</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★</div>
+<p>半径为 4 的半圆周长（含直径）是（　）。</p>
+<div class="opts"><p>A. 4π</p><p>B. 2π+8</p><p>C. 4π+8</p><p>D. 8π+4</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★</div>
+<p>三角形面积为 30、底为 10，则高是（　）。</p>
+<div class="opts"><p>A. 6</p><p>B. 5</p><p>C. 7</p><p>D. 15</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.C　2.B　3.C　4.C　5.B　6.D　7.D　8.D　9.A　10.B　11.A　12.B　13.A　14.D　15.C　16.A</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：C</div>
+<p>S = 8×5 = 40 平方厘米。</p>
+<p><b>技巧点：</b>长方形面积 = 长×宽。</p>
+<p class="ans-line">答案：C（40平方厘米）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★　正确答案：B</div>
+<p>S = 6×4÷2 = 12 平方厘米。</p>
+<p><b>技巧点：</b>三角形要除以 2。</p>
+<p class="ans-line">答案：B（12平方厘米）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★　正确答案：C</div>
+<p>S = πr² = π×2² = 4π。</p>
+<p><b>技巧点：</b>半径平方后再乘 π。</p>
+<p class="ans-line">答案：C（4π）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★　正确答案：C</div>
+<p>S = (3+7)×4÷2 = 20 平方厘米。</p>
+<p><b>技巧点：</b>梯形 = 上下底之和×高÷2。</p>
+<p class="ans-line">答案：C（20平方厘米）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★　正确答案：B</div>
+<p>周长 4×6 = 24，面积 6² = 36，比 = 24∶36 = 2∶3。</p>
+<p><b>技巧点：</b>先各算出来再化简。</p>
+<p class="ans-line">答案：B（2∶3）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★　正确答案：D</div>
+<p>1 ㎡ = 10000 c㎡，5×10000 = 50000。</p>
+<p><b>技巧点：</b>面积单位进率是平方的。</p>
+<p class="ans-line">答案：D（50000）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★　正确答案：D</div>
+<p>长 + 宽 = 15，宽 = 5，长 = 10；S = 10×5 = 50。</p>
+<p><b>技巧点：</b>周长先除以 2 再按倍数分。</p>
+<p class="ans-line">答案：D（50）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★　正确答案：D</div>
+<p>S = 8×5 = 40 平方厘米。</p>
+<p><b>技巧点：</b>平行四边形 S = 底×高。</p>
+<p class="ans-line">答案：D（40平方厘米）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★　正确答案：A</div>
+<p>C = πd = 10π。</p>
+<p><b>技巧点：</b>直径直接乘 π。</p>
+<p class="ans-line">答案：A（10π）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★　正确答案：B</div>
+<p>S = 3×4÷2 = 6。</p>
+<p><b>技巧点：</b>直角边互为底高。</p>
+<p class="ans-line">答案：B（6）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★　正确答案：A</div>
+<p>S = 6×8÷2 = 24。</p>
+<p><b>技巧点：</b>菱形 = 对角线乘积的一半。</p>
+<p class="ans-line">答案：A（24）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★　正确答案：B</div>
+<p>S = (60/360)π×6² = (1/6)×36π = 6π。</p>
+<p><b>技巧点：</b>扇形面积 = 圆面积×角度占比。</p>
+<p class="ans-line">答案：B（6π）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★　正确答案：A</div>
+<p>1 公顷 = 10000 ㎡。</p>
+<p><b>技巧点：</b>公顷与平方米的进率是 10000。</p>
+<p class="ans-line">答案：A（10000）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★　正确答案：D</div>
+<p>h = 2S÷(a+b) = 2×56÷16 = 7。</p>
+<p><b>技巧点：</b>面积公式的逆用。</p>
+<p class="ans-line">答案：D（7）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★　正确答案：C</div>
+<p>半圆弧长 = 2πr/2 = 4π，加上直径 8，合计 4π+8。</p>
+<p><b>技巧点：</b>半圆周长必须加直径。</p>
+<p class="ans-line">答案：C（4π+8）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★　正确答案：A</div>
+<p>h = 2S÷a = 2×30÷10 = 6。</p>
+<p><b>技巧点：</b>逆用三角形面积公式。</p>
+<p class="ans-line">答案：A（6）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

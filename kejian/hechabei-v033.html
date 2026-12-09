@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V033 · 不定方程求解（奇偶、尾数、代入） · 和差倍比与计算 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#B45309; --c2:#FBBF24; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">⚖️ 数量关系 · 和差倍比与计算 · 精讲</div>
+  <h1>V033 · 不定方程求解（奇偶、尾数、代入）</h1>
+  <div class="meta">所属主干：D 和差倍比与计算　｜　小题型：M15 不定方程　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>不定方程 = 未知数多于方程。 公考里几乎都带「正整数」「整数」限制，靠奇偶性、尾数、倍数缩小范围，再代入求解。</p>
+<p>识别信号：一个方程两个未知数，问「各是多少」「最多/最少」。</p>
+<p>三把刀：奇偶性排除、尾数（尤其 5 和偶数）、整除（系数与常数有公因数）。</p>
+<p>标准流程：先看奇偶 → 再看尾数 → 最后枚举代入。</p>
+<p>录课落点：先讲「为什么有限制条件」，再讲三种缩小范围的方法，最后练「求最值」的问法。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 基本认识</p>
+<p>一个方程、两个未知数，本身有无数解；但加上「正整数」限制后，往往只有几组甚至一组解。</p>
+<p>2. 三把刀</p>
+<table><tr><th>工具</th><th>用法</th></tr><tr><td>奇偶性</td><td>例：3x + 2y = 20，2y 与 20 为偶，故 3x 为偶，x 为偶</td></tr><tr><td>尾数</td><td>例：5x + 3y = 47，5x 尾数只能是 0 或 5，据此定 3y 的尾数</td></tr><tr><td>整除</td><td>例：6x + 9y = 45，两边除以 3 得 2x + 3y = 15</td></tr></table>
+<p>3. 求最值</p>
+<p>求 x 最大：让 y 取最小可行值，再验证；</p>
+<p>求 x + y 最大/最小：逐个枚举可行解比较。</p>
+<p>4. 两个坑</p>
+<table><tr><th>坑</th><th>正解</th></tr><tr><td>忽略「正整数」条件</td><td>先写 x ≥ 1、y ≥ 1</td></tr><tr><td>只找到一组解就停</td><td>验证是否还有别的解，题目问「最多」时要枚举完</td></tr></table>
+<p>口诀：不定方程先看奇偶，再看尾数，最后代入；求最大让另一个尽量小。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★★</div>
+<p>已知 3x + 5y = 31，且 x、y 均为正整数。x 最大是多少？</p>
+<div class="opts"><p>A. 7</p><p>B. 8.4</p><p>C. 5.6</p><p>D. 10.5</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★</div>
+<p>已知 2x + 3y = 20，且 x、y 均为正整数。x 最大是多少？</p>
+<div class="opts"><p>A. 8.4</p><p>B. 7</p><p>C. 5.6</p><p>D. 10.5</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★</div>
+<p>已知 5x + 3y = 30，且 x、y 均为正整数。y 是多少？</p>
+<div class="opts"><p>A. 6</p><p>B. 5</p><p>C. 4</p><p>D. 7.5</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★★</div>
+<p>已知 7x + 4y = 100，且 x、y 均为正整数。x 最大是多少？</p>
+<div class="opts"><p>A. 14.4</p><p>B. 9.6</p><p>C. 18</p><p>D. 12</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★</div>
+<p>已知 3x + 7y = 61，且 x、y 均为正整数。y 最大是多少？</p>
+<div class="opts"><p>A. 8.4</p><p>B. 5.6</p><p>C. 7</p><p>D. 10.5</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★★</div>
+<p>用 3 元和 5 元的两种笔共花 47 元，两种笔都买了且数量为整数。5 元的笔最多买几支？</p>
+<div class="opts"><p>A. 7支</p><p>B. 8.4支</p><p>C. 5.6支</p><p>D. 10.5支</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★</div>
+<p>鸡兔同笼，共有头 35 个、脚 94 只。兔有多少只？</p>
+<div class="opts"><p>A. 14.4只</p><p>B. 9.6只</p><p>C. 18只</p><p>D. 12只</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★</div>
+<p>已知 2x + 5y = 53，且 x、y 均为正整数。x + y 最大是多少？</p>
+<div class="opts"><p>A. 30</p><p>B. 20</p><p>C. 25</p><p>D. 37.5</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★</div>
+<p>用 4 元和 7 元的两种笔记本共花 50 元，两种都买且数量为整数。7 元的笔记本最多买几本？</p>
+<div class="opts"><p>A. 7.2本</p><p>B. 6本</p><p>C. 4.8本</p><p>D. 9本</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★</div>
+<p>已知 3x + 4y = 43，且 x、y 均为正整数。x 最大是多少？</p>
+<div class="opts"><p>A. 13</p><p>B. 15.6</p><p>C. 10.4</p><p>D. 19.5</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★</div>
+<p>已知 5x + 8y = 62，且 x、y 均为正整数。x 是多少？</p>
+<div class="opts"><p>A. 7.2</p><p>B. 4.8</p><p>C. 6</p><p>D. 9</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★</div>
+<p>已知 7x + 5y = 64，且 x、y 均为正整数。x 最大是多少？</p>
+<div class="opts"><p>A. 8.4</p><p>B. 5.6</p><p>C. 10.5</p><p>D. 7</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★</div>
+<p>鸡兔同笼，共有头 20 个、脚 56 只。兔有多少只？</p>
+<div class="opts"><p>A. 8只</p><p>B. 9.6只</p><p>C. 6.4只</p><p>D. 12只</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★</div>
+<p>已知 9x + 5y = 73，且 x、y 均为正整数。x + y 是多少？</p>
+<div class="opts"><p>A. 10.8</p><p>B. 7.2</p><p>C. 13.5</p><p>D. 9</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★</div>
+<p>已知 4x + 9y = 58，且 x、y 均为正整数。x 最大是多少？</p>
+<div class="opts"><p>A. 12</p><p>B. 8</p><p>C. 10</p><p>D. 15</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>某单位买单价 3 元和 8 元的两种奖品共花 62 元，两种都买且数量为整数。8 元奖品最多买几件？</p>
+<div class="opts"><p>A. 8.4件</p><p>B. 7件</p><p>C. 5.6件</p><p>D. 10.5件</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.A　2.B　3.B　4.D　5.C　6.A　7.D　8.C　9.B　10.A　11.C　12.D　13.A　14.D　15.C　16.B</div>
+<div class="q">
+<div class="qh">第 1 题　★★　正确答案：A</div>
+<p>枚举 y：y=2 时 x=7；y=5 时 x=2。x 最大为 7。</p>
+<p><b>技巧点：</b>让 y 尽量小，x 就尽量大。</p>
+<p class="ans-line">答案：A（7）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★　正确答案：B</div>
+<p>y=2 时 x=7；y=4 时 x=4；y=6 时 x=1。x 最大为 7。</p>
+<p><b>技巧点：</b>枚举 y 的偶数值。</p>
+<p class="ans-line">答案：B（7）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★　正确答案：B</div>
+<p>x=3 时 y=5；x=6 时 y=0 不合。故 y=5。</p>
+<p><b>技巧点：</b>x 只能取 3（取 6 时 y 为 0）。</p>
+<p class="ans-line">答案：B（5）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★★　正确答案：D</div>
+<p>y=4 时 x=12；y=11 时 x=8；y=18 时 x=4。x 最大为 12。</p>
+<p><b>技巧点：</b>让 y 尽量小且使 100−4y 被 7 整除。</p>
+<p class="ans-line">答案：D（12）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★　正确答案：C</div>
+<p>y=7 时 x=4；y=4 时 x=11；y=1 时 x=18。y 最大为 7。</p>
+<p><b>技巧点：</b>让 x 尽量小。</p>
+<p class="ans-line">答案：C（7）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★★　正确答案：A</div>
+<p>5y ≤ 47，y 最大取 7 时 47−35=12，可被 3 整除，x=4；y=9 时余 2 不行。故最多 7 支。</p>
+<p><b>技巧点：</b>尾数法：47 的尾数 7，5y 尾数 0 或 5。</p>
+<p class="ans-line">答案：A（7支）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★　正确答案：D</div>
+<p>设兔 y 只：2(35−y) + 4y = 94，70 + 2y = 94，y = 12。</p>
+<p><b>技巧点：</b>经典鸡兔同笼，设兔为未知数。</p>
+<p class="ans-line">答案：D（12只）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★　正确答案：C</div>
+<p>y=1 时 x=24，和 25；y=3 时 x=19，和 22；y=5 时 x=14；y=7 时 x=9；y=9 时 x=4。最大 25。</p>
+<p><b>技巧点：</b>枚举 y 为奇数。</p>
+<p class="ans-line">答案：C（25）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★　正确答案：B</div>
+<p>y=6 时 50−42=8，x=2；y=2 时余 36，x=9。最多 6 本。</p>
+<p><b>技巧点：</b>枚举 y，找余数被 4 整除。</p>
+<p class="ans-line">答案：B（6本）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★　正确答案：A</div>
+<p>y=1 时 x=13；y=4 时 x=9；y=7 时 x=5；y=10 时 x=1。最大 13。</p>
+<p><b>技巧点：</b>让 y 尽量小。</p>
+<p class="ans-line">答案：A（13）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★　正确答案：C</div>
+<p>y=4 时 62−32=30，x=6；其他 y 值余数均不能被 5 整除。故 x=6。</p>
+<p><b>技巧点：</b>尾数法：62 尾数 2，8y 尾数需为 2 或 7。</p>
+<p class="ans-line">答案：C（6）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★　正确答案：D</div>
+<p>y=3 时 x=7；y=10 时 x=2。最大 7。</p>
+<p><b>技巧点：</b>枚举 y，找 64−5y 被 7 整除。</p>
+<p class="ans-line">答案：D（7）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★　正确答案：A</div>
+<p>2(20−y) + 4y = 56，40 + 2y = 56，y = 8。</p>
+<p><b>技巧点：</b>鸡兔同笼基本式。</p>
+<p class="ans-line">答案：A（8只）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★　正确答案：D</div>
+<p>y=2 时 73−10=63，x=7；x+y=9。其他 y 值余数不能被 9 整除。</p>
+<p><b>技巧点：</b>枚举 y，找 73−5y 被 9 整除。</p>
+<p class="ans-line">答案：D（9）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★　正确答案：C</div>
+<p>y=2 时 58−18=40，x=10；y=6 时 x=1。最大 10。</p>
+<p><b>技巧点：</b>让 y 尽量小。</p>
+<p class="ans-line">答案：C（10）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：B</div>
+<p>y=7 时 56，余 6，x=2；y=4 时余 30，x=10；故最多 7 件。</p>
+<p><b>技巧点：</b>枚举 y，余数被 3 整除。</p>
+<p class="ans-line">答案：B（7件）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

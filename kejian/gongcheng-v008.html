@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V008 · 效率换算与复合主体（人/机器/天数互换） · 工程问题 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#BE185D; --c2:#F472B6; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#FBEFF5; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🔢 数量关系 · 工程问题 · 精讲</div>
+  <h1>V008 · 效率换算与复合主体（人/机器/天数互换）</h1>
+  <div class="meta">所属主干：A 工程问题　｜　小题型：M03 效率比型　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>这一集处理「人数 × 天数」「台数 × 小时」这类复合主体。 题目里没有抽象的「效率」，只有「5 人 12 天」「3 台机器 8 小时」，核心是把「1 人 1 天」当成一个效率单位。</p>
+<p>识别信号：出现人数、台数、每天工作小时数，且默认「每人/每台效率相同」。</p>
+<p>核心方法：设 1 人 1 天的工作量为 1，则总工作量 = 人数 × 天数；有机器台数、每日工时，就再乘上去。</p>
+<p>两类变化：一是「增减人/机器」求新工期；二是「先做一段再增减人」求剩余或总工期。</p>
+<p>录课落点：先统一成「人天」单位，再讲增减人、调工时、先做后加人三种变式，最后用「部分完成反推总工程量」上难度。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 把「人天」当效率单位</p>
+<p>设 1 人做 1 天的工作量为 1（叫 1 个「人天」）。</p>
+<p>则 总工作量 = 人数 × 天数。</p>
+<p>若还有「每天工作 h 小时」「m 台机器」，则 总工作量 = 人数 × 天数 × 每天工时（机器同理）。</p>
+<p>例：5 人 12 天完成 → 总量 = 5 × 12 = 60 人天。若改 6 人，则需 60 ÷ 6 = 10 天。</p>
+<p>2. 三种高频变式</p>
+<table><tr><th>变式</th><th>落笔</th></tr><tr><td>增减人数求新工期</td><td>总量 ÷ 新人数</td></tr><tr><td>先做一段，再增减人</td><td>先算已完成人天，剩余 ÷ 新人数，再与前面的天数相加</td></tr><tr><td>已知完成了几分之几，反推总量</td><td>总量 = 已完成人天 ÷ 这个分率</td></tr><tr><td>人数比 + 单独完工时间</td><td>按人数比赋效率，再套 V006 的方法</td></tr><tr><td>每天工时变化</td><td>总量按「人 × 天 × 小时」算，别漏小时</td></tr></table>
+<p>3. 两个易错点</p>
+<p>「增加了 4 人」≠「变成 4 人」：增加是加法，需看清原有人数。</p>
+<p>问「还需几天」还是「共需几天」：前者只算后半段，后者要把前半段加上。</p>
+<p>先做一段后「调走若干人」，剩余量要除以「剩下的人数」，不是原人数。</p>
+<p>4. 解题模板</p>
+<ol class="steps"><li>求总量（人天 / 台时）。</li><li>算已完成量。</li><li>剩余量 ÷ 新效率（新人数或新台数×新工时）。</li><li>按要求回答「还需」或「共需」。</li></ol>
+<p>口诀：一人一天记作一，总量就是人乘天；增减人先求余量，再除新人数；先做后加人，两段时间要相加。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★★</div>
+<p>5 人 12 天可以完成某项工程。若增加到 6 人，需要多少天完成？</p>
+<div class="opts"><p>A. 12天</p><p>B. 8天</p><p>C. 10天</p><p>D. 15天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★</div>
+<p>20 人 15 天可以完成某项工程。若要 10 天完成，需要多少人？</p>
+<div class="opts"><p>A. 36人</p><p>B. 24人</p><p>C. 30人</p><p>D. 45人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★</div>
+<p>3 台机器 8 小时可以完成一批加工任务。若改用 4 台同样的机器，需要多少小时？</p>
+<div class="opts"><p>A. 6小时</p><p>B. 7.2小时</p><p>C. 4.8小时</p><p>D. 9小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★★</div>
+<p>8 人 9 天可以完成某项工程。工作 3 天后又增加 4 人，完成剩余工程还需要多少天？</p>
+<div class="opts"><p>A. 4.8天</p><p>B. 3.2天</p><p>C. 6天</p><p>D. 4天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★</div>
+<p>12 人 20 天可以完成某项工程。工作 5 天后调走 2 人，完成剩余工程还需要多少天？</p>
+<div class="opts"><p>A. 21.6天</p><p>B. 18天</p><p>C. 14.4天</p><p>D. 27天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★</div>
+<p>6 台机器 10 天可以完成一批任务。若增加 4 台同样的机器，可以提前多少天完成？</p>
+<div class="opts"><p>A. 4天</p><p>B. 4.8天</p><p>C. 3.2天</p><p>D. 6天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★</div>
+<p>15 人 24 天可以完成某项工程。若要提前 4 天完成，需要增加多少人？</p>
+<div class="opts"><p>A. 3.6人</p><p>B. 3人</p><p>C. 2.4人</p><p>D. 4.5人</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★</div>
+<p>甲工程队有 20 人，乙工程队有 30 人，每人工作效率相同。甲队单独 30 天完成某工程，乙队单独完成需要多少天？</p>
+<div class="opts"><p>A. 24天</p><p>B. 16天</p><p>C. 30天</p><p>D. 20天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★</div>
+<p>5 台机器每天工作 8 小时，6 天可以完成一批任务。若改用 4 台机器、每天工作 10 小时，需要多少天？</p>
+<div class="opts"><p>A. 6天</p><p>B. 7.2天</p><p>C. 4.8天</p><p>D. 9天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★</div>
+<p>10 人 18 天可以完成某项工程。工作 6 天后又加入 2 人，完成整个工程共需多少天？</p>
+<div class="opts"><p>A. 19.2天</p><p>B. 16天</p><p>C. 12.8天</p><p>D. 24天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★</div>
+<p>3 人 4 天完成了某工程的 1/5。若由 4 人完成整个工程，需要多少天？</p>
+<div class="opts"><p>A. 15天</p><p>B. 18天</p><p>C. 12天</p><p>D. 22.5天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★</div>
+<p>甲、乙、丙三队人数之比为 2∶3∶4，每人工作效率相同。甲队单独 36 天完成某工程，三队合作需要多少天？</p>
+<div class="opts"><p>A. 9.6天</p><p>B. 6.4天</p><p>C. 12天</p><p>D. 8天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★</div>
+<p>师傅单独完成一批零件需要 6 小时，徒弟单独完成需要 12 小时。师徒合作需要多少小时？</p>
+<div class="opts"><p>A. 4.8小时</p><p>B. 3.2小时</p><p>C. 4小时</p><p>D. 6小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★</div>
+<p>24 人 30 天可以完成某项工程。工作 12 天后调走 6 人，完成整个工程共需多少天？</p>
+<div class="opts"><p>A. 43.2天</p><p>B. 28.8天</p><p>C. 36天</p><p>D. 54天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★</div>
+<p>5 人 8 天完成了某工程的一半。余下工程由 8 人完成，还需要多少天？</p>
+<div class="opts"><p>A. 6天</p><p>B. 5天</p><p>C. 4天</p><p>D. 7.5天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>30 人 20 天可以完成一批订单。工作 8 天后引进新设备，每人的工作效率提高了 20%，完成整个订单共需多少天？</p>
+<div class="opts"><p>A. 21.6天</p><p>B. 14.4天</p><p>C. 27天</p><p>D. 18天</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.C　2.C　3.A　4.D　5.B　6.A　7.B　8.D　9.A　10.B　11.A　12.D　13.C　14.C　15.B　16.D</div>
+<div class="q">
+<div class="qh">第 1 题　★★　正确答案：C</div>
+<p>总量 = 5 × 12 = 60 人天。6 人需 60 ÷ 6 = 10 天。</p>
+<p><b>技巧点：</b>先算人天总量，再除以新人数。</p>
+<p class="ans-line">答案：C（10天）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★　正确答案：C</div>
+<p>总量 = 20 × 15 = 300 人天。10 天完成需 300 ÷ 10 = 30 人。</p>
+<p><b>技巧点：</b>已知总量和天数，人数 = 总量 ÷ 天数。</p>
+<p class="ans-line">答案：C（30人）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★　正确答案：A</div>
+<p>总量 = 3 × 8 = 24 台时。4 台需 24 ÷ 4 = 6 小时。</p>
+<p><b>技巧点：</b>机器问题与人数问题完全同构。</p>
+<p class="ans-line">答案：A（6小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★★　正确答案：D</div>
+<p>总量 = 8 × 9 = 72 人天。前 3 天完成 8 × 3 = 24，剩余 48。增加 4 人后共 12 人，需 48 ÷ 12 = 4 天。</p>
+<p><b>技巧点：</b>「增加 4 人」是变成 12 人，不是 4 人。</p>
+<p class="ans-line">答案：D（4天）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★　正确答案：B</div>
+<p>总量 = 12 × 20 = 240 人天。前 5 天完成 60，剩余 180。调走 2 人后剩 10 人，需 180 ÷ 10 = 18 天。</p>
+<p><b>技巧点：</b>调走后人数变 10，剩余量除以 10。</p>
+<p class="ans-line">答案：B（18天）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★　正确答案：A</div>
+<p>总量 = 6 × 10 = 60 台天。10 台需 60 ÷ 10 = 6 天，提前 10 − 6 = 4 天。</p>
+<p><b>技巧点：</b>问「提前几天」用原天数减新天数。</p>
+<p class="ans-line">答案：A（4天）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★　正确答案：B</div>
+<p>总量 = 15 × 24 = 360 人天。提前 4 天即 20 天完成，需 360 ÷ 20 = 18 人，增加 18 − 15 = 3 人。</p>
+<p><b>技巧点：</b>先求目标天数下的总人数，再减去原人数。</p>
+<p class="ans-line">答案：B（3人）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★　正确答案：D</div>
+<p>总量 = 20 × 30 = 600 人天。乙队 30 人需 600 ÷ 30 = 20 天。</p>
+<p><b>技巧点：</b>两队人数不同，先统一成人天总量。</p>
+<p class="ans-line">答案：D（20天）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★　正确答案：A</div>
+<p>总量 = 5 × 8 × 6 = 240 台时。新效率 = 4 × 10 = 40 台时/天，需 240 ÷ 40 = 6 天。</p>
+<p><b>技巧点：</b>有每日工时时，总量要乘上小时数。</p>
+<p class="ans-line">答案：A（6天）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★　正确答案：B</div>
+<p>总量 = 10 × 18 = 180 人天。前 6 天完成 60，剩余 120。加入 2 人后共 12 人，需 10 天。总时间 = 6 + 10 = 16 天。</p>
+<p><b>技巧点：</b>问「共需」要把前 6 天加上。</p>
+<p class="ans-line">答案：B（16天）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★　正确答案：A</div>
+<p>已完成 3 × 4 = 12 人天，占总量的 1/5，故总量 = 12 × 5 = 60 人天。4 人需 60 ÷ 4 = 15 天。</p>
+<p><b>技巧点：</b>「完成了几分之几」可反推总量：已完成量 ÷ 分率。</p>
+<p class="ans-line">答案：A（15天）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★　正确答案：D</div>
+<p>设三队人数为 2、3、4 份，总量 = 2 × 36 = 72 份人天。三队合计 9 份，需 72 ÷ 9 = 8 天。</p>
+<p><b>技巧点：</b>人数比就是效率比，可直接套 V006 的赋值思路。</p>
+<p class="ans-line">答案：D（8天）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★　正确答案：C</div>
+<p>设总量 12，师傅效率 2、徒弟效率 1，合效率 3。合作需 12 ÷ 3 = 4 小时。</p>
+<p><b>技巧点：</b>两人效率不同时回到赋值法，不要用人天模型。</p>
+<p class="ans-line">答案：C（4小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★　正确答案：C</div>
+<p>总量 = 720 人天。前 12 天完成 288，剩余 432。调走 6 人后剩 18 人，需 24 天。总时间 = 12 + 24 = 36 天。</p>
+<p><b>技巧点：</b>剩余量除以剩余人数，再加前段天数。</p>
+<p class="ans-line">答案：C（36天）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★　正确答案：B</div>
+<p>一半工程 = 5 × 8 = 40 人天，故总工程 80 人天，余下 40 人天。8 人需 40 ÷ 8 = 5 天。</p>
+<p><b>技巧点：</b>「一半」意味着已完成量等于剩余量。</p>
+<p class="ans-line">答案：B（5天）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：D</div>
+<p>总量 = 600 人天。前 8 天完成 240，剩余 360。提效后等效人数 = 30 × 1.2 = 36 人，需 360 ÷ 36 = 10 天。总时间 = 8 + 10 = 18 天。</p>
+<p><b>技巧点：</b>「每人工效提高 20%」等效于人数乘 1.2。</p>
+<p class="ans-line">答案：D（18天）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

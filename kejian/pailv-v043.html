@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V043 · 条件概率与独立事件 · 排列组合与概率 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#6D28D9; --c2:#A78BFA; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🎲 数量关系 · 排列组合与概率 · 精讲</div>
+  <h1>V043 · 条件概率与独立事件</h1>
+  <div class="meta">所属主干：E 排列组合与概率　｜　小题型：M20 独立与条件　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>独立事件相乘、互斥事件相加、至少问题取反。 这三条覆盖公考概率的绝大多数计算。</p>
+<p>识别信号：独立射击/报警、至少一次命中、已知…求…（条件概率）、互斥。</p>
+<p>核心公式：</p>
+<p>独立：P(AB) = P(A)·P(B)；</p>
+<p>互斥：P(A∪B) = P(A) + P(B)；</p>
+<p>条件：P(A|B) = P(AB) ÷ P(B)；</p>
+<p>至少一次：1 − (1−p)ⁿ。</p>
+<p>录课落点：先分清「互斥」与「独立」（完全不同），再练二项式「恰好 k 次」的写法。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 四个公式一张表</p>
+<table><tr><th>场景</th><th>公式</th></tr><tr><td>独立事件同时发生</td><td>P(AB) = P(A)·P(B)</td></tr><tr><td>互斥事件至少一个</td><td>P(A∪B) = P(A) + P(B)</td></tr><tr><td>任意两事件至少一个</td><td>P(A∪B) = P(A) + P(B) − P(AB)</td></tr><tr><td>条件概率</td><td>P(A\|B) = P(AB) ÷ P(B)</td></tr></table>
+<p>2. 独立 vs 互斥</p>
+<p>互斥：不能同时发生，P(AB) = 0，概率相加；</p>
+<p>独立：发生与否互不影响，概率相乘。</p>
+<p>同一对事件不可能既互斥又独立（除非概率为 0）。</p>
+<p>3. 至少命中一次</p>
+<p>命中率 p，射击 n 次：P(至少 1 次) = 1 − (1−p)ⁿ。</p>
+<p>「恰好 k 次」= C(n,k)·p^k·(1−p)^(n−k)。</p>
+<p>4. 条件概率读题</p>
+<p>「已知 B 发生」⇒ 样本空间缩小到 B，在 B 里数 A。骰子题：已知和为 7 ⇒ 只看 6 种组合。</p>
+<p>口诀：独立相乘互斥加，至少问题取个反；条件概率缩空间，恰好 k 次套公式。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>事件 A、B 相互独立，P(A) = 0.6，P(B) = 0.5，则 A、B 同时发生的概率是（　）。</p>
+<div class="opts"><p>A. 0.1</p><p>B. 0.3</p><p>C. 0.5</p><p>D. 0.8</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★</div>
+<p>某人射击命中率为 0.7，连续射击 2 次，至少命中 1 次的概率是（　）。</p>
+<div class="opts"><p>A. 0.91</p><p>B. 0.49</p><p>C. 0.7</p><p>D. 0.42</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★★</div>
+<p>命中率为 0.6 的射手射击 3 次，恰好命中 1 次的概率是（　）。</p>
+<div class="opts"><p>A. 0.22</p><p>B. 0.29</p><p>C. 0.43</p><p>D. 0.65</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>掷一枚骰子，已知点数为偶数，则点数大于 3 的概率是（　）。</p>
+<div class="opts"><p>A. 2/3</p><p>B. 1/2</p><p>C. 1/3</p><p>D. 3/5</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★</div>
+<p>从 3 男 3 女中任选 2 人，已知至少有 1 名男生，则恰好一男一女的概率是（　）。</p>
+<div class="opts"><p>A. 1/2</p><p>B. 3/8</p><p>C. 3/5</p><p>D. 15/28</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★</div>
+<p>两个独立报警器，报警概率分别为 0.9 和 0.8，至少一个报警的概率是（　）。</p>
+<div class="opts"><p>A. 0.72</p><p>B. 0.2</p><p>C. 0.88</p><p>D. 0.98</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★</div>
+<p>一枚硬币抛 5 次，恰好出现 3 次正面的概率是（　）。</p>
+<div class="opts"><p>A. 3/16</p><p>B. 5/8</p><p>C. 5/16</p><p>D. 1/2</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★</div>
+<p>3 个独立灯泡每个能用满 1 年的概率为 0.8，3 个都能用满 1 年的概率是（　）。</p>
+<div class="opts"><p>A. 0.24</p><p>B. 0.6</p><p>C. 0.51</p><p>D. 0.49</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>事件 A、B 互斥，P(A) = 1/3，P(B) = 1/4，则 A、B 至少一个发生的概率是（　）。</p>
+<div class="opts"><p>A. 1/12</p><p>B. 1/2</p><p>C. 5/12</p><p>D. 7/12</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★</div>
+<p>掷两枚骰子，已知点数之和为 7，则其中一枚点数为 3 的概率是（　）。</p>
+<div class="opts"><p>A. 1/6</p><p>B. 1/3</p><p>C. 1/2</p><p>D. 2/5</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★</div>
+<p>三人独立破译密码，成功率分别为 0.5、0.4、0.3，密码被破译的概率是（　）。</p>
+<div class="opts"><p>A. 0.21</p><p>B. 0.12</p><p>C. 0.88</p><p>D. 0.79</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★</div>
+<p>某人射击命中率为 0.8，连续射击 2 次，至少命中 1 次的概率是（　）。</p>
+<div class="opts"><p>A. 0.64</p><p>B. 0.8</p><p>C. 0.96</p><p>D. 0.32</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★</div>
+<p>已知 P(AB) = 0.2，P(B) = 0.5，则 P(A|B) 等于（　）。</p>
+<div class="opts"><p>A. 0.4</p><p>B. 0.1</p><p>C. 0.25</p><p>D. 0.7</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★</div>
+<p>事件 A、B 相互独立，P(A) = P(B) = p，且至少一个发生的概率为 0.75，则 p 等于（　）。</p>
+<div class="opts"><p>A. 0.25</p><p>B. 0.4</p><p>C. 0.75</p><p>D. 0.5</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★</div>
+<p>某人投篮命中率为 0.5，投 3 次至少命中 1 次的概率是（　）。</p>
+<div class="opts"><p>A. 7/8</p><p>B. 1/8</p><p>C. 1/2</p><p>D. 5/8</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>两道独立题目答对概率分别为 0.8 和 0.6，「两题都对」与「至少对一题」的概率之差是（　）。</p>
+<div class="opts"><p>A. 0.24</p><p>B. 0.44</p><p>C. 0.48</p><p>D. 0.92</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.B　2.A　3.B　4.A　5.C　6.D　7.C　8.C　9.D　10.B　11.D　12.C　13.A　14.D　15.A　16.B</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：B</div>
+<p>P(AB) = 0.6×0.5 = 0.3。</p>
+<p><b>技巧点：</b>独立事件概率相乘。</p>
+<p class="ans-line">答案：B（0.3）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★　正确答案：A</div>
+<p>P = 1 − (1−0.7)² = 1 − 0.09 = 0.91。</p>
+<p><b>技巧点：</b>至少一次 = 1 − 全未命中。</p>
+<p class="ans-line">答案：A（0.91）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★★　正确答案：B</div>
+<p>P = C(3,1)×0.6×0.4² = 3×0.6×0.16 = 0.288。</p>
+<p><b>技巧点：</b>恰好 k 次 = C(n,k)p^k(1−p)^(n−k)。</p>
+<p class="ans-line">答案：B（0.29）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：A</div>
+<p>偶数点为 2、4、6 共 3 种，其中大于 3 的是 4、6 共 2 种，P = 2/3。</p>
+<p><b>技巧点：</b>条件概率：样本空间缩小到偶数。</p>
+<p class="ans-line">答案：A（2/3）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★　正确答案：C</div>
+<p>分母：至少 1 男 = C(6,2) − C(3,2) = 15 − 3 = 12；分子：一男一女 = 3×3 = 9；P = 9/12 = 3/5。</p>
+<p><b>技巧点：</b>条件概率：分母换成「至少 1 男」。</p>
+<p class="ans-line">答案：C（3/5）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★　正确答案：D</div>
+<p>P = 1 − (1−0.9)(1−0.8) = 1 − 0.1×0.2 = 0.98。</p>
+<p><b>技巧点：</b>至少一个报警 = 1 − 两个都哑。</p>
+<p class="ans-line">答案：D（0.98）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★　正确答案：C</div>
+<p>P = C(5,3)×(1/2)³×(1/2)² = 10/32 = 5/16。</p>
+<p><b>技巧点：</b>抛硬币 (1/2)^n，配组合数。</p>
+<p class="ans-line">答案：C（5/16）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★　正确答案：C</div>
+<p>P = 0.8³ = 0.512。</p>
+<p><b>技巧点：</b>都发生 = 相乘。</p>
+<p class="ans-line">答案：C（0.51）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：D</div>
+<p>互斥相加：P = 1/3 + 1/4 = 7/12。</p>
+<p><b>技巧点：</b>互斥事件概率相加。</p>
+<p class="ans-line">答案：D（7/12）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★　正确答案：B</div>
+<p>和为 7 有 6 种：(1,6)(2,5)(3,4)(4,3)(5,2)(6,1)，其中含 3 的有 (3,4)(4,3) 2 种，P = 2/6 = 1/3。</p>
+<p><b>技巧点：</b>条件概率：只在和为 7 的 6 种里数。</p>
+<p class="ans-line">答案：B（1/3）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★　正确答案：D</div>
+<p>P = 1 − (1−0.5)(1−0.4)(1−0.3) = 1 − 0.5×0.6×0.7 = 1 − 0.21 = 0.79。</p>
+<p><b>技巧点：</b>至少一人成功 = 1 − 全失败。</p>
+<p class="ans-line">答案：D（0.79）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★　正确答案：C</div>
+<p>P = 1 − 0.2² = 1 − 0.04 = 0.96。</p>
+<p><b>技巧点：</b>至少一次的固定写法。</p>
+<p class="ans-line">答案：C（0.96）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★　正确答案：A</div>
+<p>P(A|B) = P(AB) ÷ P(B) = 0.2 ÷ 0.5 = 0.4。</p>
+<p><b>技巧点：</b>条件概率定义式。</p>
+<p class="ans-line">答案：A（0.4）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★　正确答案：D</div>
+<p>1 − (1−p)² = 0.75，(1−p)² = 0.25，1 − p = 0.5，p = 0.5。</p>
+<p><b>技巧点：</b>先写至少一个的公式再解方程。</p>
+<p class="ans-line">答案：D（0.5）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★　正确答案：A</div>
+<p>P = 1 − (1/2)³ = 1 − 1/8 = 7/8。</p>
+<p><b>技巧点：</b>命中率 0.5 时计算最简洁。</p>
+<p class="ans-line">答案：A（7/8）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：B</div>
+<p>都对 = 0.8×0.6 = 0.48；至少对一题 = 1 − 0.2×0.4 = 0.92；差 = 0.92 − 0.48 = 0.44。</p>
+<p><b>技巧点：</b>两个公式各算一遍再作差。</p>
+<p class="ans-line">答案：B（0.44）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

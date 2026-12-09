@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V048 · 立体展开、切割与表面最短路径 · 几何问题 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#0F766E; --c2:#2DD4BF; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">📐 数量关系 · 几何问题 · 精讲</div>
+  <h1>V048 · 立体展开、切割与表面最短路径</h1>
+  <div class="meta">所属主干：F 几何问题　｜　小题型：M22 立体进阶　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>展开成平面是立体题的通用解法；切一刀表面积增加两个面。 最短路径与涂色计数是两大固定考法。</p>
+<p>识别信号：展开图、切开后表面积变化、蚂蚁爬行最短路、切块涂色计数。</p>
+<p>核心结论：</p>
+<p>切一刀 → 表面积增加 2 个切面；</p>
+<p>表面最短路径 → 展开成平面后连直线（勾股定理）；</p>
+<p>n×n×n 切块涂色：3 面 = 8 个（角）、2 面 = 12(n−2)、1 面 = 6(n−2)²、0 面 = (n−2)³。</p>
+<p>录课落点：涂色计数推导过程要讲（角/棱/面/芯），不要只背公式。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 切割与表面积</p>
+<table><tr><th>操作</th><th>表面积变化</th></tr><tr><td>长方体沿平行于面切一刀</td><td>+2 个切面面积</td></tr><tr><td>棱长 1 的小正方体拼成一行</td><td>每拼一次少 2 个面</td></tr><tr><td>挖掉一个小正方体（角）</td><td>视情况，一般不变或 +2</td></tr></table>
+<p>2. 展开与最短路径</p>
+<p>正方体表面展开图共 11 种；「田」字形不是展开图。</p>
+<p>蚂蚁沿表面从一角到对角：展开成 2×1 的长方形，最短 = √5（棱长 1 时）。</p>
+<p>长方体 a×b×c 表面最短路径 = min{√((a+b)²+c²), √((a+c)²+b²), √((b+c)²+a²)}。</p>
+<p>3. 涂色计数（切成 n³ 块）</p>
+<table><tr><th>涂色面数</th><th>个数</th><th>位置</th></tr><tr><td>3 面</td><td>8</td><td>顶点</td></tr><tr><td>2 面</td><td>12(n−2)</td><td>棱中</td></tr><tr><td>1 面</td><td>6(n−2)²</td><td>面心</td></tr><tr><td>0 面</td><td>(n−2)³</td><td>内芯</td></tr></table>
+<p>4. 圆锥展开</p>
+<p>圆锥侧面展开是扇形：半径 = 母线 l，弧长 = 底面周长 2πr，圆心角 n = (r/l)×360°。</p>
+<p>口诀：切一刀来加两面，最短路径先展开；涂色八角记心间，棱中十二面六芯。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>棱长为 2 的正方体沿平行于某一面切一刀，表面积增加（　）。</p>
+<div class="opts"><p>A. 2</p><p>B. 8</p><p>C. 4</p><p>D. 16</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★</div>
+<p>把棱长为 3 的正方体切成 27 个棱长为 1 的小正方体，至少需要切（　）刀。</p>
+<div class="opts"><p>A. 3</p><p>B. 9</p><p>C. 4</p><p>D. 6</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★</div>
+<p>正方体的表面展开图，共有（　）种不同的形状。</p>
+<div class="opts"><p>A. 6</p><p>B. 9</p><p>C. 11</p><p>D. 10</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>棱长为 1 的正方体，蚂蚁从一个顶点沿表面爬到体对角顶点，最短路程是（　）。</p>
+<div class="opts"><p>A. √3</p><p>B. √5</p><p>C. √2</p><p>D. 2</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★</div>
+<p>棱长为 2 的正方体，表面上从一角到对角的最短路径是（　）。</p>
+<div class="opts"><p>A. 2√5</p><p>B. 2√3</p><p>C. 2√2</p><p>D. 4</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★</div>
+<p>长方体被切一刀，表面积增加 24，这个切面的面积是（　）。</p>
+<div class="opts"><p>A. 24</p><p>B. 6</p><p>C. 8</p><p>D. 12</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★</div>
+<p>底面半径为 3 的圆柱，其侧面展开图（长方形）的长是（　）。</p>
+<div class="opts"><p>A. 3π</p><p>B. 6π</p><p>C. 9π</p><p>D. 12π</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★</div>
+<p>棱长为 3 的大正方体表面涂色后切成 27 个小正方体，3 面涂色的小正方体有（　）个。</p>
+<div class="opts"><p>A. 12</p><p>B. 6</p><p>C. 8</p><p>D. 27</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>棱长为 3 的大正方体切块后，2 面涂色的小正方体有（　）个。</p>
+<div class="opts"><p>A. 8</p><p>B. 6</p><p>C. 24</p><p>D. 12</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★</div>
+<p>棱长为 3 的大正方体切块后，1 面涂色的小正方体有（　）个。</p>
+<div class="opts"><p>A. 6</p><p>B. 12</p><p>C. 8</p><p>D. 1</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★</div>
+<p>棱长为 3 的大正方体切块后，没有涂色的小正方体有（　）个。</p>
+<div class="opts"><p>A. 1</p><p>B. 6</p><p>C. 8</p><p>D. 0</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★</div>
+<p>下列图形中，不是正方体表面展开图的是（　）。</p>
+<div class="opts"><p>A. 十字形</p><p>B. 田字形</p><p>C. 一四一型</p><p>D. 三三型</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★</div>
+<p>棱长为 2 的正方体表面涂色后切成 8 个棱长为 1 的小正方体，3 面涂色的有（　）个。</p>
+<div class="opts"><p>A. 0</p><p>B. 4</p><p>C. 6</p><p>D. 8</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★</div>
+<p>圆锥底面半径为 3、母线长为 5，其侧面展开扇形的圆心角是（　）度。</p>
+<div class="opts"><p>A. 216度</p><p>B. 180度</p><p>C. 120度</p><p>D. 108度</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★</div>
+<p>一只蚂蚁沿棱长为 1 的正方体的棱，从一个顶点走到体对角顶点，最短需要走（　）条棱。</p>
+<div class="opts"><p>A. 2条</p><p>B. 8条</p><p>C. 3条</p><p>D. 12条</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>4 个棱长为 1 的小正方体拼成一个长方体，比原来 4 个小正方体的表面积之和减少（　）。</p>
+<div class="opts"><p>A. 24</p><p>B. 18</p><p>C. 6</p><p>D. 4</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.B　2.D　3.C　4.B　5.A　6.D　7.B　8.C　9.D　10.A　11.A　12.B　13.D　14.A　15.C　16.C</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：B</div>
+<p>增加 2 个 2×2 的面，共 8。</p>
+<p><b>技巧点：</b>切一刀增加两个切面。</p>
+<p class="ans-line">答案：B（8）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★　正确答案：D</div>
+<p>每个方向切 2 刀，共 2×3 = 6 刀。</p>
+<p><b>技巧点：</b>三个方向各切 n−1 刀。</p>
+<p class="ans-line">答案：D（6）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★　正确答案：C</div>
+<p>正方体展开图共 11 种，「田」字形不属于展开图。</p>
+<p><b>技巧点：</b>记住 11 种这个结论。</p>
+<p class="ans-line">答案：C（11）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：B</div>
+<p>展开成 2×1 的长方形，对角线 = √(2²+1²) = √5。</p>
+<p><b>技巧点：</b>表面最短路径先展开。</p>
+<p class="ans-line">答案：B（√5）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★　正确答案：A</div>
+<p>展开成 4×2 的长方形，对角线 = √(4²+2²) = √20 = 2√5。</p>
+<p><b>技巧点：</b>棱长整体放大 2 倍。</p>
+<p class="ans-line">答案：A（2√5）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★　正确答案：D</div>
+<p>增加 2 个切面，切面 = 24÷2 = 12。</p>
+<p><b>技巧点：</b>先除以 2。</p>
+<p class="ans-line">答案：D（12）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★　正确答案：B</div>
+<p>展开长方形的长 = 底面周长 = 2π×3 = 6π。</p>
+<p><b>技巧点：</b>侧面展开的长就是底面周长。</p>
+<p class="ans-line">答案：B（6π）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★　正确答案：C</div>
+<p>3 面涂色的都在顶点，8 个顶点 = 8 个。</p>
+<p><b>技巧点：</b>顶点块永远是 8 个。</p>
+<p class="ans-line">答案：C（8）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：D</div>
+<p>每条棱中间 3−2 = 1 个，12 条棱共 12×1 = 12 个。</p>
+<p><b>技巧点：</b>棱中个数 = 12(n−2)。</p>
+<p class="ans-line">答案：D（12）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★　正确答案：A</div>
+<p>每个面中心 (3−2)² = 1 个，6 个面共 6 个。</p>
+<p><b>技巧点：</b>面心个数 = 6(n−2)²。</p>
+<p class="ans-line">答案：A（6）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★　正确答案：A</div>
+<p>内芯 (3−2)³ = 1 个。</p>
+<p><b>技巧点：</b>内芯个数 = (n−2)³。</p>
+<p class="ans-line">答案：A（1）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★　正确答案：B</div>
+<p>「田」字形折叠后出现重叠，不是正方体展开图；其余三种都是。</p>
+<p><b>技巧点：</b>田字形是唯一经典的非展开图。</p>
+<p class="ans-line">答案：B（田字形）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★　正确答案：D</div>
+<p>8 块全是顶点块，各 3 面涂色，共 8 个。</p>
+<p><b>技巧点：</b>n = 2 时全部是角块。</p>
+<p class="ans-line">答案：D（8）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★　正确答案：A</div>
+<p>弧长 = 2π×3 = 6π；扇形半径 5，圆心角 = (6π ÷ (2π×5))×360° = 216°。</p>
+<p><b>技巧点：</b>圆心角 = (r/l)×360°。</p>
+<p class="ans-line">答案：A（216度）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★　正确答案：C</div>
+<p>长、宽、高各走 1 段，共 3 段（如 3! = 6 种走法中最短都是 3 段）。</p>
+<p><b>技巧点：</b>沿棱走必须三个方向各走一次。</p>
+<p class="ans-line">答案：C（3条）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：C</div>
+<p>4 个独立小正方体表面积 4×6 = 24；拼成 4×1×1 后 2×(4+1+4) = 18；减少 24 − 18 = 6。</p>
+<p><b>技巧点：</b>每拼合一次减少 2 个面。</p>
+<p class="ans-line">答案：C（6）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V013 · 平均速度与上下坡、往返（警惕速度简单平均） · 行程问题 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#1D4ED8; --c2:#60A5FA; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🚗 数量关系 · 行程问题 · 精讲</div>
+  <h1>V013 · 平均速度与上下坡、往返（警惕速度简单平均）</h1>
+  <div class="meta">所属主干：B 行程问题　｜　小题型：M05 基础行程　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>这一集只纠一个错：平均速度不是速度的平均数。 只要题目出现「往返」「上下坡」「前半程、后半程」，就必须用 平均速度 = 总路程 ÷ 总时间。</p>
+<p>识别信号：「往返一趟的平均速度」「上山下山」「前一半路程/时间」。</p>
+<p>核心公式：v̄ = 总路程 ÷ 总时间。</p>
+<p>等路程两段：v̄ = 2v₁v₂/(v₁+v₂)（调和平均）。</p>
+<p>等时间两段：v̄ = (v₁+v₂)/2（算术平均）。</p>
+<p>关键区分：「前一半路程」用调和平均，「前一半时间」用算术平均。</p>
+<p>录课落点：先用一个反例打脸「(60+40)/2 = 50」，再讲两个公式的推导，最后练「已知平均速度反求一段速度」。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 平均速度的定义（唯一正确的定义）</p>
+<p>平均速度 = 总路程 ÷ 总时间</p>
+<p>绝不能把几个速度相加除以个数。因为快的那段用时短、慢的那段用时长，简单平均会高估。</p>
+<p>2. 两个必背结论</p>
+<table><tr><th>情形</th><th>平均速度公式</th></tr><tr><td>两段路程相等，速度分别为 v₁、v₂</td><td>v̄ = 2v₁v₂ / (v₁+v₂)（调和平均）</td></tr><tr><td>两段时间相等，速度分别为 v₁、v₂</td><td>v̄ = (v₁+v₂) / 2（算术平均）</td></tr></table>
+<p>判断口诀：看「一半」后面跟的是路程还是时间。跟路程 → 调和；跟时间 → 算术。</p>
+<p>3. 推导（理解一次就够）</p>
+<p>以等路程为例：设单程 S，去时 t₁ = S/v₁，回时 t₂ = S/v₂。</p>
+<p>总路程 2S，总时间 S/v₁ + S/v₂ = S(v₁+v₂)/(v₁v₂)。</p>
+<p>v̄ = 2S ÷ [S(v₁+v₂)/(v₁v₂)] = 2v₁v₂/(v₁+v₂)。</p>
+<p>4. 三个坑</p>
+<table><tr><th>坑</th><th>正解</th></tr><tr><td>(60+40)÷2 = 50</td><td>等路程时应为 48</td></tr><tr><td>忘记往返是两倍路程</td><td>总路程 = 2S</td></tr><tr><td>「前一半时间」也用调和平均</td><td>等时间用算术平均</td></tr></table>
+<p>口诀：平均速度看总账，总路程除总时间；等路程调和平均，等时间算术平均。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★★</div>
+<p>某人开车从甲地到乙地，去时速度 60 千米/小时，返回时速度 40 千米/小时，往返的平均速度是多少千米/小时？</p>
+<div class="opts"><p>A. 57.6千米/小时</p><p>B. 38.4千米/小时</p><p>C. 72千米/小时</p><p>D. 48千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★</div>
+<p>某人上山速度 3 千米/小时，下山速度 6 千米/小时，上下山的平均速度是多少千米/小时？</p>
+<div class="opts"><p>A. 4.8千米/小时</p><p>B. 3.2千米/小时</p><p>C. 6千米/小时</p><p>D. 4千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★</div>
+<p>汽车前一半路程的速度为 60 千米/小时，后一半路程的速度为 40 千米/小时，全程的平均速度是多少千米/小时？</p>
+<div class="opts"><p>A. 48千米/小时</p><p>B. 57.6千米/小时</p><p>C. 38.4千米/小时</p><p>D. 72千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>汽车前一半时间的速度为 60 千米/小时，后一半时间的速度为 40 千米/小时，全程的平均速度是多少千米/小时？</p>
+<div class="opts"><p>A. 60千米/小时</p><p>B. 40千米/小时</p><p>C. 50千米/小时</p><p>D. 75千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★</div>
+<p>某人往返于相距 120 千米的两地，去时用 2 小时，返回用 3 小时，往返的平均速度是多少千米/小时？</p>
+<div class="opts"><p>A. 57.6千米/小时</p><p>B. 48千米/小时</p><p>C. 38.4千米/小时</p><p>D. 72千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★</div>
+<p>一辆汽车从甲地到乙地，去时速度 80 千米/小时，用 3 小时；返回时用 5 小时。往返的平均速度是多少千米/小时？</p>
+<div class="opts"><p>A. 72千米/小时</p><p>B. 48千米/小时</p><p>C. 60千米/小时</p><p>D. 90千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★</div>
+<p>某人上山速度 2 千米/小时，下山速度 6 千米/小时，上下山的平均速度是多少千米/小时？</p>
+<div class="opts"><p>A. 3.6千米/小时</p><p>B. 3千米/小时</p><p>C. 2.4千米/小时</p><p>D. 4.5千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★</div>
+<p>汽车前 1/3 路程的速度为 20 千米/小时，后 2/3 路程的速度为 40 千米/小时，全程的平均速度是多少千米/小时？</p>
+<div class="opts"><p>A. 36千米/小时</p><p>B. 30千米/小时</p><p>C. 24千米/小时</p><p>D. 45千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>某人往返于甲乙两地，去时速度 30 千米/小时，返回速度 20 千米/小时，往返平均速度是多少千米/小时？</p>
+<div class="opts"><p>A. 28.8千米/小时</p><p>B. 19.2千米/小时</p><p>C. 36千米/小时</p><p>D. 24千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★</div>
+<p>汽车前一半时间以 30 千米/小时行驶，后一半时间以 50 千米/小时行驶，全程平均速度是多少千米/小时？</p>
+<div class="opts"><p>A. 48千米/小时</p><p>B. 32千米/小时</p><p>C. 60千米/小时</p><p>D. 40千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★</div>
+<p>汽车上山速度 40 千米/小时，下山速度 60 千米/小时，上下山的平均速度是多少千米/小时？</p>
+<div class="opts"><p>A. 48千米/小时</p><p>B. 57.6千米/小时</p><p>C. 38.4千米/小时</p><p>D. 72千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★</div>
+<p>一辆汽车从甲地到乙地，去时用 3 小时，返回用 5 小时，往返的平均速度是 45 千米/小时。甲、乙两地相距多少千米？</p>
+<div class="opts"><p>A. 216千米</p><p>B. 144千米</p><p>C. 180千米</p><p>D. 270千米</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★</div>
+<p>汽车往返于两地，去时速度 60 千米/小时，往返平均速度为 45 千米/小时，返回时的速度是多少千米/小时？</p>
+<div class="opts"><p>A. 86.4千米/小时</p><p>B. 72千米/小时</p><p>C. 57.6千米/小时</p><p>D. 108千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★</div>
+<p>汽车前一半时间以 50 千米/小时行驶，后一半时间以 70 千米/小时行驶，全程平均速度是多少千米/小时？</p>
+<div class="opts"><p>A. 72千米/小时</p><p>B. 48千米/小时</p><p>C. 60千米/小时</p><p>D. 90千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★</div>
+<p>汽车前一半路程以 60 千米/小时行驶，全程平均速度为 40 千米/小时，后一半路程的速度是多少千米/小时？</p>
+<div class="opts"><p>A. 30千米/小时</p><p>B. 36千米/小时</p><p>C. 24千米/小时</p><p>D. 45千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★</div>
+<p>汽车前一半路程以 30 千米/小时行驶，后一半路程以 60 千米/小时行驶，全程平均速度是多少千米/小时？</p>
+<div class="opts"><p>A. 40千米/小时</p><p>B. 48千米/小时</p><p>C. 32千米/小时</p><p>D. 60千米/小时</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.D　2.D　3.A　4.C　5.B　6.C　7.B　8.B　9.D　10.D　11.A　12.C　13.B　14.C　15.A　16.A</div>
+<div class="q">
+<div class="qh">第 1 题　★★　正确答案：D</div>
+<p>等路程往返，v̄ = 2×60×40/(60+40) = 4800/100 = 48 千米/小时。</p>
+<p><b>技巧点：</b>往返是等路程，用调和平均，不是 50。</p>
+<p class="ans-line">答案：D（48千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★　正确答案：D</div>
+<p>等路程，v̄ = 2×3×6/(3+6) = 36/9 = 4 千米/小时。</p>
+<p><b>技巧点：</b>上下坡同一段路，路程相等，用调和平均。</p>
+<p class="ans-line">答案：D（4千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★　正确答案：A</div>
+<p>两段路程相等，v̄ = 2×60×40/(60+40) = 48 千米/小时。</p>
+<p><b>技巧点：</b>「前一半路程」是等路程的标志。</p>
+<p class="ans-line">答案：A（48千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：C</div>
+<p>两段时间相等，v̄ = (60+40)/2 = 50 千米/小时。</p>
+<p><b>技巧点：</b>「前一半时间」是等时间，直接算术平均。</p>
+<p class="ans-line">答案：C（50千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★　正确答案：B</div>
+<p>总路程 = 120 × 2 = 240 千米，总时间 = 2 + 3 = 5 小时，v̄ = 240 ÷ 5 = 48 千米/小时。</p>
+<p><b>技巧点：</b>已知两段时间时，直接用总路程除以总时间。</p>
+<p class="ans-line">答案：B（48千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★　正确答案：C</div>
+<p>单程 = 80 × 3 = 240 千米，往返 480 千米，总时间 8 小时，v̄ = 480 ÷ 8 = 60 千米/小时。</p>
+<p><b>技巧点：</b>先由去程求单程路程，再算总账。</p>
+<p class="ans-line">答案：C（60千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★　正确答案：B</div>
+<p>v̄ = 2×2×6/(2+6) = 24/8 = 3 千米/小时。</p>
+<p><b>技巧点：</b>速度差距越大，调和平均越低于算术平均。</p>
+<p class="ans-line">答案：B（3千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★　正确答案：B</div>
+<p>设全程 3S：前段用时 S/20，后段用时 2S/40 = S/20，总时间 S/10，平均速度 = 3S ÷ (S/10) = 30 千米/小时。</p>
+<p><b>技巧点：</b>不是两段等路程，不能直接套 2v₁v₂/(v₁+v₂)。</p>
+<p class="ans-line">答案：B（30千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：D</div>
+<p>v̄ = 2×30×20/(30+20) = 1200/50 = 24 千米/小时。</p>
+<p><b>技巧点：</b>调和平均一定小于算术平均 25。</p>
+<p class="ans-line">答案：D（24千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★　正确答案：D</div>
+<p>等时间，v̄ = (30+50)/2 = 40 千米/小时。</p>
+<p><b>技巧点：</b>等时间直接用算术平均。</p>
+<p class="ans-line">答案：D（40千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★　正确答案：A</div>
+<p>v̄ = 2×40×60/(40+60) = 4800/100 = 48 千米/小时。</p>
+<p><b>技巧点：</b>上下山路程相等，用调和平均。</p>
+<p class="ans-line">答案：A（48千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★★　正确答案：C</div>
+<p>设单程 S，总路程 2S，总时间 8 小时，2S = 45 × 8 = 360，S = 180 千米。</p>
+<p><b>技巧点：</b>已知平均速度与总时间，先求总路程。</p>
+<p class="ans-line">答案：C（180千米）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★　正确答案：B</div>
+<p>设单程 1，去时 1/60，总时间 2/45，返回时间 = 2/45 − 1/60 = 8/360 − 6/360 = 2/360 = 1/72，故返回速度 72 千米/小时。</p>
+<p><b>技巧点：</b>用「总时间 − 去时时间」求返回时间。</p>
+<p class="ans-line">答案：B（72千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★　正确答案：C</div>
+<p>等时间，v̄ = (50+70)/2 = 60 千米/小时。</p>
+<p><b>技巧点：</b>等时间算术平均，等路程调和平均。</p>
+<p class="ans-line">答案：C（60千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★　正确答案：A</div>
+<p>设单程 2S，总时间 2S/40 = S/20；前段用时 S/60，后段用时 S/20 − S/60 = S/30，速度 = S ÷ (S/30) = 30 千米/小时。</p>
+<p><b>技巧点：</b>等路程求另一段速度，用总时间减前段。</p>
+<p class="ans-line">答案：A（30千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★　正确答案：A</div>
+<p>v̄ = 2×30×60/(30+60) = 3600/90 = 40 千米/小时。</p>
+<p><b>技巧点：</b>等路程调和平均，结果 40 而非 45。</p>
+<p class="ans-line">答案：A（40千米/小时）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

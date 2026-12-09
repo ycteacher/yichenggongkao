@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V017 · 流水行船基础（顺逆水、船速水速互换） · 行程问题 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#1D4ED8; --c2:#60A5FA; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🚗 数量关系 · 行程问题 · 精讲</div>
+  <h1>V017 · 流水行船基础（顺逆水、船速水速互换）</h1>
+  <div class="meta">所属主干：B 行程问题　｜　小题型：M07 流水行船　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>流水行船只考四个量之间的关系。 顺水速度 = 船速 + 水速，逆水速度 = 船速 − 水速；反过来，船速 = (顺 + 逆) ÷ 2，水速 = (顺 − 逆) ÷ 2。</p>
+<p>识别信号：船在江河中顺流、逆流航行；出现「水速」「船速」「顺水」「逆水」。</p>
+<p>核心公式：顺 = 船 + 水；逆 = 船 − 水；船 = (顺+逆)/2；水 = (顺−逆)/2。</p>
+<p>关键理解：水速对往返的影响是「去时帮忙、回时拖后腿」，所以顺逆速度差 = 2 倍水速。</p>
+<p>录课落点：先画「船 + 水」的合成图，再练四个量的互推，最后练「顺逆时间反推船速水速」。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 四个量的关系</p>
+<p>顺水速度 = 船速 + 水速</p>
+<p>逆水速度 = 船速 − 水速</p>
+<p>船速 = (顺水速度 + 逆水速度) ÷ 2</p>
+<p>水速 = (顺水速度 − 逆水速度) ÷ 2</p>
+<p>记忆：顺水是「船被水推着走」，逆水是「船顶着水走」。</p>
+<p>2. 三个常用推论</p>
+<p>顺逆速度差 = 2 倍水速；</p>
+<p>顺逆速度和 = 2 倍船速；</p>
+<p>漂流物（无动力）的速度 = 水速。</p>
+<p>3. 题型</p>
+<table><tr><th>已知</th><th>求</th><th>做法</th></tr><tr><td>船速、水速</td><td>顺/逆速度</td><td>直接加减</td></tr><tr><td>顺、逆速度</td><td>船速、水速</td><td>和除以 2、差除以 2</td></tr><tr><td>顺流时间、逆流时间、单程距离</td><td>船速、水速</td><td>先求顺逆速度，再互推</td></tr><tr><td>顺逆时间比</td><td>船速与水速比</td><td>用「同距离，速度与时间成反比」</td></tr></table>
+<p>4. 两个坑</p>
+<table><tr><th>坑</th><th>正解</th></tr><tr><td>顺水速度当船速</td><td>顺水 = 船 + 水，要减掉水速</td></tr><tr><td>往返平均速度用 (顺+逆)/2</td><td>等路程应用调和平均</td></tr></table>
+<p>口诀：顺水加、逆水减；船速取和的一半，水速取差的一半；漂流只看水速。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>一艘船在静水中的速度为 20 千米/小时，水流速度为 5 千米/小时。这艘船顺水航行的速度是多少千米/小时？</p>
+<div class="opts"><p>A. 30千米/小时</p><p>B. 20千米/小时</p><p>C. 25千米/小时</p><p>D. 37.5千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★</div>
+<p>一艘船在静水中的速度为 20 千米/小时，水流速度为 5 千米/小时。这艘船逆水航行的速度是多少千米/小时？</p>
+<div class="opts"><p>A. 18千米/小时</p><p>B. 12千米/小时</p><p>C. 15千米/小时</p><p>D. 22.5千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★</div>
+<p>一艘船顺水航行的速度是 30 千米/小时，逆水航行的速度是 20 千米/小时。船在静水中的速度是多少千米/小时？</p>
+<div class="opts"><p>A. 30千米/小时</p><p>B. 20千米/小时</p><p>C. 25千米/小时</p><p>D. 37.5千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★</div>
+<p>一艘船顺水航行的速度是 30 千米/小时，逆水航行的速度是 20 千米/小时。水流速度是多少千米/小时？</p>
+<div class="opts"><p>A. 6千米/小时</p><p>B. 5千米/小时</p><p>C. 4千米/小时</p><p>D. 7.5千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★</div>
+<p>一艘船顺水航行 4 小时行了 120 千米，逆水航行速度比顺水慢 10 千米/小时。逆水航行 120 千米需要多少小时？</p>
+<div class="opts"><p>A. 7.2小时</p><p>B. 4.8小时</p><p>C. 9小时</p><p>D. 6小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★</div>
+<p>甲、乙两码头相距 120 千米，一艘船顺水航行需 6 小时，逆水航行需 10 小时。船在静水中的速度是多少千米/小时？</p>
+<div class="opts"><p>A. 19.2千米/小时</p><p>B. 12.8千米/小时</p><p>C. 24千米/小时</p><p>D. 16千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★</div>
+<p>一艘船顺水速度是逆水速度的 2 倍，船在静水中的速度是 15 千米/小时。水流速度是多少千米/小时？</p>
+<div class="opts"><p>A. 5千米/小时</p><p>B. 6千米/小时</p><p>C. 4千米/小时</p><p>D. 7.5千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★</div>
+<p>一艘船在静水中的速度为 15 千米/小时，水流速度为 3 千米/小时。顺水航行 90 千米需要多少小时？</p>
+<div class="opts"><p>A. 6小时</p><p>B. 5小时</p><p>C. 4小时</p><p>D. 7.5小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>一艘船在静水中的速度为 15 千米/小时，水流速度为 3 千米/小时。逆水航行 96 千米需要多少小时？</p>
+<div class="opts"><p>A. 9.6小时</p><p>B. 6.4小时</p><p>C. 12小时</p><p>D. 8小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★</div>
+<p>一艘船在静水中的速度为 20 千米/小时，水流速度为 4 千米/小时。一个无动力的漂流物顺水漂流的速度是多少千米/小时？</p>
+<div class="opts"><p>A. 4千米/小时</p><p>B. 4.8千米/小时</p><p>C. 3.2千米/小时</p><p>D. 6千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★</div>
+<p>一艘船顺水航行同一段路程用 3 小时，逆水航行用 4 小时，则船速与水速之比为（　）。</p>
+<div class="opts"><p>A. 4∶3</p><p>B. 3∶4</p><p>C. 7∶1</p><p>D. 2∶1</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★</div>
+<p>一艘船在静水中的速度为 18 千米/小时，水流速度为 2 千米/小时。顺水航行 100 千米需要多少小时？</p>
+<div class="opts"><p>A. 6小时</p><p>B. 4小时</p><p>C. 7.5小时</p><p>D. 5小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★</div>
+<p>一艘船顺水速度为 24 千米/小时，水流速度为 4 千米/小时。逆水速度是多少千米/小时？</p>
+<div class="opts"><p>A. 19.2千米/小时</p><p>B. 16千米/小时</p><p>C. 12.8千米/小时</p><p>D. 24千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★</div>
+<p>一艘船逆水速度为 12 千米/小时，水流速度为 3 千米/小时。顺水速度是多少千米/小时？</p>
+<div class="opts"><p>A. 18千米/小时</p><p>B. 21.6千米/小时</p><p>C. 14.4千米/小时</p><p>D. 27千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★</div>
+<p>甲、乙两港相距 240 千米，一艘船顺水航行需 8 小时，逆水航行需 12 小时。船在静水中的速度是多少千米/小时？</p>
+<div class="opts"><p>A. 25千米/小时</p><p>B. 30千米/小时</p><p>C. 20千米/小时</p><p>D. 37.5千米/小时</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>一艘船顺水速度与逆水速度之比为 5∶3，水流速度为 4 千米/小时。船在静水中的速度是多少千米/小时？</p>
+<div class="opts"><p>A. 19.2千米/小时</p><p>B. 16千米/小时</p><p>C. 12.8千米/小时</p><p>D. 24千米/小时</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.C　2.C　3.C　4.B　5.D　6.D　7.A　8.B　9.D　10.A　11.C　12.D　13.B　14.A　15.A　16.B</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：C</div>
+<p>顺水速度 = 船速 + 水速 = 20 + 5 = 25 千米/小时。</p>
+<p><b>技巧点：</b>顺水是加法，别写成减法。</p>
+<p class="ans-line">答案：C（25千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★　正确答案：C</div>
+<p>逆水速度 = 船速 − 水速 = 20 − 5 = 15 千米/小时。</p>
+<p><b>技巧点：</b>逆水是减法。</p>
+<p class="ans-line">答案：C（15千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★　正确答案：C</div>
+<p>船速 = (30 + 20) ÷ 2 = 25 千米/小时。</p>
+<p><b>技巧点：</b>船速取顺逆速度和的一半。</p>
+<p class="ans-line">答案：C（25千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★　正确答案：B</div>
+<p>水速 = (30 − 20) ÷ 2 = 5 千米/小时。</p>
+<p><b>技巧点：</b>水速取顺逆速度差的一半。</p>
+<p class="ans-line">答案：B（5千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★　正确答案：D</div>
+<p>顺水速度 = 120 ÷ 4 = 30 千米/小时；逆水速度 = 30 − 10 = 20 千米/小时；逆水需 120 ÷ 20 = 6 小时。</p>
+<p><b>技巧点：</b>先求顺水速度，再减速度差。</p>
+<p class="ans-line">答案：D（6小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★　正确答案：D</div>
+<p>顺水 120 ÷ 6 = 20，逆水 120 ÷ 10 = 12；船速 = (20 + 12) ÷ 2 = 16 千米/小时。</p>
+<p><b>技巧点：</b>先由路程和时间求顺逆速度，再取和的一半。</p>
+<p class="ans-line">答案：D（16千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★　正确答案：A</div>
+<p>设水速 w，(15+w) = 2(15−w)，解得 15 + w = 30 − 2w，3w = 15，w = 5 千米/小时。</p>
+<p><b>技巧点：</b>顺逆倍数关系列方程，设水速为未知数。</p>
+<p class="ans-line">答案：A（5千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★　正确答案：B</div>
+<p>顺水速度 = 18 千米/小时；时间 = 90 ÷ 18 = 5 小时。</p>
+<p><b>技巧点：</b>先合成顺水速度，再除路程。</p>
+<p class="ans-line">答案：B（5小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：D</div>
+<p>逆水速度 = 12 千米/小时；时间 = 96 ÷ 12 = 8 小时。</p>
+<p><b>技巧点：</b>逆水先减水速。</p>
+<p class="ans-line">答案：D（8小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★　正确答案：A</div>
+<p>漂流物速度就等于水速，为 4 千米/小时。</p>
+<p><b>技巧点：</b>漂流物没有动力，速度 = 水速。</p>
+<p class="ans-line">答案：A（4千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★　正确答案：C</div>
+<p>设船速 v、水速 w，3(v+w) = 4(v−w)，得 3v + 3w = 4v − 4w，v = 7w，故 v∶w = 7∶1。</p>
+<p><b>技巧点：</b>同距离下顺逆时间比是速度的反比，列方程解比值。</p>
+<p class="ans-line">答案：C（7∶1）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★　正确答案：D</div>
+<p>顺水速度 = 20 千米/小时；时间 = 100 ÷ 20 = 5 小时。</p>
+<p><b>技巧点：</b>顺水速度 = 18 + 2。</p>
+<p class="ans-line">答案：D（5小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★　正确答案：B</div>
+<p>船速 = 24 − 4 = 20；逆水速度 = 20 − 4 = 16 千米/小时。</p>
+<p><b>技巧点：</b>先由顺水求船速，再求逆水。</p>
+<p class="ans-line">答案：B（16千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★　正确答案：A</div>
+<p>船速 = 12 + 3 = 15；顺水速度 = 15 + 3 = 18 千米/小时。</p>
+<p><b>技巧点：</b>逆水加回水速得船速。</p>
+<p class="ans-line">答案：A（18千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★　正确答案：A</div>
+<p>顺水 30、逆水 20；船速 = (30+20) ÷ 2 = 25 千米/小时。</p>
+<p><b>技巧点：</b>先求顺逆速度，再取平均（和的一半）。</p>
+<p class="ans-line">答案：A（25千米/小时）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：B</div>
+<p>设船速 v，(v+4)/(v−4) = 5/3，得 3v + 12 = 5v − 20，2v = 32，v = 16 千米/小时。</p>
+<p><b>技巧点：</b>比例式交叉相乘，解出船速。</p>
+<p class="ans-line">答案：B（16千米/小时）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V009 · 轮流交替工作（找最小循环周期） · 工程问题 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#BE185D; --c2:#F472B6; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#FBEFF5; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🔢 数量关系 · 工程问题 · 精讲</div>
+  <h1>V009 · 轮流交替工作（找最小循环周期）</h1>
+  <div class="meta">所属主干：A 工程问题　｜　小题型：M04 统筹与交替　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>这一集专讲「你一天、我一天」的交替施工。 单独看每天效率不同，但把「一个完整循环」打包，就变成一个周期完成固定工作量，问题立刻变成「几个周期 + 一个零头」。</p>
+<p>识别信号：「甲做一天、乙做一天，如此交替」「甲做 2 天、乙做 1 天，循环进行」。</p>
+<p>核心方法：先求一个周期的天数与周期工作量，用总量除以周期量得「完整周期数」，再处理最后的零头。</p>
+<p>最关键的一步：判断最后一个零头由谁做、做几天，这一步决定答案是整数还是多半天。</p>
+<p>录课落点：先讲「周期打包」，再练「周期不整除」的收尾，最后练三人轮流与不等天数轮流。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 三步走</p>
+<p>第 1 步：用 V003 的赋值法求各自的效率（只给时间时，总量取公倍数）。</p>
+<p>第 2 步：算「一个循环」的天数和一个循环完成的工作量。</p>
+<p>第 3 步：总量 ÷ 周期量 = 完整周期数 …… 余量；再用余量按顺序逐人分配，数出最后用了几天。</p>
+<p>2. 例子</p>
+<p>甲单独 10 天、乙单独 15 天，甲先做 1 天、乙做 1 天交替。</p>
+<p>设总量 30，甲效率 3、乙效率 2。一个周期 2 天完成 5。</p>
+<p>30 ÷ 5 = 6 个完整周期，正好做完，总天数 = 6 × 2 = 12 天。</p>
+<p>3. 周期不整除时怎么收尾</p>
+<p>以「甲 12 天、乙 18 天，甲先 1 天乙 1 天」为例：总量 36，甲 3、乙 2，周期 5。</p>
+<p>36 ÷ 5 = 7 余 1，7 个周期用 14 天完成 35，剩 1。第 15 天轮到甲，甲一天做 3，够做完 → 共 15 天。</p>
+<p>余量 ≤ 当班人的效率，就由他当天做完，天数 +1；若余量更大，才继续往下轮。</p>
+<p>4. 三个坑</p>
+<table><tr><th>坑</th><th>正解</th></tr><tr><td>把「周期数 × 每人天数」当成总天数</td><td>一个周期是「甲 1 天 + 乙 1 天」= 2 天</td></tr><tr><td>余量直接四舍五入</td><td>要看余量落在谁头上、他的效率够不够</td></tr><tr><td>交替顺序看反</td><td>「甲先」与「乙先」结果可能差 1 天</td></tr><tr><td>问「甲共做几天」</td><td>用完整周期数 × 每周期甲的天数，再加零头里甲做的天数</td></tr></table>
+<p>口诀：交替先打包，一个循环算一天数、算一产量；总量除周期得整数，余量逐人分；余量不够一天也按一天算。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★★</div>
+<p>一项工程，甲单独做需 10 天，乙单独做需 15 天。甲先做 1 天，然后乙做 1 天，如此交替，完成这项工程需要多少天？</p>
+<div class="opts"><p>A. 14.4天</p><p>B. 9.6天</p><p>C. 18天</p><p>D. 12天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★</div>
+<p>一项工程，甲单独做需 12 天，乙单独做需 18 天。甲先做 1 天，乙做 1 天，交替进行，完成需要多少天？</p>
+<div class="opts"><p>A. 18天</p><p>B. 15天</p><p>C. 12天</p><p>D. 22.5天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★</div>
+<p>一项工程，甲单独做需 6 天，乙单独做需 12 天。甲先做 1 天，乙做 1 天，交替进行，完成需要多少天？</p>
+<div class="opts"><p>A. 9.6天</p><p>B. 6.4天</p><p>C. 8天</p><p>D. 12天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★</div>
+<p>一项工程，甲单独做需 15 天，乙单独做需 10 天。乙先做 1 天，甲做 1 天，交替进行，完成需要多少天？</p>
+<div class="opts"><p>A. 12天</p><p>B. 14.4天</p><p>C. 9.6天</p><p>D. 18天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★</div>
+<p>一项工程，甲单独做需 30 天，乙单独做需 20 天。甲先做 1 天，乙做 1 天，交替进行，完成需要多少天？</p>
+<div class="opts"><p>A. 28.8天</p><p>B. 19.2天</p><p>C. 24天</p><p>D. 36天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★</div>
+<p>一项工程，甲单独做需 12 天，乙单独做需 24 天。甲先做 1 天，乙做 1 天，交替进行，完成需要多少天？</p>
+<div class="opts"><p>A. 19.2天</p><p>B. 12.8天</p><p>C. 24天</p><p>D. 16天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★</div>
+<p>一项工程，甲、乙、丙单独做分别需 10 天、15 天、30 天。三人按甲、乙、丙的顺序各做 1 天，循环进行，完成需要多少天？</p>
+<div class="opts"><p>A. 15天</p><p>B. 18天</p><p>C. 12天</p><p>D. 22.5天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★</div>
+<p>一项工程，甲单独做需 12 天，乙单独做需 24 天。按甲做 1 天、乙做 2 天的顺序循环，完成需要多少天？</p>
+<div class="opts"><p>A. 21.6天</p><p>B. 14.4天</p><p>C. 27天</p><p>D. 18天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★</div>
+<p>一项工程，甲单独做需 15 天，乙单独做需 30 天。甲先做 1 天，乙做 1 天，交替进行，完成需要多少天？</p>
+<div class="opts"><p>A. 24天</p><p>B. 20天</p><p>C. 16天</p><p>D. 30天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★</div>
+<p>一项工程，甲单独做需 10 天，乙单独做需 15 天。甲先做 1 天、乙做 1 天交替进行，完成时甲一共工作了多少天？</p>
+<div class="opts"><p>A. 6天</p><p>B. 7.2天</p><p>C. 4.8天</p><p>D. 9天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★</div>
+<p>一项工程，甲单独做需 8 天，乙单独做需 12 天。甲先做 1 天，乙做 1 天，交替进行，完成需要多少天？</p>
+<div class="opts"><p>A. 12天</p><p>B. 8天</p><p>C. 15天</p><p>D. 10天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★</div>
+<p>一项工程，甲单独做需 6 天，乙单独做需 9 天。甲先做 1 天，乙做 1 天，交替进行，完成需要多少天？</p>
+<div class="opts"><p>A. 8.4天</p><p>B. 5.6天</p><p>C. 7天</p><p>D. 10.5天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★</div>
+<p>一项工程，甲单独做需 18 天，乙单独做需 12 天。按甲做 2 天、乙做 1 天的顺序循环，完成需要多少天？</p>
+<div class="opts"><p>A. 16天</p><p>B. 19.2天</p><p>C. 12.8天</p><p>D. 24天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★</div>
+<p>一项工程，甲单独做需 20 天，乙单独做需 30 天。乙先做 1 天，甲做 1 天，交替进行，完成需要多少天？</p>
+<div class="opts"><p>A. 28.8天</p><p>B. 24天</p><p>C. 19.2天</p><p>D. 36天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★</div>
+<p>一项工程，甲单独做需 24 天，乙单独做需 36 天。甲先做 1 天，乙做 1 天，交替进行，完成需要多少天？</p>
+<div class="opts"><p>A. 34.8天</p><p>B. 29天</p><p>C. 23.2天</p><p>D. 43.5天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>一项工程，甲、乙、丙单独做分别需 15 天、10 天、30 天。三人按甲、乙、丙顺序各做 1 天，循环进行，完成需要多少天？</p>
+<div class="opts"><p>A. 18天</p><p>B. 12天</p><p>C. 15天</p><p>D. 22.5天</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.D　2.B　3.C　4.A　5.C　6.D　7.A　8.D　9.B　10.A　11.D　12.C　13.A　14.B　15.B　16.C</div>
+<div class="q">
+<div class="qh">第 1 题　★★　正确答案：D</div>
+<p>设总量 30，甲效率 3、乙效率 2。一个周期 2 天完成 5，30 ÷ 5 = 6 个周期，正好完成。总天数 = 6 × 2 = 12 天。</p>
+<p><b>技巧点：</b>周期量整除总量时，直接周期数 × 周期天数。</p>
+<p class="ans-line">答案：D（12天）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★　正确答案：B</div>
+<p>设总量 36，甲效率 3、乙效率 2。周期 2 天完成 5，36 ÷ 5 = 7 余 1。7 个周期用 14 天完成 35，剩 1；第 15 天甲做，效率 3 足够。共 15 天。</p>
+<p><b>技巧点：</b>余量 1 小于甲的效率 3，第 15 天当天完成。</p>
+<p class="ans-line">答案：B（15天）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★　正确答案：C</div>
+<p>设总量 12，甲效率 2、乙效率 1。周期 2 天完成 3，12 ÷ 3 = 4 个周期。总天数 = 4 × 2 = 8 天。</p>
+<p><b>技巧点：</b>整除时不要让最后一个周期多做一天。</p>
+<p class="ans-line">答案：C（8天）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★　正确答案：A</div>
+<p>设总量 30，甲效率 2、乙效率 3。周期 2 天完成 5，30 ÷ 5 = 6 个周期。总天数 = 12 天。</p>
+<p><b>技巧点：</b>「乙先」只是把两个人的顺序换一下，周期总量不变。</p>
+<p class="ans-line">答案：A（12天）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★　正确答案：C</div>
+<p>设总量 60，甲效率 2、乙效率 3。周期 2 天完成 5，60 ÷ 5 = 12 个周期。总天数 = 24 天。</p>
+<p><b>技巧点：</b>总量取 60，两人效率都是整数。</p>
+<p class="ans-line">答案：C（24天）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★　正确答案：D</div>
+<p>设总量 24，甲效率 2、乙效率 1。周期 2 天完成 3，24 ÷ 3 = 8 个周期。总天数 = 16 天。</p>
+<p><b>技巧点：</b>周期量 3 整除 24，答案就是 8×2。</p>
+<p class="ans-line">答案：D（16天）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★　正确答案：A</div>
+<p>设总量 30，效率分别为 3、2、1。一个周期 3 天完成 6，30 ÷ 6 = 5 个周期。总天数 = 5 × 3 = 15 天。</p>
+<p><b>技巧点：</b>三人轮流的周期是 3 天，别按 2 天算。</p>
+<p class="ans-line">答案：A（15天）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★　正确答案：D</div>
+<p>设总量 24，甲效率 2、乙效率 1。一个周期 3 天完成 2×1 + 1×2 = 4，24 ÷ 4 = 6 个周期。总天数 = 6 × 3 = 18 天。</p>
+<p><b>技巧点：</b>周期内天数不等时，周期量按各自天数分别乘。</p>
+<p class="ans-line">答案：D（18天）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★　正确答案：B</div>
+<p>设总量 30，甲效率 2、乙效率 1。周期 2 天完成 3，30 ÷ 3 = 10 个周期。总天数 = 20 天。</p>
+<p><b>技巧点：</b>乙效率只有甲的一半，但周期总量仍是 3。</p>
+<p class="ans-line">答案：B（20天）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★　正确答案：A</div>
+<p>设总量 30，甲 3、乙 2。周期 2 天完成 5，6 个周期完成 30，共 12 天。甲每个周期做 1 天，共做 6 天。</p>
+<p><b>技巧点：</b>问「某人共做几天」用周期数 × 每周期他的天数。</p>
+<p class="ans-line">答案：A（6天）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★★　正确答案：D</div>
+<p>设总量 24，甲 3、乙 2。周期 2 天完成 5，24 ÷ 5 = 4 余 4。4 个周期用 8 天完成 20，剩 4；第 9 天甲做 3，剩 1；第 10 天乙做 2 完成。共 10 天。</p>
+<p><b>技巧点：</b>余量 4 大于甲的效率 3，需要跨到第二天由乙收尾。</p>
+<p class="ans-line">答案：D（10天）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★　正确答案：C</div>
+<p>设总量 18，甲 3、乙 2。周期 2 天完成 5，18 ÷ 5 = 3 余 3。3 个周期用 6 天完成 15，剩 3；第 7 天甲做 3，正好完成。共 7 天。</p>
+<p><b>技巧点：</b>余量恰好等于甲的效率时，甲当天做完，不再多算一天。</p>
+<p class="ans-line">答案：C（7天）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★　正确答案：A</div>
+<p>设总量 36，甲 2、乙 3。一个周期 3 天完成 2×2 + 3×1 = 7，36 ÷ 7 = 5 余 1。5 个周期用 15 天完成 35，剩 1；第 16 天甲做 2，完成。共 16 天。</p>
+<p><b>技巧点：</b>余量小于当班人一天的效率，天数只加 1。</p>
+<p class="ans-line">答案：A（16天）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★　正确答案：B</div>
+<p>设总量 60，甲 3、乙 2。周期 2 天完成 5，60 ÷ 5 = 12 个周期。总天数 = 24 天。</p>
+<p><b>技巧点：</b>顺序换成乙先，周期量仍是 5。</p>
+<p class="ans-line">答案：B（24天）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★★　正确答案：B</div>
+<p>设总量 72，甲 3、乙 2。周期 2 天完成 5，72 ÷ 5 = 14 余 2。14 个周期用 28 天完成 70，剩 2；第 29 天甲做 3，完成。共 29 天。</p>
+<p><b>技巧点：</b>余量 2 小于 3，甲当天收尾。</p>
+<p class="ans-line">答案：B（29天）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：C</div>
+<p>设总量 30，效率 2、3、1。一个周期 3 天完成 6，30 ÷ 6 = 5 个周期。总天数 = 15 天。</p>
+<p><b>技巧点：</b>三人周期效率相加为 6，整除总量。</p>
+<p class="ans-line">答案：C（15天）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

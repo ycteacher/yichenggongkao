@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V063 · 年龄、植树、方阵、钟表、牛吃草等杂题 · 最值构造与周期 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#334155; --c2:#94A3B8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🏗️ 数量关系 · 最值构造与周期 · 精讲</div>
+  <h1>V063 · 年龄、植树、方阵、钟表、牛吃草等杂题</h1>
+  <div class="meta">所属主干：H 最值构造与周期　｜　小题型：M30 杂题　｜　配套题量：18 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>收尾一集打包「小而固定」的经典杂题：年龄、钟表、牛吃草、鸡兔同笼。 每类都有固定套路。</p>
+<p>识别信号：几年前/后…倍、钟面夹角/重合、牛吃草、头脚同笼。</p>
+<p>核心套路：</p>
+<p>年龄：年龄差不变；</p>
+<p>钟表：分针 6°/分、时针 0.5°/分，追及问题；</p>
+<p>牛吃草：原有草 + 日增草 = 日耗×天；</p>
+<p>鸡兔同笼：设兔 x，脚差法。</p>
+<p>录课落点：牛吃草的三步建模要完整推一遍；钟表按「追及」讲，与行程呼应。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 年龄问题</p>
+<table><tr><th>结论</th><th>说明</th></tr><tr><td>年龄差永不变</td><td>过 n 年两人同加 n</td></tr><tr><td>n 年前/后</td><td>双方同时平移</td></tr><tr><td>倍数关系</td><td>列方程：(父 ± n) = k(子 ± n)</td></tr></table>
+<p>2. 钟表问题（转成行程）</p>
+<table><tr><th>针</th><th>速度</th></tr><tr><td>分针</td><td>6°/分钟</td></tr><tr><td>时针</td><td>0.5°/分钟</td></tr><tr><td>相对速度</td><td>5.5°/分钟</td></tr></table>
+<p>重合：分针追时针，路程 = 初始夹角；</p>
+<p>整点夹角：30°×小时数。</p>
+<p>3. 牛吃草</p>
+<p>设原有草 a、日增 r、每牛日耗 1：</p>
+<p>a + r×天数 = 牛数×天数。</p>
+<p>两组条件解出 a、r，再求第三问。</p>
+<p>4. 鸡兔同笼</p>
+<p>设兔 x：2(头−x) + 4x = 脚数 ⇒ x = (脚 − 2×头) ÷ 2。</p>
+<p>口诀：年龄差不变列个方，钟表按追及算夹角；牛吃草先解增和原，鸡兔设兔脚减头倍。</p>
+<h2 class="sec">三、配套题目（共 18 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★</div>
+<p>哥哥比弟弟大 5 岁，10 年后哥哥比弟弟大（　）岁。</p>
+<div class="opts"><p>A. 10岁</p><p>B. 0岁</p><p>C. 25岁</p><p>D. 5岁</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★</div>
+<p>父亲今年 40 岁、儿子 10 岁，（　）年后父亲年龄是儿子的 3 倍。</p>
+<div class="opts"><p>A. 10年</p><p>B. 15年</p><p>C. 20年</p><p>D. 5年</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★</div>
+<p>甲、乙年龄之和为 50，甲的年龄是乙的 4 倍，甲今年（　）岁。</p>
+<div class="opts"><p>A. 10岁</p><p>B. 40岁</p><p>C. 45岁</p><p>D. 5岁</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★</div>
+<p>3 点整，时针与分针的夹角是（　）度。</p>
+<div class="opts"><p>A. 90度</p><p>B. 60度</p><p>C. 120度</p><p>D. 0度</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★</div>
+<p>4 点整后，分针与时针第一次重合是在（　）。</p>
+<div class="opts"><p>A. 20分钟</p><p>B. 22分钟</p><p>C. 240/11分钟</p><p>D. 24分钟</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★</div>
+<p>时针一昼夜（24 小时）共转（　）度。</p>
+<div class="opts"><p>A. 720度</p><p>B. 360度</p><p>C. 30度</p><p>D. 1440度</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★</div>
+<p>一片草地每天均匀生长，10 头牛 20 天吃完，15 头牛 10 天吃完。若养 25 头牛，（　）天吃完。</p>
+<div class="opts"><p>A. 10天</p><p>B. 5天</p><p>C. 4天</p><p>D. 6天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★</div>
+<p>上题中，这片草地原有草量相当于（　）头牛一天的食量（按牛·天计）。</p>
+<div class="opts"><p>A. 100</p><p>B. 200</p><p>C. 50</p><p>D. 150</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★</div>
+<p>父母年龄之和为 60，3 年前两人年龄之和是（　）岁。</p>
+<div class="opts"><p>A. 60岁</p><p>B. 63岁</p><p>C. 57岁</p><p>D. 54岁</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★</div>
+<p>鸡兔同笼，共有头 30 个、脚 80 只，兔有（　）只。</p>
+<div class="opts"><p>A. 20只</p><p>B. 15只</p><p>C. 10只</p><p>D. 12只</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★</div>
+<p>5 点整，时针与分针的夹角是（　）度。</p>
+<div class="opts"><p>A. 90度</p><p>B. 150度</p><p>C. 120度</p><p>D. 180度</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★</div>
+<p>时针 3 小时转（　）度。</p>
+<div class="opts"><p>A. 30度</p><p>B. 180度</p><p>C. 90度</p><p>D. 360度</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★</div>
+<p>草地每天长 5 份草，原有 100 份，30 头牛（每牛每天吃 1 份）可吃（　）天。</p>
+<div class="opts"><p>A. 5天</p><p>B. 3天</p><p>C. 6天</p><p>D. 4天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★</div>
+<p>3 年前甲的年龄是乙的 2 倍，甲今年 27 岁，乙今年（　）岁。</p>
+<div class="opts"><p>A. 15岁</p><p>B. 12岁</p><p>C. 18岁</p><p>D. 21岁</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★</div>
+<p>12 点到 1 点之间，时针与分针重合（　）次。</p>
+<div class="opts"><p>A. 1次</p><p>B. 2次</p><p>C. 0次</p><p>D. 11次</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★</div>
+<p>鸡兔同笼，共有头 20 个、脚 50 只，兔有（　）只。</p>
+<div class="opts"><p>A. 15只</p><p>B. 5只</p><p>C. 10只</p><p>D. 8只</p></div>
+</div>
+<div class="q">
+<div class="qh">第 17 题　★★★</div>
+<p>一片草地，20 头牛 8 天吃完，16 头牛 12 天吃完。若养 12 头牛，（　）天吃完。</p>
+<div class="opts"><p>A. 20天</p><p>B. 24天</p><p>C. 30天</p><p>D. 12天</p></div>
+</div>
+<div class="q">
+<div class="qh">第 18 题　★</div>
+<p>父子年龄之和为 60，5 年后两人年龄之和是（　）岁。</p>
+<div class="opts"><p>A. 60岁</p><p>B. 65岁</p><p>C. 70岁</p><p>D. 55岁</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.D　2.D　3.B　4.A　5.C　6.A　7.B　8.A　9.D　10.C　11.B　12.C　13.D　14.A　15.A　16.B　17.B　18.C</div>
+<div class="q">
+<div class="qh">第 1 题　★　正确答案：D</div>
+<p>年龄差永远不变。</p>
+<p><b>技巧点：</b>年龄差不随时间变。</p>
+<p class="ans-line">答案：D（5岁）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★　正确答案：D</div>
+<p>40 + x = 3(10 + x)，40 + x = 30 + 3x，x = 5。</p>
+<p><b>技巧点：</b>双方同加 x 再列倍数方程。</p>
+<p class="ans-line">答案：D（5年）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★　正确答案：B</div>
+<p>乙 = 50÷5 = 10，甲 = 40。</p>
+<p><b>技巧点：</b>和倍问题：和 ÷(倍+1)。</p>
+<p class="ans-line">答案：B（40岁）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★　正确答案：A</div>
+<p>3×30° = 90°。</p>
+<p><b>技巧点：</b>整点夹角 = 30°×小时数。</p>
+<p class="ans-line">答案：A（90度）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★　正确答案：C</div>
+<p>初始夹角 120°，速度差 5.5°/分，t = 120÷5.5 = 240/11 分钟。</p>
+<p><b>技巧点：</b>重合 = 追及问题。</p>
+<p class="ans-line">答案：C（240/11分钟）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★　正确答案：A</div>
+<p>每小时 30°，24×30° = 720°。</p>
+<p><b>技巧点：</b>时针一天转两圈。</p>
+<p class="ans-line">答案：A（720度）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★★　正确答案：B</div>
+<p>设原有草 a、日增 r：a+20r = 200，a+10r = 150，得 r = 5、a = 100；25 头：100+5x = 25x，x = 5。</p>
+<p><b>技巧点：</b>牛吃草三步：列两式解 a、r 再求新天数。</p>
+<p class="ans-line">答案：B（5天）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★　正确答案：A</div>
+<p>由 a = 100（牛·天）。</p>
+<p><b>技巧点：</b>a 就是原有草量。</p>
+<p class="ans-line">答案：A（100）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★　正确答案：D</div>
+<p>两人各减 3 岁：60 − 6 = 54。</p>
+<p><b>技巧点：</b>两人都要减。</p>
+<p class="ans-line">答案：D（54岁）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★　正确答案：C</div>
+<p>兔 = (80 − 2×30)÷2 = 10。</p>
+<p><b>技巧点：</b>脚减头的 2 倍再除 2。</p>
+<p class="ans-line">答案：C（10只）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★　正确答案：B</div>
+<p>5×30° = 150°。</p>
+<p><b>技巧点：</b>整点夹角公式。</p>
+<p class="ans-line">答案：B（150度）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★　正确答案：C</div>
+<p>30°×3 = 90°。</p>
+<p><b>技巧点：</b>每小时 30°。</p>
+<p class="ans-line">答案：C（90度）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★　正确答案：D</div>
+<p>100 + 5x = 30x，25x = 100，x = 4。</p>
+<p><b>技巧点：</b>日增会抵消一部分消耗。</p>
+<p class="ans-line">答案：D（4天）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★　正确答案：A</div>
+<p>3 年前甲 24 岁，由 2 倍关系知乙当年 12 岁；乙今年 12+3 = 15 岁（年龄差 12 岁）。</p>
+<p><b>技巧点：</b>先由倍数回推 3 年前，再顺推回今年。</p>
+<p class="ans-line">答案：A（15岁）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★　正确答案：A</div>
+<p>12 点整重合后，下一次重合约在 1 点 5 分，落在 1 点之后，故 12～1 点间仅 1 次（12 点整那次）。</p>
+<p><b>技巧点：</b>每小时重合 1 次。</p>
+<p class="ans-line">答案：A（1次）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★　正确答案：B</div>
+<p>兔 = (50 − 40)÷2 = 5。</p>
+<p><b>技巧点：</b>套公式。</p>
+<p class="ans-line">答案：B（5只）</p>
+</div>
+<div class="q">
+<div class="qh">第 17 题　★★★　正确答案：B</div>
+<p>a+8r = 160，a+12r = 192，得 r = 8、a = 96；12 头：96+8x = 12x，x = 24。</p>
+<p><b>技巧点：</b>两组条件解出 a、r。</p>
+<p class="ans-line">答案：B（24天）</p>
+</div>
+<div class="q">
+<div class="qh">第 18 题　★　正确答案：C</div>
+<p>60 + 10 = 70。</p><p>173123字</p><p>100%</p><p>重置</p>
+<p><b>技巧点：</b>两人都加 5。</p>
+<p class="ans-line">答案：C（70岁）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V015 · 多次相遇与两端往返（(2n−1)S 规律） · 行程问题 · 亿成公考图文课</title>
+<style>
+  :root { --c1:#1D4ED8; --c2:#60A5FA; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#F7F5F0; color:#2B2B2B; line-height:1.85; }
+  .hero { background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff; padding:22px 18px 18px; }
+  .hero .kick { font-size:12px; opacity:.92; letter-spacing:1px; }
+  .hero h1 { font-size:20px; margin-top:6px; line-height:1.45; }
+  .hero .meta { font-size:12px; opacity:.94; margin-top:8px; line-height:1.7; }
+  main { max-width:720px; margin:0 auto; padding:14px 16px 30px; }
+  h2.sec { font-size:17px; color:var(--c1); margin:26px 0 10px; padding-left:10px; border-left:4px solid var(--c2); line-height:1.5; }
+  p { margin:8px 0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:14px; }
+  th,td { border:1px solid #E8E2D6; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#F0F4F8; color:var(--c1); white-space:nowrap; }
+  .q { background:#fff; border:1px solid #EFE9DE; border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .q .qh { font-weight:700; color:var(--c1); font-size:15px; margin-bottom:4px; }
+  .opts { margin:6px 0 2px; }
+  .opts p { margin:3px 0; font-size:14.5px; padding-left:8px; }
+  .ans-line { color:#15803D; font-weight:700; }
+  .quick { background:#FFF7E6; border:1px solid #F3E3BC; border-radius:10px; padding:10px 12px; font-size:14px; margin:12px 0; }
+  ol.steps { margin:8px 0 8px 24px; font-size:15px; }
+  ol.steps li { margin:6px 0; }
+  .foot { text-align:center; color:#B9B2A4; font-size:12px; padding:16px 0 30px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kick">🚗 数量关系 · 行程问题 · 精讲</div>
+  <h1>V015 · 多次相遇与两端往返（(2n−1)S 规律）</h1>
+  <div class="meta">所属主干：B 行程问题　｜　小题型：M06 相遇与追及　｜　配套题量：16 题　｜　建议时长：约 1～1.5 小时（含做题与逐题解析）</div>
+</div>
+<main>
+<h2 class="sec">一、视频方向与定位</h2>
+<p>多次相遇是行程里的「周期题」。 两人从两端同时出发、到达端点立即返回，第 n 次相遇时，两人合走的总路程是 (2n−1)S。</p>
+<p>识别信号：「到达对方出发点后立即返回」「第二次相遇」「第 n 次相遇」。</p>
+<p>核心规律：第 1 次相遇合走 1 个 S；此后每相遇一次，合走 2 个 S。所以第 n 次相遇合走 (2n−1)S。</p>
+<p>时间：tₙ = (2n−1)S ÷ (v₁+v₂)。</p>
+<p>单程多次：同一端出发、到另一端返回的环形/往返模型，用「合走路程 = 2nS」。</p>
+<p>录课落点：先画「1S → 3S → 5S」的图，把规律讲成「第一次 1 个全程，之后每次多 2 个全程」，再练求时间、求位置。</p>
+<h2 class="sec">二、讲义</h2>
+<p>1. 两端出发、到达即返回</p>
+<p>第 1 次相遇：两人合走 1 个全程 S。</p>
+<p>第 2 次相遇：合走 3 个全程。</p>
+<p>第 3 次相遇：合走 5 个全程。</p>
+<p>通式：第 n 次相遇合走 (2n − 1)S。</p>
+<p>所以：</p>
+<p>tₙ = (2n − 1)S ÷ (v₁ + v₂)</p>
+<p>2. 为什么是 2n−1</p>
+<p>第一次相遇后，两人继续走到端点再折返，下一次相遇必须「再合走 2 个全程」。于是总路程构成等差数列 1S、3S、5S……公差 2S。</p>
+<p>3. 求相遇位置</p>
+<p>先求第 n 次相遇时某人走的总路程 L = v × tₙ，再用 L 对 2S 取余：</p>
+<p>余数 r ≤ S：位置在「从该人出发端算起 r」处；</p>
+<p>余数 r &gt; S：位置在「从另一端算起 2S − r」处。</p>
+<p>4. 同一端出发的往返</p>
+<p>两人从同一端同时出发，到另一端返回，第 n 次相遇合走 2nS（第一次相遇就是快的到达端点返回后）。</p>
+<p>5. 三个坑</p>
+<table><tr><th>坑</th><th>正解</th></tr><tr><td>第 n 次相遇用 nS</td><td>应为 (2n−1)S</td></tr><tr><td>忘记「到达端点立即返回」</td><td>没有返回就不是多次相遇模型</td></tr><tr><td>求位置时忘记对 2S 取余</td><td>位置要按往返折算</td></tr></table>
+<p>口诀：两端出发第一次一个全程，之后每次加两个；第 n 次合走 2n−1 个全程。</p>
+<h2 class="sec">三、配套题目（共 16 题，不含答案）</h2>
+<p>建议先限时做完，再对照第四部分解析。难度标注：★ 基础 / ★★ 中等 / ★★★ 偏难。</p>
+<div class="q">
+<div class="qh">第 1 题　★★</div>
+<p>甲、乙两人分别从相距 100 米的两端同时相向出发，到达对方出发点后立即返回。甲速 60 米/分，乙速 40 米/分，两人第二次相遇需要多少分钟？</p>
+<div class="opts"><p>A. 3分钟</p><p>B. 3.6分钟</p><p>C. 2.4分钟</p><p>D. 4.5分钟</p></div>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★</div>
+<p>甲、乙两人分别从相距 100 米的两端同时相向出发，到达端点后立即返回。甲速 60 米/分，乙速 40 米/分，两人第三次相遇需要多少分钟？</p>
+<div class="opts"><p>A. 6分钟</p><p>B. 5分钟</p><p>C. 4分钟</p><p>D. 7.5分钟</p></div>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★</div>
+<p>甲、乙两人从相距 160 米的两端同时相向出发，到达端点后立即返回。甲速 50 米/分，乙速 30 米/分，两人第二次相遇需要多少分钟？</p>
+<div class="opts"><p>A. 7.2分钟</p><p>B. 4.8分钟</p><p>C. 9分钟</p><p>D. 6分钟</p></div>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★★</div>
+<p>甲、乙两人从相距 200 米的两端同时出发，到达端点后立即返回。两人速度之和为 100 米/分，第四次相遇需要多少分钟？</p>
+<div class="opts"><p>A. 16.8分钟</p><p>B. 11.2分钟</p><p>C. 14分钟</p><p>D. 21分钟</p></div>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★</div>
+<p>甲、乙两人从相距 120 米的两端同时相向出发，到达端点后立即返回。甲速 70 米/分，乙速 50 米/分，第二次相遇时甲走了多少米？</p>
+<div class="opts"><p>A. 252米</p><p>B. 210米</p><p>C. 168米</p><p>D. 315米</p></div>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★★</div>
+<p>甲、乙两人从相距 100 米的两端同时出发，到达端点后立即返回。甲速 60 米/分，乙速 40 米/分，5 分钟内两人相遇几次？</p>
+<div class="opts"><p>A. 3.6次</p><p>B. 3次</p><p>C. 2.4次</p><p>D. 4.5次</p></div>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★</div>
+<p>甲、乙两人从相距 90 米的两端同时相向出发，到达端点后立即返回。甲速 50 米/分，乙速 40 米/分，第二次相遇需要多少分钟？</p>
+<div class="opts"><p>A. 3.6分钟</p><p>B. 2.4分钟</p><p>C. 4.5分钟</p><p>D. 3分钟</p></div>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★</div>
+<p>甲、乙两人从相距 150 米的两端同时出发，到达端点后立即返回。两人速度之和为 75 米/分，第三次相遇需要多少分钟？</p>
+<div class="opts"><p>A. 12分钟</p><p>B. 10分钟</p><p>C. 8分钟</p><p>D. 15分钟</p></div>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★</div>
+<p>甲、乙两人从相距 100 米的两端同时出发，到达端点后立即返回。甲速 60 米/分，乙速 40 米/分，第二次相遇点距甲出发端多少米？</p>
+<div class="opts"><p>A. 20米</p><p>B. 24米</p><p>C. 16米</p><p>D. 30米</p></div>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★</div>
+<p>甲、乙两人从同一端同时出发，到另一端后立即返回。甲速 80 米/分，乙速 60 米/分，跑道长 140 米，两人第一次相遇需要多少分钟？</p>
+<div class="opts"><p>A. 16.8分钟</p><p>B. 11.2分钟</p><p>C. 21分钟</p><p>D. 14分钟</p></div>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★</div>
+<p>甲、乙两人从相距 200 米的两端同时出发，到达端点后立即返回。甲速 60 米/分，乙速 40 米/分，第二次相遇需要多少分钟？</p>
+<div class="opts"><p>A. 7.2分钟</p><p>B. 4.8分钟</p><p>C. 6分钟</p><p>D. 9分钟</p></div>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★</div>
+<p>甲、乙两人从相距 80 米的两端同时出发，到达端点后立即返回。两人速度之和为 80 米/分，第二次相遇需要多少分钟？</p>
+<div class="opts"><p>A. 3.6分钟</p><p>B. 2.4分钟</p><p>C. 3分钟</p><p>D. 4.5分钟</p></div>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★</div>
+<p>甲、乙两人从相距 100 米的两端同时出发，到达端点后立即返回。甲速 60 米/分，乙速 40 米/分，第三次相遇时甲共走了多少米？</p>
+<div class="opts"><p>A. 360米</p><p>B. 240米</p><p>C. 450米</p><p>D. 300米</p></div>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★</div>
+<p>甲、乙两人从相距 120 米的两端同时出发，到达端点后立即返回。两人速度之和为 60 米/分，第五次相遇需要多少分钟？</p>
+<div class="opts"><p>A. 18分钟</p><p>B. 21.6分钟</p><p>C. 14.4分钟</p><p>D. 27分钟</p></div>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★</div>
+<p>甲、乙两人从相距 100 米的两端同时出发，到达端点后立即返回。甲速 60 米/分，乙速 40 米/分，第 4 次相遇需要多少分钟？</p>
+<div class="opts"><p>A. 7分钟</p><p>B. 8.4分钟</p><p>C. 5.6分钟</p><p>D. 10.5分钟</p></div>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★</div>
+<p>甲、乙两人从相距 300 米的两端同时出发，到达端点后立即返回。甲速 70 米/分，乙速 50 米/分，第二次相遇时乙走了多少米？</p>
+<div class="opts"><p>A. 450米</p><p>B. 300米</p><p>C. 375米</p><p>D. 562.5米</p></div>
+</div>
+<h2 class="sec">四、详细文字版解析</h2>
+<div class="quick">答案速查表：1.A　2.B　3.D　4.C　5.B　6.B　7.D　8.B　9.A　10.D　11.C　12.C　13.D　14.A　15.A　16.C</div>
+<div class="q">
+<div class="qh">第 1 题　★★　正确答案：A</div>
+<p>第二次相遇合走 3S = 300 米，速度和 100 米/分，t = 300 ÷ 100 = 3 分钟。</p>
+<p><b>技巧点：</b>第 2 次相遇合走 3 个全程。</p>
+<p class="ans-line">答案：A（3分钟）</p>
+</div>
+<div class="q">
+<div class="qh">第 2 题　★★　正确答案：B</div>
+<p>第三次相遇合走 5S = 500 米，t = 500 ÷ 100 = 5 分钟。</p>
+<p><b>技巧点：</b>第 3 次相遇合走 5 个全程。</p>
+<p class="ans-line">答案：B（5分钟）</p>
+</div>
+<div class="q">
+<div class="qh">第 3 题　★★　正确答案：D</div>
+<p>合走 3 × 160 = 480 米，速度和 80 米/分，t = 6 分钟。</p>
+<p><b>技巧点：</b>(2n−1)S 中的 S 是全程，不是半程。</p>
+<p class="ans-line">答案：D（6分钟）</p>
+</div>
+<div class="q">
+<div class="qh">第 4 题　★★★　正确答案：C</div>
+<p>第 4 次合走 (2×4−1)×200 = 1400 米，t = 14 分钟。</p>
+<p><b>技巧点：</b>2n−1：第 4 次是 7 个全程。</p>
+<p class="ans-line">答案：C（14分钟）</p>
+</div>
+<div class="q">
+<div class="qh">第 5 题　★★★　正确答案：B</div>
+<p>第二次相遇时间 = 3×120 ÷ 120 = 3 分钟；甲走 70 × 3 = 210 米。</p>
+<p><b>技巧点：</b>先求相遇时间，再乘某人速度。</p>
+<p class="ans-line">答案：B（210米）</p>
+</div>
+<div class="q">
+<div class="qh">第 6 题　★★★　正确答案：B</div>
+<p>第 1 次 1 分钟，第 2 次 3 分钟，第 3 次 5 分钟，之后第 4 次 7 分钟。5 分钟内共 3 次。</p>
+<p><b>技巧点：</b>相遇时刻为 1、3、5、7……分钟。</p>
+<p class="ans-line">答案：B（3次）</p>
+</div>
+<div class="q">
+<div class="qh">第 7 题　★★　正确答案：D</div>
+<p>合走 270 米，速度和 90 米/分，t = 3 分钟。</p>
+<p><b>技巧点：</b>第二次相遇时间 = 3S ÷ 速度和。</p>
+<p class="ans-line">答案：D（3分钟）</p>
+</div>
+<div class="q">
+<div class="qh">第 8 题　★★★　正确答案：B</div>
+<p>第 3 次相遇合走 5S = 750 米，速度和 75 米/分，t = 750 ÷ 75 = 10 分钟。</p>
+<p><b>技巧点：</b>先确认数据能整除，再进行计算。</p>
+<p class="ans-line">答案：B（10分钟）</p>
+</div>
+<div class="q">
+<div class="qh">第 9 题　★★★　正确答案：A</div>
+<p>第二次相遇用 3 分钟，甲走 180 米。180 = 100 + 80，说明甲到达乙端后返回 80 米，故距甲端 100 − 80 = 20 米。</p>
+<p><b>技巧点：</b>用「甲走的总路程 − 全程」得到返回距离。</p>
+<p class="ans-line">答案：A（20米）</p>
+</div>
+<div class="q">
+<div class="qh">第 10 题　★★★　正确答案：D</div>
+<p>同端出发第一次相遇合走 2S = 280 米，速度差 20 米/分，t = 280 ÷ 20 = 14 分钟。</p>
+<p><b>技巧点：</b>同端出发的第一次相遇用「合走 2S、速度差」。</p>
+<p class="ans-line">答案：D（14分钟）</p>
+</div>
+<div class="q">
+<div class="qh">第 11 题　★★　正确答案：C</div>
+<p>合走 600 米，速度和 100 米/分，t = 6 分钟。</p>
+<p><b>技巧点：</b>第二次相遇 = 3 个全程。</p>
+<p class="ans-line">答案：C（6分钟）</p>
+</div>
+<div class="q">
+<div class="qh">第 12 题　★★　正确答案：C</div>
+<p>合走 240 米，t = 3 分钟。</p>
+<p><b>技巧点：</b>3S ÷ 速度和。</p>
+<p class="ans-line">答案：C（3分钟）</p>
+</div>
+<div class="q">
+<div class="qh">第 13 题　★★★　正确答案：D</div>
+<p>第三次相遇时间 5 分钟，甲走 60 × 5 = 300 米。</p>
+<p><b>技巧点：</b>第 n 次相遇时间 × 某人速度 = 他走的总路程。</p>
+<p class="ans-line">答案：D（300米）</p>
+</div>
+<div class="q">
+<div class="qh">第 14 题　★★★　正确答案：A</div>
+<p>第 5 次合走 9S = 1080 米，t = 18 分钟。</p>
+<p><b>技巧点：</b>2×5−1 = 9 个全程。</p>
+<p class="ans-line">答案：A（18分钟）</p>
+</div>
+<div class="q">
+<div class="qh">第 15 题　★★　正确答案：A</div>
+<p>合走 700 米，t = 7 分钟。</p>
+<p><b>技巧点：</b>第 4 次是 7 个全程。</p>
+<p class="ans-line">答案：A（7分钟）</p>
+</div>
+<div class="q">
+<div class="qh">第 16 题　★★★　正确答案：C</div>
+<p>第二次相遇时间 = 900 ÷ 120 = 7.5 分钟；乙走 50 × 7.5 = 375 米。</p>
+<p><b>技巧点：</b>先求时间再乘速度，注意小数。</p>
+<p class="ans-line">答案：C（375米）</p>
+</div>
+<div class="foot">亿成公考 · 配套图文课 · 本课程只讲考点规律与方法，不押题、不保过</div>
+</main>
+</body>
+</html>
