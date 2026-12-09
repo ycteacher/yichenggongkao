@@ -1,12 +1,14 @@
-/* yc-mockpop.js v1: 模考大赛活动弹窗（2026-12-13 周日 19:00 开考）
-   每台设备只弹一次；展示/点击走 YCTrack 埋点（mock_popup_show / mock_popup_click），
+/* yc-mockpop.js v2: 模考大赛活动弹窗（2026-12-13 周日 19:00 开考）
+   平时每台设备只弹一次；开考日 18:30–21:00 狂弹模式：每次打开页面都弹。
+   展示/点击走 YCTrack 埋点（mock_popup_show / mock_popup_click，按匿名锚点去重统计人数），
    点击写入 localStorage yc-mock-src=popup，mokao.html 报名记录带 src 字段归因，
-   转化率 = 弹窗报名人数 / 弹窗展示人数，按匿名锚点去重统计。 */
+   转化率 = 弹窗报名人数 / 弹窗展示人数。 */
 (function(){
   if (window.__ycMockPop) return; window.__ycMockPop = 1;
   var SEEN = 'yc-mockpop-seen-v1', SRC = 'yc-mock-src';
   var START = new Date('2026-12-13T19:00:00+08:00').getTime();
   var END   = new Date('2026-12-13T21:00:00+08:00').getTime();
+  var AGGR_START = new Date('2026-12-13T18:30:00+08:00').getTime();
   function ls(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function lss(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   function pad(n){ return (n<10?'0':'')+n; }
@@ -66,10 +68,14 @@
     });
   }
 
+  function aggressive(){ var n = Date.now(); return n >= AGGR_START && n <= END; }
+
   function show(){
     try{
-      if(ls(SEEN)) return;
-      lss(SEEN, '1');
+      if (!aggressive()) {
+        if (ls(SEEN)) return;
+        lss(SEEN, '1');
+      }
       track('mock_popup_show');
       build();
     }catch(e){}
