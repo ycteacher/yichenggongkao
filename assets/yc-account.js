@@ -1,4 +1,4 @@
-/* yc-account.js v17: 退出登录补清 Cookie 兜底副本（ycgk.acc.v1）与 yicheng-gk-user-v1 显示兜底——修复「退出后一刷新老账号原样回来、安卓换号切不过去」（v16 兜底恢复逻辑与退出清理未同步导致）；v16: Cookie 兜底——部分学生浏览器「每次关闭清空 localStorage」，账号与同步码丢失导致反复登录、积分清零、弹窗重弹。现写账号时同步写一份 Cookie 副本（180 天，不含明文手机号），localStorage 缺失时从 Cookie 恢复账号并接回同步码，走既有云端绑定自愈合并，学生无感
+/* yc-account.js v18: cloudPut online 线 GET 拼 URL 改表单 POST（无尾斜杠 /update）——共享池超 3.2 万字符后 GET 被服务器掐断，12-05 起注册台账与注册建档写入全失败、名册冻结（v17: 退出登录补清 Cookie 兜底副本（ycgk.acc.v1）与 yicheng-gk-user-v1 显示兜底——修复「退出后一刷新老账号原样回来、安卓换号切不过去」（v16 兜底恢复逻辑与退出清理未同步导致）；v16: Cookie 兜底——部分学生浏览器「每次关闭清空 localStorage」，账号与同步码丢失导致反复登录、积分清零、弹窗重弹。现写账号时同步写一份 Cookie 副本（180 天，不含明文手机号），localStorage 缺失时从 Cookie 恢复账号并接回同步码，走既有云端绑定自愈合并，学生无感
    v15: 注册修复+面板改进——①cloudGet 区分「键不存在」与「网络故障」（v14 误判空响应为故障，12-01 18:02 起新用户全部注册失败，本版修复）；②账号面板补「退出登录」入口（与同步面板同款逻辑，两处都有退出）；③登录/注册页签对调，登录在前、注册在后；④首访强制公告弹窗下架（用户明确要求）
    v14: 同步检修——①注册/登录查云端绑定时网络失败改为重试+明确报错（fail-closed，杜绝网络抖动窗口生成新学习码造成一号两码数据分家）；②启动自愈：本机同步码与云端绑定不一致时（历史裂号设备）自动改绑到绑定码并触发拉取合并，老数据接回
    v12: 注册/登录面板拆双页签——「注册（新用户）」与「登录（老账号）」独立入口，登录只填手机号即接回账号；登录模式填到未注册手机号时自动切回注册视图并预填手机号
@@ -160,7 +160,11 @@
   function cloudPut(key,val,cb){
     var done=0,ok=false;
     function fin(){done++;if(done===2)cb(ok?null:new Error('写入失败'))}
-    fetch('https://textdb.online/update/?key='+encodeURIComponent(key)+'&value='+encodeURIComponent(val)).then(function(){ok=true;fin()},function(){fin()});
+    /* v18 关键修复：online 线由 GET 拼 URL 改表单 POST——共享池超 3.2 万字符后 GET 请求被服务器掐断，
+       12-05 02:33 起注册台账、12-05 19:36 起注册建档全部写入失败（活跃计数恰好压线仍成功，故「名册冻结、活跃在动」）。
+       端点必须无尾斜杠：/update/ 会 301 转 GET 丢数据（已实测），/update 表单 POST 3.3 万字符实测写入成功。
+       同时补上 r.ok 检查：原 GET 线任何响应（含 4xx）都算成功，掩盖真实失败。 */
+    fetch('https://textdb.online/update',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'key='+encodeURIComponent(key)+'&value='+encodeURIComponent(val)}).then(function(r){if(r&&r.ok)ok=true;fin()},function(){fin()});
     fetch('https://textdb.dev/api/data/'+key,{method:'POST',headers:{'Content-Type':'text/plain'},body:val}).then(function(r){if(r.ok)ok=true;fin()},function(){fin()});
   }
   /* 注册台账：读-合并-写（哈希锚点+时间+省份+来源+留底；pt=手机号明文、ip=出口IP，站长看板直读）
