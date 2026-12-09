@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>亿成公考·首届模考大赛活动方案</title>
+<style>
+  :root {
+    --bg: #faf0e2;
+    --ink: #3a2420;
+    --sub: #7a6455;
+    --accent: #cf3a2b;
+    --accent-soft: #fbe0d4;
+    --gold: #b8862e;
+    --line: #ecdcc4;
+    --gap-l: 44px;
+    --gap-m: 18px;
+    --gap-s: 10px;
+    --margin: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero { position: relative; }
+  .hero img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: min(46svh, 400px);
+    margin-inline: auto;
+  }
+  .hero-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(31,36,48,.82);
+    color: #fff;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 1px;
+  }
+  h1, h2, h3 { font-family: "Songti SC", "STSong", Georgia, serif; font-weight: 700; }
+  .title-block { padding: 18px var(--margin) 0; }
+  .title-block .kicker { font-size: 14px; color: var(--accent); letter-spacing: 3px; }
+  .title-block h1 { font-size: 34px; line-height: 1.3; margin-top: 6px; }
+  .title-block h1 em { font-style: normal; color: var(--accent); }
+  .title-block .sub { margin-top: 10px; color: var(--sub); font-size: 15px; }
+  section { padding: 0 var(--margin); margin-top: var(--gap-l); }
+  h2 { font-size: 22px; margin-bottom: var(--gap-m); }
+  h2::after { content: ""; display: block; width: 34px; height: 3px; background: var(--accent); margin-top: 8px; border-radius: 2px; }
+  p + p { margin-top: var(--gap-s); }
+  .meta-list { list-style: none; }
+  .meta-list li { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .meta-list li:last-child { border-bottom: none; }
+  .meta-list .k { flex: 0 0 5.5em; color: var(--sub); }
+  .meta-list .v { flex: 1; min-width: 0; }
+  .prize { margin-top: var(--gap-m); }
+  .prize .rank { font-size: 14px; letter-spacing: 2px; color: var(--accent); }
+  .prize h3 { font-size: 20px; margin-top: 2px; }
+  .prize .figure { margin-top: var(--gap-s); }
+  .prize img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .prize .spec { margin-top: var(--gap-s); font-size: 15px; color: var(--sub); }
+  .prize .spec strong { color: var(--ink); font-size: 17px; }
+  .prize .count { margin-top: 4px; font-size: 15px; }
+  .prize .count b { color: var(--accent); font-size: 18px; }
+  .prize + .prize { margin-top: 30px; }
+  .special { border-left: 3px solid var(--gold); padding-left: 14px; margin-top: var(--gap-m); }
+  .special h3 { font-size: 18px; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+  .special p { font-size: 15px; color: var(--sub); margin-top: 4px; }
+  .special + .special { margin-top: 22px; }
+  .rules { list-style: none; counter-reset: r; }
+  .rules li { counter-increment: r; position: relative; padding: 10px 0 10px 40px; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .rules li:last-child { border-bottom: none; }
+  .rules li::before {
+    content: counter(r, cjk-ideographic);
+    position: absolute; left: 0; top: 12px;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .rules li strong { color: var(--ink); }
+  .flow { list-style: none; }
+  .flow li { display: flex; gap: 14px; padding: 8px 0; font-size: 15px; }
+  .flow .step { flex: 0 0 auto; color: var(--accent); font-weight: 700; }
+  .budget { background: #fff; border-radius: 12px; padding: 16px 18px; margin-top: var(--gap-m); }
+  .budget table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .budget th, .budget td { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--line); }
+  .budget th:last-child, .budget td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .budget tr.total td { border-bottom: none; font-weight: 700; font-size: 15px; }
+  .note { font-size: 13px; color: var(--sub); margin-top: 10px; }
+  .draft-tag {
+    display: inline-block; margin-top: 14px;
+    font-size: 13px; color: var(--accent);
+    border: 1px solid var(--accent); border-radius: 999px;
+    padding: 2px 12px;
+  }
+  footer { margin-top: var(--gap-l); padding: 0 var(--margin) 40px; color: var(--sub); font-size: 13px; }
+  .sponsor { margin-top: var(--gap-l); padding: 26px var(--margin); text-align: center; border-top: 1px solid var(--line); }
+  .sponsor-line { font-size: 13px; letter-spacing: 4px; color: var(--sub); }
+  .sponsor-logo { margin: 10px auto 0; width: 150px; background: #fff; border-radius: 12px; padding: 10px 14px; }
+  .sponsor-logo img { display: block; width: 100%; height: auto; }
+  .sponsor-note { font-size: 13px; color: var(--sub); margin-top: 8px; }
+  @media (min-width: 640px) {
+    .prizes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+    .prize + .prize { margin-top: 0; }
+  }
+</style>
+</head>
+<body data-visualization-style="lifestyle-consumption">
+
+<div class="hero" data-image-unit data-image-state="available">
+  <span class="hero-badge">报名已开启 · <time data-event-date datetime="2026-12-13">2026年12月13日</time>开考</span>
+  <img src="https://mdn.alipayobjects.com/emerald/afts/img/dce3RInjMEwAAAAAAAAAAAAAcxjvAQBr/original"
+       alt="一等奖奖品：米家无雾加湿器3-800" fetchpriority="high">
+</div>
+
+<div class="title-block">
+  <p class="kicker">亿成公考 · 首届模考大赛</p>
+  <h1>一次模考，<br>把<em>真实奖品</em>考回家</h1>
+  <p class="sub">国考 · 省考 · 事业编 · 军队文职 · 三支一扶 · 央国企都能考 · 真实排名真实发奖</p>
+  <span class="draft-tag">冲刺营 <time data-event-date datetime="2026-12-10">2026年12月10日</time>晚开课 · 模考 <time data-event-date datetime="2026-12-13">2026年12月13日</time>（周日）14:00 开考</span>
+  <p style="margin-top:16px;"><a href="#baoming" style="display:inline-block;background:var(--accent);color:#fff;font-size:17px;font-weight:700;padding:12px 38px;border-radius:999px;text-decoration:none;letter-spacing:2px;">立即报名</a></p>
+</div>
+
+<section>
+  <h2>考试安排</h2>
+  <ul class="meta-list">
+    <li><span class="k">首场时间</span><span class="v"><time data-event-date datetime="2026-12-13">2026年12月13日</time>（周日）14:00–16:00，全网统一开考，到点自动收卷</span></li>
+    <li><span class="k">卷型</span><span class="v">省考 + 事业编混合卷，130 题 / 120 分钟：言语理解 30 题、判断推理 30 题、数量关系 15 题、资料分析 15 题、常识与公共基础知识 40 题</span></li>
+    <li><span class="k">题目来源</span><span class="v">从近一年国省考、事业编真题中甄选拼凑，逐题标注来源与考点；原题与改写题分开标注</span></li>
+    <li><span class="k">谁能参加</span><span class="v">备考国考、省考、事业编、军队文职、三支一扶、央国企的同学都可以参加，免费报名</span></li>
+    <li><span class="k">报名方式</span><span class="v">本页底部报名入口已开启，绑定手机号即可，一人一号仅可参考一次</span></li>
+    <li><span class="k">出分方式</span><span class="v">交卷即出个人成绩；名次与获奖名单在复核完成后统一公布，逐题解析同步开放</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>奖品设置</h2>
+  <div class="prizes">
+    <div class="prize" data-image-unit data-image-state="available">
+      <p class="rank">一等奖 · 1 名</p>
+      <h3>米家无雾加湿器 3-800</h3>
+      <div class="figure" data-image-region>
+        <img src="https://mdn.alipayobjects.com/emerald/afts/img/dce3RInjMEwAAAAAAAAAAAAAcxjvAQBr/original" alt="米家无雾加湿器3-800" loading="lazy" decoding="async">
+      </div>
+      <p class="spec">参考价约 <strong>589 元</strong>，800mL/h 大加湿量，整夜静音舒润</p>
+      <p class="count">共 <b>1</b> 名</p>
+    </div>
+    <div class="prize" data-image-unit data-image-state="available">
+      <p class="rank">二等奖 · 5 名</p>
+      <h3>米家台灯 2 Lite</h3>
+      <div class="figure" data-image-region>
+        <img src="https://mdn.alipayobjects.com/emerald/afts/img/J2dGRoVYZZEAAAAAAAAAAAAAcxjvAQBr/original" alt="米家台灯2 Lite 护眼台灯" loading="lazy" decoding="async">
+      </div>
+      <p class="spec">参考价约 <strong>250 元</strong>，国标 AA 级照度，备考书桌刚需</p>
+      <p class="count">共 <b>5</b> 名</p>
+    </div>
+    <div class="prize" data-image-unit data-image-state="available">
+      <p class="rank">三等奖 · 10 名</p>
+      <h3>米家保温杯（弹盖版）</h3>
+      <div class="figure" data-image-region>
+        <img src="https://mdn.alipayobjects.com/emerald/afts/img/8QqQTria-Q0AAAAAAAAAAAAAcxjvAQBr/original" alt="米家保温杯弹盖版" loading="lazy" decoding="async">
+      </div>
+      <p class="spec">参考价约 <strong>99 元</strong>，316L 不锈钢内胆，图书馆刷题随身带</p>
+      <p class="count">共 <b>10</b> 名</p>
+    </div>
+  </div>
+  <div class="special" style="margin-top:30px;">
+    <h3>报名抽奖 · 10 名</h3>
+    <p>只要报名就自动获得抽奖资格，全场随机抽取 <strong>10 名</strong>幸运同学，送<strong>价值 1,980 元技巧课</strong>——近 120 个课时，覆盖行测、职测全部板块，报名即有份，考不考得好都有机会。</p>
+  </div>
+</section>
+
+<section>
+  <h2>特殊奖励</h2>
+  <div class="special">
+    <h3>最佳进步奖 · 2 名</h3>
+    <p>本次模考成绩相比本人站内近期练习水平进步最大的选手，经成绩记录核对后发放，奖品为 50 元京东 E 卡。</p>
+  </div>
+  <div class="special">
+    <h3>诚信考场奖 · 3 名</h3>
+    <p>全程零切屏、零违规、完整完考的选手中随机抽取，奖品为 30 元京东 E 卡。诚信应考，本身就是上岸的第一步。</p>
+  </div>
+  <div class="special">
+    <h3>前三名分享奖励 · 额外 300 元现金</h3>
+    <p>获得第一、二、三名的同学，在实物奖品之外<strong>额外获得 300 元现金报酬</strong>；需按活动规则完成本次试卷的讲义整理与做题心得，并按预定时间参加获奖直播，三名同学同时在线，跟大家分享本次做题的心路与考试历程。</p>
+  </div>
+</section>
+
+<section>
+  <h2>防作弊规则</h2>
+  <ul class="rules">
+    <li><strong>全网统一开考</strong>：固定时间开考，倒计时结束自动收卷，开考与交卷时间全程留痕。</li>
+    <li><strong>切屏检测</strong>：考试中切出页面即被记录，切屏次数与离开时长计入成绩单，并在切屏瞬间弹出提醒。</li>
+    <li><strong>题目乱序</strong>：每人题号与选项顺序独立打乱，同一账号刷新不变，方便复核。</li>
+    <li><strong>每题用时留痕</strong>：逐题作答用时全程记录，用于异常成绩识别。</li>
+    <li><strong>解析统一开放</strong>：交卷只出分数，全场考完后统一开放逐题解析，杜绝答案提前流转。</li>
+    <li><strong>领奖复核</strong>：获奖选手领奖前核对成绩记录与身份信息，查实作弊取消资格并顺延递补。</li>
+    <li><strong>双设备作答视为作弊</strong>：考试期间使用另一台手机、电脑等设备查题搜题，一经查实取消本次成绩与获奖资格。判定不只看单一记录——<strong>每题作答用时、选项修改轨迹、切屏与离开时长、账号多端登录记录、与全场作答数据比对</strong>，五个维度交叉核验，边搜边答的异常节奏在数据里一目了然。</li>
+  </ul>
+</section>
+
+<section id="baoming">
+  <h2>报名要填什么</h2>
+  <ul class="meta-list">
+    <li><span class="k">称呼</span><span class="v">已注册的同学自动带入站内昵称，可修改，用于成绩单与获奖公示展示</span></li>
+    <li><span class="k">手机号</span><span class="v"><strong>必填，且须为站内已注册手机号</strong>，注册过的自动带入；还没注册的先注册再报名，一人一号仅报一次</span></li>
+    <li><span class="k">备考方向</span><span class="v">单选：省考 / 事业编 / 两者都考，方便赛后给你推针对性解析</span></li>
+    <li><span class="k">所在省份</span><span class="v">选填，用于赛后分省数据统计</span></li>
+    <li><span class="k">训练营</span><span class="v">选填：勾选「参加 3 天刷题训练营」即完成预约，<strong>24 小时内收到邀约短信</strong>，老师对接排课；手机号本单必填，训练营同样凭它建档</span></li>
+    <li><span class="k">报名截止</span><span class="v"><time data-event-date datetime="2026-12-13">2026年12月13日</time> 13:00 截止报名，报上名记得提前 10 分钟进场</span></li>
+    <li><span class="k">开考准备</span><span class="v">手机充满电、连稳 Wi-Fi、开启免打扰；考试中页面不要关闭，意外断网重新进入可续考</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>考前加餐：3 天刷题训练营</h2>
+  <p>光考一场不够？报名时勾选「参加训练营」，即可预约亿成老师的 3 天冲刺带练课——<strong><time data-event-date datetime="2026-12-10">2026年12月10日</time>、<time data-event-date datetime="2026-12-11">2026年12月11日</time>、<time data-event-date datetime="2026-12-12">2026年12月12日</time>连续三晚</strong>，老师带你疯狂刷题、狂学技巧，考前把状态拉满，直奔 2027 年 3 月省考和事业编。</p>
+  <div class="prize">
+    <p class="rank">主讲 · 亿成老师</p>
+    <div class="figure" style="max-width:280px;">
+      <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_d7f85e55a5f249e2aadfcb2c0448b6fb.png" alt="亿成老师授课照">
+    </div>
+    <p class="spec">新浪教育评选「全国最佳公考讲师」· 深耕公考教研 <strong>10 年</strong> · 主编《行测秒题技巧一本通》（广东人民出版社出版）。行内公认的大咖级讲师，技巧打法，讲得直白；数量关系、资料分析等理科弱项，课上重点带练。</p>
+  </div>
+  <ul class="rules" style="margin-top:18px;">
+    <li><strong>第 1 天（12 月 10 日晚）· 言语理解 + 判断推理</strong>：一节课 3～4 小时，讲一道练一道</li>
+    <li><strong>第 2 天（12 月 11 日晚）· 常识 + 政治理论</strong>：高频考点串讲，边讲边刷</li>
+    <li><strong>第 3 天（12 月 12 日晚）· 数量关系 + 资料分析</strong>：速算技巧当堂上手，理科弱项重点带练</li>
+    <li><strong>3 天近 20 小时</strong>：全程直播带练，疯狂刷题、狂学技巧</li>
+    <li><strong>怎么上课</strong>：报名时勾选训练营并<strong>填对手机号</strong>，填完 24 小时内会收到邀课短信，按短信指引进课即可</li>
+    <li><strong>完课福利</strong>：3 天全勤完课的同学，额外获得一份完课专属冲刺福利，具体以开营公布为准</li>
+  </ul>
+  <p class="note">已参加过 0 元体验课或 1 元课的手机号，报名时会提示「重复报名」，无需重复提交；仅未报过的同学可报。训练营报名单独建档统计，信息逐条核对。</p>
+  <p class="note">本活动与课程没有任何绑定关系：不参加训练营、不购买任何课程，同样可以正常参赛、正常排名、正常领奖。对活动有疑问的同学，可通过页面下方「关注微信公众号」联系我们。</p>
+</section>
+
+<section>
+  <h2>参与流程</h2>
+  <ul class="flow">
+    <li><span class="step">01</span><span>报名：专区页面一键报名，可同时勾选预约 3 天刷题训练营</span></li>
+    <li><span class="step">02</span><span>开考：统一时间进场，120 分钟倒计时</span></li>
+    <li><span class="step">03</span><span>交卷：自动判分，当场出个人成绩</span></li>
+    <li><span class="step">04</span><span>放榜：复核完成后公布排名与获奖名单，开放逐题解析</span></li>
+    <li><span class="step">05</span><span>领奖：复核通过后 7 日内寄出奖品</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>我们承诺：全程公开透明</h2>
+  <p style="margin-bottom:14px;">这是一场完全真实的活动——真奖品、真排名、真发放，欢迎全场监督。</p>
+  <ul class="rules">
+    <li><strong>奖品真实</strong>：全部实物奖品照单发放，获奖名单公布后寄出，快递单号在群内公示，人人可查。</li>
+    <li><strong>排名真实</strong>：成绩由系统按同一套答案自动判分，交卷当场即可查到个人成绩；名次在复核完成后统一公布，公布前不设排行榜，杜绝任何人为调整空间。</li>
+    <li><strong>获奖公示</strong>：全场考后先复核，工作人员会先通过站内消息单独联系拟获奖同学确认情况，确认无误后再公布获奖名单，附成绩与作答记录摘要；进步奖同步展示进步前后对比。</li>
+    <li><strong>异常可查</strong>：切屏记录、每题用时全程留痕，复核时接受获奖选手与全体考生监督。</li>
+    <li><strong>申诉渠道</strong>：对成绩或获奖结果有异议，可在公示期内通过站内客服或学习群提出，逐条复核并回复。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>常见问题</h2>
+  <ul class="rules">
+    <li><strong>不报名能直接考吗？</strong>不能。需先报名绑定手机号，一人一号只考一次，这样排名和奖品才有意义。</li>
+    <li><strong>考试中途来电话、切出去回消息怎么办？</strong>切屏会被记录并弹出提醒，建议开考前开启免打扰；偶尔一次不影响成绩，频繁切屏会影响领奖复核。</li>
+    <li><strong>用手机还是电脑考？</strong>都可以，手机、平板、电脑页面都能考，切屏检测同样生效。</li>
+    <li><strong>什么时候出成绩？</strong>交卷即出个人成绩；名次和获奖名单在复核完成后统一公布，逐题解析同步开放。</li>
+    <li><strong>没在站内学过，能参加吗？</strong>能。新考生注册后即可报名，进步奖以本次模考为起点记录。</li>
+    <li><strong>考砸了有影响吗？</strong>没有。成绩只用于本次排名，不影响任何账号权益，考后查漏补缺才是目的。</li>
+    <li><strong>奖品什么时候发？</strong>获奖名单公示无异议后 7 日内寄出，快递单号群内公示。</li>
+    <li><strong>还没注册怎么办？</strong>先注册再报名，用手机号注册只要一分钟；报名必须用注册过的手机号，没注册的无法参赛。</li>
+    <li><strong>考试中断网了怎么办？</strong>重新进入考试页面可从断点续考，倒计时不暂停；多次断网会被记录，建议提前连稳网络。</li>
+    <li><strong>排行榜上会显示我的手机号吗？</strong>不会。排行榜只显示昵称和脱敏后的手机号（中间四位打码），保护每个人的隐私。</li>
+    <li><strong>报名了但没考，算缺考吗？</strong>算缺考，不影响后续参加下一场，但本次成绩和排名为空。</li>
+    <li><strong>对成绩有异议怎么办？</strong>公示期内提出申诉，我们逐条复核并回复结果。</li>
+    <li><strong>训练营收费吗？什么时候上课？</strong>训练营为 1 元课，<time data-event-date datetime="2026-12-10">2026年12月10日</time>至 <time data-event-date datetime="2026-12-12">2026年12月12日</time>连续三晚开课；报名时勾选并填对手机号，24 小时内收到邀约短信，全勤完课另有专属福利。</li>
+    <li><strong>之前参加过 1 元课或 0 元体验课，还能再报训练营吗？</strong>无需重复参加。同一手机号提交时会提示「重复报名」，仅未报过的同学可报。</li>
+    <li><strong>活动和课程有关系吗？不买课能参赛吗？</strong>没有任何绑定关系。不参加训练营、不购买任何课程，同样正常参赛、正常排名、正常领奖；训练营是给想考前冲刺的同学另备的加餐。</li>
+    <li><strong>报名抽奖怎么抽？</strong>报名即自动获得资格，全场随机抽取 10 名同学送价值 1,980 元技巧课（近 120 课时，覆盖行测、职测全部板块），获奖名单随获奖公示一起公布。</li>
+    <li><strong>对活动有疑问找谁？</strong>通过页面下方「关注微信公众号」联系我们，逐条回复。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>奖品预算（内部参考）</h2>
+  <div class="budget">
+    <table>
+      <tr><th>奖项</th><th>奖品</th><th>名额</th><th>小计</th></tr>
+      <tr><td>一等奖</td><td>米家无雾加湿器 3-800</td><td>1</td><td>589 元</td></tr>
+      <tr><td>二等奖</td><td>米家台灯 2 Lite</td><td>5</td><td>1,245 元</td></tr>
+      <tr><td>三等奖</td><td>米家保温杯弹盖版</td><td>10</td><td>990 元</td></tr>
+      <tr><td>进步奖</td><td>京东 E 卡 50 元</td><td>2</td><td>100 元</td></tr>
+      <tr><td>诚信奖</td><td>京东 E 卡 30 元</td><td>3</td><td>90 元</td></tr>
+      <tr><td>前三名分享报酬</td><td>现金（讲义＋心得＋直播分享）</td><td>3</td><td>900 元</td></tr>
+      <tr><td>报名抽奖</td><td>价值 1,980 元技巧课（近 120 课时）</td><td>10</td><td>自有课程，无现金成本</td></tr>
+      <tr class="total"><td>合计</td><td>—</td><td>34</td><td>约 3,914 元</td></tr>
+    </table>
+    <p class="note">价格为撰写方案时的电商参考价，下单以实际页面价为准；名额与预算可再调。</p>
+  </div>
+  <p class="note">训练营报名单独建统计池：手机号、勾选项逐条核对，确保信息准确；已参加过 1 元课 / 0 元体验课的手机号自动判重，不重复入池。</p>
+</section>
+
+<section class="sponsor" data-image-unit data-image-state="available">
+  <p class="sponsor-line">特别鸣谢</p>
+  <div class="sponsor-logo" data-image-region>
+    <img src="https://mdn.alipayobjects.com/emerald/afts/img/0vmyRaIxfl0AAAAAAAAAAAAAcxjvAQBr/original" alt="米家 MIJIA 品牌标志" loading="lazy" decoding="async">
+  </div>
+  <p class="sponsor-note">本次活动奖品由米家（MIJIA）系列产品提供</p>
+</section>
+
+<footer>
+  <p>亿成公考 · 首届模考大赛。对活动有任何疑问，可通过「关注微信公众号」联系我们；本活动与任何课程购买无绑定关系。</p>
+</footer>
+
+<script>
+(() => {
+  const timeZone = 'Asia/Shanghai';
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    timeZone, year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+  const nodes = [...document.querySelectorAll('time[data-event-date]')];
+  let lastDay = '';
+  function refresh(force = false) {
+    const parts = Object.fromEntries(formatter.formatToParts(new Date())
+      .map(part => [part.type, part.value]));
+    const today = `${parts.year}-${parts.month}-${parts.day}`;
+    if (!force && today === lastDay) return;
+    lastDay = today;
+    const next = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day + 1));
+    const tomorrow = next.toISOString().slice(0, 10);
+    for (const node of nodes) {
+      const date = node.getAttribute('datetime');
+      const [year, month, day] = date.split('-').map(Number);
+      const absolute = `${year}年${month}月${day}日`;
+      node.setAttribute('aria-label', absolute);
+      node.textContent = date === today ? '今天' : date === tomorrow ? '明天' : absolute;
+    }
+  }
+  refresh(true);
+  setInterval(() => refresh(), 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refresh(true);
+  });
+  window.addEventListener('pageshow', () => refresh(true));
+})();
+</script>
+</body>
+</html>
