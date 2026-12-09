@@ -143,6 +143,42 @@
   .play-tip { font-size:12px; color:#8A8378; line-height:1.7; margin-top:4px; }
   .play-tip b { color:#15803D; }
 
+  /* ---- 视频评价 v1：看满15分钟可评价，提交送积分 ---- */
+  .ev-card { background:#fff; border-radius:20px; box-shadow:0 2px 12px rgba(32,32,32,.06); margin-bottom:20px; padding:16px 16px 18px; }
+  .ev-title { font-size:15px; font-weight:700; color:#202020; margin:0; }
+  .ev-sub { font-size:12px; color:#9A9387; line-height:1.7; margin:5px 0 0; }
+  .ev-dim { margin-top:13px; }
+  .ev-dim-name { font-size:13px; font-weight:700; color:#4A463F; }
+  .ev-opts { display:flex; flex-wrap:wrap; gap:7px; margin-top:7px; }
+  .ev-opt {
+    font-size:12.5px; padding:7px 13px; border-radius:999px; cursor:pointer;
+    border:1px solid #E5E1D8; background:#FAF8F3; color:#4A463F; font-family:inherit;
+    transition:border-color .15s, background .15s;
+  }
+  .ev-opt.on { border-color:#B45309; background:#FDF3E3; color:#7A4A0E; font-weight:700; }
+  .ev-opt:disabled { opacity:.55; cursor:not-allowed; }
+  .ev-bar { height:7px; border-radius:99px; background:#EFECE4; margin-top:13px; overflow:hidden; }
+  .ev-bar i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#D97706,#B45309); width:0%; transition:width .4s; }
+  .ev-locktxt { font-size:12px; color:#8A8378; margin-top:7px; line-height:1.7; }
+  .ev-locktxt b { color:#B45309; }
+  .ev-txt {
+    width:100%; box-sizing:border-box; margin-top:13px; padding:10px 12px; border-radius:12px;
+    border:1px solid #E5E1D8; background:#FAF8F3; font-size:13px; color:#202020;
+    font-family:inherit; line-height:1.6; resize:none; outline:none; min-height:58px;
+  }
+  .ev-txt:focus { border-color:#B45309; }
+  .ev-txt:disabled { opacity:.55; }
+  .ev-submit {
+    display:block; width:100%; margin-top:13px; padding:12px 0; border:none; border-radius:999px;
+    background:#B45309; color:#fff; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;
+  }
+  .ev-submit:disabled { background:#D8D3C8; color:#9A9388; cursor:not-allowed; }
+  .ev-done { background:#F0FAF1; border:1px solid #CBE7CD; border-radius:14px; padding:13px 14px; margin-top:13px; font-size:13px; color:#15803D; line-height:1.8; }
+  .ev-done b { font-size:14px; }
+  .ev-agg { font-size:12px; color:#8A8378; margin-top:11px; line-height:1.8; }
+  .ev-agg b { color:#4A463F; }
+  .ev-err { font-size:12px; color:#B5483C; margin-top:9px; min-height:16px; }
+
   /* ---- 一键刷题（视频配套练习） ---- */
   .quiz-tip-bar {
     background:#FDF6EC; border:1px solid #F0E4CE; border-radius:14px;
@@ -1709,6 +1745,261 @@ var vtrack = (function(){
   return { add: add, bindPlayer: bindPlayer };
 })();
 
+/* ============ 视频评价 v1：看满15分钟可评价，提交送积分 ============
+   门槛：真实播放时长累计满 900 秒（跨次累计，快进不计）；每视频每账号/设备仅可评价一次；
+   每日评价积分上限 100（5 条），超出仍可提交但不送分；评价数据入池 ycgk-veval-v1 供老师查看。 */
+var YCEVAL = (function(){
+  var POOL = 'ycgk-veval-v1';
+  var DONE_KEY = 'yicheng-gk-veval-done-v1';
+  var WATCH_KEY = 'ycgk-veval-watch-v1';
+  var NEED_SEC = 900, PTS = 20, DAY_CAP = 5;
+  var DIMS = [
+    { k: 1, name: '讲解内容', opts: ['讲得清楚易懂', '内容干货足', '听不太懂', '内容太浅'] },
+    { k: 2, name: '讲题节奏', opts: ['节奏刚好', '太快了跟不上', '太慢了有点拖'] },
+    { k: 3, name: '难度感受', opts: ['难度适中', '偏难', '偏简单'] }
+  ];
+  function jget(k, fb){ try{ var v = JSON.parse(localStorage.getItem(k) || 'null'); return (v && typeof v === 'object') ? v : fb; }catch(e){ return fb; } }
+  function jset(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function doneAll(){ return jget(DONE_KEY, {}); }
+  function watchAll(){ return jget(WATCH_KEY, {}); }
+  function watchOf(key){ var w = watchAll()[key]; return (w && w.s) || 0; }
+  function watchAdd(key, sec){
+    var w = watchAll();
+    var cur = (w[key] && w[key].s) || 0;
+    w[key] = { s: cur + sec, t: Date.now() };
+    jset(WATCH_KEY, w);
+    return w[key].s;
+  }
+  function todayStr(){ var d = new Date(); return '' + d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2); }
+  function todayCount(){
+    var all = doneAll(), n = 0, t = todayStr();
+    for (var k in all) if (all[k] && all[k].d === t) n++;
+    return n;
+  }
+  function userKey(){
+    var acc = null; try{ acc = jget('yicheng-gk-account-v1', null); }catch(e){ acc = null; }
+    if (acc && acc.md5) return 'u' + String(acc.md5).slice(0, 16);
+    var did = ''; try{ did = localStorage.getItem('ycgk.did.v1') || ''; }catch(e){}
+    return did ? 'd' + did : 'd-anon';
+  }
+  function isReg(){ var acc = jget('yicheng-gk-account-v1', null); return !!(acc && (acc.md5 || acc.tail || acc.ph || acc.phone)); }
+  function poolGet(cb){
+    var urls = ['https://textdb.dev/api/data/' + POOL, 'https://textdb.online/' + POOL];
+    var i = 0, saw = false;
+    (function next(){
+      if (i >= urls.length) { cb(null, saw); return; } /* 两源都空=新池，正常放行 */
+      fetch(urls[i++], { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(t){
+        if (t && String(t).trim()) saw = true;
+        if (!t || t.charAt(0) !== '{') { next(); return; }
+        try { cb(null, t); } catch(e) { next(); }
+      }).catch(function(){ next(); });
+    })();
+  }
+  function poolPut(p){
+    try {
+      var s = JSON.stringify(p);
+      fetch('https://textdb.online/update/?key=' + encodeURIComponent(POOL), { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'value=' + encodeURIComponent(s) }).catch(function(){});
+      fetch('https://textdb.dev/api/data/' + POOL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: s }).catch(function(){});
+    } catch(e) {}
+  }
+  /* 积分入账：与主站积分中心同库同账本（yicheng-gk-points-v1），同步引擎按余额增量自动带上云 */
+  function addPts(title){
+    var p = jget('yicheng-gk-points-v1', { balance: 0, ledger: [] });
+    p.balance = (p.balance || 0) + PTS;
+    var today = new Date().toISOString().slice(0, 10);
+    if (p.todayDate !== today) { p.todayEarned = 0; p.todayDate = today; }
+    p.todayEarned = (p.todayEarned || 0) + PTS;
+    p.ledger = p.ledger || [];
+    p.ledger.unshift({ id: 'yc-ev-' + Date.now(), time: new Date().toLocaleString('zh-CN', { hour12: false }).slice(0, 16), amount: PTS, reason: '视频评价奖励', detail: '《' + String(title || '').slice(0, 30) + '》' });
+    p.ledger = p.ledger.slice(0, 30);
+    jset('yicheng-gk-points-v1', p);
+    try{ localStorage.setItem('yicheng-gk-points-chk-v1', JSON.stringify({ bal: p.balance || 0, t: Date.now() })); }catch(e){}
+  }
+  function fmtMin(sec){ return Math.floor(sec / 60) + ' 分 ' + ('0' + Math.floor(sec % 60)).slice(-2) + ' 秒'; }
+
+  /* ---- 播放页评价区渲染 ---- */
+  var curKey = '', picks = {}, busy = false;
+  function cardHtml(){ return '<div class="ev-card" id="evCard"><h3 class="ev-title">📝 看完说说感受</h3><p class="ev-sub">评价讲解内容、节奏和难度，帮老师把课讲得更好；看满 15 分钟可提交，提交送 ' + PTS + ' 积分</p><div id="evBody"></div></div>'; }
+  function renderBody(key, title){
+    curKey = key; picks = {};
+    var host = document.getElementById('evBody');
+    if (!host) return;
+    var done = doneAll()[key];
+    if (done) { host.innerHTML = doneHtml(done); fillAgg(key); return; }
+    var watched = watchOf(key), ok = watched >= NEED_SEC;
+    var pct = Math.min(100, Math.round(watched / NEED_SEC * 100));
+    var h = '<div class="ev-bar"><i style="width:' + pct + '%"></i></div>';
+    if (!ok) {
+      h += '<p class="ev-locktxt">已看 <b>' + fmtMin(watched) + '</b>，看满 <b>15 分钟</b>解锁评价（' + PTS + ' 积分等你拿）。快进不算哦，认真看完再评才准。</p>';
+      h += buildDims(true);
+      h += '<button type="button" class="ev-submit" disabled>看满 15 分钟后可提交</button>';
+    } else {
+      h += '<p class="ev-locktxt">✅ 已看满 15 分钟，选完下面几项就能提交领 ' + PTS + ' 积分：</p>';
+      h += buildDims(false);
+      h += '<textarea class="ev-txt" id="evTxt" maxlength="60" placeholder="想对老师说的话（选填，60字内）"></textarea>';
+      h += '<button type="button" class="ev-submit" id="evGo">提交评价 · 领 ' + PTS + ' 积分</button>';
+    }
+    h += '<p class="ev-err" id="evErr"></p><p class="ev-agg" id="evAgg"></p>';
+    host.innerHTML = h;
+    if (ok) {
+      var go = document.getElementById('evGo');
+      if (go) go.addEventListener('click', function(){ submit(key, title); });
+      var opts = host.querySelectorAll('.ev-opt');
+      for (var i = 0; i < opts.length; i++) {
+        opts[i].addEventListener('click', function(){
+          if (this.disabled) return;
+          var dim = this.getAttribute('data-dim');
+          var host2 = document.getElementById('evBody');
+          var same = host2.querySelectorAll('.ev-opt[data-dim="' + dim + '"]');
+          for (var j = 0; j < same.length; j++) same[j].className = 'ev-opt';
+          this.className = 'ev-opt on';
+          picks[dim] = parseInt(this.getAttribute('data-i'), 10);
+        });
+      }
+    }
+    fillAgg(key);
+  }
+  function buildDims(disabled){
+    var h = '';
+    for (var d = 0; d < DIMS.length; d++) {
+      var dim = DIMS[d];
+      h += '<div class="ev-dim"><span class="ev-dim-name">' + dim.name + '</span><div class="ev-opts">';
+      for (var o = 0; o < dim.opts.length; o++) {
+        h += '<button type="button" class="ev-opt" data-dim="' + dim.k + '" data-i="' + o + '"' + (disabled ? ' disabled' : '') + '>' + dim.opts[o] + '</button>';
+      }
+      h += '</div></div>';
+    }
+    return h;
+  }
+  function doneHtml(done){
+    var h = '<div class="ev-done">✅ <b>已评价过这一集</b>' + (done.pts ? '，' + done.pts + ' 积分已到账' : '') + '<br>谢谢你的反馈，老师每条都看得到！</div>';
+    h += '<p class="ev-agg" id="evAgg"></p>';
+    return h;
+  }
+  function fillAgg(key){
+    var el = document.getElementById('evAgg');
+    if (!el) return;
+    poolGet(function(e, t){
+      el = document.getElementById('evAgg'); if (!el) return;
+      if (e || !t) { el.innerHTML = ''; return; }
+      var pool = null; try{ pool = JSON.parse(t); }catch(e2){ pool = null; }
+      var rec = pool && pool.r && pool.r[key];
+      if (!rec || !rec.n) { el.innerHTML = '还没有人评价，做第一个说说感受的同学'; return; }
+      var parts = ['已有 <b>' + rec.n + '</b> 人评价'];
+      for (var d = 0; d < DIMS.length; d++) {
+        var dim = DIMS[d], best = -1, bestN = -1, tot = 0;
+        for (var o = 0; o < dim.opts.length; o++) {
+          var n = (rec.c && rec.c[dim.k + '-' + o]) || 0;
+          tot += n;
+          if (n > bestN) { bestN = n; best = o; }
+        }
+        if (best >= 0 && tot > 0) parts.push('<b>' + Math.round(bestN / tot * 100) + '%</b> 觉得' + dim.opts[best]);
+      }
+      el.innerHTML = parts.join(' · ');
+    });
+  }
+  function submit(key, title){
+    if (busy) return;
+    var err = document.getElementById('evErr');
+    function fail(m){ if (err) err.textContent = m; }
+    if (doneAll()[key]) { fail('这一集已经评价过啦'); return; }
+    if (watchOf(key) < NEED_SEC) { fail('还没看满 15 分钟，看完再评哦'); return; }
+    var missing = [];
+    for (var d = 0; d < DIMS.length; d++) if (picks[DIMS[d].k] == null) missing.push(DIMS[d].name);
+    if (missing.length) { fail('还有没选的：' + missing.join('、')); return; }
+    busy = true;
+    poolGet(function(e, t){
+      if (e) { busy = false; fail('网络有点忙，稍后再试'); return; }
+      var pool = null;
+      if (t && String(t).trim()) {
+        try{ pool = JSON.parse(t); }catch(e2){ pool = null; }
+        if (!pool || typeof pool !== 'object') { busy = false; fail('网络有点忙，稍后再试'); return; } /* fail-closed：池异常不覆盖 */
+      }
+      if (!pool || typeof pool !== 'object') pool = { v: 1, r: {} };
+      if (!pool.r || typeof pool.r !== 'object') pool.r = {};
+      var rec = pool.r[key] || { n: 0, c: {}, tx: [] };
+      if (!rec.c || typeof rec.c !== 'object') rec.c = {};
+      if (!Array.isArray(rec.tx)) rec.tx = [];
+      for (var d = 0; d < DIMS.length; d++) {
+        var k = DIMS[d].k + '-' + picks[DIMS[d].k];
+        rec.c[k] = (rec.c[k] || 0) + 1;
+      }
+      rec.n = (rec.n || 0) + 1;
+      var txtEl = document.getElementById('evTxt');
+      var txt = txtEl ? String(txtEl.value || '').replace(/^\s+|\s+$/g, '').slice(0, 60) : '';
+      if (txt) {
+        rec.tx.push({ t: txt, at: new Date().toLocaleString('zh-CN', { hour12: false }).slice(0, 16) });
+        if (rec.tx.length > 3) rec.tx = rec.tx.slice(-3);
+      }
+      pool.r[key] = rec;
+      /* 体积保护：超 15 万字符时从旧到新裁掉文字反馈 */
+      try {
+        var body = JSON.stringify(pool);
+        if (body.length > 150000) {
+          var keys = Object.keys(pool.r);
+          for (var i = 0; i < keys.length && body.length > 150000; i++) {
+            if (pool.r[keys[i]].tx && pool.r[keys[i]].tx.length) { pool.r[keys[i]].tx = []; body = JSON.stringify(pool); }
+          }
+        }
+      } catch(e3) {}
+      poolPut(pool);
+      /* 送积分：每日上限内才送，超出仍记录评价但不送分 */
+      var got = 0, tday = todayStr();
+      if (todayCount() < DAY_CAP) { addPts(title); got = PTS; }
+      var all = doneAll();
+      all[key] = { ts: Date.now(), pts: got, d: tday };
+      jset(DONE_KEY, all);
+      busy = false;
+      var host = document.getElementById('evBody');
+      if (host) host.innerHTML = '<div class="ev-done">🎉 <b>评价提交成功！</b>' + (got ? '+' + got + ' 积分已到账，感谢你的认真反馈' : '今日评价积分已领满（每日上限 ' + (DAY_CAP * PTS) + ' 分），反馈照样收到，明天再来有积分') + '</div><p class="ev-agg" id="evAgg"></p>';
+      fillAgg(key);
+    });
+  }
+  /* 真实播放计时：timeupdate 驱动，快进/跳段（增量异常）不计，跨次累计 */
+  var lastT = -1;
+  function resetTick(){ lastT = -1; }
+  function watchTick(player, key){
+    try {
+      var t = player.currentTime || 0;
+      if (lastT >= 0 && !player.paused && !player.ended) {
+        var dv = t - lastT;
+        if (dv > 0 && dv < 5) {
+          var total = watchAdd(key, dv);
+          var lock = document.querySelector('#evBody .ev-locktxt');
+          var bar = document.querySelector('#evBody .ev-bar i');
+          if (bar) bar.style.width = Math.min(100, Math.round(total / NEED_SEC * 100)) + '%';
+          if (lock && total < NEED_SEC) lock.innerHTML = '已看 <b>' + fmtMin(total) + '</b>，看满 <b>15 分钟</b>解锁评价（' + PTS + ' 积分等你拿）。快进不算哦，认真看完再评才准。';
+          if (total >= NEED_SEC && lock && !doneAll()[key]) renderBody(key, curTitle());
+        }
+      }
+      lastT = t;
+    } catch(e) {}
+  }
+  function curTitle(){ var v = VIDEOS[state.idx] || {}; return v.title || '视频讲解'; }
+  /* B站视频无法读播放进度：按页面停留时间累计（页面可见时每秒+1） */
+  var dwellT = null;
+  function startDwell(key){
+    stopDwell();
+    dwellT = setInterval(function(){
+      if (document.hidden) return;
+      var total = watchAdd(key, 1);
+      if (total === NEED_SEC) { try{ renderBody(key, curTitle()); }catch(e){} }
+    }, 1000);
+  }
+  function stopDwell(){ if (dwellT) { clearInterval(dwellT); dwellT = null; } }
+  return {
+    cardHtml: cardHtml,
+    renderBody: renderBody,
+    watchTick: watchTick,
+    watchOf: watchOf,
+    resetTick: resetTick,
+    NEED_SEC: NEED_SEC,
+    PTS: PTS,
+    startDwell: startDwell,
+    stopDwell: stopDwell
+  };
+})();
+
 function catOf(name){
   for (var i = 0; i < CATS.length; i++) if (CATS[i].name === name) return CATS[i];
   return { name: name || "视频", icon: "🎬", c1: "#374151", c2: "#6B7280" };
@@ -2123,6 +2414,17 @@ function renderPlay(){
     '<p class="play-tip">💡 第一次打开要缓冲几秒钟，缓冲完播放就很顺畅了；<b>建议横屏观看</b>——点上面「⛶ 全屏」再把手机横过来，字更大更清楚。</p>' : '';
   var hasDoc = !!(v.pdfs && v.pdfs.length) || !!v.pdf;
   var quizHtml = (v.quiz && hasDoc) ? '<button type="button" class="quiz-btn big" id="playQuizBtn">📝 一键刷题 · ' + esc(v.quiz.label || "") + '</button>' : '';
+  /* 视频评价卡：站内视频与B站视频可评价（图文课无视频不评） */
+  var isBvid = !!v.bvid && !v.oss && !v.srcs;
+  var evKey = (function(vv){
+    var src = (vv.oss && vv.oss[0]) || (vv.srcs && vv.srcs[0]) || '';
+    var base = '';
+    if (src) base = String(src).split('/').pop().replace(/\.[a-z0-9]+$/i, '').replace(/-\d+$/, '');
+    else if (vv.bvid) base = String(vv.bvid);
+    if (!base) base = 'v' + VIDEOS.indexOf(vv);
+    return base;
+  })(v);
+  var evCardHtml = (v.oss || v.srcs || v.bvid) ? YCEVAL.cardHtml() : '';
   document.getElementById("view").innerHTML =
     '<div class="card">' +
       '<div class="video-box' + (isDoc ? ' doc-box' : '') + '" oncontextmenu="return false">' + playerHtml + '</div>' +
@@ -2134,7 +2436,11 @@ function renderPlay(){
         quizHtml +
         pdfHtml +
       '</div></div>' +
+      evCardHtml +
       '<div id="quizPanelHost"></div>';
+  if (evCardHtml) YCEVAL.renderBody(evKey, v.title || "视频讲解");
+  if (isBvid) YCEVAL.startDwell(evKey); else YCEVAL.stopDwell();
+  YCEVAL.resetTick();
   if (v.quiz && hasDoc) {
     var pqb = document.getElementById("playQuizBtn");
     if (pqb) pqb.addEventListener("click", function(){ quizBtnGo(v); });
@@ -2266,6 +2572,11 @@ function renderPlay(){
     if (resumeP > 0 && resumeP < parts.length) loadPart(resumeP); else loadPart(0);
     vtrack.bindPlayer(player, function(){ return partIdx; }, parts.length);
 
+    /* 评价观看计时：真实播放秒数累计（快进/跳段不计），满15分钟解锁评价 */
+    player.addEventListener("timeupdate", function(){
+      try{ YCEVAL.watchTick(player, evKey); }catch(e){}
+    });
+
     /* 全屏 + 横屏锁定 */
     function tryLandscape(){
       try { if (screen.orientation && screen.orientation.lock) {
@@ -2321,6 +2632,7 @@ function renderPlay(){
 }
 
 function render(){
+  YCEVAL.stopDwell();
   if (state.view === "home") renderHome();
   else if (state.view === "module") renderModule();
   else renderPlay();
