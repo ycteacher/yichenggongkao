@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>亿成公考·首届模考大赛活动方案</title>
+<meta property="og:title" content="亿成公考·首届模考大赛 12月13日开考">
+<meta property="og:description" content="免费报名，真奖品真排名；转发邀请同学，每邀 5 人送得力考公备考包（39.9 元）京东包邮">
+<meta property="og:image" content="https://mdn.alipayobjects.com/emerald/afts/img/dce3RInjMEwAAAAAAAAAAAAAcxjvAQBr/original">
 <style>
   :root {
     --bg: #faf0e2;
@@ -163,6 +166,24 @@
   .exam-go:disabled { filter: grayscale(.55); cursor: default; }
   .exam-note { flex-basis: 100%; font-size: 12.5px; color: #ffe9a8; display: none; }
   .exam-note.show { display: block; }
+  /* ===== 顶部转发拉新条 ===== */
+  .share-bar {
+    margin: 10px auto 0; max-width: 720px; width: calc(100% - 32px);
+    background: linear-gradient(135deg, #f7c948, #e8a13a);
+    border-radius: 14px; padding: 12px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    color: #5a2a08; box-shadow: 0 6px 18px rgba(200,140,20,.30);
+  }
+  .share-bar .share-t { font-size: 15.5px; font-weight: 900; letter-spacing: 1px; }
+  .share-bar .share-s { display: block; font-size: 12.5px; font-weight: 600; margin-top: 3px; line-height: 1.6; }
+  .share-go {
+    border: none; cursor: pointer; font-family: inherit; flex: none;
+    background: linear-gradient(135deg, #c8102e, #e0452e); color: #fff;
+    font-size: 16px; font-weight: 900; letter-spacing: 2px; padding: 11px 26px; border-radius: 999px;
+    box-shadow: 0 3px 12px rgba(138,16,30,.35);
+  }
+  .share-tip { flex-basis: 100%; font-size: 12.5px; font-weight: 700; color: #8a1010; display: none; }
+  .share-tip.show { display: block; }
   /* ===== 报名表单 ===== */
   .mock-form { background: #fff; border-radius: 18px; padding: 20px 18px 22px; margin-top: 14px; box-shadow: 0 6px 24px rgba(176,42,42,.10); text-align: left; }
   .mock-form h3 { font-size: 19px; margin-bottom: 4px; }
@@ -209,6 +230,11 @@
   .mock-done .gift-pack { margin-top: 14px; background: #fff; border: 1.5px solid #f0d9a8; border-radius: 14px; padding: 12px 10px 8px; }
   .mock-done .gift-pack svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
   .mock-done .camp-tip { margin-top: 14px; background: rgba(200,16,46,.07); border-radius: 12px; padding: 11px 14px; font-size: 13px; line-height: 1.7; color: var(--ink); text-align: left; }
+  .mock-done .camp-ok {
+    display: block; width: 100%; margin-top: 10px; background: linear-gradient(135deg, #c8102e, #a00d24); color: #fff;
+    font-size: 14.5px; font-weight: 900; padding: 11px 20px; border-radius: 999px; cursor: pointer; border: none; font-family: inherit;
+  }
+  .mock-done .camp-ok.confirmed { background: #efe9db; color: #8a7a5c; cursor: default; }
   /* ===== 公众号引导 ===== */
   .gzh-box { margin-top: 14px; background: #fff; border-radius: 16px; padding: 18px 16px; text-align: center; box-shadow: 0 4px 18px rgba(122,50,30,.08); }
   .gzh-box .gzh-t { font-size: 15.5px; font-weight: 800; color: var(--ink); }
@@ -232,9 +258,24 @@
   <p class="exam-note" id="examNote"></p>
 </div>
 
+<div class="share-bar" id="shareBar">
+  <div>
+    <p class="share-t">📣 转发有礼 · 邀同学一起考</p>
+    <span class="share-s">每邀 5 名同学报名且刷题满 100 题，送<strong>得力考公备考包（价值 39.9 元）京东包邮到家</strong>；微信里转发：点右上角「···」发给朋友或分享朋友圈</span>
+  </div>
+  <button class="share-go" id="topShare" type="button">转发给同学</button>
+  <p class="share-tip" id="shareTip"></p>
+</div>
+
 <div class="disclaimer" id="top-notice">
   <strong>活动主办声明</strong>
   本活动由<em>亿成公考平台独立主办</em>，与任何机构、任何个人、任何团队均无任何关系；冲刺课程及助教老师与本活动<em>无任何绑定关系</em>。本活动唯一官方渠道为微信公众号「<em>考公上岸圈</em>」，报名、参赛、领奖如有任何问题，请通过公众号咨询，其他任何渠道均与本活动无关。
+</div>
+
+<div class="gzh-box" style="margin-top:12px;padding:14px 16px 12px;">
+  <p class="gzh-t" style="font-size:14.5px;">📢 唯一官方渠道：微信公众号「考公上岸圈」</p>
+  <p class="gzh-s">报名、参赛、领奖、客服咨询都走公众号——现在就扫码添加，别走丢。</p>
+  <div class="gzh-qr" style="width:140px;height:140px;margin-top:8px;"><img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_9adaffdc44b14837bf40710bf1f3585c.jpg" alt="微信公众号 考公上岸圈 二维码" loading="lazy" decoding="async"></div>
 </div>
 
 <div class="hero" data-image-unit data-image-state="available">
@@ -247,14 +288,14 @@
   <p class="kicker">亿成公考 · 首届模考大赛</p>
   <h1>一次模考，<br>把<em>真实奖品</em>考回家</h1>
   <p class="sub">国考 · 省考 · 事业编 · 军队文职 · 三支一扶 · 央国企都能考 · 真实排名真实发奖</p>
-  <span class="draft-tag">冲刺营 <time data-event-date datetime="2026-12-10">2026年12月10日</time>晚开课 · 模考 <time data-event-date datetime="2026-12-13">2026年12月13日</time>（周日）14:00 开考</span>
+  <span class="draft-tag">冲刺营 <time data-event-date datetime="2026-12-10">2026年12月10日</time>晚开课 · 模考 <time data-event-date datetime="2026-12-13">2026年12月13日</time>（周日）19:00 开考</span>
   <p style="margin-top:16px;"><a href="#baoming" style="display:inline-block;background:var(--accent);color:#fff;font-size:17px;font-weight:700;padding:12px 38px;border-radius:999px;text-decoration:none;letter-spacing:2px;">立即报名</a></p>
 </div>
 
 <section>
   <h2>考试安排</h2>
   <ul class="meta-list">
-    <li><span class="k">首场时间</span><span class="v"><time data-event-date datetime="2026-12-13">2026年12月13日</time>（周日）14:00–16:00，全网统一开考，到点自动收卷</span></li>
+    <li><span class="k">首场时间</span><span class="v"><time data-event-date datetime="2026-12-13">2026年12月13日</time>（周日）19:00–21:00，全网统一开考，到点自动收卷</span></li>
     <li><span class="k">卷型</span><span class="v">省考 + 事业编混合卷，130 题 / 120 分钟：言语理解 30 题、判断推理 30 题、数量关系 15 题、<strong>资料分析 20 题（4 篇大题 · 20 小题）</strong>、常识与公共基础知识 35 题</span></li>
     <li><span class="k">题目来源</span><span class="v">全部题目从<strong>近一年国考、省考、事业编及各类公职考试真题</strong>中甄选拼凑，不出模拟原创题；逐题标注来源与考点，考完对答案时来源一目了然</span></li>
     <li><span class="k">谁能参加</span><span class="v">备考国考、省考、事业编、军队文职、三支一扶、央国企的同学都可以参加，免费报名</span></li>
@@ -399,7 +440,31 @@
     <p style="margin:8px 0 0">已成功邀请 <span class="inv-num" id="invNum">0</span> 名有效同学（注册 + 刷题满 100）</p>
     <p class="ok-s" style="margin-top:8px;color:#c8102e;font-weight:700;">重要：现在就关注公众号「考公上岸圈」——考试链接、开考提醒、获奖名单、中奖信息都只在公众号发布，不关注会错过考试和领奖！</p>
     <button class="share-btn" id="shareBtn" type="button">复制我的专属链接</button>
-    <div class="camp-tip" id="campTip"><strong>训练营提醒：</strong>第 1 天 <time data-event-date datetime="2026-12-10">2026年12月10日</time>（明晚）开课！勾选了训练营的同学，24 小时内留意邀约短信，按短信指引进课；没勾的同学现在还可以在上方表单补勾再提交一次。</div>
+    <div class="camp-tip" id="campTip">
+      <strong>🎯 训练营确认</strong>：你已预约 3 天刷题训练营，<strong><time data-event-date datetime="2026-12-10">2026年12月10日</time>（周四）晚 19:00 开课</strong>，连续三晚：
+      <br>· 第 1 天（12月10日晚）· 言语理解 + 判断推理
+      <br>· 第 2 天（12月11日晚）· 常识 + 政治理论
+      <br>· 第 3 天（12月12日晚）· 数量关系 + 资料分析
+      <br><strong>怎么上课</strong>：24 小时内留意邀约短信，收到后<strong>按短信提示反向添加助教老师的企业微信</strong>，留言「领取亿成老师直播代练课和资料」即可进班上课。
+      <div class="gift-pack" style="margin-top:10px;">
+        <svg viewBox="0 0 300 112" role="img" aria-label="免费备考资料包：真题汇编、考点手册、秒题技巧、时政速记">
+          <path d="M14 30 h34 l8 10 h44 a6 6 0 0 1 6 6 v46 a6 6 0 0 1 -6 6 H14 a6 6 0 0 1 -6 -6 V36 a6 6 0 0 1 6 -6 z" fill="#fdf3dd" stroke="#e8b44a" stroke-width="2.5" stroke-linejoin="round"/>
+          <text x="57" y="70" text-anchor="middle" font-family="-apple-system,'PingFang SC','Noto Sans SC',sans-serif" font-size="13" font-weight="800" fill="#a06a12">备考资料包</text>
+          <text x="57" y="88" text-anchor="middle" font-family="-apple-system,'PingFang SC','Noto Sans SC',sans-serif" font-size="11" font-weight="800" fill="#c8102e">免费领</text>
+          <g font-family="-apple-system,'PingFang SC','Noto Sans SC',sans-serif" font-size="12" fill="#4a2c12">
+            <text x="128" y="34">近一年真题汇编</text>
+            <text x="128" y="56">高频考点手册</text>
+            <text x="128" y="78">行测秒题技巧集</text>
+            <text x="128" y="100">时政热点速记</text>
+          </g>
+          <g stroke="#1a7f5a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M112 28 l4 5 8 -9"/><path d="M112 50 l4 5 8 -9"/><path d="M112 72 l4 5 8 -9"/><path d="M112 94 l4 5 8 -9"/>
+          </g>
+        </svg>
+        <p class="ok-s" style="margin-top:6px"><strong>备考资料免费送</strong>：加上助教老师企业微信后，上面这些针对性备考资料直接发你，<strong>不用再到处买资料</strong>。</p>
+      </div>
+      <button class="camp-ok" id="campOk" type="button">✅ 确定，12月10日晚19:00开课见</button>
+    </div>
   </div>
 
   <h2 style="margin-top:26px;">报名要填什么</h2>
@@ -486,25 +551,6 @@
     <li><strong>报名抽奖怎么抽？</strong>报名即自动获得资格，全场随机抽取 10 名同学送价值 1,980 元技巧课（近 120 课时，覆盖行测、职测全部板块），获奖名单随获奖公示一起公布。</li>
     <li><strong>对活动有疑问找谁？</strong>通过页面下方「关注微信公众号」联系我们，逐条回复。</li>
   </ul>
-</section>
-
-<section>
-  <h2>奖品预算（内部参考）</h2>
-  <div class="budget">
-    <table>
-      <tr><th>奖项</th><th>奖品</th><th>名额</th><th>小计</th></tr>
-      <tr><td>一等奖</td><td>米家无雾加湿器 3-800</td><td>1</td><td>589 元</td></tr>
-      <tr><td>二等奖</td><td>米家台灯 2 Lite</td><td>5</td><td>1,245 元</td></tr>
-      <tr><td>三等奖</td><td>米家保温杯弹盖版</td><td>10</td><td>990 元</td></tr>
-      <tr><td>进步奖</td><td>京东 E 卡 50 元</td><td>2</td><td>100 元</td></tr>
-      <tr><td>诚信奖</td><td>京东 E 卡 30 元</td><td>3</td><td>90 元</td></tr>
-      <tr><td>前三名分享报酬</td><td>现金（讲义＋心得＋直播分享）</td><td>3</td><td>900 元</td></tr>
-      <tr><td>报名抽奖</td><td>价值 1,980 元技巧课（近 120 课时）</td><td>10</td><td>自有课程，无现金成本</td></tr>
-      <tr class="total"><td>合计</td><td>—</td><td>34</td><td>约 3,914 元</td></tr>
-    </table>
-    <p class="note">价格为撰写方案时的电商参考价，下单以实际页面价为准；名额与预算可再调。</p>
-  </div>
-  <p class="note">训练营报名单独建统计池：手机号、勾选项逐条核对，确保信息准确；已参加过 1 元课 / 0 元体验课的手机号自动取消训练营勾选，不重复入池；重复提交的手机号提示「数据重复」，不能重复参与。</p>
 </section>
 
 <section class="sponsor" data-image-unit data-image-state="available">
@@ -597,8 +643,8 @@
 <script>
 /* ===== 顶部开考倒计时 + 开始考试入口 ===== */
 (function(){
-  var START = new Date('2026-12-13T14:00:00+08:00').getTime();
-  var END = new Date('2026-12-13T16:00:00+08:00').getTime();
+  var START = new Date('2026-12-13T19:00:00+08:00').getTime();
+  var END = new Date('2026-12-13T21:00:00+08:00').getTime();
   var EXAM_URL = 'kaoshi.html'; /* 试卷做好后按此文件名上传，到点按钮自动可进考场 */
   var cdT = document.getElementById('cdT'), cdV = document.getElementById('cdV'),
       go = document.getElementById('examGo'), note = document.getElementById('examNote');
@@ -617,7 +663,7 @@
       st = 'before';
     } else if (now <= END) {
       cdT.textContent = '考试进行中';
-      cdV.textContent = '14:00–16:00';
+      cdV.textContent = '19:00–21:00';
       go.textContent = '进入考场';
       st = 'during';
     } else {
@@ -644,11 +690,42 @@
   go.addEventListener('click', function(){
     var st = tick();
     if (st === 'before') {
-      note.textContent = '还没开考！2026年12月13日（周日）14:00 准时开考，先在下方报名并关注公众号「考公上岸圈」等开考。';
+      note.textContent = '还没开考！2026年12月13日（周日）19:00 准时开考，先在下方报名并关注公众号「考公上岸圈」等开考。';
       note.classList.add('show');
       setTimeout(function(){ note.classList.remove('show'); }, 6000);
     } else if (st === 'during') {
       window.location.href = EXAM_URL;
+    }
+  });
+})();
+</script>
+
+<script>
+/* ===== 顶部转发拉新：复制邀请链接 + 微信转发指引 ===== */
+(function(){
+  var btn = document.getElementById('topShare'), tip = document.getElementById('shareTip');
+  if (!btn) return;
+  function myCode(){
+    try { var r = JSON.parse(localStorage.getItem('yc-mock-mine-v1') || 'null'); return (r && r.code) ? r.code : ''; } catch(e){ return ''; }
+  }
+  function showTip(msg){ tip.textContent = msg; tip.classList.add('show'); setTimeout(function(){ tip.classList.remove('show'); }, 9000); }
+  function copyText(text, okMsg){
+    function ok(){ showTip(okMsg); }
+    function fb(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;left:-999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch(e) { showTip('复制失败，请长按选中上方地址栏手动复制'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fb); else fb();
+  }
+  btn.addEventListener('click', function(){
+    var code = myCode(), base = location.origin + location.pathname;
+    if (code) {
+      copyText(base + '?ref=' + code, '✅ 你的专属邀请链接已复制：去微信粘贴发给同学，或点右上角「···」转发朋友圈；每邀 5 人报名且刷题满 100 题就送备考包！');
+    } else {
+      copyText(base, '✅ 活动链接已复制，去微信转发给同学吧；报名成功后回来点「转发给同学」，就能拿到你的专属邀请码。');
     }
   });
 })();
@@ -708,6 +785,19 @@
     document.getElementById('doneCode').textContent = rec.code;
     document.getElementById('doneT').textContent = mine ? '你已报名过，无需重复提交' : '报名成功！';
     document.getElementById('campTip').style.display = rec.camp ? 'block' : 'none';
+    /* 训练营确认按钮：点一次即确认，状态记住 */
+    var campOkBtn = document.getElementById('campOk');
+    if (campOkBtn) {
+      var campConfirmed = false;
+      try { campConfirmed = localStorage.getItem('yc-mock-camp-ok') === '1'; } catch(e) {}
+      if (campConfirmed) { campOkBtn.classList.add('confirmed'); campOkBtn.textContent = '✅ 已确认 · 12月10日晚19:00开课见！'; }
+      campOkBtn.onclick = function(){
+        if (campOkBtn.classList.contains('confirmed')) return;
+        campOkBtn.classList.add('confirmed');
+        campOkBtn.textContent = '✅ 已确认 · 12月10日晚19:00开课见！';
+        try { localStorage.setItem('yc-mock-camp-ok', '1'); } catch(e) {}
+      };
+    }
     try { localStorage.setItem(LS_MINE, JSON.stringify(rec)); } catch(e) {}
     /* 邀请统计 */
     poolRead(POOL, function(d){
