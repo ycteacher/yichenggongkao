@@ -2165,7 +2165,9 @@ document.addEventListener('click', function(e){
     }else{
       head+='<div class="yc-dash-empty">还没有刷题记录，去首页挑一个模块开始，这里会实时长出你的能力地图。</div>';
     }
-    el.innerHTML=head;
+    /* 关键：内容不变时不写 DOM——本卡片由 MutationObserver 驱动重渲染，
+       无条件 innerHTML 会再次触发 observer 形成无限循环、占死主线程 */
+    if (el.__ycLast !== head) { el.__ycLast = head; el.innerHTML = head; }
   }
 
   /* ---------- 打卡周历（数据源 yicheng-gk-checkin-v1，每日首次打开自动打卡） ---------- */
@@ -2199,11 +2201,13 @@ document.addEventListener('click', function(e){
       cells+='<div class="yc-ck-day"><span class="yc-ck-dow">'+DOWS[i]+'</span>'+
         '<span class="'+cls+'">'+(future?"·":(on?"✓":d.getDate()))+'</span></div>';
     }
-    el.innerHTML='<div class="yc-dash-head"><span class="yc-ck-title">📅 本周打卡</span>'+
+    var ckHtml='<div class="yc-dash-head"><span class="yc-ck-title">📅 本周打卡</span>'+
       (streak?'<span class="yc-dash-streak">🔥 连续 '+streak+' 天</span>':'')+'</div>'+
       (ck.length?'<div class="yc-ck-sub">每天打开应用即自动打卡，已坚持 '+ck.length+' 天</div>'
                 :'<div class="yc-ck-sub">登录后开始打卡：每天打开应用即自动记录，坚持刷题不断档</div>')+
       '<div class="yc-ck-week">'+cells+'</div>';
+    /* 同驾驶舱：先建串再比对，内容不变不写 DOM，防 MutationObserver 循环 */
+    if (el.__ycLast !== ckHtml) { el.__ycLast = ckHtml; el.innerHTML = ckHtml; }
   }
 
   /* ---------- 今日计划悬浮按钮（FAB + 弹层，图推题库已清零，任务列表用类比推理替代） ---------- */
