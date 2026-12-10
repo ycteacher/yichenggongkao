@@ -6312,8 +6312,13 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-mk-banner .yc-mk-go{flex:none;background:#fff;border:1.5px solid #15803D;color:#15803D;border-radius:999px;padding:8px 20px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;transition:background .15s}',
     '.yc-mk-banner .yc-mk-go:hover{background:#EAF4EC}',
     /* 首页：Hero 区 */
-    '.yc-hero{padding:26px 28px}',
-    '.yc-hero .yc-hero-brand{font-size:22px;font-weight:900;color:#1F2937;letter-spacing:.5px}',
+    '.yc-hero{padding:26px 28px;display:flex;align-items:center;gap:26px}',
+    '.yc-hero .yc-hero-l{flex:1;min-width:0}',
+    '.yc-hero .yc-hero-r{flex:none}',
+    '.yc-hero .yc-hero-mascot{width:190px;height:190px;object-fit:cover;border-radius:24px;display:block;box-shadow:0 14px 34px rgba(79,70,229,.22)}',
+    '.yc-hero .yc-hero-brand{font-size:19px;font-weight:800;color:#6B7280;letter-spacing:2px}',
+    '.yc-hero .yc-hero-slogan{font-size:32px;font-weight:900;color:#1F2937;letter-spacing:1px;margin-top:4px;line-height:1.25}',
+    '.yc-hero .yc-hero-slogan em{font-style:normal;color:#15803D}',
     '.yc-hero .yc-count{font-size:13.5px;color:#6B7280;margin-top:8px}',
     '.yc-hero .yc-count b{color:#15803D}',
     '.yc-hero .yc-hero-ctas{display:flex;align-items:stretch;gap:12px;margin-top:16px;flex-wrap:wrap}',
@@ -6339,6 +6344,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-ck7-dot.on{background:#15803D;border-color:#15803D;color:#fff}',
     '.yc-ck7-dot.today{border-color:#15803D;color:#15803D;font-weight:800}',
     '.yc-ck7-dot.on.today{color:#fff}',
+    '.yc-ck7-claim{margin-top:12px;width:100%;background:#15803D;color:#fff;border:none;border-radius:10px;padding:11px 0;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;transition:opacity .15s}',
+    '.yc-ck7-claim:hover:not(:disabled){opacity:.9}',
+    '.yc-ck7-claim:disabled{background:#E8ECF2;color:#9CA3AF;cursor:default}',
     '.yc-ck7-s{font-size:12.5px;color:#9CA3AF}',
     /* 首页：核心入口 4 大卡 */
     '.yc-core4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}',
@@ -6558,21 +6566,25 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     banner.querySelector('.yc-mk-go').addEventListener('click', function () { try { if (window.YCMockPop) YCMockPop.show(); } catch (e) {} });
     colMain.appendChild(banner);
 
-    /* ① Hero：品牌标语 + 主 CTA（开始刷题 / 资料合集 / 讲堂） */
+    /* ① Hero：大标题「亿成公考 / 上岸，一步到位」+ 副标 + 吉祥物成成 + 3 按钮 */
     var hero = el('section', 'yc-card yc-hero');
     hero.innerHTML =
-      '<div class="yc-hero-brand">亿成公考 · 上岸更近一步</div>' +
-      '<div class="yc-count">' +
-        (dl === null
-          ? '📅 还没设置考试日期 <a href="#/me" style="color:#15803D">去设置</a>，备考更有节奏'
-          : (dl > 0 ? '📅 距离考试 <b>' + dl + '</b> 天' : (dl === 0 ? '📅 考试就是今天，稳住！' : '📅 考试已过 ' + (-dl) + ' 天，继续刷题保持手感'))) +
+      '<div class="yc-hero-l">' +
+        '<div class="yc-hero-brand">亿成公考</div>' +
+        '<div class="yc-hero-slogan">上岸，<em>一步到位</em></div>' +
+        '<div class="yc-count">' +
+          (dl === null
+            ? '📅 还没设置考试日期 <a href="#/me" style="color:#15803D">去设置</a>，备考更有节奏'
+            : (dl > 0 ? '📅 距离考试 <b>' + dl + '</b> 天' : (dl === 0 ? '📅 考试就是今天，稳住！' : '📅 考试已过 ' + (-dl) + ' 天，继续刷题保持手感'))) +
+        '</div>' +
+        '<div class="yc-hero-ctas">' +
+          '<button type="button" class="yc-go">开始刷题<small>' + esc(rt.label) + ' · 10 题一组</small></button>' +
+          '<button type="button" class="yc-cta2" data-u="./materials.html">📚 资料合集</button>' +
+          '<button type="button" class="yc-cta2" data-u="./videos.html">📺 讲堂必备</button>' +
+        '</div>' +
+        '<div class="yc-sub">55,000+ 真题免费刷 · 做完自动记入学习报告，答对还有积分拿</div>' +
       '</div>' +
-      '<div class="yc-hero-ctas">' +
-        '<button type="button" class="yc-go">开始刷题<small>' + esc(rt.label) + ' · 10 题一组</small></button>' +
-        '<button type="button" class="yc-cta2" data-u="./materials.html">📚 资料合集</button>' +
-        '<button type="button" class="yc-cta2" data-u="./videos.html">📺 讲堂</button>' +
-      '</div>' +
-      '<div class="yc-sub">做完自动记入学习报告，答对还有积分拿</div>';
+      '<div class="yc-hero-r"><img class="yc-hero-mascot" src="./assets/yc-mascot.svg?v=1" alt="吉祥物成成"></div>';
     hero.querySelector('.yc-go').addEventListener('click', function () { startQuiz(rt.mod, 10); });
     hero.querySelectorAll('.yc-cta2').forEach(function (b) {
       b.addEventListener('click', function () { location.href = b.dataset.u; });
@@ -6607,19 +6619,33 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       cells += '<div class="yc-ck7-day"><span class="yc-ck7-dow">' + DOWS[ci] + '</span>' +
         '<span class="yc-ck7-dot' + (on ? ' on' : '') + (ds === today() ? ' today' : '') + '">' + (future ? '·' : (on ? '✓' : d.getDate())) + '</span></div>';
     }
+    var bonusKey = 'yicheng-gk-checkin-bonus-v1', bonus = null;
+    try { bonus = JSON.parse(localStorage.getItem(bonusKey) || 'null'); } catch (e) { bonus = null; }
+    var bonusGot = !!(bonus && bonus.date === today());
     ckCard.innerHTML =
       '<div class="yc-card-h"><span class="yc-card-t">📅 学习打卡</span><span class="yc-ck7-streak">🔥 连续 ' + streakFromCheckin() + ' 天</span></div>' +
       '<div class="yc-ck7-week">' + cells + '</div>' +
-      '<div class="yc-ck7-s">' + (ck.length ? '每天打开应用即自动打卡，已坚持 ' + ck.length + ' 天' : '每天打开应用即自动记录，坚持刷题不断档') + '</div>';
+      '<div class="yc-ck7-s">' + (ck.length ? '每天打开应用即自动打卡，已坚持 ' + ck.length + ' 天' : '每天打开应用即自动记录，坚持刷题不断档') + '</div>' +
+      '<button type="button" class="yc-ck7-claim"' + (bonusGot ? ' disabled' : '') + '>' + (bonusGot ? '✓ 今日已领' : '领积分 +5') + '</button>';
+    ckCard.querySelector('.yc-ck7-claim').addEventListener('click', function () {
+      if (bonusGot) { toast('今天已领过打卡积分，明天再来'); return; }
+      if (typeof window.addPoints === 'function') window.addPoints(5, '每日打卡奖励', '首页打卡卡领取');
+      try { localStorage.setItem(bonusKey, JSON.stringify({ date: today() })); } catch (e) {}
+      bonusGot = true;
+      var btn = ckCard.querySelector('.yc-ck7-claim');
+      btn.disabled = true; btn.textContent = '✓ 今日已领';
+      refreshHeader();
+      toast('打卡积分 +5 已到账，已连续打卡 ' + streakFromCheckin() + ' 天！');
+    });
     colMain.appendChild(ckCard);
 
     /* ④ 核心入口 4 大卡：题库 / 专项 / 申论 / 模考 */
     var core = el('div', 'yc-core4');
     [
-      { ic: '✏️', t: '题库刷题', s: '55,000+ 真题任你刷', u: '#/qbank' },
+      { ic: '✏️', t: '行测题库', s: '55,000+ 真题任你刷', u: '#/qbank' },
       { ic: '🎯', t: '专项练习', s: '按模块逐个击破', u: '#/special' },
-      { ic: '📝', t: '申论资料', s: '预测卷 · 讲义 · 押题', u: './materials.html' },
-      { ic: '🏆', t: '模考大赛', s: '12·13 全真模考', u: '#/mokao' }
+      { ic: '📝', t: '申论题库', s: '预测卷 · 押题卷 · 范文', u: './materials.html' },
+      { ic: '📖', t: '申论专项', s: '冲刺讲义 · 逐题带练', u: './materials.html#sec-yuce' }
     ].forEach(function (c) {
       var b = el('button', 'yc-core', '<span class="yc-core-ic">' + c.ic + '</span><b>' + c.t + '</b><span>' + c.s + '</span>');
       b.type = 'button';
@@ -6653,31 +6679,6 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     modsCard.appendChild(grid);
     colMain.appendChild(modsCard);
 
-    var quickCard = el('section', 'yc-card');
-    quickCard.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">快捷功能</span></div>';
-    var qg = el('div', 'yc-quick');
-    [
-      { ic: '📚', t: '历年真题', s: '历年真题 · 分类刷', u: './sprint.html' },
-      { ic: '📕', t: '错题重练', s: '只练没掌握的题', u: '#/wrong' },
-      { ic: '🎯', t: '专项突破', s: '按模块逐个击破', u: '#/special' },
-      { ic: '🏆', t: '模考排行', s: '全真模拟 · 真实排名', u: '#/mokao' },
-      { ic: '📊', t: '学习报告', s: '进度与正确率分析', u: '#/report' },
-      { ic: '🎁', t: '积分商城', s: '积分兑好礼', u: './gift.html' },
-      { ic: '📺', t: '课程下载', s: '方法精讲 · 真题带练', u: './videos.html' },
-      { ic: '📣', t: '考试详情', s: '最新招考公告', u: './notices.html' },
-      { ic: '📷', t: '拍照讲解', s: '拍照让 AI 讲题', u: './scan.html' },
-      { ic: '⚡', t: '速算训练', s: '每天 3 分钟提速', u: '#/calc' },
-      { ic: '📅', t: '每日打卡', s: '打开就自动打卡', u: '#/me' },
-      { ic: '📥', t: '备考资料', s: '讲义 · 押题卷 · 预测卷', u: './materials.html' },
-      { ic: '📝', t: '考后对答案', s: '回忆版真题已上架', u: './duisheng.html' }
-    ].forEach(function (q) {
-      var b = el('button', 'yc-qk', '<span class="yc-qk-ic">' + q.ic + '</span><span><b>' + q.t + '</b><span>' + q.s + '</span></span>');
-      b.type = 'button';
-      b.addEventListener('click', function () { location.href = q.u; });
-      qg.appendChild(b);
-    });
-    quickCard.appendChild(qg);
-    colMain.appendChild(quickCard);
     colMain.querySelector('[data-go="special"]').addEventListener('click', function () { location.hash = '#/special'; });
 
     /* 右栏：习惯养成（横向卡片，数据 2×3 网格，环形图纯 CSS conic-gradient） */
@@ -6703,46 +6704,6 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     dash.appendChild(wrap);
     dash.appendChild(el('div', 'yc-streak', '🔥 连续打卡 <b>' + streakFromCheckin() + '</b> 天 · 每天打开就自动打卡'));
     colSide.appendChild(dash);
-
-    /* 右栏：学习报告 */
-    var rep = el('section', 'yc-card');
-    rep.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">📈 六模块正确率</span><button type="button" class="yc-card-more" data-go="report">详情 ›</button></div>';
-    SIX.forEach(function (k) {
-      var mp = s.moduleProgress[k] || {};
-      var a = mp.answered || 0, c = mp.correct || 0;
-      var r = a ? Math.round(c / a * 100) : 0;
-      rep.appendChild(el('div', 'yc-rb-row',
-        '<span class="yc-rb-n">' + modName(k) + '</span>' +
-        '<div class="yc-rb-bar"><i style="width:' + (a ? Math.max(r, 2) : 0) + '%"></i></div>' +
-        '<span class="yc-rb-v">' + (a ? r + '%' : '—') + '</span>'));
-    });
-    colSide.appendChild(rep);
-
-    /* 右栏：每日时政/热榜 */
-    var daily = el('section', 'yc-card');
-    daily.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">📰 每日时政 · 热榜</span></div><div class="yc-empty">加载中…</div>';
-    colSide.appendChild(daily);
-    colSide.querySelector('[data-go="report"]').addEventListener('click', function () { location.hash = '#/report'; });
-    fetch('./assets/daily-content.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        daily.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">📰 每日时政 · 热榜</span><span style="font-size:12px;color:#9CA3AF">' + esc(d.date || '') + '</span></div>';
-        if (d.shizheng) {
-          var zt = el('div', '',
-            '<div class="yc-daily-t">' + esc(d.shizheng.title) + '</div>' +
-            '<div class="yc-daily-s">' + esc(d.shizheng.summary || '') + '</div>' +
-            '<div class="yc-daily-src">时政 · ' + esc(d.shizheng.source || '') + '</div>');
-          zt.querySelector('.yc-daily-t').addEventListener('click', function () { if (d.shizheng.url) window.open(d.shizheng.url, '_blank'); });
-          daily.appendChild(zt);
-        }
-        (d.hot || []).slice(0, 3).forEach(function (h, i) {
-          var it = el('div', 'yc-hot-item', '<span class="yc-hot-no">' + (i + 1) + '</span><span>' + esc(h.title) + '</span>');
-          it.addEventListener('click', function () { if (h.url) window.open(h.url, '_blank'); });
-          daily.appendChild(it);
-        });
-        if (!(d.shizheng) && !(d.hot || []).length) daily.appendChild(el('div', 'yc-empty', '今日内容更新中'));
-      })
-      .catch(function () { daily.querySelector('.yc-empty') && (daily.querySelector('.yc-empty').textContent = '今日内容稍后更新'); });
   }
 
   /* ---------- 视图：题库刷题 / 专项练习 ---------- */
