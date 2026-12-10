@@ -109,7 +109,7 @@
       /* 版本统一来源：assets/qbank-index.json 的 v 字段；禁止在页面多处手写版本号 */
       try{
         var K="yc-page-ver";
-        var FALLBACK="tt167"; /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（历史版本注释已折叠：此前多轮追加的未闭合注释导致本脚本块语法错误、FALLBACK 实际未定义，2026-12-10 修复） */
+        var FALLBACK="tt168"; /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（历史版本注释已折叠：此前多轮追加的未闭合注释导致本脚本块语法错误、FALLBACK 实际未定义，2026-12-10 修复） */
         function fixIcons(v){
           try{
             var i1=document.querySelector('link[rel="icon"]'),i2=document.querySelector('link[rel="apple-touch-icon"]'),og=document.querySelector('meta[property="og:image"]');
@@ -6102,22 +6102,70 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   function loadShard(file) {
     if (shardLoaded[file]) return Promise.resolve();
     shardLoaded[file] = true;
-    return new Promise(function (res) {
-      var s = document.createElement('script');
-      s.src = './assets/' + file + '.js?v=' + (bankIdx && bankIdx.v ? bankIdx.v : 'tt165');
-      s.onload = res; s.onerror = res;
-      document.head.appendChild(s);
-    });
+    var vv = bankIdx && bankIdx.v ? bankIdx.v : 'tt168';
+    function tryOnce(att) {
+      return new Promise(function (res) {
+        var s = document.createElement('script');
+        var base = './assets/' + file + '.js?v=' + vv;
+        s.src = att === 2 ? base + '&r=' + (Date.now() % 1000000) : base;
+        s.onload = function () { res(true); };
+        s.onerror = function () { res(false); };
+        document.head.appendChild(s);
+      });
+    }
+    var attempt = function (att) {
+      return tryOnce(att).then(function (ok) {
+        if (ok) return true;
+        if (att < 2) {
+          return new Promise(function (r) { setTimeout(r, att === 0 ? 600 : 1400); }).then(function () { return attempt(att + 1); });
+        }
+        window.__ycFailedFiles = window.__ycFailedFiles || {};
+        window.__ycFailedFiles[file] = 1;
+        return false;
+      });
+    };
+    return attempt(0);
+  }
+  function pcGapBanner(mod, have, want) {
+    try {
+      var el = document.getElementById('yc-bank-gap');
+      if (el && el.parentNode) el.parentNode.removeChild(el);
+      el = document.createElement('div');
+      el.id = 'yc-bank-gap';
+      el.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483001;background:#B02A2A;color:#fff;padding:12px 16px;font-size:14px;text-align:center;cursor:pointer;font-family:inherit';
+      el.textContent = '题库只加载了一部分（' + have + '/' + want + '），点这里重试';
+      el.onclick = function () {
+        var files = ((bankIdx && bankIdx.modules && bankIdx.modules[mod] && bankIdx.modules[mod].files) || []).filter(function (f) {
+          if (window.__ycFailedFiles && window.__ycFailedFiles[f]) { delete window.__ycFailedFiles[f]; delete shardLoaded[f]; return true; }
+          return false;
+        });
+        if (el.parentNode) el.parentNode.removeChild(el);
+        if (files.length) files.reduce(function (p, f) { return p.then(function () { return loadShard(f); }); }, Promise.resolve());
+      };
+      document.body.appendChild(el);
+    } catch (e) {}
   }
   function loadModule(mod) {
     return loadBankIndex().then(function (idx) {
       var files = (idx && idx.modules && idx.modules[mod] && idx.modules[mod].files) || [];
       return files.reduce(function (p, f) { return p.then(function () { return loadShard(f); }); }, Promise.resolve());
+    }).then(function () {
+      try {
+        var mi = bankIdx && bankIdx.modules && bankIdx.modules[mod];
+        var fail = window.__ycFailedFiles || {};
+        var hasFail = false;
+        for (var k in fail) { if (fail[k]) { hasFail = true; break; } }
+        if (mi && (mi.count | 0) > 0 && hasFail) {
+          var have = poolOf(mod).length, want = mi.count | 0;
+          if (have < want) pcGapBanner(mod, have, want);
+        }
+      } catch (e) {}
     });
   }
   function poolOf(mod) {
     var out = [];
     (window.YC_MORE_QBANKS || []).forEach(function (arr) {
+      if (arr && arr.length === 1 && Array.isArray(arr[0])) arr = arr[0];
       (arr || []).forEach(function (q) {
         if (q && q.module === mod && typeof q.prompt === 'string' && q.prompt && q.options && q.options.length === 4 &&
             (typeof q.answer === 'number' || Array.isArray(q.answer))) out.push(q);
