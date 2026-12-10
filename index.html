@@ -6338,6 +6338,26 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     'html[data-theme="dark"] .yc-sp-mod .yc-sp-cnt,html[data-theme="dark"] .yc-sp-tip{color:#9CA3AF}',
     'html[data-theme="dark"] .yc-sp-mod.on{background:#1F2A1F;border-color:#7FC79A}',
     'html[data-theme="dark"] .yc-sp-opt,html[data-theme="dark"] .yc-sp-custom button,html[data-theme="dark"] .yc-sp-custom input{background:#26292f;border-color:#33363c;color:#d1d5db}',
+    /* 全量照搬BALA施工令新增视图：三步判断/测评/收藏/笔记/时政/常识/知识拆解/计划/AI占位/内嵌页 */
+    '.yc-steps .yc-step{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:20px 22px;margin-bottom:14px}',
+    '.yc-steps .yc-step b{flex:none;width:30px;height:30px;border-radius:50%;background:#EAF4EC;color:#15803D;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}',
+    '.yc-steps .yc-step h3{margin:0 0 6px;font-size:16px;color:#1F2937}',
+    '.yc-steps .yc-step p{margin:0 0 12px;font-size:13.5px;color:#6B7280;line-height:1.7}',
+    '.yc-frame{max-width:1100px;margin:0 auto}',
+    '.yc-frame iframe{width:100%;height:calc(100vh - 130px);min-height:560px;border:1px solid #E8ECF2;border-radius:14px;background:#fff;display:block}',
+    '.yc-ai-chat{max-width:760px;margin:0 auto}',
+    '.yc-ai-msg{background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:16px 18px;margin-bottom:12px;font-size:14.5px;color:#374151;line-height:1.7}',
+    '.yc-ai-note{background:#F5F7FA;border:1px dashed #D1D5DB;border-radius:14px;padding:14px 18px;font-size:13px;color:#6B7280;text-align:center;line-height:1.8}',
+    '.yc-daily-item{background:#fff;border:1px solid #E8ECF2;border-radius:12px;padding:16px 18px;margin-bottom:12px;font-size:14px;color:#374151;line-height:1.8}',
+    '.yc-daily-item b{color:#15803D;font-size:13px;display:block;margin-bottom:6px}',
+    '.yc-kn-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}',
+    '.yc-kn-card{background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:18px 20px;text-align:left;cursor:pointer;font-family:inherit;transition:border-color .15s,box-shadow .15s}',
+    '.yc-kn-card:hover{border-color:#BFE0C8;box-shadow:0 6px 18px rgba(23,28,23,.07)}',
+    '.yc-kn-card b{font-size:15px;color:#1F2937;display:block;margin-bottom:6px}',
+    '.yc-kn-card span{font-size:13px;color:#6B7280;line-height:1.7;display:block}',
+    '.yc-kn-card .yc-kn-go{margin-top:10px;font-size:13px;color:#15803D;font-weight:700;display:block}',
+    'html[data-theme="dark"] .yc-step,html[data-theme="dark"] .yc-daily-item,html[data-theme="dark"] .yc-kn-card,html[data-theme="dark"] .yc-ai-msg{background:#1d2025;border-color:#2a2d33;color:#d1d5db}',
+    'html[data-theme="dark"] .yc-step h3,html[data-theme="dark"] .yc-kn-card b{color:#E8EAED}',
     /* 答题视图 */
     '.yc-quiz{max-width:900px;margin:0 auto}',
     '.yc-quiz-top{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:14px 20px;margin-bottom:16px}',
@@ -6499,20 +6519,25 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     });
     sb.appendChild(b);
   }
-  sbItem({ r: 'home', ic: '🏠', t: '首页' });
   sbGroup('题库练习');
   sbItem({ r: 'special', ic: '🎯', t: '专项练习' });
   sbItem({ r: 'qbank', ic: '✏️', t: '行测题库' });
-  sbItem({ r: 'wrong', ic: '📕', t: '错题本' });
+  sbItem({ r: 'wrong', ic: '📕', t: '错题集' });
+  sbItem({ r: 'fav', ic: '⭐', t: '收藏' });
+  sbItem({ r: 'notes', ic: '📝', t: '题目笔记' });
   sbGroup('学习工具');
-  sbItem({ r: 'mokao', ic: '🏆', t: '模考大赛' });
+  sbItem({ r: 'common', ic: '💡', t: '常识知识' });
+  sbItem({ r: 'news', ic: '📰', t: '今日时政' });
   sbItem({ r: 'calc', ic: '⚡', t: '速算训练' });
+  sbItem({ r: 'knowledge', ic: '🧩', t: '知识拆解' });
+  sbItem({ r: 'graph3d', ic: '🧊', t: '图推3D' });
+  sbItem({ r: 'plan', ic: '🗓️', t: '学习计划' });
+  sbItem({ r: 'ai-chat', ic: '🤖', t: 'AI聊天' });
+  sbGroup('申论');
+  sbItem({ r: 'shenlun', ic: '📄', t: '申论题库' });
+  sbItem({ r: 'shenlun-special', ic: '✍️', t: '申论专项' });
+  sbGroup('数据');
   sbItem({ r: 'report', ic: '📊', t: '学习报告' });
-  sbItem({ u: './kongjian.html', ic: '🧊', t: '图推3D' });
-  sbItem({ u: './scan.html', ic: '📷', t: '拍题讲解' });
-  sbItem({ u: './videos.html', ic: '🎬', t: '视频课' });
-  sbItem({ u: './materials.html', ic: '📚', t: '资料合集' });
-  sbItem({ u: './notices.html', ic: '📢', t: '考试通告' });
   sbItem({ r: 'me', ic: '👤', t: '个人中心' });
   shell.appendChild(sb);
 
@@ -6578,7 +6603,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   var currentRoute = '';
   function parseHash() {
     var h = location.hash || '#/home';
-    var m = h.match(/^#\/([a-z]+)(?:\?(.*))?$/);
+    var m = h.match(/^#\/([a-z-]+)(?:\?(.*))?$/);
     if (!m) return { r: 'home', q: {} };
     var q = {};
     (m[2] || '').split('&').forEach(function (p) {
@@ -6593,7 +6618,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   }
   function render() {
     var p = parseHash();
-    if (['home', 'qbank', 'special', 'wrong', 'mokao', 'calc', 'report', 'me'].indexOf(p.r) < 0) p.r = 'home';
+    if (['home', 'qbank', 'special', 'wrong', 'mokao', 'calc', 'report', 'me', 'mustread', 'assess', 'fav', 'notes', 'common', 'news', 'knowledge', 'plan', 'ai-chat', 'shenlun', 'shenlun-special', 'graph3d'].indexOf(p.r) < 0) p.r = 'home';
     if (quiz && p.r !== 'mokao') { renderQuiz(); return; } /* 答题进行中：路由变化不打断作答 */
     if (quiz && p.r === 'mokao') { quiz = null; } /* 进入模考视图即结束逐题练习 */
     currentRoute = p.r;
@@ -6611,6 +6636,18 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     else if (p.r === 'calc') viewCalc();
     else if (p.r === 'report') viewReport();
     else if (p.r === 'me') viewMe();
+    else if (p.r === 'mustread') viewMustread();
+    else if (p.r === 'assess') viewAssess();
+    else if (p.r === 'fav') viewFav();
+    else if (p.r === 'notes') viewNotes();
+    else if (p.r === 'common') viewCommon();
+    else if (p.r === 'news') viewNews();
+    else if (p.r === 'knowledge') viewKnowledge();
+    else if (p.r === 'plan') viewPlan();
+    else if (p.r === 'ai-chat') viewAiChat();
+    else if (p.r === 'shenlun') viewEmbed('./shenlun.html', '申论题库', '给定材料 + 作答方格，写完提交AI批改参考');
+    else if (p.r === 'shenlun-special') viewEmbed('./shenlun.html', '申论专项', '按题型分类专项作答：归纳概括/综合分析/提出对策/应用文/大作文');
+    else if (p.r === 'graph3d') viewEmbed('./kongjian.html', '图推3D', '立体图形旋转观察，空间构造专项训练');
     refreshHeader();
   }
   window.addEventListener('hashchange', render);
@@ -7237,6 +7274,336 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     instRow.appendChild(ib);
     set.appendChild(instRow);
     grid.appendChild(set);
+  }
+
+  /* ---------- 视图：进站必读三步判断页（BALA式：①考什么②什么水平③练什么，每步一个按钮） ---------- */
+  function viewMustread() {
+    colMain.appendChild(el('h1', 'yc-page-h', '进站必读'));
+    colMain.appendChild(el('p', 'yc-page-s', '三步定方向，少走弯路，直接开刷'));
+    var box = el('div', 'yc-steps');
+    colMain.appendChild(box);
+    var dir = lsGet('yicheng-gk-dir-v1');
+    box.innerHTML =
+      '<div class="yc-step"><b>1</b><div><h3>① 考什么</h3><p>先定方向：地区 + 考试类别 + 考试时间。定好后首页、练习、模考都按你的方向匹配。' +
+        (dir && dir.region ? '（当前：' + esc(dir.region) + ' · ' + esc(dir.cat || '') + '）' : '（还没设置）') + '</p>' +
+        '<button type="button" class="yc-btn pri" data-g="#/assess">去定方向</button></div></div>' +
+      '<div class="yc-step"><b>2</b><div><h3>② 什么水平</h3><p>花十分钟做个学习测评摸底，心里有数；赶时间就直接开刷，做完自动出正确率。</p>' +
+        '<button type="button" class="yc-btn pri" data-g="#/assess">先做个测评</button> <button type="button" class="yc-btn ghost" data-g="#/special">直接刷题</button></div></div>' +
+      '<div class="yc-step"><b>3</b><div><h3>③ 练什么</h3><p>按学习计划每天刷一轮：常识和言语题量大先上手，弱项自动优先，考前参加模考练节奏。</p>' +
+        '<button type="button" class="yc-btn pri" data-g="#/plan">看我的学习计划</button></div></div>';
+    box.querySelectorAll('[data-g]').forEach(function (b) {
+      b.addEventListener('click', function () { location.hash = b.dataset.g; });
+    });
+  }
+
+  /* ---------- 视图：学习测评（选方向→自定义组题→逐题作答→判分出分→专属报告） ---------- */
+  function viewAssess() {
+    colMain.appendChild(el('h1', 'yc-page-h', '学习测评'));
+    colMain.appendChild(el('p', 'yc-page-s', '选方向 → 自定义组题 → 逐题作答 → 判分出分 → 专属报告'));
+    var dir = lsGet('yicheng-gk-dir-v1') || {};
+    /* 第一步：选方向 */
+    var s1 = el('section', 'yc-card');
+    s1.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">① 选方向</span></div>';
+    var dirRow = el('div', 'yc-me-row', '<span>地区</span>');
+    var region = el('input'); region.type = 'text'; region.placeholder = '如：河南'; region.value = dir.region || '';
+    region.style.cssText = 'flex:1;height:36px;border:1px solid #E8ECF2;border-radius:10px;padding:0 12px;font-family:inherit;box-sizing:border-box';
+    dirRow.appendChild(region); s1.appendChild(dirRow);
+    var catRow = el('div', 'yc-me-row', '<span>类别</span>');
+    var cat = el('select');
+    ['国考', '省考', '事业编', '教师编', '军队文职', '央国企'].forEach(function (c) {
+      var o = el('option', '', c); o.value = c; if ((dir.cat || '省考') === c) o.selected = true; cat.appendChild(o);
+    });
+    cat.style.cssText = 'flex:1;height:36px;border:1px solid #E8ECF2;border-radius:10px;padding:0 12px;font-family:inherit;box-sizing:border-box';
+    catRow.appendChild(cat); s1.appendChild(catRow);
+    var saveDir = el('button', 'yc-btn ghost', '保存方向');
+    saveDir.type = 'button';
+    saveDir.addEventListener('click', function () {
+      if (!region.value.trim()) { toast('先填地区，如：河南'); return; }
+      lsSet('yicheng-gk-dir-v1', { region: region.value.trim(), cat: cat.value, ym: '2027-03', at: new Date().toISOString() });
+      toast('方向已保存：' + region.value.trim() + ' · ' + cat.value);
+    });
+    s1.appendChild(saveDir);
+    colMain.appendChild(s1);
+    /* 第二步：自定义组题（模块 + 题量） */
+    var s2 = el('section', 'yc-card');
+    s2.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">② 自定义组题</span></div>' +
+      '<div class="yc-plan-s" style="margin-bottom:10px">勾选要测的模块（至少 1 个），每个模块出 N 题：</div>';
+    var modRow = el('div'); modRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px';
+    var picked = {};
+    SIX.forEach(function (k) {
+      var meta = null; for (var i = 0; i < MODS.length; i++) if (MODS[i].k === k) meta = MODS[i];
+      var lb = el('label', '', '<input type="checkbox" value="' + k + '"' + (k === 'changshi' ? ' checked' : '') + '> ' + meta.ic + ' ' + meta.n);
+      lb.style.cssText = 'display:flex;align-items:center;gap:6px;font-size:14px;color:#374151;cursor:pointer;background:#F5F7FA;border:1px solid #E8ECF2;border-radius:999px;padding:8px 14px';
+      lb.querySelector('input').addEventListener('change', function (e) { if (e.target.checked) picked[k] = 1; else delete picked[k]; });
+      picked[k] = k === 'changshi' ? 1 : undefined; if (!picked[k]) delete picked[k];
+      modRow.appendChild(lb);
+    });
+    s2.appendChild(modRow);
+    var cntRow = el('div', 'yc-me-row', '<span>每模块题量</span>');
+    var cnt = el('select');
+    [5, 10, 20].forEach(function (n) { var o = el('option', '', n + ' 题'); o.value = n; if (n === 10) o.selected = true; cnt.appendChild(o); });
+    cnt.style.cssText = 'flex:1;height:36px;border:1px solid #E8ECF2;border-radius:10px;padding:0 12px;font-family:inherit;box-sizing:border-box';
+    cntRow.appendChild(cnt); s2.appendChild(cntRow);
+    colMain.appendChild(s2);
+    /* 第三步：开始测评 → 逐题作答 → 判分出分 → 专属报告 */
+    var go = el('button', 'yc-btn pri', '开始测评 ›');
+    go.type = 'button';
+    go.style.cssText = 'width:100%;padding:14px;font-size:16px';
+    go.addEventListener('click', function () {
+      var mods = Object.keys(picked);
+      if (!mods.length) { toast('先勾选至少 1 个模块'); return; }
+      if (guestOver()) { try { window.YCGuestCap.showLock('qz'); } catch (e) {} return; }
+      toast('题库加载中，稍等一下…');
+      Promise.all(mods.map(loadModule)).then(function () {
+        var list = [];
+        mods.forEach(function (k) {
+          var pool = poolOf(k).filter(function (q) { return dedupOk(q.id); });
+          if (pool.length < 3) pool = poolOf(k);
+          list = list.concat(shuffle(pool).slice(0, +cnt.value));
+        });
+        if (!list.length) { toast('题库加载失败，请稍后再试'); return; }
+        beginQuiz('assess', shuffle(list));
+        quiz.assess = true; /* 测评卷：交卷后给「查看专属报告」入口 */
+      });
+    });
+    colMain.appendChild(go);
+  }
+
+  /* ---------- 视图：收藏（yicheng-gk-fav-v1，可重练/移除） ---------- */
+  function viewFav() {
+    colMain.appendChild(el('h1', 'yc-page-h', '收藏'));
+    colMain.appendChild(el('p', 'yc-page-s', '刷题时点「☆ 收藏」的题都在这里，可重练、可移除'));
+    var ids = lsGet('yicheng-gk-fav-v1') || [];
+    if (!Array.isArray(ids)) ids = [];
+    var box = el('div');
+    colMain.appendChild(box);
+    if (!ids.length) {
+      box.appendChild(el('div', 'yc-empty', '还没有收藏的题，刷题时点「☆ 收藏」就会出现在这里'));
+      return;
+    }
+    var status = el('p', 'yc-page-s', '共 ' + ids.length + ' 道 · 题库内容加载中…');
+    colMain.insertBefore(status, box);
+    var table = el('table', 'yc-wrong-tb');
+    table.innerHTML = '<thead><tr><th style="width:55%">题目</th><th>模块</th><th>操作</th></tr></thead>';
+    var tbody = el('tbody');
+    table.appendChild(tbody);
+    box.appendChild(table);
+    var found = {};
+    function row(q) {
+      if (found[q.id] || !q) return;
+      found[q.id] = 1;
+      var tr = el('tr');
+      tr.innerHTML =
+        '<td class="yc-w-prompt">' + esc(String(q.prompt).replace(/<[^>]+>/g, '').slice(0, 60)) + '</td>' +
+        '<td>' + esc(modName(q.module)) + '</td>' +
+        '<td class="yc-w-act"><button type="button" data-a="redo">重练</button><button type="button" data-a="rm" class="mastered">移除</button></td>';
+      tr.querySelector('[data-a="redo"]').addEventListener('click', function () { startQuiz(q.module, 1, [q]); });
+      tr.querySelector('[data-a="rm"]').addEventListener('click', function () {
+        try {
+          var cur = lsGet('yicheng-gk-fav-v1') || [];
+          var i = cur.indexOf(q.id);
+          if (i > -1) { cur.splice(i, 1); lsSet('yicheng-gk-fav-v1', cur); }
+        } catch (e) {}
+        if (tr.parentNode) tr.parentNode.removeChild(tr);
+        toast('已从收藏移除');
+      });
+      tbody.appendChild(tr);
+    }
+    var mods = FIVE.concat(MODS.map(function (m) { return m.k; }).filter(function (k) { return FIVE.indexOf(k) < 0; }));
+    (function next(mi) {
+      if (mi >= mods.length) {
+        status.textContent = '共 ' + ids.length + ' 道 · 已加载可显示的收藏（其余在更深分片中，刷到时会自动出现）';
+        if (!tbody.children.length) box.innerHTML = '<div class="yc-empty">收藏内容加载中，稍等片刻</div>';
+        return;
+      }
+      loadModule(mods[mi]).then(function () {
+        poolOf(mods[mi]).forEach(function (q) { if (ids.indexOf(q.id) > -1) row(q); });
+        next(mi + 1);
+      });
+    })(0);
+  }
+
+  /* ---------- 视图：题目笔记（yicheng-gk-notes-v1，与手机端同一数据源） ---------- */
+  function viewNotes() {
+    colMain.appendChild(el('h1', 'yc-page-h', '题目笔记'));
+    colMain.appendChild(el('p', 'yc-page-s', '随手记、分类保存，手机电脑同步'));
+    var KEY = 'yicheng-gk-notes-v1';
+    var CATS = ['未分类', '常识判断', '言语理解', '判断推理', '数量关系', '资料分析', '申论', '面试', '其他'];
+    function readNotes() {
+      try {
+        var d = JSON.parse(localStorage.getItem(KEY) || '{}');
+        return Array.isArray(d.notes) ? d.notes : (Array.isArray(d) ? d : []);
+      } catch (e) { return []; }
+    }
+    function writeNotes(list) { try { localStorage.setItem(KEY, JSON.stringify({ v: 1, notes: list })); } catch (e) {} }
+    var form = el('section', 'yc-card');
+    form.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">✏️ 新建笔记</span></div>';
+    var tin = el('input'); tin.type = 'text'; tin.placeholder = '标题（可留空）';
+    tin.style.cssText = 'width:100%;box-sizing:border-box;height:38px;border:1px solid #E8ECF2;border-radius:10px;padding:0 12px;font-family:inherit;margin-bottom:10px';
+    var csel = el('select');
+    CATS.forEach(function (c) { var o = el('option', '', c); o.value = c; csel.appendChild(o); });
+    csel.style.cssText = 'height:34px;border:1px solid #E8ECF2;border-radius:999px;padding:0 12px;font-family:inherit;margin-bottom:10px';
+    var cin = el('textarea'); cin.rows = 4; cin.placeholder = '写点什么…';
+    cin.style.cssText = 'width:100%;box-sizing:border-box;border:1px solid #E8ECF2;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;resize:vertical;margin-bottom:10px';
+    var save = el('button', 'yc-btn pri', '保存笔记');
+    save.type = 'button';
+    form.appendChild(tin); form.appendChild(csel); form.appendChild(cin); form.appendChild(save);
+    colMain.appendChild(form);
+    var listBox = el('div');
+    colMain.appendChild(listBox);
+    function paint() {
+      var notes = readNotes();
+      listBox.innerHTML = '';
+      if (!notes.length) { listBox.appendChild(el('div', 'yc-empty', '还没有笔记，上面写一条试试')); return; }
+      notes.forEach(function (n) {
+        var d = new Date(n.ts || 0);
+        var item = el('div', 'yc-daily-item',
+          '<b>' + esc(n.title || '无标题') + ' · ' + esc(n.cat || '未分类') + ' · ' + (d.getMonth() + 1) + '月' + d.getDate() + '日</b>' +
+          '<div>' + esc(n.content || '').replace(/\n/g, '<br>') + '</div>');
+        var del = el('button', 'yc-btn ghost', '删除');
+        del.type = 'button'; del.style.cssText = 'margin-top:10px;padding:6px 16px;font-size:13px';
+        del.addEventListener('click', function () {
+          if (!confirm('确定删除这条笔记吗？')) return;
+          writeNotes(readNotes().filter(function (x) { return x.id !== n.id; }));
+          paint(); toast('已删除');
+        });
+        item.appendChild(del);
+        listBox.appendChild(item);
+      });
+    }
+    save.addEventListener('click', function () {
+      if (!tin.value.trim() && !cin.value.trim()) { toast('标题和内容至少写一样'); return; }
+      var list = readNotes();
+      list.unshift({ id: 'n' + Date.now(), title: tin.value.trim() || '无标题', content: cin.value, cat: csel.value, ts: Date.now() });
+      writeNotes(list);
+      tin.value = ''; cin.value = '';
+      paint(); toast('笔记已保存，手机端也能看到');
+    });
+    paint();
+  }
+
+  /* ---------- 视图：常识知识 / 今日时政（数据源 assets/daily-content.json，每日更新） ---------- */
+  function viewCommon() {
+    colMain.appendChild(el('h1', 'yc-page-h', '常识知识'));
+    colMain.appendChild(el('p', 'yc-page-s', '每天一条常识积累 + 直接开刷常识题'));
+    var go = el('button', 'yc-btn pri', '⚡ 去刷常识题');
+    go.type = 'button'; go.style.cssText = 'margin-bottom:16px';
+    go.addEventListener('click', function () { startQuiz('changshi', 10); });
+    colMain.appendChild(go);
+    var box = el('div', '', '<div class="yc-empty">常识内容加载中…</div>');
+    colMain.appendChild(box);
+    fetch('./assets/daily-content.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+      var c = d && d.changshi;
+      box.innerHTML = c
+        ? '<div class="yc-daily-item"><b>💡 ' + esc(d.date || '') + ' · 常识一条（' + esc(c.source || '') + '）</b>' + esc(c.text || '') + '</div>' +
+          '<div class="yc-daily-item"><b>📖 继续积累</b>常识靠碎片时间：每天一条 + 每天一组题，考前自然厚。</div>'
+        : '<div class="yc-empty">今日常识还没更新，先去刷题吧</div>';
+    }).catch(function () { box.innerHTML = '<div class="yc-empty">网络不通畅，稍后再试</div>'; });
+  }
+  function viewNews() {
+    colMain.appendChild(el('h1', 'yc-page-h', '今日时政'));
+    colMain.appendChild(el('p', 'yc-page-s', '每天几分钟，考点级时政摘要'));
+    var box = el('div', '', '<div class="yc-empty">时政内容加载中…</div>');
+    colMain.appendChild(box);
+    fetch('./assets/daily-content.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+      var z = d && d.shizheng, h = d && d.hot;
+      var html = '';
+      if (z && z.title) html += '<div class="yc-daily-item"><b>📰 ' + esc(d.date || '') + ' · ' + esc(z.title || '') + '（' + esc(z.source || '') + '）</b>' + esc(z.summary || '') + '</div>';
+      if (Array.isArray(h)) h.slice(0, 8).forEach(function (x) {
+        html += '<div class="yc-daily-item"><b>🔥 ' + esc(x.title || '') + '</b>' + esc(x.summary || '') + '</div>';
+      });
+      box.innerHTML = html || '<div class="yc-empty">今日时政还没更新，稍后再来看</div>';
+    }).catch(function () { box.innerHTML = '<div class="yc-empty">网络不通畅，稍后再试</div>'; });
+  }
+
+  /* ---------- 视图：知识拆解（六模块要点 + 高频考点直达） ---------- */
+  function viewKnowledge() {
+    colMain.appendChild(el('h1', 'yc-page-h', '知识拆解'));
+    colMain.appendChild(el('p', 'yc-page-s', '把大模块拆成小考点，逐个击破'));
+    var grid = el('div', 'yc-kn-grid');
+    colMain.appendChild(grid);
+    [
+      { k: 'changshi', s: '法律·政治·经济·科技·人文，碎片时间积累最划算' },
+      { k: 'yanyu', s: '逻辑填空抓对应关系，片段阅读找主题词和行文脉络' },
+      { k: 'panduan', s: '图形推理看特征面，定义判断抓要件，类比看词项关系' },
+      { k: 'shuliang', s: '高频模型先背：行程·工程·利润·排列组合，代入排除提速' },
+      { k: 'ziliao', s: '术语公式打底（基期·现期·比重·增长率），速算训练配合练' },
+      { k: 'zhengzhi', s: '二十大报告·新思想原文表述，背准关键词不丢分' }
+    ].forEach(function (c) {
+      var meta = null; for (var i = 0; i < MODS.length; i++) if (MODS[i].k === c.k) meta = MODS[i];
+      var b = el('button', 'yc-kn-card', '<b>' + meta.ic + ' ' + meta.n + '</b><span>' + c.s + '</span><span class="yc-kn-go">去刷这个模块 ›</span>');
+      b.type = 'button';
+      b.addEventListener('click', function () { startQuiz(c.k, 10); });
+      grid.appendChild(b);
+    });
+    var more = el('button', 'yc-btn ghost', '📚 更多高频考点盘点（高频页）');
+    more.type = 'button'; more.style.cssText = 'margin-top:16px';
+    more.addEventListener('click', function () { location.href = './gaopin.html'; });
+    colMain.appendChild(more);
+  }
+
+  /* ---------- 视图：学习计划（考试日期 ycgk.examdate.v1 独立存储 + 每日目标） ---------- */
+  function viewPlan() {
+    colMain.appendChild(el('h1', 'yc-page-h', '学习计划'));
+    colMain.appendChild(el('p', 'yc-page-s', '定目标 · 每天一轮 · 弱项优先'));
+    var K_PLAN = 'yicheng-gk-plan-v1';
+    var plan = lsGet(K_PLAN) || {};
+    var card = el('section', 'yc-card');
+    card.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">🎯 我的计划</span></div>';
+    var dRow = el('div', 'yc-me-row', '<span>考试日期</span>');
+    var din = el('input'); din.type = 'date'; din.value = examDate();
+    din.style.cssText = 'flex:1;height:36px;border:1px solid #E8ECF2;border-radius:10px;padding:0 12px;font-family:inherit;box-sizing:border-box';
+    din.addEventListener('change', function () {
+      lsSet(K_EXAM, din.value || '');
+      toast(din.value ? '考试日期已设为 ' + din.value : '已清除考试日期');
+      render();
+    });
+    dRow.appendChild(din); card.appendChild(dRow);
+    var gRow = el('div', 'yc-me-row', '<span>每日目标</span>');
+    var gin = el('input'); gin.type = 'number'; gin.min = '5'; gin.max = '200'; gin.value = plan.daily || 20;
+    gin.style.cssText = 'flex:1;height:36px;border:1px solid #E8ECF2;border-radius:10px;padding:0 12px;font-family:inherit;box-sizing:border-box';
+    gRow.appendChild(gin); card.appendChild(gRow);
+    var save = el('button', 'yc-btn pri', '保存计划');
+    save.type = 'button';
+    save.addEventListener('click', function () {
+      lsSet(K_PLAN, { daily: Math.max(5, Math.min(200, +gin.value || 20)) });
+      toast('每日目标已保存：' + gin.value + ' 题');
+    });
+    card.appendChild(save);
+    colMain.appendChild(card);
+    var dl2 = daysLeft();
+    colMain.appendChild(el('div', 'yc-plan-s', dl2 === null
+      ? '📅 还没设考试日期，先在上面定一个，备考更有节奏'
+      : (dl2 > 0 ? '📅 距离考试还有 <b>' + dl2 + '</b> 天，按下面的轮换每天刷一轮' : '📅 考试临近，主抓错题本和模考')));
+    var rot = el('section', 'yc-card');
+    rot.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">🗓️ 每周轮换建议</span></div>' +
+      '<div class="yc-daily-item"><b>周一 / 周四</b>常识判断 + 政治理论（积累型，碎片时间）</div>' +
+      '<div class="yc-daily-item"><b>周二 / 周五</b>言语理解 + 判断推理（题量大，先上手）</div>' +
+      '<div class="yc-daily-item"><b>周三 / 周六</b>数量关系 + 资料分析（计算型，配合速算训练）</div>' +
+      '<div class="yc-daily-item"><b>周日</b>错题重练 + 弱项优先智能选题，考前一周加模考</div>';
+    var goSp = el('button', 'yc-btn pri', '按计划开刷今天的一轮 ›');
+    goSp.type = 'button'; goSp.style.cssText = 'margin:0 20px 20px';
+    goSp.addEventListener('click', function () { location.hash = '#/special'; });
+    colMain.appendChild(rot);
+    colMain.appendChild(goSp);
+  }
+
+  /* ---------- 视图：AI聊天（占位，二期单独立项细化） ---------- */
+  function viewAiChat() {
+    colMain.appendChild(el('h1', 'yc-page-h', 'AI聊天'));
+    colMain.appendChild(el('p', 'yc-page-s', '智能答疑助手 · 二期上线'));
+    var box = el('div', 'yc-ai-chat');
+    box.innerHTML =
+      '<div class="yc-ai-msg">你好，我是亿成的 AI 助手（成成）。刷题答疑、考点追问、报分析建议，以后都可以直接问我。</div>' +
+      '<div class="yc-ai-note">🚧 对话功能二期上线，正在加紧调试。<br>现在可以先去 <a href="#/special" style="color:#15803D">专项练习</a> 或 <a href="#/knowledge" style="color:#15803D">知识拆解</a>，AI 讲解已在拍题讲解里可用：<a href="./scan.html" style="color:#15803D">拍照问题 ›</a></div>';
+    colMain.appendChild(box);
+  }
+
+  /* ---------- 视图：内嵌功能页（申论/图推3D：整页沿用现成实现，零改动） ---------- */
+  function viewEmbed(src, title, sub) {
+    colMain.appendChild(el('h1', 'yc-page-h', title));
+    colMain.appendChild(el('p', 'yc-page-s', sub));
+    colMain.appendChild(el('div', 'yc-frame', '<iframe src="' + src + '" title="' + title + '"></iframe>'));
   }
 
   /* ---------- 启动 ---------- */
