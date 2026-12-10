@@ -6149,6 +6149,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   ];
   var FIVE = ['changshi', 'yanyu', 'panduan', 'shuliang', 'ziliao'];
   var SIX = ['changshi', 'yanyu', 'panduan', 'shuliang', 'ziliao', 'zhengzhi']; /* 六模块口径：图形推理归判断推理专项，不单列 */
+  var QBANK_MODS = ['changshi', 'yanyu', 'panduan', 'tuitui', 'shuliang', 'ziliao', 'zhengzhi']; /* 2026-12-11图形推理入口拍板令B：判断推理板块下单列「图形推理」模块卡，点进只刷tuitui题池(2245道)，测评/弱项智能选题仍走SIX六模块 */
   function modName(k) { if (k === 'assess') return '学习测评'; for (var i = 0; i < MODS.length; i++) if (MODS[i].k === k) return MODS[i].n; return k; }
   var SEARCH_MAP = [
     { kw: ['常识'], k: 'changshi' }, { kw: ['言语', '逻辑填空', '片段阅读'], k: 'yanyu' },
@@ -6841,7 +6842,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var s = studyRead();
     loadBankIndex().then(function (idx) {
       list.innerHTML = '';
-      SIX.forEach(function (k) {
+      QBANK_MODS.forEach(function (k) {
         list.appendChild(moduleCard(k, idx, s, function () { startQuiz(k, 10); }));
       });
     });
@@ -6872,7 +6873,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     loadBankIndex().then(function (idx) {
       left.innerHTML = '';
       var s = studyRead();
-      SIX.forEach(function (k) {
+      QBANK_MODS.forEach(function (k) {
         var meta = null;
         for (var i = 0; i < MODS.length; i++) if (MODS[i].k === k) meta = MODS[i];
         var total = (idx && idx.modules && idx.modules[k] && idx.modules[k].count) || 0;
