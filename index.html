@@ -5958,7 +5958,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 
 <script>
 /* ============================================================
-   PC 新首页注入层 v2（2026-12-10 站长反馈推翻 v1 重做）
+   PC 新首页注入层 v3（2026-12-10晚 站长反馈：补slogan「亿往无前一举成公」、首屏加上岸动画场景与飘浮徽章、排版优化）
    - 仅 ≥1024px 视口生效，手机/平板零影响
    - PC 端隐藏手机壳：应用顶栏(.yc-topbar)、四Tab底栏(.yc4-bar)全部不显示，
      「亿成公考 · 备考神器」重复品牌与底部 刷题/视频/错题/我的 一并去除
@@ -6112,6 +6112,37 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     'html[data-theme="eye"] .yc-pc-card{background:#f4faf3;border-color:#cfe4cd}',
     'html[data-theme="eye"] .yc-pc-card b{color:#2b3a2e}',
     'html[data-theme="eye"] .yc-pc-sec-title{color:#2b3a2e}',
+    /* v3 动效与上岸元素 */
+    '.yc-pc-hero{position:relative;overflow:hidden;min-height:480px}',
+    '.yc-pc-hero .yc-pc-blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}',
+    '.yc-pc-hero .yc-pc-blob.b1{width:440px;height:440px;left:-130px;top:-150px;background:radial-gradient(circle,#BFE4C8,transparent 70%);animation:ycDrift1 16s ease-in-out infinite}',
+    '.yc-pc-hero .yc-pc-blob.b2{width:380px;height:380px;right:-90px;bottom:-170px;background:radial-gradient(circle,#DCEACB,transparent 70%);animation:ycDrift2 21s ease-in-out infinite}',
+    '.yc-pc-hero .yc-pc-hero-txt,.yc-pc-hero .yc-pc-mascot{position:relative;z-index:1}',
+    '.yc-pc-slogan{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 16px;border-radius:999px;background:#fff;border:1px solid #CBE4D0;color:#15803D;font-size:15px;font-weight:800;letter-spacing:2px;box-shadow:0 2px 10px rgba(21,128,61,.08)}',
+    '.yc-pc-hero h1{font-size:52px;margin:0 0 10px}',
+    '.yc-pc-tagline{font-size:18px;color:#3E4A3E;font-weight:600;margin:0 0 16px;letter-spacing:1px}',
+    '.yc-pc-hero p{margin:0 0 30px}',
+    '.yc-pc-hero .yc-pc-mascot{flex:0 0 380px;position:relative;text-align:center}',
+    '.yc-pc-hero .yc-pc-mascot svg{width:340px;height:340px}',
+    '.yc-pc-chip{position:absolute;padding:8px 14px;border-radius:12px;background:#fff;border:1px solid #E4E8E1;box-shadow:0 6px 18px rgba(23,28,23,.1);font-size:13px;font-weight:700;color:#2E5C3F;white-space:nowrap;animation:ycFloat 4.5s ease-in-out infinite}',
+    '.yc-pc-chip.c1{left:-40px;top:34px;animation-delay:0s}',
+    '.yc-pc-chip.c2{right:-34px;top:112px;animation-delay:1.2s}',
+    '.yc-pc-chip.c3{left:-24px;bottom:70px;animation-delay:2.1s}',
+    '.yc-pc-chip.c4{right:2px;bottom:6px;animation-delay:3s}',
+    '@keyframes ycFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}',
+    '@keyframes ycBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}',
+    '@keyframes ycWave{0%{transform:translateX(0)}100%{transform:translateX(-60px)}}',
+    '@keyframes ycDrift1{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,24px)}}',
+    '@keyframes ycDrift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-36px,-20px)}}',
+    '.yc-pc-boat{animation:ycBob 3.2s ease-in-out infinite}',
+    '.yc-pc-wave1{animation:ycWave 5s linear infinite}',
+    '.yc-pc-wave2{animation:ycWave 7.5s linear infinite reverse}',
+    '.yc-pc-cloud1{animation:ycDrift1 18s ease-in-out infinite}',
+    '.yc-pc-cloud2{animation:ycDrift2 24s ease-in-out infinite}',
+    '.yc-pc-flag{animation:ycFloat 3s ease-in-out infinite}',
+    'html[data-theme="dark"] .yc-pc-slogan{background:#1d2025;border-color:#2E5C3F;color:#7FC79A}',
+    'html[data-theme="dark"] .yc-pc-tagline{color:#B8BEC9}',
+    'html[data-theme="dark"] .yc-pc-chip{background:#1d2025;border-color:#2a2d33;color:#7FC79A}',
     '}',
     ''
   ].join('\n');
@@ -6162,25 +6193,48 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 
   /* ---------- Hero 首屏（右侧=代码SVG答题卡示意，非AI生图） ---------- */
   var HEROART =
-    '<svg viewBox="0 0 280 280" aria-hidden="true">' +
-      '<rect x="40" y="26" width="200" height="228" rx="18" fill="#FFFFFF" stroke="#E4E8E1"/>' +
-      '<rect x="66" y="56" width="96" height="13" rx="6.5" fill="#CBE4D0"/>' +
-      '<rect x="66" y="86" width="148" height="10" rx="5" fill="#EEF2EC"/>' +
-      '<rect x="66" y="106" width="118" height="10" rx="5" fill="#EEF2EC"/>' +
-      '<circle cx="80" cy="148" r="10" fill="#EAF4EC" stroke="#15803D" stroke-width="2"/>' +
-      '<rect x="100" y="143" width="114" height="10" rx="5" fill="#EEF2EC"/>' +
-      '<circle cx="80" cy="178" r="10" fill="#EAF4EC" stroke="#15803D" stroke-width="2"/>' +
-      '<rect x="100" y="173" width="96" height="10" rx="5" fill="#EEF2EC"/>' +
-      '<circle cx="80" cy="208" r="10" fill="#EAF4EC" stroke="#15803D" stroke-width="2"/>' +
-      '<rect x="100" y="203" width="104" height="10" rx="5" fill="#EEF2EC"/>' +
-      '<circle cx="198" cy="216" r="34" fill="#15803D"/>' +
-      '<path d="M182 216 l11 11 l21 -22" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<svg viewBox="0 0 320 320" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="ycSky" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="#EAF5EC"/><stop offset="1" stop-color="#D7ECDC"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="ycSail" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0" stop-color="#2FA35C"/><stop offset="1" stop-color="#15803D"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<rect x="10" y="10" width="300" height="300" rx="24" fill="url(#ycSky)"/>' +
+      '<circle cx="252" cy="70" r="34" fill="#FFD98A" opacity=".35"/>' +
+      '<circle cx="252" cy="70" r="24" fill="#FFD98A"/>' +
+      '<g class="yc-pc-cloud1" opacity=".9">' +
+        '<ellipse cx="84" cy="76" rx="26" ry="10" fill="#FFFFFF"/>' +
+        '<ellipse cx="104" cy="70" rx="18" ry="9" fill="#FFFFFF"/>' +
+      '</g>' +
+      '<g class="yc-pc-cloud2" opacity=".8">' +
+        '<ellipse cx="196" cy="112" rx="20" ry="8" fill="#FFFFFF"/>' +
+        '<ellipse cx="212" cy="107" rx="13" ry="7" fill="#FFFFFF"/>' +
+      '</g>' +
+      '<path d="M74 132 q7 -7 14 0 M92 128 q7 -7 14 0" stroke="#6B7A6B" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+      '<path d="M196 252 q30 -52 96 -10 l0 10 z" fill="#3B8B5C"/>' +
+      '<path d="M214 252 q22 -30 62 -8 l0 8 z" fill="#2E7D4F"/>' +
+      '<rect x="243" y="168" width="5" height="66" rx="2.5" fill="#8A5A2B"/>' +
+      '<path class="yc-pc-flag" d="M248 170 l36 8 -36 12 z" fill="#DC2626"/>' +
+      '<path class="yc-pc-wave1" d="M-60 258 q30 -12 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 v80 h-480 z" fill="#BFE0C8" opacity=".75"/>' +
+      '<g class="yc-pc-boat">' +
+        '<path d="M118 238 h84 l-13 20 h-58 z" fill="#E8A34B"/>' +
+        '<rect x="157" y="196" width="4.5" height="42" rx="2" fill="#8A5A2B"/>' +
+        '<path d="M163 198 v34 h30 z" fill="url(#ycSail)"/>' +
+        '<path d="M155 202 v30 h-22 z" fill="#FFFFFF" stroke="#CBE4D0"/>' +
+        '<path d="M159 190 q4 -6 9 -3" stroke="#8A5A2B" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+      '</g>' +
+      '<path class="yc-pc-wave2" d="M-60 268 q30 -12 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 v70 h-480 z" fill="#9CCDB0" opacity=".9"/>' +
     '</svg>';
   var hero = el('section', 'yc-pc-page yc-pc-hero');
   hero.innerHTML =
+    '<div class="yc-pc-blob b1"></div><div class="yc-pc-blob b2"></div>' +
     '<div class="yc-pc-hero-txt">' +
       '<span class="yc-pc-beta">电脑版 · 全新上线</span>' +
-      '<h1>题海有岸，<em>上岸有方</em></h1>' +
+      '<h1>亿往无前，<em>一举成公</em></h1>' +
+      '<div class="yc-pc-tagline">题海有岸 · 上岸有方</div>' +
       '<p>行测题库 55000+ 真题、视频精讲课、模考大赛、智能错题本、考后对答案，<br>公考备考要用的，这里都齐了。</p>' +
       '<div class="yc-pc-btns">' +
         '<button type="button" class="yc-pc-btn pri" data-act="bank">开始刷题</button>' +
@@ -6188,7 +6242,12 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         '<button type="button" class="yc-pc-btn ghost" data-act="url" data-url="./videos.html">看视频课</button>' +
       '</div>' +
     '</div>' +
-    '<div class="yc-pc-mascot">' + HEROART + '</div>';
+    '<div class="yc-pc-mascot">' + HEROART +
+      '<span class="yc-pc-chip c1">📚 55000+ 真题</span>' +
+      '<span class="yc-pc-chip c2">🎯 模考大赛</span>' +
+      '<span class="yc-pc-chip c3">✏️ 智能错题本</span>' +
+      '<span class="yc-pc-chip c4">🚩 成功上岸</span>' +
+    '</div>';
   hero.addEventListener('click', function (e) {
     var t = e.target.closest('[data-act]');
     if (!t) return;
@@ -6268,7 +6327,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   var foot = el('footer', 'yc-pc-page yc-pc-foot');
   foot.innerHTML =
     '<div class="yc-pc-fl"><img src="./assets/ycicon-192-a.png?v=4" alt="">亿成公考</div>' +
-    '<small>让上岸更简单 · 题库与课程持续更新中</small>';
+    '<small>亿往无前 · 一举成公 —— 让上岸更简单，题库与课程持续更新中</small>';
   document.body.insertBefore(foot, root);
 
   /* ---------- 模式检测：React 视图变化自动切换 PC首页/应用态 ---------- */
