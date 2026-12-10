@@ -3819,7 +3819,7 @@ document.addEventListener('click', function(e){
 </script>
 
 <script>
-/* 空间构造模块维护上闸（2026-12-09 用户指令；2026-12-10 图推388道真题上架后放行图形推理，仅保留空间构造拦截）
+/* 空间构造模块维护上闸（2026-12-09 用户指令；2026-12-10晚 图推1500道脑库真题核验通过，图形推理全量放开（含今日任务），仅保留空间构造拦截）
    拦截范围：①专项刷题模块卡片 module-kongjian ②文本含「空间构造」的按钮。
    白名单放行：测试号 18521094888 / 19128852034 及管理员账号（本地账号锚点识别）。
    捕获阶段拦截，阻止 React 合成事件；幂等（data-yc-ttlock 标记）。 */
@@ -4492,7 +4492,7 @@ document.addEventListener('click', function(e){
       var mods=wm.length?wm:['changshi','yanyu','panduan','shuliang','ziliao'];
       ensureBank(function(){
         var qs=pickByModules(mods,Math.min(plan.daily,30),77);
-        if(!(window.__ycTtAdmin&&window.__ycTtAdmin())) qs=qs.filter(function(q){return q.module!=='tuitui'&&q.module!=='kongjian'});
+        if(!(window.__ycTtAdmin&&window.__ycTtAdmin())) qs=qs.filter(function(q){return q.module!=='kongjian'});
                 if(!qs.length){ alert('题库还在加载，请稍等几秒再试'); return; }
         runQuiz(qs,'今日任务 · '+plan.daily+' 题',function(res){ closeCard(true,true); screenResult(res,null); });
       });
