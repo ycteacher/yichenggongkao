@@ -6521,6 +6521,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   function enterApp(){
     try{ localStorage.setItem(K_ENTERED, '1'); }catch(e){}
     document.body.classList.remove('yc-landing');
+    /* 保险：进应用瞬间移除可能残留的备考方向引导层，防其盖住按钮拦截点击（2026-12-11质检复核整改） */
+    try{ var __ov=document.getElementById('yc-dir-overlay'); if(__ov) __ov.remove(); }catch(e){}
   }
   function applyLandingState(route){
     if (appEntered() || route !== 'home') { document.body.classList.remove('yc-landing'); return; }

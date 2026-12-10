@@ -554,6 +554,8 @@ window.__ycOpenModule=function(mod,cb){window.__ycLoadModules([mod],cb)};
   }
 
   function openDirModal(forced) {
+    /* 落地页状态（未点开始学习）一律不弹引导层：1050层会盖住z=auto的「开始学习」按钮拦截点击（2026-12-11质检复核不通过整改） */
+    try { if (document.body.classList.contains("yc-landing")) return; } catch (e) {}
     var old = document.getElementById("yc-dir-overlay");
     if (old) old.remove();
     var cur = getDir() || {};
@@ -847,7 +849,7 @@ window.__ycOpenModule=function(mod,cb){window.__ycLoadModules([mod],cb)};
     injectHome();
     window.addEventListener('hashchange', function () { var o = document.getElementById('yc-dir-overlay'); if (o) o.remove(); });
     if (!getDir()) {
-      setTimeout(function () { if (getDir() || document.getElementById("yc-dir-overlay")) return; if (document.querySelector('[data-testid="quiz-exit"],[data-testid="pick-exit"]')) return; if (document.getElementById("yc-plan-name")) return; openDirModal(true); }, 800);
+      setTimeout(function () { if (getDir() || document.getElementById("yc-dir-overlay")) return; if (document.body.classList.contains("yc-landing")) return; if (document.querySelector('[data-testid="quiz-exit"],[data-testid="pick-exit"]')) return; if (document.getElementById("yc-plan-name")) return; openDirModal(true); }, 800);
     }
   }
   var mo = new MutationObserver(function () { setTimeout(injectHome, 60); });
