@@ -6222,6 +6222,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-sb .yc-sb-item.on{background:#EAF4EC;color:#15803D;font-weight:700}',
     '.yc-sb .yc-sb-item.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:2px;background:#15803D}',
     '.yc-sb .yc-sb-item .yc-sb-ic{font-size:18px;width:22px;text-align:center}',
+    '.yc-sb .yc-sb-group{font-size:11.5px;font-weight:700;color:#9CA3AF;letter-spacing:2px;margin:14px 16px 4px}',
+    '.yc-sb .yc-sb-group:first-child{margin-top:4px}',
     '/* 落地页模式：未点「开始学习」前不显示侧边栏（BALA式落地） */',
     '.yc-landing .yc-sb{display:none!important}',
     '.yc-landing .yc-mn{margin-left:0}',
@@ -6230,7 +6232,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-landing .yc-hero-l{max-width:600px;margin:0 auto}',
     '.yc-landing .yc-hero-brand{font-size:15px;letter-spacing:7px}',
     '.yc-landing .yc-hero-slogan{font-size:42px;margin-top:10px}',
-    '.yc-landing .yc-hero .yc-go{font-size:20px;padding:18px 30px;border-radius:999px;justify-content:center;text-align:center;margin-top:8px}',
+    '.yc-landing .yc-hero .yc-go{font-size:20px;padding:18px 30px;border-radius:999px;justify-content:center;text-align:center;margin-top:8px;background:linear-gradient(135deg,#1B8A4C 0%,#2FB56E 100%);box-shadow:0 12px 30px rgba(21,128,61,.32)}',
     '.yc-landing .yc-hero-ctas{justify-content:center}',
     '.yc-landing .yc-hero-r{display:none}',
     '.yc-hero .yc-mascot-land{display:none}',
@@ -6307,6 +6309,32 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-ml-item b{font-size:16px;color:#1F2937}',
     '.yc-ml-item .yc-ml-meta{font-size:12.5px;color:#9CA3AF;margin-top:6px}',
     '.yc-ml-item .yc-ml-go{margin-top:10px;font-size:13px;color:#15803D;font-weight:700}',
+    /* 专项练习两栏（BALA式：左模块+右题量选择器） */
+    '.yc-sp-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}',
+    '.yc-sp-mods{display:flex;flex-direction:column;gap:10px}',
+    '.yc-sp-mod{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #E8ECF2;border-radius:12px;padding:16px 18px;cursor:pointer;font-family:inherit;text-align:left;transition:border-color .15s,box-shadow .15s,background .15s}',
+    '.yc-sp-mod:hover{border-color:#BFE0C8;box-shadow:0 6px 18px rgba(23,28,23,.07)}',
+    '.yc-sp-mod b{font-size:15.5px;color:#1F2937}',
+    '.yc-sp-mod .yc-sp-cnt{font-size:13px;color:#6B7280}',
+    '.yc-sp-mod.on{border-color:#15803D;background:#F4FAF5;box-shadow:0 6px 18px rgba(21,128,61,.12)}',
+    '.yc-sp-panel{background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:20px;position:sticky;top:76px}',
+    '.yc-sp-panel h3{margin:0 0 12px;font-size:15px;color:#1F2937}',
+    '.yc-sp-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}',
+    '.yc-sp-opt{border:1px solid #E8ECF2;background:#fff;border-radius:10px;padding:10px 0;font-size:14.5px;font-weight:700;color:#374151;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s}',
+    '.yc-sp-opt.on{border-color:#2563EB;background:#EFF6FF;color:#2563EB}',
+    '.yc-sp-tip{font-size:12px;color:#9CA3AF;margin-bottom:6px}',
+    '.yc-sp-custom{display:flex;align-items:center;gap:10px;margin-bottom:16px}',
+    '.yc-sp-custom button{width:34px;height:34px;border-radius:10px;border:1px solid #E8ECF2;background:#fff;font-size:18px;cursor:pointer;font-family:inherit;color:#374151;flex:none}',
+    '.yc-sp-custom input{flex:1;height:36px;border:1px solid #E8ECF2;border-radius:10px;text-align:center;font-family:inherit;font-size:14px;box-sizing:border-box;min-width:0}',
+    '.yc-sp-go{width:100%;padding:14px 0;border:none;border-radius:12px;background:linear-gradient(135deg,#2563EB,#3B82F6);color:#fff;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;transition:box-shadow .18s,transform .18s}',
+    '.yc-sp-go:hover{box-shadow:0 10px 24px rgba(37,99,235,.3);transform:translateY(-1px)}',
+    '.yc-sp-weak{width:100%;margin-top:10px;padding:10px 0;border:none;background:none;color:#6B7280;font-size:13px;cursor:pointer;font-family:inherit}',
+    '.yc-sp-weak:hover{color:#15803D}',
+    'html[data-theme="dark"] .yc-sp-mod,html[data-theme="dark"] .yc-sp-panel{background:#1d2025;border-color:#2a2d33}',
+    'html[data-theme="dark"] .yc-sp-mod b,html[data-theme="dark"] .yc-sp-panel h3{color:#E8EAED}',
+    'html[data-theme="dark"] .yc-sp-mod .yc-sp-cnt,html[data-theme="dark"] .yc-sp-tip{color:#9CA3AF}',
+    'html[data-theme="dark"] .yc-sp-mod.on{background:#1F2A1F;border-color:#7FC79A}',
+    'html[data-theme="dark"] .yc-sp-opt,html[data-theme="dark"] .yc-sp-custom button,html[data-theme="dark"] .yc-sp-custom input{background:#26292f;border-color:#33363c;color:#d1d5db}',
     /* 答题视图 */
     '.yc-quiz{max-width:900px;margin:0 auto}',
     '.yc-quiz-top{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:14px 20px;margin-bottom:16px}',
@@ -6452,23 +6480,36 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   shell.appendChild(hd);
 
   var sb = el('nav', 'yc-sb');
-  var SB_ITEMS = [
-    { r: 'home', ic: '🏠', t: '首页' },
-    { r: 'qbank', ic: '✏️', t: '题库刷题' },
-    { r: 'special', ic: '🎯', t: '专项练习' },
-    { r: 'wrong', ic: '📕', t: '错题本' },
-    { r: 'mokao', ic: '🏆', t: '模考大赛' },
-    { r: 'calc', ic: '⚡', t: '速算训练' },
-    { r: 'report', ic: '📊', t: '学习报告' },
-    { r: 'me', ic: '👤', t: '个人中心' }
-  ];
-  SB_ITEMS.forEach(function (it) {
+  /* BALA式分组侧栏（2026-12-11跳转体验补充令）：按站内实际功能填，不硬凑没有的功能 */
+  function sbGroup(t) {
+    var d = el('div', 'yc-sb-group', t);
+    sb.appendChild(d);
+  }
+  function sbItem(it) {
     var b = el('button', 'yc-sb-item', '<span class="yc-sb-ic">' + it.ic + '</span><span>' + it.t + '</span>');
     b.type = 'button';
-    b.dataset.route = it.r;
-    b.addEventListener('click', function () { location.hash = '#/' + it.r; });
+    b.dataset.route = it.r || '';
+    b.addEventListener('click', function () {
+      if (it.u) { location.href = it.u; return; } /* 独立功能页直达，无中间层 */
+      location.hash = '#/' + it.r;
+    });
     sb.appendChild(b);
-  });
+  }
+  sbItem({ r: 'home', ic: '🏠', t: '首页' });
+  sbGroup('题库练习');
+  sbItem({ r: 'special', ic: '🎯', t: '专项练习' });
+  sbItem({ r: 'qbank', ic: '✏️', t: '行测题库' });
+  sbItem({ r: 'wrong', ic: '📕', t: '错题本' });
+  sbGroup('学习工具');
+  sbItem({ r: 'mokao', ic: '🏆', t: '模考大赛' });
+  sbItem({ r: 'calc', ic: '⚡', t: '速算训练' });
+  sbItem({ r: 'report', ic: '📊', t: '学习报告' });
+  sbItem({ u: './kongjian.html', ic: '🧊', t: '图推3D' });
+  sbItem({ u: './scan.html', ic: '📷', t: '拍题讲解' });
+  sbItem({ u: './videos.html', ic: '🎬', t: '视频课' });
+  sbItem({ u: './materials.html', ic: '📚', t: '资料合集' });
+  sbItem({ u: './notices.html', ic: '📢', t: '考试通告' });
+  sbItem({ r: 'me', ic: '👤', t: '个人中心' });
   shell.appendChild(sb);
 
   var mn = el('main', 'yc-mn');
@@ -6608,8 +6649,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         '</div>' +
         '<div class="yc-hero-ctas">' +
           '<button type="button" class="yc-go" id="ycStartLearn">开始学习<small>进入刷题 · 错题 · 模考完整应用</small></button>' +
-          '<button type="button" class="yc-cta2" id="ycQuickQuiz">⚡ 直接刷题 · ' + esc(rt.label) + '</button>' +
           '<button type="button" class="yc-cta2" data-u="./materials.html">📚 资料合集</button>' +
+          '<button type="button" class="yc-cta2" data-u="./mustread.html">📖 进站必读</button>' +
         '</div>' +
         '<div class="yc-sub">55,000+ 真题免费刷 · 做完自动记入学习报告，答对还有积分拿</div>' +
       '</div>' +
@@ -6618,7 +6659,6 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       enterApp(); render(); try { window.scrollTo(0, 0); } catch (e) {}
       toast('已进入学习模式，左侧是全部功能入口');
     });
-    hero.querySelector('#ycQuickQuiz').addEventListener('click', function () { enterApp(); startQuiz(rt.mod, 10); });
     hero.querySelectorAll('.yc-cta2[data-u]').forEach(function (b) {
       b.addEventListener('click', function () { location.href = b.dataset.u; });
     });
@@ -6722,11 +6762,71 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   }
   function viewSpecial() {
     colMain.appendChild(el('h1', 'yc-page-h', '专项练习'));
-    colMain.appendChild(el('p', 'yc-page-s', '按模块逐个击破，弱项优先'));
-    /* 弱项优先：按已答≥20题模块中正确率最低者生成题组（BALA选题模型） */
-    var weakBtn = el('button', 'yc-btn pri', '🎯 弱项优先 · 智能选题');
+    colMain.appendChild(el('p', 'yc-page-s', '左边选模块，右边选题量，点「开始练习」直接作答'));
+    /* BALA式两栏：左模块列表（含题库量）+ 右题量选择器（2026-12-11跳转体验补充令） */
+    var wrap = el('div', 'yc-sp-wrap');
+    var left = el('div', 'yc-sp-mods');
+    var right = el('div', 'yc-sp-panel');
+    wrap.appendChild(left); wrap.appendChild(right);
+    colMain.appendChild(wrap);
+    var selMod = SIX[0], selCount = 10;
+    var countInput;
+    function refreshModSel() {
+      var mods = left.querySelectorAll('.yc-sp-mod');
+      for (var i = 0; i < mods.length; i++) mods[i].classList.toggle('on', mods[i].dataset.mod === selMod);
+    }
+    function setCount(n) {
+      selCount = Math.max(1, Math.min(200, n | 0 || 10));
+      if (countInput) countInput.value = selCount;
+      var opts = right.querySelectorAll('.yc-sp-opt');
+      for (var i = 0; i < opts.length; i++) opts[i].classList.toggle('on', +opts[i].dataset.n === selCount);
+    }
+    /* 左：模块列表，标题旁显示 已刷/题库量 */
+    loadBankIndex().then(function (idx) {
+      left.innerHTML = '';
+      var s = studyRead();
+      SIX.forEach(function (k) {
+        var meta = null;
+        for (var i = 0; i < MODS.length; i++) if (MODS[i].k === k) meta = MODS[i];
+        var total = (idx && idx.modules && idx.modules[k] && idx.modules[k].count) || 0;
+        var a = (s.moduleProgress[k] || {}).answered || 0;
+        var b = el('button', 'yc-sp-mod' + (k === selMod ? ' on' : ''),
+          '<b>' + meta.ic + ' ' + meta.n + '</b><span class="yc-sp-cnt">' + a + '/' + total + '题</span>');
+        b.type = 'button';
+        b.dataset.mod = k;
+        b.addEventListener('click', function () { selMod = k; refreshModSel(); });
+        left.appendChild(b);
+      });
+    });
+    /* 右：题量选择器 10/20/30/自定义 + 蓝色开始练习，一点直达逐题作答 */
+    var optRow = el('div', 'yc-sp-opts');
+    [10, 20, 30].forEach(function (n) {
+      var o = el('button', 'yc-sp-opt' + (n === 10 ? ' on' : ''), n + '题');
+      o.type = 'button';
+      o.dataset.n = n;
+      o.addEventListener('click', function () { setCount(n); });
+      optRow.appendChild(o);
+    });
+    right.appendChild(el('h3', '', '📝 选择题量'));
+    right.appendChild(optRow);
+    var custom = el('div', 'yc-sp-custom');
+    var minus = el('button', '', '−'); minus.type = 'button';
+    countInput = el('input'); countInput.type = 'number'; countInput.min = '1'; countInput.max = '200'; countInput.value = '10';
+    var plus = el('button', '', '+'); plus.type = 'button';
+    minus.addEventListener('click', function () { setCount(selCount - 1); });
+    plus.addEventListener('click', function () { setCount(selCount + 1); });
+    countInput.addEventListener('input', function () { setCount(parseInt(countInput.value, 10)); });
+    custom.appendChild(minus); custom.appendChild(countInput); custom.appendChild(plus);
+    var customTip = el('div', 'yc-sp-tip', '自定义题量（1–200题）');
+    right.appendChild(customTip);
+    right.appendChild(custom);
+    var go = el('button', 'yc-sp-go', '开始练习');
+    go.type = 'button';
+    go.addEventListener('click', function () { startQuiz(selMod, selCount); });
+    right.appendChild(go);
+    /* 弱项优先保留：智能选题入口收进右栏底部 */
+    var weakBtn = el('button', 'yc-sp-weak', '🎯 弱项优先 · 智能选题');
     weakBtn.type = 'button';
-    weakBtn.style.cssText = 'margin-bottom:16px;width:100%;padding:14px;font-size:16px';
     weakBtn.addEventListener('click', function () {
       var st = studyRead(), best = null;
       SIX.forEach(function (k) {
@@ -6739,16 +6839,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       if (best) { toast('已按弱项选题：' + modName(best.mod) + '（正确率 ' + best.r + '%）'); startQuiz(best.mod, 10); }
       else { toast('先每个模块刷 20 题以上，弱项就能自动算出来；先从常识开始'); startQuiz('changshi', 10); }
     });
-    colMain.appendChild(weakBtn);
-    var list = el('div', 'yc-modlist');
-    colMain.appendChild(list);
-    var s = studyRead();
-    loadBankIndex().then(function (idx) {
-      list.innerHTML = '';
-      MODS.forEach(function (m) {
-        list.appendChild(moduleCard(m.k, idx, s, function () { startQuiz(m.k, 10); }));
-      });
-    });
+    right.appendChild(weakBtn);
   }
 
   /* ---------- 视图：模考大赛（PC 内部路由，mokao.html 原页内嵌，报名接口零改动） ---------- */
