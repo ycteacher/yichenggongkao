@@ -109,7 +109,7 @@
       /* 版本统一来源：assets/qbank-index.json 的 v 字段；禁止在页面多处手写版本号 */
       try{
         var K="yc-page-ver";
-        var FALLBACK="tt166"; /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（历史版本注释已折叠：此前多轮追加的未闭合注释导致本脚本块语法错误、FALLBACK 实际未定义，2026-12-10 修复） */
+        var FALLBACK="tt165"; /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（历史版本注释已折叠：此前多轮追加的未闭合注释导致本脚本块语法错误、FALLBACK 实际未定义，2026-12-10 修复） */
         function fixIcons(v){
           try{
             var i1=document.querySelector('link[rel="icon"]'),i2=document.querySelector('link[rel="apple-touch-icon"]'),og=document.querySelector('meta[property="og:image"]');
@@ -6098,7 +6098,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     shardLoaded[file] = true;
     return new Promise(function (res) {
       var s = document.createElement('script');
-      s.src = './assets/' + file + '.js?v=' + (bankIdx && bankIdx.v ? bankIdx.v : 'tt166');
+      s.src = './assets/' + file + '.js?v=' + (bankIdx && bankIdx.v ? bankIdx.v : 'tt165');
       s.onload = res; s.onerror = res;
       document.head.appendChild(s);
     });
@@ -6143,6 +6143,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     { k: 'naoku', n: '考公脑库', ic: '🗂️' }
   ];
   var FIVE = ['changshi', 'yanyu', 'panduan', 'shuliang', 'ziliao'];
+  var SIX = ['changshi', 'yanyu', 'panduan', 'shuliang', 'ziliao', 'zhengzhi']; /* 六模块口径：图形推理归判断推理专项，不单列 */
   function modName(k) { for (var i = 0; i < MODS.length; i++) if (MODS[i].k === k) return MODS[i].n; return k; }
   var SEARCH_MAP = [
     { kw: ['常识'], k: 'changshi' }, { kw: ['言语', '逻辑填空', '片段阅读'], k: 'yanyu' },
@@ -6219,8 +6220,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     /* 主区 */
     '.yc-mn{margin:60px 0 0 220px;padding:24px;min-height:calc(100vh - 60px);box-sizing:border-box}',
     '.yc-mn-in{display:grid;grid-template-columns:1fr 0 0;gap:20px;max-width:1400px}',
-    '.yc-mn.has-side .yc-mn-in{grid-template-columns:70% 1fr}',
+    '.yc-mn-in.has-side{grid-template-columns:minmax(0,1fr) 300px}',
     '.yc-col{min-width:0}',
+    '.yc-col-side{min-width:260px}',
     /* 卡片 */
     '.yc-card{background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:20px;margin-bottom:20px;transition:box-shadow .2s,transform .2s}',
     '.yc-card:hover{box-shadow:0 8px 24px rgba(23,28,23,.07)}',
@@ -6229,15 +6231,15 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-card-more{border:none;background:none;color:#15803D;font-size:13px;cursor:pointer;font-family:inherit;padding:4px}',
     '.yc-card-more:hover{text-decoration:underline}',
     /* 今日任务 */
-    '.yc-hero{background:linear-gradient(135deg,#fff 0%,#F0F7F1 100%)}',
-    '.yc-hero .yc-count{font-size:15px;color:#6B7280;margin-bottom:10px}',
+    '.yc-hero{background:#F5F7FA;border-left:4px solid #15803D}',
+    '.yc-hero .yc-count{font-size:15px;color:#4B5563;margin-bottom:10px}',
     '.yc-hero .yc-count b{color:#15803D;font-size:22px}',
-    '.yc-hero .yc-go{display:block;width:100%;box-sizing:border-box;border:none;background:#15803D;color:#fff;font-size:19px;font-weight:800;padding:18px 24px;border-radius:14px;cursor:pointer;box-shadow:0 6px 18px rgba(21,128,61,.3);transition:transform .18s,box-shadow .18s;font-family:inherit;text-align:left}',
-    '.yc-hero .yc-go:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(21,128,61,.42)}',
-    '.yc-hero .yc-go small{display:block;font-size:13px;font-weight:400;opacity:.85;margin-top:4px}',
+    '.yc-hero .yc-go{display:block;width:100%;box-sizing:border-box;border:2px solid #15803D;background:#fff;color:#15803D;font-size:18px;font-weight:800;padding:16px 24px;border-radius:14px;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;font-family:inherit;text-align:left}',
+    '.yc-hero .yc-go:hover{transform:translateY(-2px);background:#F0F7F1;box-shadow:0 10px 26px rgba(21,128,61,.18)}',
+    '.yc-hero .yc-go small{display:block;font-size:13px;font-weight:400;color:#6B7280;margin-top:4px}',
     '.yc-hero .yc-sub{font-size:13px;color:#9CA3AF;margin-top:10px}',
     /* 模块卡 */
-    '.yc-mods{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}',
+    '.yc-mods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}',
     '.yc-mod{background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:16px;cursor:pointer;text-align:left;font-family:inherit;transition:transform .18s,box-shadow .18s,border-color .18s}',
     '.yc-mod:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(23,28,23,.09);border-color:#BFE0C8}',
     '.yc-mod .yc-mod-ic{font-size:24px}',
@@ -6246,20 +6248,20 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-mod .yc-bar i{display:block;height:100%;background:#15803D;border-radius:3px}',
     '.yc-mod .yc-mod-s{font-size:12px;color:#9CA3AF;margin-top:6px}',
     /* 快捷功能 */
-    '.yc-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}',
-    '.yc-qk{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E8ECF2;border-radius:12px;padding:13px 14px;cursor:pointer;font-family:inherit;transition:transform .18s,box-shadow .18s;text-align:left}',
-    '.yc-qk:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(23,28,23,.08)}',
+    '.yc-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}',
+    '.yc-qk{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:14px 16px;cursor:pointer;font-family:inherit;transition:transform .18s,box-shadow .18s;text-align:left}',
+    '.yc-qk:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(23,28,23,.1)}',
     '.yc-qk .yc-qk-ic{font-size:20px}',
     '.yc-qk b{font-size:14px;color:#1F2937;display:block}',
     '.yc-qk span{font-size:12px;color:#9CA3AF}',
     /* 驾驶舱 */
-    '.yc-ring-wrap{display:flex;align-items:center;gap:20px}',
+    '.yc-ring-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}',
     '.yc-ring{width:110px;height:110px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center}',
     '.yc-ring i{width:82px;height:82px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal}',
     '.yc-ring b{font-size:20px;color:#15803D}',
     '.yc-ring span{font-size:11px;color:#9CA3AF}',
-    '.yc-dash-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}',
-    '.yc-dn{background:#F5F7FA;border-radius:10px;padding:10px 12px}',
+    '.yc-dash-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;box-sizing:border-box}',
+    '.yc-dn{background:#F5F7FA;border-radius:10px;padding:10px 12px;text-align:center}',
     '.yc-dn b{display:block;font-size:18px;color:#1F2937}',
     '.yc-dn span{font-size:12px;color:#9CA3AF}',
     '.yc-streak{margin-top:12px;font-size:13px;color:#6B7280}',
@@ -6483,7 +6485,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var last = lsGet('yicheng-gk-last-v1');
     if (last && last.t === 'module' && last.k && last.n) return { mod: last.k, label: last.n };
     var s = studyRead(), best = null;
-    FIVE.forEach(function (k) {
+    SIX.forEach(function (k) {
       var mp = s.moduleProgress[k] || {};
       if ((mp.answered || 0) >= 20) {
         var r = Math.round((mp.correct || 0) / mp.answered * 100);
@@ -6510,11 +6512,11 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     colMain.appendChild(hero);
 
     var modsCard = el('section', 'yc-card');
-    modsCard.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">五大模块</span><button type="button" class="yc-card-more" data-go="special">全部专项 ›</button></div>';
+    modsCard.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">六大模块</span><button type="button" class="yc-card-more" data-go="special">全部专项 ›</button></div>';
     var grid = el('div', 'yc-mods');
     var s = studyRead();
     loadBankIndex().then(function (idx) {
-      FIVE.forEach(function (k) {
+      SIX.forEach(function (k) {
         var meta = null;
         for (var i = 0; i < MODS.length; i++) if (MODS[i].k === k) meta = MODS[i];
         var total = (idx && idx.modules && idx.modules[k] && idx.modules[k].count) || 0;
@@ -6538,12 +6540,19 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     quickCard.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">快捷功能</span></div>';
     var qg = el('div', 'yc-quick');
     [
-      { ic: '📺', t: '视频课', s: '方法精讲 · 真题带练', u: './videos.html' },
-      { ic: '🏆', t: '模考大赛', s: '全真模拟 · 每周一场', u: './mokao.html' },
-      { ic: '📝', t: '考后对答案', s: '回忆版真题已上架', u: './duisheng.html' },
-      { ic: '📥', t: '资料下载', s: '讲义 · 押题卷 · 预测卷', u: './materials.html' },
-      { ic: '📣', t: '考试通告', s: '最新招考公告', u: './notices.html' },
-      { ic: '📷', t: '拍题讲解', s: '拍照让 AI 讲题', u: './scan.html' }
+      { ic: '📚', t: '历年真题', s: '历年真题 · 分类刷', u: './sprint.html' },
+      { ic: '📕', t: '错题重练', s: '只练没掌握的题', u: '#/wrong' },
+      { ic: '🎯', t: '专项突破', s: '按模块逐个击破', u: '#/special' },
+      { ic: '🏆', t: '模考排行', s: '全真模拟 · 真实排名', u: './mokao.html' },
+      { ic: '📊', t: '学习报告', s: '进度与正确率分析', u: '#/report' },
+      { ic: '🎁', t: '积分商城', s: '积分兑好礼', u: './gift.html' },
+      { ic: '📺', t: '课程下载', s: '方法精讲 · 真题带练', u: './videos.html' },
+      { ic: '📣', t: '考试详情', s: '最新招考公告', u: './notices.html' },
+      { ic: '📷', t: '拍照讲解', s: '拍照让 AI 讲题', u: './scan.html' },
+      { ic: '⚡', t: '速算训练', s: '每天 3 分钟提速', u: '#/calc' },
+      { ic: '📅', t: '每日打卡', s: '打开就自动打卡', u: '#/me' },
+      { ic: '📥', t: '备考资料', s: '讲义 · 押题卷 · 预测卷', u: './materials.html' },
+      { ic: '📝', t: '考后对答案', s: '回忆版真题已上架', u: './duisheng.html' }
     ].forEach(function (q) {
       var b = el('button', 'yc-qk', '<span class="yc-qk-ic">' + q.ic + '</span><span><b>' + q.t + '</b><span>' + q.s + '</span></span>');
       b.type = 'button';
@@ -6554,22 +6563,24 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     colMain.appendChild(quickCard);
     colMain.querySelector('[data-go="special"]').addEventListener('click', function () { location.hash = '#/special'; });
 
-    /* 右栏：驾驶舱 */
+    /* 右栏：习惯养成（横向卡片，数据 2×3 网格，环形图纯 CSS conic-gradient） */
     var dash = el('section', 'yc-card');
-    dash.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">📊 学习驾驶舱</span></div>';
+    dash.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">📊 习惯养成</span></div>';
     var ta = s.totalAnswered, tc = s.totalCorrect;
     var rate = ta ? Math.round(tc / ta * 100) : 0;
     var todayN = s.todayAnswered || 0;
     var wq = s.wrongQuestions.filter(function (id) { return !masteredMap()[id]; }).length;
     var ringPct = Math.min(100, Math.round(todayN / 20 * 100));
     var ring = el('div', 'yc-ring',
-      '<i><b>' + (ta ? rate + '%' : '—') + '</b><span>总正确率</span></i>');
+      '<i><b>' + (ta ? rate + '%' : '—') + '</b><span>正确率</span></i>');
     ring.style.background = 'conic-gradient(#15803D ' + Math.max(ringPct, 2) + '%, #E8ECF2 0)';
     var nums = el('div', 'yc-dash-nums',
-      '<div class="yc-dn"><b>' + ta + '</b><span>累计刷题</span></div>' +
-      '<div class="yc-dn"><b>' + todayN + '</b><span>今日做题</span></div>' +
-      '<div class="yc-dn"><b>' + tc + '</b><span>累计答对</span></div>' +
-      '<div class="yc-dn"><b>' + wq + '</b><span>待复习错题</span></div>');
+      '<div class="yc-dn"><b>' + ta + '</b><span>累计做题</span></div>' +
+      '<div class="yc-dn"><b>' + streakFromCheckin() + '</b><span>连续打卡（天）</span></div>' +
+      '<div class="yc-dn"><b>' + (ta ? rate + '%' : '—') + '</b><span>正确率</span></div>' +
+      '<div class="yc-dn"><b>' + tc + '</b><span>总答对</span></div>' +
+      '<div class="yc-dn"><b>' + (ta - tc) + '</b><span>总错题</span></div>' +
+      '<div class="yc-dn"><b>' + todayN + '</b><span>今日做题</span></div>');
     var wrap = el('div', 'yc-ring-wrap');
     wrap.appendChild(ring); wrap.appendChild(nums);
     dash.appendChild(wrap);
@@ -6578,8 +6589,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 
     /* 右栏：学习报告 */
     var rep = el('section', 'yc-card');
-    rep.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">📈 六科正确率</span><button type="button" class="yc-card-more" data-go="report">详情 ›</button></div>';
-    FIVE.concat(['tuitui']).forEach(function (k) {
+    rep.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">📈 六模块正确率</span><button type="button" class="yc-card-more" data-go="report">详情 ›</button></div>';
+    SIX.forEach(function (k) {
       var mp = s.moduleProgress[k] || {};
       var a = mp.answered || 0, c = mp.correct || 0;
       var r = a ? Math.round(c / a * 100) : 0;
@@ -6641,7 +6652,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var s = studyRead();
     loadBankIndex().then(function (idx) {
       list.innerHTML = '';
-      FIVE.forEach(function (k) {
+      SIX.forEach(function (k) {
         list.appendChild(moduleCard(k, idx, s, function () { startQuiz(k, 10); }));
       });
     });
