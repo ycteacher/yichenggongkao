@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="0.55" stop-color="#7C5CE0"/>
+      <stop offset="1" stop-color="#A855F7"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.6">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE082"/>
+      <stop offset="0.5" stop-color="#FFC93C"/>
+      <stop offset="1" stop-color="#F0A020"/>
+    </linearGradient>
+    <linearGradient id="goldTail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD75E"/>
+      <stop offset="1" stop-color="#E8930C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景：蓝紫渐变 -->
+  <rect width="480" height="480" fill="url(#bg)"/>
+  <rect width="480" height="480" fill="url(#glow)"/>
+
+  <!-- 星光点缀 -->
+  <g fill="#FFFFFF" opacity="0.85">
+    <path d="M78 96 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z"/>
+    <path d="M402 132 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z" opacity="0.8"/>
+    <path d="M96 330 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 z" opacity="0.7"/>
+    <circle cx="150" cy="70" r="3" opacity="0.7"/>
+    <circle cx="368" cy="86" r="2.5" opacity="0.6"/>
+    <circle cx="420" cy="300" r="3" opacity="0.6"/>
+  </g>
+
+  <!-- 龙门（石拱剪影） -->
+  <g opacity="0.5">
+    <path d="M60 470 L60 330 Q64 300 92 296 L92 322 Q88 324 86 336 L86 470 Z" fill="#3B2E6E"/>
+    <path d="M420 470 L420 330 Q416 300 388 296 L388 322 Q392 324 394 336 L394 470 Z" fill="#3B2E6E"/>
+    <rect x="52" y="286" width="96" height="18" rx="6" fill="#3B2E6E"/>
+    <rect x="332" y="286" width="96" height="18" rx="6" fill="#3B2E6E"/>
+  </g>
+
+  <!-- 水花 -->
+  <g stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.9">
+    <path d="M150 428 Q170 396 196 412"/>
+    <path d="M330 428 Q310 396 284 412"/>
+    <path d="M240 444 Q240 420 240 404"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.9">
+    <circle cx="196" cy="404" r="7"/>
+    <circle cx="284" cy="404" r="7"/>
+    <circle cx="240" cy="392" r="5"/>
+  </g>
+
+  <!-- 锦鲤「成成」：跃起弧线，头右上尾左下 -->
+  <g>
+    <!-- 尾鳍（下层） -->
+    <path d="M148 330 Q96 372 84 428 Q118 412 142 424 Q128 388 160 352 Z" fill="url(#goldTail)" opacity="0.95"/>
+    <!-- 身体：流线弧形 -->
+    <path d="M158 344
+             Q150 300 176 262
+             Q204 220 258 196
+             Q316 170 356 186
+             Q382 196 392 220
+             Q398 238 384 252
+             Q340 296 282 322
+             Q226 346 178 352
+             Q164 352 158 344 Z" fill="url(#gold)"/>
+    <!-- 背鳍 -->
+    <path d="M232 214 Q252 178 292 168 Q276 196 268 214 Q250 210 232 214 Z" fill="#F0A020"/>
+    <!-- 腹部高光 -->
+    <path d="M186 330 Q238 322 296 296 Q330 280 356 258 Q330 292 282 318 Q230 344 186 348 Z" fill="#FFF3C4" opacity="0.85"/>
+    <!-- 鳞片纹理 -->
+    <g stroke="#E8930C" stroke-width="3" fill="none" opacity="0.55" stroke-linecap="round">
+      <path d="M212 300 q14 -12 30 -8"/>
+      <path d="M248 282 q14 -12 30 -8"/>
+      <path d="M284 262 q14 -12 30 -8"/>
+      <path d="M316 240 q12 -10 26 -7"/>
+    </g>
+    <!-- 胸鳍 -->
+    <path d="M262 300 Q252 330 268 352 Q286 336 292 312 Q276 302 262 300 Z" fill="#F0A020"/>
+    <!-- 眼睛 -->
+    <circle cx="362" cy="216" r="10" fill="#FFFFFF"/>
+    <circle cx="365" cy="217" r="5.5" fill="#2B2038"/>
+    <circle cx="367" cy="214.5" r="1.8" fill="#FFFFFF"/>
+    <!-- 嘴（微笑） -->
+    <path d="M392 236 q-8 6 -18 4" stroke="#B26A00" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <!-- 鱼须 -->
+    <path d="M398 244 q14 2 20 14" stroke="#E8930C" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 学士帽 -->
+  <g>
+    <path d="M330 176 L382 158 L434 176 L382 194 Z" fill="#23233B"/>
+    <path d="M352 186 L352 202 Q382 216 412 202 L412 186 Q382 200 352 186 Z" fill="#16162A"/>
+    <rect x="378" y="150" width="8" height="10" rx="3" fill="#23233B"/>
+    <circle cx="382" cy="148" r="6" fill="#FFC93C"/>
+    <path d="M432 178 L432 210" stroke="#FFC93C" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="432" cy="216" r="7" fill="#FFC93C"/>
+  </g>
+</svg>
