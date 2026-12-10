@@ -49,7 +49,7 @@
     var ph = phase();
     var ov = document.createElement('div');
     ov.id = 'yc-mockpop';
-    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:1050;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;';
     var goTxt = ph==='during' ? '开始考试' : (ph==='after' ? '查看活动' : '立即报名');
     var goHref = ph==='during' ? 'kaoshi.html' : 'mokao.html';
     var sub = ph==='during' ? '开考了！点击按钮直接进考场，120 分钟倒计时已开始' :
@@ -100,5 +100,10 @@
       build();
     }catch(e){}
   }
+  /* 离开模考路由即自动收起弹窗（P0：任何遮罩不得拦截导航） */
+  window.addEventListener('hashchange', function(){
+    var ov = document.getElementById('yc-mockpop');
+    if (ov && !/mokao/.test(location.hash || '')) ov.remove();
+  });
   window.YCMockPop = { show: show };
 })();

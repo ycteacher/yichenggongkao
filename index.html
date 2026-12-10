@@ -1200,7 +1200,7 @@ document.addEventListener('click', function(e){
     try{
       var old=document.getElementById("ycCheatMask"); if(old) old.remove();
       var m=document.createElement("div"); m.id="ycCheatMask";
-      m.style.cssText="position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px";
+      m.style.cssText="position:fixed;inset:0;z-index:1050;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px";
       var box=document.createElement("div");
       box.style.cssText="background:#fff;border-radius:16px;max-width:340px;width:100%;padding:22px 20px;font-family:inherit;box-shadow:0 12px 40px rgba(0,0,0,.35);text-align:center";
       var evMsg = cheatUploadState==="ok"
@@ -1226,7 +1226,7 @@ document.addEventListener('click', function(e){
       if(!hit.length) return;
       var oidHtml=hit.map(function(oid){ return "【订单号 "+oid+"】"; }).join("");
       var m=document.createElement("div"); m.id="ycFrozenMask";
-      m.style.cssText="position:fixed;inset:0;z-index:2147483700;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:20px";
+      m.style.cssText="position:fixed;inset:0;z-index:1050;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:20px";
       var box=document.createElement("div");
       box.style.cssText="background:#fff;border-radius:16px;max-width:340px;width:100%;padding:22px 20px;font-family:inherit;box-shadow:0 12px 40px rgba(0,0,0,.4);text-align:center";
       box.innerHTML='<div style="font-size:38px;line-height:1">📮</div>'+
@@ -1251,7 +1251,7 @@ document.addEventListener('click', function(e){
       ls("yicheng-gk-comp-v1","1");
       addPoints(300,"系统补偿","问卷积分误报致歉 +300");
       var m=document.createElement("div"); m.id="ycCompMask";
-      m.style.cssText="position:fixed;inset:0;z-index:2147483800;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px";
+      m.style.cssText="position:fixed;inset:0;z-index:1050;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px";
       var box=document.createElement("div");
       box.style.cssText="background:#fff;border-radius:16px;max-width:340px;width:100%;padding:22px 20px;font-family:inherit;box-shadow:0 12px 40px rgba(0,0,0,.4);text-align:center";
       box.innerHTML='<div style="font-size:38px;line-height:1">🙏</div>'+
@@ -1321,7 +1321,7 @@ document.addEventListener('click', function(e){
   function showGiftPopup(ids){
     try{
       var m=document.createElement("div"); m.id="ycGiftMask";
-      m.style.cssText="position:fixed;inset:0;z-index:2147483800;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px";
+      m.style.cssText="position:fixed;inset:0;z-index:1050;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px";
       var box=document.createElement("div");
       box.style.cssText="background:#fff;border-radius:16px;max-width:360px;width:100%;padding:22px 20px;font-family:inherit;box-shadow:0 12px 40px rgba(0,0,0,.4);text-align:center;position:relative";
       box.innerHTML='<div style="position:absolute;top:10px;right:14px;font-size:18px;color:#9ca3af;cursor:pointer" id="ycGiftX">✕</div>'+
@@ -1799,14 +1799,15 @@ document.addEventListener('click', function(e){
     function showNextGift(){
       if(giftShowing||!giftQueue.length) return;
       if(!document.body){ setTimeout(showNextGift,300); return; }
+      try{ var sn=+localStorage.getItem("ycgk-gift-snooze-v1")||0; if(sn&&Date.now()<sn) return; }catch(e){} /* 24h内点过×不再弹 */
       giftShowing=true;
       var g=giftQueue.shift();
       var ov=document.createElement("div");
       ov.id="yc-gift-modal";
-      ov.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:24px";
+      ov.style.cssText="position:fixed;inset:0;z-index:1050;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:24px";
       var card=document.createElement("div");
-      card.style.cssText="background:#FAF8F2;border-radius:18px;max-width:340px;width:100%;padding:26px 22px 20px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25)";
-      card.innerHTML='<div style="font-size:44px;line-height:1">🎁</div>'
+      card.style.cssText="background:#FAF8F2;border-radius:18px;max-width:340px;width:100%;padding:26px 22px 20px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);position:relative";
+      card.innerHTML='<button id="yc-gift-x" style="position:absolute;top:10px;right:14px;font-size:22px;color:#B4AFA5;background:none;border:none;line-height:1;cursor:pointer" title="关闭（24小时内不再提醒）">×</button><div style="font-size:44px;line-height:1">🎁</div>'
         +'<div style="font-size:19px;font-weight:800;color:#4A463F;margin-top:10px">惊喜送分！</div>'
         +'<div style="font-size:14px;color:#4A463F;line-height:1.7;margin-top:12px">因为你最近刷题学习或提交的调查问卷被我们采纳，送 <b style="color:#DC2626;font-size:18px">'+g.amt+'</b> 积分给你！</div>'
         +(g.reason?'<div style="font-size:12px;color:#8A857B;margin-top:10px">理由：'+String(g.reason).replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c];})+'</div>':'')
@@ -1814,6 +1815,10 @@ document.addEventListener('click', function(e){
         +'<button id="yc-gift-ok" style="margin-top:18px;padding:11px 0;width:100%;border:none;border-radius:999px;background:#DC2626;color:#fff;font-size:15px;font-weight:700">确定，收下积分</button>';
       ov.appendChild(card);
       document.body.appendChild(ov);
+      document.getElementById("yc-gift-x").addEventListener("click",function(){
+        try{ localStorage.setItem("ycgk-gift-snooze-v1", String(Date.now()+24*3600*1000)); }catch(e){}
+        ov.remove(); giftShowing=false;
+      });
       document.getElementById("yc-gift-ok").addEventListener("click",function(){
         try{ addPoints(g.amt, g.reason||"老师赠送", "老师手动调整"); }catch(e){}
         var applied=appliedGet();
@@ -2859,7 +2864,7 @@ document.addEventListener('click', function(e){
     try{localStorage.setItem(DONE,'1')}catch(e){}
     try{new Image().src="https://visitor-badge.laobi.icu/badge?page_id=ycgk.fbinvite&r="+Date.now()}catch(e){}
     var ov=document.createElement('div');
-    ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;transition:opacity .25s';
+    ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1050;display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;transition:opacity .25s';
     ov.innerHTML='<div style="background:#fff;border-radius:20px;width:100%;max-width:400px;padding:26px 22px 22px;box-shadow:0 16px 48px rgba(0,0,0,.28);position:relative;text-align:center">'+
       '<button id="ycFbX" style="position:absolute;top:12px;right:16px;font-size:24px;color:#aaa;background:none;border:none;line-height:1">×</button>'+
       '<div style="font-size:34px;line-height:1">🎁</div>'+
@@ -3456,7 +3461,7 @@ document.addEventListener('click', function(e){
     });
   }
   var css=document.createElement("style");
-  css.textContent=".yc-sync-ov{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:99999;display:none;align-items:center;justify-content:center;padding:20px}.yc-sync-ov.on{display:flex}.yc-sync-card{background:#fff;border-radius:16px;padding:22px 20px;max-width:360px;width:100%;max-height:86vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.2)}.yc-sync-card h3{margin:0 0 10px;font-size:17px;color:#0f172a}.yc-sync-tip{font-size:13px;color:#64748b;line-height:1.6;margin-bottom:14px}.yc-sync-in{width:100%;box-sizing:border-box;border:1.5px solid #e2e8f0;border-radius:10px;padding:11px 12px;font-size:16px;letter-spacing:2px;margin-bottom:10px;text-transform:uppercase}.yc-sync-btn{width:100%;box-sizing:border-box;border:1.5px solid #e2e8f0;background:#f8fafc;color:#334155;border-radius:10px;padding:11px 0;font-size:15px;font-weight:600;cursor:pointer;margin-top:8px}.yc-sync-btn.main{background:#4f46e5;border-color:#4f46e5;color:#fff}.yc-sync-btn.danger{color:#dc2626;border-color:#fecaca;background:#fef2f2}.yc-sync-btn:disabled{opacity:.6}.yc-sync-div{text-align:center;color:#94a3b8;font-size:12px;margin:10px 0 0}.yc-sync-code{font-size:30px;font-weight:800;letter-spacing:6px;text-align:center;color:#4f46e5;margin:14px 0 10px;font-family:monospace}.yc-sync-err{font-size:13px;color:#dc2626;min-height:18px;margin-top:8px;text-align:center}.yc-sync-hint{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#0f172a;color:#fff;font-size:13px;padding:10px 14px;border-radius:12px;z-index:99998;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw}.yc-sync-hint i{font-style:normal;color:#93c5fd;font-weight:600;cursor:pointer;white-space:nowrap}.yc-sync-hint b{color:#fde68a;letter-spacing:1px}#ycChipAcc.yc-sync-off{color:#d97706;border-color:#fcd34d}@media (max-width:480px){#ycChipAcc span{display:none}#ycChipAcc{padding:6px 9px}}";
+  css.textContent=".yc-sync-ov{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:1050;display:none;align-items:center;justify-content:center;padding:20px}.yc-sync-ov.on{display:flex}.yc-sync-card{background:#fff;border-radius:16px;padding:22px 20px;max-width:360px;width:100%;max-height:86vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.2)}.yc-sync-card h3{margin:0 0 10px;font-size:17px;color:#0f172a}.yc-sync-tip{font-size:13px;color:#64748b;line-height:1.6;margin-bottom:14px}.yc-sync-in{width:100%;box-sizing:border-box;border:1.5px solid #e2e8f0;border-radius:10px;padding:11px 12px;font-size:16px;letter-spacing:2px;margin-bottom:10px;text-transform:uppercase}.yc-sync-btn{width:100%;box-sizing:border-box;border:1.5px solid #e2e8f0;background:#f8fafc;color:#334155;border-radius:10px;padding:11px 0;font-size:15px;font-weight:600;cursor:pointer;margin-top:8px}.yc-sync-btn.main{background:#4f46e5;border-color:#4f46e5;color:#fff}.yc-sync-btn.danger{color:#dc2626;border-color:#fecaca;background:#fef2f2}.yc-sync-btn:disabled{opacity:.6}.yc-sync-div{text-align:center;color:#94a3b8;font-size:12px;margin:10px 0 0}.yc-sync-code{font-size:30px;font-weight:800;letter-spacing:6px;text-align:center;color:#4f46e5;margin:14px 0 10px;font-family:monospace}.yc-sync-err{font-size:13px;color:#dc2626;min-height:18px;margin-top:8px;text-align:center}.yc-sync-hint{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#0f172a;color:#fff;font-size:13px;padding:10px 14px;border-radius:12px;z-index:99998;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw}.yc-sync-hint i{font-style:normal;color:#93c5fd;font-weight:600;cursor:pointer;white-space:nowrap}.yc-sync-hint b{color:#fde68a;letter-spacing:1px}#ycChipAcc.yc-sync-off{color:#d97706;border-color:#fcd34d}@media (max-width:480px){#ycChipAcc span{display:none}#ycChipAcc{padding:6px 9px}}";
   document.head.appendChild(css);
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();
@@ -3898,7 +3903,7 @@ document.addEventListener('click', function(e){
   '.yc-install-btn:active{transform:scale(.96)}'+
   '.yc-install-btn:disabled{background:#9CA3AF;box-shadow:none;cursor:default}'+
   '@media(max-width:560px){.yc-install-btn{font-size:11px;padding:6px 8px}}'+
-  '.yc-inst-mask{position:fixed;inset:0;z-index:9999;background:rgba(20,16,12,.55);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s}'+
+  '.yc-inst-mask{position:fixed;inset:0;z-index:1050;background:rgba(20,16,12,.55);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s}'+
   '.yc-inst-mask.on{opacity:1;pointer-events:auto}'+
   '.yc-inst-card{position:relative;width:100%;max-width:440px;max-height:88vh;overflow:auto;background:#fff;border-radius:18px;padding:22px 20px 20px;box-shadow:0 18px 50px rgba(0,0,0,.25)}'+
   '.yc-inst-card h3{margin:0 26px 4px 0;font-size:19px;font-weight:900;color:#202020}'+
@@ -4140,7 +4145,7 @@ document.addEventListener('click', function(e){
 
   /* ---------- CSS ---------- */
   var CSS=''+
-  '.yc-ob-mask{position:fixed;inset:0;z-index:2147483000;background:rgba(18,14,10,.62);display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;pointer-events:none;transition:opacity .25s}'+
+  '.yc-ob-mask{position:fixed;inset:0;z-index:1050;background:rgba(18,14,10,.62);display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;pointer-events:none;transition:opacity .25s}'+
   '.yc-ob-mask.on{opacity:1;pointer-events:auto}'+
   '.yc-ob-card{position:relative;width:100%;max-width:460px;max-height:92vh;overflow:auto;background:#fff;border-radius:20px;padding:24px 20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.3);transform:translateY(14px);transition:transform .25s;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}'+
   '.yc-ob-mask.on .yc-ob-card{transform:translateY(0)}'+
@@ -5498,7 +5503,7 @@ document.addEventListener('click', function(e){
 
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-invite.js?v=5" onerror="var s=document.createElement('script');s.src='./assets/yc-invite.js?v=5';document.head.appendChild(s);"></script>
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=9" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=9';document.head.appendChild(s);"></script>
-<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-guestcap.js?v=2" onerror="var s=document.createElement('script');s.src='./assets/yc-guestcap.js?v=2';document.head.appendChild(s);"></script>
+<script src="./assets/yc-guestcap.js?v=3" onerror="var s=document.createElement('script');s.src='https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-guestcap.js?v=3';document.head.appendChild(s);"></script>
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-account.js?v=18" onerror="var s=document.createElement('script');s.src='./assets/yc-account.js?v=18';document.head.appendChild(s);"></script>
 <script>
 /* ---------- 全板块登录权限管控（v1） ----------
@@ -5665,7 +5670,7 @@ document.addEventListener('click', function(e){
 })();
 </script>
 <script src="./assets/yc-paper-link.js?v=3" defer></script><!-- 深链：?paper=<id> 直达套卷；?bank=<分片>&from=video 视频配套一键刷题（v3） -->
-<script src="./assets/yc-group-qr.js?v=8" defer></script><!-- 内测群二维码投放：数据源 assets/group_qr_config.json，改配置即全站换码 -->
+<script src="./assets/yc-group-qr.js?v=9" defer></script><!-- 内测群二维码投放：数据源 assets/group_qr_config.json，改配置即全站换码；v9 弹层z-index降级1050 -->
 <script src="./assets/yc-notice.js?v=4" defer></script><!-- 通用强推通知栏：云端 ycgk-notice-v1 单一数据源，强推一次+两按钮反馈+点击统计，后台看板「通知反馈」卡展示 -->
 <script>
 /* 浮条/计时器脚本加载加固：COS 优先（国内稳定），失败回退本站，再失败换参数重试一次。
@@ -5674,7 +5679,7 @@ document.addEventListener('click', function(e){
 (function(){
   /* 修改点（P0-0c）：精简模式跳过增强脚本，降级预案不加载非核心脚本 */
   try{ if(localStorage.getItem('yc-lite')==='1') return; }catch(e){}
-  var V='31'; /* v31：yc-enhance.js 报错自动带题型（cat 字段，模块名/标题/路径三级识别）；v30：yc-enhance.js 全页面统一一键报错（独立页面 lite 模式，固定右下角，走同一报错池）；v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v25：yc-draft.js v3 修草稿纸长按弹剪切粘贴框（整页禁选+touch-callout+contextmenu拦截+手掌防误触）；v26：yc-draft.js v3 真实落地（v161仅升参数漏改文件）+国考喜报弹窗；v27：yc-draft.js v4 手机端彻底停用草稿纸（触屏短边<600px 判手机直接退出，平板/电脑保留）；v28：yc-enhance.js v25 报错池双源合并上报（修报错停在49条）；v29：yc-enhance.js 表格题报错抓取保留竖线结构（修报错快照挤连文本） */
+  var V='32'; /* v32：yc-enhance.js 一键报错类型弹窗z-index降级1050；v31：yc-enhance.js 报错自动带题型（cat 字段，模块名/标题/路径三级识别）；v30：yc-enhance.js 全页面统一一键报错（独立页面 lite 模式，固定右下角，走同一报错池）；v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v25：yc-draft.js v3 修草稿纸长按弹剪切粘贴框（整页禁选+touch-callout+contextmenu拦截+手掌防误触）；v26：yc-draft.js v3 真实落地（v161仅升参数漏改文件）+国考喜报弹窗；v27：yc-draft.js v4 手机端彻底停用草稿纸（触屏短边<600px 判手机直接退出，平板/电脑保留）；v28：yc-enhance.js v25 报错池双源合并上报（修报错停在49条）；v29：yc-enhance.js 表格题报错抓取保留竖线结构（修报错快照挤连文本） */
   /* 本批（v244，2026-12-06 现场核验整改）：①计时全域接入 qp 组件（专项刷题/整套卷子/随机组卷），正/倒计时切换+50秒/题+开考播报+剩10分钟/2-3分钟预警；②营销卡对比度修复（副标题/徽章/登录态）；③响应式 ≥768px/≥1024px 容器加宽；④一键报错链路实测正常（textdb.dev）；⑤index.html 原生 runQuiz 路径开考播报文案统一为「欢迎参加本次练习…」并补剩2-3分钟预警；题目数据零改动；qk-kongjian-01.js 不随本批 */ /* v31：yc-enhance.js 报错自动带题型（cat 字段，模块名/标题/路径三级识别）；v30：yc-enhance.js 全页面统一一键报错（独立页面 lite 模式，固定右下角，走同一报错池）；v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v25：yc-draft.js v3 修草稿纸长按弹剪切粘贴框（整页禁选+touch-callout+contextmenu拦截+手掌防误触）；v26：yc-draft.js v3 真实落地（v161仅升参数漏改文件）+国考喜报弹窗；v27：yc-draft.js v4 手机端彻底停用草稿纸（触屏短边<600px 判手机直接退出，平板/电脑保留）；v28：yc-enhance.js v25 报错池双源合并上报（修报错停在49条）；v29：yc-enhance.js 表格题报错抓取保留竖线结构（修报错快照挤连文本） */
   function load(src){ var s=document.createElement('script'); s.src=src; s.async=false; document.head.appendChild(s); }
   function loadFallback(name){
@@ -5865,7 +5870,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 
 <!-- ============ 2027国考喜报弹窗（只弹一次，localStorage: ycgk.xibao.2027gk） ============ -->
 <style>
-#xibaoMask{position:fixed;inset:0;background:rgba(20,8,4,.78);z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;animation:xibFade .35s ease;}
+#xibaoMask{position:fixed;inset:0;background:rgba(20,8,4,.78);z-index:1050;display:flex;align-items:center;justify-content:center;padding:18px;animation:xibFade .35s ease;}
 #xibaoMask.xib-hidden{display:none;}
 @keyframes xibFade{from{opacity:0}to{opacity:1}}
 #xibaoPop{width:100%;max-width:400px;max-height:92vh;overflow-y:auto;border-radius:18px;position:relative;background:linear-gradient(160deg,#a40d24 0%,#c8102e 45%,#e0452e 100%);box-shadow:0 18px 60px rgba(0,0,0,.5),inset 0 0 0 3px rgba(246,217,138,.55);animation:xibPop .45s cubic-bezier(.2,1.4,.4,1);}
@@ -6217,6 +6222,19 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-sb .yc-sb-item.on{background:#EAF4EC;color:#15803D;font-weight:700}',
     '.yc-sb .yc-sb-item.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:2px;background:#15803D}',
     '.yc-sb .yc-sb-item .yc-sb-ic{font-size:18px;width:22px;text-align:center}',
+    '/* 落地页模式：未点「开始学习」前不显示侧边栏（BALA式落地） */',
+    '.yc-landing .yc-sb{display:none!important}',
+    '.yc-landing .yc-mn{margin-left:0}',
+    '.yc-landing .yc-mn-in{grid-template-columns:1fr;max-width:880px;margin:0 auto}',
+    '.yc-landing .yc-hero{background:linear-gradient(165deg,#F0F7F1 0%,#FAF8F2 100%);border-left:none;border:1px solid #E8ECF2;border-radius:22px;text-align:center;padding:46px 30px 38px;margin-top:30px}',
+    '.yc-landing .yc-hero-l{max-width:600px;margin:0 auto}',
+    '.yc-landing .yc-hero-brand{font-size:15px;letter-spacing:7px}',
+    '.yc-landing .yc-hero-slogan{font-size:42px;margin-top:10px}',
+    '.yc-landing .yc-hero .yc-go{font-size:20px;padding:18px 30px;border-radius:999px;justify-content:center;text-align:center;margin-top:8px}',
+    '.yc-landing .yc-hero-ctas{justify-content:center}',
+    '.yc-landing .yc-hero-r{display:none}',
+    '.yc-hero .yc-mascot-land{display:none}',
+    '.yc-landing .yc-hero .yc-mascot-land{display:block;width:150px;margin:0 auto 12px}',
     /* 主区 */
     '.yc-mn{margin:60px 0 0 220px;padding:24px;min-height:calc(100vh - 60px);box-sizing:border-box}',
     '.yc-mn-in{display:grid;grid-template-columns:1fr 0 0;gap:20px;max-width:1400px}',
@@ -6497,6 +6515,18 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   var searchInput = hd.querySelector('.yc-search input');
   searchInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') doSearch(searchInput.value); });
 
+  /* ---------- 落地页/应用态（BALA式：点开始学习才出现侧边栏） ---------- */
+  var K_ENTERED = 'ycgk.pc-entered-v1';
+  function appEntered(){ try{ return localStorage.getItem(K_ENTERED) === '1'; }catch(e){ return false; } }
+  function enterApp(){
+    try{ localStorage.setItem(K_ENTERED, '1'); }catch(e){}
+    document.body.classList.remove('yc-landing');
+  }
+  function applyLandingState(route){
+    if (appEntered() || route !== 'home') { document.body.classList.remove('yc-landing'); return; }
+    document.body.classList.add('yc-landing');
+  }
+
   /* ---------- 路由 ---------- */
   var currentRoute = '';
   function parseHash() {
@@ -6520,10 +6550,11 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     if (quiz && p.r !== 'mokao') { renderQuiz(); return; } /* 答题进行中：路由变化不打断作答 */
     if (quiz && p.r === 'mokao') { quiz = null; } /* 进入模考视图即结束逐题练习 */
     currentRoute = p.r;
+    applyLandingState(p.r);
     setActive(p.r);
     colMain.innerHTML = ''; colSide.innerHTML = '';
-    mnIn.classList.toggle('has-side', p.r === 'home');
-    colSide.style.display = (p.r === 'home') ? '' : 'none';
+    mnIn.classList.remove('has-side');
+    colSide.style.display = 'none';
     try { window.scrollTo(0, 0); } catch (e) {}
     if (p.r === 'home') viewHome();
     else if (p.r === 'qbank') viewQbank(p.q);
@@ -6558,35 +6589,32 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var rt = resumeTarget();
     var s = studyRead();
 
-    /* 顶部横幅：模考大赛入口（点按钮主动打开报名弹窗） */
-    var banner = el('section', 'yc-card yc-mk-banner',
-      '<span class="yc-mk-ic">🏆</span>' +
-      '<div class="yc-mk-tx"><b>首届模考大赛 · 12月13日（周日）19:00 开考</b><span>130 题全真模考 · 真实排名真实发奖 · 免费报名</span></div>' +
-      '<button type="button" class="yc-mk-go">立即报名</button>');
-    banner.querySelector('.yc-mk-go').addEventListener('click', function () { try { if (window.YCMockPop) YCMockPop.show(); } catch (e) {} });
-    colMain.appendChild(banner);
-
-    /* ① Hero：大标题「亿成公考 / 上岸，一步到位」+ 副标 + 吉祥物成成 + 3 按钮 */
+    /* ① Hero：slogan「刷亿成，稳上岸」+ 吉祥物成成 + 开始学习大按钮（BALA式：点进去才进完整应用） */
     var hero = el('section', 'yc-card yc-hero');
     hero.innerHTML =
       '<div class="yc-hero-l">' +
+        '<img class="yc-mascot-land" src="./assets/yc-mascot.svg?v=1" alt="吉祥物成成">' +
         '<div class="yc-hero-brand">亿成公考</div>' +
-        '<div class="yc-hero-slogan">上岸，<em>一步到位</em></div>' +
+        '<div class="yc-hero-slogan">刷亿成，<em>稳上岸</em></div>' +
         '<div class="yc-count">' +
           (dl === null
             ? '📅 还没设置考试日期 <a href="#/me" style="color:#15803D">去设置</a>，备考更有节奏'
             : (dl > 0 ? '📅 距离考试 <b>' + dl + '</b> 天' : (dl === 0 ? '📅 考试就是今天，稳住！' : '📅 考试已过 ' + (-dl) + ' 天，继续刷题保持手感'))) +
         '</div>' +
         '<div class="yc-hero-ctas">' +
-          '<button type="button" class="yc-go">开始刷题<small>' + esc(rt.label) + ' · 10 题一组</small></button>' +
+          '<button type="button" class="yc-go" id="ycStartLearn">开始学习<small>进入刷题 · 错题 · 模考完整应用</small></button>' +
+          '<button type="button" class="yc-cta2" id="ycQuickQuiz">⚡ 直接刷题 · ' + esc(rt.label) + '</button>' +
           '<button type="button" class="yc-cta2" data-u="./materials.html">📚 资料合集</button>' +
-          '<button type="button" class="yc-cta2" data-u="./videos.html">📺 讲堂必备</button>' +
         '</div>' +
         '<div class="yc-sub">55,000+ 真题免费刷 · 做完自动记入学习报告，答对还有积分拿</div>' +
       '</div>' +
       '<div class="yc-hero-r"><img class="yc-hero-mascot" src="./assets/yc-mascot.svg?v=1" alt="吉祥物成成"></div>';
-    hero.querySelector('.yc-go').addEventListener('click', function () { startQuiz(rt.mod, 10); });
-    hero.querySelectorAll('.yc-cta2').forEach(function (b) {
+    hero.querySelector('#ycStartLearn').addEventListener('click', function () {
+      enterApp(); render(); try { window.scrollTo(0, 0); } catch (e) {}
+      toast('已进入学习模式，左侧是全部功能入口');
+    });
+    hero.querySelector('#ycQuickQuiz').addEventListener('click', function () { enterApp(); startQuiz(rt.mod, 10); });
+    hero.querySelectorAll('.yc-cta2[data-u]').forEach(function (b) {
       b.addEventListener('click', function () { location.href = b.dataset.u; });
     });
     colMain.appendChild(hero);
@@ -6639,13 +6667,13 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     });
     colMain.appendChild(ckCard);
 
-    /* ④ 核心入口 4 大卡：题库 / 专项 / 申论 / 模考 */
+    /* ④ 核心入口 4 大卡：题库 / 专项 / 申论 / 资料 */
     var core = el('div', 'yc-core4');
     [
-      { ic: '✏️', t: '行测题库', s: '55,000+ 真题任你刷', u: '#/qbank' },
-      { ic: '🎯', t: '专项练习', s: '按模块逐个击破', u: '#/special' },
-      { ic: '📝', t: '申论题库', s: '预测卷 · 押题卷 · 范文', u: './materials.html' },
-      { ic: '📖', t: '申论专项', s: '冲刺讲义 · 逐题带练', u: './materials.html#sec-yuce' }
+      { ic: '✏️', t: '题库刷题', s: '55,000+ 真题任你刷', u: '#/qbank' },
+      { ic: '🎯', t: '专项练习', s: '按模块 · 弱项优先', u: '#/special' },
+      { ic: '📝', t: '申论', s: '预测卷 · 押题卷 · 范文', u: './shenlun.html' },
+      { ic: '📚', t: '资料', s: '讲义 · 课件 · 下载', u: './materials.html' }
     ].forEach(function (c) {
       var b = el('button', 'yc-core', '<span class="yc-core-ic">' + c.ic + '</span><b>' + c.t + '</b><span>' + c.s + '</span>');
       b.type = 'button';
@@ -6654,56 +6682,6 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     });
     colMain.appendChild(core);
 
-    var modsCard = el('section', 'yc-card');
-    modsCard.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">六大模块</span><button type="button" class="yc-card-more" data-go="special">全部专项 ›</button></div>';
-    var grid = el('div', 'yc-mods');
-    var s = studyRead();
-    loadBankIndex().then(function (idx) {
-      SIX.forEach(function (k) {
-        var meta = null;
-        for (var i = 0; i < MODS.length; i++) if (MODS[i].k === k) meta = MODS[i];
-        var total = (idx && idx.modules && idx.modules[k] && idx.modules[k].count) || 0;
-        var mp = s.moduleProgress[k] || {};
-        var a = mp.answered || 0, c = mp.correct || 0;
-        var pct = a ? Math.min(100, Math.round(a / Math.max(total, 1) * 100)) : 0;
-        var acc = a ? Math.round(c / a * 100) : 0;
-        var b = el('button', 'yc-mod',
-          '<span class="yc-mod-ic">' + meta.ic + '</span><b>' + meta.n + '</b>' +
-          '<div class="yc-bar"><i style="width:' + pct + '%"></i></div>' +
-          '<span class="yc-mod-s">已刷 ' + a + ' · 正确率 ' + (a ? acc + '%' : '—') + '</span>');
-        b.type = 'button';
-        b.addEventListener('click', function () { startQuiz(k, 10); });
-        grid.appendChild(b);
-      });
-    });
-    modsCard.appendChild(grid);
-    colMain.appendChild(modsCard);
-
-    colMain.querySelector('[data-go="special"]').addEventListener('click', function () { location.hash = '#/special'; });
-
-    /* 右栏：习惯养成（横向卡片，数据 2×3 网格，环形图纯 CSS conic-gradient） */
-    var dash = el('section', 'yc-card');
-    dash.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">📊 习惯养成</span></div>';
-    var ta = s.totalAnswered, tc = s.totalCorrect;
-    var rate = ta ? Math.round(tc / ta * 100) : 0;
-    var todayN = s.todayAnswered || 0;
-    var wq = s.wrongQuestions.filter(function (id) { return !masteredMap()[id]; }).length;
-    var ringPct = Math.min(100, Math.round(todayN / 20 * 100));
-    var ring = el('div', 'yc-ring',
-      '<i><b>' + (ta ? rate + '%' : '—') + '</b><span>正确率</span></i>');
-    ring.style.background = 'conic-gradient(#15803D ' + Math.max(ringPct, 2) + '%, #E8ECF2 0)';
-    var nums = el('div', 'yc-dash-nums',
-      '<div class="yc-dn"><b>' + ta + '</b><span>累计做题</span></div>' +
-      '<div class="yc-dn"><b>' + streakFromCheckin() + '</b><span>连续打卡（天）</span></div>' +
-      '<div class="yc-dn"><b>' + (ta ? rate + '%' : '—') + '</b><span>正确率</span></div>' +
-      '<div class="yc-dn"><b>' + tc + '</b><span>总答对</span></div>' +
-      '<div class="yc-dn"><b>' + (ta - tc) + '</b><span>总错题</span></div>' +
-      '<div class="yc-dn"><b>' + todayN + '</b><span>今日做题</span></div>');
-    var wrap = el('div', 'yc-ring-wrap');
-    wrap.appendChild(ring); wrap.appendChild(nums);
-    dash.appendChild(wrap);
-    dash.appendChild(el('div', 'yc-streak', '🔥 连续打卡 <b>' + streakFromCheckin() + '</b> 天 · 每天打开就自动打卡'));
-    colSide.appendChild(dash);
   }
 
   /* ---------- 视图：题库刷题 / 专项练习 ---------- */
@@ -6739,6 +6717,23 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   function viewSpecial() {
     colMain.appendChild(el('h1', 'yc-page-h', '专项练习'));
     colMain.appendChild(el('p', 'yc-page-s', '按模块逐个击破，弱项优先'));
+    /* 弱项优先：按已答≥20题模块中正确率最低者生成题组（BALA选题模型） */
+    var weakBtn = el('button', 'yc-btn pri', '🎯 弱项优先 · 智能选题');
+    weakBtn.type = 'button';
+    weakBtn.style.cssText = 'margin-bottom:16px;width:100%;padding:14px;font-size:16px';
+    weakBtn.addEventListener('click', function () {
+      var st = studyRead(), best = null;
+      SIX.forEach(function (k) {
+        var mp = st.moduleProgress[k] || {};
+        if ((mp.answered || 0) >= 20) {
+          var r = Math.round((mp.correct || 0) / mp.answered * 100);
+          if (!best || r < best.r) best = { mod: k, r: r };
+        }
+      });
+      if (best) { toast('已按弱项选题：' + modName(best.mod) + '（正确率 ' + best.r + '%）'); startQuiz(best.mod, 10); }
+      else { toast('先每个模块刷 20 题以上，弱项就能自动算出来；先从常识开始'); startQuiz('changshi', 10); }
+    });
+    colMain.appendChild(weakBtn);
     var list = el('div', 'yc-modlist');
     colMain.appendChild(list);
     var s = studyRead();

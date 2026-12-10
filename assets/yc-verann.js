@@ -119,7 +119,7 @@
 
     var mask = document.createElement('div');
     mask.id = 'ycVerAnnMask';
-    mask.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.72);' +
+    mask.style.cssText = 'position:fixed;inset:0;z-index:1050;background:rgba(0,0,0,.72);' +
       'display:flex;align-items:center;justify-content:center;padding:14px;' +
       'padding-bottom:calc(14px + env(safe-area-inset-bottom, 0px));';
     mask.addEventListener('click', function(e){ if (e.target === mask) close(); });

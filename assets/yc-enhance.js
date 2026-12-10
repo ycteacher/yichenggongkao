@@ -343,7 +343,7 @@
 
   /* ---------- 一键报错：先选问题类型 ---------- */
   var typeModal = document.createElement('div');
-  typeModal.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483647;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;font-family:inherit;';
+  typeModal.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:1050;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;font-family:inherit;';
   typeModal.innerHTML = '<div style="background:#fff;border-radius:18px;padding:20px;width:86%;max-width:340px;">'
     + '<p style="font-size:16px;font-weight:800;margin:0 0 4px;">这道题属于哪类问题？</p>'
     + '<p style="font-size:12px;color:#8A8378;margin:0 0 14px;">会自动带上板块、题号和题干，选好类型方便统计修复</p>'
