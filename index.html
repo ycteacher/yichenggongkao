@@ -6149,7 +6149,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   ];
   var FIVE = ['changshi', 'yanyu', 'panduan', 'shuliang', 'ziliao'];
   var SIX = ['changshi', 'yanyu', 'panduan', 'shuliang', 'ziliao', 'zhengzhi']; /* 六模块口径：图形推理归判断推理专项，不单列 */
-  function modName(k) { for (var i = 0; i < MODS.length; i++) if (MODS[i].k === k) return MODS[i].n; return k; }
+  function modName(k) { if (k === 'assess') return '学习测评'; for (var i = 0; i < MODS.length; i++) if (MODS[i].k === k) return MODS[i].n; return k; }
   var SEARCH_MAP = [
     { kw: ['常识'], k: 'changshi' }, { kw: ['言语', '逻辑填空', '片段阅读'], k: 'yanyu' },
     { kw: ['判断', '图形推理', '类比', '定义判断'], k: 'panduan' }, { kw: ['数量', '数学'], k: 'shuliang' },
@@ -7015,7 +7015,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       var pickKey = picks.slice().sort().join(',');
       var right = pickKey === key;
       if (right) quiz.right++;
-      recordAnswer(quiz.mod, q.id, right);
+      recordAnswer(q.module || quiz.mod, q.id, right); /* 混合测评卷按题归属模块记账，单模块卷两者一致 */
       dedupMark(q.id);
       var keyArr = key.split(',');
       var btns = card.querySelectorAll('.yc-opt');
@@ -7050,6 +7050,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var total = quiz.list.length, right = quiz.right, rate = Math.round(right / total * 100);
     var secs = Math.round((Date.now() - quiz.t0) / 1000);
     var mod = quiz.mod;
+    var wasAssess = !!quiz.assess; /* 测评卷标记：交卷后给专属报告入口 */
     quiz = null;
     mnIn.classList.remove('has-side');
     colSide.style.display = 'none';
@@ -7067,13 +7068,21 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       '<div style="font-size:13px;color:#9CA3AF;margin-bottom:18px">积分已自动入账 · 错题已收进错题本</div>';
     var again = el('button', 'yc-btn pri', '再来一组');
     again.type = 'button';
-    again.addEventListener('click', function () { startQuiz(mod, total); });
+    if (mod === 'assess') { again.textContent = '再做一次测评'; again.addEventListener('click', function () { location.hash = '#/assess'; render(); }); }
+    else again.addEventListener('click', function () { startQuiz(mod, total); });
     var back = el('button', 'yc-btn ghost', '回首页');
     back.type = 'button';
     back.addEventListener('click', function () { location.hash = '#/home'; });
     var fs = el('div');
     fs.style.marginTop = '6px';
     fs.appendChild(again); fs.appendChild(document.createTextNode(' ')); fs.appendChild(back);
+    /* 测评卷：判分出分后直达专属报告 */
+    if (wasAssess) {
+      var rp = el('button', 'yc-btn pri', '📊 查看专属报告');
+      rp.type = 'button'; rp.style.marginLeft = '6px';
+      rp.addEventListener('click', function () { location.hash = '#/report'; });
+      fs.appendChild(rp);
+    }
     box.appendChild(fs);
     colMain.appendChild(box);
   }
