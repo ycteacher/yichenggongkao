@@ -109,7 +109,7 @@
       /* 版本统一来源：assets/qbank-index.json 的 v 字段；禁止在页面多处手写版本号 */
       try{
         var K="yc-page-ver";
-        var FALLBACK="tt165"; /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（历史版本注释已折叠：此前多轮追加的未闭合注释导致本脚本块语法错误、FALLBACK 实际未定义，2026-12-10 修复） */
+        var FALLBACK="tt167"; /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（历史版本注释已折叠：此前多轮追加的未闭合注释导致本脚本块语法错误、FALLBACK 实际未定义，2026-12-10 修复） */
         function fixIcons(v){
           try{
             var i1=document.querySelector('link[rel="icon"]'),i2=document.querySelector('link[rel="apple-touch-icon"]'),og=document.querySelector('meta[property="og:image"]');
@@ -6145,8 +6145,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     { k: 'jundui', n: '军队文职', ic: '🎖️' },
     { k: 'kongjian', n: '空间构造', ic: '📦' },
     { k: 'yangqi', n: '央国企', ic: '🏭' },
-    { k: 'yiliao', n: '医疗编', ic: '🏥' },
-    { k: 'naoku', n: '考公脑库', ic: '🗂️' }
+    { k: 'yiliao', n: '医疗编', ic: '🏥' }
   ];
   var FIVE = ['changshi', 'yanyu', 'panduan', 'shuliang', 'ziliao'];
   var SIX = ['changshi', 'yanyu', 'panduan', 'shuliang', 'ziliao', 'zhengzhi']; /* 六模块口径：图形推理归判断推理专项，不单列 */
@@ -6157,7 +6156,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     { kw: ['资料分析', '资料'], k: 'ziliao' }, { kw: ['图推'], k: 'tuitui' },
     { kw: ['政治理论', '政治'], k: 'zhengzhi' }, { kw: ['教师'], k: 'jiaoshi' },
     { kw: ['军队', '文职'], k: 'jundui' }, { kw: ['空间', '立体'], k: 'kongjian' },
-    { kw: ['央国企', '国企'], k: 'yangqi' }, { kw: ['医疗'], k: 'yiliao' }, { kw: ['脑库'], k: 'naoku' },
+    { kw: ['央国企', '国企'], k: 'yangqi' }, { kw: ['医疗'], k: 'yiliao' }, { kw: ['脑库'], k: 'tuitui' },
     { kw: ['国考', '冲刺'], url: './sprint.html' }, { kw: ['省考'], url: './shengkao.html' },
     { kw: ['预测卷', '预测'], url: './yuce.html' }, { kw: ['对答案'], url: './duisheng.html' },
     { kw: ['视频', '课程'], url: './videos.html' }, { kw: ['讲义', '资料下载'], url: './materials.html' },
