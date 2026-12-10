@@ -6226,19 +6226,20 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-sb .yc-sb-group:first-child{margin-top:4px}',
     '/* 落地页模式：未点「开始学习」前不显示侧边栏（BALA式落地） */',
     '.yc-landing .yc-sb{display:none!important}',
-    '.yc-landing .yc-mn{margin-left:0;padding:0 0 28px}',
-    '.yc-landing .yc-mn-in{grid-template-columns:1fr;max-width:none;gap:0;padding:0}',
-    /* 落地页视觉整改（2026-12-11）：Hero通栏铺满屏宽，主体内容区 min(1200px,92vw)，不再是窄栏缩小版 */
-    '.yc-landing .yc-hero{width:100%;background:linear-gradient(165deg,#F0F7F1 0%,#FAF8F2 100%);border:none;border-radius:0;text-align:center;padding:54px 24px 46px;margin:0 0 26px}',
-    '.yc-landing .yc-hero-l{max-width:min(1200px,92vw);margin:0 auto}',
-    '.yc-landing .yc-col>.yc-card:not(.yc-hero){max-width:min(1200px,92vw);margin-left:auto;margin-right:auto}',
+    '.yc-landing .yc-mn{margin-left:0;padding:0}',
+    '.yc-landing .yc-mn-in{grid-template-columns:1fr;max-width:none;margin:0}',
+    /* 落地页通栏：100vw 铺满，中央一个 slogan（2026-12-11 全量照搬BALA施工令） */
+    '.yc-landing .yc-hero{width:100vw;margin-left:calc(50% - 50vw);background:linear-gradient(165deg,#F0F7F1 0%,#FAF8F2 100%);border:none;border-radius:0;text-align:center;padding:60px 30px 50px;margin-top:0;min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;box-sizing:border-box;box-shadow:none}',
+    '.yc-landing .yc-hero-l{max-width:640px;margin:0 auto}',
     '.yc-landing .yc-hero-brand{font-size:15px;letter-spacing:7px}',
-    '.yc-landing .yc-hero-slogan{font-size:42px;margin-top:10px}',
+    '.yc-landing .yc-hero-slogan{font-size:46px;margin-top:10px}',
     '.yc-landing .yc-hero .yc-go{font-size:20px;padding:18px 30px;border-radius:999px;justify-content:center;text-align:center;margin-top:8px;background:linear-gradient(135deg,#1B8A4C 0%,#2FB56E 100%);box-shadow:0 12px 30px rgba(21,128,61,.32)}',
-    '.yc-landing .yc-hero-ctas{justify-content:center;max-width:min(1200px,92vw);margin-left:auto;margin-right:auto}',
+    '.yc-landing .yc-hero-ctas{justify-content:center}',
     '.yc-landing .yc-hero-r{display:none}',
     '.yc-hero .yc-mascot-land{display:none}',
     '.yc-landing .yc-hero .yc-mascot-land{display:block;width:150px;margin:0 auto 12px}',
+    /* 顶栏 slogan 条（BALA式：logo + slogan + 搜索 + 积分/登录） */
+    '.yc-hd .yc-slogan{font-size:13px;color:#6B7280;letter-spacing:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto}',
     /* 主区 */
     '.yc-mn{margin:60px 0 0 220px;padding:24px;min-height:calc(100vh - 60px);box-sizing:border-box}',
     '.yc-mn-in{display:grid;grid-template-columns:1fr 0 0;gap:20px;max-width:1400px}',
@@ -6473,6 +6474,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   var hd = el('header', 'yc-hd');
   hd.innerHTML =
     '<div class="yc-logo"><img src="./assets/ycicon-192-a.png?v=4" alt=""><span>亿成公考</span></div>' +
+    '<div class="yc-slogan">亿成公考，一程上岸</div>' +
     '<div class="yc-search"><span class="yc-s-ic">🔍</span><input type="text" placeholder="搜题 / 搜知识点，如：资料分析、模考" aria-label="全局搜索"></div>' +
     '<div class="yc-hd-right">' +
       '<button type="button" class="yc-chip" data-chip="pts">💰 积分 <b>0</b></button>' +
@@ -6482,7 +6484,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   shell.appendChild(hd);
 
   var sb = el('nav', 'yc-sb');
-  /* BALA式分组侧栏（2026-12-11跳转体验补充令）：按站内实际功能填，不硬凑没有的功能 */
+  /* BALA式分组侧栏（2026-12-11全量照搬施工令）：四组带组标题，按站内实际功能填 */
   function sbGroup(t) {
     var d = el('div', 'yc-sb-group', t);
     sb.appendChild(d);
@@ -6634,7 +6636,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var rt = resumeTarget();
     var s = studyRead();
 
-    /* ① Hero：slogan「刷亿成，稳上岸」+ 吉祥物成成 + 开始学习大按钮（BALA式：点进去才进完整应用）
+    /* ① Hero：通栏铺满 100vw，中央一个 slogan「亿成公考，一程上岸」（BALA式：点进去才进完整应用）
        落地页/应用态单一真源（2026-12-11质检回访态整改）：渲染只认 K_ENTERED(ycgk.pc-entered-v1)，
        已进入应用(=1)时落地页 DOM 一律不渲染；刷新回访由启动渲染统一判断，不依赖点击时的临时 DOM 操作 */
     if (!appEntered()) {
@@ -6643,23 +6645,31 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       '<div class="yc-hero-l">' +
         '<img class="yc-mascot-land" src="./assets/yc-mascot.svg?v=1" alt="吉祥物成成">' +
         '<div class="yc-hero-brand">亿成公考</div>' +
-        '<div class="yc-hero-slogan">刷亿成，<em>稳上岸</em></div>' +
+        '<div class="yc-hero-slogan">亿成公考，<em>一程上岸</em></div>' +
         '<div class="yc-count">' +
           (dl === null
             ? '📅 还没设置考试日期 <a href="#/me" style="color:#15803D">去设置</a>，备考更有节奏'
             : (dl > 0 ? '📅 距离考试 <b>' + dl + '</b> 天' : (dl === 0 ? '📅 考试就是今天，稳住！' : '📅 考试已过 ' + (-dl) + ' 天，继续刷题保持手感'))) +
         '</div>' +
         '<div class="yc-hero-ctas">' +
-          '<button type="button" class="yc-go" id="ycStartLearn">开始学习<small>进入刷题 · 错题 · 模考完整应用</small></button>' +
+          '<button type="button" class="yc-go" id="ycStartLearn">开始学习<small>进入刷题 · 测评 · 报告完整应用</small></button>' +
+          '<button type="button" class="yc-cta2" id="ycMustreadBtn">📖 进站必读</button>' +
+          '<button type="button" class="yc-cta2" id="ycAssessBtn">🎓 学习测评</button>' +
           '<button type="button" class="yc-cta2" data-u="./materials.html">📚 资料合集</button>' +
-          '<button type="button" class="yc-cta2" data-u="./mustread.html">📖 进站必读</button>' +
         '</div>' +
-        '<div class="yc-sub">55,000+ 真题免费刷 · 做完自动记入学习报告，答对还有积分拿</div>' +
+        '<div class="yc-sub">刷题、测评、报告，电脑上一步到位 · 55,000+ 真题免费刷</div>' +
       '</div>' +
       '<div class="yc-hero-r"><img class="yc-hero-mascot" src="./assets/yc-mascot.svg?v=1" alt="吉祥物成成"></div>';
     hero.querySelector('#ycStartLearn').addEventListener('click', function () {
       enterApp(); render(); try { window.scrollTo(0, 0); } catch (e) {}
       toast('已进入学习模式，左侧是全部功能入口');
+    });
+    /* 进站必读/学习测评：进入应用态后直达对应页（K_ENTERED 单一真源，先进入再跳转） */
+    hero.querySelector('#ycMustreadBtn').addEventListener('click', function () {
+      enterApp(); location.hash = '#/mustread'; render();
+    });
+    hero.querySelector('#ycAssessBtn').addEventListener('click', function () {
+      enterApp(); location.hash = '#/assess'; render();
     });
     hero.querySelectorAll('.yc-cta2[data-u]').forEach(function (b) {
       b.addEventListener('click', function () { location.href = b.dataset.u; });
@@ -6667,7 +6677,44 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     colMain.appendChild(hero);
     } /* end if(!appEntered()) 落地页 DOM 仅未进入时渲染 */
 
-    /* ② 今日计划卡：今日目标 + 进度 + 直达按钮 */
+    if (appEntered()) {
+    /* ② 应用首页（BALA式）：进站必读三步 + 学习测评 + 快捷入口（2026-12-11全量照搬施工令） */
+    var steps = el('section', 'yc-card yc-steps');
+    steps.innerHTML =
+      '<div class="yc-card-h"><span class="yc-card-t">🧭 进站必读 · 三步上手</span><button type="button" class="yc-plan-go" data-g="#/mustread">看完整必读 ›</button></div>' +
+      '<div class="yc-step"><b>1</b><div><h3>考什么</h3><p>先定方向：地区 + 考试类别 + 考试时间，首页和练习自动按方向匹配。</p><button type="button" class="yc-btn pri" data-g="#/mustread">去定方向</button></div></div>' +
+      '<div class="yc-step"><b>2</b><div><h3>什么水平</h3><p>做个学习测评摸底，或直接开刷，做完自动出正确率。</p><button type="button" class="yc-btn pri" data-g="#/assess">去测评</button> <button type="button" class="yc-btn ghost" data-g="#/special">直接刷题</button></div></div>' +
+      '<div class="yc-step"><b>3</b><div><h3>练什么</h3><p>按学习计划每天刷一轮，弱项自动优先，考前参加模考练节奏。</p><button type="button" class="yc-btn pri" data-g="#/plan">看学习计划</button></div></div>';
+    colMain.appendChild(steps);
+
+    var assessCard = el('section', 'yc-card');
+    assessCard.innerHTML =
+      '<div class="yc-card-h"><span class="yc-card-t">🎓 学习测评</span></div>' +
+      '<div class="yc-plan-s">选方向 → 自定义组题 → 逐题作答 → 判分出分 → 专属报告，十分钟摸清底子。</div>' +
+      '<button type="button" class="yc-btn pri" data-g="#/assess" style="margin-top:12px">开始测评 ›</button>';
+    colMain.appendChild(assessCard);
+
+    var quick = el('div', 'yc-core4');
+    [
+      { ic: '🏆', t: '模考大赛', s: '12月13日 19:00 开考', u: '#/mokao' },
+      { ic: '🎬', t: '视频课', s: '跨省精讲 · 逐题配音', u: './videos.html' },
+      { ic: '📚', t: '资料合集', s: '讲义 · 课件 · 预测卷', u: './materials.html' },
+      { ic: '📢', t: '考试通告', s: '最新招考公告', u: './notices.html' },
+      { ic: '📷', t: '拍题讲解', s: '拍照上传 AI 讲解', u: './scan.html' },
+      { ic: '📄', t: '申论题库', s: '给定材料 + 作答方格', u: '#/shenlun' }
+    ].forEach(function (c) {
+      var b = el('button', 'yc-core', '<span class="yc-core-ic">' + c.ic + '</span><b>' + c.t + '</b><span>' + c.s + '</span>');
+      b.type = 'button';
+      b.addEventListener('click', function () { location.href = c.u; });
+      quick.appendChild(b);
+    });
+    colMain.appendChild(quick);
+    /* data-g 按钮统一接线：直达对应路由，无中间层 */
+    colMain.querySelectorAll('[data-g]').forEach(function (b) {
+      b.addEventListener('click', function () { location.hash = b.dataset.g; });
+    });
+
+    /* ③ 今日计划卡：今日目标 + 进度 + 直达按钮 */
     var goal = 20, done = s.todayAnswered || 0;
     var pct = Math.min(100, Math.round(done / goal * 100));
     var plan = el('section', 'yc-card');
@@ -6729,6 +6776,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       core.appendChild(b);
     });
     colMain.appendChild(core);
+    } /* end if(appEntered()) 应用首页内容仅进入后渲染 */
 
   }
 
