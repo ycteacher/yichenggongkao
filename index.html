@@ -6591,7 +6591,10 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var rt = resumeTarget();
     var s = studyRead();
 
-    /* ① Hero：slogan「刷亿成，稳上岸」+ 吉祥物成成 + 开始学习大按钮（BALA式：点进去才进完整应用） */
+    /* ① Hero：slogan「刷亿成，稳上岸」+ 吉祥物成成 + 开始学习大按钮（BALA式：点进去才进完整应用）
+       落地页/应用态单一真源（2026-12-11质检回访态整改）：渲染只认 K_ENTERED(ycgk.pc-entered-v1)，
+       已进入应用(=1)时落地页 DOM 一律不渲染；刷新回访由启动渲染统一判断，不依赖点击时的临时 DOM 操作 */
+    if (!appEntered()) {
     var hero = el('section', 'yc-card yc-hero');
     hero.innerHTML =
       '<div class="yc-hero-l">' +
@@ -6620,6 +6623,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       b.addEventListener('click', function () { location.href = b.dataset.u; });
     });
     colMain.appendChild(hero);
+    } /* end if(!appEntered()) 落地页 DOM 仅未进入时渲染 */
 
     /* ② 今日计划卡：今日目标 + 进度 + 直达按钮 */
     var goal = 20, done = s.todayAnswered || 0;
