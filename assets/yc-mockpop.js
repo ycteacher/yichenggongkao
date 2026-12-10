@@ -1,12 +1,16 @@
-/* yc-mockpop.js v3: 模考大赛活动弹窗（2026-12-13 周日 19:00 开考）
-   v3（2026-12-10 站长指令「进去能看见」）：每次进站都弹，不再限一次；
-   已报名学生（本地有报名记录）不再弹；答题进行中不弹。
+/* yc-mockpop.js v4: 模考大赛活动弹窗（2026-12-13 周日 19:00 开考）
+   v4（2026-12-10 二次整改令 P0-4）：默认不弹——去掉进站自动弹；
+   仅用户主动点模考入口（侧边栏「模考大赛」/ 首页顶部横幅按钮）时弹；
+   点「暂不参加」或 × 后写 localStorage yc-mockpop-snooze-v1，24 小时内不再弹；
+   已报名学生不弹；答题进行中不弹。
    展示/点击走 YCTrack 埋点（mock_popup_show / mock_popup_click，按匿名锚点去重统计人数），
    点击写入 localStorage yc-mock-src=popup，mokao.html 报名记录带 src 字段归因，
    转化率 = 弹窗报名人数 / 弹窗展示人数。 */
 (function(){
   if (window.__ycMockPop) return; window.__ycMockPop = 1;
   var SRC = 'yc-mock-src';
+  var SNOOZE = 'yc-mockpop-snooze-v1';
+  var DAY = 24 * 3600 * 1000;
   var START = new Date('2026-12-13T19:00:00+08:00').getTime();
   var END   = new Date('2026-12-13T21:00:00+08:00').getTime();
   function ls(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
@@ -26,6 +30,10 @@
   /* 已报名：本地存有带报名码的记录就不再打扰 */
   function registered(){
     try{ var r=JSON.parse(ls('yc-mock-mine-v1')||'null'); return !!(r && r.code); }catch(e){ return false; }
+  }
+  /* 24 小时内点过「暂不参加」/ ×：不再弹 */
+  function snoozed(){
+    try{ var t=parseInt(ls(SNOOZE)||'0',10); return t && Date.now()-t < DAY; }catch(e){ return false; }
   }
   /* 答题进行中不弹：做题/模考视图存在时静默跳过本次 */
   function inExamView(){
@@ -69,7 +77,7 @@
       if(!document.getElementById('yc-mockpop')){ clearInterval(iv); return; }
       tick();
     }, 1000);
-    function close(){ var el=document.getElementById('yc-mockpop'); if(el) el.parentNode.removeChild(el); clearInterval(iv); }
+    function close(){ try{ lss(SNOOZE, String(Date.now())); }catch(e){} var el=document.getElementById('yc-mockpop'); if(el) el.parentNode.removeChild(el); clearInterval(iv); }
     ov.querySelector('#yc-mockpop-x').addEventListener('click', close);
     ov.querySelector('#yc-mockpop-no').addEventListener('click', close);
     ov.addEventListener('click', function(e){ if(e.target===ov) close(); });
@@ -81,17 +89,16 @@
     });
   }
 
+  /* 主动打开入口：侧边栏「模考大赛」/ 首页横幅按钮调用；24h 内点过暂不参加则静默跳过 */
   function show(){
     try{
+      if (document.getElementById('yc-mockpop')) return;
       if (registered()) return;
+      if (snoozed()) return;
       if (inExamView()) return;
       track('mock_popup_show');
       build();
     }catch(e){}
   }
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', function(){ setTimeout(show, 1200); });
-  } else {
-    setTimeout(show, 1200);
-  }
+  window.YCMockPop = { show: show };
 })();
