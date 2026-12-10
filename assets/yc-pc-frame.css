@@ -1,0 +1,66 @@
+/* ============================================================
+   亿成公考 · PC 全域宽屏化样式层 v1（2026-12-10 综合定稿令）
+   - 仅 ≥1024px 视口生效；<1024px 零改动零回归
+   - 容器 1160px、隐藏手机返回箭头、网格一行 4 个、字号放大
+   - 模考大赛只加宽样式层（720→1160px），业务逻辑零改动
+   - 零外链依赖
+   ============================================================ */
+
+/* PC 导航条：默认隐藏（由 yc-pc-frame.js 在 ≥1024px 时渲染） */
+#yc-pcnav{ display:none; }
+
+@media (min-width:1024px){
+
+  /* ---------- PC 顶部导航条 ---------- */
+  #yc-pcnav{
+    display:block; position:fixed; top:0; left:0; right:0; height:60px; z-index:2147482000;
+    background:#fffdf9; border-bottom:1px solid #f0e4d8; box-shadow:0 1px 10px rgba(122,50,30,.06);
+  }
+  #yc-pcnav .yc-pcnav-in{
+    max-width:1160px; margin:0 auto; height:100%;
+    display:flex; align-items:center; gap:6px; padding:0 16px;
+  }
+  #yc-pcnav .yc-logo{
+    font-weight:900; font-size:19px; color:#a40d24; text-decoration:none;
+    margin-right:20px; white-space:nowrap; letter-spacing:1px;
+  }
+  #yc-pcnav a.yc-nav-it{
+    font-size:15px; color:#5b4a3f; padding:7px 13px; border-radius:9px;
+    text-decoration:none; white-space:nowrap; transition:background .15s,color .15s;
+  }
+  #yc-pcnav a.yc-nav-it:hover{ background:#faf1ea; color:#a40d24; }
+  #yc-pcnav a.yc-nav-it.on{ background:#a40d24; color:#fff; font-weight:700; }
+
+  /* ---------- 给页面内容让出导航条高度 ---------- */
+  body.yc-pc-on{ padding-top:60px; }
+  body.yc-pc-on .topbar{ top:60px !important; }          /* 吸顶/固定顶栏下移 */
+  body.yc-pc-on .cat-tabs{ top:60px !important; }        /* 材料页分类吸顶条下移 */
+
+  /* ---------- 容器加宽到 1160px ---------- */
+  .wrap{ max-width:1160px !important; }
+  .topbar{ max-width:1160px !important; margin-left:auto !important; margin-right:auto !important; }
+  .paper-wrap{ max-width:1160px !important; } /* 申论页试卷框 */
+  body.yc-pc-on #app{ max-width:1160px !important; } /* 申论页主容器（max-w-3xl） */
+
+  /* ---------- 隐藏手机返回箭头 ---------- */
+  .topbar .back{ display:none !important; }
+  body.yc-pc-on a[href="./index.html"] > .material-icons{ display:none !important; } /* 申论页独立返回箭头 */
+
+  /* ---------- 字号放大 ---------- */
+  body{ font-size:16px; }
+  .topbar .tt h1{ font-size:22px; }
+  .topbar .tt p{ font-size:14px; }
+
+  /* ---------- 网格一行 4 个（答题选项保持 2 列不动） ---------- */
+  .cat-grid,.vgrid,.mod-grid,.entries,.grid,.rgrid,.items-grid{
+    grid-template-columns:repeat(4,1fr) !important;
+  }
+  .opts,.opts.figopts{ grid-template-columns:1fr 1fr !important; }
+  .quick{ grid-template-columns:repeat(3,1fr) !important; }
+
+  /* ---------- 模考大赛：720→1160（只动样式层，接口与逻辑零改动） ---------- */
+  body.yc-pc-mokao > *{ max-width:1160px !important; }
+  body.yc-pc-mokao .disclaimer,
+  body.yc-pc-mokao .exam-bar,
+  body.yc-pc-mokao .share-bar{ max-width:1160px !important; }
+}
