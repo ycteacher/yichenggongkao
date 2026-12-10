@@ -5958,11 +5958,14 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 
 <script>
 /* ============================================================
-   PC 新首页注入层 v1（2026-12-10 站长拍板「先直接上架，上完再慢慢改」）
+   PC 新首页注入层 v2（2026-12-10 站长反馈推翻 v1 重做）
    - 仅 ≥1024px 视口生效，手机/平板零影响
-   - 不改 React bundle：全部节点插在 #root 之前
-   - 答题/模考全屏视图（body.yc4-nobar）自动隐藏，不挡做题
-   - 应用自带顶栏（已注册/今日计划/设置/主题切换）保留，仅整体下移
+   - PC 端隐藏手机壳：应用顶栏(.yc-topbar)、四Tab底栏(.yc4-bar)全部不显示，
+     「亿成公考 · 备考神器」重复品牌与底部 刷题/视频/错题/我的 一并去除
+   - PC 首页为独立整页（全宽铺满、宫格卡片、清爽配色）；
+     React #root 在首页态隐藏，进入题库/错题本等视图自动切回应用态，
+     点导航「首页」或应用内返回即回到 PC 首页
+   - 答题/模考全屏视图（body.yc4-nobar）不受影响
    ============================================================ */
 (function () {
   'use strict';
@@ -5975,7 +5978,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     if (html != null) n.innerHTML = html;
     return n;
   }
-  /* 与 yc-fourtab.js 同款：点原底栏按钮切应用内视图，找不到先轮询 */
+  /* 点原底栏按钮切应用内视图，找不到先轮询 */
   function clickTab(name) {
     var bs = document.querySelectorAll('.yc-tabbar button'), i;
     for (i = 0; i < bs.length; i++) {
@@ -5999,72 +6002,116 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     }, 200);
   }
 
+  /* ---------- 模式管理：pc-home（PC首页）/ app（应用视图） ---------- */
+  var forceApp = false, mode = '';
+  function setMode(m) {
+    if (m === mode) return;
+    mode = m;
+    document.body.classList.toggle('yc-pc-home', m === 'pc-home');
+    document.body.classList.toggle('yc-pc-app', m === 'app');
+    if (m === 'pc-home') { try { window.scrollTo(0, 0); } catch (e) {} }
+  }
+
   var css = [
     /* 基础：非桌面端一律隐藏（含窗口从宽变窄的回退） */
-    '.yc-pcnav,.yc-pc-hero,.yc-pc-cards{display:none}',
+    '.yc-pc-page{display:none}',
     '@media (min-width:1024px){',
-    /* 顶栏整体下移给导航让位；答题视图还原 */
-    'html .yc-topbar{top:calc(56px + var(--yc-notice-h,0px) + var(--yc-sat,0px)) !important}',
-    'html body.yc-ui{padding-top:calc(56px + var(--yc-head-h,60px) + var(--yc-sat,0px)) !important}',
-    'body.yc4-nobar .yc-topbar{top:calc(var(--yc-notice-h,0px) + var(--yc-sat,0px)) !important}',
-    'body.yc4-nobar.yc-ui{padding-top:calc(var(--yc-head-h,60px) + var(--yc-sat,0px)) !important}',
-    'body.yc4-nobar .yc-pcnav,body.yc4-nobar .yc-pc-hero,body.yc4-nobar .yc-pc-cards{display:none !important}',
-    /* 顶部导航条 */
-    '.yc-pcnav{display:flex;position:fixed;top:0;left:0;right:0;height:56px;z-index:1200;align-items:center;gap:4px;padding:0 max(24px,calc((100% - 1000px)/2));background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid #E8E4DB}',
-    '.yc-pcnav .yc-pc-logo{display:flex;align-items:center;gap:9px;margin-right:24px;font-weight:800;font-size:17px;color:#2456A6;cursor:pointer;white-space:nowrap}',
-    '.yc-pcnav .yc-pc-logo img{width:30px;height:30px;border-radius:8px;display:block}',
-    '.yc-pcnav .yc-pc-link{border:none;background:none;padding:8px 13px;border-radius:9px;font-size:14.5px;color:#4B5563;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s;font-family:inherit}',
-    '.yc-pcnav .yc-pc-link:hover{background:#EEF3FB;color:#2456A6}',
-    '.yc-pcnav .yc-pc-link.on{color:#2456A6;font-weight:700;background:#EEF3FB}',
+    /* 手机壳隐藏：顶栏 / 四Tab底栏 / 顶栏占位 / 手机端悬浮件 */
+    '.yc-topbar{display:none!important}',
+    '.yc4-bar{display:none!important}',
+    '.yc-fab,#yc-gqr-home,.yc-sync-off{display:none!important}',
+    'html body.yc-ui{padding-top:0!important}',
+    'body.yc-pc-home #root{display:none!important}',
+    'body.yc-pc-home .yc-pc-page{display:block}',
+    'body.yc-pc-app .yc-pc-page{display:none!important}',
+    /* 顶部导航（全宽） */
+    '.yc-pcnav{display:flex;position:fixed;top:0;left:0;right:0;height:60px;z-index:1200;align-items:center;gap:2px;padding:0 40px;background:rgba(255,255,255,.93);backdrop-filter:blur(14px);border-bottom:1px solid #E4E8E1}',
+    '.yc-pcnav .yc-pc-logo{display:flex;align-items:center;gap:10px;margin-right:26px;font-weight:800;font-size:18px;color:#15803D;cursor:pointer;white-space:nowrap}',
+    '.yc-pcnav .yc-pc-logo img{width:32px;height:32px;border-radius:8px;display:block}',
+    '.yc-pcnav .yc-pc-link{border:none;background:none;padding:9px 15px;border-radius:10px;font-size:15px;color:#4B5563;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s;font-family:inherit}',
+    '.yc-pcnav .yc-pc-link:hover{background:#EAF4EC;color:#15803D}',
+    '.yc-pcnav .yc-pc-link.on{color:#15803D;font-weight:700;background:#EAF4EC}',
     '.yc-pcnav .yc-pc-spacer{flex:1 1 auto}',
-    '.yc-pcnav .yc-pc-reg{border:none;background:#FF7A29;color:#fff;font-weight:700;font-size:14px;padding:9px 20px;border-radius:999px;cursor:pointer;box-shadow:0 3px 10px rgba(255,122,41,.35);transition:transform .15s,box-shadow .15s;font-family:inherit}',
-    '.yc-pcnav .yc-pc-reg:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(255,122,41,.45)}',
-    /* Hero 首屏 */
-    '.yc-pc-hero{display:flex;max-width:1000px;margin:0 auto;padding:44px 24px 28px;align-items:center;gap:36px}',
+    '.yc-pcnav .yc-pc-theme{border:1px solid #E4E8E1;background:#fff;padding:8px 13px;border-radius:999px;font-size:13px;color:#4B5563;cursor:pointer;margin-right:10px;font-family:inherit}',
+    '.yc-pcnav .yc-pc-theme:hover{border-color:#BFE0C8;color:#15803D}',
+    '.yc-pcnav .yc-pc-reg{border:none;background:#15803D;color:#fff;font-weight:700;font-size:14.5px;padding:10px 22px;border-radius:999px;cursor:pointer;box-shadow:0 3px 10px rgba(21,128,61,.28);transition:transform .15s,box-shadow .15s;font-family:inherit}',
+    '.yc-pcnav .yc-pc-reg:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(21,128,61,.4)}',
+    /* Hero 首屏（全宽渐变带） */
+    '.yc-pc-hero{margin-top:60px;background:linear-gradient(180deg,#EEF5EE 0%,#F7F8F6 100%);padding:64px max(40px,calc((100% - 1360px)/2)) 52px;display:flex;align-items:center;gap:48px}',
     '.yc-pc-hero .yc-pc-hero-txt{flex:1 1 auto;min-width:0}',
-    '.yc-pc-beta{display:inline-block;margin-bottom:14px;padding:4px 12px;border-radius:999px;background:#FFF3E8;color:#C25E0A;font-size:12.5px;font-weight:600;border:1px solid #FFD9B8}',
-    '.yc-pc-hero h1{margin:0 0 14px;font-size:40px;line-height:1.25;color:#1F2937;font-weight:800;letter-spacing:1px}',
-    '.yc-pc-hero h1 em{font-style:normal;color:#FF7A29}',
-    '.yc-pc-hero p{margin:0 0 22px;font-size:16px;line-height:1.75;color:#6B7280}',
+    '.yc-pc-beta{display:inline-block;margin-bottom:16px;padding:4px 12px;border-radius:999px;background:#EAF4EC;color:#15803D;font-size:12.5px;font-weight:600;border:1px solid #CBE4D0}',
+    '.yc-pc-hero h1{margin:0 0 16px;font-size:46px;line-height:1.22;color:#171C17;font-weight:800;letter-spacing:.5px}',
+    '.yc-pc-hero h1 em{font-style:normal;color:#15803D}',
+    '.yc-pc-hero p{margin:0 0 26px;font-size:17px;line-height:1.8;color:#5C675C}',
     '.yc-pc-hero .yc-pc-btns{display:flex;gap:14px;flex-wrap:wrap}',
-    '.yc-pc-btn{border:none;border-radius:999px;padding:13px 30px;font-size:15.5px;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;font-family:inherit}',
-    '.yc-pc-btn.pri{background:#2456A6;color:#fff;box-shadow:0 4px 14px rgba(36,86,166,.35)}',
-    '.yc-pc-btn.pri:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(36,86,166,.45)}',
-    '.yc-pc-btn.org{background:#FF7A29;color:#fff;box-shadow:0 4px 14px rgba(255,122,41,.35)}',
-    '.yc-pc-btn.org:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(255,122,41,.45)}',
-    '.yc-pc-btn.ghost{background:#fff;color:#2456A6;border:1.5px solid #2456A6}',
-    '.yc-pc-btn.ghost:hover{background:#EEF3FB}',
-    '.yc-pc-hero .yc-pc-mascot{flex:0 0 210px;text-align:center}',
-    '.yc-pc-hero .yc-pc-mascot svg{width:200px;height:200px}',
-    '.yc-pc-hero .yc-pc-mascot small{display:block;margin-top:4px;color:#9CA3AF;font-size:12.5px}',
-    /* 功能卡宫格 */
-    '.yc-pc-cards{display:block;max-width:1000px;margin:0 auto;padding:6px 24px 36px}',
-    '.yc-pc-cards .yc-pc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}',
-    '.yc-pc-card{border:1px solid #E8E4DB;text-align:left;background:#fff;border-radius:16px;padding:18px 16px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;font-family:inherit;display:flex;flex-direction:column;gap:8px;align-items:flex-start}',
-    '.yc-pc-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(36,86,166,.12);border-color:#C7D6EF}',
-    '.yc-pc-card .yc-pc-ic{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center}',
-    '.yc-pc-card .yc-pc-ic svg{width:23px;height:23px}',
-    '.yc-pc-card b{font-size:15.5px;color:#1F2937;font-weight:700}',
-    '.yc-pc-card span.yc-pc-sub{font-size:12.5px;color:#9CA3AF;line-height:1.5}',
-    '.ic-blue{background:#EEF3FB;color:#2456A6}.ic-orange{background:#FFF3E8;color:#E56A17}.ic-green{background:#EAF7EE;color:#2E8B4A}.ic-red{background:#FDECEC;color:#DC2626}.ic-purple{background:#F3EEFB;color:#7C3AED}.ic-teal{background:#E6F6F5;color:#0E9488}',
+    '.yc-pc-btn{border:none;border-radius:999px;padding:14px 32px;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;font-family:inherit}',
+    '.yc-pc-btn.pri{background:#15803D;color:#fff;box-shadow:0 4px 14px rgba(21,128,61,.3)}',
+    '.yc-pc-btn.pri:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(21,128,61,.42)}',
+    '.yc-pc-btn.ghost{background:#fff;color:#15803D;border:1.5px solid #15803D}',
+    '.yc-pc-btn.ghost:hover{background:#EAF4EC}',
+    '.yc-pc-hero .yc-pc-mascot{flex:0 0 300px;text-align:center}',
+    '.yc-pc-hero .yc-pc-mascot svg{width:280px;height:280px;display:block;margin:0 auto}',
+    /* 数据带 */
+    '.yc-pc-stats{display:flex;background:#fff;border-top:1px solid #E4E8E1;border-bottom:1px solid #E4E8E1;padding:0 max(40px,calc((100% - 1360px)/2))}',
+    '.yc-pc-stat{flex:1 1 0;padding:26px 12px;text-align:center;border-left:1px solid #EEF0EA;min-width:0}',
+    '.yc-pc-stat:first-child{border-left:none}',
+    '.yc-pc-stat b{display:block;font-size:30px;color:#15803D;font-weight:800;line-height:1.3}',
+    '.yc-pc-stat span{font-size:13.5px;color:#8A938A}',
+    /* 功能宫格 */
+    '.yc-pc-cards{padding:46px max(40px,calc((100% - 1360px)/2)) 8px}',
+    '.yc-pc-sec-title{font-size:24px;font-weight:800;color:#171C17;margin:0 0 6px}',
+    '.yc-pc-sec-sub{font-size:14px;color:#8A938A;margin:0 0 20px}',
+    '.yc-pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}',
+    '.yc-pc-card{border:1px solid #E4E8E1;text-align:left;background:#fff;border-radius:14px;padding:22px 20px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;font-family:inherit;display:flex;flex-direction:column;gap:9px;align-items:flex-start}',
+    '.yc-pc-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(23,28,23,.08);border-color:#BFE0C8}',
+    '.yc-pc-card .yc-pc-ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#EAF4EC;color:#15803D}',
+    '.yc-pc-card .yc-pc-ic svg{width:24px;height:24px}',
+    '.yc-pc-card b{font-size:16.5px;color:#171C17;font-weight:700}',
+    '.yc-pc-card span.yc-pc-sub{font-size:13px;color:#8A938A;line-height:1.5}',
+    /* 专区横卡 */
+    '.yc-pc-zones{padding:38px max(40px,calc((100% - 1360px)/2)) 12px}',
+    '.yc-pc-zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}',
+    '.yc-pc-zone{border:none;border-radius:14px;padding:26px 24px;cursor:pointer;text-align:left;font-family:inherit;color:#fff;transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column;gap:6px}',
+    '.yc-pc-zone:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(23,28,23,.16)}',
+    '.yc-pc-zone b{font-size:19px;font-weight:800}',
+    '.yc-pc-zone span{font-size:13.5px;opacity:.88;line-height:1.55}',
+    '.yc-pc-zone.g1{background:linear-gradient(135deg,#1E9152,#0E5C2C)}',
+    '.yc-pc-zone.g2{background:linear-gradient(135deg,#2C6E63,#1C4A42)}',
+    '.yc-pc-zone.g3{background:linear-gradient(135deg,#55683F,#39482B)}',
+    /* 页脚 */
+    '.yc-pc-foot{margin-top:48px;border-top:1px solid #E4E8E1;padding:26px max(40px,calc((100% - 1360px)/2)) 38px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}',
+    '.yc-pc-foot .yc-pc-fl{display:flex;align-items:center;gap:10px;font-weight:800;color:#171C17;font-size:15px}',
+    '.yc-pc-foot .yc-pc-fl img{width:26px;height:26px;border-radius:7px;display:block}',
+    '.yc-pc-foot small{color:#8A938A;font-size:13px}',
     /* 深色主题 */
     'html[data-theme="dark"] .yc-pcnav{background:rgba(24,26,30,.94);border-bottom-color:#2a2d33}',
-    'html[data-theme="dark"] .yc-pcnav .yc-pc-logo{color:#9DB8E8}',
+    'html[data-theme="dark"] .yc-pcnav .yc-pc-logo{color:#7FC79A}',
     'html[data-theme="dark"] .yc-pcnav .yc-pc-link{color:#B8BEC9}',
-    'html[data-theme="dark"] .yc-pcnav .yc-pc-link:hover,html[data-theme="dark"] .yc-pcnav .yc-pc-link.on{background:#23262c;color:#9DB8E8}',
+    'html[data-theme="dark"] .yc-pcnav .yc-pc-link:hover,html[data-theme="dark"] .yc-pcnav .yc-pc-link.on{background:#23262c;color:#7FC79A}',
+    'html[data-theme="dark"] .yc-pcnav .yc-pc-theme{background:#1d2025;border-color:#2a2d33;color:#B8BEC9}',
+    'html[data-theme="dark"] .yc-pc-hero{background:linear-gradient(180deg,#1B211C 0%,#161A16 100%)}',
     'html[data-theme="dark"] .yc-pc-hero h1{color:#E8EAED}',
     'html[data-theme="dark"] .yc-pc-hero p{color:#9CA3AF}',
-    'html[data-theme="dark"] .yc-pc-btn.ghost{background:transparent;color:#9DB8E8;border-color:#3a4a6b}',
+    'html[data-theme="dark"] .yc-pc-btn.ghost{background:transparent;color:#7FC79A;border-color:#2E5C3F}',
     'html[data-theme="dark"] .yc-pc-btn.ghost:hover{background:#23262c}',
+    'html[data-theme="dark"] .yc-pc-stats{background:#1d2025;border-color:#2a2d33}',
+    'html[data-theme="dark"] .yc-pc-stat{border-left-color:#2a2d33}',
+    'html[data-theme="dark"] .yc-pc-stat b{color:#7FC79A}',
+    'html[data-theme="dark"] .yc-pc-sec-title{color:#E8EAED}',
     'html[data-theme="dark"] .yc-pc-card{background:#1d2025;border-color:#2a2d33}',
-    'html[data-theme="dark"] .yc-pc-card:hover{border-color:#3a4a6b;box-shadow:0 10px 24px rgba(0,0,0,.4)}',
+    'html[data-theme="dark"] .yc-pc-card:hover{border-color:#2E5C3F;box-shadow:0 12px 26px rgba(0,0,0,.4)}',
     'html[data-theme="dark"] .yc-pc-card b{color:#E8EAED}',
-    'html[data-theme="dark"] .yc-pc-beta{background:#3a2a18;color:#F0B26A;border-color:#5a4326}',
+    'html[data-theme="dark"] .yc-pc-card .yc-pc-ic{background:#1F2A1F;color:#7FC79A}',
+    'html[data-theme="dark"] .yc-pc-foot{border-top-color:#2a2d33}',
+    'html[data-theme="dark"] .yc-pc-foot .yc-pc-fl{color:#E8EAED}',
     /* 护眼主题 */
-    'html[data-theme="eye"] .yc-pcnav{background:rgba(214,236,216,.95);border-bottom-color:#b2d4b6}',
+    'html[data-theme="eye"] .yc-pcnav{background:rgba(222,240,224,.95);border-bottom-color:#b2d4b6}',
+    'html[data-theme="eye"] .yc-pc-hero{background:linear-gradient(180deg,#E2F0E2 0%,#F2F8F0 100%)}',
     'html[data-theme="eye"] .yc-pc-hero h1{color:#2b3a2e}',
+    'html[data-theme="eye"] .yc-pc-stats{background:#f4faf3;border-color:#cfe4cd}',
     'html[data-theme="eye"] .yc-pc-card{background:#f4faf3;border-color:#cfe4cd}',
     'html[data-theme="eye"] .yc-pc-card b{color:#2b3a2e}',
+    'html[data-theme="eye"] .yc-pc-sec-title{color:#2b3a2e}',
     '}',
     ''
   ].join('\n');
@@ -6072,20 +6119,27 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 
   var root = document.getElementById('root');
   if (!root) return;
+  document.body.classList.add('yc-pc-home');
 
   /* ---------- 顶部导航 ---------- */
   var nav = el('nav', 'yc-pcnav');
   var logo = el('div', 'yc-pc-logo', '<img src="./assets/ycicon-192-a.png?v=4" alt=""><span>亿成公考</span>');
-  logo.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   nav.appendChild(logo);
+  function goHome() {
+    forceApp = false;
+    clickTab('练习');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  logo.addEventListener('click', goHome);
   [
-    { t: '首页', on: 1, fn: function () { window.scrollTo({ top: 0, behavior: 'smooth' }); } },
-    { t: '行测题库', fn: function () { window.scrollTo({ top: 0 }); clickTab('练习'); } },
+    { t: '首页', on: 1, fn: goHome },
+    { t: '题库', fn: function () { forceApp = true; setMode('app'); window.scrollTo({ top: 0 }); } },
     { t: '视频课', fn: function () { location.href = './videos.html'; } },
-    { t: '错题本', fn: function () { window.scrollTo({ top: 0 }); clickTab('错题本'); } },
+    { t: '错题本', fn: function () { forceApp = true; clickTab('错题本'); } },
     { t: '模考大赛', fn: function () { location.href = './mokao.html'; } },
     { t: '对答案', fn: function () { location.href = './duisheng.html'; } },
-    { t: '资料', fn: function () { location.href = './materials.html'; } }
+    { t: '资料', fn: function () { location.href = './materials.html'; } },
+    { t: '考试通告', fn: function () { location.href = './notices.html'; } }
   ].forEach(function (n) {
     var b = el('button', 'yc-pc-link' + (n.on ? ' on' : ''), n.t);
     b.type = 'button';
@@ -6093,56 +6147,68 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     nav.appendChild(b);
   });
   nav.appendChild(el('div', 'yc-pc-spacer'));
+  var themeBtn = el('button', 'yc-pc-theme', '🌓 主题');
+  themeBtn.type = 'button';
+  themeBtn.addEventListener('click', function () {
+    var tb = document.getElementById('ycThemeBtn');
+    if (tb) tb.click();
+  });
+  nav.appendChild(themeBtn);
   var reg = el('button', 'yc-pc-reg', '登录 / 注册');
   reg.type = 'button';
   reg.addEventListener('click', openReg);
   nav.appendChild(reg);
   document.body.insertBefore(nav, root);
 
-  /* ---------- Hero 首屏（吉祥物=代码SVG，非AI生图） ---------- */
-  var MASCOT =
-    '<svg viewBox="0 0 200 200" aria-hidden="true">' +
-      '<defs><linearGradient id="ycPcOrange" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="#FFB25C"/><stop offset="1" stop-color="#FF7A29"/></linearGradient></defs>' +
-      '<ellipse cx="100" cy="182" rx="52" ry="8" fill="#2456A6" opacity=".10"/>' +
-      '<circle cx="100" cy="116" r="60" fill="url(#ycPcOrange)"/>' +
-      '<path d="M100 54 q12 -16 27 -11 q-7 15 -27 11z" fill="#3E9B4F"/>' +
-      '<path d="M100 54 q-3 -8 4 -14" stroke="#3E9B4F" stroke-width="4" fill="none" stroke-linecap="round"/>' +
-      '<path d="M38 66 L100 40 L162 66 L100 92 Z" fill="#1F2937"/>' +
-      '<path d="M136 76 v24" stroke="#1F2937" stroke-width="5" stroke-linecap="round"/>' +
-      '<circle cx="136" cy="104" r="5" fill="#FF7A29"/>' +
-      '<path d="M46 68 q54 26 108 0" fill="none" stroke="#2b2b2b" stroke-width="3" opacity=".25"/>' +
-      '<circle cx="81" cy="118" r="6" fill="#4A2B12"/>' +
-      '<circle cx="119" cy="118" r="6" fill="#4A2B12"/>' +
-      '<circle cx="83" cy="116" r="2" fill="#fff"/><circle cx="121" cy="116" r="2" fill="#fff"/>' +
-      '<path d="M84 138 q16 13 32 0" stroke="#4A2B12" stroke-width="5" fill="none" stroke-linecap="round"/>' +
-      '<circle cx="66" cy="132" r="7" fill="#FFC9A3" opacity=".75"/>' +
-      '<circle cx="134" cy="132" r="7" fill="#FFC9A3" opacity=".75"/>' +
+  /* ---------- Hero 首屏（右侧=代码SVG答题卡示意，非AI生图） ---------- */
+  var HEROART =
+    '<svg viewBox="0 0 280 280" aria-hidden="true">' +
+      '<rect x="40" y="26" width="200" height="228" rx="18" fill="#FFFFFF" stroke="#E4E8E1"/>' +
+      '<rect x="66" y="56" width="96" height="13" rx="6.5" fill="#CBE4D0"/>' +
+      '<rect x="66" y="86" width="148" height="10" rx="5" fill="#EEF2EC"/>' +
+      '<rect x="66" y="106" width="118" height="10" rx="5" fill="#EEF2EC"/>' +
+      '<circle cx="80" cy="148" r="10" fill="#EAF4EC" stroke="#15803D" stroke-width="2"/>' +
+      '<rect x="100" y="143" width="114" height="10" rx="5" fill="#EEF2EC"/>' +
+      '<circle cx="80" cy="178" r="10" fill="#EAF4EC" stroke="#15803D" stroke-width="2"/>' +
+      '<rect x="100" y="173" width="96" height="10" rx="5" fill="#EEF2EC"/>' +
+      '<circle cx="80" cy="208" r="10" fill="#EAF4EC" stroke="#15803D" stroke-width="2"/>' +
+      '<rect x="100" y="203" width="104" height="10" rx="5" fill="#EEF2EC"/>' +
+      '<circle cx="198" cy="216" r="34" fill="#15803D"/>' +
+      '<path d="M182 216 l11 11 l21 -22" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
     '</svg>';
-  var hero = el('section', 'yc-pc-hero');
+  var hero = el('section', 'yc-pc-page yc-pc-hero');
   hero.innerHTML =
     '<div class="yc-pc-hero-txt">' +
-      '<span class="yc-pc-beta">电脑版新首页 · 试运行，欢迎提意见</span>' +
+      '<span class="yc-pc-beta">电脑版 · 全新上线</span>' +
       '<h1>题海有岸，<em>上岸有方</em></h1>' +
       '<p>行测题库 55000+ 真题、视频精讲课、模考大赛、智能错题本、考后对答案，<br>公考备考要用的，这里都齐了。</p>' +
       '<div class="yc-pc-btns">' +
-        '<button type="button" class="yc-pc-btn pri" data-act="tab" data-tab="练习">开始刷题</button>' +
-        '<button type="button" class="yc-pc-btn org" data-act="reg">免费注册</button>' +
+        '<button type="button" class="yc-pc-btn pri" data-act="bank">开始刷题</button>' +
+        '<button type="button" class="yc-pc-btn ghost" data-act="reg">免费注册</button>' +
         '<button type="button" class="yc-pc-btn ghost" data-act="url" data-url="./videos.html">看视频课</button>' +
       '</div>' +
     '</div>' +
-    '<div class="yc-pc-mascot">' + MASCOT + '<small>陪你一起上岸</small></div>';
+    '<div class="yc-pc-mascot">' + HEROART + '</div>';
   hero.addEventListener('click', function (e) {
     var t = e.target.closest('[data-act]');
     if (!t) return;
     var act = t.dataset.act;
-    if (act === 'tab') { window.scrollTo({ top: 0 }); clickTab(t.dataset.tab); }
+    if (act === 'bank') { forceApp = true; setMode('app'); window.scrollTo({ top: 0 }); }
     else if (act === 'reg') openReg();
     else if (act === 'url') location.href = t.dataset.url;
   });
   document.body.insertBefore(hero, root);
 
-  /* ---------- 功能卡宫格 ---------- */
+  /* ---------- 数据带 ---------- */
+  var stats = el('section', 'yc-pc-page yc-pc-stats');
+  stats.innerHTML =
+    '<div class="yc-pc-stat"><b>55000+</b><span>历年真题 · 持续更新</span></div>' +
+    '<div class="yc-pc-stat"><b>15</b><span>备考模块 · 全覆盖</span></div>' +
+    '<div class="yc-pc-stat"><b>100+</b><span>视频精讲课</span></div>' +
+    '<div class="yc-pc-stat"><b>每天</b><span>题库与通告更新</span></div>';
+  document.body.insertBefore(stats, root);
+
+  /* ---------- 功能宫格 ---------- */
   var IC = {
     book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5"/><path d="M9 8h7M9 11.5h5"/></svg>',
     target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>',
@@ -6153,27 +6219,77 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>',
     horn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4l10 5V5z"/><path d="M14 8.5c2.5 0 4.5 1.6 4.5 3.5s-2 3.5-4.5 3.5"/><path d="M7 19l1.5 2.5"/></svg>'
   };
+  function goBank() { forceApp = true; setMode('app'); window.scrollTo({ top: 0 }); }
   var CARDS = [
-    { t: '行测题库', s: '55000+ 真题持续更新', ic: IC.book, c: 'ic-blue', fn: function () { window.scrollTo({ top: 0 }); clickTab('练习'); } },
-    { t: '专项练习', s: '按模块按考点精准刷', ic: IC.target, c: 'ic-orange', fn: function () { window.scrollTo({ top: 0 }); clickTab('练习'); } },
-    { t: '视频精讲课', s: '方法精讲 · 真题带练', ic: IC.video, c: 'ic-red', fn: function () { location.href = './videos.html'; } },
-    { t: '错题本', s: '自动收录 · 反复攻克', ic: IC.wrong, c: 'ic-purple', fn: function () { window.scrollTo({ top: 0 }); clickTab('错题本'); } },
-    { t: '模考大赛', s: '全真模拟 · 实战演练', ic: IC.clock, c: 'ic-green', fn: function () { location.href = './mokao.html'; } },
-    { t: '考后对答案', s: '12·6 八省回忆版已上线', ic: IC.check, c: 'ic-teal', fn: function () { location.href = './duisheng.html'; } },
-    { t: '资料下载', s: '讲义 · 押题卷 · 预测卷', ic: IC.file, c: 'ic-blue', fn: function () { location.href = './materials.html'; } },
-    { t: '时政热榜', s: '考试通告 · 时事热点', ic: IC.horn, c: 'ic-orange', fn: function () { location.href = './notices.html'; } }
+    { t: '行测题库', s: '55000+ 真题持续更新', ic: IC.book, fn: goBank },
+    { t: '专项练习', s: '按模块按考点精准刷', ic: IC.target, fn: goBank },
+    { t: '视频精讲课', s: '方法精讲 · 真题带练', ic: IC.video, fn: function () { location.href = './videos.html'; } },
+    { t: '错题本', s: '自动收录 · 反复攻克', ic: IC.wrong, fn: function () { forceApp = true; clickTab('错题本'); } },
+    { t: '速算特训', s: '资料分析提速专练', ic: IC.clock, fn: goBank },
+    { t: '考后对答案', s: '12·6 八省回忆版已上线', ic: IC.check, fn: function () { location.href = './duisheng.html'; } },
+    { t: '资料下载', s: '讲义 · 押题卷 · 预测卷', ic: IC.file, fn: function () { location.href = './materials.html'; } },
+    { t: '考试通告', s: '国考省考事业编公告', ic: IC.horn, fn: function () { location.href = './notices.html'; } }
   ];
-  var cards = el('section', 'yc-pc-cards');
+  var cards = el('section', 'yc-pc-page yc-pc-cards');
+  cards.innerHTML =
+    '<h2 class="yc-pc-sec-title">开始备考</h2>' +
+    '<p class="yc-pc-sec-sub">选一个板块，现在就开始</p>';
   var grid = el('div', 'yc-pc-grid');
   CARDS.forEach(function (c) {
     var b = el('button', 'yc-pc-card',
-      '<span class="yc-pc-ic ' + c.c + '">' + c.ic + '</span><b>' + c.t + '</b><span class="yc-pc-sub">' + c.s + '</span>');
+      '<span class="yc-pc-ic">' + c.ic + '</span><b>' + c.t + '</b><span class="yc-pc-sub">' + c.s + '</span>');
     b.type = 'button';
     b.addEventListener('click', c.fn);
     grid.appendChild(b);
   });
   cards.appendChild(grid);
   document.body.insertBefore(cards, root);
+
+  /* ---------- 专区横卡 ---------- */
+  var zones = el('section', 'yc-pc-page yc-pc-zones');
+  zones.innerHTML =
+    '<h2 class="yc-pc-sec-title">近期重点</h2>' +
+    '<p class="yc-pc-sec-sub">这个阶段最值得关注的三件事</p>';
+  var zgrid = el('div', 'yc-pc-zgrid');
+  [
+    { c: 'g1', t: '模考大赛', s: '全真模拟 · 限时作答 · 排名复盘，考前每周一场', u: './mokao.html' },
+    { c: 'g2', t: '12·6 省考对答案', s: '八省市回忆版真题已整理上架，考完快来核对', u: './duisheng.html' },
+    { c: 'g3', t: '资料中心', s: '精讲讲义、押题卷、预测卷一键保存', u: './materials.html' }
+  ].forEach(function (z) {
+    var b = el('button', 'yc-pc-zone ' + z.c, '<b>' + z.t + '</b><span>' + z.s + '</span>');
+    b.type = 'button';
+    b.addEventListener('click', function () { location.href = z.u; });
+    zgrid.appendChild(b);
+  });
+  zones.appendChild(zgrid);
+  document.body.insertBefore(zones, root);
+
+  /* ---------- 页脚 ---------- */
+  var foot = el('footer', 'yc-pc-page yc-pc-foot');
+  foot.innerHTML =
+    '<div class="yc-pc-fl"><img src="./assets/ycicon-192-a.png?v=4" alt="">亿成公考</div>' +
+    '<small>让上岸更简单 · 题库与课程持续更新中</small>';
+  document.body.insertBefore(foot, root);
+
+  /* ---------- 模式检测：React 视图变化自动切换 PC首页/应用态 ---------- */
+  var reactSeen = false;
+  function detect() {
+    var bar = document.querySelector('.yc-tabbar');
+    if (bar) reactSeen = true;
+    var isHome;
+    if (!bar) {
+      isHome = !reactSeen; /* 渲染前视为首页；渲染后无底栏=答题全屏视图 */
+    } else {
+      var on = bar.querySelector('button.on');
+      var tx = on ? on.textContent : '';
+      isHome = tx.indexOf('练习') > -1;
+    }
+    if (document.body.classList.contains('yc4-mine-open')) isHome = false;
+    if (forceApp && isHome) isHome = false;
+    setMode(isHome ? 'pc-home' : 'app');
+  }
+  setInterval(detect, 300);
+  detect();
 })();
 </script>
 
