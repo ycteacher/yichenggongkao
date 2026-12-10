@@ -39,7 +39,7 @@
     if(mask)return mask;
     mask=document.createElement('div');
     mask.id='yc-guestcap-mask';
-    mask.style.cssText='position:fixed;inset:0;z-index:2147483600;background:rgba(15,23,42,.72);display:none;align-items:center;justify-content:center;padding:20px;';
+    mask.style.cssText='position:fixed;inset:0;z-index:1050;background:rgba(15,23,42,.72);display:none;align-items:center;justify-content:center;padding:20px;';
     var card=document.createElement('div');
     card.style.cssText='background:#fff;border-radius:14px;max-width:420px;width:100%;padding:22px 20px;box-shadow:0 12px 40px rgba(0,0,0,.35);text-align:center;font-family:inherit;';
     card.innerHTML=

@@ -93,7 +93,7 @@
     track('yc_group_qr_show', scene, trigger);
     ov = document.createElement('div');
     ov.setAttribute('data-yc-gqr-popup', scene);
-    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483646;background:rgba(20,16,12,.62);display:flex;align-items:center;justify-content:center;padding:18px;font-family:inherit';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:1050;background:rgba(20,16,12,.62);display:flex;align-items:center;justify-content:center;padding:18px;font-family:inherit';
     var box = document.createElement('div');
     box.style.cssText = 'background:#FFFDF8;border-radius:22px;max-width:340px;width:100%;max-height:88vh;overflow-y:auto;padding:20px 18px;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,.28)';
     var soon = expiredOrSoon();
