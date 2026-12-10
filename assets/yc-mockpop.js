@@ -1,14 +1,14 @@
-/* yc-mockpop.js v2: 模考大赛活动弹窗（2026-12-13 周日 19:00 开考）
-   平时每台设备只弹一次；开考日 18:30–21:00 狂弹模式：每次打开页面都弹。
+/* yc-mockpop.js v3: 模考大赛活动弹窗（2026-12-13 周日 19:00 开考）
+   v3（2026-12-10 站长指令「进去能看见」）：每次进站都弹，不再限一次；
+   已报名学生（本地有报名记录）不再弹；答题进行中不弹。
    展示/点击走 YCTrack 埋点（mock_popup_show / mock_popup_click，按匿名锚点去重统计人数），
    点击写入 localStorage yc-mock-src=popup，mokao.html 报名记录带 src 字段归因，
    转化率 = 弹窗报名人数 / 弹窗展示人数。 */
 (function(){
   if (window.__ycMockPop) return; window.__ycMockPop = 1;
-  var SEEN = 'yc-mockpop-seen-v1', SRC = 'yc-mock-src';
+  var SRC = 'yc-mock-src';
   var START = new Date('2026-12-13T19:00:00+08:00').getTime();
   var END   = new Date('2026-12-13T21:00:00+08:00').getTime();
-  var AGGR_START = new Date('2026-12-13T18:30:00+08:00').getTime();
   function ls(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function lss(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   function pad(n){ return (n<10?'0':'')+n; }
@@ -23,6 +23,19 @@
     return phase()==='during' ? '考试进行中' : '本场已结束';
   }
   function track(ev){ try{ if(window.YCTrack && YCTrack.track) YCTrack.track(ev); }catch(e){} }
+  /* 已报名：本地存有带报名码的记录就不再打扰 */
+  function registered(){
+    try{ var r=JSON.parse(ls('yc-mock-mine-v1')||'null'); return !!(r && r.code); }catch(e){ return false; }
+  }
+  /* 答题进行中不弹：做题/模考视图存在时静默跳过本次 */
+  function inExamView(){
+    try{
+      if (window.YCNotify && YCNotify.inExamView) return !!YCNotify.inExamView();
+      if (document.querySelector('.quiz-exit,#option-0,body.yc4-nobar')) return true;
+      if (/^ycOb/.test(document.body && document.body.className || '')) return true;
+    }catch(e){}
+    return false;
+  }
 
   function build(){
     var ph = phase();
@@ -68,14 +81,10 @@
     });
   }
 
-  function aggressive(){ var n = Date.now(); return n >= AGGR_START && n <= END; }
-
   function show(){
     try{
-      if (!aggressive()) {
-        if (ls(SEEN)) return;
-        lss(SEEN, '1');
-      }
+      if (registered()) return;
+      if (inExamView()) return;
       track('mock_popup_show');
       build();
     }catch(e){}
