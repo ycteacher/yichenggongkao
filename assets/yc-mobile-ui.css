@@ -1,0 +1,499 @@
+/* ============================================================
+   亿成公考 · 手机端/平板 UI 重构 v1（yc-mobile-ui.css）
+   作用域：仅 ≤1023px 生效；≥1024px（PC端）零影响。
+   配套：assets/yc-mobile-ui.js（DOM 注入与交互代理）
+   色板：主色 #1F2A44 · 强调 #15803D(≤15%) · 底 #F5F7FA
+         卡片 #FFFFFF · 边框 #E8ECF2 · 朱红 #C0392B 仅错题/关键答案
+   数据源：yicheng-gk-study-v1 / points-v1 / checkin-v1 / ycgk.examdate.v1
+   ============================================================ */
+
+@media (max-width: 1023px) {
+
+  :root {
+    --mb-navy: #1F2A44;
+    --mb-green: #15803D;
+    --mb-green-soft: #EAF4EE;
+    --mb-bg: #F5F7FA;
+    --mb-card: #FFFFFF;
+    --mb-border: #E8ECF2;
+    --mb-red: #C0392B;
+    --mb-shadow: 0 2px 10px rgba(31, 42, 68, .06);
+    --mb-radius: 14px;
+    --mb-gap: 16px;
+  }
+
+  /* ---------- 全局底色与卡片基调（收敛杂色） ---------- */
+  body.yc-ui {
+    background: var(--mb-bg) !important;
+  }
+  .page-shell {
+    background: var(--mb-bg) !important;
+  }
+  .page-shell .rounded-3xl,
+  .page-shell .rounded-2xl {
+    border-color: var(--mb-border) !important;
+  }
+  /* 首页横幅与渐变按钮收敛为主色（去红去紫去渐变） */
+  .yc-beta-banner {
+    background: var(--mb-navy) !important;
+    background-image: none !important;
+  }
+  .page-shell [class*="from-[#DC2626]"],
+  .page-shell [class*="from-[#EF4444]"],
+  .page-shell [class*="from-[#F59E0B]"],
+  .page-shell [class*="from-[#7C3AED]"],
+  .page-shell [class*="from-[#0E7490]"] {
+    background: var(--mb-navy) !important;
+    background-image: none !important;
+  }
+
+  /* ---------- 隐藏原底部Tab（换 5 Tab 新栏） ---------- */
+  .yc4-bar { display: none !important; }
+
+  /* ---------- 首页接管态：隐藏 React 原首页内容 ---------- */
+  body.ycmb-home-on .page-shell { visibility: hidden !important; }
+  body.ycmb-home-on .yc-beta-banner { display: none !important; }
+
+  /* ============================================================
+     新首页（body 级覆盖层，React 不感知）
+     ============================================================ */
+  #ycmb-home {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--mb-bg);
+    padding: 0 16px calc(86px + env(safe-area-inset-bottom, 0px));
+    display: none;
+  }
+  body.ycmb-home-on #ycmb-home { display: block; }
+
+  /* 顶栏：logo + slogan + 签到图标 */
+  .ycmb-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 2px 12px;
+  }
+  .ycmb-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .ycmb-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--mb-navy);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    flex: none;
+  }
+  .ycmb-slogan {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    min-width: 0;
+  }
+  .ycmb-slogan b {
+    font-size: 17px;
+    color: var(--mb-navy);
+    letter-spacing: .5px;
+    white-space: nowrap;
+  }
+  .ycmb-slogan span {
+    font-size: 11px;
+    color: var(--mb-green);
+    font-weight: 600;
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+  .ycmb-checkin-ico {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid var(--mb-border);
+    background: var(--mb-card);
+    color: var(--mb-green);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    transition: transform .2s ease;
+  }
+  .ycmb-checkin-ico:active { transform: scale(.9); }
+  .ycmb-checkin-ico.done { background: var(--mb-green-soft); border-color: var(--mb-green-soft); }
+
+  /* ---------- 今日打卡大卡（全页最大权重） ---------- */
+  .ycmb-checkin-card {
+    background: var(--mb-navy);
+    border-radius: var(--mb-radius);
+    box-shadow: 0 6px 18px rgba(31, 42, 68, .18);
+    padding: 20px 18px 18px;
+    color: #fff;
+  }
+  .ycmb-ck-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .ycmb-ck-left { min-width: 0; }
+  .ycmb-ck-title {
+    font-size: 13px;
+    opacity: .78;
+    letter-spacing: 1px;
+  }
+  .ycmb-ck-streak {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .ycmb-ck-streak b {
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1;
+    color: #fff;
+  }
+  .ycmb-ck-streak span {
+    font-size: 13px;
+    opacity: .78;
+  }
+  .ycmb-ck-sub {
+    margin-top: 8px;
+    font-size: 12px;
+    opacity: .72;
+  }
+  /* 进度环 */
+  .ycmb-ring { position: relative; width: 92px; height: 92px; flex: none; }
+  .ycmb-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ycmb-ring circle { fill: none; stroke-width: 8; }
+  .ycmb-ring .bg { stroke: rgba(255, 255, 255, .16); }
+  .ycmb-ring .fg {
+    stroke: #4ADE80;
+    stroke-linecap: round;
+    transition: stroke-dashoffset .5s ease;
+  }
+  .ycmb-ring-txt {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+  }
+  .ycmb-ring-txt b { font-size: 20px; font-weight: 800; }
+  .ycmb-ring-txt span { font-size: 10px; opacity: .72; }
+  /* 打卡按钮 */
+  .ycmb-ck-btn {
+    margin-top: 16px;
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 12px;
+    background: var(--mb-green);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: transform .2s ease, opacity .2s ease;
+  }
+  .ycmb-ck-btn:active { transform: scale(.97); }
+  .ycmb-ck-btn.done {
+    background: rgba(255, 255, 255, .12);
+    color: #4ADE80;
+    letter-spacing: 1px;
+  }
+
+  /* ---------- 开始刷题主按钮 ---------- */
+  .ycmb-start {
+    margin-top: var(--mb-gap);
+    width: 100%;
+    height: 54px;
+    border: none;
+    border-radius: var(--mb-radius);
+    background: var(--mb-green);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    box-shadow: 0 4px 14px rgba(21, 128, 61, .28);
+    transition: transform .2s ease;
+  }
+  .ycmb-start:active { transform: scale(.97); }
+
+  /* ---------- 分区标题 ---------- */
+  .ycmb-sec {
+    margin: 22px 2px 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .ycmb-sec h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--mb-navy);
+  }
+  .ycmb-sec span { font-size: 11px; color: #8A94A6; }
+
+  /* ---------- 六大模块 2×3 网格 ---------- */
+  .ycmb-grid6 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--mb-gap);
+  }
+  .ycmb-mod {
+    background: var(--mb-card);
+    border: 1px solid var(--mb-border);
+    border-radius: var(--mb-radius);
+    box-shadow: var(--mb-shadow);
+    padding: 14px 14px 12px;
+    text-align: left;
+    transition: transform .2s ease;
+  }
+  .ycmb-mod:active { transform: scale(.96); }
+  .ycmb-mod .ic { font-size: 22px; line-height: 1; }
+  .ycmb-mod .nm {
+    display: block;
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--mb-navy);
+  }
+  .ycmb-mod .ct {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    color: #8A94A6;
+  }
+
+  /* ---------- 宽卡（图推 / 错题本） ---------- */
+  .ycmb-wide {
+    margin-top: var(--mb-gap);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    background: var(--mb-card);
+    border: 1px solid var(--mb-border);
+    border-radius: var(--mb-radius);
+    box-shadow: var(--mb-shadow);
+    padding: 14px 16px;
+    text-align: left;
+    transition: transform .2s ease;
+  }
+  .ycmb-wide:active { transform: scale(.98); }
+  .ycmb-wide .ic { font-size: 22px; flex: none; }
+  .ycmb-wide .tx { flex: 1; min-width: 0; }
+  .ycmb-wide .nm { font-size: 15px; font-weight: 700; color: var(--mb-navy); }
+  .ycmb-wide .ct { font-size: 11px; color: #8A94A6; margin-top: 2px; }
+  .ycmb-badge {
+    flex: none;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 7px;
+    border-radius: 99px;
+    background: var(--mb-red);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ycmb-badge.zero { background: #C6CFDB; }
+
+  /* ---------- 核心四宫格 ---------- */
+  .ycmb-grid4 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--mb-gap);
+  }
+  .ycmb-g4 {
+    background: var(--mb-card);
+    border: 1px solid var(--mb-border);
+    border-radius: var(--mb-radius);
+    box-shadow: var(--mb-shadow);
+    padding: 16px 14px;
+    text-align: left;
+    transition: transform .2s ease;
+  }
+  .ycmb-g4:active { transform: scale(.96); }
+  .ycmb-g4 .ic { font-size: 20px; }
+  .ycmb-g4 .nm {
+    display: block;
+    margin-top: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--mb-navy);
+  }
+  .ycmb-g4 .ct { display: block; margin-top: 2px; font-size: 11px; color: #8A94A6; }
+
+  /* ---------- 学习数据两小卡 ---------- */
+  .ycmb-data {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--mb-gap);
+  }
+  .ycmb-dcard {
+    background: var(--mb-card);
+    border: 1px solid var(--mb-border);
+    border-radius: var(--mb-radius);
+    box-shadow: var(--mb-shadow);
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ycmb-dcard .num {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--mb-navy);
+    line-height: 1.1;
+  }
+  .ycmb-dcard .lb { font-size: 11px; color: #8A94A6; margin-top: 2px; }
+  .ycmb-dring { position: relative; width: 54px; height: 54px; flex: none; }
+  .ycmb-dring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ycmb-dring circle { fill: none; stroke-width: 6; }
+  .ycmb-dring .bg { stroke: var(--mb-border); }
+  .ycmb-dring .fg { stroke: var(--mb-green); stroke-linecap: round; transition: stroke-dashoffset .5s ease; }
+  .ycmb-dring b {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--mb-navy);
+  }
+
+  /* ---------- 底部 5 Tab ---------- */
+  #ycmb-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1300;
+    background: var(--mb-card);
+    border-top: 1px solid var(--mb-border);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    display: none;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  body.ycmb-ui-on #ycmb-tabbar { display: grid; }
+  #ycmb-tabbar button {
+    border: none;
+    background: none;
+    padding: 8px 0 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    color: #8A94A6;
+    font-size: 10px;
+    transition: color .2s ease;
+  }
+  #ycmb-tabbar button .ti { font-size: 20px; line-height: 1.2; }
+  #ycmb-tabbar button.on { color: var(--mb-green); font-weight: 700; }
+
+  /* ---------- 我的页：低频功能分组 ---------- */
+  .yc4-mine .ycmb-mine-groups { margin: 18px 16px 30px; }
+  .ycmb-mg-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--mb-navy);
+    margin: 16px 2px 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ycmb-mg-title::before {
+    content: "";
+    width: 3px;
+    height: 12px;
+    border-radius: 2px;
+    background: var(--mb-green);
+  }
+  .ycmb-mg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .ycmb-mg-item {
+    background: var(--mb-card);
+    border: 1px solid var(--mb-border);
+    border-radius: 12px;
+    box-shadow: var(--mb-shadow);
+    padding: 12px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--mb-navy);
+    text-align: center;
+    transition: transform .2s ease;
+  }
+  .ycmb-mg-item:active { transform: scale(.95); }
+  .ycmb-mg-item .ic { font-size: 18px; }
+
+  /* ---------- 账号弹窗去紫（统一色板） ---------- */
+  #yc-acc-ov [style*="4F46E5"],
+  #yc-acc-ov [style*="79, 70, 229"],
+  #yc-acc-ov .yc-acc-btn.main {
+    background: var(--mb-navy) !important;
+    background-image: none !important;
+    border-color: var(--mb-navy) !important;
+  }
+  #yc-acc-ov input {
+    border-color: var(--mb-border) !important;
+  }
+
+  /* ---------- 平板适配 ≥768px ---------- */
+  @media (min-width: 768px) {
+    #ycmb-home { max-width: 900px; margin: 0 auto; left: 0; right: 0; padding-left: 24px; padding-right: 24px; }
+    .ycmb-grid6 { grid-template-columns: repeat(3, 1fr); }
+    .ycmb-grid4 { grid-template-columns: repeat(4, 1fr); }
+    .ycmb-data { grid-template-columns: 1fr 1fr; }
+    .ycmb-checkin-card { padding: 26px 26px 22px; }
+    .ycmb-ck-streak b { font-size: 52px; }
+  }
+
+  /* ---------- 深色模式（跟随站内主题） ---------- */
+  html[data-theme="dark"] #ycmb-home { background: #14171C; }
+  html[data-theme="dark"] .ycmb-mod,
+  html[data-theme="dark"] .ycmb-g4,
+  html[data-theme="dark"] .ycmb-wide,
+  html[data-theme="dark"] .ycmb-dcard,
+  html[data-theme="dark"] .ycmb-mg-item {
+    background: #1D2025;
+    border-color: #33363C;
+  }
+  html[data-theme="dark"] .ycmb-mod .nm,
+  html[data-theme="dark"] .ycmb-g4 .nm,
+  html[data-theme="dark"] .ycmb-wide .nm,
+  html[data-theme="dark"] .ycmb-dcard .num,
+  html[data-theme="dark"] .ycmb-mg-item,
+  html[data-theme="dark"] .ycmb-sec h3 { color: #E5E7EB; }
+  html[data-theme="dark"] .ycmb-mod .ct,
+  html[data-theme="dark"] .ycmb-g4 .ct,
+  html[data-theme="dark"] .ycmb-wide .ct,
+  html[data-theme="dark"] .ycmb-dcard .lb,
+  html[data-theme="dark"] .ycmb-sec span { color: #9AA3B2; }
+  html[data-theme="dark"] .ycmb-checkin-card { background: #1D2025; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
+  html[data-theme="dark"] #ycmb-tabbar { background: #1D2025; border-top-color: #33363C; }
+  html[data-theme="dark"] body.yc-ui,
+  html[data-theme="dark"] .page-shell { background: #14171C !important; }
+}

@@ -243,6 +243,9 @@
     <link rel="manifest" href="./manifest.json?v=1">
     <link rel="stylesheet" href="./assets/yc-fourtab.css?v=1">
         <link href="./assets/material-icons.css?v=1" rel="stylesheet">
+    <!-- 手机端/平板 UI 重构 v1：仅 ≤1023px 生效，PC 零影响（施工约束：独立文件，index.html 仅此两行） -->
+    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=1">
+    <script src="./assets/yc-mobile-ui.js?v=1" defer></script>
     <script>
     /* base.js 走 COS（国内秒下），失败回退本站；顶层代码自带 DOM 就绪判断，异步执行安全 */
     (function(){
