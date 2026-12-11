@@ -7,12 +7,14 @@
     /* ===== COS 加速：静态大文件走腾讯云 COS（国内节点），失败自动回退本站地址 =====
        ycAsset('./assets/xxx.js') 返回 COS 完整地址；COS 不可用时各加载点回退 './' 原地址。 */
     window.__YC_CDN = 'https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com';
-    /* 2026-12-06 用户拍板：资产改为 github.io（本站）优先，COS 降级为回退通道（ycCdnFallback） */
+    /* 2026-12-11 恢复 COS 优先（与 index.html 同批）：镜像已补齐至 tt170 并逐文件 md5 核验一致 */
     window.ycAsset = function(p){
-      try{ return String(p).replace(/^\.\//,''); }catch(e){ return p; }
+      try{ /* 本地开发守卫：127.0.0.1/localhost 一律走本站绝对地址 */
+        if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) return location.origin + '/' + String(p).replace(/^\.\//,'');
+        return window.__YC_CDN + '/' + String(p).replace(/^\.\//,''); }catch(e){ return p; }
     };
     window.ycCdnFallback = function(p){
-      try{ return window.__YC_CDN + '/' + String(p).replace(/^\.\//,''); }catch(e){ return p; }
+      try{ return String(p).replace(/^\.\//,''); }catch(e){ return p; }
     };
     /* ===== 修改点②：新增 ycFetch 请求兜底 + 题库失败占位 =====
        3 秒超时（AbortController）+ 失败自动重试 1 次（间隔 600ms）；两次都失败时回调 onFail，
