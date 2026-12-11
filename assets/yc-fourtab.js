@@ -264,7 +264,8 @@
       if (!confirm('退出后清除本机登录状态，再次进入将变为访客；用同一手机号重新登录，进度自动接回。确定退出？')) return;
       try {
         var outKeys = ['yicheng-gk-account-v1', 'yicheng-gk-sync-v1', 'yicheng-gk-mig-v1', 'ycgk-bk2',
-          'ycgk.user.bump.pv', 'ycgk.user.bump.qz', 'ycgk.user.bump.vid', 'yicheng-gk-user-v1'];
+          'ycgk.user.bump.pv', 'ycgk.user.bump.qz', 'ycgk.user.bump.vid', 'yicheng-gk-user-v1',
+          'yicheng-gk-points-v1', 'yicheng-gk-points-chk-v1'];
         outKeys.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
         try { document.cookie = 'ycgk.acc.v1=;max-age=0;path=/;SameSite=Lax'; } catch (e) {}
         try { sessionStorage.removeItem('yc-acc-welcome'); } catch (e) {}
