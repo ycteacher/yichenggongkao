@@ -6227,8 +6227,16 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     ov.innerHTML = '<div style="background:#fff;border-radius:14px;padding:26px 34px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);min-width:260px"><div style="font-size:36px;margin-bottom:10px">⏳</div><div style="font-size:15px;color:#222" id="yc-bl-txt">正在加载题库…</div></div>';
     ov._txt = ov.querySelector('#yc-bl-txt');
     document.body.appendChild(ov);
+    /* 超时保护：15 秒未完成自动销毁浮层（防加载失败卡死全页） */
+    ov._timer = setTimeout(function () {
+      if (ov.parentNode) {
+        ov.parentNode.removeChild(ov);
+        try { toast('题库加载超时，请检查网络后重试'); } catch (e) {}
+      }
+    }, 15000);
     return ov;
   }
+  function removeBankLoading(ov) { if (ov && ov._timer) clearTimeout(ov._timer); if (ov && ov.parentNode) ov.parentNode.removeChild(ov); }
   function shuffle(a) {
     var r = a.slice();
     for (var i = r.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = r[i]; r[i] = r[j]; r[j] = t; }
@@ -6396,7 +6404,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-hd .yc-slogan{font-size:13px;color:#6B7280;letter-spacing:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto}',
     /* 主区 */
     '.yc-mn{margin:60px 0 0 220px;padding:24px;min-height:calc(100vh - 60px);box-sizing:border-box}',
-    '.yc-mn-in{display:grid;grid-template-columns:1fr 0 0;gap:20px;max-width:1400px}',
+    '.yc-mn-in{display:grid;grid-template-columns:1fr 0 0;gap:20px;max-width:1400px;padding:0 16px}',
     '.yc-mn-in.has-side{grid-template-columns:minmax(0,1fr) 300px}',
     '.yc-col{min-width:0}',
     '.yc-col-side{min-width:260px}',
@@ -7026,6 +7034,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     if (['home', 'qbank', 'special', 'wrong', 'mokao', 'calc', 'report', 'me', 'mustread', 'assess', 'fav', 'notes', 'common', 'news', 'knowledge', 'plan', 'ai-chat', 'shenlun', 'shenlun-special', 'graph3d'].indexOf(p.r) < 0) p.r = 'home';
     if (quiz) {
       if (p.r === 'mokao') { quiz = null; } /* 进入模考视图即结束逐题练习 */
+      else if (quiz._internal) { quiz._internal = false; /* 程序内部跳转（beginQuiz），保留答题态 */ }
       else {
         /* 做题中途点侧栏按钮：视为退出本次练习（已答题已记录），跳到目标页（P0-2 跳转卡死修复） */
         var lq = quiz.label || '本次练习';
@@ -7736,7 +7745,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     });
   }
   function beginQuiz(mod, list, label) {
-    quiz = { mod: mod, list: list, i: 0, right: 0, t0: Date.now(), answered: false, picks: [], label: label || '', times: [], marks: [], qT0: Date.now() };
+    quiz = { mod: mod, list: list, i: 0, right: 0, t0: Date.now(), answered: false, picks: [], label: label || '', times: [], marks: [], qT0: Date.now(), _internal: true };
     if (parseHash().r !== 'qbank') location.hash = '#/qbank';
     render();
   }
@@ -8394,7 +8403,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     return out;
   }
   function viewAssess() {
-    colMain.style.maxWidth = '1160px';
+    colMain.style.maxWidth = 'none';
     colMain.appendChild(el('h1', 'yc-page-h', '水平测试'));
     colMain.appendChild(el('p', 'yc-page-s', '定方向 → 每模块5题切片测试 → 五维诊断 → 当场出专属学习计划'));
     var saved = lsGet(K_ASSESS_REPORT);
@@ -8520,7 +8529,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
           if (ovEl) ovEl._txt.textContent = '正在加载题库… ' + nLoaded + '/' + SIX.length + ' 个模块';
         });
       })).then(function () {
-        if (ovEl && ovEl.parentNode) ovEl.parentNode.removeChild(ovEl);
+        removeBankLoading(ovEl);
         var list = [];
         SIX.forEach(function (k) {
           var pool = poolOf(k).filter(function (q) { return dedupOk(q.id) && !q.fig; });
@@ -8529,6 +8538,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         if (!list.length) { toast('题库加载失败，请稍后再试'); return; }
         beginQuiz('assess', shuffle(list), '水平测试');
         quiz.assess = true;
+      }).catch(function (err) {
+        removeBankLoading(ovEl);
+        try { toast('题库加载失败，请检查网络后重试'); } catch (e) {}
       });
     });
     colMain.appendChild(go);
@@ -9124,9 +9136,15 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     colMain.appendChild(goSp);
   }
 
-  /* ---------- 视图：AI聊天（12-11 站长令：PC版AI聊天上架，内嵌 ai-chat.html，助手=萌萌） ---------- */
+  /* ---------- 视图：AI聊天（占位，二期单独立项细化） ---------- */
   function viewAiChat() {
-    viewEmbed('./ai-chat.html', 'AI聊天', '萌萌 · 学习答疑助手 · 回答仅供参考');
+    colMain.appendChild(el('h1', 'yc-page-h', 'AI聊天'));
+    colMain.appendChild(el('p', 'yc-page-s', '智能答疑助手 · 二期上线'));
+    var box = el('div', 'yc-ai-chat');
+    box.innerHTML =
+      '<div class="yc-ai-msg">你好，我是亿成的 AI 助手（成成）。刷题答疑、考点追问、报分析建议，以后都可以直接问我。</div>' +
+      '<div class="yc-ai-note">🚧 对话功能二期上线，正在加紧调试。<br>现在可以先去 <a href="#/special" style="color:#15803D">专项练习</a> 或 <a href="#/knowledge" style="color:#15803D">知识拆解</a>，AI 讲解已在拍题讲解里可用：<a href="./scan.html" style="color:#15803D">拍照问题 ›</a></div>';
+    colMain.appendChild(box);
   }
 
   /* ---------- 视图：内嵌功能页（申论/图推3D：整页沿用现成实现，零改动） ---------- */
