@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs>
+    <clipPath id="circle"><circle cx="200" cy="200" r="200"/></clipPath>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2145"/>
+      <stop offset="0.55" stop-color="#3a2a5e"/>
+      <stop offset="1" stop-color="#6b3a5a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.6">
+      <stop offset="0" stop-color="#ffbe7e" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffbe7e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="robe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd9e6"/>
+      <stop offset="1" stop-color="#f7a8c4"/>
+    </linearGradient>
+    <linearGradient id="fan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe3ee"/>
+      <stop offset="1" stop-color="#f9bcd4"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9a8"/>
+      <stop offset="1" stop-color="#e8b45a"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff8fa8" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ff8fa8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g clip-path="url(#circle)">
+    <!-- 夜景背景 -->
+    <rect width="400" height="400" fill="url(#night)"/>
+    <rect width="400" height="400" fill="url(#glow)"/>
+    <!-- 月亮 -->
+    <circle cx="322" cy="70" r="34" fill="#ffe9b8" opacity="0.18"/>
+    <circle cx="322" cy="70" r="20" fill="#ffe9b8" opacity="0.95"/>
+    <!-- 星星 -->
+    <g fill="#fff" opacity="0.9">
+      <circle cx="60" cy="52" r="2.2"/><circle cx="120" cy="34" r="1.6"/>
+      <circle cx="252" cy="30" r="1.8"/><circle cx="356" cy="130" r="1.8"/>
+      <circle cx="36" cy="140" r="1.6"/><circle cx="90" cy="96" r="1.4"/>
+    </g>
+    <!-- 古建筑飞檐剪影 -->
+    <path d="M0 330 Q40 322 70 300 Q86 288 100 292 L100 400 L0 400 Z" fill="#241a3e" opacity="0.9"/>
+    <path d="M400 322 Q360 316 330 294 Q314 282 300 286 L300 400 L400 400 Z" fill="#241a3e" opacity="0.9"/>
+    <path d="M0 356 Q120 336 200 350 Q280 364 400 348 L400 400 L0 400 Z" fill="#1a1230" opacity="0.95"/>
+    <!-- 灯笼 -->
+    <g>
+      <line x1="70" y1="292" x2="70" y2="306" stroke="#c9a15a" stroke-width="2"/>
+      <ellipse cx="70" cy="318" rx="11" ry="13" fill="#e85d5d"/>
+      <line x1="70" y1="331" x2="70" y2="340" stroke="#e8b45a" stroke-width="2"/>
+      <ellipse cx="70" cy="318" rx="4" ry="13" fill="#ff8a7e" opacity="0.6"/>
+    </g>
+    <g>
+      <line x1="330" y1="286" x2="330" y2="300" stroke="#c9a15a" stroke-width="2"/>
+      <ellipse cx="330" cy="312" rx="11" ry="13" fill="#e85d5d"/>
+      <line x1="330" y1="325" x2="330" y2="334" stroke="#e8b45a" stroke-width="2"/>
+      <ellipse cx="330" cy="312" rx="4" ry="13" fill="#ff8a7e" opacity="0.6"/>
+    </g>
+
+    <!-- ===== 萌萌本体（chibi） ===== -->
+    <g>
+      <!-- 后发（脑后轮廓） -->
+      <ellipse cx="200" cy="158" rx="88" ry="80" fill="#241f2e"/>
+
+      <!-- 身体：粉金汉服 -->
+      <g>
+        <!-- 裙身 -->
+        <path d="M148 268 Q200 252 252 268 L272 400 L128 400 Z" fill="url(#robe)"/>
+        <!-- 左广袖（持扇臂） -->
+        <path d="M156 272 Q118 282 96 318 Q88 332 98 340 Q112 348 128 336 Q150 318 166 300 Z" fill="url(#robe)"/>
+        <path d="M96 318 Q88 332 98 340 Q112 348 128 336 Q118 330 110 322 Z" fill="#f2a0be"/>
+        <!-- 右广袖 -->
+        <path d="M244 272 Q276 280 296 310 Q304 324 294 332 Q280 340 266 328 Q248 312 234 300 Z" fill="url(#robe)"/>
+        <path d="M296 310 Q304 324 294 332 Q280 340 266 328 Q276 324 284 316 Z" fill="#f2a0be"/>
+        <!-- 交领 -->
+        <path d="M162 266 L200 306 L238 266 L228 260 L200 288 L172 260 Z" fill="#fff0f5"/>
+        <path d="M162 266 L200 306 L238 266" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M172 260 L200 288 L228 260" fill="none" stroke="url(#gold)" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- 腰封 -->
+        <path d="M146 330 Q200 316 254 330 L254 356 Q200 342 146 356 Z" fill="url(#gold)"/>
+        <path d="M146 330 Q200 316 254 330 L254 336 Q200 322 146 336 Z" fill="#fff3c9" opacity="0.8"/>
+        <!-- 裙摆金边 -->
+        <path d="M128 392 Q200 378 272 392 L272 400 L128 400 Z" fill="url(#gold)" opacity="0.9"/>
+        <!-- 裙上小花纹 -->
+        <g fill="#fff" opacity="0.55">
+          <circle cx="176" cy="372" r="3"/><circle cx="224" cy="368" r="3"/><circle cx="200" cy="384" r="2.4"/>
+        </g>
+      </g>
+
+      <!-- 团扇（左手持） -->
+      <g transform="rotate(-14 108 296)">
+        <rect x="105" y="322" width="7" height="30" rx="3" fill="#c9884a"/>
+        <circle cx="108" cy="296" r="38" fill="url(#fan)" stroke="url(#gold)" stroke-width="4"/>
+        <circle cx="108" cy="296" r="31" fill="none" stroke="#e8b45a" stroke-width="1.4" opacity="0.7"/>
+        <!-- 扇面粉花 -->
+        <g transform="translate(108 296)">
+          <g fill="#f78fb8">
+            <ellipse cx="0" cy="-12" rx="6.5" ry="9.5"/>
+            <ellipse cx="11" cy="-4" rx="9.5" ry="6.5"/>
+            <ellipse cx="7.5" cy="10" rx="6.5" ry="9.5"/>
+            <ellipse cx="-7.5" cy="10" rx="6.5" ry="9.5"/>
+            <ellipse cx="-11" cy="-4" rx="9.5" ry="6.5"/>
+          </g>
+          <circle r="4.5" fill="#ffd76e"/>
+        </g>
+      </g>
+      <!-- 持扇手（握扇柄） -->
+      <ellipse cx="112" cy="330" rx="12" ry="10" fill="#ffe3d6"/>
+      <path d="M104 326 Q112 322 120 326" fill="none" stroke="#f0c8b6" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- 脸 -->
+      <ellipse cx="200" cy="196" rx="74" ry="70" fill="#ffe8dc"/>
+      <!-- 前发刘海 -->
+      <path d="M126 190 Q120 118 200 108 Q280 118 274 190 Q270 158 246 148 Q256 166 252 182 Q236 150 200 146 Q164 150 148 182 Q144 166 154 148 Q130 158 126 190 Z" fill="#241f2e"/>
+      <!-- 两侧鬓发 -->
+      <path d="M130 182 Q126 208 134 230 Q140 236 145 230 Q139 210 142 192 Z" fill="#241f2e"/>
+      <path d="M270 182 Q274 208 266 230 Q260 236 255 230 Q261 210 258 192 Z" fill="#241f2e"/>
+
+      <!-- 高发髻（发髻底盘+髻身） -->
+      <ellipse cx="200" cy="96" rx="46" ry="22" fill="#241f2e"/>
+      <ellipse cx="200" cy="62" rx="34" ry="32" fill="#241f2e"/>
+      <ellipse cx="192" cy="54" rx="18" ry="14" fill="#3a3248" opacity="0.85"/>
+      <!-- 髻上发饰：银花冠 -->
+      <path d="M160 82 Q200 46 240 82" fill="none" stroke="#dfe5f2" stroke-width="6" stroke-linecap="round"/>
+      <path d="M160 82 Q200 46 240 82" fill="none" stroke="#aab4cc" stroke-width="2" stroke-linecap="round"/>
+      <!-- 粉花 x3 -->
+      <g transform="translate(170 70)">
+        <g fill="#f78fb8"><ellipse cx="0" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="7.6" cy="-2.5" rx="6.5" ry="4.5"/><ellipse cx="4.7" cy="6.5" rx="4.5" ry="6.5"/><ellipse cx="-4.7" cy="6.5" rx="4.5" ry="6.5"/><ellipse cx="-7.6" cy="-2.5" rx="6.5" ry="4.5"/></g>
+        <circle r="3" fill="#ffd76e"/>
+      </g>
+      <g transform="translate(200 50)">
+        <g fill="#f78fb8"><ellipse cx="0" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="7.6" cy="-2.5" rx="6.5" ry="4.5"/><ellipse cx="4.7" cy="6.5" rx="4.5" ry="6.5"/><ellipse cx="-4.7" cy="6.5" rx="4.5" ry="6.5"/><ellipse cx="-7.6" cy="-2.5" rx="6.5" ry="4.5"/></g>
+        <circle r="3" fill="#ffd76e"/>
+      </g>
+      <g transform="translate(230 70)">
+        <g fill="#f78fb8"><ellipse cx="0" cy="-8" rx="4.5" ry="6.5"/><ellipse cx="7.6" cy="-2.5" rx="6.5" ry="4.5"/><ellipse cx="4.7" cy="6.5" rx="4.5" ry="6.5"/><ellipse cx="-4.7" cy="6.5" rx="4.5" ry="6.5"/><ellipse cx="-7.6" cy="-2.5" rx="6.5" ry="4.5"/></g>
+        <circle r="3" fill="#ffd76e"/>
+      </g>
+      <!-- 银步摇 -->
+      <g stroke="#dfe5f2" stroke-width="2" fill="none">
+        <path d="M240 82 Q258 92 264 110"/>
+        <circle cx="264" cy="114" r="3.5" fill="#ffe9a8" stroke="none"/>
+      </g>
+
+      <!-- 眉毛（红粉妆） -->
+      <path d="M157 190 Q168 183 181 188" fill="none" stroke="#c96a7c" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M219 188 Q232 183 243 190" fill="none" stroke="#c96a7c" stroke-width="3.6" stroke-linecap="round"/>
+      <!-- 眼妆（红粉眼影） -->
+      <ellipse cx="169" cy="196" rx="14" ry="9" fill="#ff9db4" opacity="0.55"/>
+      <ellipse cx="231" cy="196" rx="14" ry="9" fill="#ff9db4" opacity="0.55"/>
+      <!-- 大眼睛 -->
+      <g>
+        <ellipse cx="169" cy="204" rx="12" ry="15" fill="#fff"/>
+        <ellipse cx="231" cy="204" rx="12" ry="15" fill="#fff"/>
+        <circle cx="170" cy="206" r="9" fill="#4a2e3a"/>
+        <circle cx="230" cy="206" r="9" fill="#4a2e3a"/>
+        <circle cx="172" cy="202" r="3.4" fill="#fff"/>
+        <circle cx="232" cy="202" r="3.4" fill="#fff"/>
+        <circle cx="167" cy="211" r="1.8" fill="#fff" opacity="0.8"/>
+        <circle cx="227" cy="211" r="1.8" fill="#fff" opacity="0.8"/>
+        <!-- 睫毛 -->
+        <path d="M157 197 Q160 191 166 190" fill="none" stroke="#3a2a34" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M243 197 Q240 191 234 190" fill="none" stroke="#3a2a34" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <!-- 腮红 -->
+      <ellipse cx="146" cy="224" rx="15" ry="9" fill="url(#cheek)"/>
+      <ellipse cx="254" cy="224" rx="15" ry="9" fill="url(#cheek)"/>
+      <!-- 唇（红粉妆） -->
+      <path d="M192 236 Q200 231 208 236 Q204 243 200 243 Q196 243 192 236 Z" fill="#e8607a"/>
+      <!-- 额心花钿 -->
+      <g transform="translate(200 170) scale(0.6)">
+        <circle r="2.6" fill="#e8607a"/>
+        <g fill="#e8607a" opacity="0.85">
+          <ellipse cx="0" cy="-5" rx="1.6" ry="2.8"/><ellipse cx="4.8" cy="-1.5" rx="2.8" ry="1.6"/><ellipse cx="3" cy="4" rx="1.6" ry="2.8"/><ellipse cx="-3" cy="4" rx="1.6" ry="2.8"/><ellipse cx="-4.8" cy="-1.5" rx="2.8" ry="1.6"/>
+        </g>
+      </g>
+      <!-- 耳坠 -->
+      <g>
+        <circle cx="130" cy="216" r="3" fill="#ffe9a8"/>
+        <line x1="130" y1="219" x2="130" y2="228" stroke="#ffe9a8" stroke-width="2"/>
+        <circle cx="270" cy="216" r="3" fill="#ffe9a8"/>
+        <line x1="270" y1="219" x2="270" y2="228" stroke="#ffe9a8" stroke-width="2"/>
+      </g>
+    </g>
+
+    <!-- 环形金边 -->
+    <circle cx="200" cy="200" r="197" fill="none" stroke="url(#gold)" stroke-width="6"/>
+  </g>
+</svg>
