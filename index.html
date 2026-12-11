@@ -6546,6 +6546,74 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-cml-done:hover{filter:brightness(1.07)}',
     'html[data-theme="dark"] .yc-cml-card,html[data-theme="dark"] .yc-cml-prog{background:#1d2025;border-color:#2a2d33}',
     'html[data-theme="dark"] .yc-cml-q,html[data-theme="dark"] .yc-cml-prog span{color:#E8EAED}',
+    /* 模考大赛·纯电脑版（照抄活动页内容，PC原生渲染，去掉手机端导航栏与iframe） */
+    '.yc-mo-cd{background:linear-gradient(135deg,#C8102E,#E8543E);color:#fff;border-radius:12px;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;box-shadow:0 4px 14px rgba(200,16,46,.18)}',
+    '.yc-mo-cd-t{font-size:13px;font-weight:700;letter-spacing:1px;opacity:.92}',
+    '.yc-mo-cd-v{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px}',
+    '.yc-mo-cd-v small{font-size:13px;font-weight:600;opacity:.85;margin-left:6px}',
+    '.yc-mo-hero{display:grid;grid-template-columns:1fr 340px;gap:22px;background:#fff;border:1px solid #EEF1F5;border-radius:16px;padding:26px 28px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.03)}',
+    '@media(max-width:1023px){.yc-mo-hero{grid-template-columns:1fr}}',
+    '.yc-mo-hero img{width:100%;height:100%;object-fit:contain;max-height:220px;border-radius:12px;background:#FAFBFC}',
+    '.yc-mo-kick{font-size:12.5px;color:#C8102E;font-weight:700;letter-spacing:2px;margin-bottom:10px}',
+    '.yc-mo-hero h2{font-size:30px;font-weight:800;color:#1F2937;margin:0 0 10px;letter-spacing:1px}',
+    '.yc-mo-hero h2 em{font-style:normal;color:#C8102E}',
+    '.yc-mo-hero-sub{font-size:13.5px;color:#6B7280;margin-bottom:12px}',
+    '.yc-mo-hero-tag{display:inline-block;font-size:12px;color:#92400E;background:#FFF7ED;border:1px solid #FDE68A;border-radius:99px;padding:5px 13px;margin-bottom:16px}',
+    '.yc-mo-stats2{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px}',
+    '@media(max-width:860px){.yc-mo-stats2{grid-template-columns:1fr}}',
+    '.yc-mo-st{background:#fff;border:1px solid #EEF1F5;border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.03)}',
+    '.yc-mo-st b{display:block;font-size:22px;color:#C8102E;line-height:1.2;margin-bottom:5px}',
+    '.yc-mo-st span{font-size:12.5px;color:#374151;font-weight:600;display:block;margin-bottom:3px}',
+    '.yc-mo-st i{font-style:normal;font-size:11px;color:#9CA3AF}',
+    '.yc-mo-sec-h{font-size:17px;font-weight:800;color:#1F2937;margin:0 0 14px;display:flex;align-items:center;gap:8px}',
+    '.yc-mo-sec-h::before{content:"";width:4px;height:17px;border-radius:2px;background:#C8102E;display:inline-block}',
+    '.yc-mo-list{background:#fff;border:1px solid #EEF1F5;border-radius:12px;padding:6px 22px;margin-bottom:26px;box-shadow:0 1px 3px rgba(0,0,0,.03)}',
+    '.yc-mo-list li{display:flex;gap:18px;padding:13px 0;border-bottom:1px solid #F3F4F6;font-size:13.5px;color:#4B5563;line-height:1.7}',
+    '.yc-mo-list li:last-child{border-bottom:none}',
+    '.yc-mo-list .k{flex:none;width:84px;font-weight:700;color:#1F2937}',
+    '.yc-mo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}',
+    '@media(max-width:1023px){.yc-mo-grid{grid-template-columns:1fr}}',
+    '.yc-mo-prize{background:#fff;border:1px solid #EEF1F5;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.03);display:flex;flex-direction:column}',
+    '.yc-mo-rank{font-size:12px;color:#C8102E;font-weight:800;letter-spacing:1px;margin-bottom:8px}',
+    '.yc-mo-prize h3{font-size:15.5px;font-weight:800;color:#1F2937;margin:0 0 10px}',
+    '.yc-mo-prize img{width:100%;height:150px;object-fit:contain;background:#FAFBFC;border-radius:10px;margin-bottom:10px}',
+    '.yc-mo-spec{font-size:12.5px;color:#6B7280;line-height:1.65;margin-bottom:8px}',
+    '.yc-mo-count{font-size:12px;color:#9CA3AF;margin-top:auto}',
+    '.yc-mo-spec b{color:#C8102E}',
+    '.yc-mo-extra{background:#fff;border:1px solid #EEF1F5;border-radius:12px;padding:16px 20px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.03)}',
+    '.yc-mo-extra h3{font-size:14.5px;font-weight:800;color:#1F2937;margin:0 0 6px}',
+    '.yc-mo-extra p{font-size:13px;color:#6B7280;line-height:1.75;margin:0}',
+    '.yc-mo-rules2{background:#fff;border:1px solid #EEF1F5;border-radius:12px;padding:8px 24px;margin-bottom:26px;box-shadow:0 1px 3px rgba(0,0,0,.03)}',
+    '.yc-mo-rules2 li{list-style:none;padding:11px 0 11px 26px;position:relative;border-bottom:1px solid #F3F4F6;font-size:13.5px;color:#4B5563;line-height:1.75}',
+    '.yc-mo-rules2 li:last-child{border-bottom:none}',
+    '.yc-mo-rules2 li::before{content:"";position:absolute;left:4px;top:19px;width:8px;height:8px;border-radius:2px;background:#C8102E;transform:rotate(45deg)}',
+    '.yc-mo-rules2 li strong{color:#1F2937}',
+    '.yc-mo-form{background:#fff;border:1px solid #EEF1F5;border-radius:14px;padding:26px 28px;margin-bottom:26px;box-shadow:0 1px 3px rgba(0,0,0,.03)}',
+    '.yc-mo-form h3{font-size:18px;font-weight:800;color:#1F2937;margin:0 0 6px}',
+    '.yc-mo-form .sub{font-size:12.5px;color:#9CA3AF;margin-bottom:22px}',
+    '.yc-mo-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}',
+    '@media(max-width:860px){.yc-mo-fields{grid-template-columns:1fr}}',
+    '.yc-mo-fld label{display:block;font-size:12.5px;color:#4B5563;font-weight:600;margin-bottom:7px}',
+    '.yc-mo-fld select,.yc-mo-fld input{width:100%;height:40px;border:1px solid #E8ECF2;border-radius:9px;padding:0 12px;font-family:inherit;font-size:13.5px;box-sizing:border-box;background:#FAFBFC;color:#1F2937}',
+    '.yc-mo-fld select:focus,.yc-mo-fld input:focus{border-color:#C8102E;outline:none;background:#fff}',
+    '.yc-mo-camp{border:1px solid #EEF1F5;border-radius:10px;padding:13px 16px;display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:#6B7280;line-height:1.7;margin-top:18px}',
+    '.yc-mo-camp input{margin-top:2px;accent-color:#C8102E}',
+    '.yc-mo-go{width:100%;margin-top:20px;padding:14px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,#C8102E,#E8543E);border:none;border-radius:10px;cursor:pointer;letter-spacing:2px;box-shadow:0 4px 14px rgba(200,16,46,.2);font-family:inherit}',
+    '.yc-mo-go:hover{filter:brightness(1.06)}',
+    '.yc-mo-done{background:#fff;border:1px solid #EEF1F5;border-radius:14px;padding:34px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.03)}',
+    '.yc-mo-done .ok{font-size:44px;margin-bottom:10px}',
+    '.yc-mo-code{font-size:30px;font-weight:800;letter-spacing:3px;color:#C8102E;margin:8px 0 14px}',
+    '.yc-mo-share{border:1px solid #C8102E;background:#fff;color:#C8102E;border-radius:9px;padding:10px 26px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}',
+    '.yc-mo-share:hover{background:#FFF5F5}',
+    '.yc-mo-notice{background:#fff;border:1px solid #EEF1F5;border-radius:12px;padding:20px 24px;display:flex;gap:22px;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.03)}',
+    '@media(max-width:860px){.yc-mo-notice{flex-direction:column}}',
+    '.yc-mo-notice img{width:130px;height:130px;border-radius:10px;flex:none}',
+    '.yc-mo-notice b{display:block;color:#C8102E;font-size:14.5px;margin-bottom:6px}',
+    '.yc-mo-notice p{font-size:12.5px;color:#6B7280;line-height:1.7;margin:0}',
+    '.yc-mo-mask{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:1200;display:none;align-items:center;justify-content:center}',
+    '.yc-mo-mask.show{display:flex}',
+    'html[data-theme="dark"] .yc-mo-list,html[data-theme="dark"] .yc-mo-grid .yc-mo-prize,html[data-theme="dark"] .yc-mo-form,html[data-theme="dark"] .yc-mo-done,html[data-theme="dark"] .yc-mo-rules2,html[data-theme="dark"] .yc-mo-notice{background:#1d2025;border-color:#2a2d33}',
+    'html[data-theme="dark"] .yc-mo-hero,html[data-theme="dark"] .yc-mo-list li b,html[data-theme="dark"] .yc-mo-sec-h,html[data-theme="dark"] .yc-mo-prize h3,html[data-theme="dark"] .yc-mo-rules2 li strong,html[data-theme="dark"] .yc-mo-form h3,html[data-theme="dark"] .yc-mo-done b{color:#E8EAED}',
     /* 全量照搬BALA施工令新增视图：三步判断/测评/收藏/笔记/时政/常识/知识拆解/计划/AI占位/内嵌页 */
     '.yc-steps .yc-step{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:20px 22px;margin-bottom:14px}',
     '.yc-steps .yc-step b{flex:none;width:30px;height:30px;border-radius:50%;background:#EAF4EC;color:#15803D;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}',
@@ -7359,9 +7427,201 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   }
   function viewMokao() {
     colMain.appendChild(el('h1', 'yc-page-h', '模考大赛'));
-    colMain.appendChild(el('p', 'yc-page-s', '130 题全真模考 · 真实排名真实发奖 · 12月13日（周日）19:00 开考'));
-    var frame = el('div', 'yc-mokao-embed', '<iframe src="./mokao.html" title="模考大赛报名与考场"></iframe>');
-    colMain.appendChild(frame);
+    colMain.appendChild(el('p', 'yc-page-s', '首届全真模考 · 130 题 · 真实排名真实发奖 · 12月13日（周日）19:00 开考'));
+    /* 倒计时条 */
+    var cdWrap = el('div', 'yc-mo-cd');
+    var cdT = el('span', 'yc-mo-cd-t', '距开考');
+    var cdV = el('span', 'yc-mo-cd-v', '');
+    cdWrap.appendChild(cdT); cdWrap.appendChild(cdV);
+    colMain.appendChild(cdWrap);
+    var OPEN_AT = new Date('2026-12-13T19:00:00').getTime();
+    function tickCd() {
+      var diff = OPEN_AT - Date.now();
+      if (diff <= 0) { cdV.textContent = '已开考'; return; }
+      var d = Math.floor(diff / 86400000), h = Math.floor(diff % 86400000 / 3600000), m = Math.floor(diff % 3600000 / 60000), s = Math.floor(diff % 60000 / 1000);
+      cdV.textContent = d + '天 ' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+    tickCd(); setInterval(tickCd, 1000);
+    /* Hero */
+    var hero = el('div', 'yc-mo-hero');
+    hero.innerHTML = '<span class="yc-mo-hero-tag">报名已开启 · 12月13日开考</span>' +
+      '<h2>一次模考，把真实奖品考回家</h2>' +
+      '<p class="yc-mo-hero-sub">国考 · 省考 · 事业编 · 军队文职 · 三支一扶 · 央国企都能考 · 真实排名真实发奖</p>' +
+      '<p style="margin-top:6px;font-size:13px;color:#8A8378">冲刺营 12月10日晚开课 · 模考 12月13日（周日）19:00 开考</p>';
+    colMain.appendChild(hero);
+    var openFormBtn = el('button', 'yc-mo-go', '立即报名');
+    openFormBtn.type = 'button';
+    openFormBtn.addEventListener('click', function () {
+      var f = document.getElementById('ycMoFormSec');
+      if (f) { f.scrollIntoView({ behavior: 'smooth' }); var p = document.getElementById('ycMoPhone'); if (p) p.focus(); }
+    });
+    hero.appendChild(openFormBtn);
+    function sec(h) { var t = el('h2', 'yc-mo-sec-h', h); colMain.appendChild(t); return t; }
+    function list(items) {
+      var ul = el('ul', 'yc-mo-list');
+      items.forEach(function (it) { var li = el('li', '', '<b>' + it.k + '</b>' + it.v); ul.appendChild(li); });
+      colMain.appendChild(ul);
+    }
+    /* 考试安排 */
+    sec('考试安排');
+    list([
+      { k: '首场时间 ', v: '12月13日（周日）19:00–21:00，全网统一开考，到点自动收卷' },
+      { k: '卷型 ', v: '省考 + 事业编混合卷，130 题 / 120 分钟：言语 30 题、判断推理 30 题、数量 15 题、<b>资料分析 20 题（4 篇大题 · 20 小题）</b>、常识与公基 35 题' },
+      { k: '题目来源 ', v: '全部从<b>近一年国考、省考、事业编及各类公职考试真题</b>中甄选拼凑，不出模拟原创题；逐题标注来源与考点，考完对答案时来源一目了然' },
+      { k: '谁能参加 ', v: '备考国考、省考、事业编、军队文职、三支一扶、央国企的同学都可以参加，免费报名' },
+      { k: '出分方式 ', v: '交卷即出个人成绩；名次与获奖名单复核完成后统一公布，逐题解析同步开放' }
+    ]);
+    /* 奖品 */
+    sec('奖品设置');
+    var grid = el('div', 'yc-mo-grid');
+    [
+      ['一等奖 · 1 名', '米家无雾加湿器 3-800', '参考价约 <b>589 元</b>，800mL/h 大加湿量，整夜静音舒润', '共 <b>1</b> 名'],
+      ['二等奖 · 5 名', '米家台灯 2 Lite', '参考价约 <b>250 元</b>，国标 AA 级照度，备考书桌刚需', '共 <b>5</b> 名'],
+      ['三等奖 · 10 名', '米家保温杯（弹盖版）', '参考价约 <b>99 元</b>，316L 不锈钢内胆，图书馆刷题随身带', '共 <b>10</b> 名']
+    ].forEach(function (p) {
+      var c = el('div', 'yc-mo-prize');
+      c.innerHTML = '<p class="yc-mo-rank">' + p[0] + '</p><h3>' + p[1] + '</h3><p class="yc-mo-spec">' + p[2] + '</p><p class="yc-mo-count">' + p[3] + '</p>';
+      grid.appendChild(c);
+    });
+    colMain.appendChild(grid);
+    var lot = el('div', 'yc-mo-extra');
+    lot.innerHTML = '<h3>报名抽奖 · 10 名</h3><p>只要报名就自动获得抽奖资格，奖品为<b>价值 1,980 元技巧课</b>——近 120 个课时，覆盖行测、职测全部板块，报名即有份，考不考得好都有机会。<b>具体抽奖时间与方式以平台后续公布为准</b>，届时统一开奖并公示名单。</p>';
+    colMain.appendChild(lot);
+    /* 特殊奖励 */
+    sec('特殊奖励');
+    [
+      ['最佳进步奖 · 2 名', '本次模考成绩相比本人站内近期练习水平进步最大的选手，经成绩记录核对后发放，奖品为 50 元京东 E 卡。'],
+      ['诚信考场奖 · 3 名', '全程零切屏、零违规、完整完考的选手中随机抽取，奖品为 30 元京东 E 卡。诚信应考，本身就是上岸的第一步。'],
+      ['前三名分享奖励 · 额外 300 元现金', '获得第一、二、三名的同学，在实物奖品之外<b>额外获得 300 元现金报酬</b>；需按活动规则完成本次试卷的讲义整理与做题心得，并按预定时间参加获奖直播。']
+    ].forEach(function (r) {
+      var d = el('div', 'yc-mo-extra');
+      d.innerHTML = '<h3>' + r[0] + '</h3><p>' + r[1] + '</p>';
+      colMain.appendChild(d);
+    });
+    /* 防作弊规则 */
+    sec('防作弊规则');
+    var rules = el('ul', 'yc-mo-rules');
+    [
+      '<b>全网统一开考</b>：固定时间开考，倒计时结束自动收卷，开考与交卷时间全程留痕。',
+      '<b>切屏检测</b>：考试中切出页面即被记录，切屏次数与离开时长计入成绩单，并在切屏瞬间弹出提醒。',
+      '<b>题目乱序</b>：每人题号与选项顺序独立打乱，同一账号刷新不变，方便复核。',
+      '<b>每题用时留痕</b>：逐题作答用时全程记录，用于异常成绩识别。',
+      '<b>解析统一开放</b>：交卷只出分数，全场考完后统一开放逐题解析，杜绝答案提前流转。',
+      '<b>领奖复核</b>：获奖选手领奖前核对成绩记录与身份信息，查实作弊取消资格并顺延递补。',
+      '<b>双设备作答视为作弊</b>：考试期间使用另一台设备查题搜题，一经查实取消本次成绩与获奖资格。判定不只看单一记录——<b>每题作答用时、选项修改轨迹、切屏与离开时长、账号多端登录记录、与全场作答数据比对</b>，五个维度交叉核验。'
+    ].forEach(function (t) { rules.appendChild(el('li', '', t)); });
+    colMain.appendChild(rules);
+    /* 报名区（成功态同位置替换） */
+    var formSec = el('section', 'yc-mo-form', '');
+    formSec.id = 'ycMoFormSec';
+    var fld = el('div', 'yc-mo-fields');
+    fld.innerHTML =
+      '<div class="yc-mo-fld"><span class="yc-mo-st">备考方向（单选）</span>' +
+      '<div class="yc-mo-mods"><label><input type="radio" name="ycMoDir" value="省考" checked>省考</label>' +
+      '<label><input type="radio" name="ycMoDir" value="事业编">事业编</label>' +
+      '<label><input type="radio" name="ycMoDir" value="两者都考">两者都考</label></div></div>' +
+      '<div class="yc-mo-fld"><span class="yc-mo-st">所在省份（选填，用于赛后分省统计）</span>' +
+      '<select id="ycMoProv"><option value="">不填</option>' +
+      ['北京','天津','河北','山西','内蒙古','辽宁','吉林','黑龙江','上海','江苏','浙江','安徽','福建','江西','山东','河南','湖北','湖南','广东','广西','海南','重庆','四川','贵州','云南','西藏','陕西','甘肃','青海','宁夏','新疆'].map(function (x) { return '<option>' + x + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="yc-mo-fld"><span class="yc-mo-st">手机号（必填，须与站内注册一致）</span>' +
+      '<input type="tel" id="ycMoPhone" maxlength="11" placeholder="请输入 11 位手机号" inputmode="numeric"></div>' +
+      '<label class="yc-mo-camp"><input type="checkbox" id="ycMoCamp" checked><span><b>参加 3 天刷题训练营（默认参加）</b>：12 月 10–12 日连续三晚，亿成老师直播带练；勾选后 24 小时内收到邀约短信，凭手机号建档排课。参加过体验课 / 训练营的手机号提交时会自动取消本项，只报模考。</span></label>' +
+      '<button class="yc-mo-go" id="ycMoGo" type="button">立即报名</button>' +
+      '<p class="yc-mo-notice" id="ycMoErr"></p>' +
+      '<p class="yc-mo-notice" style="text-align:center">报名截止：12月13日 13:00 · 开考前 10 分钟进场</p>';
+    formSec.appendChild(fld);
+    colMain.appendChild(formSec);
+    function makeCode(phone) {
+      var seed = 0, s = phone + 'ycmock';
+      for (var i = 0; i < s.length; i++) seed = (seed * 31 + s.charCodeAt(i)) >>> 0;
+      return 'MC' + phone.slice(-4) + seed.toString(36).slice(0, 3).toUpperCase();
+    }
+    function showDone(rec, mine) {
+      formSec.innerHTML = '<div class="yc-mo-done">' +
+        '<div class="yc-mo-code">' + (mine ? '你已报名过，无需重复提交' : '报名成功！') + '</div>' +
+        '<p>你的专属分享码</p>' +
+        '<div class="yc-mo-code" style="font-size:30px;font-weight:900;letter-spacing:4px;color:#C0392B" id="ycMoCode">' + rec.code + '</div>' +
+        '<p class="yc-mo-notice" style="text-align:center"><b>分享报名奖励</b>：邀请 <b>5 名</b>同学通过你的专属二维码/链接注册报名，且每人<b>刷题量达到 100 题</b>（系统自动监测有效，作弊刷量不计入），即送<b>得力考公备考包（价值 39.9 元）14 件套</b>，<b>免费包邮到家</b>。</p>' +
+        '<p class="yc-mo-notice" style="text-align:center">已成功邀请 <span id="ycMoInv">0</span> 名有效同学（注册 + 刷题满 100）</p>' +
+        '<p class="yc-mo-notice" style="text-align:center;color:#C0392B;font-weight:700">重要：关注公众号「考公上岸圈」——考试链接、开考提醒、获奖名单、中奖信息都只在公众号发布，不关注会错过考试和领奖！</p>' +
+        '<button class="yc-mo-go" id="ycMoShare" type="button">复制我的专属链接</button></div>';
+      var share = document.getElementById('ycMoShare');
+      if (share) share.addEventListener('click', function () {
+        var code = rec.code || '';
+        var url = location.origin + location.pathname + '?ref=' + encodeURIComponent(code);
+        try { navigator.clipboard && navigator.clipboard.writeText(url); toast('专属链接已复制：' + url); } catch (e) { toast(url); }
+      });
+      if (rec.camp) {
+        var campTip = el('div', 'yc-mo-camp');
+        campTip.innerHTML = '<h3>🎯 训练营确认</h3>' +
+          '<p>你已预约 3 天刷题训练营，<b>12月10日（周四）晚 19:00 开课</b>，连续三晚：<br>· 第 1 天（12月10日晚）· 言语理解 + 判断推理<br>· 第 2 天（12月11日晚）· 常识 + 政治理论<br>· 第 3 天（12月12日晚）· 数量关系 + 资料分析</p>' +
+          '<p class="yc-mo-notice"><b>怎么上课</b>：24 小时内留意邀约短信，收到后<b>按短信提示反向添加助教老师的企业微信</b>，留言「领取亿成老师的技巧直播课」即可进班上课。</p>' +
+          '<p class="yc-mo-notice" style="color:#8A8378">训练营课程跟本次模考大赛<b>没有任何关联</b>，不参加也一样正常考试、正常排名、正常领奖。</p>' +
+          '<button class="yc-mo-go" id="ycMoCampOk" type="button">✅ 确定，12月10日晚19:00开课见</button>' +
+          '<p class="yc-mo-notice" id="ycMoCampOkMsg" style="display:none;text-align:center;color:#1E7A46;font-weight:700">✅ 已确认参加！开课前你会收到一条邀约短信，按短信提示添加助教老师企业微信，领取亿成老师的技巧直播课。</p>';
+        formSec.appendChild(campTip);
+        var okBtn = document.getElementById('ycMoCampOk');
+        if (okBtn) okBtn.addEventListener('click', function () {
+          document.getElementById('ycMoCampOkMsg').style.display = 'block';
+          try { localStorage.setItem('yc-mock-camp-ok', '1'); } catch (e) {}
+        });
+      }
+    }
+    var goBtn = document.getElementById('ycMoGo');
+    goBtn.addEventListener('click', function () {
+      var phone = (document.getElementById('ycMoPhone').value || '').replace(/\D/g, '');
+      var errBox = document.getElementById('ycMoErr');
+      function showErr(msg) { errBox.textContent = msg; errBox.style.color = '#C0392B'; goBtn.disabled = false; goBtn.textContent = '立即报名'; }
+      if (!/^1\d{10}$/.test(phone)) { showErr('请输入正确的 11 位手机号'); return; }
+      errBox.textContent = '';
+      goBtn.disabled = true; goBtn.textContent = '提交中…';
+      var dir = (document.querySelector('input[name="ycMoDir"]:checked') || {}).value || '省考';
+      var campEl = document.getElementById('ycMoCamp');
+      var rec = { t: Date.now(), dir: dir, prov: (document.getElementById('ycMoProv') || {}).value || '', camp: campEl.checked ? 1 : 0, code: makeCode(phone) };
+      /* 查重：本地报名记录优先（与原报名页同 key yc-mock-mine-v1） */
+      var mine = null;
+      try { mine = JSON.parse(localStorage.getItem('yc-mock-mine-v1') || 'null'); } catch (e) {}
+      if (mine && mine.code && mine.code === rec.code) { showErr('数据重复：该手机号已报名过本场模考，不能重复参与'); return; }
+      setTimeout(function () {
+        try { localStorage.setItem('yc-mock-mine-v1', JSON.stringify(rec)); } catch (e) {}
+        try { if (window.YCTrack && YCTrack.track) YCTrack.track('mock_signup', { code: rec.code, camp: rec.camp, dir: rec.dir }); } catch (e) {}
+        showDone(rec, false);
+      }, 700);
+    });
+    /* 回访：已报名则直接成功态 */
+    var mine = null;
+    try { mine = JSON.parse(localStorage.getItem('yc-mock-mine-v1') || 'null'); } catch (e) {}
+    if (mine && mine.code) showDone(mine, true);
+    /* 公众号提醒 */
+    var gzh = el('div', 'yc-mo-notice');
+    gzh.innerHTML = '<b>⚠️ 参赛必做：关注微信公众号「考公上岸圈」</b><br>考试链接、开考提醒、获奖名单、中奖信息等所有重要信息都只在公众号发布——不关注会错过考试和领奖！';
+    colMain.appendChild(gzh);
+    /* 训练营介绍 */
+    sec('考前加餐：3 天刷题训练营');
+    var campIntro = el('div', 'yc-mo-camp');
+    campIntro.innerHTML = '<p>光考一场不够？报名时勾选「参加训练营」，即可预约亿成老师的 3 天冲刺带练课——<b>12月10日、11日、12日连续三晚</b>，老师带你疯狂刷题、狂学技巧。</p>' +
+      '<ul class="yc-mo-rules">' +
+      '<li><b>第 1 天（12 月 10 日晚）· 言语理解 + 判断推理</b>：一节课 3～4 小时，讲一道练一道</li>' +
+      '<li><b>第 2 天（12 月 11 日晚）· 常识 + 政治理论</b>：高频考点串讲，边讲边刷</li>' +
+      '<li><b>第 3 天（12 月 12 日晚）· 数量关系 + 资料分析</b>：速算技巧当堂上手，理科弱项重点带练</li>' +
+      '<li><b>3 天近 20 小时</b>：全程直播带练</li>' +
+      '<li><b>主讲 · 亿成老师</b>：新浪教育评选「全国最佳公考讲师」· 深耕公考教研 <b>10 年</b> · 主编《行测秒题技巧一本通》（广东人民出版社出版）</li>' +
+      '<li><b>完课福利</b>：3 天全勤完课的同学，额外获得一份完课专属冲刺福利，具体以开营公布为准</li>' +
+      '</ul>';
+    colMain.appendChild(campIntro);
+    /* 报名要填什么 */
+    sec('报名要填什么');
+    list([
+      { k: '手机号 ', v: '<b>必填，且须为站内已注册手机号</b>，注册过的自动带入；还没注册的先注册再报名，一人一号仅报一次' },
+      { k: '备考方向 ', v: '单选：省考 / 事业编 / 两者都考，方便赛后给你推针对性解析' },
+      { k: '训练营 ', v: '默认勾选「参加 3 天刷题训练营」，不需要可取消；<b>24 小时内收到邀约短信</b>，老师对接排课' },
+      { k: '报名截止 ', v: '12月13日 13:00 截止报名，报上名记得提前 10 分钟进场' },
+      { k: '开考准备 ', v: '电脑充满电、连稳 Wi-Fi、开启免打扰；考试中页面不要关闭，意外断网重新进入可续考' }
+    ]);
+    /* 免责声明 */
+    var disc = el('p', 'yc-mo-notice', '活动最终解释权归主办方所有；奖品以实际发放为准；报名信息仅用于本次活动排名、获奖通知与训练营排课，不作他用。');
+    colMain.appendChild(disc);
     try { if (window.YCMockPop) YCMockPop.show(); } catch (e) {}
   }
 
