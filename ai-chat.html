@@ -23,7 +23,7 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 .send:disabled{opacity:.55;cursor:default}
 .hint{margin-top:10px;font-size:11.5px;color:#B4AC9C;line-height:1.8;text-align:center}
 @media(min-width:900px){body{padding:28px 20px 60px}}
-/* 萌萌头像（12-11 站长令：助手改名萌萌+动画头像；真人照片到位后把 .ava-img 内的占位字换成 <img src="./assets/mengmeng-avatar.png"> 即可） */
+/* 萌萌头像（12-11 站长令：助手改名萌萌+动画头像；代码绘制SVG吉祥物已就位 assets/mengmeng-avatar.svg——银花冠+黑高髻+红粉妆+粉金汉服+团扇+夜景，真人照片到位后可直接替换img src） */
 .hero{display:flex;align-items:center;gap:14px}
 .ava{position:relative;width:54px;height:54px;flex:0 0 auto}
 .ava-ring{position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(#7C3AED,#EC4899,#F59E0B,#7C3AED);animation:mm-spin 6s linear infinite}
@@ -39,7 +39,7 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 <body>
 <div class="wrap">
   <div class="hero">
-    <div class="ava"><span class="ava-ring"></span><span class="ava-img">萌</span></div>
+    <div class="ava"><span class="ava-ring"></span><span class="ava-img"><img src="./assets/mengmeng-avatar.svg" alt="萌萌"></span></div>
     <div>
       <h1>萌萌 · AI答疑</h1>
       <div class="sub">亿成 AI 助教「萌萌」· 刷题答疑、考点追问、功能指引 · 回答仅供参考</div>
