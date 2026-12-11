@@ -98,46 +98,90 @@ function send(){
   hist.push({ role: 'user', content: q });
   var pend = bubble('think', '萌萌在想');
   var msgs = [{ role: 'system', content: SYS }].concat(hist.slice(-12));
-  /* 双通道：Pollinations 优先（2026-12-11晚 agnes 持续挂起，站长令「只要稳定」临时提主），agnes 恢复后换回 */
+  /* 三通道：DeepSeek 流式优先（2026-12-12站长令接通，国内直连快且稳）→ Pollinations 免费兜底 → agnes 恢复后末位 */
+  var DS_EP = { url: 'https://api.deepseek.com/chat/completions', key: 'sk-d2fafd70e9704cd3833113d70dc2690b', model: 'deepseek-chat' };
   var FB_EP = { url: 'https://text.pollinations.ai/openai', key: '', model: 'openai' };
-  function ask(useFb){
-    var ch = useFb ? FB_EP : ep;
+  function ask(idx){
+    var ch, useStream = false;
+    if (idx === 0) { ch = DS_EP; useStream = true; }
+    else if (idx === 1) { ch = FB_EP; }
+    else { ch = ep; }
     if (!ch) {
       initEp().then(function(got){
-        if (got) ask(useFb);
+        if (got) ask(idx);
         else { pend.className = 'msg err'; pend.textContent = '讲解服务连接不上，请稍后再试一次'; hist.pop(); done(); }
       });
       return;
     }
     btn.disabled = true; btn.textContent = '发送中…';
     var fin = false;
-    var timer = setTimeout(function(){ fail(new Error('fetch timeout')); }, useFb ? 45000 : 25000);
+    var timer = setTimeout(function(){ fail(new Error('fetch timeout')); }, useStream ? 30000 : (idx === 1 ? 45000 : 25000));
+    function finish(t){
+      fin = true; clearTimeout(timer); done();
+      t = t.trim();
+      pend.className = 'msg'; pend.textContent = t; log.scrollTop = log.scrollHeight;
+      hist.push({ role: 'assistant', content: t });
+    }
     function fail(e){
       if (fin) return;
-      if (useFb) { pend.textContent = '这条通道没响应，换一条再试…'; ask(false); }
-      else { fin = true; clearTimeout(timer); pend.className = 'msg err'; pend.textContent = netErrMsg(e) + '，再发一次就行'; hist.pop(); done(); }
+      clearTimeout(timer);
+      if (idx < 2) { pend.textContent = '这条通道没响应，换一条再试…'; ask(idx + 1); }
+      else { fin = true; pend.className = 'msg err'; pend.textContent = netErrMsg(e) + '，再发一次就行'; hist.pop(); done(); }
     }
     var headers = { 'Content-Type': 'application/json' };
     if (ch.key) headers['Authorization'] = 'Bearer ' + ch.key;
+    if (useStream) {
+      /* DeepSeek 流式：首字快，边出边显 */
+      fetch(ch.url, { method: 'POST',
+          headers: headers,
+          body: JSON.stringify({ model: ch.model, temperature: 0.3, stream: true, messages: msgs }) })
+        .then(function(r){
+          if (!r.ok || !r.body) throw new Error('HTTP ' + r.status);
+          var reader = r.body.getReader(), dec = new TextDecoder(), buf = '', full = '';
+          pend.className = 'msg'; pend.textContent = '';
+          function pump(){
+            return reader.read().then(function(seg){
+              if (fin) return;
+              if (seg.done) {
+                if (full.trim()) finish(full);
+                else fail(new Error('empty'));
+                return;
+              }
+              buf += dec.decode(seg.value, { stream: true });
+              var lines = buf.split('\n'); buf = lines.pop();
+              lines.forEach(function(ln){
+                ln = ln.trim();
+                if (ln.indexOf('data:') !== 0) return;
+                var payload = ln.slice(5).trim();
+                if (payload === '[DONE]') return;
+                try {
+                  var j = JSON.parse(payload);
+                  var t = j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content;
+                  if (t) { full += t; pend.textContent = full; log.scrollTop = log.scrollHeight; }
+                } catch (e) {}
+              });
+              return pump();
+            });
+          }
+          pump().catch(function(e){ fail(e); });
+        })
+        .catch(function(e){ if (!fin) fail(e); });
+      return;
+    }
     fetch(ch.url, { method: 'POST',
         headers: headers,
         body: JSON.stringify({ model: ch.model, temperature: 0.3, stream: false, messages: msgs }) })
       .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error((d && d.error && d.error.message) || ('HTTP ' + r.status)); return d; }); })
       .then(function(d){
-        if (fin) return; fin = true; clearTimeout(timer); done();
+        if (fin) return;
         var t = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
-        if (t) {
-          t = t.trim();
-          pend.className = 'msg'; pend.textContent = t; log.scrollTop = log.scrollHeight;
-          hist.push({ role: 'assistant', content: t });
-        } else { fail(new Error('接口未返回内容')); }
+        if (t) { finish(t); } else { fail(new Error('接口未返回内容')); }
       })
       .catch(function(e){
-        clearTimeout(timer);
         fail(e);
       });
   }
-  ask(true);
+  ask(0);
 }
 btn.addEventListener('click', send);
 inp.addEventListener('keydown', function(ev){ if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); send(); } });
