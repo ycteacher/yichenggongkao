@@ -350,6 +350,47 @@ if (window.speechSynthesis) {
   speechSynthesis.addEventListener('voiceschanged', pickVoice);
 }
 var speakSeq = 0, activeSpeakDone = null, speakGuard = null, audioCtx = null;
+/* ===== 腾讯云语音代理（服务端签名，声音自然不机械） ===== */
+var VOICE_API = 'https://1538963435-5yez13g7g0.ap-shanghai.tencentscf.com';
+var cloudAudio = null;
+function stopCloudAudio(){
+  if (cloudAudio) { try { cloudAudio.pause(); } catch(e){} cloudAudio.onended=null; cloudAudio.onerror=null; cloudAudio=null; }
+}
+/* 腾讯云 TTS 优先；失败自动回退浏览器原生，保证一定能播报 */
+function speakCloud(text, fin, seq){
+  var guard = setTimeout(fin, Math.max(8000, text.length * 600));
+  function nativeFallback(){
+    clearTimeout(guard);
+    if (!window.speechSynthesis) { fin(); return; }
+    try { speechSynthesis.cancel(); } catch(e){}
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang='zh-CN'; if(zhVoice) u.voice=zhVoice;
+    u.rate=0.96; u.pitch=voicePitch();
+    var once=false;
+    function f2(){ if(once) return; once=true; clearTimeout(speakGuard); fin(); }
+    speakGuard=setTimeout(f2, Math.max(3500, text.length*380));
+    u.onend=f2; u.onerror=f2;
+    try{ speechSynthesis.speak(u); }catch(e){ f2(); }
+  }
+  if (!window.fetch) { nativeFallback(); return; }
+  fetch(VOICE_API, {method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({op:'tts',text:text})})
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    if(seq!==speakSeq){ clearTimeout(guard); return; }
+    if(!d || !d.audio){ clearTimeout(guard); nativeFallback(); return; }
+    try{
+      stopCloudAudio();
+      cloudAudio=new Audio('data:audio/mp3;base64,'+d.audio);
+      var once=false;
+      function f3(){ if(once) return; once=true; clearTimeout(guard); fin(); }
+      cloudAudio.onended=f3; cloudAudio.onerror=function(){ clearTimeout(guard); nativeFallback(); };
+      var p=cloudAudio.play();
+      if(p && p.catch) p.catch(function(){ clearTimeout(guard); nativeFallback(); });
+    }catch(e){ clearTimeout(guard); nativeFallback(); }
+  })
+  .catch(function(){ clearTimeout(guard); if(seq===speakSeq) nativeFallback(); });
+}
 /* 12-11 真机调优：TTS 结束后播放一段无声音频解锁 WebKit 音频会话，再开麦 */
 function unlockAudio(){
   return new Promise(function(resolve){
@@ -368,12 +409,6 @@ function unlockAudio(){
 function speak(text, onDone){
   var seq = ++speakSeq;
   activeSpeakDone = onDone || null;
-  if (!window.speechSynthesis) { setTimeout(function(){ if (seq === speakSeq) { activeSpeakDone = null; if (onDone) onDone(); } }, 300); return; }
-  try { speechSynthesis.cancel(); } catch(e){}
-  var u = new SpeechSynthesisUtterance(text);
-  u.lang = 'zh-CN';
-  if (zhVoice) u.voice = zhVoice;
-  u.rate = 0.96; u.pitch = voicePitch();
   function fin(){
     if (seq !== speakSeq) return;
     speakSeq++;
@@ -381,11 +416,8 @@ function speak(text, onDone){
     var cb = activeSpeakDone; activeSpeakDone = null;
     if (cb) cb();
   }
-  /* 兜底：部分安卓 onend 不触发，按字数估算最长等待 */
-  speakGuard = setTimeout(fin, Math.max(3500, text.length * 380));
-  u.onend = fin;
-  u.onerror = fin;
-  try { speechSynthesis.speak(u); } catch(e) { fin(); }
+  /* 12-11 站长令：优先腾讯云自然语音，失败回退原生，学生一定能听到 */
+  speakCloud(text, fin, seq);
 }
 function skipSpeak(){
   var cb = activeSpeakDone;
@@ -393,6 +425,7 @@ function skipSpeak(){
   speakSeq++;
   clearTimeout(speakGuard);
   activeSpeakDone = null;
+  stopCloudAudio();
   try { speechSynthesis.cancel(); } catch(e){}
   cb();
 }
@@ -789,13 +822,13 @@ function submitAnswer(){
 }
 function nextQuestion(){
   if (busy) return;
-  if (window.speechSynthesis) speechSynthesis.cancel();
+  stopCloudAudio(); if (window.speechSynthesis) speechSynthesis.cancel();
   qIndex++;
   if (qIndex >= order.length) extendOrder();
   askQuestion(qIndex);
 }
 function endPractice(){
-  if (window.speechSynthesis) speechSynthesis.cancel();
+  stopCloudAudio(); if (window.speechSynthesis) speechSynthesis.cancel();
   stopListening();
   liveHide();
   phase = 'done';
@@ -855,7 +888,7 @@ typeInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') sendTy
 cancelBtn.addEventListener('click', function(){
   if (phase !== 'thinking' || !busy) return;
   busy = false;
-  if (window.speechSynthesis) speechSynthesis.cancel();
+  stopCloudAudio(); if (window.speechSynthesis) speechSynthesis.cancel();
   history.pop();
   phase = 'failed';
   setMic('idle');
@@ -865,7 +898,7 @@ cancelBtn.addEventListener('click', function(){
 });
 skipBtn.addEventListener('click', function(){
   if (phase !== 'speaking') return;
-  if (window.speechSynthesis) speechSynthesis.cancel();
+  stopCloudAudio(); if (window.speechSynthesis) speechSynthesis.cancel();
   phase = phase === 'scored' ? 'scored' : (phase === 'reading' ? 'reading' : 'scored');
   micBtn.textContent = '🎤 下一题';
   setState('播报已跳过，点「下一题」继续练');
@@ -918,7 +951,7 @@ endBtn.addEventListener('click', function(){
   try {
     stopListening();
     liveHide();
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    stopCloudAudio(); if (window.speechSynthesis) speechSynthesis.cancel();
   } catch(e) {}
   addSysTip('本次练习已结束。坚持每天开口练，考场就不慌。');
   endBtn.hidden = true;
@@ -935,7 +968,7 @@ endBtn.addEventListener('click', function(){
 
 /* 页面隐藏时收摊 */
 document.addEventListener('visibilitychange', function(){
-  if (document.hidden) { stopListening(); liveHide(); if (window.speechSynthesis) speechSynthesis.cancel(); }
+  if (document.hidden) { stopListening(); liveHide(); stopCloudAudio(); if (window.speechSynthesis) speechSynthesis.cancel(); }
 });
 })();
 </script>
