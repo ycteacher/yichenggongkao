@@ -22,6 +22,11 @@ body {
 .iv-hd .tt { flex:1; }
 .iv-hd .tt b { display:block; font-size:17px; }
 .iv-hd .tt span { font-size:12px; opacity:.72; }
+.q-timer {
+  background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); border-radius:18px;
+  padding:6px 12px; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.q-timer.urgent { color:#FCA5A5; border-color:#FCA5A5; }
 .iv-hd .end { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); color:#fff; border-radius:18px; padding:6px 14px; font-size:13px; cursor:pointer; }
 /* 对话区 */
 .iv-chat { flex:1; overflow-y:auto; padding:14px 14px 8px; -webkit-overflow-scrolling:touch; }
@@ -121,7 +126,8 @@ body {
 
 <header class="iv-hd">
   <button class="back" type="button" onclick="location.href='./index.html'" aria-label="返回">‹</button>
-  <div class="tt"><b>AI公考面试官</b><span>结构化面试 · 实时语音陪练</span></div>
+  <div class="tt"><b>AI公考面试官</b><span>结构化面试 · 真实模拟 · 共3题</span></div>
+  <div class="q-timer" id="qTimer" hidden>05:00</div>
   <button class="end" type="button" id="endBtn" hidden>结束面试</button>
 </header>
 
@@ -172,23 +178,59 @@ function initEp(){
     .catch(function(){ return false; });
 }
 
-/* 站长定稿 System Prompt：面试官人设 + 一句话追问/点评（50字内）+ 流程衔接 */
-var SYS_PROMPT = '你是一名公考面试官，正在对考生进行结构化面试考察。请根据考生的回答进行一句话追问或点评，字数50字以内。点评要具体指出亮点或不足；追问请围绕综合分析、计划组织、应急应变、人际关系等结构化面试维度自然过渡。不要输出任何格式符号，只说考官会说的话。';
+/* 站长定稿（12-11 令）：按国家公务员结构化面试评分要点真实模拟——点评按采分点，先总评再点命中与缺失 */
+var SYS_PROMPT = '你是一名公务员结构化面试考官，正在按国家公务员面试评分要点对考生进行真实模拟评分。考生答完一题后，请给出简短点评：先用一句话总评，再指出采分点命中了什么、漏了什么（围绕综合分析、计划组织协调、应急应变、人际沟通、求职动机与岗位匹配等维度），最后给一句改进建议。总长100字以内，口语化，像考官现场点评，不要任何格式符号和序号。';
 
-/* 内置首题池：开场不依赖网络，先稳住体验 */
-var OPENING = '考生你好，欢迎参加本次面试。下面开始第一题：请结合报考岗位，谈一谈你为什么选择公务员这个职业。';
+/* ================= 题目逻辑（12-11 站长令：真实模拟，共3题，第一题固定，后面每场随机不同） ================= */
+var Q1 = '请结合报考岗位，谈一谈你为什么选择公务员这个职业。';
+var QPOOL = [
+  '有的年轻人说「躺平」是一种生活态度，也有人说这是逃避竞争。对此你怎么看？',
+  '现在不少景区推出「剧本杀+旅游」的新模式，有人叫好，也有人担忧同质化。你怎么看？',
+  '基层干部用短视频帮农民卖农产品，有人点赞，也有人质疑是「不务正业」。你怎么看？',
+  '单位要组织一次面向社区老年人的防电信诈骗宣传活动，由你负责，你怎么组织？',
+  '领导让你牵头整理近三年的业务档案，并形成数字化台账，你打算怎么做？',
+  '社区要建一个「共享工具屋」，居民有需求也有顾虑，你怎么推进？',
+  '你正在值班，群众打来电话情绪激动地反映办事大厅系统瘫痪办不了事，现场还有人拍照发到网上，你怎么处理？',
+  '单位组织户外活动时突然下起暴雨，有同事走散联系不上，你怎么应对？',
+  '你在窗口办事，一位老人不会用智能手机扫码，后面排队的人开始抱怨，你怎么处理？',
+  '办事群众投诉你态度不好，但其实是系统问题导致排队太久，你怎么解释和处理？',
+  '你和同事共同负责的项目出了差错，同事认为是你的问题，还在会上点了你，你怎么办？',
+  '新领导调整了你的工作内容，你觉得不太合适，你会怎么沟通？'
+];
+var QTIME = 300;   /* 每题作答时间：5分钟（按正常结构化面试节奏，可提前交卷） */
+var questions = [Q1];
+(function(){
+  var pool = QPOOL.slice();
+  for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+  questions = [Q1, pool[0], pool[1]];
+})();
 
 /* ================= DOM ================= */
 function $(id){ return document.getElementById(id); }
 var chat = $('chat'), stateBar = $('stateBar'), micBtn = $('micBtn'),
     typeRow = $('typeRow'), typeInput = $('typeInput'), typeSend = $('typeSend'),
     endBtn = $('endBtn'), mask = $('mask'), dlgTitle = $('dlgTitle'), dlgBody = $('dlgBody'), dlgOk = $('dlgOk'),
-    liveBox = $('liveBox'), liveTxt = $('liveTxt'), liveHint = $('liveHint');
+    liveBox = $('liveBox'), liveTxt = $('liveTxt'), liveHint = $('liveHint'), qTimer = $('qTimer');
 
 /* 实时转写框 */
-function liveShow(){ liveBox.hidden = false; liveBox.classList.add('hot'); liveHint.textContent = '正在听你说…'; }
+function liveShow(){ liveBox.hidden = false; liveBox.classList.add('hot'); liveHint.textContent = '正在听你说…（不会自动断，点「完成作答」提交）'; }
 function liveSet(t){ liveTxt.textContent = t || ''; }
 function liveHide(){ liveBox.hidden = true; liveBox.classList.remove('hot'); liveTxt.textContent = ''; }
+
+/* 倒计时（12-11 站长令：按正常考试时间倒计时，可随时确定交卷） */
+var qTimerInt = null, remain = QTIME;
+function fmtT(s){ var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? '0' + m : m) + ':' + (r < 10 ? '0' + r : r); }
+function startTimer(){
+  stopTimer(); remain = QTIME;
+  qTimer.hidden = false; qTimer.textContent = fmtT(remain); qTimer.classList.remove('urgent');
+  qTimerInt = setInterval(function(){
+    remain--;
+    if (remain <= 60) qTimer.classList.add('urgent');
+    qTimer.textContent = fmtT(Math.max(0, remain));
+    if (remain <= 0) { stopTimer(); submitAnswer(true); }
+  }, 1000);
+}
+function stopTimer(){ if (qTimerInt) { clearInterval(qTimerInt); qTimerInt = null; } qTimer.hidden = true; }
 
 function setState(txt, cls){
   stateBar.textContent = txt || '';
@@ -218,20 +260,26 @@ function showDialog(title, body){
 dlgOk.addEventListener('click', function(){ mask.classList.remove('on'); });
 
 /* ================= 语音合成（嘴） ================= */
-/* 12-11 站长令：声音要好听——优先挑各平台音质最好的中文音色，语速略放缓更自然 */
+/* 12-11 站长令：换稳重男声——优先挑中文男声，语速略放缓；手机设置里下载过的男声会被自动选中 */
 var zhVoice = null;
+var MALE_PREF = ['Kangkang','Kang-Kang','Yunyang','Yun-Yang','Yunxi','Yun-Xi','Yunfeng','Yunhao','Yun-Jian','Yun-He','Yun-Zhe','Liang','Longsheng','Haolin','Zhiwei','Yu-Cheng','Chengfeng','male','Male'];
+var FEMALE_PREF = ['Xiaoxiao','Xiao-Xiao','XiaoXiao','Yu-Shu','Yushu','Ting-Ting','Tingting','Google 普通话','Google Mandarin','Huihui','Yaoyao','Li-mu','Limu','Meijia','Sinji'];
+function findVoice(vs, list){
+  for (var i = 0; i < list.length; i++) {
+    for (var j = 0; j < vs.length; j++) {
+      if (vs[j].name.indexOf(list[i]) > -1 && /^zh/i.test(vs[j].lang)) return vs[j];
+    }
+  }
+  return null;
+}
 function pickVoice(){
   var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
   if (!vs.length) return;
-  var pref = ['Xiaoxiao','Xiao-Xiao','XiaoXiao','Yu-Shu','Yushu','Ting-Ting','Tingting','Google 普通话','Google Mandarin','Huihui','Yaoyao','Kangkang','Li-mu','Limu','Meijia','Sinji'];
-  for (var i = 0; i < pref.length; i++) {
-    for (var j = 0; j < vs.length; j++) {
-      if (vs[j].name.indexOf(pref[i]) > -1 && /^zh/i.test(vs[j].lang)) { zhVoice = vs[j]; return; }
-    }
+  zhVoice = findVoice(vs, MALE_PREF);                       /* 稳重男声优先 */
+  if (!zhVoice) {
+    for (var k = 0; k < vs.length; k++) { if (/^zh(-|_)CN/i.test(vs[k].lang)) { zhVoice = vs[k]; break; } }
   }
-  for (var k = 0; k < vs.length; k++) {
-    if (/^zh(-|_)CN/i.test(vs[k].lang)) { zhVoice = vs[k]; return; }
-  }
+  if (!zhVoice) zhVoice = findVoice(vs, FEMALE_PREF);
 }
 if (window.speechSynthesis) {
   pickVoice();
@@ -243,11 +291,9 @@ function speak(text, onDone){
   var u = new SpeechSynthesisUtterance(text);
   u.lang = 'zh-CN';
   if (zhVoice) u.voice = zhVoice;
-  u.rate = 0.95; u.pitch = 1;
+  u.rate = 0.95; u.pitch = zhVoice && findVoice([zhVoice], MALE_PREF) ? 0.9 : 1;   /* 男声更低沉稳重 */
   var done = false;
   function fin(){ if (!done) { done = true; if (onDone) onDone(); } }
-  u.onend = fin;
-  u.onerror = fin;
   /* 兜底：部分安卓 onend 不触发，按字数估算最长等待 */
   var guard = setTimeout(fin, Math.max(4000, text.length * 460));
   u.onend = function(){ clearTimeout(guard); fin(); };
@@ -262,7 +308,7 @@ var inited = false;
 /* iOS 兼容（12-11 站长令）：苹果手机 SpeechRecognition 可能开麦后永远不返回结果也不触发 onend，
    页面卡在「正在听」。加看门狗：开麦后一段时间无任何识别事件 → 判定通道不可用，自动切打字。 */
 var IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-var wdTimer = null, gotResultEver = false, voiceBroken = false;
+var wdTimer = null, voiceBroken = false;
 function clearWatchdog(){ if (wdTimer) { clearTimeout(wdTimer); wdTimer = null; } }
 function armWatchdog(ms){
   clearWatchdog();
@@ -293,28 +339,22 @@ function initRec(){
     return true;
   } catch(e) { rec = null; return false; }
 }
-var interimBubble = null;
+/* 12-11 站长令：说话不能突然断——识别结果只累积，绝不自动提交；
+   只有考生点「完成作答」或倒计时结束才交卷。 */
+var answerBuf = '';
 function onRecResult(e){
-  gotResultEver = true;
   clearWatchdog();
   var fin = '', interim = '';
   for (var i = e.resultIndex; i < e.results.length; i++) {
     if (e.results[i].isFinal) fin += e.results[i][0].transcript;
     else interim += e.results[i][0].transcript;
   }
-  if (interim) {
-    /* 12-11 站长令：说话内容实时进中间转写框 */
+  if (fin) answerBuf += fin;
+  if (fin || interim) {
     liveShow();
-    liveSet(interim);
+    liveSet(answerBuf + interim);
     scrollBottom();
-    armWatchdog(12000);   /* 有中间结果但迟迟不出最终结果：再等 12 秒 */
-  }
-  if (fin) {
-    liveHide();
-    addBubble('me', fin);
-    listening = false; wantListen = false;
-    clearWatchdog();
-    sendToAI(fin.trim());
+    armWatchdog(15000);   /* 有识别事件说明通道正常：15 秒无新事件才判卡死 */
   }
 }
 function onRecError(e){
@@ -331,23 +371,22 @@ function onRecError(e){
     enableTyping('当前浏览器的语音识别服务不可用，已切换为打字作答，点评仍会语音播报。');
     setMic('idle');
   } else if (e.error === 'no-speech') {
-    setState('没听到声音，再说一次～');
+    setState('没听到声音，继续说～');
   } else if (e.error === 'aborted') {
     /* 主动打断，静默 */
   }
 }
 function onRecEnd(){
   listening = false;
-  interimBubble = null;
-  if (wantListen) {
-    /* AI 播报结束后的自动续听；连续空结果防死循环 */
-    if (emptyRestarts < 6) {
+  if (wantListen && phase === 'answering') {
+    /* 作答中识别被系统打断：立刻静默续听，答案已累积不丢 */
+    if (emptyRestarts < 40) {
       emptyRestarts++;
-      setTimeout(function(){ if (wantListen) startListening(true); }, 350);
+      setTimeout(function(){ if (wantListen && phase === 'answering') startListening(true); }, 300);
     } else {
       wantListen = false;
       liveHide();
-      setState('等待你点击麦克风继续作答');
+      setState('语音通道不稳定，点「完成作答」提交，或用打字补充');
       setMic('idle');
     }
   } else {
@@ -364,7 +403,7 @@ function startListening(auto){
     rec.start();
     listening = true;
     liveShow();
-    setState(auto ? '面试官说完了，请作答（说完停顿即自动提交）' : '正在听你说话…（说完停顿即自动提交）', 'listening');
+    setState('正在听你说话…（点「完成作答」提交，说多久都行）', 'listening');
     setMic('listening');
     armWatchdog(7000);   /* iOS 兜底：7 秒无任何识别事件 → 自动切打字，绝不卡死 */
   } catch(e) { /* start 异常（已在运行等）静默 */ }
@@ -379,45 +418,48 @@ function stopListening(){
 /* ================= AI 对话（大脑） ================= */
 var history = [];   /* {role:'user'|'assistant', content} */
 var busy = false;
+var lastSent = null;
 function sendToAI(text){
   if (busy) return;
   busy = true;
+  phase = 'thinking';
+  lastSent = text;
   setMic('thinking');
-  setState('面试官思考中…');
+  setState('面试官批改中…');
   history.push({ role:'user', content:text });
   if (history.length > 12) history = history.slice(-12);
-  function go(){
-    if (!ep) {
-      initEp().then(function(got){ if (got) go(); else aiFail('面试服务连接不上，请稍后再试'); });
-      return;
-    }
-    var fin = false, timer = setTimeout(function(){
-      if (!fin) { fin = true; aiFail('网络不通畅（等太久没回应）'); }
-    }, 45000);
-    var msgs = [{ role:'system', content:SYS_PROMPT }].concat(history);
-    fetch(ep.url, { method:'POST',
-        headers: { 'Content-Type':'application/json', 'Authorization':'Bearer ' + ep.key },
-        body: JSON.stringify({ model:ep.model, temperature:0.6, stream:false, messages:msgs }) })
-      .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error((d && d.error && d.error.message) || ('HTTP ' + r.status)); return d; }); })
-      .then(function(d){
-        if (fin) return; fin = true; clearTimeout(timer);
-        var t = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
-        if (t) aiReply(String(t).trim());
-        else aiFail('面试官这会儿没回应，点麦克风再说一次');
-      })
-      .catch(function(e){
-        if (fin) return; fin = true; clearTimeout(timer);
-        aiFail('面试官这会儿没回应，点麦克风再说一次');
-      });
-  }
-  go();
+  attempt(1);
+}
+/* 12-11 站长令：批改要快、网络要稳——30 秒超时自动重试一次，仍失败给一键重交 */
+function attempt(n){
+  var fin = false, timer = setTimeout(function(){
+    if (!fin) { fin = true; if (n < 2) attempt(n + 1); else aiFail('网络不通畅（等太久没回应）'); }
+  }, 30000);
+  var msgs = [{ role:'system', content:SYS_PROMPT }].concat(history);
+  fetch(ep.url, { method:'POST',
+      headers: { 'Content-Type':'application/json', 'Authorization':'Bearer ' + ep.key },
+      body: JSON.stringify({ model:ep.model, temperature:0.6, stream:false, messages:msgs }) })
+    .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error((d && d.error && d.error.message) || ('HTTP ' + r.status)); return d; }); })
+    .then(function(d){
+      if (fin) return; fin = true; clearTimeout(timer);
+      var t = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+      if (t) aiReply(String(t).trim());
+      else if (n < 2) attempt(n + 1);
+      else aiFail('面试官这会儿没回应');
+    })
+    .catch(function(e){
+      if (fin) return; fin = true; clearTimeout(timer);
+      if (n < 2) attempt(n + 1);
+      else aiFail('面试官这会儿没回应');
+    });
 }
 function aiFail(msg){
   busy = false;
   history.pop();   /* 失败的回答不占上下文 */
-  setState('');
+  phase = 'failed';
+  setState('点麦克风重新交卷');
   setMic('idle');
-  addBubble('ai', msg);
+  addBubble('ai', msg + '。点麦克风可重新提交刚才的作答。');
 }
 function aiReply(text){
   busy = false;
@@ -429,8 +471,46 @@ function aiReply(text){
   /* 半双工：播报前确保麦克风关着 */
   stopListening();
   speak(text, function(){
-    setState('');
-    startListening(true);   /* 播报结束自动开麦，无缝续听 */
+    qIndex++;
+    if (qIndex < questions.length) askQuestion(qIndex);
+    else finishInterview();
+  });
+}
+
+/* ================= 考试流程 ================= */
+var qIndex = 0;
+function askQuestion(i){
+  qIndex = i;
+  var q = questions[i];
+  addBubble('ai', '第' + (i + 1) + '题：' + q + '\n（本题作答时间 5 分钟，点「完成作答」可提前交卷）');
+  setState('面试官正在读题…');
+  setMic('speaking');
+  speak('第' + (i + 1) + '题。' + q + '本题的作答时间是5分钟。请考生开始作答。', function(){
+    answerBuf = '';
+    phase = 'answering';
+    emptyRestarts = 0;
+    startListening(true);   /* 读题完毕才开麦：首次会在这里弹出麦克风授权 */
+    startTimer();
+  });
+}
+function submitAnswer(auto){
+  if (phase !== 'answering') return;
+  stopTimer();
+  stopListening();
+  liveHide();
+  var said = (answerBuf || '').trim();
+  if (!said && !auto) { setState('还没说话呢，点麦克风继续作答'); setMic('idle'); phase = 'answering-paused'; return; }
+  if (!said) said = '（时间到，考生未作答）';
+  addBubble('me', said);
+  sendToAI(said);
+}
+function finishInterview(){
+  phase = 'done';
+  setMic('idle');
+  setState('');
+  speak('本次面试到此结束。坚持每天开口练，考场就不慌。', function(){
+    addSysTip('本次面试已完成 3 题。点麦克风可再来一场（题目会换新）。');
+    micBtn.textContent = '🎤 再来一场';
   });
 }
 
@@ -444,9 +524,9 @@ function setWave(mode){
 function setMic(mode){
   micBtn.classList.remove('listening','speaking','thinking');
   setWave(mode);
-  if (mode === 'listening') { micBtn.classList.add('listening'); micBtn.textContent = '🎤 正在听你说…点按停止'; }
+  if (mode === 'listening') { micBtn.classList.add('listening'); micBtn.textContent = '🎤 完成作答（点按提交）'; }
   else if (mode === 'speaking') { micBtn.classList.add('speaking'); micBtn.textContent = '🔊 面试官正在说…'; }
-  else if (mode === 'thinking') { micBtn.classList.add('thinking'); micBtn.textContent = '⏳ 面试官思考中…'; }
+  else if (mode === 'thinking') { micBtn.classList.add('thinking'); micBtn.textContent = '⏳ 面试官批改中…'; }
   else micBtn.textContent = '🎤 按下说话';
 }
 
@@ -472,6 +552,7 @@ function sendTyped(){
   if (!v || busy) return;
   typeInput.value = '';
   addBubble('me', v);
+  if (phase === 'answering' || phase === 'answering-paused') { stopTimer(); stopListening(); liveHide(); }
   sendToAI(v);
 }
 typeSend.addEventListener('click', sendTyped);
@@ -479,6 +560,7 @@ typeInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') sendTy
 
 /* ================= 主流程 ================= */
 var started = false;
+var phase = 'idle';   /* idle|reading|answering|answering-paused|thinking|failed|done */
 function startInterview(){
   if (started) return;
   started = true;
@@ -491,39 +573,41 @@ function startInterview(){
   }
   if (!window.speechSynthesis) enableTyping('当前浏览器不支持语音播报，面试官的话会以文字显示。');
   if (!SR && !initRec()) enableTyping('当前浏览器不支持语音识别，已切换为打字作答。');
-  if (IS_IOS && SR) addSysTip('苹果手机提示：iOS 对网页语音识别支持不稳定，如果说了话没反应，稍等几秒会自动切换打字作答，面试官点评不受影响。');
-
-  /* 开场：内置首题，播报完自动开麦 */
-  addBubble('ai', OPENING);
-  history.push({ role:'assistant', content:OPENING });
-  setState('面试官正在说…');
-  setMic('speaking');
-  speak(OPENING, function(){
-    setState('');
-    startListening(true);
-  });
+  if (IS_IOS && SR) addSysTip('苹果手机提示：第一次作答时会弹出麦克风授权，点「允许」即可。说话不会自动断，说完点「完成作答」提交。');
+  qIndex = 0;
+  addBubble('ai', '本次面试共 3 道题，每题作答时间 5 分钟，可以提前交卷。');
+  askQuestion(0);
 }
 micBtn.addEventListener('click', function(){
   if (!started) { startInterview(); return; }
   if (busy) return;
-  if (listening) {
-    /* 手动停止：转写框里已有话就当作答案提交，不丢你说的话 */
-    var said = (liveTxt.textContent || '').trim();
-    stopListening();
-    liveHide();
-    if (said) { addBubble('me', said); sendToAI(said); }
-    else { setState('已暂停，点麦克风继续'); setMic('idle'); }
-  } else startListening(false);
+  if (phase === 'answering') {
+    /* 站长令：只有考生自己确定才提交 */
+    submitAnswer(false);
+  } else if (phase === 'answering-paused') {
+    phase = 'answering';
+    startListening(false);
+  } else if (phase === 'failed') {
+    /* 一键重交：不丢你刚才说的内容 */
+    if (lastSent) sendToAI(lastSent);
+    else startListening(false);
+  } else if (phase === 'done') {
+    location.reload();
+  } else if (phase === 'idle' || phase === 'reading') {
+    startListening(false);
+  }
 });
 endBtn.addEventListener('click', function(){
   try {
     stopListening();
+    stopTimer();
     liveHide();
     if (window.speechSynthesis) speechSynthesis.cancel();
   } catch(e) {}
   addSysTip('本次面试已结束。坚持每天开口练，考场就不慌。');
   endBtn.hidden = true;
   started = false;
+  phase = 'idle';
   history = [];
   micBtn.textContent = '🎤 再来一次';
   micBtn.addEventListener('click', function(){
