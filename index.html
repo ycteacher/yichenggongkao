@@ -7057,6 +7057,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     mnIn.classList.remove('has-side');
     colSide.style.display = 'none';
     try { window.scrollTo(0, 0); } catch (e) {}
+    /* 12-12质检根治v3：quiz 激活时直接渲染答题视图（此前分支缺失——beginQuiz 后渲染的是题库模块列表而非答题页，站长实测「进不去/跳到题库刷题」真因） */
+    if (quiz && p.r !== 'mokao') { renderQuiz(); refreshHeader(); return; }
     if (p.r === 'home') viewHome();
     else if (p.r === 'qbank') viewQbank(p.q);
     else if (p.r === 'special') viewSpecial();
