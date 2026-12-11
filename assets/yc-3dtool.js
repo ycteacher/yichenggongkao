@@ -1,4 +1,6 @@
-/* yc-3dtool.js v1（2026-12-11 站长令：图形3D强化练习每题配3D旋转工具）
+/* yc-3dtool.js v2（2026-12-11 站长令：3D工具逐题化——每道题按题干信息渲染专属展开图）
+   v1：通用1-4-1演示。v2：启动时加载 yc-3dmap.js（键=题图UUID），命中题的展开图形状、
+   面图案（SVG原语+角标）、相对面关系全部按该题还原；未命中题回退通用演示并明确标注。
    独立注入层：不改刷题引擎任何代码，MutationObserver 监听题卡，
    题目标题含「3D」时在题图旁注入可拖拽旋转立方体（展开/折叠动画复用 kongjian.html 同套铰链约定）。
    折叠数学与 kongjian.html 一致：外表面朝观察者，CSS 坐标 Y 向下，立方体折向屏幕内。 */
@@ -6,11 +8,56 @@
   'use strict';
   var FS = 92; /* 面边长 */
   var injected = new WeakSet();
+  var PALETTE = ['#FDF2E3', '#E8F4EA', '#E3EEF9', '#F9E8E8', '#F3EBF7', '#EFF7EF'];
 
-  /* 1-4-1 十字展开图：底面(0,0)，左(-1,0)、右(1,0)、右二(2,0)、上(0,-1)、下(0,1) */
+  /* 通用演示：1-4-1 十字展开图：底面(0,0)，左(-1,0)、右(1,0)、右二(2,0)、上(0,-1)、下(0,1) */
   var NET = [[0, 0], [-1, 0], [1, 0], [2, 0], [0, -1], [0, 1]];
   var SYM = { '0,0': '1', '-1,0': '2', '1,0': '3', '2,0': '4', '0,-1': '5', '0,1': '6' };
   var COL = { '0,0': '#FDF2E3', '-1,0': '#E8F4EA', '1,0': '#E3EEF9', '2,0': '#F9E8E8', '0,-1': '#F3EBF7', '0,1': '#EFF7EF' };
+
+  /* 面图案原语（viewBox 0 0 100 100，与题图同向：上=展开图上方） */
+  function artSVG(p) {
+    var S = 'stroke="#33302A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+    var M = {
+      A: '<path d="M20 82 L50 18 L80 82 M32 58 H68" ' + S + '/>',
+      diag: '<path d="M15 85 L85 15" ' + S + '/>',
+      dash: '<path d="M15 85 L85 15" stroke="#33302A" stroke-width="5" fill="none" stroke-dasharray="10 8"/>',
+      diag2: '<path d="M20 85 L60 15 M45 92 L85 22" ' + S + '/>',
+      diagSq: '<path d="M15 85 L85 15" ' + S + '/><rect x="42" y="42" width="18" height="18" ' + S + '/>',
+      bend: '<path d="M20 20 L60 60 L85 35" ' + S + '/>',
+      angle: '<path d="M30 20 L65 50 L30 80" ' + S + '/>',
+      circle: '<circle cx="50" cy="50" r="26" ' + S + '/>',
+      x: '<path d="M20 20 L80 80 M80 20 L20 80" ' + S + '/>',
+      triO: '<path d="M50 18 L85 82 H15 Z" ' + S + '/>',
+      triFL: '<path d="M15 85 L15 20 L80 85 Z" fill="#33302A"/>',
+      triFR: '<path d="M85 85 L85 20 L20 85 Z" fill="#33302A"/>',
+      vsplit: '<path d="M15 85 L15 25 L50 60 Z" fill="#33302A"/><path d="M85 85 L85 25 L50 60 Z" ' + S + '/>',
+      triL: '<path d="M80 20 L80 80 L20 50 Z" ' + S + '/>',
+      rectPair: '<rect x="30" y="40" width="20" height="22" fill="#33302A"/><rect x="50" y="40" width="20" height="22" ' + S + '/>',
+      rectB: '<rect x="15" y="68" width="70" height="20" fill="#33302A"/>',
+      curve: '<path d="M15 25 Q50 95 85 25" ' + S + '/>',
+      blank: ''
+    };
+    return '<svg viewBox="0 0 100 100" width="62%" height="62%" preserveAspectRatio="xMidYMid meet" style="pointer-events:none">' + (M[p] || '') + '</svg>';
+  }
+
+  /* 题图UUID → 逐题数据键（兼容带连字符与不带连字符两种COS文件名，统一去连字符小写） */
+  function qKey(card) {
+    var img = card.querySelector('.yc-q-fig img');
+    if (!img) return null;
+    var m = (img.getAttribute('src') || '').match(/ttimg\/([0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12})/i);
+    return m ? m[1].replace(/-/g, '').toLowerCase() : null;
+  }
+
+  function loadMap(cb) {
+    if (window.YC_3D_MAP) return cb();
+    var s = document.createElement('script');
+    /* 按小时换缓存参数：地图逐批补录后学生端最多1小时内生效，同小时内仍可命中缓存 */
+    s.src = './assets/yc-3dmap.js?t=' + Math.floor(Date.now() / 3600000);
+    s.onload = cb;
+    s.onerror = cb;
+    document.head.appendChild(s);
+  }
 
   function vAdd(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
   function vSub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
@@ -104,11 +151,11 @@
     document.head.appendChild(st);
   }
 
-  function buildTool() {
+  function buildTool(data) {
     var box = document.createElement('div');
     box.className = 'yc3d-box on';
     box.innerHTML =
-      '<div class="yc3d-head"><b>🧊 3D 旋转工具</b><span class="yc3d-tip">拖动旋转 · 点此收起</span></div>' +
+      '<div class="yc3d-head"><b>🧊 ' + (data ? '本题 3D 模型' : '3D 旋转工具') + '</b><span class="yc3d-tip">' + (data ? '展开图与本题一致 · 拖动旋转' : '通用演示 · 拖动旋转') + '</span></div>' +
       '<div class="yc3d-body">' +
       '<div class="yc3d-scene"><div class="yc3d-persp"><div class="yc3d-world"></div></div></div>' +
       '<div class="yc3d-ctl">' +
@@ -117,27 +164,41 @@
       '<button type="button" class="yc3d-btn" data-a="reset">复位</button>' +
       '</div>' +
       '<div class="yc3d-pairs"></div>' +
-      '<div class="yc3d-hint">做折纸盒题时先在脑中折，再拖动立方体对照：展开图折叠后，<b>相隔一个面的两个面是相对面</b>，「Z」两端也是相对面。点「折叠」看展开图变立体的全过程。</div>' +
+      '<div class="yc3d-hint">' + (data
+        ? '展开图形状与面图案按<b>本题</b>还原（面角标为图案名，对照题图认面）。先在脑中折，再拖动立方体对照：<b>相隔一个面的两个面是相对面</b>，「Z」两端也是相对面。点「折叠」看本题展开图变立体的全过程。'
+        : '本题暂无专属模型，以下为通用演示。做折纸盒题时先在脑中折，再拖动立方体对照：展开图折叠后，<b>相隔一个面的两个面是相对面</b>，「Z」两端也是相对面。点「折叠」看展开图变立体的全过程。') +
       '</div>';
     return box;
   }
 
-  function mount(box) {
+  function mount(box, data) {
     var world = box.querySelector('.yc3d-world');
     var scene = box.querySelector('.yc3d-scene');
     var pairsEl = box.querySelector('.yc3d-pairs');
     var btnFold = box.querySelector('[data-a="fold"]');
     var btnSpin = box.querySelector('[data-a="spin"]');
-    var info = foldInfo(NET);
+    /* 逐题数据：net=展开图格子，faces=每格图案/角标；未命中用通用1-4-1 */
+    var net = data ? data.net : NET;
+    var COL = {}, names = {};
+    if (data) {
+      net.forEach(function (c, i) {
+        var k = c[0] + ',' + c[1];
+        COL[k] = PALETTE[i % PALETTE.length];
+        names[k] = (data.faces[k] && data.faces[k].t) || '';
+      });
+    } else {
+      COL = { '0,0': '#FDF2E3', '-1,0': '#E8F4EA', '1,0': '#E3EEF9', '2,0': '#F9E8E8', '0,-1': '#F3EBF7', '0,1': '#EFF7EF' };
+      names = SYM;
+    }
+    var info = foldInfo(net);
     var pairs = oppositePairs(info);
-    var names = SYM;
 
     /* 建面：层级挂载 + 铰链（与 kongjian.html buildCube 同一套） */
     var hinges = [];
     var root = document.createElement('div');
     root.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform:translateZ(' + FS / 2 + 'px)';
     world.appendChild(root);
-    var baseKey = '0,0';
+    var baseKey = net[0][0] + ',' + net[0][1];
     var base = mkFace(baseKey);
     base.style.left = (-FS / 2) + 'px';
     base.style.top = (-FS / 2) + 'px';
@@ -168,8 +229,16 @@
       var f = document.createElement('div');
       f.className = 'yc3d-f';
       f.style.background = COL[key] || '#FDFBF6';
+      var d = data ? (data.faces[key] || {}) : null;
+      if (d && d.p && d.p !== 'blank') {
+        var w = document.createElement('div');
+        w.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none';
+        w.innerHTML = artSVG(d.p);
+        f.appendChild(w);
+      }
       var s = document.createElement('span');
       s.textContent = names[key] || '';
+      if (d) s.style.cssText = 'position:absolute;left:5px;bottom:2px;font-size:11px;font-weight:700;color:#6B655A;pointer-events:none';
       f.appendChild(s);
       return f;
     }
@@ -260,7 +329,7 @@
     });
   }
 
-  /* 注入：题卡出现且标题含 3D 时，在题图后插入工具 */
+  /* 注入：题卡出现且标题含 3D 时，在题图后插入工具（命中 yc-3dmap 的题用专属展开图） */
   function tryInject() {
     var titles = document.querySelectorAll('.yc-q-title');
     for (var i = 0; i < titles.length; i++) {
@@ -275,10 +344,12 @@
         var anchor = fig || card.querySelector('.yc-q-prompt');
         if (!anchor) continue;
         ensureCss();
-        var box = buildTool();
+        var key = qKey(card);
+        var data = (key && window.YC_3D_MAP && window.YC_3D_MAP[key]) || null;
+        var box = buildTool(data);
         if (anchor.nextSibling) anchor.parentNode.insertBefore(box, anchor.nextSibling);
         else anchor.parentNode.appendChild(box);
-        mount(box);
+        mount(box, data);
         injected.add(card);
       }
     }
@@ -293,7 +364,7 @@
 
   function boot() {
     ensureCss();
-    tryInject();
+    loadMap(function () { tryInject(); });
     new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
   }
   if (document.body) boot();
