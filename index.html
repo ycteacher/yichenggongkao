@@ -6307,6 +6307,13 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-lf-more{display:flex;flex-wrap:wrap;gap:10px}',
     '.yc-lf-chip{background:#F5F7FA;border:1px solid #E8ECF2;border-radius:10px;padding:10px 16px;font-size:13.5px;font-weight:600;color:#374151;cursor:pointer;transition:all .15s;font-family:inherit}',
     '.yc-lf-chip:hover{background:#EAF4EC;border-color:#BFE0C8;color:#15803D}',
+    /* 落地页「快捷入口」框（亿成老师16:18截图口述：chip做大+加框+打快捷入口标） */
+    '.yc-lf-quick{border:1.5px solid #E1E7EF;border-radius:20px;padding:22px 24px 24px;margin-top:30px;background:linear-gradient(180deg,#FFFFFF 0%,#FBFDFC 100%);box-shadow:0 4px 18px rgba(31,42,68,.05)}',
+    '.yc-lf-quick-h{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:900;color:#1F2A44;margin-bottom:6px}',
+    '.yc-lf-quick-h:before{content:"";width:4px;height:18px;border-radius:4px;background:#15803D}',
+    '.yc-lf-quick .yc-lf-sec{margin-top:18px}',
+    '.yc-lf-quick .yc-lf-chip{background:#F5F7FA;border:1px solid #DFE6EE;border-radius:12px;padding:13px 20px;font-size:15px;font-weight:700;color:#374151;min-width:96px;text-align:center}',
+    '@media(max-width:760px){.yc-lf-quick{padding:16px 14px 18px}.yc-lf-quick .yc-lf-chip{padding:11px 15px;font-size:14px;min-width:0}}',
     '@media(max-width:760px){.yc-lf-grid{grid-template-columns:repeat(2,1fr)}.yc-landing-features{padding:32px 16px 40px}}',
     /* 顶栏 slogan 条（BALA式：logo + slogan + 搜索 + 积分/登录） */
     '.yc-hd .yc-slogan{font-size:13px;color:#6B7280;letter-spacing:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto}',
@@ -6843,7 +6850,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       '<button type="button" class="yc-lf-chip" data-u="#/notes">题目笔记</button>' +
       '<button type="button" class="yc-lf-chip" data-u="#/plan">学习计划</button>' +
       '</div></div>';
-    feat.innerHTML = fh + '<div class="yc-landing-features-in">' + fg + sec2 + sec3 + sec4 + '</div>';
+    feat.innerHTML = fh + '<div class="yc-landing-features-in">' + fg +
+      '<div class="yc-lf-quick"><div class="yc-lf-quick-h">快捷入口</div>' + sec2 + sec3 + sec4 + '</div>' +
+      '</div>';
     feat.querySelectorAll('[data-u]').forEach(function (b) {
       b.addEventListener('click', function () {
         var u = b.dataset.u;
