@@ -657,6 +657,18 @@ body.yc-ui { padding-top: 60px !important; }
 html[data-theme="eye"] body.yc-ui{ background:#CCE8CF !important; }
 html[data-theme="eye"] .yc-topbar{ background:rgba(214,236,216,.95) !important; border-bottom-color:#b2d4b6 !important; }
 html[data-theme="eye"] .yc-dash-card, html[data-theme="eye"] .yc-checkin-card{ background:#F3FAF3 !important; }
+/* ---------- 护眼模式真·全页适配（2026-12-12站长令「真护眼」）：覆盖React壳硬编码背景，手机/平板/PC全页无白底 ---------- */
+html[data-theme="eye"]{ background:#C9E4CB !important; }
+html[data-theme="eye"] body, html[data-theme="eye"] #root, html[data-theme="eye"] #root>div, html[data-theme="eye"] .min-h-screen{ background:#C9E4CB !important; }
+html[data-theme="eye"] .bg-white{ background:#F4FAF2 !important; }
+html[data-theme="eye"] .bg-\[\#FAF8F3\]{ background:#EEF7EC !important; }
+html[data-theme="eye"] .bg-\[\#FBF9F4\]{ background:#F0F8EE !important; }
+html[data-theme="eye"] .bg-\[\#F0EDE6\]{ background:#E4F0E1 !important; }
+html[data-theme="eye"] .bg-\[\#F7F4EF\]{ background:#ECF6E9 !important; }
+html[data-theme="eye"] .bg-gray-50, html[data-theme="eye"] .bg-gray-100{ background:#E9F3E6 !important; }
+html[data-theme="eye"] #yc-skeleton{ background:#C9E4CB !important; }
+html[data-theme="eye"] .yc4-bar{ background:#DDEDD9 !important; border-top-color:#B7D4B4 !important; }
+html[data-theme="eye"] input:not([type="checkbox"]):not([type="radio"]), html[data-theme="eye"] textarea, html[data-theme="eye"] select{ background:#F4FAF2 !important; }
 html[data-theme="dark"] body.yc-ui{ background:#121417 !important; }
 html[data-theme="dark"] .yc-topbar{ background:rgba(24,26,30,.95) !important; border-bottom-color:#2a2d33 !important; }
 html[data-theme="dark"] .yc-brand-name, html[data-theme="dark"] .yc-sk-name{ color:#e5e7eb !important; }
@@ -1052,7 +1064,7 @@ document.addEventListener('click', function(e){
   document.body.appendChild(topbar);
   document.body.classList.add("yc-ui");
 
-  /* ---------- 三主题（明亮/护眼/深色）：选择记忆 ycgk.theme，默认明亮 ---------- */
+  /* ---------- 三主题（明亮/护眼/深色）：选择记忆 ycgk.theme，默认明亮；2026-12-12站长令暴露ycSetTheme+PC导航护眼开关 ---------- */
   (function(){
     var THEMES=[["","明亮"],["eye","护眼"],["dark","深色"]], ti=0;
     try{
@@ -1065,14 +1077,42 @@ document.addEventListener('click', function(e){
       else document.documentElement.removeAttribute("data-theme");
       var btn=document.getElementById("ycThemeBtn");
       if(btn) btn.textContent="🌓 "+t[1];
+      try{ if(window.ycEyeBtnSync) window.ycEyeBtnSync(); }catch(err){}
     }
-    apply();
-    document.addEventListener("click",function(e){
-      var btn=e.target&&e.target.closest?e.target.closest("#ycThemeBtn"):null;
-      if(!btn) return;
-      ti=(ti+1)%THEMES.length;
+    function setTheme(name){
+      for(var i=0;i<THEMES.length;i++){ if(THEMES[i][0]===name){ ti=i; break; } }
       try{ localStorage.setItem("ycgk.theme",THEMES[ti][0]); }catch(err){}
       apply();
+      try{ document.dispatchEvent(new CustomEvent("yc-theme",{detail:THEMES[ti][0]})); }catch(err){}
+    }
+    window.ycSetTheme=setTheme;
+    window.ycEyeBtnSync=function(){
+      var eb=document.getElementById("ycEyeBtn");
+      if(!eb) return;
+      var cur=THEMES[ti][0];
+      eb.textContent = cur==="eye" ? "🌿 护眼中" : "🌱 护眼";
+      eb.classList.toggle("on", cur==="eye");
+    };
+    apply();
+    document.addEventListener("click",function(e){
+      if(!e.target||!e.target.closest) return;
+      if(e.target.closest("#ycThemeBtn")){
+        ti=(ti+1)%THEMES.length;
+        try{ localStorage.setItem("ycgk.theme",THEMES[ti][0]); }catch(err){}
+        apply();
+        return;
+      }
+      if(e.target.closest("#ycEyeBtn")){
+        var cur=THEMES[ti][0];
+        if(cur==="eye"){
+          var prev="";
+          try{ prev=localStorage.getItem("ycgk.theme.prev")||""; }catch(err){}
+          setTheme(prev);
+        }else{
+          try{ localStorage.setItem("ycgk.theme.prev",cur); }catch(err){}
+          setTheme("eye");
+        }
+      }
     });
   })();
 
@@ -6434,6 +6474,12 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-hd .yc-hd-right{display:flex;align-items:center;gap:10px;margin-left:auto}',
     '.yc-hd .yc-chip{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;background:#F5F7FA;border:1px solid #E8ECF2;font-size:13px;color:#374151;cursor:pointer;transition:all .15s;font-family:inherit;white-space:nowrap}',
     '.yc-hd .yc-chip:hover{border-color:#BFE0C8;color:#15803D}',
+    /* 护眼模式开关（2026-12-12站长令） */
+    '.yc-hd .yc-eye-btn{display:flex;align-items:center;gap:5px;height:34px;padding:0 14px;border-radius:999px;background:#F5F7FA;border:1px solid #E8ECF2;font-size:13px;font-weight:700;color:#374151;cursor:pointer;transition:all .15s;font-family:inherit;white-space:nowrap;flex-shrink:0}',
+    '.yc-hd .yc-eye-btn:hover{border-color:#BFE0C8;color:#15803D}',
+    '.yc-hd .yc-eye-btn.on{background:#EAF4EC;border-color:#B2D4B6;color:#1F5C2E}',
+    'html[data-theme="dark"] .yc-hd .yc-eye-btn{background:#2a2d33;border-color:#3a3d43;color:#e5e7eb}',
+    'html[data-theme="dark"] .yc-hd .yc-eye-btn.on{background:#1F2A1F;border-color:#2E5B3C;color:#7FC79A}',
     '.yc-hd .yc-chip b{color:#15803D}',
     '.yc-hd .yc-chip.done{background:#EAF4EC;border-color:#CBE4D0;color:#15803D}',
     '.yc-hd .yc-me-btn{display:flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:999px;background:#15803D;color:#fff;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;white-space:nowrap;border:none;font-family:inherit}',
@@ -6968,6 +7014,14 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '/* 护眼主题 */',
     'html[data-theme="eye"] body{background:#EAF2E8!important}',
     'html[data-theme="eye"] .yc-card,html[data-theme="eye"] .yc-mod,html[data-theme="eye"] .yc-qk,html[data-theme="eye"] .yc-ml-item,html[data-theme="eye"] .yc-qcard{background:#F4FAF3;border-color:#cfe4cd}',
+    /* 护眼主题PC全页适配（2026-12-12站长令「真护眼」）：顶栏/侧栏/主区一并变绿 */
+    'html[data-theme="eye"] .yc-hd{background:rgba(214,236,216,.95)!important;border-bottom-color:#b2d4b6!important}',
+    'html[data-theme="eye"] .yc-sb{background:#EAF4E6!important;border-right-color:#C4DEBF!important}',
+    'html[data-theme="eye"] .yc-sb .yc-sb-item{color:#3F4A3F}',
+    'html[data-theme="eye"] .yc-sb .yc-sb-item:hover{background:#DCEBD6!important;color:#1F5C2E}',
+    'html[data-theme="eye"] .yc-sb .yc-sb-item.on{background:#D3E8CC!important;color:#1F5C2E}',
+    'html[data-theme="eye"] .yc-sb .yc-sb-group{color:#6B8A6B}',
+    'html[data-theme="eye"] .yc-hd .yc-chip,html[data-theme="eye"] .yc-hd .yc-search input{background:#F4FAF2!important;border-color:#C4DEBF!important;color:#3F4A3F}',
     /* ---------- 段位/成语/体验官（2026-12-12改版清单③④⑤） ---------- */
     '.yc-rank-hero{display:flex;align-items:center;gap:22px;padding:22px 24px}',
     '.yc-rank-badge{flex:none;width:108px;height:108px;border-radius:50%;border:3px solid #D97706;background:#FFFDF5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}',
@@ -7101,6 +7155,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '</nav>' +
     '<div class="yc-hd-right">' +
       '<button type="button" class="yc-chip" data-chip="pts">💰 积分 <b>0</b></button>' +
+      /* 护眼模式开关（2026-12-12站长令：个人中心/账号菜单旁） */
+      '<button type="button" class="yc-eye-btn" id="ycEyeBtn" title="护眼模式">🌱 护眼</button>' +
       /* 账号菜单（2026-12-12改版清单①）：点头像弹出下拉，含退出账号 */
       '<div class="yc-acct" id="ycAcct">' +
         '<button type="button" class="yc-acct-btn" id="ycAcctBtn" title="账号菜单" aria-haspopup="menu" aria-expanded="false">👤</button>' +

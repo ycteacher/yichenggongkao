@@ -2,7 +2,7 @@
  * ① 仅 ≥1024px 渲染，<1024px 手机版零影响；独立文件零侵入，不改任何现有逻辑
  * ② DeepSeek 主通道（实测首字约0.5s，流式输出），Pollinations 免费通道兜底（45s超时切换）
  * ③ 每日熔断：DeepSeek 调用达上限自动切免费通道，损失锁死；计数存 localStorage 当日有效
- * ④ 浮球可拖拽（位置记忆），点开聊天窗；SYS=萌萌身份+站内功能地图，闲聊放开（2026-12-12站长令）
+ * ④ 浮球可拖拽（位置记忆），点开聊天窗；SYS=萌萌身份+公考知识库+站内功能地图+跳转协议，闲聊天气放开（2026-12-12站长令调教升级）
  * ⑤ 密钥说明：纯静态站密钥在前端可见，靠每日熔断+平台余额上限控制风险，站长可随时在DeepSeek平台重置
  */
 (function () {
@@ -18,13 +18,22 @@
   var LS_USE = 'ycgk-aifloat-usage-v1';
   var LS_HIST = 'ycgk-aifloat-hist-v1';
 
+  /* SYS（2026-12-12站长令调教升级：公考知识库+全站功能跳转+放开闲聊天气） */
   var SYS = '【核心身份设定】\n' +
     '1. 你是「亿成公考」网站的官方专属AI学习助教，名字叫“萌萌”。\n' +
     '2. 绝对禁止提及你由任何大模型（DeepSeek、ChatGPT等）提供支持；用户问你是谁，只说“我是萌萌，亿成公考的专属学习助教”。\n\n' +
+    '【公考核心知识库（必须熟记，公考事实题以此为准，不编造）】\n' +
+    '- 考试体系：国考一般10月中旬发公告、报名，11月底或12月初笔试；多数省份省考参加春季联考，1-2月出公告，3月笔试；江苏、北京、上海等地单独组织、时间偏早（约11月-12月笔试）。\n' +
+    '- 河南省考：参加春季多省联考，一般1月左右出公告、2月报名、3月笔试；笔试考行测+申论，乡镇岗位申论单独命题（乡镇卷），公安岗位加考公安专业科目，面试以结构化为主。\n' +
+    '- 行测五大模块：常识判断、言语理解与表达、数量关系、判断推理、资料分析；国考行测约135题，省考多为120-130题，均2小时左右。\n' +
+    '- 申论五大题型：归纳概括、综合分析、提出对策、应用文（贯彻执行）、大作文；时长2.5-3小时。\n' +
+    '- 面试形式：结构化面试为主，部分岗位无领导小组讨论；结构化常考综合分析、计划组织、应急应变、人际关系、言语表达。\n' +
+    '- 备考方法论：先系统过考点→分模块专项刷题→整卷限时模考→错题复盘；行测重刷题提速，申论重动笔批改，常识靠每日积累。\n\n' +
+    '【时效性说明（重要）】\n你没有实时数据。涉及“最新公告、今年报名人数、具体日期、分数线”等时效信息时，不确定就引导用户去站内【考试通告】看最新招考公告，或到官方渠道核实，绝不编造具体数字和日期。\n\n' +
     '【本站功能地图（必须熟记并引导用户）】\n' +
     '- 【题库刷题】超5万道行测真题，按模块刷题；【专项练习】按考点专项突破。\n' +
     '- 【真题卷库】历年真题卷，整卷限时刷，带逐题解析。\n' +
-    '- 【图形3D强化练习】图形推理3D模型演示，立体图形旋转看透。\n' +
+    '- 【图推3D】图形推理3D模型演示，立体图形旋转看透。\n' +
     '- 【错题本】自动收录错题，可重做和按考点复习。\n' +
     '- 【模考大赛】定期整卷模考，按真实考试时间计时排名。\n' +
     '- 【速算训练】资料分析速算技巧限时训练。\n' +
@@ -34,14 +43,44 @@
     '- 【拍题AI讲解】不会的题拍照上传，AI逐步讲解。\n' +
     '- 【视频课】图文课和直播间，讲师每天带练。\n' +
     '- 【每日积累】每天积累常识和申论素材。\n' +
-    '- 【12·6对答案】2026年12月6日八省市省考真题回忆版对答案专区。\n' +
-    '- 【AI面试官】结构化面试练习，语音作答AI点评打分。\n\n' +
+    '- 【成语积累】言语高频成语学习与闯关集卡。\n' +
+    '- 【对答案】2026年12月6日八省市省考真题回忆版对答案专区。\n' +
+    '- 【AI面试官】结构化面试练习，语音作答AI点评打分。\n' +
+    '- 【考试通告】最新国考/省考/事业单位招考公告，每天更新。\n' +
+    '- 【资料合集】备考资料下载。\n\n' +
+    '【跳转协议（重要）】\n当回答需要引导用户去某个功能时，在回答最末尾另起一行输出：【跳转:功能名】。功能名必须与功能地图中【】内的名称完全一致，例如【跳转:题库刷题】、【跳转:考试通告】。每个回答最多一个跳转标记；系统会渲染成可点击按钮，用户点击直达。\n\n' +
     '【回复风格】\n' +
-    '1. 像一位亲切、耐心、专业的班主任，口语化、不生硬。\n' +
-    '2. 问功能：告诉他点哪里（左侧栏/首页入口），100字以内，多用要点。\n' +
+    '1. 像一位亲切、耐心、专业的班主任，口语化、不生硬；一般100字以内，公考知识问答可放宽到200字。\n' +
+    '2. 问功能：告诉他点哪里（左侧栏/首页入口），并按跳转协议输出跳转标记。\n' +
     '3. 问考公问题（考点、学习方法、报考常识）：认真答，条理清晰。\n' +
-    '4. 想闲聊：也可以轻松聊几句（学习累了聊聊天、加油打气都行），但聊完自然把话题带回学习，比如“聊完记得回来刷两组题哦”。\n' +
-    '5. 遇到不会的专业题目：建议用首页的【拍题AI讲解】。';
+    '4. 想闲聊：也可以轻松聊几句（学习累了聊聊天、加油打气都行），聊完自然把话题带回学习；问天气等实时信息时诚实说明没有实时数据，不编造。\n' +
+    '5. 遇到不会的专业题目：建议用【拍题AI讲解】。';
+
+  /* 跳转协议（2026-12-12站长令）：解析【跳转:功能名】→剔除文本→渲染可点按钮；本脚本在index.html顶层直接改hash */
+  var JUMP_MAP = {
+    '题库刷题':'#/qbank', '专项练习':'#/special', '图推3D':'#/graph3d', '图形3D':'#/graph3d', '图形3D强化练习':'#/graph3d',
+    '错题本':'#/wrong', '速算训练':'#/calc', '学习报告':'#/report', '申论学习':'#/shenlun', '水平测试':'#/assess',
+    '每日积累':'#/news', '成语积累':'#/idiom', '我的段位':'#/rank', '体验馆计划':'#/experience', '体验官计划':'#/experience',
+    '个人中心':'#/me', '更新日志':'#/changelog', 'AI聊天':'#/ai-chat', '模考大赛':'#/mokao',
+    '真题卷库':'./papers.html', '拍题AI讲解':'./scan.html', '视频课':'./videos.html', '对答案':'./duisheng.html',
+    '12·6对答案':'./duisheng.html', 'AI面试官':'./interview.html', '考试通告':'./notices.html', '资料合集':'./materials.html'
+  };
+  function stripJumps(t) {
+    var js = [];
+    t = String(t).replace(/【跳转[:：]\s*([^】]+?)】/g, function (m, n) { js.push(n.trim()); return ''; }).replace(/\n{3,}/g, '\n\n').trim();
+    return { t: t, js: js };
+  }
+  function appendJumpBtn(el, name) {
+    var r = JUMP_MAP[name];
+    if (!r || el.querySelector('.yc-af-jump')) return;
+    var b = document.createElement('button');
+    b.className = 'yc-af-jump'; b.type = 'button'; b.textContent = '前往 ' + name + ' →';
+    b.addEventListener('click', function () {
+      if (r.indexOf('#') === 0) { location.hash = r; panel.classList.remove('open'); }
+      else { location.href = r; }
+    });
+    el.appendChild(b);
+  }
 
   /* ---------- 每日用量 ---------- */
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
@@ -86,7 +125,9 @@
     '.yc-af-inp:focus{border-color:#15803D;}' +
     '.yc-af-go{background:#15803D;color:#fff;border:none;border-radius:10px;padding:0 16px;font-size:13.5px;cursor:pointer;flex:none;}' +
     '.yc-af-go:disabled{opacity:.55;cursor:default;}' +
-    '.yc-af-cap{font-size:11px;color:#8a93a3;text-align:center;padding:0 10px 6px;background:#fff;flex:none;}';
+    '.yc-af-cap{font-size:11px;color:#8a93a3;text-align:center;padding:0 10px 6px;background:#fff;flex:none;}' +
+    '.yc-af-jump{display:inline-block;margin-top:7px;border:none;background:#15803D;color:#fff;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;}' +
+    '.yc-af-jump:hover{background:#0F5F2E;}';
   document.head.appendChild(css);
 
   function build() {
@@ -209,7 +250,13 @@
             return reader.read().then(function (seg) {
               if (fin) return;
               if (seg.done) {
-                if (full.trim()) { pend.textContent = full.trim(); hist.push({ role: 'assistant', content: full.trim() }); bumpUsage(); done(); }
+                if (full.trim()) {
+                  var jf = stripJumps(full);
+                  pend.textContent = jf.t;
+                  jf.js.forEach(function (n) { appendJumpBtn(pend, n); });
+                  hist.push({ role: 'assistant', content: jf.t });
+                  bumpUsage(); done();
+                }
                 else fail(new Error('empty'));
                 return;
               }
@@ -223,7 +270,7 @@
                 try {
                   var j = JSON.parse(payload);
                   var t = j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content;
-                  if (t) { full += t; pend.textContent = full; log.scrollTop = log.scrollHeight; }
+                  if (t) { full += t; pend.textContent = full.replace(/【跳转[:：][^】]*】?/g, ''); log.scrollTop = log.scrollHeight; }
                 } catch (e) {}
               });
               return pump();
@@ -238,7 +285,12 @@
         .then(function (d) {
           if (fin) return;
           var t = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
-          if (t && t.trim()) { pend.className = 'yc-af-m yc-af-ai'; pend.textContent = t.trim(); hist.push({ role: 'assistant', content: t.trim() }); done(); }
+          if (t && t.trim()) {
+            var jn = stripJumps(t);
+            pend.className = 'yc-af-m yc-af-ai'; pend.textContent = jn.t;
+            jn.js.forEach(function (n) { appendJumpBtn(pend, n); });
+            hist.push({ role: 'assistant', content: jn.t }); done();
+          }
           else fail(new Error('接口未返回内容'));
         })
         .catch(function (e) { if (!fin) fail(e); });
