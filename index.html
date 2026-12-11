@@ -6886,6 +6886,14 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-hero{padding:26px 28px;display:flex;align-items:center;gap:26px}',
     '.yc-hero .yc-hero-l{flex:1;min-width:0}',
     '.yc-hero .yc-hero-r{flex:none}',
+    '.yc-mascot-bar{display:flex;align-items:center;gap:18px;padding:14px 20px;margin-bottom:18px}',
+    '.yc-mascot-img{width:96px;height:130px;object-fit:cover;border-radius:16px;flex:none;box-shadow:0 6px 18px rgba(79,70,229,.18)}',
+    '.yc-mascot-txt{display:flex;flex-direction:column;gap:4px}',
+    '.yc-mascot-txt b{font-size:17px;color:#1F2937}',
+    '.yc-mascot-txt span{font-size:13px;color:#6B7280;line-height:1.6}',
+    '.yc-mascot-txt .yc-mascot-tip{color:#9CA3AF;font-size:12px}',
+    'html[data-theme="dark"] .yc-mascot-txt b{color:#E8EAED}',
+    'html[data-theme="dark"] .yc-mascot-txt span{color:#9CA3AF}',
     '.yc-hero .yc-hero-mascot{width:190px;height:190px;object-fit:cover;border-radius:24px;display:block;box-shadow:0 14px 34px rgba(79,70,229,.22)}',
     '.yc-hero .yc-hero-brand{font-size:19px;font-weight:800;color:#6B7280;letter-spacing:2px}',
     '.yc-hero .yc-hero-slogan{font-size:32px;font-weight:900;color:#1F2937;letter-spacing:1px;margin-top:4px;line-height:1.25}',
@@ -7552,6 +7560,18 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     } /* end if(!appEntered()) 落地页 DOM 仅未进入时渲染 */
 
     if (appEntered()) {
+    /* 12-12站长令：应用首页吉祥物横幅（此前吉祥物只在落地页渲染，进入应用后永远看不到——站长实测「每次打开都找不到」根因） */
+    var mascotBar = el('section', 'yc-mascot-bar');
+    mascotBar.innerHTML =
+      '<img class="yc-mascot-img" src="' + (window.__YC_CDN || '') + '/assets/yc-mascot-chengcheng.jpg?v=1" data-fallback="./assets/yc-mascot-chengcheng.jpg?v=1" alt="吉祥物成成" onerror="this.onerror=null;this.src=this.dataset.fallback">' +
+      '<div class="yc-mascot-txt">' +
+        '<b>嗨，我是成成 🐟</b>' +
+        '<span>上岸路上陪你刷题的锦鲤。你现在的段位：<i data-tier="1"></i></span>' +
+        '<span class="yc-mascot-tip">左栏是全部入口 · 每天打卡 +2 积分 · 答对每题 +1</span>' +
+      '</div>';
+    mascotBar.querySelector('.yc-mascot-txt span[data-tier]').textContent = (ycTier((getPoints().balance)||0)).cur.ic + ' ' + (ycTier((getPoints().balance)||0)).cur.n;
+    colMain.appendChild(mascotBar);
+
     /* ② 应用首页（BALA式）：进站必读三步 + 学习测评 + 快捷入口（2026-12-11全量照搬施工令） */
     var steps = el('section', 'yc-card yc-steps');
     steps.innerHTML =
