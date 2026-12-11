@@ -3492,7 +3492,7 @@ document.addEventListener('click', function(e){
     if(document.getElementById("ycChipAcc")){chip=document.getElementById("ycChipAcc");return true}
     chip=document.createElement("button");
     chip.id="ycChipAcc";chip.type="button";
-    chip.style.cssText="position:fixed;right:12px;bottom:76px;z-index:2147483000;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #E5E1D8;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;color:#4D4D4D;box-shadow:0 4px 14px rgba(32,32,32,.10);cursor:pointer;font-family:inherit";
+    chip.style.cssText="position:fixed;right:12px;bottom:130px;z-index:2147483000;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #E5E1D8;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;color:#4D4D4D;box-shadow:0 4px 14px rgba(32,32,32,.10);cursor:pointer;font-family:inherit";
     chip.addEventListener("click",function(){
       /* 12-12 施工令第4项：芯片点击即时反馈——失败态直接重试，同步中给提示，其余开面板 */
       if(chipState==="err"){retrySync();return}
