@@ -288,7 +288,7 @@
 <meta http-equiv="Content-Security-Policy" content="
   script-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: *.alipay.com *.alipayobjects.com *.amap.com *.myqcloud.com;
   frame-src 'self' data: blob: *.alipay.com *.alipayobjects.com *.amap.com;
-  connect-src 'self' data: blob: https://textdb.online https://textdb.dev *.alipay.com *.alipayobjects.com *.amap.com *.antgroup-inc.cn *.antgroup.com wss://*.antgroup.com *.myqcloud.com;
+  connect-src 'self' data: blob: https://textdb.online https://textdb.dev https://api.deepseek.com https://text.pollinations.ai *.alipay.com *.alipayobjects.com *.amap.com *.antgroup-inc.cn *.antgroup.com wss://*.antgroup.com *.myqcloud.com;
   child-src 'self' data: blob: *.alipay.com *.alipayobjects.com *.amap.com;
   object-src 'self' data: blob: *.alipay.com *.alipayobjects.com *.amap.com;
   base-uri 'self' *.alipay.com *.alipayobjects.com *.amap.com;
@@ -6008,6 +6008,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 <script src="./assets/yc-verann.js?v=1" defer></script>
 <script src="./assets/yc-mockpop.js?v=4" defer></script><!-- 模考大赛弹窗 v4：默认不弹，仅点模考入口（侧边栏/首页横幅）时弹，暂不参加/×后 24h 不再弹；云端 ycgk-verann-v1 单一数据源 -->
 <script src="./assets/yc-3dtool.js?v=1" defer></script><!-- 3D旋转工具 v1：图形3D强化练习逐题注入可拖拽旋转立方体（展开/折叠+对面配对），仅监听题卡DOM零侵入，独立文件 -->
+<script src="./assets/yc-aifloat.js?v=1" defer></script><!-- 漂浮AI助手 v1：PC端(≥1024px)右下角可拖拽萌萌浮球+聊天窗，DeepSeek流式主通道（每日熔断1500次自动切Pollinations免费兜底），SYS=萌萌身份+功能地图+闲聊放开，独立文件零侵入，<1024px零影响 -->
 
 <script>
 /* ============================================================

@@ -1,0 +1,254 @@
+/* 亿成公考 · 漂浮AI助手「萌萌」v1（2026-12-12 站长令：电脑版全站漂浮AI球，能找功能、能聊天）
+ * ① 仅 ≥1024px 渲染，<1024px 手机版零影响；独立文件零侵入，不改任何现有逻辑
+ * ② DeepSeek 主通道（实测首字约0.5s，流式输出），Pollinations 免费通道兜底（45s超时切换）
+ * ③ 每日熔断：DeepSeek 调用达上限自动切免费通道，损失锁死；计数存 localStorage 当日有效
+ * ④ 浮球可拖拽（位置记忆），点开聊天窗；SYS=萌萌身份+站内功能地图，闲聊放开（2026-12-12站长令）
+ * ⑤ 密钥说明：纯静态站密钥在前端可见，靠每日熔断+平台余额上限控制风险，站长可随时在DeepSeek平台重置
+ */
+(function () {
+  'use strict';
+  if (window.__YC_AIFLOAT__) return;
+  window.__YC_AIFLOAT__ = true;
+
+  /* ---------- 配置 ---------- */
+  var DS = { url: 'https://api.deepseek.com/chat/completions', key: 'sk-d2fafd70e9704cd3833113d70dc2690b', model: 'deepseek-chat' };
+  var FB = { url: 'https://text.pollinations.ai/openai', key: '', model: 'openai' };
+  var DAILY_CAP = 1500;            /* DeepSeek 每日调用上限（熔断线），超出自动走免费通道 */
+  var LS_POS = 'ycgk-aifloat-pos-v1';
+  var LS_USE = 'ycgk-aifloat-usage-v1';
+  var LS_HIST = 'ycgk-aifloat-hist-v1';
+
+  var SYS = '【核心身份设定】\n' +
+    '1. 你是「亿成公考」网站的官方专属AI学习助教，名字叫“萌萌”。\n' +
+    '2. 绝对禁止提及你由任何大模型（DeepSeek、ChatGPT等）提供支持；用户问你是谁，只说“我是萌萌，亿成公考的专属学习助教”。\n\n' +
+    '【本站功能地图（必须熟记并引导用户）】\n' +
+    '- 【题库刷题】超5万道行测真题，按模块刷题；【专项练习】按考点专项突破。\n' +
+    '- 【真题卷库】历年真题卷，整卷限时刷，带逐题解析。\n' +
+    '- 【图形3D强化练习】图形推理3D模型演示，立体图形旋转看透。\n' +
+    '- 【错题本】自动收录错题，可重做和按考点复习。\n' +
+    '- 【模考大赛】定期整卷模考，按真实考试时间计时排名。\n' +
+    '- 【速算训练】资料分析速算技巧限时训练。\n' +
+    '- 【学习报告】刷题量、正确率、薄弱考点一目了然。\n' +
+    '- 【申论学习】申论真题逐题练习，写完有AI批改和范文参考。\n' +
+    '- 【水平测试】30题测出五维诊断和专属学习计划。\n' +
+    '- 【拍题AI讲解】不会的题拍照上传，AI逐步讲解。\n' +
+    '- 【视频课】图文课和直播间，讲师每天带练。\n' +
+    '- 【每日积累】每天积累常识和申论素材。\n' +
+    '- 【12·6对答案】2026年12月6日八省市省考真题回忆版对答案专区。\n' +
+    '- 【AI面试官】结构化面试练习，语音作答AI点评打分。\n\n' +
+    '【回复风格】\n' +
+    '1. 像一位亲切、耐心、专业的班主任，口语化、不生硬。\n' +
+    '2. 问功能：告诉他点哪里（左侧栏/首页入口），100字以内，多用要点。\n' +
+    '3. 问考公问题（考点、学习方法、报考常识）：认真答，条理清晰。\n' +
+    '4. 想闲聊：也可以轻松聊几句（学习累了聊聊天、加油打气都行），但聊完自然把话题带回学习，比如“聊完记得回来刷两组题哦”。\n' +
+    '5. 遇到不会的专业题目：建议用首页的【拍题AI讲解】。';
+
+  /* ---------- 每日用量 ---------- */
+  function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function usage() {
+    try { var u = JSON.parse(localStorage.getItem(LS_USE) || '{}'); if (u.date === today()) return u.count || 0; } catch (e) {}
+    return 0;
+  }
+  function bumpUsage() {
+    var c = usage() + 1;
+    try { localStorage.setItem(LS_USE, JSON.stringify({ date: today(), count: c })); } catch (e) {}
+    return c;
+  }
+  function dsAllowed() { return usage() < DAILY_CAP; }
+
+  /* ---------- DOM ---------- */
+  var orb, panel, log, inp, btn, hist = [];
+  try { hist = JSON.parse(localStorage.getItem(LS_HIST) || '[]'); } catch (e) { hist = []; }
+  if (!hist.length) hist.push({ role: 'assistant', content: '同学你好呀，我是萌萌 🌟 找功能、问考公、聊聊天都可以，随时说～' });
+
+  var css = document.createElement('style');
+  css.textContent =
+    '#yc-aifloat-orb{position:fixed;right:26px;bottom:26px;width:58px;height:58px;border-radius:50%;' +
+    'background:linear-gradient(135deg,#1F2A44,#15803D);color:#fff;border:none;cursor:pointer;z-index:1080;' +
+    'box-shadow:0 6px 18px rgba(31,42,68,.35);font-size:26px;line-height:58px;text-align:center;user-select:none;' +
+    'transition:transform .15s,box-shadow .15s;touch-action:none;}' +
+    '#yc-aifloat-orb:hover{transform:scale(1.08);box-shadow:0 8px 24px rgba(31,42,68,.45);}' +
+    '#yc-aifloat-panel{position:fixed;right:26px;bottom:96px;width:360px;max-width:calc(100vw - 40px);height:480px;max-height:calc(100vh - 120px);' +
+    'background:#fff;border:1px solid #E8ECF2;border-radius:16px;box-shadow:0 12px 40px rgba(31,42,68,.22);' +
+    'z-index:1081;display:none;flex-direction:column;overflow:hidden;}' +
+    '#yc-aifloat-panel.open{display:flex;}' +
+    '.yc-af-hd{background:linear-gradient(135deg,#1F2A44,#15803D);color:#fff;padding:11px 14px;display:flex;align-items:center;gap:8px;flex:none;}' +
+    '.yc-af-hd b{font-size:14px;}.yc-af-hd span{font-size:11px;opacity:.85;}' +
+    '.yc-af-x{margin-left:auto;background:none;border:none;color:#fff;font-size:17px;cursor:pointer;opacity:.85;}' +
+    '.yc-af-x:hover{opacity:1;}' +
+    '.yc-af-log{flex:1;overflow-y:auto;padding:12px 10px;background:#F7F9FC;display:flex;flex-direction:column;gap:8px;}' +
+    '.yc-af-m{max-width:82%;padding:8px 12px;border-radius:12px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;}' +
+    '.yc-af-me{align-self:flex-end;background:#1F2A44;color:#fff;border-bottom-right-radius:4px;}' +
+    '.yc-af-ai{align-self:flex-start;background:#fff;border:1px solid #E8ECF2;border-bottom-left-radius:4px;color:#1F2A44;}' +
+    '.yc-af-think{color:#8a93a3;font-style:italic;}' +
+    '.yc-af-ft{padding:9px 10px;border-top:1px solid #E8ECF2;display:flex;gap:8px;flex:none;background:#fff;}' +
+    '.yc-af-inp{flex:1;border:1px solid #E8ECF2;border-radius:10px;padding:8px 11px;font-size:13.5px;outline:none;resize:none;}' +
+    '.yc-af-inp:focus{border-color:#15803D;}' +
+    '.yc-af-go{background:#15803D;color:#fff;border:none;border-radius:10px;padding:0 16px;font-size:13.5px;cursor:pointer;flex:none;}' +
+    '.yc-af-go:disabled{opacity:.55;cursor:default;}' +
+    '.yc-af-cap{font-size:11px;color:#8a93a3;text-align:center;padding:0 10px 6px;background:#fff;flex:none;}';
+  document.head.appendChild(css);
+
+  function build() {
+    orb = document.createElement('button');
+    orb.id = 'yc-aifloat-orb';
+    orb.type = 'button';
+    orb.title = '萌萌AI助教';
+    orb.textContent = '🐟';
+    document.body.appendChild(orb);
+
+    panel = document.createElement('div');
+    panel.id = 'yc-aifloat-panel';
+    panel.innerHTML =
+      '<div class="yc-af-hd"><b>萌萌</b><span>亿成公考AI助教</span><button class="yc-af-x" type="button" title="收起">✕</button></div>' +
+      '<div class="yc-af-log"></div>' +
+      '<div class="yc-af-ft"><textarea class="yc-af-inp" rows="1" placeholder="问功能、问考公、聊聊天…"></textarea><button class="yc-af-go" type="button">发送</button></div>' +
+      '<div class="yc-af-cap"></div>';
+    document.body.appendChild(panel);
+    log = panel.querySelector('.yc-af-log');
+    inp = panel.querySelector('.yc-af-inp');
+    btn = panel.querySelector('.yc-af-go');
+    panel.querySelector('.yc-af-x').addEventListener('click', function () { panel.classList.remove('open'); });
+
+    hist.forEach(function (m) { bubble(m.role === 'user' ? 'me' : 'ai', m.content); });
+
+    /* 拖拽 + 点击 */
+    var drag = null, moved = false;
+    orb.addEventListener('pointerdown', function (e) {
+      drag = { x: e.clientX, y: e.clientY, r: orb.getBoundingClientRect() };
+      moved = false;
+      orb.setPointerCapture(e.pointerId);
+    });
+    orb.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+      if (!moved) return;
+      var nr = Math.min(Math.max(drag.r.left + dx, 4), window.innerWidth - 62);
+      var nb = Math.min(Math.max(drag.r.top + dy, 4), window.innerHeight - 62);
+      orb.style.right = 'auto';
+      orb.style.left = nr + 'px';
+      orb.style.bottom = 'auto';
+      orb.style.top = nb + 'px';
+    });
+    orb.addEventListener('pointerup', function (e) {
+      if (drag && moved) {
+        try { localStorage.setItem(LS_POS, JSON.stringify({ l: orb.style.left, t: orb.style.top })); } catch (er) {}
+      } else if (drag) {
+        toggle();
+      }
+      drag = null;
+    });
+
+    btn.addEventListener('click', send);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+    inp.addEventListener('input', function () { inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, 90) + 'px'; });
+
+    try {
+      var p = JSON.parse(localStorage.getItem(LS_POS) || 'null');
+      if (p && p.l) { orb.style.right = 'auto'; orb.style.left = p.l; orb.style.bottom = 'auto'; orb.style.top = p.t; }
+    } catch (e) {}
+  }
+
+  function toggle() {
+    var open = panel.classList.toggle('open');
+    if (open) { log.scrollTop = log.scrollHeight; setTimeout(function () { inp.focus(); }, 60); }
+  }
+
+  function bubble(kind, text) {
+    var d = document.createElement('div');
+    d.className = 'yc-af-m ' + (kind === 'me' ? 'yc-af-me' : 'yc-af-ai') + (kind === 'think' ? ' yc-af-think' : '');
+    d.textContent = text;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+
+  function saveHist() {
+    try { localStorage.setItem(LS_HIST, JSON.stringify(hist.slice(-24))); } catch (e) {}
+  }
+
+  function send() {
+    var q = inp.value.trim();
+    if (!q || btn.disabled) return;
+    inp.value = ''; inp.style.height = 'auto';
+    bubble('me', q);
+    hist.push({ role: 'user', content: q });
+    var pend = bubble('think', '萌萌在想…');
+    var msgs = [{ role: 'system', content: SYS }].concat(hist.slice(-12));
+    var useDs = dsAllowed();
+    if (!useDs) panel.querySelector('.yc-af-cap').textContent = '今日高速通道已达熔断线，已自动切换免费通道（次日恢复）';
+    ask(msgs, pend, useDs, 0);
+  }
+
+  function ask(msgs, pend, useDs, depth) {
+    if (depth > 2) { pend.className = 'yc-af-m yc-af-ai'; pend.textContent = '网络有点抽风，再发一次就行～'; finish(); return; }
+    var ch = useDs ? DS : FB;
+    btn.disabled = true; btn.textContent = '…';
+    var fin = false;
+    var timer = setTimeout(function () { fail(new Error('timeout')); }, useDs ? 30000 : 45000);
+    function done() { fin = true; clearTimeout(timer); btn.disabled = false; btn.textContent = '发送'; saveHist(); }
+    function fail(e) {
+      if (fin) return;
+      clearTimeout(timer);
+      if (useDs) { pend.textContent = '高速通道没响应，换免费通道…'; ask(msgs, pend, false, depth + 1); }
+      else { pend.className = 'yc-af-m yc-af-ai'; pend.textContent = '这条通道也没响应，稍后再试一次吧～'; finish(); }
+    }
+    function finish() { done(); }
+    var headers = { 'Content-Type': 'application/json' };
+    if (ch.key) headers['Authorization'] = 'Bearer ' + ch.key;
+
+    if (useDs) {
+      /* DeepSeek 流式：首字快，边出边显 */
+      fetch(ch.url, { method: 'POST', headers: headers, body: JSON.stringify({ model: ch.model, temperature: 0.3, stream: true, messages: msgs }) })
+        .then(function (r) {
+          if (!r.ok || !r.body) throw new Error('HTTP ' + r.status);
+          var reader = r.body.getReader(), dec = new TextDecoder(), buf = '', full = '';
+          pend.className = 'yc-af-m yc-af-ai'; pend.textContent = '';
+          function pump() {
+            return reader.read().then(function (seg) {
+              if (fin) return;
+              if (seg.done) {
+                if (full.trim()) { pend.textContent = full.trim(); hist.push({ role: 'assistant', content: full.trim() }); bumpUsage(); done(); }
+                else fail(new Error('empty'));
+                return;
+              }
+              buf += dec.decode(seg.value, { stream: true });
+              var lines = buf.split('\n'); buf = lines.pop();
+              lines.forEach(function (ln) {
+                ln = ln.trim();
+                if (ln.indexOf('data:') !== 0) return;
+                var payload = ln.slice(5).trim();
+                if (payload === '[DONE]') return;
+                try {
+                  var j = JSON.parse(payload);
+                  var t = j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content;
+                  if (t) { full += t; pend.textContent = full; log.scrollTop = log.scrollHeight; }
+                } catch (e) {}
+              });
+              return pump();
+            });
+          }
+          pump().catch(function (e) { fail(e); });
+        })
+        .catch(function (e) { if (!fin) fail(e); });
+    } else {
+      fetch(ch.url, { method: 'POST', headers: headers, body: JSON.stringify({ model: ch.model, temperature: 0.3, stream: false, messages: msgs }) })
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error((d && d.error && d.error.message) || ('HTTP ' + r.status)); return d; }); })
+        .then(function (d) {
+          if (fin) return;
+          var t = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+          if (t && t.trim()) { pend.className = 'yc-af-m yc-af-ai'; pend.textContent = t.trim(); hist.push({ role: 'assistant', content: t.trim() }); done(); }
+          else fail(new Error('接口未返回内容'));
+        })
+        .catch(function (e) { if (!fin) fail(e); });
+    }
+  }
+
+  function init() {
+    if (window.innerWidth < 1024) return;   /* 仅PC端 */
+    build();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
