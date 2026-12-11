@@ -6569,6 +6569,31 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-calc-in input{width:200px;height:48px;border:1.5px solid #E8ECF2;border-radius:12px;text-align:center;font-size:22px;font-weight:700;color:#1F2937;outline:none;font-family:inherit}',
     '.yc-calc-in input:focus{border-color:#15803D}',
     '.yc-calc-meta{display:flex;justify-content:space-between;font-size:13px;color:#9CA3AF;margin-bottom:8px}',
+    /* 速算训练v2：资料分析公式速查 + 分类出题 + 错题解析 */
+    '.yc-cf-panel{margin-bottom:18px}',
+    '.yc-cf-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}',
+    '.yc-cf-tab{border:1px solid #E1E7EF;background:#F8FAFC;color:#374151;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}',
+    '.yc-cf-tab:hover{border-color:#BFE0C8;background:#EAF4EC}',
+    '.yc-cf-tab.on{background:#15803D;color:#fff;border-color:#15803D}',
+    '.yc-cf-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}',
+    '@media(max-width:760px){.yc-cf-list{grid-template-columns:1fr}}',
+    '.yc-cf-item{border:1px solid #E8ECF2;border-radius:12px;padding:13px 15px;background:#fff}',
+    '.yc-cf-item-h{font-size:14.5px;font-weight:800;color:#1F2937;margin-bottom:6px}',
+    '.yc-cf-f{display:inline-block;background:#F0FDF4;border-left:3px solid #15803D;border-radius:6px;padding:5px 10px;font-size:14px;color:#166534;font-weight:600;margin-bottom:6px;line-height:1.5}',
+    '.yc-cf-tip{font-size:12.5px;color:#6B7280;line-height:1.5}',
+    '.yc-cf-pra{margin-top:8px;border:none;background:#2563EB;color:#fff;border-radius:8px;padding:5px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}',
+    '.yc-cf-pra:hover{background:#1D4ED8}',
+    '.yc-calc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 14px}',
+    '.yc-calc-bar-b{border:1px solid #E1E7EF;background:#fff;color:#374151;border-radius:999px;padding:7px 15px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}',
+    '.yc-calc-bar-b.on{background:#1F2A44;color:#fff;border-color:#1F2A44}',
+    '.yc-calc-sol{margin-top:14px;border:1px solid #FECACA;background:#FEF2F2;border-radius:12px;padding:14px 16px;text-align:left}',
+    '.yc-calc-sol.ok{border-color:#BBF7D0;background:#F0FDF4}',
+    '.yc-calc-sol-h{font-size:14px;font-weight:800;color:#B91C1C;margin-bottom:8px}',
+    '.yc-calc-sol.ok .yc-calc-sol-h{color:#15803D}',
+    '.yc-calc-sol-row{font-size:13.5px;color:#374151;line-height:1.7;margin:3px 0}',
+    '.yc-calc-sol-row b{color:#111827}',
+    '.yc-calc-ans{display:inline-block;background:#DC2626;color:#fff;border-radius:6px;padding:1px 9px;font-weight:800}',
+    '@media(max-width:760px){.yc-calc-q{font-size:26px}}',
     /* 个人中心 */
     '.yc-me-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}',
     '.yc-me-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #F0F2F5;font-size:14px;color:#374151}',
@@ -7431,64 +7456,177 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     })(0);
   }
 
-  /* ---------- 视图：速算训练 ---------- */
+  /* ---------- 视图：速算训练 v2（资料分析全公式 + 分类出题 + 错题完整解析） ---------- */
   var calcStats = null;
+  /* 资料分析公式体系：5大类，每小类带参数化出题器（gen 返回 {q,a,steps}） */
+  var CALC_CATS = [
+    { g: '📈 增长类', items: [
+      { t: '增长量 = 现期 − 基期', f: '增长量 = 现期量 − 基期量', tip: '尾数法：两数尾数相减，直接锁定答案尾数。',
+        gen: function () { var b = 100 + Math.floor(Math.random()*900), d = 12 + Math.floor(Math.random()*180); return { q: '某市产值现期 ' + (b+d) + ' 亿元、基期 ' + b + ' 亿元，增长量是多少亿元？', a: d, steps: ['增长量 = 现期 − 基期', '= ' + (b+d) + ' − ' + b, '= ' + d + ' 亿元'], tip: '尾数法：' + ((b+d)%10) + ' − ' + (b%10) + ' 得尾数 ' + (d%10) + '。' }; } },
+      { t: '增长率 = 增长量 / 基期', f: '增长率 r = (现期−基期) / 基期 = 增长量 / 基期', tip: '现期÷基期−1 也可；结果保留一位小数。',
+        gen: function () { var b = 200 + Math.floor(Math.random()*800), d = 20 + Math.floor(Math.random()*180); var p = Math.round(d/b*1000)/10; return { q: '产值由基期 ' + b + ' 增至现期 ' + (b+d) + '，增长率约多少%（保留1位小数）？', a: p, steps: ['增长率 = 增长量 / 基期', '增长量 = ' + (b+d) + ' − ' + b + ' = ' + d, '= ' + d + ' / ' + b + ' ≈ ' + p + '%'], tip: '先算增长量再除基期；别用现期做分母。' }; } },
+      { t: '基期 = 现期 / (1+r)', f: '基期量 = 现期量 ÷ (1 + 增长率)', tip: '增长率为负（下降）时用 1−|r|。',
+        gen: function () { var r = [10,20,25,50][Math.floor(Math.random()*4)]; var b = 100 + Math.floor(Math.random()*9)*100; var n = b + b*r/100; return { q: '现期 ' + n + '，同比增长 ' + r + '%，基期约多少？', a: b, steps: ['基期 = 现期 ÷ (1+r)', '= ' + n + ' ÷ (1+' + r + '%)', '= ' + n + ' ÷ ' + (1+r/100) + ' = ' + b], tip: '整除题：现期是 (1+r) 的倍数时直接除。' }; } },
+      { t: '增长量 = 现期×r/(1+r)', f: '增长量 = 现期量 × r ÷ (1 + r)', tip: '百化分：r≈1/n 时，增长量≈现期 ÷ (n+1)。',
+        gen: function () { var n = [4,5,8,10][Math.floor(Math.random()*4)]; var inc = 10 + Math.floor(Math.random()*9)*10; var now = inc*(n+1); return { q: '现期 ' + now + '，同比增长约 ' + Math.round(100/n) + '%（≈1/' + n + '），增长量约多少？', a: inc, steps: ['r ≈ 1/' + n + '，增长量 ≈ 现期 ÷ (n+1)', '= ' + now + ' ÷ ' + (n+1), '= ' + inc], tip: '百化分速算：' + Math.round(100/n) + '%≈1/' + n + '，直接除以 ' + (n+1) + '。' }; } },
+      { t: '隔年增长率', f: 'R = r₁ + r₂ + r₁×r₂', tip: '隔一年增长，别忘交叉项 r₁r₂；下降取负。',
+        gen: function () { var r1 = [10,20,30][Math.floor(Math.random()*3)], r2 = [10,20,25][Math.floor(Math.random()*3)]; var R = Math.round((r1+r2+r1*r2/100)*10)/10; return { q: '某量连续两年增长 ' + r1 + '% 和 ' + r2 + '%，隔年增长率是多少%？', a: R, steps: ['R = r₁ + r₂ + r₁×r₂', '= ' + r1 + '% + ' + r2 + '% + ' + r1 + '%×' + r2 + '%', '= ' + (r1+r2) + '% + ' + (r1*r2/100) + '% = ' + R + '%'], tip: '交叉项 = 两增长率相乘（百分数化小数再转回）。' }; } },
+      { t: '年均增长量', f: '年均增长量 = (末期−初期) ÷ 年份差 n', tip: 'n = 末期年份 − 初期年份，不是年数。',
+        gen: function () { var n = 2 + Math.floor(Math.random()*5), per = 20 + Math.floor(Math.random()*9)*10, s = 100 + Math.floor(Math.random()*9)*100, e = s + n*per; return { q: '产值从 ' + s + ' 增至 ' + e + '，历时 ' + n + ' 年，年均增长量是多少？', a: per, steps: ['年均增长量 = (末期−初期) ÷ 年份差', '= (' + e + ' − ' + s + ') ÷ ' + n, '= ' + (e-s) + ' ÷ ' + n + ' = ' + per], tip: '注意年份差：2020→2024 是 4 年不是 5 年。' }; } },
+      { t: '混合增长率（居中不正中）', f: '整体增速介于各部分增速之间，偏向基期量大者', tip: '线段法：十字交叉，距离与基期量成反比。',
+        gen: function () { var a = 5+Math.floor(Math.random()*10), b = a+5+Math.floor(Math.random()*15); return { q: '两部分的增长率分别为 ' + a + '% 和 ' + b + '%，整体增长率一定介于哪两数之间？（填较小的下限）', a: a, steps: ['整体增速介于部分增速之间', '下限 = ' + a + '%，上限 = ' + b + '%', '故整体增速 > ' + a + '% 且 < ' + b + '%', '填下限 ' + a], tip: '若两部分基期量相等，整体增速恰在中点 (a+b)/2。' }; } }
+    ]},
+    { g: '⚖️ 比重类', items: [
+      { t: '现期比重 = 部分 / 整体', f: '比重 = 部分量 ÷ 整体量 × 100%', tip: '“占”字后是整体；“中”字前是整体。',
+        gen: function () { var tot = 500 + Math.floor(Math.random()*10)*100, per = [10,20,25,40,50][Math.floor(Math.random()*5)], part = tot*per/100; return { q: '总体 ' + tot + '，其中部分 ' + part + '，该部分占比多少%？', a: per, steps: ['比重 = 部分 ÷ 整体 × 100%', '= ' + part + ' ÷ ' + tot + ' × 100%', '= ' + per + '%'], tip: '“A 占 B 的比重” → A 是分子，B 是分母。' }; } },
+      { t: '基期比重', f: '基期比重 = (A/B) × (1+b)/(1+a)', tip: 'A部分现期、a其增速；B整体现期、b其增速。',
+        gen: function () { var a = [10,20][Math.floor(Math.random()*2)], b = 5+Math.floor(Math.random()*10); var B = 400+Math.floor(Math.random()*6)*100, A = Math.round(B*0.3); var base = Math.round(A/B*(1+b/100)/(1+a/100)*1000)/10; return { q: '部分现期 ' + A + '（增 ' + a + '%），整体现期 ' + B + '（增 ' + b + '%），基期比重约多少%（保留1位小数）？', a: base, steps: ['基期比重 = A/B × (1+b)/(1+a)', '= ' + A + '/' + B + ' × (1+' + b + '%)/(1+' + a + '%)', '≈ ' + base + '%'], tip: '部分增速>整体增速 → 现期比重比基期上升。' }; } },
+      { t: '两期比重变化（百分点）', f: '比重差 = (A/B) × (a−b)/(1+a)', tip: '结果是“百分点”，不是百分率；判断升降看 a 与 b。',
+        gen: function () { var a = 8+Math.floor(Math.random()*12), b = 2+Math.floor(Math.random()*(a-2)); var B = 1000, A = Math.round(B*(0.2+Math.random()*0.3)); var d = Math.round(A/B*(a-b)/(1+a/100)*1000)/10; return { q: '部分现期 ' + A + '（增 ' + a + '%），整体现期 ' + B + '（增 ' + b + '%），现期比重比基期变化约多少个百分点（保留1位小数，升为正填正数）？', a: d, steps: ['比重差 = A/B × (a−b)/(1+a)', '= ' + A + '/' + B + ' × (' + a + '%−' + b + '%)/(1+' + a + '%)', '≈ ' + d + ' 个百分点'], tip: 'a>b 比重上升，a<b 下降；|差值| 一定小于 |a−b|。' }; } }
+    ]},
+    { g: '📊 平均数与倍数', items: [
+      { t: '平均数 = 总量 / 份数', f: '平均数 = 总量 ÷ 份数', tip: '关键词：平均、每、单价、单位面积。',
+        gen: function () { var n = 10+Math.floor(Math.random()*40), avg = 5+Math.floor(Math.random()*20), tot = n*avg; return { q: '总量 ' + tot + ' 平均分给 ' + n + ' 份，每份多少？', a: avg, steps: ['平均数 = 总量 ÷ 份数', '= ' + tot + ' ÷ ' + n, '= ' + avg], tip: '“人均”=总量÷人数；“单位面积产量”=产量÷面积。' }; } },
+      { t: '平均数增长率', f: '平均数增速 = (a−b)/(1+b)', tip: 'a 为总量增速，b 为份数增速；注意分母是 1+b。',
+        gen: function () { var a = 20+Math.floor(Math.random()*15), b = 5+Math.floor(Math.random()*10); var r = Math.round((a-b)/(100+b)*1000)/10; return { q: '总量增长 ' + a + '%，份数增长 ' + b + '%，平均数增长约多少%（保留1位小数）？', a: r, steps: ['平均数增速 = (a−b)/(1+b)', '= (' + a + '%−' + b + '%)/(1+' + b + '%)', '≈ ' + r + '%'], tip: '与比重差不同：平均数增长率分母是 (1+b)，结果是百分率。' }; } },
+      { t: 'A 是 B 的几倍', f: '倍数 = A ÷ B', tip: '“是几倍”直接 A÷B。',
+        gen: function () { var b = 10+Math.floor(Math.random()*90), k = 2+Math.floor(Math.random()*8); return { q: 'A = ' + (b*k) + '，B = ' + b + '，A 是 B 的多少倍？', a: k, steps: ['倍数 = A ÷ B', '= ' + (b*k) + ' ÷ ' + b, '= ' + k + ' 倍'], tip: '“是几倍”包含基数本身。' }; } },
+      { t: 'A 比 B 多几倍', f: '多几倍 = A/B − 1', tip: '“多几倍”要比“是几倍”减 1。',
+        gen: function () { var b = 10+Math.floor(Math.random()*90), k = 2+Math.floor(Math.random()*8); return { q: 'A = ' + (b*k) + '，B = ' + b + '，A 比 B 多几倍？', a: k-1, steps: ['多几倍 = A/B − 1', '= ' + (b*k) + '/' + b + ' − 1', '= ' + k + ' − 1 = ' + (k-1) + ' 倍'], tip: '“多几倍”可作增长率用；“是几倍”不能。' }; } },
+      { t: '翻番', f: '翻 n 番 = 原值 × 2ⁿ', tip: '翻一番=2倍，翻两番=4倍，翻三番=8倍。',
+        gen: function () { var v = 100+Math.floor(Math.random()*9)*100, n = 2+Math.floor(Math.random()*2); return { q: '原值 ' + v + '，翻 ' + n + ' 番后是多少？', a: v*Math.pow(2,n), steps: ['翻 n 番 = 原值 × 2ⁿ', '= ' + v + ' × 2^' + n, '= ' + v + ' × ' + Math.pow(2,n) + ' = ' + v*Math.pow(2,n)], tip: '翻 n 番 ≠ 增长 n 倍，是 2 的 n 次方倍。' }; } }
+    ]},
+    { g: '⚡ 速算技巧', items: [
+      { t: '百化分（常见分数）', f: '12.5%=1/8，16.7%≈1/6，25%=1/4，33.3%≈1/3，50%=1/2', tip: '把百分数化成分数，乘除变约分。',
+        gen: function () { var arr = [[12.5,8],[16.7,6],[25,4],[33.3,3],[50,2],[20,5],[10,10]], x = arr[Math.floor(Math.random()*arr.length)]; return { q: x[0] + '% 约等于 1/几？（填分母）', a: x[1], steps: ['百化分：' + x[0] + '% ≈ 1/' + x[1], '分母 = ' + x[1]], tip: '记住：1/6≈16.7%，1/8=12.5% 最常考。' }; } },
+      { t: '小增长率估算增长量', f: '|r|≤5% 时，增长量 ≈ 现期量 × r', tip: 'r 很小时基期≈现期，直接用现期乘增长率。',
+        gen: function () { var r = [2,3,4,5][Math.floor(Math.random()*4)], now = 2000+Math.floor(Math.random()*8)*1000; var v = Math.round(now*r/100); return { q: '现期 ' + now + '，增长 ' + r + '%（较小），增长量约多少？', a: v, steps: ['|r|≤5%，增长量 ≈ 现期 × r', '≈ ' + now + ' × ' + r + '%', '≈ ' + v], tip: '误差很小，选项差距大时可直接用。' }; } },
+      { t: '贡献率', f: '贡献率 = 部分增长量 ÷ 整体增长量 × 100%', tip: '衡量部分增长对整体增长的贡献。',
+        gen: function () { var tot = 100+Math.floor(Math.random()*9)*50, part = Math.round(tot*(0.2+Math.random()*0.5)); return { q: '整体增长量 ' + tot + '，其中某部分增长 ' + part + '，该部分贡献率约多少%（保留1位小数）？', a: Math.round(part/tot*1000)/10, steps: ['贡献率 = 部分增长量 ÷ 整体增长量 × 100%', '= ' + part + ' ÷ ' + tot + ' × 100%', '≈ ' + (Math.round(part/tot*1000)/10) + '%'], tip: '贡献率可能超过 100%（其他部分负增长时）。' }; } },
+      { t: '拉动增长', f: '拉动增长 = 部分增长量 ÷ 整体基期值 × 100%', tip: '贡献率的分母是整体增长量，拉动增长的分母是整体基期值。',
+        gen: function () { var base = 1000+Math.floor(Math.random()*9)*1000, inc = Math.round(base*(0.02+Math.random()*0.08)); return { q: '整体基期值 ' + base + '，某部分增长量 ' + inc + '，该部分拉动整体增长约多少个百分点（保留1位小数）？', a: Math.round(inc/base*1000)/10, steps: ['拉动增长 = 部分增长量 ÷ 整体基期值 × 100%', '= ' + inc + ' ÷ ' + base + ' × 100%', '≈ ' + (Math.round(inc/base*1000)/10) + ' 个百分点'], tip: '拉动 + 贡献率常一起考，分母别混。' }; } }
+    ]}
+  ];
+  var CALC_FLAT = [];
+  CALC_CATS.forEach(function (c, ci) { c.items.forEach(function (it, ii) { CALC_FLAT.push({ c: ci, i: ii, it: it }); }); });
+
   function viewCalc() {
-    colMain.appendChild(el('h1', 'yc-page-h', '速算训练'));
-    colMain.appendChild(el('p', 'yc-page-s', '10 题一轮 · 限时口算 · 资料分析提速就靠它'));
+    colMain.appendChild(el('h1', 'yc-page-h', '速算训练 · 资料分析公式'));
+    colMain.appendChild(el('p', 'yc-page-s', '24 个必考公式分类速查 + 点选类别出题 + 做错立即看完整解析'));
     calcStats = lsGet('ycgk-pc-calc-v1') || { best: 0, rounds: 0 };
-    var card = el('div', 'yc-card');
-    card.innerHTML =
-      '<div class="yc-calc-meta"><span>第 <b class="yc-c-no">1</b> / 10 题</span><span>⏱ <b class="yc-c-time">0</b> 秒</span></div>' +
-      '<div class="yc-calc-q">—</div>' +
-      '<div class="yc-calc-in"><input type="number" inputmode="numeric" placeholder="答案" aria-label="答案"><button type="button" class="yc-btn pri">提交</button></div>' +
-      '<div class="yc-calc-feed" style="text-align:center;margin-top:14px;font-size:14px;color:#6B7280;min-height:22px"></div>';
-    colMain.appendChild(card);
-    var types = ['+', '−', '×'];
-    var qs = [], qi = 0, t0 = 0, timer = null, rightN = 0;
-    function gen() {
-      var t = types[Math.floor(Math.random() * types.length)];
-      var a, b, ans;
-      if (t === '+') { a = 20 + Math.floor(Math.random() * 480); b = 20 + Math.floor(Math.random() * 480); ans = a + b; }
-      else if (t === '−') { a = 100 + Math.floor(Math.random() * 880); b = Math.floor(Math.random() * a); ans = a - b; }
-      else { a = 12 + Math.floor(Math.random() * 88); b = 12 + Math.floor(Math.random() * 88); ans = a * b; }
-      return { s: a + ' ' + t + ' ' + b + ' = ?', a: ans };
+
+    /* ① 公式速查区：大类 tab + 小类公式卡，每张卡可"练这类" */
+    var fp = el('section', 'yc-card yc-cf-panel');
+    fp.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">📐 资料分析公式速查（点「练这类」只出该公式的题）</span></div>';
+    var tabs = el('div', 'yc-cf-tabs');
+    var list = el('div', 'yc-cf-list');
+    var activeCat = 0;
+    function paintFormulas() {
+      tabs.innerHTML = '';
+      CALC_CATS.forEach(function (c, ci) {
+        var t = el('button', 'yc-cf-tab' + (ci === activeCat ? ' on' : ''), c.g);
+        t.type = 'button';
+        t.addEventListener('click', function () { activeCat = ci; paintFormulas(); });
+        tabs.appendChild(t);
+      });
+      list.innerHTML = '';
+      CALC_CATS[activeCat].items.forEach(function (it, ii) {
+        var cardF = el('div', 'yc-cf-item');
+        cardF.innerHTML = '<div class="yc-cf-item-h">' + esc(it.t) + '</div>' +
+          '<div class="yc-cf-f">' + esc(it.f) + '</div>' +
+          '<div class="yc-cf-tip">💡 ' + esc(it.tip) + '</div>';
+        var pb = el('button', 'yc-cf-pra', '练这类 ›');
+        pb.type = 'button';
+        pb.addEventListener('click', function () { startRound(activeCat, ii); cardQ.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+        cardF.appendChild(pb);
+        list.appendChild(cardF);
+      });
+    }
+    fp.appendChild(tabs); fp.appendChild(list);
+    colMain.appendChild(fp);
+    paintFormulas();
+
+    /* ② 答题区 */
+    var cardQ = el('div', 'yc-card');
+    cardQ.innerHTML =
+      '<div class="yc-calc-bar"><button type="button" class="yc-calc-bar-b on" data-scope="all">🎯 综合练习（全部公式）</button>' +
+      '<span style="font-size:13px;color:#6B7280">当前范围：<b class="yc-calc-scope-name">全部公式</b></span></div>' +
+      '<div class="yc-calc-meta"><span>第 <b class="yc-c-no">1</b> / 10 题</span><span>⏱ <b class="yc-c-time">0</b> 秒</span><span class="yc-calc-score" style="color:#15803D"></span></div>' +
+      '<div class="yc-calc-q">选择类别后开始，或点上方「综合练习」</div>' +
+      '<div class="yc-calc-in"><input type="number" inputmode="decimal" step="0.1" placeholder="答案" aria-label="答案"><button type="button" class="yc-btn pri yc-calc-submit">提交</button></div>' +
+      '<div class="yc-calc-solbox"></div>';
+    colMain.appendChild(cardQ);
+
+    var qs = [], qi = 0, t0 = 0, timer = null, rightN = 0, scope = null, locked = false;
+    function pickGen() {
+      if (scope) return scope.it.gen;
+      return CALC_FLAT[Math.floor(Math.random() * CALC_FLAT.length)].it.gen;
     }
     function show() {
-      card.querySelector('.yc-c-no').textContent = qi + 1;
-      card.querySelector('.yc-calc-q').textContent = qs[qi].s;
-      card.querySelector('input').value = '';
-      card.querySelector('input').focus();
+      locked = false;
+      cardQ.querySelector('.yc-c-no').textContent = qi + 1;
+      cardQ.querySelector('.yc-calc-q').textContent = qs[qi].q;
+      cardQ.querySelector('.yc-calc-solbox').innerHTML = '';
+      var inp = cardQ.querySelector('input'); inp.value = ''; inp.focus();
     }
-    function start() {
-      qs = []; for (var i = 0; i < 10; i++) qs.push(gen());
+    function startRound(ci, ii) {
+      if (ci === null || ci === undefined) { scope = null; cardQ.querySelector('.yc-calc-scope-name').textContent = '全部公式'; }
+      else { scope = { c: ci, i: ii, it: CALC_CATS[ci].items[ii] }; cardQ.querySelector('.yc-calc-scope-name').textContent = CALC_CATS[ci].g + ' · ' + CALC_CATS[ci].items[ii].t; }
+      var barBtns = cardQ.querySelectorAll('.yc-calc-bar-b[data-scope]');
+      for (var i = 0; i < barBtns.length; i++) barBtns[i].classList.toggle('on', scope === null);
+      qs = []; for (var j = 0; j < 10; j++) qs.push(pickGen()());
       qi = 0; rightN = 0; t0 = Date.now();
-      timer = setInterval(function () { card.querySelector('.yc-c-time').textContent = Math.round((Date.now() - t0) / 1000); }, 500);
+      if (timer) clearInterval(timer);
+      timer = setInterval(function () { cardQ.querySelector('.yc-c-time').textContent = Math.round((Date.now() - t0) / 1000); }, 500);
+      cardQ.querySelector('.yc-calc-score').textContent = '';
       show();
     }
     function submit() {
-      var v = parseInt(card.querySelector('input').value, 10);
-      if (isNaN(v)) { toast('先填答案'); return; }
-      var feed = card.querySelector('.yc-calc-feed');
-      if (v === qs[qi].a) { rightN++; feed.textContent = '✓ 对了'; feed.style.color = '#15803D'; }
-      else { feed.textContent = '✗ 错了，正确答案 ' + qs[qi].a; feed.style.color = '#DC2626'; }
+      if (locked) { next(); return; }
+      var raw = cardQ.querySelector('input').value;
+      if (raw === '') { toast('先填答案'); return; }
+      var v = parseFloat(raw), q = qs[qi];
+      if (isNaN(v)) { toast('答案要是数字'); return; }
+      locked = true;
+      var ok = Math.abs(v - q.a) < 0.051;
+      var box = cardQ.querySelector('.yc-calc-solbox');
+      if (ok) rightN++;
+      var stepsHtml = q.steps.map(function (s, idx) {
+        return '<div class="yc-calc-sol-row">' + (idx === q.steps.length - 1 ? '<b>' + esc(s) + '</b>' : esc(s)) + '</div>';
+      }).join('');
+      box.innerHTML = '<div class="yc-calc-sol' + (ok ? ' ok' : '') + '">' +
+        '<div class="yc-calc-sol-h">' + (ok ? '✓ 答对了' : '✗ 答错了 · 正确答案 <span class="yc-calc-ans">' + q.a + '</span>') + '</div>' +
+        '<div class="yc-calc-sol-row"><b>解题步骤：</b></div>' + stepsHtml +
+        '<div class="yc-calc-sol-row" style="color:#6B7280;margin-top:6px">💡 ' + esc(q.tip || '') + '</div>' +
+        '<div style="margin-top:10px"><button type="button" class="yc-btn pri" data-next>' + (qi >= 9 ? '看本轮成绩 ›' : '下一题 ›') + '</button></div>' +
+        '</div>';
+      box.querySelector('[data-next]').addEventListener('click', next);
+      cardQ.querySelector('.yc-calc-score').textContent = '已答 ' + (qi+1) + ' · 对 ' + rightN;
+      cardQ.querySelector('.yc-btn.submit');
+    }
+    function next() {
       qi++;
       if (qi >= 10) {
         clearInterval(timer);
         var secs = Math.round((Date.now() - t0) / 1000);
         calcStats.rounds++; if (rightN > calcStats.best) calcStats.best = rightN;
         lsSet('ycgk-pc-calc-v1', calcStats);
-        card.querySelector('.yc-calc-q').textContent = rightN + ' / 10';
-        feed.innerHTML = '本轮用时 ' + secs + ' 秒 · 历史最佳 ' + calcStats.best + ' 题 <button type="button" class="yc-btn pri" data-again>再来一轮</button>';
-        feed.style.color = '#1F2937';
-        feed.querySelector('[data-again]').addEventListener('click', start);
-      } else {
-        setTimeout(show, 500);
+        cardQ.querySelector('.yc-calc-q').textContent = rightN + ' / 10';
+        cardQ.querySelector('.yc-calc-in').style.display = 'none';
+        var box = cardQ.querySelector('.yc-calc-solbox');
+        box.innerHTML = '<div class="yc-calc-sol ok"><div class="yc-calc-sol-h">本轮完成：答对 ' + rightN + ' / 10</div>' +
+          '<div class="yc-calc-sol-row">用时 ' + secs + ' 秒 · 历史最佳 ' + calcStats.best + ' 题 · 累计 ' + calcStats.rounds + ' 轮</div>' +
+          '<div style="margin-top:10px"><button type="button" class="yc-btn pri" data-again>再来一轮</button></div></div>';
+        box.querySelector('[data-again]').addEventListener('click', function () { cardQ.querySelector('.yc-calc-in').style.display = 'flex'; startRound(scope ? scope.c : null, scope ? scope.i : null); });
+        return;
       }
+      cardQ.querySelector('.yc-calc-in').style.display = 'flex';
+      show();
     }
-    card.querySelector('button').addEventListener('click', submit);
-    card.querySelector('input').addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
-    start();
+    cardQ.querySelector('[data-scope]').addEventListener('click', function () { startRound(null, null); cardQ.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+    cardQ.querySelector('.yc-calc-submit').addEventListener('click', submit);
+    cardQ.querySelector('input').addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+    startRound(null, null);
   }
 
   /* ---------- 视图：学习报告 ---------- */
