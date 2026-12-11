@@ -204,6 +204,12 @@
     wr.addEventListener('click', function () { leaveHome(); reactTab('wrong'); });
     home.appendChild(wr);
 
+    /* AI语音面试官（仅手机/平板：本脚本只在≤1023px运行，PC端天然无入口） */
+    var iv = el('button', 'ycmb-wide', '<span class="ic">🎤</span><span class="tx"><span class="nm">AI面试官</span><span class="ct">结构化面试 · 开口陪练 · 免费内测</span></span><span class="ar">›</span>');
+    iv.type = 'button';
+    iv.addEventListener('click', function () { location.href = './interview.html'; });
+    home.appendChild(iv);
+
     /* 核心四宫格 */
     home.appendChild(el('div', 'ycmb-sec', '<h3>常用功能</h3><span></span>'));
     var g4 = el('div', 'ycmb-grid4');
