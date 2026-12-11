@@ -7040,8 +7040,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     if (quiz) {
       if (p.r === 'mokao') { quiz = null; } /* 进入模考视图即结束逐题练习 */
       else if (quiz._internal) { quiz._internal = false; /* 程序内部跳转（beginQuiz），保留答题态 */ }
-      else if (p.r === 'qbank' && quiz) {
-        /* 12-12质检根治：hashchange 回到 qbank 视图（专项练习入口 beginQuiz 置 hash 后异步再渲染、_internal 已被同步 render 复位）不算用户离开——否则刚开的练习被自己「退出」（P0-2误杀竞态，报告行7037-7045） */
+      else if (p.r === 'qbank') {
+        /* 12-12质检根治v2：quiz 住在 qbank 视图，任何入口（3D/图推/判断/专项/资料放题）beginQuiz 后 hash 都变#/qbank——_internal 复位时序偶发竞态导致刚开的练习被误杀（站长实测5轮中复现）。改为：quiz 存在且路由= qbank 一律保留，只有用户离开 qbank 路由才退出 */
       }
       else {
         /* 做题中途点侧栏按钮：视为退出本次练习（已答题已记录），跳到目标页（P0-2 跳转卡死修复） */
