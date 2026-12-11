@@ -7125,7 +7125,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
           '<button type="button" data-u="#/mokao"><i class="mini-ic" style="background:#DCF3E4;color:#15803D">🏆</i><span class="mini-tx"><b>模考大赛</b></span></button>' +
         '</div>' +
       '</div>' +
-      '<div class="yc-hero-r"><div class="yc-hero-glow"><img class="yc-hero-mascot" data-src="./assets/yc-mascot-chengcheng.png?v=1" alt="吉祥物成成" loading="lazy"></div></div>';
+      '<div class="yc-hero-r"><div class="yc-hero-glow"><img class="yc-hero-mascot" data-src="' + (window.__YC_CDN || '') + '/assets/yc-mascot-chengcheng.png?v=1" data-fallback="./assets/yc-mascot-chengcheng.png?v=1" alt="吉祥物成成" loading="lazy" onerror="this.onerror=null;this.src=this.dataset.fallback"></div></div>';
     hero.querySelector('#ycStartLearn').addEventListener('click', function () {
       enterApp(); render(); try { window.scrollTo(0, 0); } catch (e) {}
       toast('已进入学习模式，左侧是全部功能入口');
