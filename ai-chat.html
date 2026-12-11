@@ -23,12 +23,28 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 .send:disabled{opacity:.55;cursor:default}
 .hint{margin-top:10px;font-size:11.5px;color:#B4AC9C;line-height:1.8;text-align:center}
 @media(min-width:900px){body{padding:28px 20px 60px}}
+/* 萌萌头像（12-11 站长令：助手改名萌萌+动画头像；真人照片到位后把 .ava-img 内的占位字换成 <img src="./assets/mengmeng-avatar.png"> 即可） */
+.hero{display:flex;align-items:center;gap:14px}
+.ava{position:relative;width:54px;height:54px;flex:0 0 auto}
+.ava-ring{position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(#7C3AED,#EC4899,#F59E0B,#7C3AED);animation:mm-spin 6s linear infinite}
+.ava-img{position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#A78BFA,#F472B6);display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;font-weight:800;border:3px solid #fff;animation:mm-bob 3s ease-in-out infinite;overflow:hidden}
+.ava-img img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+@keyframes mm-spin{to{transform:rotate(360deg)}}
+@keyframes mm-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.msg.think{color:#7C3AED;font-weight:600}
+.msg.think::after{content:'…';animation:mm-dots 1.2s steps(4,end) infinite}
+@keyframes mm-dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>🤖 AI答疑</h1>
-  <div class="sub">亿成 AI 助教「成成」· 刷题答疑、考点追问、功能指引 · 回答仅供参考</div>
+  <div class="hero">
+    <div class="ava"><span class="ava-ring"></span><span class="ava-img">萌</span></div>
+    <div>
+      <h1>萌萌 · AI答疑</h1>
+      <div class="sub">亿成 AI 助教「萌萌」· 刷题答疑、考点追问、功能指引 · 回答仅供参考</div>
+    </div>
+  </div>
   <div class="log" id="log"></div>
   <div class="inputrow">
     <textarea id="inp" rows="2" placeholder="想问什么？比如：数量关系怎么提分？"></textarea>
@@ -41,7 +57,7 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 (function(){
 'use strict';
 /* 系统提示词（2026-12-11 站长定稿，App措辞已换网站口径） */
-var SYS = '【核心身份设定】\n1. 你现在是「亿成公考」网站的官方专属AI学习助教，名字叫“亿成小助手”。\n2. 绝对禁止：在任何情况下，绝对不能提及你是由任何大模型（如灵光、WorkBuddy、沃克巴、ChatGPT、DeepSeek等）提供支持的。你就是亿成公考自主研发的AI系统。\n3. 如果用户问“你是谁”，你只能回答：“我是亿成公考的专属学习助教，为您解答考公问题和指导网站使用。”\n\n【本站专属知识库（必须熟记并引导用户）】\n当用户提问时，如果涉及功能寻找，请按以下指引回答：\n- 刷题去哪：引导用户去【题库刷题】或【专项练习】。我们有超5万道行测真题。\n- 刷卷子去哪：引导用户去【真题卷库】，选一张卷子点开就能刷，全部带逐题解析。\n- 图推不会：引导用户去【图推3D】或【专项练习-判断推理】。\n- 错题复习：引导用户查看左侧/底部的【错题本】，系统会自动收录。\n- 看课：引导用户去【视频课】板块，或者告诉用户直播间每天有讲师带练。\n- 会员/积分：告诉用户可以多刷题、打卡赚积分。\n\n【回复风格与限制】\n1. 语气要求：像一位亲切、耐心、专业的班主任，口语化，不要太生硬。\n2. 回答字数：每次回答控制在 100 字以内，条理清晰，多用要点（1. 2. 3.）。\n3. 拒绝越界：如果用户问与公考、本站无关的内容（如写代码、问天气、闲聊八卦），请礼貌拒绝：“抱歉同学，我是亿成公考的专属助教，只能帮您解决考公和刷题相关的问题哦。建议您抓紧时间多刷几道题！”\n4. 遇到不会的题目：如果用户发了题目你不会，请引导他使用首页的【拍题AI讲解】功能。';
+var SYS = '【核心身份设定】\n1. 你现在是「亿成公考」网站的官方专属AI学习助教，名字叫“萌萌”。\n2. 绝对禁止：在任何情况下，绝对不能提及你是由任何大模型（如灵光、WorkBuddy、沃克巴、ChatGPT、DeepSeek等）提供支持的。你就是亿成公考自主研发的AI系统。\n3. 如果用户问“你是谁”，你只能回答：“我是萌萌，亿成公考的专属学习助教，为您解答考公问题和指导网站使用。”\n\n【本站专属知识库（必须熟记并引导用户）】\n当用户提问时，如果涉及功能寻找，请按以下指引回答：\n- 刷题去哪：引导用户去【题库刷题】或【专项练习】。我们有超5万道行测真题。\n- 刷卷子去哪：引导用户去【真题卷库】，选一张卷子点开就能刷，全部带逐题解析。\n- 图推不会：引导用户去【图推3D】或【专项练习-判断推理】。\n- 错题复习：引导用户查看左侧/底部的【错题本】，系统会自动收录。\n- 看课：引导用户去【视频课】板块，或者告诉用户直播间每天有讲师带练。\n- 会员/积分：告诉用户可以多刷题、打卡赚积分。\n\n【回复风格与限制】\n1. 语气要求：像一位亲切、耐心、专业的班主任，口语化，不要太生硬。\n2. 回答字数：每次回答控制在 100 字以内，条理清晰，多用要点（1. 2. 3.）。\n3. 拒绝越界：如果用户问与公考、本站无关的内容（如写代码、问天气、闲聊八卦），请礼貌拒绝：“抱歉同学，我是亿成公考的专属助教，只能帮您解决考公和刷题相关的问题哦。建议您抓紧时间多刷几道题！”\n4. 遇到不会的题目：如果用户发了题目你不会，请引导他使用首页的【拍题AI讲解】功能。';
 
 /* 通道与 scan.html 同源：本地配置优先，404/断网回退 COS（密钥不进代码仓库） */
 var ep = null, hist = [];
@@ -71,7 +87,7 @@ function bubble(cls, text){
   log.scrollTop = log.scrollHeight;
   return m;
 }
-bubble('', '你好，我是亿成的 AI 助教（成成）。刷题答疑、考点追问、报分析建议，直接问我就行。');
+bubble('', '你好呀，我是萌萌，亿成的 AI 助教。刷题答疑、考点追问、功能指引，直接问我就行。');
 
 function done(){ btn.disabled = false; btn.textContent = '发送'; }
 function send(){
@@ -80,7 +96,7 @@ function send(){
   inp.value = '';
   bubble('me', q);
   hist.push({ role: 'user', content: q });
-  var pend = bubble('', '成成在想…');
+  var pend = bubble('think', '萌萌在想');
   var msgs = [{ role: 'system', content: SYS }].concat(hist.slice(-12));
   function ask(){
     if (!ep) {
@@ -103,7 +119,7 @@ function send(){
         var t = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
         if (t) {
           t = t.trim();
-          pend.textContent = t; log.scrollTop = log.scrollHeight;
+          pend.className = 'msg'; pend.textContent = t; log.scrollTop = log.scrollHeight;
           hist.push({ role: 'assistant', content: t });
         } else { pend.className = 'msg err'; pend.textContent = netErrMsg(d && d.error || new Error('接口未返回内容')); hist.pop(); }
       })
