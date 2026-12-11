@@ -251,8 +251,8 @@
     <link rel="stylesheet" href="./assets/yc-fourtab.css?v=1">
         <link href="./assets/material-icons.css?v=1" rel="stylesheet">
     <!-- 手机端/平板 UI 重构 v1：仅 ≤1023px 生效，PC 零影响（施工约束：独立文件，index.html 仅此两行） -->
-    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=2">
-    <script src="./assets/yc-mobile-ui.js?v=3" defer></script>
+    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=1">
+    <script src="./assets/yc-mobile-ui.js?v=2" defer></script>
     <script>
     /* base.js 走 COS（国内秒下），失败回退本站；顶层代码自带 DOM 就绪判断，异步执行安全 */
     (function(){
@@ -1368,10 +1368,7 @@ document.addEventListener('click', function(e){
     }catch(e){}
   }
   function refreshPtsShort(){
-    var logged=false;
-    try{ var _a=JSON.parse(localStorage.getItem("yicheng-gk-account-v1")||"null"); logged=!!(_a&&_a.tail); }catch(e){}
-    /* 未登录（含已退出）不显示积分数值，只留图标（站长12-11令：退出就没有积分） */
-    document.getElementById("ycPtsShort").textContent = logged ? (getPoints().balance || 0) : "";
+    document.getElementById("ycPtsShort").textContent = getPoints().balance || 0;
   }
   function dailyBonus(){
     var p = getPoints();
@@ -5517,7 +5514,7 @@ document.addEventListener('click', function(e){
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-invite.js?v=5" onerror="var s=document.createElement('script');s.src='./assets/yc-invite.js?v=5';document.head.appendChild(s);"></script>
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=9" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=9';document.head.appendChild(s);"></script>
 <script src="./assets/yc-guestcap.js?v=3" onerror="var s=document.createElement('script');s.src='https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-guestcap.js?v=3';document.head.appendChild(s);"></script>
-<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-account.js?v=19" onerror="var s=document.createElement('script');s.src='./assets/yc-account.js?v=19';document.head.appendChild(s);"></script>
+<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-account.js?v=18" onerror="var s=document.createElement('script');s.src='./assets/yc-account.js?v=18';document.head.appendChild(s);"></script>
 <script>
 /* ---------- 全板块登录权限管控（v1） ----------
    规则：首页允许游客浏览；视频/刷题/速算/错题本/专项练习/空间构造等所有学习板块
@@ -6213,7 +6210,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   var FIVE = ['changshi', 'yanyu', 'panduan', 'shuliang', 'ziliao'];
   var SIX = ['changshi', 'yanyu', 'panduan', 'shuliang', 'ziliao', 'zhengzhi']; /* 六模块口径：图形推理归判断推理专项，不单列 */
   var QBANK_MODS = ['changshi', 'yanyu', 'panduan', 'tuitui', 'shuliang', 'ziliao', 'zhengzhi']; /* 2026-12-11图形推理入口拍板令B：判断推理板块下单列「图形推理」模块卡，点进只刷tuitui题池(2245道)，测评/弱项智能选题仍走SIX六模块 */
-  function modName(k) { if (k === 'assess') return '学习测评'; for (var i = 0; i < MODS.length; i++) if (MODS[i].k === k) return MODS[i].n; return k; }
+  function modName(k) { if (k === 'assess') return '水平测试'; for (var i = 0; i < MODS.length; i++) if (MODS[i].k === k) return MODS[i].n; return k; }
   var SEARCH_MAP = [
     { kw: ['常识'], k: 'changshi' }, { kw: ['言语', '逻辑填空', '片段阅读'], k: 'yanyu' },
     { kw: ['判断', '图形推理', '类比', '定义判断'], k: 'panduan' }, { kw: ['数量', '数学'], k: 'shuliang' },
@@ -6791,6 +6788,41 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '/* 护眼主题 */',
     'html[data-theme="eye"] body{background:#EAF2E8!important}',
     'html[data-theme="eye"] .yc-card,html[data-theme="eye"] .yc-mod,html[data-theme="eye"] .yc-qk,html[data-theme="eye"] .yc-ml-item,html[data-theme="eye"] .yc-qcard{background:#F4FAF3;border-color:#cfe4cd}',
+    /* 水平测试 + 专属测评报告（2026-12-11站长令：多选方向+考试时间预估+五维诊断+红章） */
+    '.yc-chipset{display:flex;flex-wrap:wrap;gap:8px}',
+    '.yc-chipset .yc-pchip{border:1px solid #E8ECF2;background:#F5F7FA;color:#374151;border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer;font-family:inherit;transition:all .15s}',
+    '.yc-chipset .yc-pchip:hover{border-color:#BFE0C8;color:#15803D}',
+    '.yc-chipset .yc-pchip.on{background:#EAF4EC;border-color:#15803D;color:#15803D;font-weight:700}',
+    '.yc-dir-est{margin-top:12px;background:#F0F6F1;border:1px solid #D7E8DB;border-radius:10px;padding:10px 14px;font-size:13.5px;color:#1F4D2E;line-height:1.9}',
+    '.yc-dir-est b{color:#15803D}',
+    '.yc-ar{position:relative;background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:26px 30px;margin-bottom:16px;overflow:hidden}',
+    '.yc-ar-hd{text-align:center;padding-bottom:14px;border-bottom:2px solid #15803D;margin-bottom:18px}',
+    '.yc-ar-hd h2{font-size:21px;color:#1F2937;letter-spacing:2px}',
+    '.yc-ar-hd p{font-size:12.5px;color:#9CA3AF;margin-top:6px}',
+    '.yc-ar-greet{font-size:15.5px;font-weight:800;color:#15803D;margin-bottom:4px}',
+    '.yc-ar-dim{margin-bottom:16px}',
+    '.yc-ar-dim h4{font-size:14.5px;color:#1F2937;margin-bottom:8px}',
+    '.yc-ar-bar{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:13px;color:#4B5563}',
+    '.yc-ar-bar .lbl{flex:0 0 64px}',
+    '.yc-ar-bar .trk{flex:1;height:10px;background:#F5F7FA;border-radius:6px;overflow:hidden}',
+    '.yc-ar-bar .fil{height:100%;border-radius:6px;background:linear-gradient(90deg,#2FB56E,#15803D)}',
+    '.yc-ar-bar .fil.weak{background:linear-gradient(90deg,#F87171,#DC2626)}',
+    '.yc-ar-bar .v{flex:0 0 96px;text-align:right;color:#6B7280;font-size:12.5px}',
+    '.yc-ar-note{font-size:13px;line-height:1.8;color:#4B5563;background:#F5F7FA;border-radius:10px;padding:10px 14px}',
+    '.yc-ar-note.warn{background:#FFF7E6;border:1px solid #F1D9A8;color:#92600A}',
+    '.yc-ar-note.good{background:#F0F6F1;border:1px solid #D7E8DB;color:#1F4D2E}',
+    '.yc-ar-plan{border:1px dashed #CBE4D0;background:#FAFDFB;border-radius:12px;padding:16px 18px}',
+    '.yc-ar-plan h4{font-size:14.5px;color:#15803D;margin-bottom:10px}',
+    '.yc-ar-plan .pl-row{display:flex;gap:10px;font-size:13.5px;color:#374151;line-height:1.8;margin-bottom:6px}',
+    '.yc-ar-plan .pl-row .pl-t{flex:0 0 128px;font-weight:700;color:#15803D}',
+    '.yc-ar-stamp{position:absolute;right:26px;bottom:70px;width:118px;height:118px;border:3.5px solid rgba(220,38,38,.72);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(220,38,38,.78);transform:rotate(-14deg);pointer-events:none;font-weight:900}',
+    '.yc-ar-stamp .st1{font-size:15px;letter-spacing:2px}',
+    '.yc-ar-stamp .st2{font-size:10.5px;margin-top:3px;letter-spacing:1px}',
+    '.yc-ar-stamp .st-star{font-size:14px;margin:2px 0}',
+    '.yc-ar-foot{font-size:12px;color:#9CA3AF;text-align:right;margin-top:10px}',
+    'html[data-theme="dark"] .yc-ar{background:#1d2025;border-color:#2a2d33}',
+    'html[data-theme="dark"] .yc-ar-note{background:#23262c;color:#B8BEC9}',
+    'html[data-theme="dark"] .yc-ar-plan{background:#1d2025;border-color:#2a2d33}',
     '}',
     ''
   ].join('\n');
@@ -6808,6 +6840,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       '<button type="button" class="yc-nav-a" data-u="#/qbank">行测学习</button>' +
       '<button type="button" class="yc-nav-a" data-u="#/shenlun">申论学习</button>' +
     '</nav>' +
+    '<div class="yc-search"><span class="yc-s-ic">🔍</span><input type="text" placeholder="搜题 / 搜知识点，如：资料分析、模考" aria-label="全局搜索"></div>' +
     '<div class="yc-hd-right">' +
       '<button type="button" class="yc-chip" data-chip="pts">💰 积分 <b>0</b></button>' +
       '<button type="button" class="yc-me-btn" title="个人中心">👤 <span>个人中心</span></button>' +
@@ -6840,6 +6873,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   sbItem({ r: 'common', ic: '💡', t: '常识知识' });
   sbItem({ r: 'news', ic: '📰', t: '今日时政' });
   sbItem({ r: 'calc', ic: '⚡', t: '速算训练' });
+  sbItem({ r: 'assess', ic: '🎓', t: '水平测试' });
   sbItem({ r: 'knowledge', ic: '🧩', t: '知识拆解' });
   sbItem({ r: 'graph3d', ic: '🧊', t: '图形3D强化练习' });
   sbItem({ r: 'plan', ic: '🗓️', t: '学习计划' });
@@ -6863,12 +6897,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 
   function refreshHeader() {
     var pts = hd.querySelector('[data-chip="pts"]');
-    if (pts) {
-      var logged = !!(accInfo() && accInfo().tail);
-      var b = pts.querySelector('b');
-      /* 未登录（含已退出）只显示「积分」二字，不显示数值（站长12-11令） */
-      if (b) { b.textContent = logged ? pointsBalance() : ''; b.style.display = logged ? '' : 'none'; }
-    }
+    if (pts) pts.querySelector('b').textContent = pointsBalance();
     /* 顶栏右侧固定为「积分 + 个人中心」，不再显示尾号/打卡（亿成老师17:07令） */
   }
   hd.addEventListener('click', function (e) {
@@ -6910,6 +6939,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       try{ window.scrollTo(0,0); }catch(e){}
     }
   });
+  var searchInput = hd.querySelector('.yc-search input');
+  searchInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') doSearch(searchInput.value); });
 
   /* ---------- 落地页/应用态（BALA式：点开始学习才出现侧边栏） ---------- */
   var K_ENTERED = 'ycgk.pc-entered-v1';
@@ -7019,7 +7050,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         '<div class="yc-hero-ctas">' +
           '<button type="button" class="yc-go" id="ycStartLearn">开始学习</button>' +
           '<button type="button" class="yc-cta2" data-u="./materials.html">资料合集</button>' +
-          '<button type="button" class="yc-cta2" id="ycMustreadBtn">进站必读</button>' +
+          '<button type="button" class="yc-cta2" id="ycMustreadBtn">' + (lsGet('yicheng-gk-assess-report-v1') ? '📊 我的测评报告' : '进站必读') + '</button>' +
         '</div>' +
         /* 首屏彩色四卡：从哪开始练（行测题库/专项练习/申论题库/模考大赛）上移到开始学习下方 */
         '<div class="yc-hero-mini">' +
@@ -7034,9 +7065,13 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       enterApp(); render(); try { window.scrollTo(0, 0); } catch (e) {}
       toast('已进入学习模式，左侧是全部功能入口');
     });
-    /* 进站必读/学习测评：进入应用态后直达对应页（K_ENTERED 单一真源，先进入再跳转） */
+    /* 进站必读/学习测评：进入应用态后直达对应页（K_ENTERED 单一真源，先进入再跳转）
+       2026-12-11站长令：已做过测评报告的同学不再跳进站必读，直达水平测试页看报告 */
     hero.querySelector('#ycMustreadBtn').addEventListener('click', function () {
-      enterApp(); location.hash = '#/mustread'; render();
+      enterApp();
+      if (lsGet('yicheng-gk-assess-report-v1')) location.hash = '#/assess';
+      else location.hash = '#/mustread';
+      render();
     });
     hero.querySelectorAll('.yc-cta2[data-u]').forEach(function (b) {
       b.addEventListener('click', function () { location.href = b.dataset.u; });
@@ -7087,7 +7122,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     ]);
     var sec4 = lfSec('数据与我的', [
       { ic: '📊', t: '学习报告', s: '学情数据，一目了然', u: '#/report' },
-      { ic: '🎓', t: '学习测评', s: '十分钟摸清底子', u: '#/assess' },
+      { ic: '🎓', t: '水平测试', s: '每模块5题，测出短板和计划', u: '#/assess' },
       { ic: '👤', t: '个人中心', s: '账号设置与备考信息', u: '#/me' },
       { ic: '⭐', t: '收藏', s: '重点题目，随时回看', u: '#/fav' },
       { ic: '📒', t: '题目笔记', s: '刷题笔记，沉淀思路', u: '#/notes' },
@@ -7113,13 +7148,13 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     steps.innerHTML =
       '<div class="yc-card-h"><span class="yc-card-t">🧭 进站必读 · 三步上手</span><button type="button" class="yc-plan-go" data-g="#/mustread">看完整必读 ›</button></div>' +
       '<div class="yc-step"><b>1</b><div><h3>考什么</h3><p>先定方向：地区 + 考试类别 + 考试时间，首页和练习自动按方向匹配。</p><button type="button" class="yc-btn pri" data-g="#/mustread">去定方向</button></div></div>' +
-      '<div class="yc-step"><b>2</b><div><h3>什么水平</h3><p>做个学习测评摸底，或直接开刷，做完自动出正确率。</p><button type="button" class="yc-btn pri" data-g="#/assess">去测评</button> <button type="button" class="yc-btn ghost" data-g="#/special">直接刷题</button></div></div>' +
+      '<div class="yc-step"><b>2</b><div><h3>什么水平</h3><p>做个水平测试摸底，或直接开刷，做完当场出诊断报告。</p><button type="button" class="yc-btn pri" data-g="#/assess">去测评</button> <button type="button" class="yc-btn ghost" data-g="#/special">直接刷题</button></div></div>' +
       '<div class="yc-step"><b>3</b><div><h3>练什么</h3><p>按学习计划每天刷一轮，弱项自动优先，考前参加模考练节奏。</p><button type="button" class="yc-btn pri" data-g="#/plan">看学习计划</button></div></div>';
     colMain.appendChild(steps);
 
     var assessCard = el('section', 'yc-card');
     assessCard.innerHTML =
-      '<div class="yc-card-h"><span class="yc-card-t">🎓 学习测评</span></div>' +
+      '<div class="yc-card-h"><span class="yc-card-t">🎓 水平测试</span></div>' +
       '<div class="yc-plan-s">选方向 → 自定义组题 → 逐题作答 → 判分出分 → 专属报告，十分钟摸清底子。</div>' +
       '<button type="button" class="yc-btn pri" data-g="#/assess" style="margin-top:12px">开始测评 ›</button>';
     colMain.appendChild(assessCard);
@@ -7648,7 +7683,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     });
   }
   function beginQuiz(mod, list, label) {
-    quiz = { mod: mod, list: list, i: 0, right: 0, t0: Date.now(), answered: false, picks: [], label: label || '' };
+    quiz = { mod: mod, list: list, i: 0, right: 0, t0: Date.now(), answered: false, picks: [], label: label || '', times: [], marks: [], qT0: Date.now() };
     if (parseHash().r !== 'qbank') location.hash = '#/qbank';
     render();
   }
@@ -7658,6 +7693,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     colSide.style.display = 'none';
     colMain.innerHTML = '';
     setActive('');
+    quiz.qT0 = Date.now(); /* 逐题计时起点：用于作答节奏与蒙题识别（2026-12-11站长令） */
     var q = quiz.list[quiz.i];
     var top = el('div', 'yc-quiz-top',
       '<span class="yc-q-title">' + esc(quiz.label || modName(quiz.mod)) + ' · 逐题练习</span>' +
@@ -7708,6 +7744,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       var pickKey = picks.slice().sort().join(',');
       var right = pickKey === key;
       if (right) quiz.right++;
+      quiz.times.push(Math.max(1, Math.round((Date.now() - quiz.qT0) / 1000))); /* 本题作答秒数 */
+      quiz.marks.push(right); /* 本题对错，与 list 下标对齐 */
       recordAnswer(q.module || quiz.mod, q.id, right); /* 混合测评卷按题归属模块记账，单模块卷两者一致 */
       dedupMark(q.id);
       var keyArr = key.split(',');
@@ -7743,11 +7781,26 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var total = quiz.list.length, right = quiz.right, rate = Math.round(right / total * 100);
     var secs = Math.round((Date.now() - quiz.t0) / 1000);
     var mod = quiz.mod;
-    var wasAssess = !!quiz.assess; /* 测评卷标记：交卷后给专属报告入口 */
+    var wasAssess = !!quiz.assess; /* 测评卷：交卷直接出专属测评报告（2026-12-11站长令） */
+    var assessData = null;
+    if (wasAssess) {
+      var per = {};
+      quiz.list.forEach(function (q, i) {
+        var m = q.module || quiz.mod;
+        per[m] = per[m] || { n: 0, c: 0, secs: 0, times: [] };
+        per[m].n++;
+        if (quiz.marks[i]) per[m].c++;
+        var t = quiz.times[i] || 0;
+        per[m].secs += t;
+        per[m].times.push(t);
+      });
+      assessData = { at: new Date().toISOString(), per: per, total: total, right: right, secs: secs, times: quiz.times.slice(), marks: quiz.marks.slice() };
+    }
     quiz = null;
     mnIn.classList.remove('has-side');
     colSide.style.display = 'none';
     colMain.innerHTML = '';
+    if (wasAssess && assessData) { renderAssessReport(assessData); return; }
     setActive('qbank');
     var box = el('div', 'yc-result');
     box.innerHTML =
@@ -7769,13 +7822,6 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var fs = el('div');
     fs.style.marginTop = '6px';
     fs.appendChild(again); fs.appendChild(document.createTextNode(' ')); fs.appendChild(back);
-    /* 测评卷：判分出分后直达专属报告 */
-    if (wasAssess) {
-      var rp = el('button', 'yc-btn pri', '📊 查看专属报告');
-      rp.type = 'button'; rp.style.marginLeft = '6px';
-      rp.addEventListener('click', function () { location.hash = '#/report'; });
-      fs.appendChild(rp);
-    }
     box.appendChild(fs);
     colMain.appendChild(box);
   }
@@ -8096,7 +8142,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       outBtn.style.cssText = 'margin-top:12px;color:#DC2626;border:1px solid #FECACA;background:#fff';
       outBtn.addEventListener('click', function () {
         if (!confirm('退出后清除本机登录状态，再次进入将变为访客；用同一手机号重新登录，进度自动接回。确定退出？')) return;
-        var outKeys = ["yicheng-gk-account-v1", "yicheng-gk-sync-v1", "yicheng-gk-mig-v1", "ycgk-bk2", "ycgk.user.bump.pv", "ycgk.user.bump.qz", "ycgk.user.bump.vid", "yicheng-gk-user-v1", "yicheng-gk-points-v1", "yicheng-gk-points-chk-v1"];
+        var outKeys = ["yicheng-gk-account-v1", "yicheng-gk-sync-v1", "yicheng-gk-mig-v1", "ycgk-bk2", "ycgk.user.bump.pv", "ycgk.user.bump.qz", "ycgk.user.bump.vid", "yicheng-gk-user-v1"];
         outKeys.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
         try { document.cookie = 'ycgk.acc.v1=;max-age=0;path=/;SameSite=Lax'; } catch (e) {}
         try { sessionStorage.removeItem('yc-acc-welcome'); } catch (e) {}
@@ -8150,7 +8196,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       '<div class="yc-step"><b>1</b><div><h3>① 考什么</h3><p>先定方向：地区 + 考试类别 + 考试时间。定好后首页、练习、模考都按你的方向匹配。' +
         (dir && dir.region ? '（当前：' + esc(dir.region) + ' · ' + esc(dir.cat || '') + '）' : '（还没设置）') + '</p>' +
         '<button type="button" class="yc-btn pri" data-g="#/assess">去定方向</button></div></div>' +
-      '<div class="yc-step"><b>2</b><div><h3>② 什么水平</h3><p>花十分钟做个学习测评摸底，心里有数；赶时间就直接开刷，做完自动出正确率。</p>' +
+      '<div class="yc-step"><b>2</b><div><h3>② 什么水平</h3><p>花二十五分钟做个水平测试摸底，认真作答，做完当场出诊断报告和学习计划。</p>' +
         '<button type="button" class="yc-btn pri" data-g="#/assess">先做个测评</button> <button type="button" class="yc-btn ghost" data-g="#/special">直接刷题</button></div></div>' +
       '<div class="yc-step"><b>3</b><div><h3>③ 练什么</h3><p>按学习计划每天刷一轮：常识和言语题量大先上手，弱项自动优先，考前参加模考练节奏。</p>' +
         '<button type="button" class="yc-btn pri" data-g="#/plan">看我的学习计划</button></div></div>';
@@ -8159,77 +8205,299 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     });
   }
 
-  /* ---------- 视图：学习测评（选方向→自定义组题→逐题作答→判分出分→专属报告） ---------- */
+  /* ---------- 视图：水平测试（2026-12-11站长令：多选方向+考试时间预估+每模块5题+五维诊断报告） ---------- */
+  var K_ASSESS_REPORT = 'yicheng-gk-assess-report-v1';
+  var ASSESS_REGIONS = ['河南', '湖北', '湖南', '山东', '广东', '江苏', '浙江', '安徽', '四川', '陕西', '江西', '广西', '云南', '贵州', '河北', '山西', '辽宁', '吉林', '黑龙江', '福建', '甘肃', '内蒙古', '新疆', '宁夏', '青海', '海南', '重庆', '北京', '上海', '天津'];
+  var ASSESS_CATS = ['国考', '省考', '事业编', '教师编', '军队文职', '央国企'];
+  var ASSESS_SLOTS = ['清晨（6:00-8:00）', '上午通勤', '午休', '傍晚（17:00-19:00）', '晚上（19:00后）', '周末全天'];
+  var ASSESS_EARLY_PROV = ['北京', '上海', '江苏', '浙江', '山东', '四川', '天津', '安徽']; /* 提前批省份：2027年度笔试集中在2026年11-12月 */
+  function daysTo(dateStr) {
+    var t = new Date(dateStr + 'T00:00:00');
+    if (isNaN(t.getTime())) return null;
+    return Math.ceil((t.getTime() - new Date(today() + 'T00:00:00').getTime()) / 864e5);
+  }
+  function examEstimate(regions, cats) {
+    var lines = [];
+    var ds = function (d) { var n = daysTo(d); return n === null ? '' : '（还有约 ' + n + ' 天）'; };
+    cats.forEach(function (c) {
+      if (c === '省考') {
+        var early = [], lian = [];
+        (regions || []).forEach(function (r) { if (ASSESS_EARLY_PROV.indexOf(r) > -1) early.push(r); else lian.push(r); });
+        if (lian.length) lines.push('<b>' + esc(lian.join('、')) + ' · 省考</b>：参加联考，预计 <b>2027年3月中下旬</b> 笔试' + ds('2027-03-15') + '，现在开始每天刷题刚好来得及');
+        if (early.length) lines.push('<b>' + esc(early.join('、')) + ' · 省考</b>：属提前批，2027年度笔试集中在 2026年11-12月（已考完），下一轮预计 2027年11-12月；当前可同步准备事业编、国考');
+      } else if (c === '国考') {
+        lines.push('<b>国考</b>：每年 11 月底笔试，2027国考已于 2026年11月29日 笔试，下一轮（2028国考）预计 2027年11月底' + ds('2027-11-25'));
+      } else if (c === '事业编') {
+        lines.push('<b>事业编</b>：各地全年多次，全国统考多在 5月/10月，最近一批预计 2027年5月' + ds('2027-05-20'));
+      } else if (c === '教师编') {
+        lines.push('<b>教师编</b>：各地集中在 3-8 月招聘考试，最近一批预计 2027年3月 起陆续出公告');
+      } else if (c === '军队文职') {
+        lines.push('<b>军队文职</b>：笔试预计 2027年4月 前后' + ds('2027-04-10'));
+      } else if (c === '央国企') {
+        lines.push('<b>央国企</b>：秋招 9-11月、春招 3-4月，最近一批春招预计 2027年3-4月');
+      }
+    });
+    if (!lines.length) return '';
+    return lines.join('<br>') + '<br><span style="font-size:12px;color:#6B7280">※ 具体时间以招考公告为准，出公告后可在个人中心设置考试日期开倒计时</span>';
+  }
+  function assessPick(list, n) { /* 按省考难度优先抽题：省考卷→省考题→中高难度→全池 */
+    var by = function (f) { return shuffle(list.filter(f)); };
+    var p = by(function (q) { return q.exam === '省考' && (q.diff | 0) >= 2; });
+    if (p.length < n) p = p.concat(by(function (q) { return q.exam === '省考'; }));
+    if (p.length < n) p = p.concat(by(function (q) { return (q.diff | 0) >= 2; }));
+    if (p.length < n) p = p.concat(by(function () { return true; }));
+    var out = [], seen = {};
+    for (var i = 0; i < p.length && out.length < n; i++) { if (!seen[p[i].id]) { seen[p[i].id] = 1; out.push(p[i]); } }
+    return out;
+  }
   function viewAssess() {
-    colMain.appendChild(el('h1', 'yc-page-h', '学习测评'));
-    colMain.appendChild(el('p', 'yc-page-s', '选方向 → 自定义组题 → 逐题作答 → 判分出分 → 专属报告'));
+    colMain.appendChild(el('h1', 'yc-page-h', '水平测试'));
+    colMain.appendChild(el('p', 'yc-page-s', '定方向 → 每模块5题切片测试 → 五维诊断 → 当场出专属学习计划'));
+    var saved = lsGet(K_ASSESS_REPORT);
+    if (saved && saved.per) {
+      var sc = el('section', 'yc-card');
+      sc.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">📋 上次测评报告</span></div>' +
+        '<p class="yc-plan-s" style="margin-bottom:12px">' + esc((saved.at || '').slice(0, 10)) + ' 的测评报告与学习计划还在，可以回看；也可以重新测一次看进步。</p>';
+      var vb = el('button', 'yc-btn pri', '查看上次报告 ›');
+      vb.type = 'button';
+      vb.addEventListener('click', function () { renderAssessReport(saved, true); });
+      sc.appendChild(vb);
+      colMain.appendChild(sc);
+    }
     var dir = lsGet('yicheng-gk-dir-v1') || {};
-    /* 第一步：选方向 */
+    dir.regions = dir.regions || (dir.region ? [dir.region] : []);
+    dir.cats = dir.cats || (dir.cat ? [dir.cat] : []);
+    dir.slots = dir.slots || [];
+    /* 第一步：定方向（地区多选 + 类别多选 + 每日学习时段多选） */
     var s1 = el('section', 'yc-card');
-    s1.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">① 选方向</span></div>';
-    var dirRow = el('div', 'yc-me-row', '<span>地区</span>');
-    var region = el('input'); region.type = 'text'; region.placeholder = '如：河南'; region.value = dir.region || '';
-    region.style.cssText = 'flex:1;height:36px;border:1px solid #E8ECF2;border-radius:10px;padding:0 12px;font-family:inherit;box-sizing:border-box';
-    dirRow.appendChild(region); s1.appendChild(dirRow);
-    var catRow = el('div', 'yc-me-row', '<span>类别</span>');
-    var cat = el('select');
-    ['国考', '省考', '事业编', '教师编', '军队文职', '央国企'].forEach(function (c) {
-      var o = el('option', '', c); o.value = c; if ((dir.cat || '省考') === c) o.selected = true; cat.appendChild(o);
-    });
-    cat.style.cssText = 'flex:1;height:36px;border:1px solid #E8ECF2;border-radius:10px;padding:0 12px;font-family:inherit;box-sizing:border-box';
-    catRow.appendChild(cat); s1.appendChild(catRow);
-    var saveDir = el('button', 'yc-btn ghost', '保存方向');
-    saveDir.type = 'button';
-    saveDir.addEventListener('click', function () {
-      if (!region.value.trim()) { toast('先填地区，如：河南'); return; }
-      lsSet('yicheng-gk-dir-v1', { region: region.value.trim(), cat: cat.value, ym: '2027-03', at: new Date().toISOString() });
-      toast('方向已保存：' + region.value.trim() + ' · ' + cat.value);
-    });
-    s1.appendChild(saveDir);
+    s1.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">① 定方向（可多选）</span></div>' +
+      '<div class="yc-plan-s" style="margin-bottom:8px">考哪儿（地区，可多选）：</div>';
+    var pickedR = {}, pickedC = {}, pickedS = {};
+    (dir.regions || []).forEach(function (r) { pickedR[r] = 1; });
+    (dir.cats || []).forEach(function (c) { pickedC[c] = 1; });
+    (dir.slots || []).forEach(function (s) { pickedS[s] = 1; });
+    function chipRow(parent, label, items, picked, otherKey) {
+      if (label) parent.appendChild(el('div', 'yc-plan-s', label));
+      var row = el('div', 'yc-chipset');
+      items.forEach(function (it) {
+        var b = el('button', 'yc-pchip' + (picked[it] ? ' on' : ''), esc(it));
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          if (picked[it]) { delete picked[it]; b.classList.remove('on'); }
+          else { picked[it] = 1; b.classList.add('on'); }
+          refreshEst();
+        });
+        row.appendChild(b);
+      });
+      parent.appendChild(row);
+      if (otherKey) {
+        var oi = el('input');
+        oi.type = 'text'; oi.placeholder = '其他地区，多个用顿号隔开'; oi.value = dir.otherRegions || '';
+        oi.style.cssText = 'margin-top:8px;width:100%;box-sizing:border-box;height:36px;border:1px solid #E8ECF2;border-radius:10px;padding:0 12px;font-family:inherit';
+        oi.addEventListener('input', function () { dir.otherRegions = oi.value; refreshEst(); });
+        parent.appendChild(oi);
+      }
+      return row;
+    }
+    chipRow(s1, null, ASSESS_REGIONS, pickedR, true);
+    chipRow(s1, '考什么（类别，可多选）：', ASSESS_CATS, pickedC, false);
+    chipRow(s1, '每天什么时间段能学习（可多选，学习计划按这个排）：', ASSESS_SLOTS, pickedS, false);
+    var est = el('div', 'yc-dir-est', '选好地区和类别后，这里会告诉你大概什么时候考试。');
+    s1.appendChild(est);
+    function refreshEst() {
+      var rs = Object.keys(pickedR);
+      if (dir.otherRegions && dir.otherRegions.trim()) {
+        dir.otherRegions.trim().split(/[、,，\s]+/).forEach(function (x) { if (x && rs.indexOf(x) < 0) rs.push(x); });
+      }
+      est.innerHTML = examEstimate(rs, Object.keys(pickedC)) || '选好地区和类别后，这里会告诉你大概什么时候考试。';
+    }
+    refreshEst();
     colMain.appendChild(s1);
-    /* 第二步：自定义组题（模块 + 题量） */
+    /* 第二步：水平测试说明 */
     var s2 = el('section', 'yc-card');
-    s2.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">② 自定义组题</span></div>' +
-      '<div class="yc-plan-s" style="margin-bottom:10px">勾选要测的模块（至少 1 个），每个模块出 N 题：</div>';
-    var modRow = el('div'); modRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px';
-    var picked = {};
-    SIX.forEach(function (k) {
-      var meta = null; for (var i = 0; i < MODS.length; i++) if (MODS[i].k === k) meta = MODS[i];
-      var lb = el('label', '', '<input type="checkbox" value="' + k + '"' + (k === 'changshi' ? ' checked' : '') + '> ' + meta.ic + ' ' + meta.n);
-      lb.style.cssText = 'display:flex;align-items:center;gap:6px;font-size:14px;color:#374151;cursor:pointer;background:#F5F7FA;border:1px solid #E8ECF2;border-radius:999px;padding:8px 14px';
-      lb.querySelector('input').addEventListener('change', function (e) { if (e.target.checked) picked[k] = 1; else delete picked[k]; });
-      picked[k] = k === 'changshi' ? 1 : undefined; if (!picked[k]) delete picked[k];
-      modRow.appendChild(lb);
-    });
-    s2.appendChild(modRow);
-    var cntRow = el('div', 'yc-me-row', '<span>每模块题量</span>');
-    var cnt = el('select');
-    [5, 10, 20].forEach(function (n) { var o = el('option', '', n + ' 题'); o.value = n; if (n === 10) o.selected = true; cnt.appendChild(o); });
-    cnt.style.cssText = 'flex:1;height:36px;border:1px solid #E8ECF2;border-radius:10px;padding:0 12px;font-family:inherit;box-sizing:border-box';
-    cntRow.appendChild(cnt); s2.appendChild(cntRow);
+    s2.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">② 水平测试怎么测</span></div>' +
+      '<div class="yc-plan-s" style="line-height:2">六大模块各 5 道题，共 30 题，按省考难度抽取，约 25 分钟。<br>' +
+      '每道题的作答时间会被记录，用来分析你的做题节奏——<b>认真读题作答，报告才准</b>；太快乱点的题会被识别为「未认真作答」，不计入有效结果。<br>' +
+      '做完当场出五维诊断报告和专属学习计划，测完可以随时回来重测看进步。</div>';
     colMain.appendChild(s2);
-    /* 第三步：开始测评 → 逐题作答 → 判分出分 → 专属报告 */
+    /* 第三步：开始测评 */
     var go = el('button', 'yc-btn pri', '开始测评 ›');
     go.type = 'button';
     go.style.cssText = 'width:100%;padding:14px;font-size:16px';
     go.addEventListener('click', function () {
-      var mods = Object.keys(picked);
-      if (!mods.length) { toast('先勾选至少 1 个模块'); return; }
+      var rs = Object.keys(pickedR), cs = Object.keys(pickedC), ss = Object.keys(pickedS);
+      if (dir.otherRegions && dir.otherRegions.trim()) {
+        dir.otherRegions.trim().split(/[、,，\s]+/).forEach(function (x) { if (x && rs.indexOf(x) < 0) rs.push(x); });
+      }
+      if (!rs.length) { toast('先选考哪儿（地区可多选）'); return; }
+      if (!cs.length) { toast('再选考什么（类别可多选）'); return; }
+      lsSet('yicheng-gk-dir-v1', { regions: rs, cats: cs, slots: ss, otherRegions: dir.otherRegions || '', at: new Date().toISOString() });
       if (guestOver()) { try { window.YCGuestCap.showLock('qz'); } catch (e) {} return; }
       toast('题库加载中，稍等一下…');
-      Promise.all(mods.map(loadModule)).then(function () {
+      Promise.all(SIX.map(loadModule)).then(function () {
         var list = [];
-        mods.forEach(function (k) {
-          var pool = poolOf(k).filter(function (q) { return dedupOk(q.id); });
-          if (pool.length < 3) pool = poolOf(k);
-          list = list.concat(shuffle(pool).slice(0, +cnt.value));
+        SIX.forEach(function (k) {
+          var pool = poolOf(k).filter(function (q) { return dedupOk(q.id) && !q.fig; });
+          list = list.concat(assessPick(pool, 5));
         });
         if (!list.length) { toast('题库加载失败，请稍后再试'); return; }
-        beginQuiz('assess', shuffle(list));
-        quiz.assess = true; /* 测评卷：交卷后给「查看专属报告」入口 */
+        beginQuiz('assess', shuffle(list), '水平测试');
+        quiz.assess = true;
       });
     });
     colMain.appendChild(go);
+  }
+
+  /* ---------- 专属测评报告：五维诊断 + 学习计划 + 红章（2026-12-11站长令） ---------- */
+  var ASSESS_REF_SEC = { changshi: 20, yanyu: 45, panduan: 40, shuliang: 60, ziliao: 70, zhengzhi: 30 }; /* 每题参考用时（秒） */
+  function assessTitle(rate) { return rate >= 85 ? '准厅长' : (rate >= 70 ? '准处长' : (rate >= 50 ? '准科长' : '准科员')); }
+  function renderAssessReport(data, fromStorage) {
+    mnIn.classList.remove('has-side');
+    colSide.style.display = 'none';
+    colMain.innerHTML = '';
+    colMain.appendChild(el('h1', 'yc-page-h', '专属测评报告'));
+    var per = data.per || {}, total = data.total || 0, right = data.right || 0;
+    var rate = total ? Math.round(right / total * 100) : 0;
+    var times = data.times || [], marks = data.marks || [];
+    /* 蒙题识别：作答不足5秒视为未认真作答 */
+    var guessIdx = [];
+    times.forEach(function (t, i) { if (t < 5) guessIdx.push(i); });
+    var guessRatio = total ? guessIdx.length / total : 0;
+    /* 五维数据 */
+    var mods = Object.keys(per);
+    var weakSorted = mods.slice().sort(function (a, b) {
+      var ra = per[a].c / per[a].n, rb = per[b].c / per[b].n;
+      if (rb !== ra) return ra - rb;
+      return (per[b].secs / per[b].n) - (per[a].secs / per[a].n);
+    });
+    var half = Math.floor(marks.length / 2);
+    var h1r = half ? marks.slice(0, half).filter(Boolean).length / half : 0;
+    var h2n = marks.length - half;
+    var h2r = h2n ? marks.slice(half).filter(Boolean).length / h2n : 0;
+    var streak = 0, maxStreak = 0;
+    marks.forEach(function (m) { if (!m) { streak++; if (streak > maxStreak) maxStreak = streak; } else streak = 0; });
+    /* 报告头 */
+    var acc = null;
+    try { acc = JSON.parse(localStorage.getItem('yicheng-gk-account-v1') || localStorage.getItem('yicheng-gk-user-v1') || 'null'); } catch (e) {}
+    var nick = (acc && (acc.nick || acc.nickname)) || '';
+    var title = assessTitle(rate);
+    var box = el('div', 'yc-ar');
+    var dstr = (data.at || new Date().toISOString()).slice(0, 10);
+    var head = '<div class="yc-ar-hd"><h2>亿成公考 · 专属水平测评报告</h2>' +
+      '<p>报告编号 YC-AR-' + dstr.replace(/-/g, '') + ' · ' + esc(dstr) + ' · 六模块切片测试（' + total + ' 题）</p></div>' +
+      '<div class="yc-ar-greet">' + esc(nick ? nick : '未来的') + esc(nick ? ' ' + title : title) + '，以下是你的专属测评报告与学习计划：</div>' +
+      '<div class="yc-res-grid" style="margin-bottom:16px">' +
+        '<div class="yc-dn"><b>' + rate + '%</b><span>总正确率</span></div>' +
+        '<div class="yc-dn"><b>' + right + '/' + total + '</b><span>答对题数</span></div>' +
+        '<div class="yc-dn"><b>' + Math.floor((data.secs || 0) / 60) + '分' + ((data.secs || 0) % 60) + '秒</b><span>总用时</span></div>' +
+        '<div class="yc-dn"><b>' + esc(weakSorted[0] ? modName(weakSorted[0]) : '—') + '</b><span>最需补强</span></div>' +
+      '</div>';
+    /* 有效性判定 */
+    if (guessRatio > 0.4) {
+      head += '<div class="yc-ar-note warn" style="margin-bottom:16px">⚠️ 检测到 ' + guessIdx.length + ' 道题作答时间不足 5 秒（疑似没有认真读题）。<b>本次结果不计入有效测评</b>——测评是对自己负责，蒙题骗得过系统骗不过自己。别急，点击下方「重新测评」，认真做一遍，报告会给你更真实的画像。</div>';
+    } else if (guessRatio > 0.15) {
+      head += '<div class="yc-ar-note warn" style="margin-bottom:16px">💡 有 ' + guessIdx.length + ' 道题答得特别快（不足5秒）。如果是确定会做，那很好；如果是在蒙题，下次记得认真读完题干再选——蒙题对自己不负责任，也会让报告失真。本次结果仅供参考。</div>';
+    } else {
+      head += '<div class="yc-ar-note good" style="margin-bottom:16px">✓ 作答节奏认真，报告可信度高，可以放心按下面的计划执行。</div>';
+    }
+    box.innerHTML = head;
+    /* 维度一：模块掌握度 */
+    var d1 = el('div', 'yc-ar-dim', '<h4><span class="yc-dim-ic">📊</span>维度一 · 模块掌握度</h4>');
+    var d1h = '<div class="yc-ar-note" style="margin-bottom:8px">各模块正确率（红色为短板）：</div>';
+    mods.forEach(function (m) {
+      var r = Math.round(per[m].c / per[m].n * 100);
+      var isWeak = weakSorted[0] === m || (weakSorted[1] === m && per[m].c / per[m].n < 0.5);
+      d1h += '<div class="yc-ar-bar"><span class="lbl">' + esc(modName(m)) + '</span><span class="trk"><span class="fil' + (isWeak ? ' weak' : '') + '" style="width:' + r + '%"></span></span><span class="v">' + per[m].c + '/' + per[m].n + ' · ' + r + '%</span></div>';
+    });
+    d1h += '<div class="yc-ar-note">最强的是<b>' + esc(modName(weakSorted[mods.length - 1] || '')) + '</b>，最弱的是<b>' + esc(modName(weakSorted[0] || '')) + '</b>。正确率低于 50% 的模块就是当前短板，先补它们，别平均用力。</div>';
+    d1.innerHTML += d1h;
+    box.appendChild(d1);
+    /* 维度二：作答节奏 */
+    var d2 = el('div', 'yc-ar-dim', '<h4><span class="yc-dim-ic">⏱️</span>维度二 · 作答节奏</h4>');
+    var d2h = '<div class="yc-ar-note" style="margin-bottom:8px">每题平均用时 vs 参考用时（考场节奏）：常识20秒 · 言语45秒 · 判断40秒 · 数量60秒 · 资料70秒 · 政治30秒</div>';
+    mods.forEach(function (m) {
+      var avg = Math.round(per[m].secs / per[m].n), ref = ASSESS_REF_SEC[m] || 45;
+      var tag = avg < ref * 0.6 ? '<b style="color:#DC2626">过快，疑似没读完题</b>' : (avg > ref * 1.6 ? '偏慢，注意取舍' : '适中');
+      d2h += '<div class="yc-ar-bar"><span class="lbl">' + esc(modName(m)) + '</span><span class="trk"><span class="fil" style="width:' + Math.min(100, Math.round(avg / ref * 50)) + '%"></span></span><span class="v">均 ' + avg + '秒 / 参考' + ref + '秒 · ' + tag + '</span></div>';
+    });
+    d2h += '<div class="yc-ar-note">考场行测平均每题只有约 50 秒。节奏过快多半是没思考，过慢会挤占别的模块——两类都要改。</div>';
+    d2.innerHTML += d2h;
+    box.appendChild(d2);
+    /* 维度三：作答态度（蒙题识别） */
+    var d3 = el('div', 'yc-ar-dim', '<h4><span class="yc-dim-ic">🧠</span>维度三 · 作答态度</h4>');
+    if (guessIdx.length) {
+      var show = guessIdx.slice(0, 6).map(function (i) { return '第' + (i + 1) + '题(' + times[i] + '秒)'; }).join('、');
+      d3.innerHTML += '<div class="yc-ar-note warn">识别到 ' + guessIdx.length + ' 道题作答不足 5 秒：' + esc(show) + (guessIdx.length > 6 ? ' 等' : '') + '。<br>说句心里话：一秒一道题，那不是做题，是蒙题。蒙对了是运气，蒙错了还占地方。我们做测评是为了看清自己——<b>不确定的题也要认真读完题干再选，别对自己不负责任</b>。下次慢一点，报告才帮得到你。</div>';
+    } else {
+      d3.innerHTML += '<div class="yc-ar-note good">没有发现蒙题迹象，每道题都留了思考时间，这个习惯请保持到考场上。</div>';
+    }
+    box.appendChild(d3);
+    /* 维度四：稳定性 */
+    var d4 = el('div', 'yc-ar-dim', '<h4><span class="yc-dim-ic">📈</span>维度四 · 稳定性</h4>');
+    var stabNote = '前半段正确率 ' + Math.round(h1r * 100) + '%，后半段 ' + Math.round(h2r * 100) + '%。';
+    if (h2r + 0.2 < h1r) stabNote += '后半段明显下滑——可能是疲劳或失去耐心，考场上要学会在状态下滑前调整节奏（先跳过难题保心态）。';
+    else if (h2r > h1r + 0.2) stabNote += '越做越好，说明进入状态需要几道题热身——考场上可以先做几道顺手的常识题找感觉。';
+    else stabNote += '全程发挥稳定，状态没有大起大落。';
+    if (maxStreak >= 3) stabNote += '最长连错 ' + maxStreak + ' 题：连错时别硬刚，先跳过换换脑子。';
+    d4.innerHTML += '<div class="yc-ar-note">' + esc(stabNote) + '</div>';
+    box.appendChild(d4);
+    /* 维度五：提分优先级 */
+    var d5 = el('div', 'yc-ar-dim', '<h4><span class="yc-dim-ic">🎯</span>维度五 · 提分优先级</h4>');
+    var w1 = weakSorted[0], w2 = weakSorted[1];
+    var pri = [];
+    if (w1) pri.push('第一优先：<b>' + esc(modName(w1)) + '</b>（正确率最低' + (per[w1].secs / per[w1].n > (ASSESS_REF_SEC[w1] || 45) ? '且耗时偏长' : '') + '，提分空间最大）');
+    if (w2 && per[w2].c / per[w2].n < 0.7) pri.push('第二优先：<b>' + esc(modName(w2)) + '</b>（正确率 ' + Math.round(per[w2].c / per[w2].n * 100) + '%，稳住并往上抬）');
+    if (w1) pri.push('行测提分规律：资料分析、言语这类可练性强的模块回报最高，短板优先补它们；数量关系保底即可，不必死磕。');
+    d5.innerHTML += '<div class="yc-ar-note">' + pri.map(function (x) { return '· ' + x; }).join('<br>') + '</div>';
+    box.appendChild(d5);
+    /* 学习计划 */
+    var dir = lsGet('yicheng-gk-dir-v1') || {};
+    var slots = (dir.slots && dir.slots.length) ? dir.slots : ['晚上（19:00后）'];
+    var taskMap = {
+      '清晨（6:00-8:00）': '常识积累 15 题 + 今日时政 5 条（常识靠长期积累，清晨记忆效果最好）',
+      '上午通勤': '言语理解 10 题（先看提问方式再读文段，每题控制在 45 秒内）',
+      '午休': '判断推理 10 题（图推 30 秒没思路就先放，回头再看）',
+      '傍晚（17:00-19:00）': '资料分析 2 篇（限时找数 + 速算，一篇别超过 7 分钟）',
+      '晚上（19:00后）': '短板专项：' + esc(w1 ? modName(w1) : '言语') + ' 10 题 + 当天错题清零（今天收进的错题当天消化）',
+      '周末全天': '全真模考 1 套（严格计时 120 分钟）+ 半小时复盘，重点看错题属于「不会」还是「来不及」'
+    };
+    var plan = el('div', 'yc-ar-plan');
+    var planH = '<h4>📌 你的专属学习计划（每天照着做）</h4>';
+    slots.forEach(function (s) {
+      planH += '<div class="pl-row"><span class="pl-t">' + esc(s) + '</span><span>' + (taskMap[s] || '专项练习 10 题 + 错题回顾') + '</span></div>';
+    });
+    var estDays = null;
+    ((dir.cats || []).indexOf('省考') > -1) && (estDays = daysTo('2027-03-15'));
+    if (estDays === null && (dir.cats || []).indexOf('事业编') > -1) estDays = daysTo('2027-05-20');
+    if (estDays !== null && estDays > 0) {
+      planH += '<div class="pl-row"><span class="pl-t">阶段安排</span><span>距考试约 ' + estDays + ' 天：前 ' + Math.max(0, estDays - 30) + ' 天打基础（每天专项为主），最后 30 天进冲刺（每周 1 次模考 + 错题复盘）。</span></div>';
+    }
+    planH += '<div class="pl-row"><span class="pl-t">每日打卡</span><span>每天打开亿成公考第一件事：先打卡，再按上面的计划刷题。连续打卡积分翻倍，坚持本身就是上岸最大的秘诀。</span></div>';
+    planH += '<div class="pl-row"><span class="pl-t">每周检查</span><span>每周回来看一次「学习报告」：哪个模块正确率涨了、哪个还趴着，计划就往哪边加码。</span></div>';
+    plan.innerHTML = planH;
+    box.appendChild(plan);
+    /* 红章 */
+    var stamp = el('div', 'yc-ar-stamp', '<span class="st1">亿成公考</span><span class="st-star">★</span><span class="st2">测评组</span>');
+    box.appendChild(stamp);
+    box.appendChild(el('div', 'yc-ar-foot', '本报告基于本次 ' + total + ' 题切片测试生成，反映当前水平，不代表最终成绩 · 亿成公考测评组'));
+    /* 操作按钮 */
+    var fs = el('div');
+    fs.style.marginTop = '6px';
+    var goQ = el('button', 'yc-btn pri', '按计划开始刷题 ›');
+    goQ.type = 'button';
+    goQ.addEventListener('click', function () { location.hash = '#/special'; render(); });
+    var redo = el('button', 'yc-btn ghost', '重新测评');
+    redo.type = 'button'; redo.style.marginLeft = '6px';
+    redo.addEventListener('click', function () { location.hash = '#/assess'; render(); });
+    fs.appendChild(goQ); fs.appendChild(document.createTextNode(' ')); fs.appendChild(redo);
+    box.appendChild(fs);
+    colMain.appendChild(box);
+    colMain.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    /* 存档：供回访查看（重新测评会覆盖旧报告） */
+    if (!fromStorage) {
+      var save = { at: data.at, per: per, total: total, right: right, secs: data.secs, times: times, marks: marks };
+      lsSet(K_ASSESS_REPORT, save);
+    }
   }
 
   /* ---------- 视图：收藏（yicheng-gk-fav-v1，可重练/移除） ---------- */
@@ -8698,11 +8966,19 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     else if (g === 'papers') { try { sessionStorage.removeItem('yc-goto-link.v1'); } catch (e) {} location.hash = '#/qbank'; }
   })();
   if (!location.hash || location.hash === '#') location.hash = '#/home';
+  /* 已完成水平测评的老同学：跳过落地页与进站必读，直接进应用（2026-12-11站长令） */
+  (function () {
+    try {
+      if (!localStorage.getItem('ycgk.pc-entered-v1') && localStorage.getItem('yicheng-gk-assess-report-v1')) {
+        localStorage.setItem('ycgk.pc-entered-v1', '1');
+      }
+    } catch (e) {}
+  })();
   render();
 })();
 </script>
 
 
-<script src="./assets/yc-fourtab.js?v=3" defer></script>
+<script src="./assets/yc-fourtab.js?v=2" defer></script>
 
 </body></html>
