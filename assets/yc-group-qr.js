@@ -4,7 +4,7 @@
      - 自动弹恢复（v2 频控口径）：交卷出分 / 注册完成 / 每日打卡完成触发，每天最多2次；
        「不再提醒」= 本次使用内静音（含悬浮窗），下次打开第一时间再提醒一次
      - 常驻小卡：首页左下角悬浮（小码直接可见，点卡片=弹层）
-     - 内嵌卡：个人中心面板顶部横幅、错题本/收藏页顶部、结果页、专项/空题催更卡、
+     - 内嵌卡：个人中心面板顶部横幅、错题本/收藏页顶部、结果页、专项/空题进群交流卡、
        materials/pdf/videos 独立页底部
    v7: 2026-12-09 群码全线下线（已被本版取代）
    v6: 2026-12-02 自动弹窗移除
@@ -108,7 +108,7 @@
         '</div>' +
         '<div style="margin-top:10px;font-size:12.5px;line-height:1.8;color:#5b5560;text-align:left;background:#F7F5F0;border-radius:10px;padding:9px 12px">' + esc(GUIDE) + '</div>';
     }
-    html += '<div style="margin-top:6px;font-size:12px;color:#B3AC9E">' + esc(validLabel()) + ' · 进群领资料 / 考试通知第一时间发</div>' +
+    html += '<div style="margin-top:6px;font-size:12px;color:#B3AC9E">' + esc(validLabel()) + ' · 版本更新、公告与交流都在这个群</div>' +
       '<button id="yc-gqr-close" type="button" style="margin-top:14px;width:100%;border:0;border-radius:999px;background:#B02A2A;color:#fff;font-size:15px;font-weight:700;padding:12px 0;cursor:pointer;font-family:inherit">我知道了</button>' +
       '<button id="yc-gqr-mute" type="button" style="margin-top:8px;border:0;background:none;color:#B3AC9E;font-size:12px;cursor:pointer;font-family:inherit;text-decoration:underline">不再提醒</button>';
     box.innerHTML = html;
@@ -160,7 +160,7 @@
   }
   function mountCard(scene, el){
     if (!el) return;
-    el.appendChild(qrCard(scene, '进群领完整版资料 / 配套讲义', '内测群 · 资料更新群里第一时间同步', 64));
+    el.appendChild(qrCard(scene, '刷题神器内测交流群', '内测交流群 · 最新版本公告第一时间同步', 64));
   }
 
   /* ---------- 首页底部小卡（常驻，fixed 于底部导航上方） ---------- */
@@ -192,7 +192,7 @@
   function byId(id){ return document.getElementById(id); }
   function removeIf(id){ var o = byId(id); if (o && o.parentNode) o.parentNode.removeChild(o); }
 
-  /* ---------- S0：专项页/空题占位（进群催更） ---------- */
+  /* ---------- S0：专项页/空题占位（进群交流） ---------- */
   var TOPIC_NAMES = ['军队文职', '教师编', '央国企', '事业编', '医疗编', '三支一扶', '选调生'];
   function mountS0(){
     var exit = q('[data-testid="topic-exit"]');
@@ -204,7 +204,7 @@
       if (!hit) return;
       var id = 'yc-gqr-s0-topic';
       if (byId(id)) return;
-      var card = entryCard('topic-' + hit, hit + '题库正在上新 · 进群催更', '上新第一时间通知，还能抢先领先行资料');
+      var card = entryCard('topic-' + hit, hit + '题库持续上新 · 欢迎进群交流', '版本更新与上线公告第一时间同步');
       card.id = id;
       card.style.marginTop = '12px';
       var header = exit.parentNode; /* 头部行 */
@@ -220,7 +220,7 @@
         var box = nodes[j].closest ? nodes[j].closest('.rounded-3xl, .py-20, div') : null;
         var host = box && box.parentNode ? box : nodes[j];
         if (byId('yc-gqr-s0-empty') || (host.parentNode && host.parentNode.querySelector && host.parentNode.querySelector('[data-yc-gqr-entry]'))) return;
-        var c2 = entryCard('pick-empty', '该模块正在上新 · 进群催更', '题库补齐第一时间通知，抢先领上线资料');
+        var c2 = entryCard('pick-empty', '该模块持续上新 · 欢迎进群交流', '版本更新与上线公告第一时间同步');
         c2.id = 'yc-gqr-s0-empty';
         c2.style.marginTop = '12px';
         if (host.parentNode) host.parentNode.insertBefore(c2, host.nextSibling);
@@ -233,7 +233,7 @@
     if (tb && !q('[data-testid$="-exit"]') && !q('[data-testid="retry-quiz"]')) {
       var cont = q('#container');
       if (cont && cont.textContent.replace(/\s/g,'').length < 30 && !byId('yc-gqr-s0-blank')) {
-        var c3 = entryCard('pick-empty', '该模块正在上新 · 进群催更', '题库补齐第一时间通知，抢先领上线资料');
+        var c3 = entryCard('pick-empty', '该模块持续上新 · 欢迎进群交流', '版本更新与上线公告第一时间同步');
         c3.id = 'yc-gqr-s0-blank';
         c3.style.cssText += ';margin:24px 16px 0';
         cont.appendChild(c3);
@@ -275,7 +275,7 @@
     if (retryQuiz) {
       removeHomeCard();
       if (!byId('yc-gqr-s1')) {
-        var c1 = qrCard('result', '做完啦！进群对答案、领本题解析', '群内同步发解析与下一套预测卷', 64);
+        var c1 = qrCard('result', '做题遇到问题？进群交流', '版本公告与交流都在群内同步', 64);
         c1.id = 'yc-gqr-s1';
         c1.style.marginTop = '10px';
         var anchor1 = retryQuiz.parentNode;
@@ -290,7 +290,7 @@
       removeHomeCard();
       var scene4 = wrongBack ? 'wrong' : 'fav';
       if (!byId('yc-gqr-s4')) {
-        var e4 = qrCard(scene4, wrongBack ? '错题不过夜，进群问老师' : '收藏的题不会做？进群问老师', '老师在线讲思路，顺带领错题讲义', 56);
+        var e4 = qrCard(scene4, wrongBack ? '错题不过夜，进群交流' : '收藏的题不会做？进群问老师', '群内交流解题思路与备考经验', 56);
         e4.id = 'yc-gqr-s4';
         e4.style.marginTop = '12px';
         var h4 = (wrongBack || favBack).parentNode;
@@ -327,7 +327,7 @@
     if (!panel) { removeIf('yc-gqr-profile'); return; }
     if (byId('yc-gqr-profile') && byId('yc-gqr-profile').parentNode === panel) return;
     removeIf('yc-gqr-profile');
-    var c = qrCard('profile', '进群领完整版资料 / 配套讲义', '内测群 · 资料更新群里第一时间同步', 56);
+    var c = qrCard('profile', '刷题神器内测交流群', '内测交流群 · 最新版本公告第一时间同步', 56);
     c.id = 'yc-gqr-profile';
     c.style.marginBottom = '12px';
     panel.insertBefore(c, panel.firstChild);
@@ -356,7 +356,7 @@
     setTimeout(function(){ clearInterval(timer); }, 10 * 60 * 1000);
   }
 
-  /* ---------- S5 独立资料页 ---------- */
+  /* ---------- S5 独立资料页（页面标题保留，进群卡文案已改为交流/公告） ---------- */
   function mountStandalone(){
     var page = window.__YC_GQR_PAGE;
     if (!page) return;
@@ -369,7 +369,7 @@
       wrap.innerHTML = '<div style="background:#FFFDF8;border:1px solid #F0E4D4;border-radius:16px;padding:12px 14px;text-align:center">' +
         '<div style="font-size:13px;font-weight:800;color:#B02A2A">' + esc(cfg.fallback_text) + '</div></div>';
     } else {
-      var card = qrCard(page, '进群领完整版资料 / 配套讲义', '内测群 · 资料更新群里第一时间同步', 64);
+      var card = qrCard(page, '刷题神器内测交流群', '内测交流群 · 最新版本公告第一时间同步', 64);
       wrap.appendChild(card);
     }
     document.body.appendChild(wrap);
@@ -393,7 +393,7 @@
 
   /* ---------- 对外 API ---------- */
   window.YCGroupQR = {
-    mount: function(scene, el){ if (el) { var c = entryCard(scene, (el.getAttribute && el.getAttribute('data-text')) || '进内测群 · 领真题卷', ''); el.appendChild(c); } },
+    mount: function(scene, el){ if (el) { var c = entryCard(scene, (el.getAttribute && el.getAttribute('data-text')) || '进内测交流群', ''); el.appendChild(c); } },
     mountCard: mountCard,
     popup: manual,
     autoPopup: autoPopup,
