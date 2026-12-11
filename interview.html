@@ -178,8 +178,8 @@ function initEp(){
     .catch(function(){ return false; });
 }
 
-/* 站长定稿（12-11 令）：按国家公务员结构化面试评分要点真实模拟——点评按采分点，先总评再点命中与缺失 */
-var SYS_PROMPT = '你是一名公务员结构化面试考官，正在按国家公务员面试评分要点对考生进行真实模拟评分。考生答完一题后，请给出简短点评：先用一句话总评，再指出采分点命中了什么、漏了什么（围绕综合分析、计划组织协调、应急应变、人际沟通、求职动机与岗位匹配等维度），最后给一句改进建议。总长100字以内，口语化，像考官现场点评，不要任何格式符号和序号。';
+/* 站长定稿（12-11 二批令）：真实模拟+10分制打分——按公务员面试评分要点点评，先报分数再按维度说 */
+var SYS_PROMPT = '你是一名公务员结构化面试考官，正在按国家公务员面试评分要点对考生进行模拟练习评分（非严格考试，目的是帮考生练胆量和思路）。考生答完一题后，请这样点评：第一句直接报综合得分「综合X分」（满分10分，按内容、条理、表达三个维度宽松把握，答得像样给6-7分，有亮点给8分以上，跑题或太短给4分以下）；然后用两三句话按维度说理由：内容上采分点命中了什么、漏了什么，条理和表达怎么样；最后一句给改进建议。总长120字以内，口语化，像考官现场点评，不要任何格式符号、序号和星号。';
 
 /* ================= 题目逻辑（12-11 站长令：真实模拟，共3题，第一题固定，后面每场随机不同） ================= */
 var Q1 = '请结合报考岗位，谈一谈你为什么选择公务员这个职业。';
@@ -281,6 +281,10 @@ function pickVoice(){
   }
   if (!zhVoice) zhVoice = findVoice(vs, FEMALE_PREF);
 }
+/* 12-11 二批令：声音要自然不机械——有男声用男声；没有男声时把女声调低调慢，听感更沉稳 */
+function voicePitch(){
+  return zhVoice && findVoice([zhVoice], MALE_PREF) ? 0.9 : 0.82;
+}
 if (window.speechSynthesis) {
   pickVoice();
   speechSynthesis.addEventListener('voiceschanged', pickVoice);
@@ -291,7 +295,7 @@ function speak(text, onDone){
   var u = new SpeechSynthesisUtterance(text);
   u.lang = 'zh-CN';
   if (zhVoice) u.voice = zhVoice;
-  u.rate = 0.95; u.pitch = zhVoice && findVoice([zhVoice], MALE_PREF) ? 0.9 : 1;   /* 男声更低沉稳重 */
+  u.rate = 0.92; u.pitch = voicePitch();
   var done = false;
   function fin(){ if (!done) { done = true; if (onDone) onDone(); } }
   /* 兜底：部分安卓 onend 不触发，按字数估算最长等待 */
@@ -306,17 +310,22 @@ var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 var rec = null, listening = false, wantListen = false, emptyRestarts = 0;
 var inited = false;
 /* iOS 兼容（12-11 站长令）：苹果手机 SpeechRecognition 可能开麦后永远不返回结果也不触发 onend，
-   页面卡在「正在听」。加看门狗：开麦后一段时间无任何识别事件 → 判定通道不可用，自动切打字。 */
+   页面卡在「正在听」。加看门狗：开麦后一段时间无任何识别事件 → 停下来让考生点麦克风再试（不永久锁死语音）。 */
 var IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-var wdTimer = null, voiceBroken = false;
+var wdTimer = null, srFailCount = 0;
 function clearWatchdog(){ if (wdTimer) { clearTimeout(wdTimer); wdTimer = null; } }
 function armWatchdog(ms){
   clearWatchdog();
   wdTimer = setTimeout(function(){
     if (!listening) return;
-    voiceBroken = true;
     hardStopVoice();
-    enableTyping('这台手机的语音识别暂时收不到结果（苹果手机对网页语音支持不稳定），已切换为打字作答，面试官点评仍会语音播报。');
+    srFailCount++;
+    if (srFailCount >= 3) {
+      /* 连续3次无响应才建议打字，但语音仍可随时重试 */
+      enableTyping('这台手机的语音识别连续没响应（苹果手机对网页语音支持不稳定），建议先用打字作答；过一会儿点麦克风还能再试语音。');
+    }
+    if (phase === 'answering') phase = 'answering-paused';
+    setState('语音没响应，点麦克风再试一次（说过的话还在）');
     setMic('idle');
   }, ms || 7000);
 }
@@ -344,6 +353,7 @@ function initRec(){
 var answerBuf = '';
 function onRecResult(e){
   clearWatchdog();
+  srFailCount = 0;   /* 有识别事件说明通道正常 */
   var fin = '', interim = '';
   for (var i = e.resultIndex; i < e.results.length; i++) {
     if (e.results[i].isFinal) fin += e.results[i][0].transcript;
@@ -382,7 +392,7 @@ function onRecEnd(){
     /* 作答中识别被系统打断：立刻静默续听，答案已累积不丢 */
     if (emptyRestarts < 40) {
       emptyRestarts++;
-      setTimeout(function(){ if (wantListen && phase === 'answering') startListening(true); }, 300);
+      setTimeout(function(){ if (wantListen && phase === 'answering') startListening(true); }, 500);
     } else {
       wantListen = false;
       liveHide();
@@ -394,7 +404,6 @@ function onRecEnd(){
   }
 }
 function startListening(auto){
-  if (voiceBroken) { enableTyping(); typeInput.focus(); return; }
   if (!rec && !initRec()) { enableTyping('当前浏览器不支持语音识别，已切换为打字作答。'); return; }
   if (listening) return;
   wantListen = true;
@@ -405,8 +414,26 @@ function startListening(auto){
     liveShow();
     setState('正在听你说话…（点「完成作答」提交，说多久都行）', 'listening');
     setMic('listening');
-    armWatchdog(7000);   /* iOS 兜底：7 秒无任何识别事件 → 自动切打字，绝不卡死 */
-  } catch(e) { /* start 异常（已在运行等）静默 */ }
+    armWatchdog(7000);   /* iOS 兜底：7 秒无任何识别事件 → 停下让考生重试，绝不卡死 */
+  } catch(e) {
+    /* start 异常（iOS 常见：上一会话没释放干净）→ 重建识别对象再试一次 */
+    rec = null;
+    if (initRec()) {
+      try {
+        rec.start();
+        listening = true;
+        liveShow();
+        setState('正在听你说话…（点「完成作答」提交，说多久都行）', 'listening');
+        setMic('listening');
+        armWatchdog(7000);
+        return;
+      } catch(e2) {}
+    }
+    wantListen = false;
+    if (phase === 'answering') phase = 'answering-paused';
+    setState('语音没启动起来，点麦克风再试一次，或用打字作答');
+    setMic('idle');
+  }
 }
 function stopListening(){
   wantListen = false;
@@ -426,15 +453,20 @@ function sendToAI(text){
   lastSent = text;
   setMic('thinking');
   setState('面试官批改中…');
+  liveHide();
   history.push({ role:'user', content:text });
   if (history.length > 12) history = history.slice(-12);
-  attempt(1);
+  if (!ep) {
+    /* 配置未就绪（首次提交早于页面配置加载）：现场补拉一次再批改 */
+    initEp().then(function(got){ if (got) attempt(1); else aiFail('面试服务连接不上，请稍后再试'); });
+  } else attempt(1);
 }
-/* 12-11 站长令：批改要快、网络要稳——30 秒超时自动重试一次，仍失败给一键重交 */
+/* 12-11 二批令：批改要快、网络要稳——18 秒超时自动重试（最多3次），仍失败保留原作答一键重交 */
 function attempt(n){
+  setState(n > 1 ? '面试官批改中（第' + n + '次尝试）…' : '面试官批改中…');
   var fin = false, timer = setTimeout(function(){
-    if (!fin) { fin = true; if (n < 2) attempt(n + 1); else aiFail('网络不通畅（等太久没回应）'); }
-  }, 30000);
+    if (!fin) { fin = true; if (n < 3) attempt(n + 1); else aiFail('网络不通畅（等太久没回应）'); }
+  }, 18000);
   var msgs = [{ role:'system', content:SYS_PROMPT }].concat(history);
   fetch(ep.url, { method:'POST',
       headers: { 'Content-Type':'application/json', 'Authorization':'Bearer ' + ep.key },
@@ -444,12 +476,12 @@ function attempt(n){
       if (fin) return; fin = true; clearTimeout(timer);
       var t = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
       if (t) aiReply(String(t).trim());
-      else if (n < 2) attempt(n + 1);
+      else if (n < 3) attempt(n + 1);
       else aiFail('面试官这会儿没回应');
     })
     .catch(function(e){
       if (fin) return; fin = true; clearTimeout(timer);
-      if (n < 2) attempt(n + 1);
+      if (n < 3) attempt(n + 1);
       else aiFail('面试官这会儿没回应');
     });
 }
@@ -580,7 +612,7 @@ function startInterview(){
 }
 micBtn.addEventListener('click', function(){
   if (!started) { startInterview(); return; }
-  if (busy) return;
+  if (busy) { setState('正在批改，请稍等（最长约1分钟，会自动重试）'); return; }
   if (phase === 'answering') {
     /* 站长令：只有考生自己确定才提交 */
     submitAnswer(false);
