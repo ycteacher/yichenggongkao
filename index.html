@@ -5913,7 +5913,15 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 .xib-brand{margin-top:8px;font-size:12px;font-weight:800;letter-spacing:2px;color:#ffe9a8;}
 #xibaoToast{position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#1a7f5a;color:#fff;font-size:14px;font-weight:700;padding:10px 22px;border-radius:999px;z-index:2147483001;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s;}
 #xibaoToast.show{opacity:1;}
-</style>
+<style>
+.yc-pdisabled{opacity:.45;cursor:not-allowed;background:#EEF0F4 !important;color:#9CA3AF !important}
+.sy-sub-all{background:#EAF1FF !important;color:#2E5BFF !important;border-color:#2E5BFF !important}
+.yc-sy-subs .yc-pchip{margin:0 8px 8px 0}
+.yc-q-fav{position:absolute;top:10px;right:12px;background:#fff;border:1px solid #E8ECF2;border-radius:8px;padding:4px 10px;font-size:13px;color:#6B7280;cursor:pointer;font-family:inherit}
+.yc-q-fav.on{background:#FEF3C7;border-color:#F59E0B;color:#B45309}
+.yc-q-report{position:absolute;top:10px;right:96px;background:#fff;border:1px solid #E8ECF2;border-radius:8px;padding:4px 10px;font-size:13px;color:#6B7280;cursor:pointer;font-family:inherit}
+.yc-q-report:hover{color:#DC2626;border-color:#DC2626}
+</style></style>
 <div id="xibaoMask" class="xib-hidden">
   <div id="xibaoPop" role="dialog" aria-label="喜报">
     <button id="xibaoClose" aria-label="关闭">✕</button>
@@ -6187,6 +6195,39 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       });
     });
     return out;
+  }
+  /* ---------- P0-1 题库预取：空闲后台预载分片，点测评秒出 ---------- */
+  var PREFETCHING = false, PREFETCH_DONE = false;
+  function bankReadyCount(mods) {
+    var n = 0;
+    (mods || []).forEach(function (k) {
+      var files = (bankIdx && bankIdx.modules && bankIdx.modules[k] && bankIdx.modules[k].files) || [];
+      var ok = files.length > 0 && files.every(function (f) { return shardLoaded[f]; });
+      if (ok) n++;
+    });
+    return n;
+  }
+  function prefetchBank() {
+    if (PREFETCH_DONE || PREFETCHING) return;
+    PREFETCHING = true;
+    loadBankIndex().then(function (idx) {
+      if (!idx || !idx.modules) { PREFETCHING = false; return; }
+      var mods = QBANK_MODS.slice();
+      function next() {
+        if (!mods.length) { PREFETCH_DONE = true; PREFETCHING = false; return; }
+        loadModule(mods.shift()).then(next);
+      }
+      next();
+    });
+  }
+  function showBankLoading() {
+    var ov = document.createElement('div');
+    ov.id = 'yc-bank-loading';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483646;background:rgba(20,20,24,.55);display:flex;align-items:center;justify-content:center;font-family:inherit';
+    ov.innerHTML = '<div style="background:#fff;border-radius:14px;padding:26px 34px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);min-width:260px"><div style="font-size:36px;margin-bottom:10px">⏳</div><div style="font-size:15px;color:#222" id="yc-bl-txt">正在加载题库…</div></div>';
+    ov._txt = ov.querySelector('#yc-bl-txt');
+    document.body.appendChild(ov);
+    return ov;
   }
   function shuffle(a) {
     var r = a.slice();
@@ -6912,7 +6953,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var navA = e.target.closest('.yc-nav-a');
     if (navA) {
       if (navA.dataset.chip === 'home') {
-        try{ localStorage.removeItem('ycgk.pc-entered-v1'); }catch(e){}
+        try{ if(!lsGet('yicheng-gk-assess-report-v1')) localStorage.removeItem('ycgk.pc-entered-v1'); }catch(e){}
         if (location.hash === '#/home') { render(); } else { location.hash = '#/home'; }
         try{ window.scrollTo(0,0); }catch(e){}
         return;
@@ -6922,7 +6963,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var chip = e.target.closest('.yc-chip');
     if (chip) {
       if (chip.dataset.chip === 'home') {
-        try{ localStorage.removeItem('ycgk.pc-entered-v1'); }catch(e){}
+        try{ if(!lsGet('yicheng-gk-assess-report-v1')) localStorage.removeItem('ycgk.pc-entered-v1'); }catch(e){}
         try{ var __o=document.getElementById('yc-dir-overlay'); if(__o) __o.remove(); }catch(e){}
         if (location.hash === '#/home') { render(); } else { location.hash = '#/home'; }
         try{ window.scrollTo(0,0); }catch(e){}
@@ -6940,7 +6981,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       return;
     }
     if (e.target.closest('.yc-logo')) {
-      try{ localStorage.removeItem('ycgk.pc-entered-v1'); }catch(e){}
+      try{ if(!lsGet('yicheng-gk-assess-report-v1')) localStorage.removeItem('ycgk.pc-entered-v1'); }catch(e){}
       try{ var __o2=document.getElementById('yc-dir-overlay'); if(__o2) __o2.remove(); }catch(e){}
       if (location.hash === '#/home') { render(); } else { location.hash = '#/home'; }
       try{ window.scrollTo(0,0); }catch(e){}
@@ -6983,8 +7024,15 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     if (window.__ycCmlKey) { try { document.removeEventListener('keydown', window.__ycCmlKey); } catch (e) {} window.__ycCmlKey = null; }
     var p = parseHash();
     if (['home', 'qbank', 'special', 'wrong', 'mokao', 'calc', 'report', 'me', 'mustread', 'assess', 'fav', 'notes', 'common', 'news', 'knowledge', 'plan', 'ai-chat', 'shenlun', 'shenlun-special', 'graph3d'].indexOf(p.r) < 0) p.r = 'home';
-    if (quiz && p.r !== 'mokao') { renderQuiz(); return; } /* 答题进行中：路由变化不打断作答 */
-    if (quiz && p.r === 'mokao') { quiz = null; } /* 进入模考视图即结束逐题练习 */
+    if (quiz) {
+      if (p.r === 'mokao') { quiz = null; } /* 进入模考视图即结束逐题练习 */
+      else {
+        /* 做题中途点侧栏按钮：视为退出本次练习（已答题已记录），跳到目标页（P0-2 跳转卡死修复） */
+        var lq = quiz.label || '本次练习';
+        quiz = null;
+        try { toast('已退出「' + lq + '」，已答题已记录'); } catch (e) {}
+      }
+    }
     currentRoute = p.r;
     applyLandingState(p.r);
     setActive(p.r);
@@ -7703,7 +7751,59 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var top = el('div', 'yc-quiz-top',
       '<span class="yc-q-title">' + esc(quiz.label || modName(quiz.mod)) + ' · 逐题练习</span>' +
       '<span class="yc-q-prog">' + (quiz.i + 1) + ' / ' + quiz.list.length + '</span>' +
+      '<button type="button" class="yc-q-report" title="一键报错">⚠ 报错</button>' +
+      '<button type="button" class="yc-q-fav" title="收藏本题">☆ 收藏</button>' +
       '<button type="button" class="yc-q-exit">退出</button>');
+    /* 一键报错：选项→触发 AI 质检（2026-12-11亿成老师令） */
+    top.querySelector('.yc-q-report').addEventListener('click', function () {
+      if (quiz.answered) return;
+      var ov = document.createElement('div');
+      ov.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:rgba(20,20,24,.55);display:flex;align-items:center;justify-content:center;font-family:inherit';
+      ov.innerHTML = '<div style="background:#fff;border-radius:14px;padding:24px 28px;max-width:420px;width:92%"><b style="font-size:16px">⚠ 一键报错</b>' +
+        '<p style="font-size:13px;color:#6B7280;margin:10px 0 14px">第 ' + (quiz.i + 1) + ' 题：' + esc(String(quiz.list[quiz.i].prompt || '').replace(/<[^>]+>/g, '').slice(0, 40)) + '…</p>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">' +
+        '<button data-r="1" style="flex:1;min-width:100px;padding:10px;border:1px solid #E8ECF2;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit">题目有误</button>' +
+        '<button data-r="2" style="flex:1;min-width:100px;padding:10px;border:1px solid #E8ECF2;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit">功能性错误</button>' +
+        '<button data-r="3" style="flex:1;min-width:100px;padding:10px;border:1px solid #E8ECF2;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit">其他（填写）</button>' +
+        '</div>' +
+        '<textarea id="yc-rep-txt" placeholder="补充说明（选填）" style="width:100%;height:64px;box-sizing:border-box;border:1px solid #E8ECF2;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:13px;resize:vertical"></textarea>' +
+        '<div style="display:flex;gap:8px;margin-top:12px">' +
+        '<button id="yc-rep-send" style="flex:1;padding:10px;background:#DC2626;color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:inherit">提交报错</button>' +
+        '<button id="yc-rep-cancel" style="padding:10px 16px;background:#EEF0F4;color:#4A463F;border:none;border-radius:8px;cursor:pointer;font-family:inherit">取消</button>' +
+        '</div></div>';
+      document.body.appendChild(ov);
+      ov.querySelector('#yc-rep-cancel').addEventListener('click', function () { ov.remove(); });
+      ov.querySelector('#yc-rep-send').addEventListener('click', function () {
+        var r = ov.querySelector('button[data-r].on');
+        var reason = r ? r.textContent : '未选';
+        var txt = (ov.querySelector('#yc-rep-txt') || {}).value || '';
+        try {
+          var rep = lsGet('yicheng-gk-report-v1') || [];
+          rep.push({ t: Date.now(), qid: quiz.list[quiz.i].id, reason: reason, text: txt, module: quiz.mod || quiz.label });
+          lsSet('yicheng-gk-report-v1', rep.slice(-200));
+        } catch (e) {}
+        ov.remove();
+        toast('已提交，AI 质检队列处理中');
+      });
+      ov.querySelectorAll('button[data-r]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          ov.querySelectorAll('button[data-r]').forEach(function (x) { x.style.borderColor = '#E8ECF2'; x.style.background = '#fff'; });
+          b.style.borderColor = '#DC2626'; b.style.background = '#FEE2E2';
+        });
+      });
+    });
+    /* 收藏本题 */
+    var favIds = (function () { try { var a = lsGet('yicheng-gk-fav-v1'); return Array.isArray(a) ? a : []; } catch (e) { return []; } })();
+    var favBtn = top.querySelector('.yc-q-fav');
+    if (favIds.indexOf(quiz.list[quiz.i].id) > -1) favBtn.classList.add('on');
+    favBtn.textContent = favIds.indexOf(quiz.list[quiz.i].id) > -1 ? '★ 已收藏' : '☆ 收藏';
+    favBtn.addEventListener('click', function () {
+      var qid = quiz.list[quiz.i].id;
+      var i2 = favIds.indexOf(qid);
+      if (i2 > -1) { favIds.splice(i2, 1); favBtn.classList.remove('on'); favBtn.textContent = '☆ 收藏'; toast('已取消收藏'); }
+      else { favIds.push(qid); favBtn.classList.add('on'); favBtn.textContent = '★ 已收藏'; toast('已收藏本题'); }
+      lsSet('yicheng-gk-fav-v1', favIds);
+    });
     top.querySelector('.yc-q-exit').addEventListener('click', function () {
       if (quiz && quiz.i > 0 && !confirm('确定退出本次练习吗？已答题目已自动记录。')) return;
       quiz = null; render();
@@ -7844,42 +7944,72 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       box.appendChild(el('div', 'yc-empty', '暂无待复习错题，去刷几组题吧'));
       return;
     }
+    /* 按模块分组展示（2026-12-11亿成老师令：错题集按常识/言语等归类，太长平铺看不清） */
     var status = el('p', 'yc-page-s', '共 ' + ids.length + ' 道 · 题库内容加载中…');
     colMain.insertBefore(status, box);
-    var table = el('table', 'yc-wrong-tb');
-    table.innerHTML = '<thead><tr><th style="width:55%">题目</th><th>模块</th><th>操作</th></tr></thead>';
-    var tbody = el('tbody');
-    table.appendChild(tbody);
-    box.appendChild(table);
-    var found = {};
-    function row(q) {
-      if (found[q.id] || !q) return;
-      found[q.id] = 1;
-      var tr = el('tr');
-      tr.innerHTML =
-        '<td class="yc-w-prompt">' + esc(String(q.prompt).replace(/<[^>]+>/g, '').slice(0, 60)) + '</td>' +
-        '<td>' + esc(modName(q.module)) + '</td>' +
-        '<td class="yc-w-act"><button type="button" data-a="redo">重做</button><button type="button" data-a="m" class="mastered">已掌握</button></td>';
-      tr.querySelector('[data-a="redo"]').addEventListener('click', function () { startQuiz(q.module, 1, [q]); });
-      tr.querySelector('[data-a="m"]').addEventListener('click', function () {
-        markMastered(q.id);
-        if (tr.parentNode) tr.parentNode.removeChild(tr);
-        toast('已标为掌握，加油！');
+    box.innerHTML = '';
+    var grouped = {};
+    var order = [];
+    function renderGroup(modKey) {
+      var g = grouped[modKey];
+      if (!g || !g.items.length) return;
+      var sec = el('section', 'yc-wg-sec');
+      sec.innerHTML = '<div class="yc-wg-h"><b>' + esc(modName(modKey)) + '</b><span class="yc-wg-cnt">' + g.items.length + ' 道</span></div>';
+      g.items.forEach(function (q) {
+        var item = el('div', 'yc-wg-item',
+          '<div class="yc-wg-prompt">' + esc(String(q.prompt).replace(/<[^>]+>/g, '').slice(0, 70)) + (String(q.prompt).replace(/<[^>]+>/g, '').length > 70 ? '…' : '') + '</div>' +
+          '<div class="yc-wg-act"><button type="button" data-a="redo">重做</button><button type="button" data-a="m" class="mastered">已掌握</button><button type="button" data-a="rm">移出</button></div>');
+        item.querySelector('[data-a="redo"]').addEventListener('click', function () { startQuiz(q.module, 1, [q]); });
+        item.querySelector('[data-a="m"]').addEventListener('click', function () {
+          markMastered(q.id);
+          item.parentNode.removeChild(item);
+          g.items = g.items.filter(function (x) { return x.id !== q.id; });
+          var cnt = sec.querySelector('.yc-wg-cnt');
+          if (cnt) cnt.textContent = g.items.length + ' 道';
+          if (!g.items.length) sec.parentNode.removeChild(sec);
+          recount();
+          toast('已标为掌握，加油！');
+        });
+        item.querySelector('[data-a="rm"]').addEventListener('click', function () {
+          var st2 = studyRead();
+          var idx = (st2.wrongQuestions || []).indexOf(q.id);
+          if (idx > -1) { st2.wrongQuestions.splice(idx, 1); lsSet(K_STUDY, st2); }
+          item.parentNode.removeChild(item);
+          g.items = g.items.filter(function (x) { return x.id !== q.id; });
+          var cnt2 = sec.querySelector('.yc-wg-cnt');
+          if (cnt2) cnt2.textContent = g.items.length + ' 道';
+          if (!g.items.length) sec.parentNode.removeChild(sec);
+          recount();
+          toast('已从错题集移出');
+        });
+        sec.appendChild(item);
       });
-      tbody.appendChild(tr);
+      box.appendChild(sec);
     }
-    /* 按模块顺序后台加载，边加载边显示 */
+    function recount() {
+      var shown = 0;
+      var secs2 = box.querySelectorAll('.yc-wg-sec');
+      for (var i = 0; i < secs2.length; i++) shown += grouped[secs2[i].dataset.m].items.length;
+      status.textContent = shown ? '共 ' + ids.length + ' 道 · 已显示 ' + shown + ' 道' : '暂无待复习错题，去刷几组题吧';
+    }
     var mods = FIVE.concat(MODS.map(function (m) { return m.k; }).filter(function (k) { return FIVE.indexOf(k) < 0; }));
     (function next(mi) {
       if (mi >= mods.length) {
-        status.textContent = '共 ' + ids.length + ' 道 · 已加载可显示的错题（其余在更深分片中，刷到时会自动出现）';
-        if (!tbody.children.length) box.innerHTML = '<div class="yc-empty">错题内容加载中，稍等片刻或先去刷题</div>';
+        if (!order.length) box.innerHTML = '<div class="yc-empty">错题内容加载中，稍等片刻或先去刷题</div>';
+        else recount();
         return;
       }
-      loadModule(mods[mi]).then(function () {
-        poolOf(mods[mi]).forEach(function (q) { if (ids.indexOf(q.id) > -1) row(q); });
+      (function (mk) {
+        loadModule(mk).then(function () {
+          var hits = [];
+          poolOf(mk).forEach(function (q) { if (ids.indexOf(q.id) > -1) hits.push(q); });
+          if (hits.length) { grouped[mk] = { items: hits }; order.push(mk); renderGroup(mk); recount(); }
+          next2();
+        });
+      })(mods[mi]);
+      function next2() {
         next(mi + 1);
-      });
+      }
     })(0);
   }
 
@@ -8212,8 +8342,10 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 
   /* ---------- 视图：水平测试（2026-12-11站长令：多选方向+考试时间预估+每模块5题+五维诊断报告） ---------- */
   var K_ASSESS_REPORT = 'yicheng-gk-assess-report-v1';
-  var ASSESS_REGIONS = ['河南', '湖北', '湖南', '山东', '广东', '江苏', '浙江', '安徽', '四川', '陕西', '江西', '广西', '云南', '贵州', '河北', '山西', '辽宁', '吉林', '黑龙江', '福建', '甘肃', '内蒙古', '新疆', '宁夏', '青海', '海南', '重庆', '北京', '上海', '天津'];
-  var ASSESS_CATS = ['国考', '省考', '事业编', '教师编', '军队文职', '央国企'];
+  var ASSESS_REGIONS = ['河南', '湖北', '湖南', '山东', '广东', '江苏', '浙江', '安徽', '四川', '陕西', '江西', '广西', '云南', '贵州', '河北', '山西', '辽宁', '吉林', '黑龙江', '福建', '甘肃', '内蒙古', '新疆', '西藏', '宁夏', '青海', '海南', '重庆', '北京', '上海', '天津', '台湾省·陆续更新中'];
+  var ASSESS_REGION_OFF = { '台湾省·陆续更新中': 1 }; /* 置灰点不开（2026-12-11亿成老师令） */
+  var ASSESS_CATS = ['国考', '省考', '事业编', '教师编', '军队文职', '央国企', '三支一扶', '医疗编'];
+  var SHIYE_SUBS = ['A类（综合管理）', 'B类（社会科学专技）', 'C类（自然科学专技）', 'D类（中小学教师）', 'E类（医疗卫生）']; /* 事业编分类（2026-12-11亿成老师令：点开自选） */
   var ASSESS_SLOTS = ['清晨（6:00-8:00）', '上午通勤', '午休', '傍晚（17:00-19:00）', '晚上（19:00后）', '周末全天'];
   var ASSESS_EARLY_PROV = ['北京', '上海', '江苏', '浙江', '山东', '四川', '天津', '安徽']; /* 提前批省份：2027年度笔试集中在2026年11-12月 */
   function daysTo(dateStr) {
@@ -8240,6 +8372,12 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         lines.push('<b>军队文职</b>：笔试预计 2027年4月 前后' + ds('2027-04-10'));
       } else if (c === '央国企') {
         lines.push('<b>央国企</b>：秋招 9-11月、春招 3-4月，最近一批春招预计 2027年3-4月');
+      } else if (c === '三支一扶') {
+        lines.push('<b>三支一扶</b>：每年 5-7 月招募（支教/支农/支医/帮扶乡村振兴），期满享定向招录优待；当前可先打牢行测申论底子');
+      } else if (c === '医疗编') {
+        lines.push('<b>医疗编</b>：各地全年多次散招，统考多在上半年；最近一批预计 2027年上半年');
+      } else if (c.indexOf('事业编') === 0) {
+        lines.push('<b>' + esc(c) + '</b>：事业编分类考试，统考多在 5月/10月，最近一批预计 2027年5月');
       }
     });
     if (!lines.length) return '';
@@ -8256,6 +8394,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     return out;
   }
   function viewAssess() {
+    colMain.style.maxWidth = '1080px';
     colMain.appendChild(el('h1', 'yc-page-h', '水平测试'));
     colMain.appendChild(el('p', 'yc-page-s', '定方向 → 每模块5题切片测试 → 五维诊断 → 当场出专属学习计划'));
     var saved = lsGet(K_ASSESS_REPORT);
@@ -8281,13 +8420,15 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     (dir.regions || []).forEach(function (r) { pickedR[r] = 1; });
     (dir.cats || []).forEach(function (c) { pickedC[c] = 1; });
     (dir.slots || []).forEach(function (s) { pickedS[s] = 1; });
-    function chipRow(parent, label, items, picked, otherKey) {
+    function chipRow(parent, label, items, picked, otherKey, offMap) {
       if (label) parent.appendChild(el('div', 'yc-plan-s', label));
       var row = el('div', 'yc-chipset');
       items.forEach(function (it) {
-        var b = el('button', 'yc-pchip' + (picked[it] ? ' on' : ''), esc(it));
+        var b = el('button', 'yc-pchip' + (picked[it] ? ' on' : '') + ((offMap && offMap[it]) ? ' yc-pdisabled' : ''), esc(it));
         b.type = 'button';
+        if (offMap && offMap[it]) { b.disabled = true; b.title = '陆续更新中'; }
         b.addEventListener('click', function () {
+          if (offMap && offMap[it]) return;
           if (picked[it]) { delete picked[it]; b.classList.remove('on'); }
           else { picked[it] = 1; b.classList.add('on'); }
           refreshEst();
@@ -8304,7 +8445,35 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       }
       return row;
     }
-    chipRow(s1, null, ASSESS_REGIONS, pickedR, true);
+    chipRow(s1, null, ASSESS_REGIONS, pickedR, true, ASSESS_REGION_OFF);
+    /* 事业编点开分 ABCDE 类自选（2026-12-11亿成老师令） */
+    var syRow = el('div', 'yc-chipset sy-subs');
+    var syOn = {};
+    (function () { var base = (dir.cats || []).filter(function (c) { return c.indexOf('事业编') === 0; }); base.forEach(function (c) { syOn[c] = 1; }); })();
+    SHIYE_SUBS.forEach(function (t) {
+      var b = el('button', 'yc-pchip sy-sub' + (syOn['事业编·' + t] ? ' on' : ''), t);
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        var key = '事业编·' + t;
+        if (syOn[key]) { delete syOn[key]; b.classList.remove('on'); }
+        else { syOn[key] = 1; b.classList.add('on'); }
+        refreshEst();
+      });
+      syRow.appendChild(b);
+    });
+    var syAll = el('button', 'yc-pchip sy-sub-all', '＋ 事业编分类');
+    syAll.type = 'button';
+    syAll.addEventListener('click', function () {
+      var box = document.getElementById('yc-sy-subs');
+      if (box) { box.style.display = box.style.display === 'none' ? '' : 'none'; }
+    });
+    var syWrap = el('div', '', '');
+    syWrap.id = 'yc-sy-subs';
+    syWrap.style.display = 'none';
+    syWrap.style.marginTop = '8px';
+    syWrap.appendChild(syRow);
+    s1.appendChild(syAll);
+    s1.appendChild(syWrap);
     chipRow(s1, '考什么（类别，可多选）：', ASSESS_CATS, pickedC, false);
     chipRow(s1, '每天什么时间段能学习（可多选，学习计划按这个排）：', ASSESS_SLOTS, pickedS, false);
     var est = el('div', 'yc-dir-est', '选好地区和类别后，这里会告诉你大概什么时候考试。');
@@ -8336,10 +8505,22 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       }
       if (!rs.length) { toast('先选考哪儿（地区可多选）'); return; }
       if (!cs.length) { toast('再选考什么（类别可多选）'); return; }
-      lsSet('yicheng-gk-dir-v1', { regions: rs, cats: cs, slots: ss, otherRegions: dir.otherRegions || '', at: new Date().toISOString() });
+      var syKeys = [];
+      syRow.querySelectorAll('.yc-pchip.on').forEach(function (b2) { syKeys.push(b2.textContent); });
+      var catAll = cs.slice();
+      syKeys.forEach(function (k) { if (catAll.indexOf(k) < 0) catAll.push(k); });
+      lsSet('yicheng-gk-dir-v1', { regions: rs, cats: catAll, slots: ss, otherRegions: dir.otherRegions || '', at: new Date().toISOString() });
       if (guestOver()) { try { window.YCGuestCap.showLock('qz'); } catch (e) {} return; }
-      toast('题库加载中，稍等一下…');
-      Promise.all(SIX.map(loadModule)).then(function () {
+      var ovEl = PREFETCH_DONE ? null : showBankLoading();
+      var nLoaded = bankReadyCount(SIX);
+      if (ovEl) ovEl._txt.textContent = '正在加载题库… ' + nLoaded + '/' + SIX.length + ' 个模块';
+      Promise.all(SIX.map(function (k) {
+        return loadModule(k).then(function () {
+          nLoaded = bankReadyCount(SIX);
+          if (ovEl) ovEl._txt.textContent = '正在加载题库… ' + nLoaded + '/' + SIX.length + ' 个模块';
+        });
+      })).then(function () {
+        if (ovEl && ovEl.parentNode) ovEl.parentNode.removeChild(ovEl);
         var list = [];
         SIX.forEach(function (k) {
           var pool = poolOf(k).filter(function (q) { return dedupOk(q.id) && !q.fig; });
@@ -8422,10 +8603,10 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var d2h = '<div class="yc-ar-note" style="margin-bottom:8px">每题平均用时 vs 参考用时（考场节奏）：常识20秒 · 言语45秒 · 判断40秒 · 数量60秒 · 资料70秒 · 政治30秒</div>';
     mods.forEach(function (m) {
       var avg = Math.round(per[m].secs / per[m].n), ref = ASSESS_REF_SEC[m] || 45;
-      var tag = avg < ref * 0.6 ? '<b style="color:#DC2626">过快，疑似没读完题</b>' : (avg > ref * 1.6 ? '偏慢，注意取舍' : '适中');
+      var tag = avg < ref * 0.6 ? '<b style="color:#DC2626">过快</b>' : (avg > ref * 1.6 ? '<b style="color:#B45309">偏慢</b>' : '适中');
       d2h += '<div class="yc-ar-bar"><span class="lbl">' + esc(modName(m)) + '</span><span class="trk"><span class="fil" style="width:' + Math.min(100, Math.round(avg / ref * 50)) + '%"></span></span><span class="v">均 ' + avg + '秒 / 参考' + ref + '秒 · ' + tag + '</span></div>';
     });
-    d2h += '<div class="yc-ar-note">考场行测平均每题只有约 50 秒。节奏过快多半是没思考，过慢会挤占别的模块——两类都要改。</div>';
+    d2h += '<div class="yc-ar-note">考场行测平均每题约 50 秒：太快=没读完题，太慢=挤占别的模块，都得改。</div>';
     d2.innerHTML += d2h;
     box.appendChild(d2);
     /* 维度三：作答态度（蒙题识别） */
@@ -8979,6 +9160,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       }
     } catch (e) {}
   })();
+  /* P0-1：首屏渲染后 800ms 空闲预取题库，学生点「开始测评」时基本已就绪 */
+  setTimeout(function () { prefetchBank(); }, 800);
   render();
 })();
 </script>
