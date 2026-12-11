@@ -897,12 +897,21 @@ function hardStopVoice(){
   clearWatchdog();
   if (rec) { try { rec.abort(); } catch(e){} }
 }
-/* 12-11 四批令（采纳 DeepSeek 方案）：首次开麦前先预热音频通道——规避苹果 TTS 播报后麦克风会话被挂起的已知问题 */
-var audioPrewarmed = false;
+/* 12-12 根因修复：iOS 麦克风权限必须在【用户点击手势】里首次申请；
+   播报回调里自动开麦无手势 → Safari 直接拒绝 → 这就是反复"录不上音"的真凶。
+   点「开始练习」是有手势的，此时同步申请权限并立即释放，权限即被本页记住，
+   之后播报完自动开麦不再需要手势。 */
+var audioPrewarmed = false, micPreAuthorized = false;
 function prewarmAudio(){
   if (audioPrewarmed || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-  /* iOS：开场预热会与后续 TTS/识别抢音频会话导致死锁 → 改为首次点麦克风时再预热，加 3 秒超时放弃 */
-  if (IS_IOS) { audioPrewarmed = true; return; }
+  audioPrewarmed = true;
+  if (IS_IOS) {
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+      micPreAuthorized = true;
+      try { s.getTracks().forEach(function(t){ t.stop(); }); } catch(e){}
+    }).catch(function(){ /* 用户拒绝：真正开麦时 onRecError 会引导重试 */ });
+    return;
+  }
   var done = false;
   var t = setTimeout(function(){ if (!done) { done = true; audioPrewarmed = true; } }, 3000);
   navigator.mediaDevices.getUserMedia({ audio:true }).then(function(s){
@@ -911,7 +920,7 @@ function prewarmAudio(){
     var tracks = s.getTracks();
     for (var i = 0; i < tracks.length; i++) tracks[i].stop();
     audioPrewarmed = true;
-  }).catch(function(){ if (!done) { done = true; } /* 授权未给：真正开麦时会再走权限提示 */ });
+  }).catch(function(){ if (!done) { done = true; } });
 }
 
 function initRec(){
@@ -966,8 +975,9 @@ function onRecError(e){
   listening = false;
   if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
     wantListen = false;
-    setState('');
-    showDialog('请允许麦克风权限', '面试需要用麦克风收音：请在浏览器设置中允许本网站使用麦克风，然后重新点击开始。');
+    if (phase === 'answering') phase = 'answering-paused';  /* 让点麦克风=重试开麦，而不是误触发提交 */
+    setState('麦克风权限被拒——点「完成作答」按钮重试开麦');
+    showDialog('请允许麦克风权限', '点「允许」后，再点页面上的「完成作答」按钮重新开麦说话。若已拒绝过，请到 Safari → 设置 → 网站 → 麦克风，把这个网站改成「允许」。');
     setMic('idle');
   } else if (e.error === 'network') {
     /* 安卓部分浏览器识别引擎不可用 → 降级打字 */
