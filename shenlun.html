@@ -107,7 +107,17 @@
     .modal{max-width:960px!important;}
     .modal pre.prompt,.modal .prompt{font-size:14px;}
   }
-</style>
+<style>
+@media (min-width:1024px){
+  body{background:#FFFFFF !important}
+  #app{max-width:1160px !important;margin:0 auto !important;padding-left:24px !important;padding-right:24px !important}
+  .card{border-radius:18px !important}
+}
+#loading{color:#4A463F !important;font-size:15px !important}
+#loading::after{content:'';display:block;width:120px;height:3px;margin:10px auto 0;background:#E8ECF2;border-radius:2px;animation:slbar 1.2s ease-in-out infinite}
+@keyframes slbar{0%{transform:translateX(-40px)}50%{transform:translateX(40px)}100%{transform:translateX(-40px)}}
+</style></style>
+<link rel="stylesheet" href="./assets/yc-pc-frame.css?v=1"></style>
 <link rel="stylesheet" href="./assets/yc-pc-frame.css?v=1">
 <script src="./assets/yc-pc-frame.js?v=1" defer></script>
 </head>
@@ -333,6 +343,11 @@
     html += '</div>';
     html += '<div class="card sl-tip" style="margin-top:12px;padding:14px 18px;font-size:12px;line-height:1.8;color:#6B6558;">';
     html += '🖊️ 已升级为<strong>方格稿纸</strong>作答，像在真实考场写字；写完点「交卷批阅」按考试采分点给分，点「AI 深度批阅」立刻拿到逐句精细点评（网页直接用，无需 App）。</div>';
+    html += '<div class="card" style="margin-top:12px;padding:14px 18px;font-size:12.5px;line-height:1.9;color:#4A463F;">' +
+      (state.tab === 'shl'
+        ? '<b>🔍 申论考什么：</b>归纳概括、综合分析、提出对策、应用文写作、大作文五大题型，全部来自真实政策文件与官方媒体。<br><b>✂️ 采分点怎么给：</b>阅卷按要点给分——答案里出现一个采分点关键词即得分，漏点就是最大失分点。写完先自检「关键词齐不齐」，再交卷批阅。'
+        : '<b>🔍 综应考什么：</b>案例分析·公文写作·大材料大作文（B/C/A类各有侧重），测的是「把材料读透、要点找全」的真功夫。<br><b>✂️ 采分点怎么给：</b>同样按要点给分——材料里的关键句、关键数据、关键结论就是采分点，读材料时划出来，写答案时逐点回应，别写大而空的套话。') +
+      '</div>';
     var slLast = null;
     try { slLast = JSON.parse(localStorage.getItem('yc_sl_last_v1') || 'null'); } catch(e){}
     var slLastQ = (slLast && slLast.tab === state.tab) ? banks().find(function(x){return x.id === slLast.qid;}) : null;
@@ -348,7 +363,7 @@
     });
     html += '</div>';
     if(bs.length === 0){
-      html += '<div class="card" style="margin-top:16px;padding:40px 20px;text-align:center;color:#8A8378;font-size:14px;">这个类目的题目正在路上，命题专家组正在加紧整理，很快上新。</div>';
+      html += '<div class="card" style="margin-top:16px;padding:40px 20px;text-align:center;color:#8A8378;font-size:14px;">这个类目的题目正在路上，命题专家组正在加紧整理，即将上新。</div>';
     }
     bs.forEach(function(q){
       var hist = state.history[state.tab + ':' + q.id] || [];
