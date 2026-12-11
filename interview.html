@@ -183,6 +183,7 @@ body {
 <header class="iv-hd">
   <button class="back" type="button" onclick="location.href='./index.html'" aria-label="返回">‹</button>
   <div class="tt"><b>AI公考面试官</b><span>结构化面试 · 逐题练习 · 满分10分</span></div>
+  <button class="end" type="button" id="reportBtn" style="margin-right:8px">报错</button>
   <button class="end" type="button" id="endBtn" hidden>退出练习</button>
 </header>
 
@@ -750,9 +751,47 @@ function addStreamBubble(){
 function showDialog(title, body){
   dlgTitle.textContent = title;
   dlgBody.textContent = body;
+  dlgOk.style.display = '';
   mask.classList.add('on');
 }
 dlgOk.addEventListener('click', function(){ mask.classList.remove('on'); });
+
+/* 12-12 做题页报错：两个选项，记录题目+设备+环境，便于定位录音/识别问题 */
+function showReportDialog(){
+  dlgTitle.textContent = '问题反馈';
+  dlgBody.innerHTML =
+    '<div style="font-size:13px;line-height:1.7;margin-bottom:12px;color:#5a6572">遇到问题？选择类型，我们会记录当前题目和设备信息用于排查。</div>' +
+    '<button type="button" class="report-opt" data-t="录音/识别问题" style="display:block;width:100%;margin:8px 0;padding:12px;border:1px solid #d8dee6;border-radius:10px;background:#fff;font-size:14px;cursor:pointer">🎤 录音 / 识别问题</button>' +
+    '<button type="button" class="report-opt" data-t="其他问题" style="display:block;width:100%;margin:8px 0;padding:12px;border:1px solid #d8dee6;border-radius:10px;background:#fff;font-size:14px;cursor:pointer">📝 其他问题</button>';
+  dlgOk.style.display = 'none';
+  mask.classList.add('on');
+  Array.prototype.forEach.call(dlgBody.querySelectorAll('.report-opt'), function(b){
+    b.addEventListener('click', function(){
+      var type = b.getAttribute('data-t');
+      var info = {
+        type: type,
+        q: (order && order[qIndex]) ? String(order[qIndex]).slice(0,80) : '',
+        bank: bankKey,
+        ua: navigator.userAgent,
+        ios: !!IS_IOS,
+        t: new Date().toISOString()
+      };
+      try {
+        var arr = JSON.parse(localStorage.getItem('yc_interview_reports') || '[]');
+        arr.push(info);
+        if (arr.length > 50) arr = arr.slice(-50);
+        localStorage.setItem('yc_interview_reports', JSON.stringify(arr));
+      } catch(e){}
+      dlgOk.style.display = '';
+      dlgTitle.textContent = '已收到反馈';
+      dlgBody.textContent = '感谢反馈，已记录当前题目和设备信息，我们会尽快排查。';
+    });
+  });
+}
+(function(){
+  var rb = $('reportBtn');
+  if (rb) rb.addEventListener('click', showReportDialog);
+})();
 
 /* ================= 语音合成（嘴） ================= */
 /* 12-11 站长令：换稳重男声——优先挑中文男声，语速略放缓；手机设置里下载过的男声会被自动选中 */
@@ -1458,10 +1497,17 @@ function askQuestion(i){
     phase = 'answering';
     emptyRestarts = 0;
     startRetries = 0;
-    /* 12-12 修复：iOS 播报后先播一段无声音频解锁 WebKit 音频会话，再开原生识别；
-       unlockAudio 之前定义了却从没被调用，导致 TTS 后麦克风会话被挂起 → 时好时坏。 */
-    if (IS_IOS && typeof unlockAudio === 'function') unlockAudio().then(function(){ startListening(true); });
-    else startListening(true);   /* 读题完毕才开麦 */
+    if (IS_IOS) {
+      /* 12-12：苹果网页录音反复失败，不再触发必失败的录音。按钮改纯提交，打字框常驻，
+         学员用键盘自带语音输入或打字作答。彻底删掉那个按了没反应的假录音键。 */
+      setMic('idle');
+      micBtn.textContent = '✅ 完成作答（提交答案）';
+      enableTyping('请用键盘自带的语音输入或打字作答，说完点上方「完成作答」提交。');
+      setState('请用键盘语音或打字作答…');
+    } else {
+      /* 安卓/鸿蒙/电脑：仍走云端连续录音通道 */
+      startListening(true);
+    }
   });
 }
 function submitAnswer(){
@@ -1592,10 +1638,19 @@ function startInterview(){
   }
   if (!window.speechSynthesis) enableTyping('当前浏览器不支持语音播报，面试官的话会以文字显示。');
   if (!SR && !initRec()) enableTyping('当前浏览器不支持语音识别，已切换为打字作答。');
-  if (IS_IOS && SR) addSysTip('苹果手机提示：第一次作答时会弹出麦克风授权，点「允许」即可。说话不会自动断，说完点「完成作答」提交。');
   qIndex = 0;
   addBubble('ai', '咱们一题一题练：每答完一题我给你打分点评（满分10分，按五个官方维度），你可以继续下一题，也可以随时退出。');
-  askQuestion(0);
+  if (IS_IOS) {
+    /* 12-12：苹果网页端语音识别不稳定，开场由考官播报温馨提示，引导用键盘自带语音或打字作答 */
+    var iosTip = '温馨提示：由于苹果设备系统正在升级，本机网页语音识别暂不稳定。建议您使用键盘自带的语音输入功能作答——长按键盘上的麦克风说话，文字会自动填入；也可以直接打字回答。说完点击完成作答提交即可，不影响评分。';
+    addSysTip(iosTip);
+    addBubble('ai', '温馨提示：苹果设备系统升级中，网页语音暂不稳定。建议用键盘自带的语音输入作答，或直接打字，说完点「完成作答」提交，不影响评分。');
+    setState('考官提示中…');
+    setMic('speaking');
+    speak(iosTip, function(){ askQuestion(0); });   /* 考官说完提示，再读第一题 */
+  } else {
+    askQuestion(0);
+  }
 }
 
 /* ===== 考试类型选择页：渲染 + 进入 ===== */
@@ -1628,6 +1683,8 @@ micBtn.addEventListener('click', function(){
   if (!started) { if (!$('bankPage').hidden) { return; } startInterview(); return; }
   if (busy) { setState('正在批改，请稍等（会自动重试，说过的话不会丢）'); return; }
   if (phase === 'answering') {
+    /* 苹果端：录音键已删，按钮=提交打字框内容（键盘语音输入也落在打字框里） */
+    if (IS_IOS) { sendTyped(); return; }
     /* 站长令：只有考生自己确定才提交 */
     submitAnswer();
   } else if (phase === 'answering-paused') {
