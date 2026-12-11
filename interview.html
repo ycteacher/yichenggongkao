@@ -948,26 +948,88 @@ function cloudMicFail(){
   enableTyping('没拿到麦克风权限。请点地址栏的麦克风图标选「允许」，或直接打字作答。');
   setMic('idle');
 }
-/* 开始录音（云端通道） */
+/* 12-12 长答根治：录满40秒自动切段→后台识别→无缝续录(同一麦克风流)，提交时按段序拼接。
+   腾讯云一句话识别单次≤60s，分段后说完多久都行，考生不用卡时间。 */
+var SEG_MS = 40000;                 /* 每段40秒，留足余量 */
+var segTexts = [], segPending = 0, segSeq = 0, segmentTimer = null, segStream = null, finalCb = null, segMime = '';
+function makeCloudRecorder(stream){
+  var mime = pickRecorderMime();
+  var r;
+  try { r = mime ? new MediaRecorder(stream, {mimeType:mime}) : new MediaRecorder(stream); }
+  catch(e){ r = new MediaRecorder(stream); }
+  segMime = r.mimeType || mime || 'audio/webm';
+  var chunks = [];
+  r.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
+  r._chunks = chunks;
+  return r;
+}
+/* 上传一段录音→识别文字→按段序写入 segTexts */
+function uploadSegment(blob, mime, cb){
+  if (!blob || !blob.size) { cb(''); return; }
+  var isM4a = /mp4|m4a/i.test(mime);
+  var toB64 = isM4a ? blobToBase64 : blobToMp3Base64;
+  var fmt = isM4a ? 'm4a' : 'mp3';
+  toB64(blob, function(b64){
+    if (!b64) { cb(''); return; }
+    fetch(VOICE_API, {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({op:'asr', audio:b64, format:fmt})})
+      .then(function(r){ return r.json(); })
+      .then(function(d){ lastAsrErr = (d && d.error) ? String(d.error) : ''; cb(d && d.text ? String(d.text) : ''); })
+      .catch(function(){ lastAsrErr = '网络请求失败'; cb(''); });
+  });
+}
+/* 停一段→异步上传识别；done 回调在上传完成后执行（续录不等待，见定时器） */
+function flushSegment(rec, done){
+  if (!rec || rec.state === 'inactive') { if (done) done(); return; }
+  var idx = segSeq++;
+  segPending++;
+  rec.onstop = function(){
+    var blob = new Blob(rec._chunks, {type: segMime});
+    var mime = segMime;
+    uploadSegment(blob, mime, function(text){
+      segTexts[idx] = text || '';
+      segPending--;
+      if (done) done(); else maybeFinal();
+    });
+  };
+  try { rec.stop(); } catch(e){ segPending--; if (done) done(); }
+}
+/* 提交收尾：所有段上传完成后回调拼接文字 */
+function maybeFinal(){
+  if (finalCb && segPending === 0) {
+    var cb = finalCb; finalCb = null;
+    try { if (segStream && segStream !== heldMicStream) segStream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){}
+    segStream = null;
+    cb(segTexts.join(''));
+  }
+}
+/* 开始录音（云端通道·分段） */
 function startCloudRec(onGot){
   if (!canCloudASR()) return false;
-  if (cloudBusy) return true;
   function begin(stream){
-    cloudStream = stream;
-    var mime = pickRecorderMime();
-    try { cloudRec = mime ? new MediaRecorder(stream, {mimeType:mime}) : new MediaRecorder(stream); }
-    catch(e){ cloudRec = new MediaRecorder(stream); }
-    cloudChunks = [];
-    cloudRec.ondataavailable = function(e){ if (e.data && e.data.size) cloudChunks.push(e.data); };
+    segStream = stream;
+    segTexts = []; segPending = 0; segSeq = 0; finalCb = null;
+    cloudRec = makeCloudRecorder(stream);
     cloudRec.onstart = function(){
       listening = true; wantListen = true;
-      liveShow(); setState('正在听你说话…（点「完成作答」提交）','listening'); setMic('listening');
+      liveShow(); setState('正在听你说话…（说多久都行，自动分段识别）','listening'); setMic('listening');
     };
     cloudRec.start();
     cloudRec._onGot = onGot;
+    /* 定时器：切段不等上传，立刻用同一 stream 起新 recorder 无缝续录 */
+    clearInterval(segmentTimer);
+    segmentTimer = setInterval(function(){
+      if (!wantListen || phase !== 'answering' || !cloudRec || cloudRec.state !== 'recording') return;
+      var old = cloudRec;
+      var next = makeCloudRecorder(segStream);       /* 先准备好下一段 */
+      next.onstart = function(){ listening = true; };
+      cloudRec = next;
+      flushSegment(old);                              /* 后台上传旧段 */
+      try { next.start(); } catch(e){ cloudRec = old; }
+      setState('已自动分段，可继续说…','listening');
+    }, SEG_MS);
   }
   if (heldMicStream && heldMicStream.active) { begin(heldMicStream); return true; }
-  /* 预授权还在进行中：等它完成直接用已授权的流（TTS回调无手势，绝不能再发一次裸 getUserMedia） */
   if (prewarmPromise) {
     prewarmPromise.then(function(s){
       if (s && s.active) begin(s);
@@ -978,40 +1040,17 @@ function startCloudRec(onGot){
   navigator.mediaDevices.getUserMedia({audio:true}).then(begin).catch(cloudMicFail);
   return true;
 }
-/* 停止录音 → 编码 mp3 → 上传云端识别 → 回调文字 */
+/* 停止录音 → 冲刷当前段 → 等所有段识别完 → 拼接回调 */
 function stopCloudRec(cb){
-  if (!cloudRec || cloudBusy) { cb(''); return; }
-  cloudBusy = true;
-  var rec0 = cloudRec;
-  rec0.onstop = function(){
-    /* 复用的预授权流留给下一题，只停现场申请的流 */
-    try { if (cloudStream && cloudStream !== heldMicStream) cloudStream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){}
-    cloudRec = null; cloudStream = null;
-    var mime = rec0.mimeType || 'audio/webm';
-    var blob = new Blob(cloudChunks, {type: mime});
-    cloudChunks = [];
-    if (!blob.size) { cloudBusy=false; cb(''); return; }
-    setState('正在识别你说的话…');
-    /* iOS 的 audio/mp4=m4a：腾讯云原生支持，直传 base64；其余走 mp3 转码 */
-    var isM4a = /mp4|m4a/i.test(mime);
-    var toB64 = isM4a ? blobToBase64 : blobToMp3Base64;
-    var fmt = isM4a ? 'm4a' : 'mp3';
-    toB64(blob, function(b64){
-      if (!b64) { cloudBusy=false; cb(''); return; }
-      fetch(VOICE_API, {method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({op:'asr', audio:b64, format:fmt})})
-        .then(function(r){ return r.json(); })
-        .then(function(d){
-          cloudBusy=false;
-          lastAsrErr = (d && d.error) ? String(d.error) : '';
-          cb(d && d.text ? String(d.text) : '');
-        })
-        .catch(function(e){ cloudBusy=false; lastAsrErr = '网络请求失败'; cb(''); });
-    });
-  };
-  try { rec0.stop(); } catch(e){ cloudBusy=false; cb(''); }
+  clearInterval(segmentTimer);
+  if (!cloudRec && segPending === 0) { cb(segTexts.join('')); return; }
+  finalCb = cb;
+  if (cloudRec && cloudRec.state === 'recording') {
+    var r = cloudRec; cloudRec = null;
+    flushSegment(r);
+  } else maybeFinal();
 }
-function cloudRecActive(){ return !!(cloudRec && cloudRec.state === 'recording'); }
+function cloudRecActive(){ return !!(cloudRec && cloudRec.state === 'recording') || segPending > 0; }
 
 /* ================= 语音识别（耳朵·原生兜底） ================= */
 var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1229,7 +1268,8 @@ function stopListening(){
   wantListen = false;
   listening = false;
   clearWatchdog();
-  if (cloudRecActive()) { try { cloudRec.stop(); } catch(e){} return; }
+  clearInterval(segmentTimer);
+  if (cloudRec && cloudRec.state === 'recording') { try { cloudRec.stop(); } catch(e){} cloudRec = null; }
   if (rec) { try { rec.abort(); } catch(e){} }
 }
 
