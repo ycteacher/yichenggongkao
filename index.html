@@ -6285,7 +6285,10 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-landing .yc-hero-l{max-width:640px;margin:0 auto}',
     '.yc-landing .yc-hero-brand{font-size:16px;letter-spacing:8px;color:#6B7280;font-weight:700}',
     '.yc-landing .yc-hero-slogan{font-size:52px;font-weight:900;color:#1F2A44;margin-top:12px;letter-spacing:1px}',
-    '.yc-landing .yc-hero .yc-go{font-size:20px;font-weight:800;padding:18px 40px;border-radius:999px;justify-content:center;text-align:center;margin-top:8px;background:#1F2A44;color:#FFFFFF;border:none;box-shadow:0 12px 30px rgba(31,42,68,.28)}',
+    /* 照抄BALA btn-brand：金→蓝→紫→金 流动渐变+白字（不再黑块） */
+    '@keyframes ycHeroGrad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background:0% 50%}}',
+    '.yc-landing .yc-hero .yc-go{font-size:20px;font-weight:800;padding:18px 46px;border-radius:999px;justify-content:center;text-align:center;margin-top:12px;background:linear-gradient(-45deg,#FFD700,#4169E1,#DDA0DD 66%,#FFD700);background-size:400% 400%;animation:ycHeroGrad 18s ease infinite;color:#FFFFFF;border:none;box-shadow:0 12px 30px rgba(65,105,225,.30);text-shadow:0 1px 3px rgba(0,0,0,.18)}',
+    '.yc-landing .yc-hero .yc-go small{color:#FFFFFF;opacity:.9}',
     '.yc-landing .yc-hero-ctas{justify-content:center}',
     '.yc-landing .yc-hero-r{display:none}',
     '.yc-hero .yc-mascot-land{display:none}',
@@ -6302,18 +6305,18 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-lf-card .yc-lf-ic{font-size:30px;display:block;margin-bottom:10px}',
     '.yc-lf-card b{font-size:16px;font-weight:800;color:#1F2A44;display:block;margin-bottom:4px}',
     '.yc-lf-card span{font-size:12.5px;color:#9CA3AF;line-height:1.5;display:block}',
+    /* 照抄BALA快捷入口：grid网格卡=大图标+标题+一句说明 */
     '.yc-lf-sec{margin-top:30px}',
-    '.yc-lf-sec-t{font-size:15px;font-weight:800;color:#374151;margin:0 0 12px;padding-left:10px;border-left:3px solid #15803D}',
-    '.yc-lf-more{display:flex;flex-wrap:wrap;gap:10px}',
-    '.yc-lf-chip{background:#F5F7FA;border:1px solid #E8ECF2;border-radius:10px;padding:10px 16px;font-size:13.5px;font-weight:600;color:#374151;cursor:pointer;transition:all .15s;font-family:inherit}',
-    '.yc-lf-chip:hover{background:#EAF4EC;border-color:#BFE0C8;color:#15803D}',
-    /* 落地页「快捷入口」框（亿成老师16:18截图口述：chip做大+加框+打快捷入口标） */
-    '.yc-lf-quick{border:1.5px solid #E1E7EF;border-radius:20px;padding:22px 24px 24px;margin-top:30px;background:linear-gradient(180deg,#FFFFFF 0%,#FBFDFC 100%);box-shadow:0 4px 18px rgba(31,42,68,.05)}',
-    '.yc-lf-quick-h{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:900;color:#1F2A44;margin-bottom:6px}',
-    '.yc-lf-quick-h:before{content:"";width:4px;height:18px;border-radius:4px;background:#15803D}',
-    '.yc-lf-quick .yc-lf-sec{margin-top:18px}',
-    '.yc-lf-quick .yc-lf-chip{background:#F5F7FA;border:1px solid #DFE6EE;border-radius:12px;padding:13px 20px;font-size:15px;font-weight:700;color:#374151;min-width:96px;text-align:center}',
-    '@media(max-width:760px){.yc-lf-quick{padding:16px 14px 18px}.yc-lf-quick .yc-lf-chip{padding:11px 15px;font-size:14px;min-width:0}}',
+    '.yc-lf-sec-t{font-size:15px;font-weight:800;color:#374151;margin:0 0 14px;padding-left:10px;border-left:3px solid #15803D}',
+    '.yc-lf-more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}',
+    '.yc-lf-chip{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #F0F2F5;border-radius:14px;padding:14px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s;font-family:inherit;text-align:left}',
+    '.yc-lf-chip:hover{border-color:#BFE0C8;background:#F8FCF9;box-shadow:0 4px 12px rgba(21,128,61,.08);transform:translateY(-1px)}',
+    '.yc-lf-chip .yc-lf-ic{font-size:30px;flex:0 0 30px;line-height:1}',
+    '.yc-lf-chip .yc-lf-tx{min-width:0}',
+    '.yc-lf-chip b{display:block;font-size:14px;font-weight:800;color:#1F2937;line-height:1.3}',
+    '.yc-lf-chip small{display:block;font-size:11.5px;color:#9CA3AF;line-height:1.4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.yc-lf-quick-h{font-size:20px;font-weight:900;color:#1F2A44;margin:30px 0 4px;padding-left:10px;border-left:4px solid #15803D}',
+    '@media(max-width:760px){.yc-lf-more{grid-template-columns:repeat(2,minmax(0,1fr))}}',
     '@media(max-width:760px){.yc-lf-grid{grid-template-columns:repeat(2,1fr)}.yc-landing-features{padding:32px 16px 40px}}',
     /* 顶栏 slogan 条（BALA式：logo + slogan + 搜索 + 积分/登录） */
     '.yc-hd .yc-slogan{font-size:13px;color:#6B7280;letter-spacing:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto}',
@@ -6496,16 +6499,6 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-ck7-s{font-size:12.5px;color:#9CA3AF}',
     /* 首页：核心入口 4 大卡 */
     '.yc-core4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}',
-    /* 首页快捷入口卡包壳（亿成老师16:14口述：块头稍大+加框框+打「快捷入口」标） */
-    '.yc-quick-wrap{border:1.5px solid #E1E7EF;border-radius:20px;padding:20px 22px 22px;background:linear-gradient(180deg,#FFFFFF 0%,#FBFDFC 100%);box-shadow:0 4px 18px rgba(31,42,68,.05)}',
-    '.yc-quick-wrap .yc-quick-h{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:900;color:#1F2A44;margin-bottom:16px}',
-    '.yc-quick-wrap .yc-quick-h:before{content:"";width:4px;height:18px;border-radius:4px;background:#15803D}',
-    '.yc-quick-wrap .yc-core4{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}',
-    '.yc-quick-wrap .yc-core{padding:22px 18px;border-radius:16px;border-color:#DDE5E0;box-shadow:0 3px 10px rgba(31,42,68,.04)}',
-    '.yc-quick-wrap .yc-core .yc-core-ic{font-size:30px}',
-    '.yc-quick-wrap .yc-core b{font-size:16px}',
-    '.yc-quick-wrap .yc-core span{font-size:13px}',
-    '@media(max-width:760px){.yc-quick-wrap{padding:16px 14px 18px}.yc-quick-wrap .yc-core4{grid-template-columns:repeat(2,minmax(0,1fr))}}',
     '.yc-core{background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;cursor:pointer;font-family:inherit;text-align:left;transition:border-color .15s,box-shadow .15s}',
     '.yc-core:hover{border-color:#BFE0C8;box-shadow:0 4px 14px rgba(21,128,61,.08)}',
     '.yc-core .yc-core-ic{font-size:24px}',
@@ -6827,31 +6820,41 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       fg += '<button type="button" class="yc-lf-card" data-u="' + c.u + '"><span class="yc-lf-ic">' + c.ic + '</span><b>' + c.t + '</b><span>' + c.s + '</span></button>';
     });
     fg += '</div>';
-    var sec2 = '<div class="yc-lf-sec"><div class="yc-lf-sec-t">做题与申论</div><div class="yc-lf-more">' +
-      '<button type="button" class="yc-lf-chip" data-u="#/wrong">错题本</button>' +
-      '<button type="button" class="yc-lf-chip" data-u="#/calc">速算训练</button>' +
-      '<button type="button" class="yc-lf-chip" data-u="#/graph3d">图形3D强化练习</button>' +
-      '<button type="button" class="yc-lf-chip" data-u="#/shenlun-special">申论专项</button>' +
-      '<button type="button" class="yc-lf-chip" data-u="./duisheng.html">综应练习</button>' +
-      '</div></div>';
-    var sec3 = '<div class="yc-lf-sec"><div class="yc-lf-sec-t">常识与工具</div><div class="yc-lf-more">' +
-      '<button type="button" class="yc-lf-chip" data-u="#/common">常识知识</button>' +
-      '<button type="button" class="yc-lf-chip" data-u="#/news">今日时政</button>' +
-      '<button type="button" class="yc-lf-chip" data-u="#/knowledge">知识拆解</button>' +
-      '<button type="button" class="yc-lf-chip" data-u="./materials.html">资料合集</button>' +
-      '<button type="button" class="yc-lf-chip" data-u="./videos.html">视频课程</button>' +
-      '<button type="button" class="yc-lf-chip" data-u="#/ai-chat">AI聊天</button>' +
-      '</div></div>';
-    var sec4 = '<div class="yc-lf-sec"><div class="yc-lf-sec-t">数据与我的</div><div class="yc-lf-more">' +
-      '<button type="button" class="yc-lf-chip" data-u="#/report">学习报告</button>' +
-      '<button type="button" class="yc-lf-chip" data-u="#/assess">学习测评</button>' +
-      '<button type="button" class="yc-lf-chip" data-u="#/me">个人中心</button>' +
-      '<button type="button" class="yc-lf-chip" data-u="#/fav">收藏</button>' +
-      '<button type="button" class="yc-lf-chip" data-u="#/notes">题目笔记</button>' +
-      '<button type="button" class="yc-lf-chip" data-u="#/plan">学习计划</button>' +
-      '</div></div>';
+    /* 照抄BALA快捷入口：每项=图标+标题+一句说明 */
+    function lfSec(title, items) {
+      var h = '<div class="yc-lf-sec"><div class="yc-lf-sec-t">' + title + '</div><div class="yc-lf-more">';
+      items.forEach(function (c) {
+        h += '<button type="button" class="yc-lf-chip" data-u="' + c.u + '">' +
+          '<span class="yc-lf-ic">' + c.ic + '</span>' +
+          '<span class="yc-lf-tx"><b>' + c.t + '</b><small>' + c.s + '</small></span></button>';
+      });
+      return h + '</div></div>';
+    }
+    var sec2 = lfSec('做题与申论', [
+      { ic: '❌', t: '错题本', s: '自动收录，巩固提升', u: '#/wrong' },
+      { ic: '⚡', t: '速算训练', s: '限时刷题，提速提准', u: '#/calc' },
+      { ic: '🧊', t: '图形3D强化练习', s: '立体图形，旋转观察', u: '#/graph3d' },
+      { ic: '✍️', t: '申论专项', s: '按题型话题单题训练', u: '#/shenlun-special' },
+      { ic: '📋', t: '综应练习', s: '综合应用能力训练', u: './duisheng.html' }
+    ]);
+    var sec3 = lfSec('常识与工具', [
+      { ic: '💡', t: '常识知识', s: '基础知识，随时复习', u: '#/common' },
+      { ic: '📰', t: '今日时政', s: '每日时政热点速览', u: '#/news' },
+      { ic: '🧩', t: '知识拆解', s: '考点拆解，逐层掌握', u: '#/knowledge' },
+      { ic: '📚', t: '资料合集', s: '讲义课件，一键下载', u: './materials.html' },
+      { ic: '🎬', t: '视频课程', s: '名师精讲，逐题配音', u: './videos.html' },
+      { ic: '🤖', t: 'AI聊天', s: '学习答疑，行测申论辅导', u: '#/ai-chat' }
+    ]);
+    var sec4 = lfSec('数据与我的', [
+      { ic: '📊', t: '学习报告', s: '学情数据，一目了然', u: '#/report' },
+      { ic: '🎓', t: '学习测评', s: '十分钟摸清底子', u: '#/assess' },
+      { ic: '👤', t: '个人中心', s: '账号设置与备考信息', u: '#/me' },
+      { ic: '⭐', t: '收藏', s: '重点题目，随时回看', u: '#/fav' },
+      { ic: '📒', t: '题目笔记', s: '刷题笔记，沉淀思路', u: '#/notes' },
+      { ic: '🗓️', t: '学习计划', s: '每日任务，弱项优先', u: '#/plan' }
+    ]);
     feat.innerHTML = fh + '<div class="yc-landing-features-in">' + fg +
-      '<div class="yc-lf-quick"><div class="yc-lf-quick-h">快捷入口</div>' + sec2 + sec3 + sec4 + '</div>' +
+      '<div class="yc-lf-quick-h">快捷入口</div>' + sec2 + sec3 + sec4 +
       '</div>';
     feat.querySelectorAll('[data-u]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -6880,8 +6883,6 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       '<button type="button" class="yc-btn pri" data-g="#/assess" style="margin-top:12px">开始测评 ›</button>';
     colMain.appendChild(assessCard);
 
-    var quickWrap = el('section', 'yc-quick-wrap');
-    quickWrap.innerHTML = '<div class="yc-quick-h">快捷入口</div>';
     var quick = el('div', 'yc-core4');
     [
       { ic: '🏆', t: '模考大赛', s: '12月13日 19:00 开考', u: '#/mokao' },
@@ -6896,8 +6897,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       b.addEventListener('click', function () { location.href = c.u; });
       quick.appendChild(b);
     });
-    quickWrap.appendChild(quick);
-    colMain.appendChild(quickWrap);
+    colMain.appendChild(quick);
     /* data-g 按钮统一接线：直达对应路由，无中间层 */
     colMain.querySelectorAll('[data-g]').forEach(function (b) {
       b.addEventListener('click', function () { location.hash = b.dataset.g; });
