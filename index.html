@@ -251,8 +251,8 @@
     <link rel="stylesheet" href="./assets/yc-fourtab.css?v=1">
         <link href="./assets/material-icons.css?v=1" rel="stylesheet">
     <!-- 手机端/平板 UI 重构 v1：仅 ≤1023px 生效，PC 零影响（施工约束：独立文件，index.html 仅此两行） -->
-    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=1">
-    <script src="./assets/yc-mobile-ui.js?v=2" defer></script>
+    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=2">
+    <script src="./assets/yc-mobile-ui.js?v=3" defer></script>
     <script>
     /* base.js 走 COS（国内秒下），失败回退本站；顶层代码自带 DOM 就绪判断，异步执行安全 */
     (function(){
@@ -1368,7 +1368,10 @@ document.addEventListener('click', function(e){
     }catch(e){}
   }
   function refreshPtsShort(){
-    document.getElementById("ycPtsShort").textContent = getPoints().balance || 0;
+    var logged=false;
+    try{ var _a=JSON.parse(localStorage.getItem("yicheng-gk-account-v1")||"null"); logged=!!(_a&&_a.tail); }catch(e){}
+    /* 未登录（含已退出）不显示积分数值，只留图标（站长12-11令：退出就没有积分） */
+    document.getElementById("ycPtsShort").textContent = logged ? (getPoints().balance || 0) : "";
   }
   function dailyBonus(){
     var p = getPoints();
@@ -5514,7 +5517,7 @@ document.addEventListener('click', function(e){
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-invite.js?v=5" onerror="var s=document.createElement('script');s.src='./assets/yc-invite.js?v=5';document.head.appendChild(s);"></script>
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=9" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=9';document.head.appendChild(s);"></script>
 <script src="./assets/yc-guestcap.js?v=3" onerror="var s=document.createElement('script');s.src='https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-guestcap.js?v=3';document.head.appendChild(s);"></script>
-<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-account.js?v=18" onerror="var s=document.createElement('script');s.src='./assets/yc-account.js?v=18';document.head.appendChild(s);"></script>
+<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-account.js?v=19" onerror="var s=document.createElement('script');s.src='./assets/yc-account.js?v=19';document.head.appendChild(s);"></script>
 <script>
 /* ---------- 全板块登录权限管控（v1） ----------
    规则：首页允许游客浏览；视频/刷题/速算/错题本/专项练习/空间构造等所有学习板块
@@ -6805,7 +6808,6 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       '<button type="button" class="yc-nav-a" data-u="#/qbank">行测学习</button>' +
       '<button type="button" class="yc-nav-a" data-u="#/shenlun">申论学习</button>' +
     '</nav>' +
-    '<div class="yc-search"><span class="yc-s-ic">🔍</span><input type="text" placeholder="搜题 / 搜知识点，如：资料分析、模考" aria-label="全局搜索"></div>' +
     '<div class="yc-hd-right">' +
       '<button type="button" class="yc-chip" data-chip="pts">💰 积分 <b>0</b></button>' +
       '<button type="button" class="yc-me-btn" title="个人中心">👤 <span>个人中心</span></button>' +
@@ -6861,7 +6863,12 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 
   function refreshHeader() {
     var pts = hd.querySelector('[data-chip="pts"]');
-    if (pts) pts.querySelector('b').textContent = pointsBalance();
+    if (pts) {
+      var logged = !!(accInfo() && accInfo().tail);
+      var b = pts.querySelector('b');
+      /* 未登录（含已退出）只显示「积分」二字，不显示数值（站长12-11令） */
+      if (b) { b.textContent = logged ? pointsBalance() : ''; b.style.display = logged ? '' : 'none'; }
+    }
     /* 顶栏右侧固定为「积分 + 个人中心」，不再显示尾号/打卡（亿成老师17:07令） */
   }
   hd.addEventListener('click', function (e) {
@@ -6903,8 +6910,6 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       try{ window.scrollTo(0,0); }catch(e){}
     }
   });
-  var searchInput = hd.querySelector('.yc-search input');
-  searchInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') doSearch(searchInput.value); });
 
   /* ---------- 落地页/应用态（BALA式：点开始学习才出现侧边栏） ---------- */
   var K_ENTERED = 'ycgk.pc-entered-v1';
@@ -8091,7 +8096,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       outBtn.style.cssText = 'margin-top:12px;color:#DC2626;border:1px solid #FECACA;background:#fff';
       outBtn.addEventListener('click', function () {
         if (!confirm('退出后清除本机登录状态，再次进入将变为访客；用同一手机号重新登录，进度自动接回。确定退出？')) return;
-        var outKeys = ["yicheng-gk-account-v1", "yicheng-gk-sync-v1", "yicheng-gk-mig-v1", "ycgk-bk2", "ycgk.user.bump.pv", "ycgk.user.bump.qz", "ycgk.user.bump.vid", "yicheng-gk-user-v1"];
+        var outKeys = ["yicheng-gk-account-v1", "yicheng-gk-sync-v1", "yicheng-gk-mig-v1", "ycgk-bk2", "ycgk.user.bump.pv", "ycgk.user.bump.qz", "ycgk.user.bump.vid", "yicheng-gk-user-v1", "yicheng-gk-points-v1", "yicheng-gk-points-chk-v1"];
         outKeys.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
         try { document.cookie = 'ycgk.acc.v1=;max-age=0;path=/;SameSite=Lax'; } catch (e) {}
         try { sessionStorage.removeItem('yc-acc-welcome'); } catch (e) {}
@@ -8698,6 +8703,6 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 </script>
 
 
-<script src="./assets/yc-fourtab.js?v=2" defer></script>
+<script src="./assets/yc-fourtab.js?v=3" defer></script>
 
 </body></html>
