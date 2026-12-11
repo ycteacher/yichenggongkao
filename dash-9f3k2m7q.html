@@ -245,7 +245,7 @@ td b{color:var(--txt)}
     <a href="#sec-orders" style="color:#38bdf8;text-decoration:none">🧾 订单兑换</a>
     <a href="#sec-grant" style="color:#38bdf8;text-decoration:none">🎁 送积分操作</a>
     <a href="#sec-src" style="color:#38bdf8;text-decoration:none">🔗 来源统计</a>
-    <a href="#sec-err" style="color:#38bdf8;text-decoration:none">⚠️ 一键报错</a>
+    <a href="#sec-webstat" style="color:#38bdf8;text-decoration:none">📈 网页版数据</a><a href="#sec-err" style="color:#38bdf8;text-decoration:none">⚠️ 一键报错</a>
   </div>
   <div id="urgentBanner" style="display:none;background:rgba(220,38,38,.14);border:1px solid #DC2626;color:#FCA5A5;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:13.5px;font-weight:700"></div>
 
@@ -276,6 +276,21 @@ td b{color:var(--txt)}
       <h3>流失预警 <span class="hint">按最后访问</span></h3>
       <div class="desc">超过 7 天 / 30 天未回访的设备数</div>
       <div id="liveChurn"></div>
+    </div>
+  </div>
+
+  <div class="sec-h" id="sec-webstat"><span class="bar"></span><h2>网页版数据池</h2><span class="note">访问 / 在线分设备 / 刷题 / 看视频 · 持久累计 · 每 10 秒刷新</span></div>
+  <div class="kpis" id="wsKpis"></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3>当前在线分设备 <span class="hint">实时</span></h3>
+      <div class="desc">此刻在线的同学用什么设备：手机 / 平板 / 电脑（近 10 分钟心跳）</div>
+      <div id="wsOnlineDev"></div>
+    </div>
+    <div class="card">
+      <h3>网页版近 14 天 <span class="hint">访问 / 刷题 / 看视频</span></h3>
+      <div class="desc">每天访问人数 · 刷题人数 · 看视频人数（按天去重）</div>
+      <div id="wsTrend"></div>
     </div>
   </div>
 
@@ -1236,6 +1251,68 @@ function loadLive(){
     .catch(function(){LIVE_OK=false;LIVE_DATA=null;renderLive(false,null)});
 }
 renderLive(false,null);loadLive();setInterval(loadLive,10000);
+
+/* ===== 网页版数据池（ycgk-webstat-v1）：历史累计访问/刷题/看视频 + 分设备在线 ===== */
+var WS_URL='https://textdb.dev/api/data/ycgk-webstat-v1';
+var WS_DATA=null,WS_OK=false;
+function loadWebstat(){
+  fetch(WS_URL+(WS_URL.indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store'})
+    .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
+    .then(function(d){
+      if(!d||typeof d!=='object'||Array.isArray(d))throw new Error('bad data');
+      WS_OK=true;WS_DATA=d;renderWebstat();
+    })
+    .catch(function(){WS_OK=false;WS_DATA=null;renderWebstat()});
+}
+function wsDevKind(it){
+  /* 在线设备分三类：手机 / 平板 / 电脑（平板=iPad 或机型带"平板"，同时属其系统） */
+  var os=String((it&&it.os)||'other'),m=String((it&&it.m)||'');
+  if(os==='pc')return 'pc';
+  if(/平板/i.test(m)||(os==='ios'&&/iPad/i.test(m)))return 'tab';
+  if(os==='ios'||os==='android'||os==='harmony')return 'phone';
+  return 'phone';
+}
+function renderOnlineByDev(){
+  var host=el('wsOnlineDev');if(!host)return;
+  if(!LIVE_OK){host.innerHTML='<div style="color:var(--mut);font-size:12px;padding:8px 0">—</div>';return}
+  var now=Date.now(),onm=LIVE_DATA.online||{},dev=LIVE_DATA.devices||{},cnt={phone:0,tab:0,pc:0};
+  Object.keys(onm).forEach(function(k){
+    var v=onm[k];if(typeof v!=='number'||!isFinite(v))return;
+    var age=now-v;if(age>=LIVE_WINDOW&&age>-60000)return;
+    cnt[wsDevKind(dev[k])]++;
+  });
+  liveBars(host,[['📱 手机在线',cnt.phone,'#22c55e'],['🪟 平板在线',cnt.tab,'#a78bfa'],['💻 电脑在线',cnt.pc,'#fbbf24'],['🟢 合计在线',cnt.phone+cnt.tab+cnt.pc,'#38bdf8']]);
+}
+function renderWebstat(){
+  renderOnlineByDev();
+  var host=el('wsKpis');if(!host)return;
+  var t=(WS_DATA&&WS_DATA.tot)||{},today=liveToday(),td=(WS_DATA&&WS_DATA.d&&WS_DATA.d[today])||{};
+  var cards=[
+    {t:'累计访问次数',n:WS_OK?(t.pv||0):'—',c:'var(--green)',x:'网页版打开总次数 · 每设备每天计 1 次'},
+    {t:'累计访问人数',n:WS_OK?(t.uv||0):'—',c:'var(--cyan)',x:'按天去重 · 各天访问人数相加'},
+    {t:'累计刷题人数',n:WS_OK?(t.quiz||0):'—',c:'var(--violet)',x:'当天刷过题的设备 · 按天去重累计'},
+    {t:'累计看视频人数',n:WS_OK?(t.vid||0):'—',c:'var(--amber)',x:'当天看过视频的设备 · 按天去重累计'},
+    {t:'今日访问',n:WS_OK?(td.pv||0):'—',c:'var(--green)',x:'今日 '+today.slice(4,6)+'/'+today.slice(6,8)},
+    {t:'今日刷题',n:WS_OK?(td.quiz||0):'—',c:'var(--violet)',x:'今日刷过题设备'},
+    {t:'今日看视频',n:WS_OK?(td.vid||0):'—',c:'var(--amber)',x:'今日看视频设备'},
+    {t:'今日平板访问',n:WS_OK?(td.tab||0):'—',c:'var(--pink)',x:'iPad / 安卓平板 · 同时计入其系统'}
+  ];
+  host.innerHTML=cards.map(function(i){
+    return '<div class="kpi" style="--c:'+i.c+'"><div class="t">'+i.t+'</div><div class="n">'+i.n+'</div><div class="x">'+i.x+'</div></div>';
+  }).join('');
+  var th=el('wsTrend');
+  if(th){
+    var days=lastDays(14);
+    var rows=[];
+    for(var i=days.length-1;i>=0&&i>=days.length-7;i--){
+      var x=(WS_DATA&&WS_DATA.d&&WS_DATA.d[days[i]])||{};
+      rows.push([days[i].slice(4,6)+'/'+days[i].slice(6,8)+' 访问 '+(x.uv||0)+' · 刷题 '+(x.quiz||0)+' · 视频 '+(x.vid||0),Math.max(x.uv||0,x.quiz||0,x.vid||0,0)]);
+    }
+    rows.reverse();
+    liveBars('wsTrend',rows,['#38bdf8','#22c55e','#a78bfa']);
+  }
+}
+loadWebstat();setInterval(loadWebstat,10000);
 function renderMatTrend(){
   var host=el('matTrend');if(!host)return;
   var days=lastDays(14);
@@ -1271,7 +1348,7 @@ loadMat();setInterval(loadMat,15000);
 renderAll(STATS,FB);tick();setInterval(tick,1000);
 fetchBank();refreshMetrics();refreshFb();
 setInterval(refreshMetrics,30000);setInterval(refreshFb,300000);setInterval(fetchBank,300000);
-el('refreshBtn').addEventListener('click',function(){fetchBank();refreshMetrics();refreshFb();loadLive();loadMat()});
+el('refreshBtn').addEventListener('click',function(){fetchBank();refreshMetrics();refreshFb();loadLive();loadMat();loadWebstat()});
 
 /* 学生档案已迁至站长后台 dashboard.html（用户列表/定向推送），此处不再加载用户池与消息池 */
 

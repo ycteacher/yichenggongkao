@@ -2826,6 +2826,105 @@ document.addEventListener('click', function(e){
 })();
 </script>
 <script>
+/* webstat v1: 网页版持久数据池（2026-12-11 站长令：后台要统计网页访问/在线分设备/刷题/看视频）
+   数据契约 key=ycgk-webstat-v1：
+   {ts, tot:{pv,uv,ios,android,harmony,pc,tab,quiz,vid},
+    d:{YYYYMMDD:{pv,uv,ios,android,harmony,pc,tab,quiz,vid}}}
+   口径：pv=访问次数（每设备每天+1）；uv=访问人数（每设备每天+1，按天去重，tot=各天之和）；
+   ios/android/harmony/pc=对应系统访问设备（每天+1）；tab=平板（iPad/安卓Pad，同时计入其系统）；
+   quiz=当天刷过题的设备（+1/天）；vid=当天看过视频的设备（+1/天）。
+   每设备每类型每天最多写 1 次云端（localStorage 当日标记去重），读-合并-写，fail-closed 不整池覆盖。 */
+(function(){
+  if(window.YCWebstat)return;
+  var KEY='ycgk-webstat-v1';
+  var GETS=['https://textdb.dev/api/data/','https://textdb.online/'];
+  function pad(n){return ('0'+n).slice(-2)}
+  function dayKey(d){d=d||new Date();return ''+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())}
+  function devType(){
+    var ua=navigator.userAgent||'';
+    var tab=/iPad|Tablet|PlayBook|Silk|SM-T\d|SM-P\d|Tab\d|MatePad|Pad/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    var os='pc';
+    if(/iPhone|iPod/i.test(ua))os='ios';
+    else if(/iPad/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))os='ios';
+    else if(/HarmonyOS|OpenHarmony|ArkWeb/i.test(ua))os='harmony';
+    else if(/Android/i.test(ua))os='android';
+    return {os:os,tab:tab&&os!=='pc'};
+  }
+  function flags(){ /* 当日已报类型标记 */
+    try{return JSON.parse(localStorage.getItem('ycgk.ws.'+dayKey())||'{}')}catch(e){return {}}
+  }
+  function setFlag(t){try{var f=flags();f[t]=1;localStorage.setItem('ycgk.ws.'+dayKey(),JSON.stringify(f))}catch(e){}}
+  function get(cb){
+    var res=[null,null],pend=2,done=false,saw=false;
+    function tsOf(o){return o&&typeof o.ts==='number'?o.ts:-1}
+    function fin(){
+      if(done)return;done=true;
+      if(res[0]&&res[1]){cb(tsOf(res[0])>=tsOf(res[1])?res[0]:res[1],true);return}
+      if(res[0]||res[1]){cb(res[0]||res[1],true);return}
+      cb(null,saw);
+    }
+    var to=setTimeout(fin,8000);
+    GETS.forEach(function(u,i){
+      fetch(u+KEY,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+        if(t&&String(t).trim())saw=true;
+        if(t&&t.charAt(0)==='{'){try{res[i]=JSON.parse(t)}catch(e){}}
+        if(--pend===0)fin();
+      }).catch(function(){if(--pend===0)fin()});
+    });
+  }
+  function put(v,cb){
+    var s=JSON.stringify(v),ok=false,done=0;
+    function fin(){done++;if(done===2&&cb)cb(ok)}
+    fetch('https://textdb.online/update/?key='+encodeURIComponent(KEY),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'value='+encodeURIComponent(s)}).then(function(){ok=true;fin()},fin);
+    fetch('https://textdb.dev/api/data/'+KEY,{method:'POST',headers:{'Content-Type':'text/plain'},body:s}).then(function(r){if(r.ok)ok=true;fin()},fin);
+  }
+  function bump(p,day,field,n){
+    if(!p.tot||typeof p.tot!=='object')p.tot={};
+    if(!p.d||typeof p.d!=='object')p.d={};
+    if(!p.d[day]||typeof p.d[day]!=='object')p.d[day]={};
+    p.tot[field]=(p.tot[field]||0)+n;
+    p.d[day][field]=(p.d[day][field]||0)+n;
+  }
+  function report(type){
+    try{
+      var f=flags();
+      if(f[type||'pv'])return;               /* 当日已报，云端零写入 */
+      var day=dayKey(),dt=devType();
+      get(function(pool,saw){
+        /* fail-closed：云端有内容但解析异常时放弃本次写，标记不落，下轮重试 */
+        if(saw&&(!pool||typeof pool!=='object'))return;
+        var p=pool&&typeof pool==='object'?pool:{};
+        var f2=flags();
+        if(f2[type||'pv'])return;            /* 双源等待期间其他页面已报 */
+        if(type==='quiz'){bump(p,day,'quiz',1)}
+        else if(type==='vid'){bump(p,day,'vid',1)}
+        else{
+          bump(p,day,'pv',1);bump(p,day,'uv',1);
+          bump(p,day,dt.os,1);
+          if(dt.tab)bump(p,day,'tab',1);
+        }
+        /* 按天桶保留 730 天，控制体积 */
+        var ks=Object.keys(p.d).sort();
+        if(ks.length>730){for(var i=0;i<ks.length-730;i++)delete p.d[ks[i]]}
+        p.ts=Date.now();
+        put(p,function(ok){ if(ok)setFlag(type||'pv'); });
+      });
+    }catch(e){}
+  }
+  window.YCWebstat={report:report};
+  try{report('pv')}catch(e){}
+})();
+
+/* 刷题行为：进入做题视图当天记一次（与实时池 act 同一判定，30秒探测） */
+try{
+  setInterval(function(){
+    try{
+      if(document.querySelector('[data-testid="plan-exit"]')||document.querySelector('.yc-ob-mask.on'))window.YCWebstat.report('quiz');
+    }catch(e){}
+  },30000);
+}catch(e){}
+</script>
+<script>
 /* 刷满10分钟弹问卷邀请：礼品=专业老师一对一问诊1小时。每人只弹一次。 */
 (function(){
   var DONE='ycgk.fbinvite.done', ACC='ycgk.fbinvite.sec';
