@@ -615,8 +615,8 @@ function attempt(n, useStream){
   if (useStream === undefined) useStream = true;
   setState(n > 1 ? '面试官批改中（第' + n + '次尝试）…' : '面试官批改中…');
   var fin = false, gotAny = false, got = '', bubble = null;
-  var connect = setTimeout(function(){ if (!fin && !gotAny) { fin = true; retry('批改连接超时'); } }, 15000);
-  var overall = setTimeout(function(){ if (!fin) { fin = true; retry('本次批改超时'); } }, 60000);
+  var connect = setTimeout(function(){ if (!fin && !gotAny) { fin = true; retry('批改连接超时'); } }, 5000);
+  var overall = setTimeout(function(){ if (!fin) { fin = true; retry('本次批改超时'); } }, 25000);
   function clearT(){ clearTimeout(connect); clearTimeout(overall); }
   function retry(msg){ clearT(); if (n < 3) attempt(n + 1, useStream); else aiFail(msg); }
   function finishStream(){
@@ -627,7 +627,7 @@ function attempt(n, useStream){
   var msgs = [{ role:'system', content:SYS_PROMPT }].concat(history);
   fetch(ep.url, { method:'POST',
       headers: { 'Content-Type':'application/json', 'Authorization':'Bearer ' + (ep.key || '') },
-      body: JSON.stringify({ model:ep.model, temperature:0.6, stream:useStream, messages:msgs }) })
+      body: JSON.stringify({ model:(n >= 2 && ep.model === 'openai-fast' ? 'openai' : ep.model), temperature:0.6, stream:useStream, messages:msgs }) })
     .then(function(r){
       if (!r.ok) return r.json().catch(function(){ return null; }).then(function(d){ throw new Error((d && d.error && d.error.message) || ('HTTP ' + r.status)); });
       if (useStream && (!r.body || !r.body.getReader)) throw new Error('NOSTREAM');
