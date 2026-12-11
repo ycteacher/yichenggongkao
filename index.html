@@ -7569,7 +7569,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         '<span>上岸路上陪你刷题的锦鲤。你现在的段位：<i data-tier="1"></i></span>' +
         '<span class="yc-mascot-tip">左栏是全部入口 · 每天打卡 +2 积分 · 答对每题 +1</span>' +
       '</div>';
-    mascotBar.querySelector('.yc-mascot-txt span[data-tier]').textContent = (ycTier((getPoints().balance)||0)).cur.ic + ' ' + (ycTier((getPoints().balance)||0)).cur.n;
+    mascotBar.querySelector('.yc-mascot-txt [data-tier]').textContent = (ycTier((getPoints().balance)||0)).cur.ic + ' ' + (ycTier((getPoints().balance)||0)).cur.n;
     colMain.appendChild(mascotBar);
 
     /* ② 应用首页（BALA式）：进站必读三步 + 学习测评 + 快捷入口（2026-12-11全量照搬施工令） */
