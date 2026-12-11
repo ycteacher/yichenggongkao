@@ -6289,7 +6289,11 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '@keyframes ycHeroGrad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background:0% 50%}}',
     '.yc-landing .yc-hero .yc-go{font-size:20px;font-weight:800;padding:18px 46px;border-radius:999px;justify-content:center;text-align:center;margin-top:12px;background:linear-gradient(-45deg,#FFD700,#4169E1,#DDA0DD 66%,#FFD700);background-size:400% 400%;animation:ycHeroGrad 18s ease infinite;color:#FFFFFF;border:none;box-shadow:0 12px 30px rgba(65,105,225,.30);text-shadow:0 1px 3px rgba(0,0,0,.18)}',
     '.yc-landing .yc-hero .yc-go small{color:#FFFFFF;opacity:.9}',
-    '.yc-landing .yc-hero-ctas{justify-content:center}',
+    /* 照抄BALA：主按钮不撑满，四个CTA同排横排 pill */
+    '.yc-landing .yc-hero-ctas{justify-content:center;flex-wrap:nowrap;gap:12px}',
+    '.yc-landing .yc-hero .yc-go{flex:0 0 auto;width:auto;min-width:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;white-space:nowrap}',
+    '.yc-landing .yc-hero .yc-cta2{flex:0 0 auto;white-space:nowrap;padding:14px 20px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center}',
+    '@media(max-width:760px){.yc-landing .yc-hero-ctas{flex-wrap:wrap}.yc-landing .yc-hero .yc-go{min-width:100%}}',
     '.yc-landing .yc-hero-r{display:none}',
     '.yc-hero .yc-mascot-land{display:none}',
     '.yc-landing .yc-hero .yc-mascot-land{display:block;width:200px;margin:0 auto 8px;filter:drop-shadow(0 12px 24px rgba(79,70,229,.18))}',
