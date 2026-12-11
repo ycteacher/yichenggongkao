@@ -1,5 +1,7 @@
 /* ============================================================
-   亿成公考 · 手机端/平板 UI 重构 v1（yc-mobile-ui.js）
+   亿成公考 · 手机端/平板 UI 重构 v3（yc-mobile-ui.js）
+   v3：AI面试官入口卡提到「开始刷题」正下方首位并高亮（12-11 站长令：放显眼位置）
+   v2：新增「AI面试官」宽卡入口（interview.html）
    作用域：仅 ≤1023px 生效；PC（≥1024px）直接退出，零影响。
    职责：新首页覆盖层（打卡大卡/六模块/四宫格/数据卡）、
          底部 5 Tab、我的页低频功能分组；原功能全部以
@@ -175,6 +177,13 @@
     start.addEventListener('click', function () { proxyEntry('开始今天的练习'); });
     home.appendChild(start);
 
+    /* AI语音面试官（仅手机/平板：本脚本只在≤1023px运行，PC端天然无入口）
+       站长12-11令：放在显眼位置——提到「开始刷题」正下方首位，高亮样式 */
+    var iv = el('button', 'ycmb-wide ycmb-hot', '<span class="ic">🎤</span><span class="tx"><span class="nm">AI面试官</span><span class="ct">结构化面试 · 开口陪练 · 免费内测</span></span><span class="ar">›</span>');
+    iv.type = 'button';
+    iv.addEventListener('click', function () { location.href = './interview.html'; });
+    home.appendChild(iv);
+
     /* 六大模块 */
     home.appendChild(el('div', 'ycmb-sec', '<h3>刷题模块</h3><span>点击直达</span>'));
     var g6 = el('div', 'ycmb-grid6');
@@ -203,12 +212,6 @@
     wr.appendChild(refs.badge);
     wr.addEventListener('click', function () { leaveHome(); reactTab('wrong'); });
     home.appendChild(wr);
-
-    /* AI语音面试官（仅手机/平板：本脚本只在≤1023px运行，PC端天然无入口） */
-    var iv = el('button', 'ycmb-wide', '<span class="ic">🎤</span><span class="tx"><span class="nm">AI面试官</span><span class="ct">结构化面试 · 开口陪练 · 免费内测</span></span><span class="ar">›</span>');
-    iv.type = 'button';
-    iv.addEventListener('click', function () { location.href = './interview.html'; });
-    home.appendChild(iv);
 
     /* 核心四宫格 */
     home.appendChild(el('div', 'ycmb-sec', '<h3>常用功能</h3><span></span>'));

@@ -298,6 +298,16 @@
   .ycmb-wide .tx { flex: 1; min-width: 0; }
   .ycmb-wide .nm { font-size: 15px; font-weight: 700; color: var(--mb-navy); }
   .ycmb-wide .ct { font-size: 11px; color: #8A94A6; margin-top: 2px; }
+  /* AI面试官高亮卡（12-11 站长令：放显眼位置） */
+  .ycmb-wide.ycmb-hot {
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, .35);
+  }
+  .ycmb-wide.ycmb-hot .nm { color: #fff; font-size: 16px; }
+  .ycmb-wide.ycmb-hot .ct { color: rgba(255, 255, 255, .82); }
+  .ycmb-wide.ycmb-hot .ar { color: rgba(255, 255, 255, .9); }
+  .ycmb-wide.ycmb-hot .ic { font-size: 24px; }
   .ycmb-badge {
     flex: none;
     min-width: 20px;
