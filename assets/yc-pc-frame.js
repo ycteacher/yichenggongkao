@@ -9,6 +9,7 @@
   var NAV = [
     ['首页', './index.html#/home'],
     ['题库刷题', './index.html#/qbank'],
+    ['申论学习', './index.html#/shenlun'],
     ['专项练习', './index.html#/special'],
     ['错题本', './index.html#/wrong'],
     ['模考大赛', './mokao.html'],
