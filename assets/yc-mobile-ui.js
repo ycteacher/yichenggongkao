@@ -188,11 +188,15 @@
     });
     home.appendChild(g6);
 
-    /* 图推 + 错题本 */
-    var tt = el('button', 'ycmb-wide', '<span class="ic">🧊</span><span class="tx"><span class="nm">图形推理</span><span class="ct">2245 题题库 · 3D 空间构造</span></span><span class="ar">›</span>');
+    /* 图推 + 3D专项 + 错题本 */
+    var tt = el('button', 'ycmb-wide', '<span class="ic">🧊</span><span class="tx"><span class="nm">图形推理</span><span class="ct">2242 题题库 · 真题全量</span></span><span class="ar">›</span>');
     tt.type = 'button';
     tt.addEventListener('click', function () { proxyEntry('图形推理'); });
     home.appendChild(tt);
+    var tt3d = el('button', 'ycmb-wide', '<span class="ic">🧊</span><span class="tx"><span class="nm">图形3D强化练习</span><span class="ct">折纸盒 · 三视图 · 截面 · 立体拼合</span></span><span class="ar">›</span>');
+    tt3d.type = 'button';
+    tt3d.addEventListener('click', function () { proxyEntry('图形3D强化练习'); });
+    home.appendChild(tt3d);
     var wr = el('button', 'ycmb-wide', '<span class="ic">📕</span><span class="tx"><span class="nm">错题本</span><span class="ct">未掌握错题优先重练</span></span>');
     wr.type = 'button';
     refs.badge = el('span', 'ycmb-badge zero', '0');
