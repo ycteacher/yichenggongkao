@@ -19,13 +19,12 @@
   }
   .wrap { max-width:640px; margin:0 auto; padding:0 16px; }
   .hero {
-    background:linear-gradient(135deg,#D97706,#B45309);
-    margin:0 -16px; padding:26px 20px 22px; color:#fff;
+    padding:18px 0 0; text-align:center;
   }
-  .hero .back { display:inline-flex; align-items:center; gap:6px; font-size:16px; font-weight:800; color:#7C2D12; background:#FFF7ED; border:2px solid #7C2D12; border-radius:999px; padding:9px 20px; text-decoration:none; margin-bottom:16px; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+  .hero .back { display:inline-flex; align-items:center; gap:4px; font-size:12px; color:#8A8378; background:none; border:none; box-shadow:none; border-radius:0; padding:0; text-decoration:none; margin-bottom:10px; }
   .hero .back:active { transform:scale(.97); }
-  .hero h1 { font-size:22px; font-weight:800; letter-spacing:.5px; }
-  .hero p { font-size:12px; opacity:.92; margin-top:6px; line-height:1.6; }
+  .hero h1 { font-size:21px; font-weight:800; letter-spacing:0; color:#202020; }
+  .hero p { font-size:12px; opacity:1; margin-top:5px; line-height:1.7; color:#8A8378; }
   .sec-t {
     display:flex; align-items:center; gap:8px;
     font-size:13px; font-weight:700; color:#8A8378; letter-spacing:1px;
@@ -92,9 +91,15 @@
   .cat-tabs{position:sticky;top:0;z-index:500;display:flex;gap:8px;overflow-x:auto;
     padding:10px 2px 8px;margin:0 -2px;background:rgba(247,244,239,.96);
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-overflow-scrolling:touch;}
-  .cat-tabs a{flex:none;background:#fff;border:1px solid #E2E8DE;color:#3E5C46;
-    border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;text-decoration:none;}
-  .cat-tabs a:active{background:#EAF3E8;}
+  .cat-tabs a{flex:none;background:#fff;border:1.5px solid #E2DCCE;color:#5A544A;
+    border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;text-decoration:none;}
+  .cat-tabs a:active{background:#F3EEFC;}
+  .cat-tabs .lb{flex:none;font-size:13px;font-weight:800;color:#3a3630;align-self:center;padding-left:2px;}
+  .bar{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+  .bar .cnt{font-size:13px;color:#5A544A;white-space:nowrap}
+  .bar .cnt b{color:#7C3AED}
+  .bar input{flex:1;min-width:160px;border:1.5px solid #E2DCCE;border-radius:12px;padding:9px 14px;font-size:13.5px;background:#fff;outline:none;font-family:inherit}
+  .bar input:focus{border-color:#7C3AED}
   .sec-t{scroll-margin-top:56px;}
   .sub-t{display:flex;align-items:center;gap:6px;margin:16px 0 8px;
     font-size:12.5px;font-weight:800;color:#5E7057;letter-spacing:.5px;}
@@ -151,6 +156,7 @@
   </div>
 
     <div class="cat-tabs" id="catTabs">
+    <span class="lb">选择分区</span>
     <a href="#sec-yuce">12月押题卷</a>
     <a href="#sec-sk">省考</a>
     <a href="#sec-syb">事业编</a>
@@ -158,7 +164,12 @@
     <a href="#sec-sz">三支一扶</a>
     <a href="#sec-ygq">央国企</a>
     <a href="#sec-gk">国考</a>
-  </div><div class="sec-t" id="sec-yuce">12月省考 · 押题卷与冲刺讲义</div>
+  </div>
+  <div class="bar">
+    <span class="cnt">共 <b id="matTotal">0</b> 份资料</span>
+    <input id="matKw" type="search" placeholder="搜索资料名称">
+  </div>
+  <div class="sec-t" id="sec-yuce">12月省考 · 押题卷与冲刺讲义</div>
   <div class="sub-t">江苏（A/B/C三类）</div>
   <div class="item">
     <div class="ic ic-pdf">卷</div>
@@ -1421,6 +1432,51 @@
     a.addEventListener('click',function(){ setTimeout(expandByHash,0); });
   });
   window.addEventListener('hashchange',expandByHash);
+})();
+</script>
+<script>
+/* BALA式搜索：按名称过滤资料，隐藏空分组，实时计数 */
+(function(){
+  var items=Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var inp=document.getElementById('matKw');
+  function count(){
+    var n=0;
+    items.forEach(function(it){ if(it.style.display!=='none') n++; });
+    document.getElementById('matTotal').textContent=n;
+  }
+  function apply(){
+    var k=((inp&&inp.value)||'').trim().toLowerCase();
+    items.forEach(function(it){ it.style.display=(!k||it.textContent.toLowerCase().indexOf(k)>=0)?'':'none'; });
+    /* 有匹配时展开全部折叠分区 */
+    if(k) Array.prototype.forEach.call(document.querySelectorAll('.sec-wrap'),function(w){ w.classList.remove('collapsed'); });
+    /* 隐藏空 sub-t：向后扫到下一个 sub-t/sec-t 为止 */
+    Array.prototype.forEach.call(document.querySelectorAll('.sub-t'),function(st){
+      var any=false,n=st.nextElementSibling;
+      while(n&&!n.classList.contains('sub-t')&&!n.classList.contains('sec-t')){
+        if(n.classList.contains('item')&&n.style.display!=='none') any=true;
+        n=n.nextElementSibling;
+      }
+      st.style.display=any?'':'none';
+    });
+    /* 隐藏空 sec-wrap 与 sec-t */
+    Array.prototype.forEach.call(document.querySelectorAll('.sec-wrap'),function(w){
+      var its=w.querySelectorAll('.item'),any=false;
+      Array.prototype.forEach.call(its,function(it){ if(it.style.display!=='none') any=true; });
+      w.style.display=any?'':'none';
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.sec-t'),function(st2){
+      var any=false,n=st2.nextElementSibling;
+      while(n&&!n.classList.contains('sec-t')){
+        if(n.classList.contains('sec-wrap')&&n.style.display!=='none') any=true;
+        else if(n.classList.contains('item')&&n.style.display!=='none') any=true;
+        n=n.nextElementSibling;
+      }
+      st2.style.display=any?'':'none';
+    });
+    count();
+  }
+  if(inp) inp.addEventListener('input',apply);
+  count();
 })();
 </script>
 <script>

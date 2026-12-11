@@ -87,6 +87,7 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
     var cnt = realItems(p);
     var t = document.createElement("div");
     t.className = "prov-t";
+    t.id = "prov-" + (p.name || "");
     t.innerHTML = "<i></i>" + (p.name || "省份") +
       (cnt ? '<span class="pc">已整理 ' + cnt + ' 题</span>' : '') +
       (p.note ? '<span class="pd">' + p.note + '</span>' : '');
