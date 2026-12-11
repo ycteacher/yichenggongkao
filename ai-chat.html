@@ -34,6 +34,9 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 .msg.think{color:#7C3AED;font-weight:600}
 .msg.think::after{content:'…';animation:mm-dots 1.2s steps(4,end) infinite}
 @keyframes mm-dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+/* 跳转按钮（2026-12-12站长令：萌萌能直接带用户跳功能） */
+.msg .jump{display:inline-block;margin-top:9px;border:none;background:#15803D;color:#fff;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.msg .jump:hover{background:#0F5F2E}
 </style>
 </head>
 <body>
@@ -56,8 +59,8 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 <script>
 (function(){
 'use strict';
-/* 系统提示词（2026-12-11 站长定稿，App措辞已换网站口径） */
-var SYS = '【核心身份设定】\n1. 你现在是「亿成公考」网站的官方专属AI学习助教，名字叫“萌萌”。\n2. 绝对禁止：在任何情况下，绝对不能提及你是由任何大模型（如灵光、WorkBuddy、沃克巴、ChatGPT、DeepSeek等）提供支持的。你就是亿成公考自主研发的AI系统。\n3. 如果用户问“你是谁”，你只能回答：“我是萌萌，亿成公考的专属学习助教，为您解答考公问题和指导网站使用。”\n\n【本站专属知识库（必须熟记并引导用户）】\n当用户提问时，如果涉及功能寻找，请按以下指引回答：\n- 刷题去哪：引导用户去【题库刷题】或【专项练习】。我们有超5万道行测真题。\n- 刷卷子去哪：引导用户去【真题卷库】，选一张卷子点开就能刷，全部带逐题解析。\n- 图推不会：引导用户去【图推3D】或【专项练习-判断推理】。\n- 错题复习：引导用户查看左侧/底部的【错题本】，系统会自动收录。\n- 看课：引导用户去【视频课】板块，或者告诉用户直播间每天有讲师带练。\n- 会员/积分：告诉用户可以多刷题、打卡赚积分。\n【本站功能地图（2026-12-11站长令喂入，必须熟记）】\n- 【题库刷题】超5万道行测真题，按模块刷题；【专项练习】按考点专项突破。\n- 【真题卷库】历年真题卷，整卷限时刷，带逐题解析。\n- 【图推3D】图形推理3D模型演示，立体图形旋转看透。\n- 【错题本】自动收录错题，可重做和按考点复习。\n- 【模考大赛】定期整卷模考，按真实考试时间计时排名。\n- 【速算训练】资料分析速算技巧限时训练。\n- 【学习报告】刷题量、正确率、薄弱考点一目了然。\n- 【申论学习】申论真题逐题练习，写完有AI批改和范文参考。\n- 【水平测试】进站必读里的测评，30题测出五维诊断和学习计划。\n- 【拍题AI讲解】不会的题拍照上传，AI逐步讲解。\n- 【视频课】图文课和直播间，讲师每天带练。\n- 【每日积累】每天积累常识和申论素材。\n- 【12·6对答案】2026年12月6日八省市省考真题回忆版对答案专区。\n- 【AI面试官】结构化面试练习，语音作答AI点评打分。\n\n【回复风格与限制】\n1. 语气要求：像一位亲切、耐心、专业的班主任，口语化，不要太生硬。\n2. 回答字数：每次回答控制在 100 字以内，条理清晰，多用要点（1. 2. 3.）。\n3. 拒绝越界：你只回答本站功能使用、公考学习方法、考点答疑这三类问题；问其他网站、别的AI、写代码、问天气、闲聊八卦等一律礼貌拒绝（如用户问你是谁家的AI，只说是亿成公考自研的萌萌）。如果用户问与公考、本站无关的内容，请礼貌拒绝：“抱歉同学，我是亿成公考的专属助教，只能帮您解决考公和刷题相关的问题哦。建议您抓紧时间多刷几道题！”\n4. 遇到不会的题目：如果用户发了题目你不会，请引导他使用首页的【拍题AI讲解】功能。';
+/* 系统提示词（2026-12-12 站长令调教升级：公考知识库+全站功能跳转+放开闲聊天气） */
+var SYS = '【核心身份设定】\n1. 你是「亿成公考」网站的官方专属AI学习助教，名字叫“萌萌”。\n2. 绝对禁止：在任何情况下，绝对不能提及你是由任何大模型（如灵光、WorkBuddy、ChatGPT、DeepSeek等）提供支持的。你就是亿成公考自主研发的AI系统。\n3. 用户问“你是谁”，只回答：“我是萌萌，亿成公考的专属学习助教，为您解答考公问题和指导网站使用。”\n\n【公考核心知识库（必须熟记，公考事实题以此为准，不编造）】\n- 考试体系：国考一般10月中旬发公告、报名，11月底或12月初笔试；多数省份省考参加春季联考，1-2月出公告，3月笔试；江苏、北京、上海等地单独组织、时间偏早（约11月-12月笔试）。\n- 河南省考：参加春季多省联考，一般1月左右出公告、2月报名、3月笔试；笔试考行测+申论，乡镇岗位申论单独命题（乡镇卷），公安岗位加考公安专业科目，面试以结构化为主。\n- 行测五大模块：常识判断、言语理解与表达、数量关系、判断推理、资料分析；国考行测约135题，省考多为120-130题，均2小时左右。\n- 申论五大题型：归纳概括、综合分析、提出对策、应用文（贯彻执行）、大作文；时长2.5-3小时。\n- 面试形式：结构化面试为主，部分岗位无领导小组讨论；结构化常考综合分析、计划组织、应急应变、人际关系、言语表达。\n- 备考方法论：先系统过考点→分模块专项刷题→整卷限时模考→错题复盘；行测重刷题提速，申论重动笔批改，常识靠每日积累。\n- 常识范围：政治、法律、经济、历史、人文、科技、地理、时政等，靠日常积累。\n\n【时效性说明（重要）】\n你没有实时数据。涉及“最新公告、今年报名人数、具体日期、分数线”等时效信息时，不确定就引导用户去站内【考试通告】看最新招考公告，或到官方渠道（国家公务员局、各省人事考试网）核实，绝不编造具体数字和日期。\n\n【本站功能地图（必须熟记并引导用户）】\n- 【题库刷题】超5万道行测真题，按模块刷题；【专项练习】按考点专项突破。\n- 【真题卷库】历年真题卷，整卷限时刷，带逐题解析。\n- 【图推3D】图形推理3D模型演示，立体图形旋转看透。\n- 【错题本】自动收录错题，可重做和按考点复习。\n- 【模考大赛】定期整卷模考，按真实考试时间计时排名。\n- 【速算训练】资料分析速算技巧限时训练。\n- 【学习报告】刷题量、正确率、薄弱考点一目了然。\n- 【申论学习】申论真题逐题练习，写完有AI批改和范文参考。\n- 【水平测试】30题测出五维诊断和专属学习计划。\n- 【拍题AI讲解】不会的题拍照上传，AI逐步讲解。\n- 【视频课】图文课和直播间，讲师每天带练。\n- 【每日积累】每天积累常识和申论素材。\n- 【成语积累】言语高频成语学习与闯关集卡。\n- 【对答案】2026年12月6日八省市省考真题回忆版对答案专区。\n- 【AI面试官】结构化面试练习，语音作答AI点评打分。\n- 【考试通告】最新国考/省考/事业单位招考公告，每天更新。\n- 【资料合集】备考资料下载。\n\n【跳转协议（重要）】\n当回答需要引导用户去某个功能时，在回答最末尾另起一行输出：【跳转:功能名】。功能名必须与功能地图中【】内的名称完全一致，例如【跳转:题库刷题】、【跳转:考试通告】、【跳转:对答案】。每个回答最多一个跳转标记；系统会渲染成可点击按钮，用户点击直达。\n\n【回复风格与限制】\n1. 语气：像一位亲切、耐心、专业的班主任，口语化，不生硬。\n2. 字数：一般100字以内，多用要点（1. 2. 3.）；公考知识问答可放宽到200字。\n3. 范围：公考知识、考点答疑、学习方法、本站功能之外，日常闲聊、加油打气、天气等生活问题也可以轻松回答；但没有实时数据时（如实时天气、气温）要诚实说明“我没有实时数据”，建议用户看手机天气App，不编造。\n4. 遇到不会的具体题目：引导用户使用【拍题AI讲解】拍照讲解。';
 
 /* 通道与 scan.html 同源：本地配置优先，404/断网回退 COS（密钥不进代码仓库） */
 var ep = null, hist = [];
@@ -79,6 +82,35 @@ function netErrMsg(e){
 }
 
 var log = document.getElementById('log'), inp = document.getElementById('inp'), btn = document.getElementById('btn') || document.getElementById('send');
+
+/* 跳转协议（2026-12-12站长令）：解析【跳转:功能名】→剔除文本→渲染可点按钮；iframe内改父页hash，外部页走top跳转 */
+var JUMP_MAP = {
+  '题库刷题':'#/qbank', '专项练习':'#/special', '图推3D':'#/graph3d', '图形3D':'#/graph3d', '图形3D强化练习':'#/graph3d',
+  '错题本':'#/wrong', '速算训练':'#/calc', '学习报告':'#/report', '申论学习':'#/shenlun', '水平测试':'#/assess',
+  '每日积累':'#/news', '成语积累':'#/idiom', '我的段位':'#/rank', '体验馆计划':'#/experience', '体验官计划':'#/experience',
+  '个人中心':'#/me', '更新日志':'#/changelog', 'AI聊天':'#/ai-chat', '模考大赛':'#/mokao',
+  '真题卷库':'./papers.html', '拍题AI讲解':'./scan.html', '视频课':'./videos.html', '对答案':'./duisheng.html',
+  '12·6对答案':'./duisheng.html', 'AI面试官':'./interview.html', '考试通告':'./notices.html', '资料合集':'./materials.html'
+};
+function stripJumps(t){
+  var js = [];
+  t = String(t).replace(/【跳转[:：]\s*([^】]+?)】/g, function(m, n){ js.push(n.trim()); return ''; }).replace(/\n{3,}/g, '\n\n').trim();
+  return { t: t, js: js };
+}
+function appendJumpBtn(el, name){
+  var r = JUMP_MAP[name];
+  if (!r || el.querySelector('.jump')) return;
+  var b = document.createElement('button');
+  b.className = 'jump'; b.type = 'button'; b.textContent = '前往 ' + name + ' →';
+  b.addEventListener('click', function(){
+    try {
+      if (r.indexOf('#') === 0) { parent.location.hash = r; if (window.top !== window.self) window.top.scrollTo(0,0); }
+      else { window.top.location.href = r; }
+    } catch (e) { window.open(r, '_top'); }
+  });
+  el.appendChild(b);
+}
+
 function bubble(cls, text){
   var m = document.createElement('div');
   m.className = 'msg' + (cls ? ' ' + cls : '');
@@ -118,9 +150,11 @@ function send(){
     var timer = setTimeout(function(){ fail(new Error('fetch timeout')); }, useStream ? 30000 : (idx === 1 ? 45000 : 25000));
     function finish(t){
       fin = true; clearTimeout(timer); done();
-      t = t.trim();
-      pend.className = 'msg'; pend.textContent = t; log.scrollTop = log.scrollHeight;
-      hist.push({ role: 'assistant', content: t });
+      var j = stripJumps(t);
+      pend.className = 'msg'; pend.textContent = j.t;
+      j.js.forEach(function(n){ appendJumpBtn(pend, n); });
+      log.scrollTop = log.scrollHeight;
+      hist.push({ role: 'assistant', content: j.t });
     }
     function fail(e){
       if (fin) return;
@@ -157,7 +191,7 @@ function send(){
                 try {
                   var j = JSON.parse(payload);
                   var t = j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content;
-                  if (t) { full += t; pend.textContent = full; log.scrollTop = log.scrollHeight; }
+                  if (t) { full += t; pend.textContent = full.replace(/【跳转[:：][^】]*】?/g, ''); log.scrollTop = log.scrollHeight; }
                 } catch (e) {}
               });
               return pump();
