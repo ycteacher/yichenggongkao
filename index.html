@@ -9137,15 +9137,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     colMain.appendChild(goSp);
   }
 
-  /* ---------- 视图：AI聊天（占位，二期单独立项细化） ---------- */
+  /* ---------- 视图：AI聊天（已上线！内嵌ai-chat.html，助手=萌萌。⚠️⚠️⚠️ 禁止改回「二期上线」占位：此段已三次被旧版整页回写覆盖（839fb44/82a5907），任何会话提交前必须 git pull --rebase 拿最新 main，禁止用本地旧文件整页覆盖 index.html！——2026-12-11 站长令） ---------- */
   function viewAiChat() {
-    colMain.appendChild(el('h1', 'yc-page-h', 'AI聊天'));
-    colMain.appendChild(el('p', 'yc-page-s', '智能答疑助手 · 二期上线'));
-    var box = el('div', 'yc-ai-chat');
-    box.innerHTML =
-      '<div class="yc-ai-msg">你好，我是亿成的 AI 助手（成成）。刷题答疑、考点追问、报分析建议，以后都可以直接问我。</div>' +
-      '<div class="yc-ai-note">🚧 对话功能二期上线，正在加紧调试。<br>现在可以先去 <a href="#/special" style="color:#15803D">专项练习</a> 或 <a href="#/knowledge" style="color:#15803D">知识拆解</a>，AI 讲解已在拍题讲解里可用：<a href="./scan.html" style="color:#15803D">拍照问题 ›</a></div>';
-    colMain.appendChild(box);
+    viewEmbed('./ai-chat.html', 'AI聊天', '萌萌 · 学习答疑助手 · 回答仅供参考');
   }
 
   /* ---------- 视图：内嵌功能页（申论/图推3D：整页沿用现成实现，零改动） ---------- */
