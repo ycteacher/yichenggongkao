@@ -98,21 +98,30 @@ function send(){
   hist.push({ role: 'user', content: q });
   var pend = bubble('think', '萌萌在想');
   var msgs = [{ role: 'system', content: SYS }].concat(hist.slice(-12));
-  function ask(){
-    if (!ep) {
+  /* 备用通道：主通道挂起/超时/报错时自动切换（2026-12-11站长令「一直思考+网络不通畅」修复） */
+  var FB_EP = { url: 'https://text.pollinations.ai/openai', key: '', model: 'openai' };
+  function ask(useFb){
+    var ch = useFb ? FB_EP : ep;
+    if (!ch) {
       initEp().then(function(got){
-        if (got) ask();
+        if (got) ask(useFb);
         else { pend.className = 'msg err'; pend.textContent = '讲解服务连接不上，请稍后再试一次'; hist.pop(); done(); }
       });
       return;
     }
     btn.disabled = true; btn.textContent = '发送中…';
-    var fin = false, timer = setTimeout(function(){
-      if (!fin) { fin = true; pend.className = 'msg err'; pend.textContent = '网络不通畅（等太久没回应）'; hist.pop(); done(); }
-    }, 60000);
-    fetch(ep.url, { method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + ep.key },
-        body: JSON.stringify({ model: ep.model, temperature: 0.3, stream: false, messages: msgs }) })
+    var fin = false;
+    var timer = setTimeout(function(){ fail(new Error('fetch timeout')); }, useFb ? 45000 : 20000);
+    function fail(e){
+      if (fin) return;
+      if (!useFb) { pend.textContent = '主通道没响应，换备用通道再试…'; ask(true); }
+      else { fin = true; clearTimeout(timer); pend.className = 'msg err'; pend.textContent = netErrMsg(e) + '，再发一次就行'; hist.pop(); done(); }
+    }
+    var headers = { 'Content-Type': 'application/json' };
+    if (ch.key) headers['Authorization'] = 'Bearer ' + ch.key;
+    fetch(ch.url, { method: 'POST',
+        headers: headers,
+        body: JSON.stringify({ model: ch.model, temperature: 0.3, stream: false, messages: msgs }) })
       .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error((d && d.error && d.error.message) || ('HTTP ' + r.status)); return d; }); })
       .then(function(d){
         if (fin) return; fin = true; clearTimeout(timer); done();
@@ -121,14 +130,14 @@ function send(){
           t = t.trim();
           pend.className = 'msg'; pend.textContent = t; log.scrollTop = log.scrollHeight;
           hist.push({ role: 'assistant', content: t });
-        } else { pend.className = 'msg err'; pend.textContent = netErrMsg(d && d.error || new Error('接口未返回内容')); hist.pop(); }
+        } else { fail(new Error('接口未返回内容')); }
       })
       .catch(function(e){
-        if (fin) return; fin = true; clearTimeout(timer); done();
-        pend.className = 'msg err'; pend.textContent = netErrMsg(e) + '，再发一次就行'; hist.pop();
+        clearTimeout(timer);
+        fail(e);
       });
   }
-  ask();
+  ask(false);
 }
 btn.addEventListener('click', send);
 inp.addEventListener('keydown', function(ev){ if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); send(); } });
