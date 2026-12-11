@@ -46,7 +46,7 @@
       '<div id="yc-guestcap-tt" style="font-size:17px;font-weight:700;color:#0f172a;margin-bottom:10px;"></div>'+
       '<div id="yc-guestcap-bd" style="font-size:14px;line-height:1.7;color:#334155;text-align:left;margin-bottom:14px;"></div>'+
       '<button id="yc-guestcap-go" style="display:block;width:100%;padding:12px;border:0;border-radius:10px;background:#2563eb;color:#fff;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:10px;">立即注册（10 秒完成）</button>'+
-      '<button id="yc-guestcap-exit" style="display:none;width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#475569;font-size:14px;cursor:pointer;">先逛逛，稍后再注册</button>';
+      '<button id="yc-guestcap-exit" style="display:none;width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#475569;font-size:14px;cursor:pointer;">取消并关闭，答题都留着</button>';
     mask.appendChild(card);
     document.body.appendChild(mask);
     mask.querySelector('#yc-guestcap-go').addEventListener('click',function(){
@@ -54,9 +54,8 @@
       else{ try{ location.href='./index.html?reg=1'; }catch(e){} }
     });
     mask.querySelector('#yc-guestcap-exit').addEventListener('click',function(){
+      /* 12-12质检整改：只关闭遮罩，绝不自动退出现在的测评/刷题视图——之前误点会真的退出水平测试（站长实测被踢出） */
       hide();
-      var sels=['[data-testid="quiz-exit"]','[data-testid="pick-exit"]','[data-testid="essay-exit"]','[data-testid="mixpick-exit"]','[data-testid="topic-exit"]'];
-      for(var i=0;i<sels.length;i++){ var b=document.querySelector(sels[i]); if(b){ b.click(); break; } }
     });
     return mask;
   }
