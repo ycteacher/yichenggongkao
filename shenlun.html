@@ -118,7 +118,7 @@
 @keyframes slbar{0%{transform:translateX(-40px)}50%{transform:translateX(40px)}100%{transform:translateX(-40px)}}
 </style>
 <link rel="stylesheet" href="./assets/yc-pc-frame.css?v=1">
-<script src="./assets/yc-pc-frame.js?v=1" defer></script>
+<script>/* PC导航：内嵌iframe时不注入（外层SPA已有导航，避免重复导航条）；直接打开时加载 */if(window.self===window.top)document.write('<script src="./assets/yc-pc-frame.js?v=1" defer><\/script>');</script>
 </head>
 <body>
 <div id="app" class="mx-auto w-full max-w-3xl px-4" style="padding-top:20px;padding-bottom:48px;">
