@@ -86,7 +86,7 @@ body {
 .live-hint { font-size:11px; color:#8A94A6; }
 .live-box.hot .live-hint { color:#15803D; font-weight:600; }
 .live-txt { font-size:15px; line-height:1.6; color:#1F2A44; word-break:break-word; min-height:22px; }
-.live-txt:empty::before { content:'（你说的内容会实时显示在这里）'; color:#B9C6D8; font-size:13px; }
+.live-txt:empty::before { content:'（说话时上方麦克风跳动即表示正在收音，说完点「完成作答」提交识别）'; color:#B9C6D8; font-size:13px; }
 .type-row input {
   flex:1; border:1px solid #D7DEE9; border-radius:20px; padding:10px 16px; font-size:15px; outline:none;
 }
@@ -708,7 +708,7 @@ var chat = $('chat'), stateBar = $('stateBar'), micBtn = $('micBtn'),
     auxRow = $('auxRow'), cancelBtn = $('cancelBtn'), skipBtn = $('skipBtn');
 
 /* 实时转写框 */
-function liveShow(){ liveBox.hidden = false; liveBox.classList.add('hot'); liveHint.textContent = '正在听你说…（不会自动断，点「完成作答」提交）'; }
+function liveShow(){ liveBox.hidden = false; liveBox.classList.add('hot'); liveHint.textContent = '正在录音…（不会自动断，说完点「完成作答」提交后识别成文字）'; }
 function liveSet(t){ liveTxt.textContent = t || ''; }
 function liveHide(){ liveBox.hidden = true; liveBox.classList.remove('hot'); liveTxt.textContent = ''; }
 
@@ -929,6 +929,12 @@ function blobToMp3Base64(blob, cb){
     }
   } catch(e){ cb(null); }
 }
+/* 云端开麦失败统一出口 */
+function cloudMicFail(){
+  wantListen = false; listening = false;
+  enableTyping('没拿到麦克风权限。请点地址栏的麦克风图标选「允许」，或直接打字作答。');
+  setMic('idle');
+}
 /* 开始录音（云端通道） */
 function startCloudRec(onGot){
   if (!canCloudASR()) return false;
@@ -948,11 +954,15 @@ function startCloudRec(onGot){
     cloudRec._onGot = onGot;
   }
   if (heldMicStream && heldMicStream.active) { begin(heldMicStream); return true; }
-  navigator.mediaDevices.getUserMedia({audio:true}).then(begin).catch(function(){
-    wantListen = false; listening = false;
-    enableTyping('没拿到麦克风权限。请点地址栏的麦克风图标选「允许」，或直接打字作答。');
-    setMic('idle');
-  });
+  /* 预授权还在进行中：等它完成直接用已授权的流（TTS回调无手势，绝不能再发一次裸 getUserMedia） */
+  if (prewarmPromise) {
+    prewarmPromise.then(function(s){
+      if (s && s.active) begin(s);
+      else navigator.mediaDevices.getUserMedia({audio:true}).then(begin).catch(cloudMicFail);
+    });
+    return true;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(begin).catch(cloudMicFail);
   return true;
 }
 /* 停止录音 → 编码 mp3 → 上传云端识别 → 回调文字 */
@@ -996,8 +1006,11 @@ var startRetries = 0;
 var START_DELAYS = [300, 1000, 2000, 3500];
 var suppressEnd = false;
 function armStartLadder(){
-  clearWatchdog();
+  /* 12-12 直播事故修复：原有看门狗每次 startListening 都被 clearWatchdog 重置，
+     onRecEnd 每秒重启 → 4 秒永远到不了 → 界面假"正在听"。已有定时器就不重置。 */
+  if (wdTimer) return;
   wdTimer = setTimeout(function(){
+    wdTimer = null;   /* 本轮已触发，允许重试后重新挂看门狗 */
     if (!listening) return;
     if (startRetries < START_DELAYS.length) {
       var d = START_DELAYS[startRetries++];
@@ -1031,17 +1044,18 @@ function hardStopVoice(){
    播报回调里自动开麦无手势 → Safari 直接拒绝 → 这就是反复"录不上音"的真凶。
    点「开始练习」是有手势的，此时同步申请权限并立即释放，权限即被本页记住，
    之后播报完自动开麦不再需要手势。 */
-var audioPrewarmed = false, micPreAuthorized = false, heldMicStream = null;   /* 预授权流保留供连续录音复用 */
+var audioPrewarmed = false, micPreAuthorized = false, heldMicStream = null, prewarmPromise = null;   /* 预授权流保留供连续录音复用 */
 function prewarmAudio(){
   if (audioPrewarmed || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
   audioPrewarmed = true;
   if (IS_IOS) {
-    navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+    /* 12-12 直播事故修复：iOS 改走云端录音通道，必须在手势里拿到并【保留】授权流，
+       供后续每题录音直接复用——这样 TTS 播完后的回调里无需再次 getUserMedia(无手势必被 Safari 拒)。 */
+    prewarmPromise = navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
       micPreAuthorized = true;
-      /* 12-12 回退：拿到授权立即释放流，绝不持有——持有会抢占麦克风导致原生识别启动失败(完全录不上) */
-      try { s.getTracks().forEach(function(t){ t.stop(); }); } catch(e){}
-      heldMicStream = null;
-    }).catch(function(){ /* 用户拒绝：真正开麦时 onRecError 会引导重试 */ });
+      heldMicStream = s;
+      return s;
+    }).catch(function(){ return null; }); /* 用户拒绝：startCloudRec 会再次申请并引导授权 */
     return;
   }
   var done = false;
@@ -1148,10 +1162,10 @@ function onRecEnd(){
 }
 function startListening(auto){
   if (listening) return;
-  /* 12-12 修复：iOS 上 getUserMedia 必须在用户手势同步栈里授权；自动开麦(TTS回调)无手势 →
-     Safari 必拒麦克风，这就是"完全录不上"的根因。iOS 回到原生 webkitSpeechRecognition
-     （无需手势，之前能录上靠的就是它）；安卓/鸿蒙继续走云端录音通道。 */
-  if (!IS_IOS && canCloudASR()) {   /* 12-12 回退：iOS用原生识别(实测可用+有实时文字)，安卓/鸿蒙走云端连续录音 */
+  /* 12-12 直播事故修复：iOS 原生 SpeechRecognition 直播中 onresult 不回字 + 看门狗被 onRecEnd
+     每秒重启顶掉 → 界面假"正在听"却录不上。统一改走云端录音通道（授权流已在手势里拿到并保留，
+     回调里直接复用，绕开 Safari 原生识别这个死穴）。全平台一致：录音→lamejs编码mp3→腾讯云ASR。 */
+  if (canCloudASR()) {   /* 12-12：全平台统一走云端连续录音，iOS 不再用不稳定的原生识别 */
     wantListen = true;
     if (!auto) emptyRestarts = 0;
     startCloudRec();
@@ -1397,7 +1411,7 @@ function submitAnswer(){
       if (text) answerBuf += (answerBuf ? '' : '') + text;
       liveHide();
       var said = (answerBuf || '').trim();
-      if (!said) { setState('还没识别到内容，点麦克风再说一次或打字作答'); setMic('idle'); phase = 'answering-paused'; return; }
+      if (!said) { enableTyping('这次没识别到声音。已打开打字框——直播/演示可直接打字救场，或点麦克风重录。'); setState('没识别到内容——可打字提交，或点麦克风重录'); setMic('idle'); phase = 'answering-paused'; return; }
       addBubble('me', said);
       sendToAI(said);
     });
@@ -1406,7 +1420,7 @@ function submitAnswer(){
   stopListening();
   liveHide();
   var said = (answerBuf || '').trim();
-  if (!said) { setState('还没说话呢，点麦克风继续作答'); setMic('idle'); phase = 'answering-paused'; return; }
+  if (!said) { enableTyping('这次没识别到声音。已打开打字框——直播/演示可直接打字救场，或点麦克风重录。'); setState('没识别到内容——可打字提交，或点麦克风重录'); setMic('idle'); phase = 'answering-paused'; return; }
   addBubble('me', said);
   sendToAI(said);
 }
