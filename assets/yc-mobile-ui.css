@@ -497,3 +497,168 @@
   html[data-theme="dark"] body.yc-ui,
   html[data-theme="dark"] .page-shell { background: #14171C !important; }
 }
+
+/* ======================================================================
+   v2 内页统一视觉（去花哨 · 高级感）—— 只动皮不动功能
+   底 #F5F7FA · 卡 #FFF · 边 #E8ECF2 · 主字 #1F2A44 · 次字 #64748B
+   强调绿 #15803D（主按钮/激活/动作）· 红色仅保留错题等关键语义
+   ====================================================================== */
+@media (max-width:1023px) {
+
+  /* —— 0. 页面底色：暖米 → 冷灰蓝 —— */
+  body.yc-ui, body.yc-ui .page-shell { background: #F5F7FA !important; }
+  .min-h-screen.bg-\[\#F7F4EF\] { background: #F5F7FA !important; }
+  .yc-topbar { background: rgba(245,247,250,.92) !important; }
+
+  /* —— 1. 渐变横幅 → 白卡 —— */
+  .yc-beta-banner, .yc-video-banner, .yc-fb-banner, .yc-dir-banner,
+  #yc-sprint-banner, #yc-yiyuan-card {
+    background: #fff !important;
+    background-image: none !important;
+    border: 1px solid #E8ECF2 !important;
+    box-shadow: 0 1px 2px rgba(31,42,68,.04), 0 4px 16px rgba(31,42,68,.05) !important;
+  }
+  #yc-yiyuan-card::before { display: none; }
+  .yc-beta-banner .yc-bb-tag {
+    background: #EAF4EE !important; color: #15803D !important;
+    box-shadow: none !important; text-shadow: none !important;
+  }
+  .yc-beta-banner .yc-bb-tx { color: #1F2A44 !important; text-shadow: none !important; }
+  .yc-beta-banner .yc-bb-live { color: #64748B !important; text-shadow: none !important; }
+  .yc-beta-banner .yc-bb-bell { background: #F1F5F9 !important; color: #15803D !important; }
+  .yc-video-banner .yc-vb-l, .yc-fb-banner .yc-fb-l,
+  #yc-sprint-banner .yc-sb-txt b, #yc-yiyuan-card .yc-yy-t {
+    color: #1F2A44 !important;
+  }
+  .yc-video-banner .yc-vb-s, .yc-fb-banner .yc-fb-s,
+  #yc-sprint-banner .yc-sb-txt i, #yc-yiyuan-card .yc-yy-s {
+    color: #64748B !important;
+  }
+  .yc-video-banner .yc-vb-r, .yc-fb-banner .yc-fb-r,
+  #yc-sprint-banner .yc-sb-go {
+    background: #EAF4EE !important; color: #15803D !important;
+  }
+  .yc-fb-banner .yc-gift { background: #F5F7FA !important; border-color: #E8ECF2 !important; }
+  .yc-fb-banner .yc-gift b { color: #1F2A44 !important; }
+  #yc-yiyuan-card .yc-yy-price {
+    background: #F1F5F9 !important; border-color: #E8ECF2 !important; color: #1F2A44 !important;
+  }
+  #yc-yiyuan-card .yc-yy-cd { background: #F1F5F9 !important; color: #64748B !important; }
+
+  /* —— 2. JS 注入入口卡 → 白卡（内联渐变需 !important 压制） —— */
+  #yc-scan-card, #yc-dui-card, #yc-sk-card, #yc-yuce-card,
+  #yc-zf-card, #yc-mock-card, #yc-duisk-card, #yc-countdown-banner {
+    background: #fff !important;
+    background-image: none !important;
+    border: 1px solid #E8ECF2 !important;
+    box-shadow: 0 1px 2px rgba(31,42,68,.04), 0 4px 16px rgba(31,42,68,.05) !important;
+    color: #1F2A44 !important;
+  }
+  #yc-scan-card div div span, #yc-dui-card div div span, #yc-sk-card div div span,
+  #yc-yuce-card div div span, #yc-zf-card div div span, #yc-mock-card div div span,
+  #yc-duisk-card div div span {
+    background: #F1F5F9 !important; color: #64748B !important;
+  }
+  #yc-scan-card > span:last-child, #yc-dui-card > span:last-child,
+  #yc-sk-card > span:last-child, #yc-yuce-card > span:last-child,
+  #yc-zf-card > span:last-child, #yc-mock-card > span:last-child,
+  #yc-duisk-card > span:last-child { color: #15803D !important; opacity: 1 !important; }
+  #yc-countdown-banner p { color: #1F2A44 !important; }
+  #yc-countdown-banner span { color: #15803D !important; }
+
+  /* —— 3. 顶栏药丸（免费注册/计划/分享/安装保存） —— */
+  .yc-plan-btn {
+    background: #fff !important; color: #1F2A44 !important;
+    border: 1px solid #E8ECF2 !important;
+  }
+  .yc-install-btn {
+    background: #1F2A44 !important; background-image: none !important;
+    box-shadow: 0 2px 8px rgba(31,42,68,.22) !important;
+  }
+
+  /* —— 4. 今日计划 FAB：红 → 墨蓝 —— */
+  .yc-fab {
+    background: #1F2A44 !important; background-image: none !important;
+    box-shadow: 0 6px 18px rgba(31,42,68,.28) !important;
+  }
+  .yc-fab-item { background: #F5F7FA !important; }
+  .yc-fab-item .go { color: #15803D !important; }
+
+  /* —— 5. React 首页红色元素收敛（头像块/速算横幅/随机组卷卡/计划药丸/倒计时/进度条） —— */
+  .from-\[\#DC2626\].to-\[\#B91C1C\] {
+    background-image: linear-gradient(135deg, #1F2A44, #3A4A66) !important;
+    box-shadow: 0 4px 16px rgba(31,42,68,.18) !important;
+  }
+  [data-testid="plan-entry"] {
+    background: #1F2A44 !important; background-image: none !important;
+    box-shadow: 0 2px 10px rgba(31,42,68,.2) !important;
+  }
+  .page-shell section:has([data-testid="plan-entry"]) .text-\[\#DC2626\] { color: #1F2A44 !important; }
+  .h-full.bg-\[\#DC2626\] { background: #15803D !important; }
+
+  /* —— 6. 空间构造专项标：红 → 墨蓝 —— */
+  [data-yc-kj-badge="1"] { background: #1F2A44 !important; }
+  [data-testid="module-kongjian"] p { color: #1F2A44 !important; }
+
+  /* —— 7. 每日积累卡：动作与选中态收敛 —— */
+  .yc-daily-ask button { background: #1F2A44 !important; }
+  .yc-daily-cell.on { border-color: rgba(21,128,61,.4) !important; background: rgba(21,128,61,.05) !important; }
+  .yc-daily-detail a { color: #15803D !important; }
+
+  /* —— 8. 我的页：米黄 → 冷灰蓝，图标块统一，小节标绿 —— */
+  .yc4-mine { background: #F5F7FA !important; }
+  .yc4-m-close { background: rgba(255,255,255,.92) !important; border-color: #E8ECF2 !important; }
+  .yc4-m-profile {
+    background: linear-gradient(155deg, #1F2A44, #2E4468 58%, #3A5480) !important;
+    box-shadow: 0 8px 20px rgba(31,42,68,.18) !important;
+  }
+  .yc4-mg .yc4-ig.blue, .yc4-mg .yc4-ig.orange,
+  .yc4-mg .yc4-ig.green, .yc4-mg .yc4-ig.gray {
+    background: #F1F5F9 !important; color: #1F2A44 !important;
+  }
+  .yc4-sec-title::before { background: #15803D !important; }
+
+  /* —— 9. 深色模式同步（跟随站内主题） —— */
+  html[data-theme="dark"] body.yc-ui, html[data-theme="dark"] body.yc-ui .page-shell { background: #14171C !important; }
+  html[data-theme="dark"] .yc-beta-banner, html[data-theme="dark"] .yc-video-banner,
+  html[data-theme="dark"] .yc-fb-banner, html[data-theme="dark"] .yc-dir-banner,
+  html[data-theme="dark"] #yc-sprint-banner, html[data-theme="dark"] #yc-yiyuan-card,
+  html[data-theme="dark"] #yc-scan-card, html[data-theme="dark"] #yc-dui-card,
+  html[data-theme="dark"] #yc-sk-card, html[data-theme="dark"] #yc-yuce-card,
+  html[data-theme="dark"] #yc-zf-card, html[data-theme="dark"] #yc-mock-card,
+  html[data-theme="dark"] #yc-duisk-card {
+    background: #1D2025 !important; border-color: #33363C !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25) !important;
+  }
+  html[data-theme="dark"] .yc-beta-banner .yc-bb-tx,
+  html[data-theme="dark"] .yc-video-banner .yc-vb-l, html[data-theme="dark"] .yc-fb-banner .yc-fb-l,
+  html[data-theme="dark"] #yc-sprint-banner .yc-sb-txt b, html[data-theme="dark"] #yc-yiyuan-card .yc-yy-t,
+  html[data-theme="dark"] #yc-scan-card, html[data-theme="dark"] #yc-dui-card,
+  html[data-theme="dark"] #yc-sk-card, html[data-theme="dark"] #yc-yuce-card,
+  html[data-theme="dark"] #yc-zf-card, html[data-theme="dark"] #yc-mock-card,
+  html[data-theme="dark"] #yc-duisk-card { color: #E5E7EB !important; }
+  html[data-theme="dark"] .yc-beta-banner .yc-bb-live,
+  html[data-theme="dark"] .yc-video-banner .yc-vb-s, html[data-theme="dark"] .yc-fb-banner .yc-fb-s,
+  html[data-theme="dark"] #yc-sprint-banner .yc-sb-txt i, html[data-theme="dark"] #yc-yiyuan-card .yc-yy-s { color: #9AA3B2 !important; }
+  html[data-theme="dark"] .yc-beta-banner .yc-bb-tag,
+  html[data-theme="dark"] .yc-video-banner .yc-vb-r, html[data-theme="dark"] .yc-fb-banner .yc-fb-r,
+  html[data-theme="dark"] #yc-sprint-banner .yc-sb-go { background: rgba(21,128,61,.18) !important; color: #4ADE80 !important; }
+  html[data-theme="dark"] .yc-beta-banner .yc-bb-bell,
+  html[data-theme="dark"] #yc-scan-card div div span, html[data-theme="dark"] #yc-dui-card div div span,
+  html[data-theme="dark"] #yc-sk-card div div span, html[data-theme="dark"] #yc-yuce-card div div span,
+  html[data-theme="dark"] #yc-zf-card div div span, html[data-theme="dark"] #yc-mock-card div div span,
+  html[data-theme="dark"] #yc-duisk-card div div span,
+  html[data-theme="dark"] #yc-yiyuan-card .yc-yy-price, html[data-theme="dark"] #yc-yiyuan-card .yc-yy-cd,
+  html[data-theme="dark"] .yc-fb-banner .yc-gift {
+    background: #262A31 !important; color: #9AA3B2 !important; border-color: #33363C !important;
+  }
+  html[data-theme="dark"] .yc-plan-btn { background: #1D2025 !important; color: #E5E7EB !important; border-color: #33363C !important; }
+  html[data-theme="dark"] .yc-fab-item { background: #262A31 !important; }
+  html[data-theme="dark"] .yc4-mine { background: #14171C !important; }
+  html[data-theme="dark"] .yc4-m-profile { background: linear-gradient(155deg, #1F2A44, #2E4468 58%, #3A5480) !important; }
+  html[data-theme="dark"] .yc4-mg .yc4-ig.blue, html[data-theme="dark"] .yc4-mg .yc4-ig.orange,
+  html[data-theme="dark"] .yc4-mg .yc4-ig.green, html[data-theme="dark"] .yc4-mg .yc4-ig.gray {
+    background: #262A31 !important; color: #E5E7EB !important;
+  }
+  html[data-theme="dark"] .yc4-m-close { background: rgba(29,32,37,.92) !important; border-color: #33363C !important; }
+}
