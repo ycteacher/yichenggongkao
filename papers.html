@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>真题卷库 · 亿成公考</title>
+<script src="./assets/yc-track.js?v=9"></script>
+<script src="./assets/yc-pc-frame.js?v=1"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#F7F4EF;color:#202020;min-height:100vh;padding:16px 14px 40px}
+.wrap{max-width:52rem;margin:0 auto}
+h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+.sub{font-size:12px;color:#8A8378;margin-top:4px;line-height:1.7}
+.banner{margin-top:14px;border-radius:16px;padding:16px;background:linear-gradient(135deg,#7C3AED,#A78BFA);color:#fff;box-shadow:0 4px 14px rgba(124,58,237,.3)}
+.banner .bt{font-size:17px;font-weight:800}
+.banner .bs{font-size:12px;opacity:.92;margin-top:5px;line-height:1.7}
+.search{margin-top:14px;display:flex;gap:8px}
+.search input{flex:1;border:1.5px solid #E2DCCE;border-radius:12px;padding:10px 14px;font-size:14px;background:#fff;outline:none}
+.search input:focus{border-color:#7C3AED}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;border:1.5px solid #E2DCCE;background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;color:#5A544A;cursor:pointer;white-space:nowrap}
+.tab.on{background:#7C3AED;border-color:#7C3AED;color:#fff;font-weight:700}
+.sec-t{margin:18px 0 4px;font-size:15px;font-weight:800;color:#3a3630;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sec-t i{width:4px;height:16px;border-radius:2px;background:#7C3AED;display:inline-block}
+.sec-t .n{font-size:12px;color:#8A8378;font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:10px;margin-top:8px}
+.card{background:#fff;border:1.5px solid #EDE7D8;border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:6px}
+.card .nm{font-size:14px;font-weight:700;line-height:1.5}
+.card .nt{font-size:11.5px;color:#8A8378;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px}
+.card .cnt{font-size:12px;color:#7C3AED;font-weight:800}
+.card .df{font-size:11px;color:#C9A227}
+.go{display:inline-block;background:#7C3AED;color:#fff;border:none;border-radius:10px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none}
+.go:active{opacity:.85}
+.card.plain .go{background:#0F766E}
+.empty{padding:30px 0;text-align:center;color:#B4AC9C;font-size:13px}
+.foot{margin-top:26px;font-size:11.5px;color:#B4AC9C;line-height:1.8;text-align:center}
+.mat{margin-top:10px;background:#FFF8E8;border:1.5px solid #F0E0B8;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:2;color:#7A6A3A}
+.mat a{color:#9A7B2A;font-weight:700;text-decoration:none}
+@media(min-width:900px){body{padding:28px 20px 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📚 真题卷库</h1>
+  <div class="sub">点开就刷 · 全部带逐题解析 · 刷题记录与站内同步</div>
+
+  <div class="banner">
+    <div class="bt">今天刷哪套？</div>
+    <div class="bs">选一张卷子点「开始刷题」，直接进做题模式。第一次打开站内页面的同学稍等十几秒，之后就快了。</div>
+  </div>
+
+  <div class="search"><input id="kw" type="search" placeholder="搜卷子名称，如：押题 / 江苏 / 事业单位"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="list"></div>
+
+  <div class="sec-t"><i></i>地区预测卷 · 可在线看可打印</div>
+  <div class="grid" id="regGrid"></div>
+
+  <div class="mat">📎 <b>配套资料</b>：讲义、视频课、预测卷 PDF 均在 <a href="./materials.html">资料下载页</a>；12·6 省考对答案回忆版在 <a href="./duisheng.html">对答案专区</a>。</div>
+
+  <div class="foot">题目与解析持续更新 · 仅供参考 · 亿成公考</div>
+</div>
+
+<script src="./assets/papers-catalog.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var CATS=[['all','全部'],['国考押题卷','国考押题卷'],['国考卷','国考卷'],['省考卷','省考卷'],['冲刺卷','冲刺卷'],['事业单位卷','事业单位卷'],['事业编卷','事业编卷']];
+var cur='all',kw='';
+var papers=(window.YC_PAPERS_CATALOG&&window.YC_PAPERS_CATALOG.papers)||[];
+var REGIONS=[
+ {name:'2027江苏省考预测卷（A类·综合管理）',href:'./jsa-a-full.html',cnt:135},
+ {name:'2027江苏省考预测卷（B类·执法类）',href:'./jsa-b-full.html',cnt:135},
+ {name:'2027江苏省考预测卷（C类·乡镇街道）',href:'./jsa-c-full.html',cnt:135},
+ {name:'2027山东省考行测全真预测卷',href:'./sd-full.html',cnt:135},
+ {name:'2027浙江省考行测全真预测卷',href:'./zj-full.html',cnt:135},
+ {name:'2027北京市考行测全真预测卷',href:'./bj-full.html',cnt:135}
+];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function card(p){
+  return '<div class="card"><div class="nm">'+esc(p.name)+'</div>'
+    +(p.note?'<div class="nt">'+esc(p.note)+'</div>':'')
+    +'<div class="row"><span class="cnt">'+p.count+' 题</span><span class="df">'+(p.diff>=5?'★★★★★':p.diff>=4?'★★★★':'★★★')+'</span>'
+    +'<a class="go" href="./index.html?paper='+encodeURIComponent(p.id)+'">开始刷题</a></div></div>';
+}
+function renderTabs(){
+  var h='';
+  CATS.forEach(function(c){h+='<button class="tab'+(cur===c[0]?' on':'')+'" data-c="'+c[0]+'">'+c[1]+'</button>'});
+  document.getElementById('tabs').innerHTML=h;
+}
+function renderList(){
+  var el=document.getElementById('list');
+  var arr=papers.filter(function(p){
+    if(cur!=='all'&&p.tag!==cur)return false;
+    if(kw&&(p.name+' '+p.note+' '+p.tag).toLowerCase().indexOf(kw)<0)return false;
+    return true;
+  });
+  if(!arr.length){el.innerHTML='<div class="empty">没找到匹配的卷子，换个词试试</div>';return}
+  el.innerHTML='<div class="grid">'+arr.map(card).join('')+'</div>';
+}
+document.getElementById('tabs').addEventListener('click',function(e){
+  var t=e.target.closest('.tab');if(!t)return;
+  cur=t.getAttribute('data-c');renderTabs();renderList();
+});
+document.getElementById('kw').addEventListener('input',function(e){
+  kw=e.target.value.trim().toLowerCase();renderList();
+});
+document.getElementById('regGrid').innerHTML=REGIONS.map(function(r){
+  return '<div class="card plain"><div class="nm">'+esc(r.name)+'</div>'
+    +'<div class="row"><span class="cnt">'+r.cnt+' 题</span>'
+    +'<a class="go" href="'+r.href+'">在线查看</a></div></div>';
+}).join('');
+renderTabs();renderList();
+})();
+</script>
+</body>
+</html>
