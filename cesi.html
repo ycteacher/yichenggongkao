@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>专属备考诊断 · 亿成公考</title>
+<script src="./assets/yc-track.js?v=9"></script>
+<script src="./assets/yc-pc-frame.js?v=1"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#F7F4EF;color:#202020;min-height:100vh;padding:16px 14px 96px}
+.wrap{max-width:46rem;margin:0 auto}
+h1{font-size:21px;font-weight:800;display:flex;align-items:center;gap:8px}
+.sub{font-size:12.5px;color:#8A8378;margin-top:5px;line-height:1.7}
+.card{background:#fff;border:1.5px solid #EDE7D8;border-radius:16px;padding:16px 16px 18px;margin-top:14px}
+.q-t{font-size:15.5px;font-weight:800;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1.5px solid #E2DCCE;background:#fff;border-radius:999px;padding:9px 18px;font-size:14px;cursor:pointer;font-family:inherit;color:#374151;transition:all .15s}
+.chip:active{transform:scale(.96)}
+.chip.on{background:#B02A2A;border-color:#B02A2A;color:#fff;font-weight:700}
+.chip.on.green{background:#15803D;border-color:#15803D}
+.big{width:100%;border:none;border-radius:999px;background:linear-gradient(135deg,#B02A2A,#D64545);color:#fff;font-size:16.5px;font-weight:800;padding:15px 0;cursor:pointer;font-family:inherit;margin-top:18px;box-shadow:0 6px 18px rgba(176,42,42,.28)}
+.big:disabled{opacity:.45;cursor:default;box-shadow:none}
+.hint{margin-top:10px;font-size:11.5px;color:#B4AC9C;line-height:1.8;text-align:center}
+/* 答题 */
+.qbar{height:7px;background:#EFE9DC;border-radius:99px;overflow:hidden;margin-top:14px}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,#B02A2A,#D64545);border-radius:99px;transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12.5px;color:#8A8378}
+.qmeta b{color:#B02A2A}
+.qcard{background:#fff;border:1.5px solid #EDE7D8;border-radius:16px;padding:18px 16px;margin-top:12px}
+.qtext{font-size:15.5px;line-height:1.9;white-space:pre-line;word-break:break-word}
+.opts{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.opt{text-align:left;border:1.5px solid #E2DCCE;background:#fff;border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.6;cursor:pointer;font-family:inherit;color:#202020;transition:all .12s}
+.opt:active{transform:scale(.985)}
+.opt b{display:inline-block;width:22px;color:#8A8378;font-weight:700}
+.opt.right{border-color:#15803D;background:#ECFDF3;color:#14532D}
+.opt.right b{color:#15803D}
+.opt.wrong{border-color:#DC2626;background:#FEF2F2;color:#7F1D1D}
+.opt.wrong b{color:#DC2626}
+.opt:disabled{cursor:default}
+/* 报告 */
+.rp-sum{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.rp-sum span{background:#fff;border:1.5px solid #EDE7D8;border-radius:999px;padding:7px 14px;font-size:12.5px;color:#374151}
+.rp-sum b{font-weight:800}
+.loadbox{text-align:center;padding:44px 10px 30px}
+.loadbox .ld{font-size:15px;font-weight:700}
+.loadbox .dots::after{content:'';animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:''}25%{content:'·'}50%{content:'··'}75%{content:'···'}}
+.loadbar{width:min(240px,70%);height:7px;background:#EFE9DC;border-radius:99px;margin:18px auto 0;overflow:hidden}
+.loadbar i{display:block;height:100%;width:38%;background:linear-gradient(90deg,#B02A2A,#D64545);border-radius:99px;animation:slide 1.4s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-110%)}100%{transform:translateX(380%)}}
+#reportBox{background:#fff;border:1.5px solid #EDE7D8;border-radius:16px;padding:20px 18px;margin-top:14px;font-size:15px;line-height:1.9;word-break:break-word}
+#reportBox h1,#reportBox h2{font-size:18px;font-weight:800;margin:18px 0 10px;padding-bottom:8px;border-bottom:2px solid #F0EAD9}
+#reportBox h1:first-child,#reportBox h2:first-child{margin-top:0}
+#reportBox h3{font-size:15.5px;font-weight:800;margin:14px 0 8px}
+#reportBox p{margin:8px 0}
+#reportBox ul,#reportBox ol{margin:8px 0 8px 22px}
+#reportBox li{margin:5px 0}
+#reportBox table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px}
+#reportBox th,#reportBox td{border:1px solid #E5DECB;padding:8px 10px;text-align:left;vertical-align:top}
+#reportBox th{background:#F7F4EF}
+#reportBox blockquote{border-left:3px solid #E5DECB;margin:10px 0;padding:6px 12px;color:#6B7280}
+#reportBox hr{border:none;border-top:1.5px dashed #E5DECB;margin:16px 0}
+.errbox{background:#FFF8E8;border:1.5px solid #F0E0B8;border-radius:16px;padding:22px 18px;margin-top:14px;text-align:center;color:#7A6A3A;font-size:14px;line-height:1.8}
+.errbox button{margin-top:12px;border:none;border-radius:999px;background:#B02A2A;color:#fff;font-size:14px;font-weight:700;padding:10px 30px;cursor:pointer;font-family:inherit}
+/* 底部固定引流按钮 */
+.cta-bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,#F7F4EF 70%,rgba(247,244,239,0));z-index:60}
+.cta-bar button{display:block;width:100%;max-width:43rem;margin:0 auto;border:none;border-radius:999px;background:linear-gradient(135deg,#15803D,#22A050);color:#fff;font-size:16.5px;font-weight:800;padding:15px 0;cursor:pointer;font-family:inherit;box-shadow:0 6px 18px rgba(21,128,61,.32)}
+.again{display:block;text-align:center;margin-top:14px;font-size:12.5px;color:#B4AC9C;background:none;border:none;cursor:pointer;font-family:inherit;text-decoration:underline}
+@media(min-width:900px){body{padding:28px 20px 110px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎯 专属备考诊断</h1>
+  <div class="sub">2 分钟摸清底子 · AI 教研院长亲自出《专属上岸诊断书》· 全程免费</div>
+
+  <!-- 第一步：向导式信息收集 -->
+  <section id="stWizard">
+    <div class="card" id="wizCard"></div>
+    <button type="button" class="big" id="wizGo" disabled>2分钟生成专属诊断</button>
+    <div class="hint">15 道真题切片测试（言语·判断·资料各 5 题）→ 自动生成专属诊断书</div>
+  </section>
+
+  <!-- 第二步：切片测试 -->
+  <section id="stQuiz" hidden>
+    <div class="qbar"><i id="qbarFill" style="width:0%"></i></div>
+    <div class="qmeta"><span>第 <b id="qNo">1</b> / 15 题</span><span id="qMod">言语理解</span></div>
+    <div class="qcard">
+      <div class="qtext" id="qText"></div>
+      <div class="opts" id="qOpts"></div>
+    </div>
+    <div class="hint" id="quizTip">凭第一感觉作答即可，选完自动进入下一题</div>
+  </section>
+
+  <!-- 第三步：诊断报告 -->
+  <section id="stReport" hidden>
+    <div id="rpLoading" class="loadbox">
+      <div class="ld">教研院院长正在批阅你的切片测试<span class="dots"></span></div>
+      <div class="loadbar"><i></i></div>
+      <div class="hint">正在结合你的正确率、备考状态与剩余时间，逐字撰写诊断书</div>
+    </div>
+    <div id="rpSum" class="rp-sum" hidden></div>
+    <div id="reportBox" hidden></div>
+    <div id="rpErr" class="errbox" hidden></div>
+    <button type="button" class="again" id="againBtn" hidden>重新测一次</button>
+  </section>
+</div>
+
+<!-- 第四步：闭环引流 -->
+<div class="cta-bar" id="ctaBar" hidden>
+  <button type="button" id="goQbank">按计划开始刷题 →</button>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============ 站长强制注入的 System Prompt（2026-12-11 原文，{} 为运行时填充位） ============ */
+var SYS_TPL = '你现在是亿成公考的资深教研院院长。请根据以下学生数据，写一份排版精美、专业度极高的 HTML 格式诊断报告。\n学生数据：备考方向【{}】，备考状态【{}】，剩余时间【{}】，言语正确率【{}】，判断正确率【{}】，资料正确率【{}】。\n报告必须包含以下三个模块（用 HTML 标签返回，多用红色标出薄弱点，绿色标出优势）：\n1. 【综合水平诊断】：用专业的公考话术点评。例如：『同学你好，从切片测试来看，你的资料分析底子不错，但在判断推理上的正确率说明你对图形推理的空间重构还有盲区……』\n2. 【提分突破策略】：针对正确率低于 60% 的模块，给出具体的提分动作（如：建议每天看2节图推视频课）。\n3. 【每日时间规划表】：必须结合『全职/在职』和『剩余时间』。如果是『在职且剩1个月』，计划必须是：『早晨通勤听时政音频 20 分钟；午休刷 15 道资料分析题；晚上下班后刷 30 道错题本。』必须是极其详细可落地的每日计划表。\n输出要求：直接返回 HTML 片段（不要 Markdown 代码围栏，不要 <html>/<head>/<body> 外壳），全部使用中文。';
+
+/* ============ 通道与 scan.html / ai-chat.html 同源：本地配置优先，404/断网回退 COS（密钥不进代码仓库） ============ */
+var COS_BASE = 'https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/';
+var ep = null;
+function loadEp(u){ return fetch(u, {cache:'no-store'}).then(function(r){ if (!r.ok) throw new Error('404'); return r.json(); }); }
+function initEp(){
+  return loadEp('./assets/ai-endpoint.json?t=' + Date.now())
+    .catch(function(){ return loadEp(COS_BASE + 'assets/ai-endpoint.json?t=' + Date.now()); })
+    .then(function(j){ if (j && j.url && j.key) { ep = j; return true; } return false; })
+    .catch(function(){ return false; });
+}
+function netErrMsg(e){
+  var m = e && e.message || '';
+  if (/fetch|network|timeout/i.test(m)) return '网络不通畅';
+  if (/ServiceUnavailable|no_available_workers|OpenAIException|overloaded|rate.?limit|\b5\d\d\b/i.test(m)) return '诊断服务这会儿有点忙';
+  m = m.replace(/\{[\s\S]*\}/, '').replace(/\*+/g, '').trim();
+  if (m.length > 40) m = m.slice(0, 40);
+  return m ? ('服务返回：' + m) : '服务没响应';
+}
+
+/* ============ 题库分片加载（零改动只读，与首页同源同版本） ============ */
+var idxV = 'tt170', shardLoaded = {};
+function loadIdx(){
+  return fetch('./assets/qbank-index.json?t=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ if (!r.ok) throw new Error('404'); return r.json(); })
+    .catch(function(){ return fetch(COS_BASE + 'assets/qbank-index.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.json(); }); })
+    .then(function(j){ if (j && j.v) idxV = j.v; return j; });
+}
+function loadShard(file){
+  if (shardLoaded[file]) return Promise.resolve(true);
+  shardLoaded[file] = 1;
+  return new Promise(function(res){
+    var s = document.createElement('script');
+    s.src = './assets/' + file + '.js?v=' + idxV;
+    s.onload = function(){ res(true); };
+    s.onerror = function(){ res(false); };
+    document.head.appendChild(s);
+  }).then(function(ok){
+    if (ok) return true;
+    return new Promise(function(res){
+      var s2 = document.createElement('script');
+      s2.src = COS_BASE + 'assets/' + file + '.js?v=' + idxV;
+      s2.onload = function(){ res(true); };
+      s2.onerror = function(){ res(false); };
+      document.head.appendChild(s2);
+    });
+  });
+}
+function poolOf(mod){
+  var out = [];
+  (window.YC_MORE_QBANKS || []).forEach(function(arr){
+    if (arr && arr.length === 1 && Array.isArray(arr[0])) arr = arr[0];
+    (arr || []).forEach(function(q){ if (q && q.module === mod && !q.fig && !q.optFig) out.push(q); });
+  });
+  return out;
+}
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* ============ 状态 ============ */
+var MODULES = [{ key:'yanyu', name:'言语理解' }, { key:'panduan', name:'判断推理' }, { key:'ziliao', name:'资料分析' }];
+var EXAM_MAP = { '国考':'国考', '省考':'省考', '事业单位':'事业编' };
+var GROUPS = [
+  { key:'exam', title:'① 考什么？', opts:['国考','省考','事业单位'] },
+  { key:'mode', title:'② 怎么备考？', opts:['全职备考','在职备考'] },
+  { key:'left', title:'③ 距离考试还有多久？', opts:['1个月以内','1-3个月','3个月以上'] }
+];
+var S = { exam:'', mode:'', left:'', picked:[], qi:0, right:{ yanyu:0, panduan:0, ziliao:0 } };
+
+var $ = function(id){ return document.getElementById(id); };
+
+/* ============ 第一步：向导 ============ */
+function renderWizard(){
+  var box = $('wizCard');
+  box.innerHTML = '';
+  GROUPS.forEach(function(g){
+    var d = document.createElement('div');
+    d.style.marginBottom = '16px';
+    var t = document.createElement('div');
+    t.className = 'q-t';
+    t.textContent = g.title;
+    d.appendChild(t);
+    var ch = document.createElement('div');
+    ch.className = 'chips';
+    g.opts.forEach(function(o){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (S[g.key] === o ? ' on' : '');
+      b.textContent = o;
+      b.addEventListener('click', function(){
+        S[g.key] = o;
+        renderWizard();
+      });
+      ch.appendChild(b);
+    });
+    d.appendChild(ch);
+    box.appendChild(d);
+  });
+  $('wizGo').disabled = !(S.exam && S.mode && S.left);
+}
+$('wizGo').addEventListener('click', function(){
+  if (!(S.exam && S.mode && S.left)) return;
+  $('wizGo').disabled = true;
+  $('wizGo').textContent = '正在抽题…';
+  loadIdx().then(function(idx){
+    var all = [];
+    MODULES.forEach(function(m){
+      ((idx && idx.modules && idx.modules[m.key] && idx.modules[m.key].files) || []).forEach(function(f){ all.push(f); });
+    });
+    return all.reduce(function(p, f){ return p.then(function(){ return loadShard(f); }); }, Promise.resolve());
+  }).then(function(){
+    var ok = true;
+    MODULES.forEach(function(m){ if (!poolOf(m.key).length) ok = false; });
+    if (!ok) throw new Error('题库加载失败');
+    startQuiz();
+  }).catch(function(){
+    $('wizGo').disabled = false;
+    $('wizGo').textContent = '2分钟生成专属诊断';
+    alert('题库加载失败，请检查网络后重试');
+  });
+});
+
+/* ============ 第二步：切片测试 ============ */
+function pick5(mod){
+  var pool = poolOf(mod).filter(function(q){ return q.exam === EXAM_MAP[S.exam]; });
+  if (pool.length < 15) pool = poolOf(mod);
+  return shuffle(pool.slice()).slice(0, 5);
+}
+function startQuiz(){
+  S.picked = [];
+  S.qi = 0;
+  S.right = { yanyu:0, panduan:0, ziliao:0 };
+  MODULES.forEach(function(m){ pick5(m.key).forEach(function(q){ S.picked.push({ q:q, mod:m.key, modName:m.name }); }); });
+  $('stWizard').hidden = true;
+  $('stQuiz').hidden = false;
+  window.scrollTo(0, 0);
+  renderQ();
+}
+function renderQ(){
+  var item = S.picked[S.qi];
+  $('qNo').textContent = S.qi + 1;
+  $('qMod').textContent = item.modName;
+  $('qbarFill').style.width = Math.round(S.qi / 15 * 100) + '%';
+  $('qText').textContent = item.q.prompt;
+  var box = $('qOpts');
+  box.innerHTML = '';
+  var letters = ['A','B','C','D','E','F'];
+  item.q.options.forEach(function(op, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt';
+    b.innerHTML = '<b>' + letters[i] + '</b>';
+    b.appendChild(document.createTextNode(op));
+    b.addEventListener('click', function(){ answer(i, b); });
+    box.appendChild(b);
+  });
+}
+function answer(i, btn){
+  var item = S.picked[S.qi];
+  var opts = $('qOpts').querySelectorAll('.opt');
+  opts.forEach(function(o){ o.disabled = true; });
+  var ok = i === item.q.answer;
+  if (ok) S.right[item.mod]++;
+  opts[item.q.answer].classList.add('right');
+  if (!ok) btn.classList.add('wrong');
+  setTimeout(function(){
+    S.qi++;
+    if (S.qi >= S.picked.length) finishQuiz();
+    else renderQ();
+  }, ok ? 550 : 1100);
+}
+function accOf(mod){ return Math.round(S.right[mod] / 5 * 100); }
+
+/* ============ 第三步：AI 诊断书 ============ */
+function finishQuiz(){
+  $('stQuiz').hidden = true;
+  $('stReport').hidden = false;
+  $('rpLoading').hidden = false;
+  $('rpSum').hidden = true;
+  $('reportBox').hidden = true;
+  $('rpErr').hidden = true;
+  $('againBtn').hidden = true;
+  $('ctaBar').hidden = true;
+  window.scrollTo(0, 0);
+  var sum = $('rpSum');
+  sum.innerHTML = '';
+  MODULES.forEach(function(m){
+    var sp = document.createElement('span');
+    sp.innerHTML = m.name + '正确率 <b style="color:' + (accOf(m.key) >= 60 ? '#15803D' : '#DC2626') + '">' + accOf(m.key) + '%</b>';
+    sum.appendChild(sp);
+  });
+  askAI();
+}
+function fillTpl(){
+  var s = SYS_TPL;
+  [S.exam, S.mode, S.left, accOf('yanyu') + '%', accOf('panduan') + '%', accOf('ziliao') + '%'].forEach(function(v){
+    s = s.replace('{}', v);
+  });
+  return s;
+}
+function askAI(){
+  $('rpLoading').hidden = false;
+  $('rpErr').hidden = true;
+  function go(){
+    if (!ep) {
+      initEp().then(function(got){ if (got) go(); else showErr('诊断服务连接不上，请稍后再试一次'); });
+      return;
+    }
+    var fin = false, timer = setTimeout(function(){
+      if (!fin) { fin = true; showErr('网络不通畅（等太久没回应）'); }
+    }, 90000);
+    fetch(ep.url, { method:'POST',
+        headers: { 'Content-Type':'application/json', 'Authorization':'Bearer ' + ep.key },
+        body: JSON.stringify({ model: ep.model, temperature: 0.5, stream: false, messages: [
+          { role:'system', content: fillTpl() },
+          { role:'user', content: '请根据以上学生数据，立即生成《专属上岸诊断书》。' }
+        ] }) })
+      .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error((d && d.error && d.error.message) || ('HTTP ' + r.status)); return d; }); })
+      .then(function(d){
+        if (fin) return; fin = true; clearTimeout(timer);
+        var t = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+        if (t) showReport(t);
+        else showErr(netErrMsg(d && d.error || new Error('接口未返回内容')));
+      })
+      .catch(function(e){
+        if (fin) return; fin = true; clearTimeout(timer);
+        showErr(netErrMsg(e) + '，点下方按钮再试一次');
+      });
+  }
+  go();
+}
+function showErr(msg){
+  $('rpLoading').hidden = true;
+  $('reportBox').hidden = true;
+  var eb = $('rpErr');
+  eb.innerHTML = '';
+  eb.appendChild(document.createTextNode('😅 ' + msg));
+  var rb = document.createElement('button');
+  rb.type = 'button';
+  rb.textContent = '重新生成诊断书';
+  rb.addEventListener('click', askAI);
+  eb.appendChild(rb);
+  eb.hidden = false;
+}
+/* 报告消毒：剥脚本与可执行属性，只留展示层 */
+function cleanReport(html){
+  var t = String(html || '').trim().replace(/^```(?:html)?\s*/i, '').replace(/```\s*$/, '');
+  var d = document.createElement('div');
+  d.innerHTML = t;
+  var bad = d.querySelectorAll('script,iframe,object,embed,form,link,meta,base');
+  for (var i = 0; i < bad.length; i++) { bad[i].parentNode && bad[i].parentNode.removeChild(bad[i]); }
+  var all = d.querySelectorAll('*');
+  for (var j = 0; j < all.length; j++) {
+    var n = all[j], attrs = [].slice.call(n.attributes || []);
+    attrs.forEach(function(a){
+      if (/^on/i.test(a.name)) n.removeAttribute(a.name);
+      else if ((a.name === 'href' || a.name === 'src') && /^\s*javascript:/i.test(a.value)) n.removeAttribute(a.name);
+    });
+  }
+  return d;
+}
+function showReport(html){
+  $('rpLoading').hidden = true;
+  var box = $('reportBox');
+  box.innerHTML = '';
+  box.appendChild(cleanReport(html));
+  box.hidden = false;
+  $('rpSum').hidden = false;
+  $('againBtn').hidden = false;
+  $('ctaBar').hidden = false;
+  window.scrollTo(0, 0);
+}
+
+/* ============ 闭环引流 ============ */
+$('goQbank').addEventListener('click', function(){ location.href = './index.html#/qbank'; });
+$('againBtn').addEventListener('click', function(){
+  S = { exam:'', mode:'', left:'', picked:[], qi:0, right:{ yanyu:0, panduan:0, ziliao:0 } };
+  $('stReport').hidden = true;
+  $('stWizard').hidden = false;
+  $('wizGo').textContent = '2分钟生成专属诊断';
+  renderWizard();
+  window.scrollTo(0, 0);
+});
+
+renderWizard();
+initEp();
+})();
+</script>
+</body>
+</html>
