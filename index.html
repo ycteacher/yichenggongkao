@@ -6487,6 +6487,65 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-spx-advice{font-size:13px;color:#6B7280;line-height:2}',
     'html[data-theme="dark"] .yc-spx-row,html[data-theme="dark"] .yc-spx-card{background:#1d2025;border-color:#2a2d33}',
     'html[data-theme="dark"] .yc-spx-name,html[data-theme="dark"] .yc-spx-card h5{color:#E8EAED}',
+    /* 常识知识·BALA式（照抄竞品：四统计卡+今日组合+10类知识分类两列+去刷常识题保留） */
+    '.yc-cm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}',
+    '.yc-cm-head .yc-page-h{margin:0 0 4px}',
+    '.yc-cm-combo{border:0;border-radius:10px;background:linear-gradient(135deg,#3B82F6,#2563EB);color:#fff;font-size:14px;font-weight:800;padding:11px 20px;cursor:pointer;box-shadow:0 4px 12px rgba(37,99,235,.22);font-family:inherit;white-space:nowrap}',
+    '.yc-cm-combo:hover{filter:brightness(1.06)}',
+    '.yc-cm-combo small{display:block;font-size:11px;font-weight:500;opacity:.9;margin-top:3px}',
+    '.yc-cm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}',
+    '@media(max-width:760px){.yc-cm-stats{grid-template-columns:repeat(2,1fr)}}',
+    '.yc-cm-stat{background:#fff;border:1px solid #EEF1F5;border-radius:12px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.03)}',
+    '.yc-cm-stat b{display:block;font-size:28px;line-height:1.1;color:#2563EB;font-weight:800;margin-bottom:7px}',
+    '.yc-cm-stat span{font-size:13px;color:#374151;font-weight:600}',
+    '.yc-cm-stat i{display:block;font-style:normal;font-size:11.5px;color:#9CA3AF;margin-top:4px}',
+    '.yc-cm-sec-h{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px}',
+    '.yc-cm-sec-h h3{font-size:17px;font-weight:800;color:#1F2937;margin:0}',
+    '.yc-cm-cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}',
+    '@media(max-width:760px){.yc-cm-cats{grid-template-columns:1fr}}',
+    '.yc-cm-cat{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #EEF1F5;border-radius:12px;padding:15px 18px;cursor:pointer;text-align:left;font-family:inherit;box-shadow:0 1px 3px rgba(0,0,0,.03);transition:.15s}',
+    '.yc-cm-cat:hover{border-color:#BFDBFE;box-shadow:0 4px 14px rgba(0,0,0,.06);transform:translateY(-1px)}',
+    '.yc-cm-cat-ic{flex:none;width:38px;height:38px;border-radius:9px;background:#EFF6FF;display:flex;align-items:center;justify-content:center;font-size:19px}',
+    '.yc-cm-cat-m{flex:1;min-width:0}',
+    '.yc-cm-cat-m b{display:block;font-size:14px;font-weight:700;color:#1F2937;margin-bottom:3px}',
+    '.yc-cm-cat-m span{display:block;font-size:12px;color:#9CA3AF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.yc-cm-cat-d{display:flex;gap:18px;flex:none;text-align:center}',
+    '.yc-cm-cat-d em{font-style:normal;font-size:11px;color:#9CA3AF;display:block;margin-bottom:3px}',
+    '.yc-cm-cat-d b{font-size:13px;color:#374151;font-weight:700}',
+    '.yc-cm-cat-ar{flex:none;color:#9CA3AF;font-size:18px;margin-left:4px}',
+    'html[data-theme="dark"] .yc-cm-stat,html[data-theme="dark"] .yc-cm-cat{background:#1d2025;border-color:#2a2d33}',
+    'html[data-theme="dark"] .yc-cm-stat span,html[data-theme="dark"] .yc-cm-cat-m b,html[data-theme="dark"] .yc-cm-sec-h h3{color:#E8EAED}',
+    /* 常识知识·分类学习卡（照抄竞品：进度条+问题+揭晓答案+核心答案/详细解读/易错提示/快速识记+完成本条） */
+    '.yc-cml-back{border:0;background:none;color:#6B7280;font-size:13px;cursor:pointer;padding:0;margin:0 0 14px;font-family:inherit}',
+    '.yc-cml-back:hover{color:#2563EB}',
+    '.yc-cml-tabs{display:flex;justify-content:center;gap:34px;border-bottom:1px solid #EEF1F5;margin-bottom:18px}',
+    '.yc-cml-tab{font-size:14px;color:#9CA3AF;padding:0 2px 11px;cursor:pointer;border-bottom:2px solid transparent;font-family:inherit;background:none}',
+    '.yc-cml-tab.on{color:#2563EB;font-weight:700;border-bottom-color:#2563EB}',
+    '.yc-cml-prog{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #EEF1F5;border-radius:12px;padding:14px 20px;margin-bottom:16px}',
+    '.yc-cml-prog span{font-size:13px;color:#374151;font-weight:600;white-space:nowrap}',
+    '.yc-cml-prog .yc-cml-bar{flex:1;height:8px;background:#EEF2F7;border-radius:99px;overflow:hidden}',
+    '.yc-cml-prog .yc-cml-bar i{display:block;height:100%;background:linear-gradient(90deg,#60A5FA,#2563EB);border-radius:99px;transition:width .25s}',
+    '.yc-cml-card{background:#fff;border:1px solid #EEF1F5;border-radius:14px;padding:26px 28px;box-shadow:0 1px 3px rgba(0,0,0,.03)}',
+    '.yc-cml-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}',
+    '.yc-cml-tag{display:inline-block;font-size:11.5px;color:#2563EB;background:#EFF6FF;border:1px solid #DBEAFE;border-radius:99px;padding:4px 11px;font-weight:600}',
+    '.yc-cml-tag::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#2563EB;margin-right:6px;vertical-align:middle}',
+    '.yc-cml-meta{font-size:12px;color:#9CA3AF;display:flex;gap:14px;align-items:center}',
+    '.yc-cml-fav{border:1px solid #E8ECF2;background:#fff;color:#9CA3AF;border-radius:8px;padding:5px 11px;cursor:pointer;font-size:12px;font-family:inherit}',
+    '.yc-cml-fav.on{color:#F59E0B;border-color:#FDE68A;background:#FFFBEB}',
+    '.yc-cml-q{font-size:21px;font-weight:800;color:#1F2937;line-height:1.5;margin:0 0 20px}',
+    '.yc-cml-hintline{border-left:3px solid #93C5FD;padding:2px 0 2px 13px;color:#9CA3AF;font-size:13px;margin-bottom:20px}',
+    '.yc-cml-reveal{border:0;border-radius:8px;background:#2563EB;color:#fff;font-size:13.5px;font-weight:700;padding:11px 20px;cursor:pointer;font-family:inherit;box-shadow:0 4px 12px rgba(37,99,235,.2)}',
+    '.yc-cml-reveal:hover{filter:brightness(1.07)}',
+    '.yc-cml-sec{font-size:12px;font-weight:700;color:#6B7280;margin:20px 0 9px;letter-spacing:.5px}',
+    '.yc-cml-core{border:1px solid #DBEAFE;background:#F5F9FF;border-radius:10px;padding:15px 17px;color:#2563EB;font-size:14px;font-weight:700;line-height:1.7}',
+    '.yc-cml-detail{font-size:13.5px;color:#4B5563;line-height:1.9}',
+    '.yc-cml-warn{border-left:3px solid #F59E0B;background:#FFFBEB;border-radius:0 8px 8px 0;padding:11px 15px;font-size:12.5px;color:#92400E;line-height:1.7;margin-top:9px}',
+    '.yc-cml-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid #F0F2F5}',
+    '.yc-cml-foot span{font-size:12px;color:#9CA3AF}',
+    '.yc-cml-done{border:0;border-radius:8px;background:#2563EB;color:#fff;font-size:13.5px;font-weight:700;padding:11px 20px;cursor:pointer;font-family:inherit;box-shadow:0 4px 12px rgba(37,99,235,.2)}',
+    '.yc-cml-done:hover{filter:brightness(1.07)}',
+    'html[data-theme="dark"] .yc-cml-card,html[data-theme="dark"] .yc-cml-prog{background:#1d2025;border-color:#2a2d33}',
+    'html[data-theme="dark"] .yc-cml-q,html[data-theme="dark"] .yc-cml-prog span{color:#E8EAED}',
     /* 全量照搬BALA施工令新增视图：三步判断/测评/收藏/笔记/时政/常识/知识拆解/计划/AI占位/内嵌页 */
     '.yc-steps .yc-step{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:20px 22px;margin-bottom:14px}',
     '.yc-steps .yc-step b{flex:none;width:30px;height:30px;border-radius:50%;background:#EAF4EC;color:#15803D;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}',
@@ -6811,6 +6870,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     for (var i = 0; i < items.length; i++) items[i].classList.toggle('on', items[i].dataset.route === r);
   }
   function render() {
+    /* 离开常识学习卡时清理 Enter 监听，避免切页后误触 */
+    if (window.__ycCmlKey) { try { document.removeEventListener('keydown', window.__ycCmlKey); } catch (e) {} window.__ycCmlKey = null; }
     var p = parseHash();
     if (['home', 'qbank', 'special', 'wrong', 'mokao', 'calc', 'report', 'me', 'mustread', 'assess', 'fav', 'notes', 'common', 'news', 'knowledge', 'plan', 'ai-chat', 'shenlun', 'shenlun-special', 'graph3d'].indexOf(p.r) < 0) p.r = 'home';
     if (quiz && p.r !== 'mokao') { renderQuiz(); return; } /* 答题进行中：路由变化不打断作答 */
@@ -7986,22 +8047,241 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   }
 
   /* ---------- 视图：常识知识 / 今日时政（数据源 assets/daily-content.json，每日更新） ---------- */
+  /* ---------- 视图：常识知识（照抄竞品：四统计卡 + 开始今日组合 + 知识分类；点分类进「分类学习」卡） ---------- */
+  var YC_CM_CATS = [
+    { k: 'life', n: '生活百科', ic: '🏠', d: '衣食住行与日常实用知识', subs: ['常识判断'], kw: ['生活', '日常', '购物', '消费', '家电', '出行', '旅游', '礼仪', '习俗', '节日', '社交', '民俗', '储蓄', '保险', '理财'] },
+    { k: 'safety', n: '安全急救', ic: '🚨', d: '防骗防灾应急处理', subs: [], kw: ['安全', '急救', '消防', '火灾', '地震', '防骗', '诈骗', '避险', '应急', '灾害', '自救', '交通', '驾车', '用电', '燃气', '中毒', '溺水'] },
+    { k: 'health', n: '健康卫生', ic: '🏥', d: '健康养生与卫生常识', subs: [], kw: ['健康', '医', '卫生', '疾病', '药品', '养生', '身体', '心理', '疫苗', '血压', '睡眠', '保健', '维生素', '骨骼', '血液'] },
+    { k: 'food', n: '食品常识', ic: '🍚', d: '饮食营养与食品安全', subs: [], kw: ['食', '营养', '饮食', '烹饪', '蔬菜', '水果', '食品', '蛋白质', '脂肪', '碳水'] },
+    { k: 'nature', n: '自然科学', ic: '🔬', d: '物理化学生物基础', subs: ['科技人文'], kw: ['物理', '化学', '生物', '科学', '太阳', '地球', '月球', '植物', '动物', '天文', '光', '声', '电', '热', '杠杆', '溶液', '反射', '折射', '重力', '遗传', '细胞'] },
+    { k: 'tech', n: '科技数码', ic: '💻', d: '科技发展与数字生活', subs: ['科技', '科技常识', '计算机基础'], kw: ['科技', '计算机', '手机', '电脑', '互联网', '人工智能', '网络', '数码', '航天', '卫星', '软件', '硬件', '大数据', '芯片'] },
+    { k: 'history', n: '历史文化', ic: '🏛️', d: '历史典故与文化常识', subs: ['人文历史', '党史党建', '公文写作'], kw: ['历史', '文化', '文学', '古诗', '成语', '典故', '书法', '艺术', '朝代', '诗人', '名著'] },
+    { k: 'geo', n: '地理世界', ic: '🌍', d: '中国地理与世界地理', subs: ['地理国情'], kw: ['地理', '长江', '黄河', '山脉', '面积', '省级', '行政区', '河流', '气候', '地形', '首都', '国家', '洲', '海洋', '省份'] },
+    { k: 'law', n: '法律社会', ic: '⚖️', d: '法律规则与社会常识', subs: ['法律', '法律常识', '政治理论', '道德素养', '时政'], kw: ['法', '宪法', '民法', '刑法', '行政', '权利', '义务', '犯罪', '法院', '政策', '国体', '政体', '人大', '政协', '制度', '民主', '统一战线', '民族', '宗教'] },
+    { k: 'econ', n: '经济常识', ic: '💰', d: '经济现象与基础概念', subs: ['经济常识'], kw: ['经济', '金融', '货币', '财政', '税收', '市场', 'GDP', '利率', '通货膨胀', '供需', '贸易', '产业', '投资', '汇率'] }
+  ];
+  function cmBack() {
+    if ((location.hash || '') === '#/common') { render(); }
+    else { location.hash = '#/common'; }
+  }
+  function cmLearnRead() { return lsGet('ycgk.cmlearn.v1') || {}; }
+  function cmLearnSet(o) { lsSet('ycgk.cmlearn.v1', o); }
+  function cmTodayNew() { var d = cmLearnRead(); return (d.date === today()) ? (d.todayNew || 0) : 0; }
+  function cmDoneIds(cat) { var d = cmLearnRead(); var c = d.cats && d.cats[cat]; return c && Array.isArray(c.ids) ? c.ids : []; }
+  function cmMarkDone(cat, qid) {
+    var d = cmLearnRead();
+    if (d.date !== today()) { d.date = today(); d.todayNew = 0; }
+    d.cats = d.cats || {};
+    var c = d.cats[cat] || { ids: [] };
+    if (!Array.isArray(c.ids)) c.ids = [];
+    if (c.ids.indexOf(qid) < 0) { c.ids.push(qid); d.todayNew = (d.todayNew || 0) + 1; }
+    c.idx = (c.idx || 0) + 1;
+    d.cats[cat] = c;
+    cmLearnSet(d);
+  }
   function viewCommon() {
-    colMain.appendChild(el('h1', 'yc-page-h', '常识知识'));
-    colMain.appendChild(el('p', 'yc-page-s', '每天一条常识积累 + 直接开刷常识题'));
+    /* 学习卡模式：路由 #/common?learn=<catKey> */
+    var p = parseHash();
+    if (p.q && p.q.learn) { viewCommonLearn(p.q.learn); return; }
+
+    colMain.appendChild(el('div', 'yc-cm-head',
+      '<div><h1 class="yc-page-h" style="margin:0 0 4px">常识知识</h1>' +
+      '<p class="yc-page-s" style="margin:0">用一条一条的短文，记住生活与考试都用得上的常识要点。</p></div>'));
+    var head = colMain.lastChild;
+    var combo = el('button', 'yc-cm-combo', '开始今日组合<small>' + cmTodayNew() + ' 条已学 · 今日继续</small>');
+    combo.type = 'button';
+    combo.addEventListener('click', function () {
+      var total = 0;
+      YC_CM_CATS.forEach(function (c) { total += cmDoneIds(c.k).length; });
+      if (!total) { toast('先点下面的知识分类学几条，再来组合回顾'); return; }
+      /* 已学过的题随机抽 10 条，走学习卡快速回顾 */
+      var learned = [];
+      YC_CM_CATS.forEach(function (c) { cmCatQuestions(c).forEach(function (q) { if (cmDoneIds(c.k).indexOf(q.id) >= 0) learned.push(q); }); });
+      if (!learned.length) { toast('还没有可回顾的题'); return; }
+      viewCommonLearn('combo', shuffle(learned).slice(0, 10));
+    });
+    head.appendChild(combo);
+
+    /* 四统计卡：今日新知 / 今日验证 / 智能回顾 / 我的收藏 */
+    var s = studyRead();
+    var fav = lsGet('yicheng-gk-fav-v1') || [];
+    if (!Array.isArray(fav)) fav = [];
+    var learnedTotal = 0;
+    YC_CM_CATS.forEach(function (c) { learnedTotal += cmDoneIds(c.k).length; });
+    var stats = el('div', 'yc-cm-stats');
+    stats.innerHTML =
+      '<div class="yc-cm-stat"><b>' + cmTodayNew() + '</b><span>今日新知</span><i>条今日已学</i></div>' +
+      '<div class="yc-cm-stat"><b>' + (s.todayAnswered || 0) + '</b><span>今日验证</span><i>题已完成作答</i></div>' +
+      '<div class="yc-cm-stat"><b>' + (s.wrongQuestions || []).length + '</b><span>智能回顾</span><i>项错题待复习</i></div>' +
+      '<div class="yc-cm-stat"><b>' + fav.length + '</b><span>我的收藏</span><i>条收藏条目</i></div>';
+    colMain.appendChild(stats);
+
+    /* 去刷常识题（保留原有入口） */
     var go = el('button', 'yc-btn pri', '⚡ 去刷常识题');
-    go.type = 'button'; go.style.cssText = 'margin-bottom:16px';
+    go.type = 'button'; go.style.cssText = 'margin-bottom:22px';
     go.addEventListener('click', function () { startQuiz('changshi', 10); });
     colMain.appendChild(go);
+
+    /* 知识分类：10 类两列，显示真实题量 */
+    var secH = el('div', 'yc-cm-sec-h', '<h3>知识分类</h3>');
+    colMain.appendChild(secH);
+    var list = el('div', 'yc-cm-cats');
+    colMain.appendChild(list);
+    var loading = el('div', 'yc-empty', '题库加载中，稍等一下…');
+    list.appendChild(loading);
+
+    loadModule('changshi').then(function () {
+      var pool = poolOf('changshi');
+      list.innerHTML = '';
+      var cmState = lsGet('ycgk.cm.learn.v1') || {};
+      YC_CM_CATS.forEach(function (c) {
+        var items = cmCatPool(pool, c);
+        var done = (cmState[c.k] && cmState[c.k].ids) ? cmState[c.k].ids.length : 0;
+        var b = el('button', 'yc-cm-cat',
+          '<span class="yc-cm-cat-ic">' + c.ic + '</span>' +
+          '<span class="yc-cm-cat-m"><b>' + c.n + '</b><span>' + c.d + '</span></span>' +
+          '<span class="yc-cm-cat-d"><em>题量</em><b>' + items.length + '</b></span>' +
+          '<span class="yc-cm-cat-d"><em>已学</em><b>' + done + '</b></span>' +
+          '<span class="yc-cm-cat-ar">›</span>');
+        b.type = 'button';
+        b.addEventListener('click', function () { location.hash = '#/common?learn=' + c.k; });
+        list.appendChild(b);
+      });
+    }).catch(function () {
+      list.innerHTML = '<div class="yc-empty">题库加载失败，请检查网络后重试</div>';
+    });
+
+    /* 每日常识一条（保留原有内容） */
     var box = el('div', '', '<div class="yc-empty">常识内容加载中…</div>');
+    box.style.cssText = 'margin-top:24px';
     colMain.appendChild(box);
     fetch('./assets/daily-content.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
       var c = d && d.changshi;
       box.innerHTML = c
-        ? '<div class="yc-daily-item"><b>💡 ' + esc(d.date || '') + ' · 常识一条（' + esc(c.source || '') + '）</b>' + esc(c.text || '') + '</div>' +
-          '<div class="yc-daily-item"><b>📖 继续积累</b>常识靠碎片时间：每天一条 + 每天一组题，考前自然厚。</div>'
-        : '<div class="yc-empty">今日常识还没更新，先去刷题吧</div>';
+        ? '<div class="yc-daily-item"><b>💡 ' + esc(d.date || '') + ' · 常识一条（' + esc(c.source || '') + '）</b>' + esc(c.text || '') + '</div>'
+        : '<div class="yc-empty">今日常识还没更新，先去下面的分类学几条</div>';
     }).catch(function () { box.innerHTML = '<div class="yc-empty">网络不通畅，稍后再试</div>'; });
+  }
+
+  function cmCatPool(pool, cat) {
+    return pool.filter(function (q) {
+      if (cat.subs && cat.subs.indexOf(q.__sub) >= 0) return true;
+      if (q.__sub !== '其他') return false;
+      var txt = q.prompt || '';
+      for (var i = 0; i < cat.kw.length; i++) if (txt.indexOf(cat.kw[i]) >= 0) return true;
+      return false;
+    });
+  }
+
+  /* 分类学习卡：问题 → 揭晓答案 → 核心答案/详细解读/易错提示/快速识记 → 完成本条 */
+  function viewCommonLearn(catKey, fixedList) {
+    var cat = null;
+    for (var i = 0; i < YC_CM_CATS.length; i++) if (YC_CM_CATS[i].k === catKey) cat = YC_CM_CATS[i];
+    if (!cat && catKey !== 'combo') { cmBack(); return; }
+    var name = cat ? cat.n : '今日组合';
+    colMain.appendChild(el('button', 'yc-cml-back', '‹ 返回常识知识'));
+    colMain.lastChild.addEventListener('click', cmBack);
+    var tabs = el('div', 'yc-cml-tabs', '<button class="yc-cml-tab on">分类学习</button>');
+    colMain.appendChild(tabs);
+    var wrap = el('div', 'yc-cml-wrap');
+    colMain.appendChild(wrap);
+    wrap.innerHTML = '<div class="yc-empty">内容加载中…</div>';
+
+    function build(list) {
+      var doneIds = cat ? cmDoneIds(cat.k) : [];
+      /* 优先学没学过的，学完一轮再循环 */
+      var fresh = list.filter(function (q) { return doneIds.indexOf(q.id) < 0; });
+      var seq = fresh.length ? fresh : list;
+      seq = shuffle(seq).slice(0, 20); /* 每组 20 条，与竞品一致 */
+      var idx = 0, revealed = false;
+      var totalSeen = 0;
+      var state = cmLearnRead();
+      if (cat && state.cats && state.cats[cat.k]) totalSeen = state.cats[cat.k].idx || 0;
+      draw();
+      function draw() {
+        if (idx >= seq.length) {
+          wrap.innerHTML = '<div class="yc-cml-card" style="text-align:center;padding:48px 20px">' +
+            '<div style="font-size:40px;margin-bottom:12px">🎉</div>' +
+            '<h3 style="font-size:18px;color:#1F2937;margin:0 0 10px">这一组学完了</h3>' +
+            '<p style="font-size:13px;color:#9CA3AF;margin:0 0 20px">共 ' + seq.length + ' 条 · 记住一条是一条</p>' +
+            '<div style="display:flex;gap:10px;justify-content:center">' +
+            '<button class="yc-cml-reveal" id="ycCmlAgain">再学一组</button>' +
+            '<button class="yc-cml-done" id="ycCmlBack">返回分类</button></div></div>';
+          wrap.querySelector('#ycCmlAgain').addEventListener('click', function () { if (window.__ycCmlKey) { document.removeEventListener('keydown', window.__ycCmlKey); window.__ycCmlKey = null; } build(list); });
+          wrap.querySelector('#ycCmlBack').addEventListener('click', cmBack);
+          return;
+        }
+        var q = seq[idx];
+        var ansText = '';
+        if (Array.isArray(q.answer)) {
+          var parts = [];
+          q.answer.forEach(function (a) { parts.push(q.options[a]); });
+          ansText = parts.join('、');
+        } else {
+          ansText = q.options[q.answer];
+        }
+        var fav = lsGet('yicheng-gk-fav-v1') || [];
+        if (!Array.isArray(fav)) fav = [];
+        var isFav = fav.indexOf(q.id) >= 0;
+
+        var html = '<div class="yc-cml-prog"><span>学习进度 ' + (idx + 1) + ' / ' + seq.length + '</span>' +
+          '<div class="yc-cml-bar"><i style="width:' + Math.round((idx + 1) / seq.length * 100) + '%"></i></div></div>';
+        html += '<div class="yc-cml-card">';
+        html += '<div class="yc-cml-top"><span class="yc-cml-tag">' + esc(name) + '</span>' +
+          '<span class="yc-cml-meta"><button class="yc-cml-fav' + (isFav ? ' on' : '') + '" id="ycCmlFav">' + (isFav ? '★ 已收藏' : '☆ 收藏') + '</button></span></div>';
+        html += '<h2 class="yc-cml-q">' + esc(q.prompt || '') + '</h2>';
+        if (!revealed) {
+          html += '<div class="yc-cml-hintline">先想一想你会怎样回答，再揭晓这条知识的核心答案。</div>' +
+            '<button class="yc-cml-reveal" id="ycCmlReveal">揭晓答案 Enter</button>';
+        } else {
+          html += '<div class="yc-cml-sec">核心答案</div>' +
+            '<div class="yc-cml-core">' + esc(ansText || '') + '</div>' +
+            '<div class="yc-cml-sec">详细解读</div>' +
+            '<div class="yc-cml-detail">' + esc(q.explanation || '（暂无详细解读）') + '</div>' +
+            '<div class="yc-cml-warn">易错提示：这类题常考「' + esc(q.__sub || '常识') + '」口径，注意题干里的限定词，别凭印象选。</div>' +
+            '<div class="yc-cml-foot"><span>读完后完成本条，后续会安排复习和验证题</span>' +
+            '<button class="yc-cml-done" id="ycCmlDone">完成本条 Enter</button></div>';
+        }
+        html += '</div>';
+        wrap.innerHTML = html;
+
+        wrap.querySelector('#ycCmlFav').addEventListener('click', function () {
+          var cur = lsGet('yicheng-gk-fav-v1') || [];
+          if (!Array.isArray(cur)) cur = [];
+          var at = cur.indexOf(q.id);
+          if (at >= 0) { cur.splice(at, 1); toast('已取消收藏'); }
+          else { cur.push(q.id); toast('已收藏，可在「收藏」里找到'); }
+          lsSet('yicheng-gk-fav-v1', cur);
+          draw();
+        });
+        if (!revealed) {
+          wrap.querySelector('#ycCmlReveal').addEventListener('click', function () { revealed = true; draw(); });
+        } else {
+          wrap.querySelector('#ycCmlDone').addEventListener('click', function () {
+            if (cat) cmLearnRead(); /* 确保日期重置 */
+            if (cat) { cmMarkDone(cat.k, q.id); }
+            idx++; revealed = false; draw();
+          });
+        }
+      }
+      /* Enter 键：揭晓 / 完成本条 */
+      var onKey = function (e) {
+        if (e.key !== 'Enter') return;
+        var r = wrap.querySelector(revealed ? '#ycCmlDone' : '#ycCmlReveal');
+        if (r) { e.preventDefault(); r.click(); }
+      };
+      document.addEventListener('keydown', onKey);
+      window.__ycCmlKey = onKey;
+    }
+
+    if (fixedList) { build(fixedList); return; }
+    toast('题库加载中，稍等一下…');
+    loadModule('changshi').then(function () {
+      var pool = poolOf('changshi');
+      var list = cat ? cmCatPool(pool, cat) : pool;
+      if (!list.length) { wrap.innerHTML = '<div class="yc-empty">这个分类暂时没有题，换个分类试试</div>'; return; }
+      build(list);
+    }).catch(function () { wrap.innerHTML = '<div class="yc-empty">题库加载失败，请检查网络</div>'; });
   }
   function viewNews() {
     colMain.appendChild(el('h1', 'yc-page-h', '今日时政'));
