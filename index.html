@@ -7876,6 +7876,40 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         gen: function () { var tot = 100+Math.floor(Math.random()*9)*50, part = Math.round(tot*(0.2+Math.random()*0.5)); return { q: '整体增长量 ' + tot + '，其中某部分增长 ' + part + '，该部分贡献率约多少%（保留1位小数）？', a: Math.round(part/tot*1000)/10, steps: ['贡献率 = 部分增长量 ÷ 整体增长量 × 100%', '= ' + part + ' ÷ ' + tot + ' × 100%', '≈ ' + (Math.round(part/tot*1000)/10) + '%'], tip: '贡献率可能超过 100%（其他部分负增长时）。' }; } },
       { t: '拉动增长', f: '拉动增长 = 部分增长量 ÷ 整体基期值 × 100%', tip: '贡献率的分母是整体增长量，拉动增长的分母是整体基期值。',
         gen: function () { var base = 1000+Math.floor(Math.random()*9)*1000, inc = Math.round(base*(0.02+Math.random()*0.08)); return { q: '整体基期值 ' + base + '，某部分增长量 ' + inc + '，该部分拉动整体增长约多少个百分点（保留1位小数）？', a: Math.round(inc/base*1000)/10, steps: ['拉动增长 = 部分增长量 ÷ 整体基期值 × 100%', '= ' + inc + ' ÷ ' + base + ' × 100%', '≈ ' + (Math.round(inc/base*1000)/10) + ' 个百分点'], tip: '拉动 + 贡献率常一起考，分母别混。' }; } }
+    ]},
+    { g: '🧮 计算速算法', items: [
+      { t: '截位直除法', f: '分子分母各截前2~3位有效数字，直接相除', tip: '选项差距大（>10%）截前两位，差距小截前三位；首位不同算完首位即可停。',
+        gen: function () { var b = (100+Math.floor(Math.random()*900))*100, a = Math.round(b*(0.2+Math.random()*0.8)); var v = Math.round(a/b*1000)/10; return { q: '用截位直除估算 ' + a + ' ÷ ' + b + ' ≈ 多少%（保留1位小数）？', a: v, steps: ['选项差距大时分子分母各截前两位', '≈ ' + String(a).slice(0,2) + ' ÷ ' + String(b).slice(0,2), '≈ ' + v + '%'], tip: '截位直除是资料分析第一速算法：先看选项首位/前两位是否不同，不同就只除到那一位。' }; } },
+      { t: '尾数法（加减）', f: '加减法只算末位：结果的尾数 = 各数尾数相加/相减的尾数', tip: '四个选项尾数不同时，算到个位就能选答案，不用全算。',
+        gen: function () { var x = 1000+Math.floor(Math.random()*9000), y = 1000+Math.floor(Math.random()*9000), z = 100+Math.floor(Math.random()*900); var s = x+y+z; return { q: '计算 ' + x + ' + ' + y + ' + ' + z + '，结果的个位数字是几？', a: s%10, steps: ['尾数法：只看个位', String(x%10) + ' + ' + (y%10) + ' + ' + (z%10) + ' = ' + (x%10+y%10+z%10), '个位为 ' + (s%10)], tip: '加法尾数相加、减法尾数相减；进位借位都不影响个位结果。' }; } },
+      { t: '高位叠加法', f: '多位数加法从最高位加起，逐位叠加进位', tip: '从高位往低位加，边加边写，加到选项能区分的那一位就停。',
+        gen: function () { var n1 = 1000+Math.floor(Math.random()*9000), n2 = 1000+Math.floor(Math.random()*9000), n3 = 1000+Math.floor(Math.random()*9000); var s = n1+n2+n3; return { q: '用高位叠加法计算 ' + n1 + ' + ' + n2 + ' + ' + n3 + ' = ？（填完整和）', a: s, steps: ['从千位加起：' + Math.floor(n1/1000) + '+' + Math.floor(n2/1000) + '+' + Math.floor(n3/1000), '逐位叠加进位得 ' + s], tip: '高位叠加先出万位千位，选项量级不同时加到千位就能排除。' }; } },
+      { t: '首数法（除法）', f: '商的首位 = 分子分母首位直接相除', tip: '选项首位不同时，只除出第一位即可选答案。',
+        gen: function () { var b = (2+Math.floor(Math.random()*8))*1000, k = 1+Math.floor(Math.random()*9), a = Math.round(b*k/10); return { q: '用首数法判断 ' + a + ' ÷ ' + b + ' 的商，首位数字是几？（如 0.7… 首位填 7）', a: k, steps: ['只除第一位：' + a + ' ÷ ' + b, '≈ 0.' + k + '…，首位为 ' + k], tip: '首数法配合截位：分子分母各截两位，除一次就出首位。' }; } },
+      { t: '错位加减法', f: 'A×(1+r)：先算 A×r（错一位即10%），再加回 A', tip: '10% 就是小数点错一位；5% 取一半；25% 取四分之一。',
+        gen: function () { var A = (100+Math.floor(Math.random()*900))*10; var r = [5,10,15,20,25][Math.floor(Math.random()*5)]; var d = Math.round(A*r/100*10)/10, v = Math.round((A+d)*10)/10; return { q: '用错位加减法计算 ' + A + ' × (1 + ' + r + '%) ≈ 多少？', a: v, steps: ['A×' + r + '% = ' + d, 'A + A×' + r + '% = ' + A + ' + ' + d + ' = ' + v], tip: '错位加减把乘法变加减：10% 错一位、5% 再减半、2.5% 再减半。' }; } },
+      { t: '有效数字法（乘法）', f: '两数各取前两位有效数字相乘，再看量级', tip: '第三位四舍五入；真实值量级 = 两位数乘积 × 100。',
+        gen: function () { var a = 100+Math.floor(Math.random()*900), b = 100+Math.floor(Math.random()*900); var a2 = Math.floor(a/10), b2 = Math.floor(b/10) + (b%10>=5?1:0); return { q: '用有效数字法：' + a + ' × ' + b + ' 各取前两位相乘，两位数乘积是多少？', a: a2*b2, steps: [a + ' → ' + a2 + '，' + b + ' → ' + b2 + (b%10>=5?'（四舍五入进1）':''), a2 + ' × ' + b2 + ' = ' + (a2*b2)], tip: '真实值量级 = 两位数乘积 × 100，选项量级对上即可。' }; } },
+      { t: '拆分法（乘1加r）', f: 'A×(1+1/n) = A + A/n，把 r 拆成好算的分数', tip: '×1.125 = 加1/8；×1.25 = 加1/4；×1.5 = 加一半。',
+        gen: function () { var n = [2,4,5,8][Math.floor(Math.random()*4)]; var A = (100+Math.floor(Math.random()*900))*n; var v = A + A/n; return { q: '用拆分法计算 ' + A + ' × (1 + 1/' + n + ') = ？', a: v, steps: ['= ' + A + ' + ' + A + '×1/' + n, '= ' + A + ' + ' + (A/n) + ' = ' + v], tip: '乘 (1+1/n) 就是加自身的 n 分之一，先约分再算最快。' }; } },
+      { t: '凑整放缩法', f: '把数凑成整十整百再乘，误差双向抵消', tip: '498→500、21.3→21：一个放大一个缩小，误差部分抵消。',
+        gen: function () { var a = 500 - Math.floor(Math.random()*3)*2; var b = 20 + Math.floor(Math.random()*9) + 0.5; var br = Math.round(b); var v = 500*br; return { q: '用凑整法估算 ' + a + ' × ' + b + ' ≈ 多少（填凑整后的整数积）？', a: v, steps: [a + ' → 500，' + b + ' → ' + br, '≈ 500 × ' + br + ' = ' + v], tip: '凑整时一个放大一个缩小，乘积误差大部分抵消，估算更准。' }; } },
+      { t: '平方数速算（尾5）', f: '(10k+5)² = k×(k+1) 后接 25', tip: '35²：3×4=12，接25 → 1225；75²：7×8=56 → 5625。',
+        gen: function () { var k = 1+Math.floor(Math.random()*9); var n = k*10+5; return { q: n + ' 的平方是多少？', a: n*n, steps: ['前位 k×(k+1) = ' + k + '×' + (k+1) + ' = ' + (k*(k+1)), '后接 25 → ' + (n*n)], tip: '尾数是 5 的平方都适用：15²=225、45²=2025、95²=9025。' }; } }
+    ]},
+    { g: '🔍 比较速算法', items: [
+      { t: '分式比较法', f: '分子大且分母小者一定大；同大同小看变化率', tip: '一大一小直接判；同大同小看分子分母各自增幅，增幅大的那边占优。',
+        gen: function () { var p = 2+Math.floor(Math.random()*7), q2 = p+1+Math.floor(Math.random()*5), c = 1+Math.floor(Math.random()*8), d = c+1+Math.floor(Math.random()*6); if (p/q2 === c/d) c = c+1; var big = p/q2 > c/d ? 1 : 0; return { q: '比较 ' + p + '/' + q2 + ' 与 ' + c + '/' + d + '：谁更大？（前者填1，后者填0）', a: big, steps: [p + '/' + q2 + ' ≈ ' + (Math.round(p/q2*100)/100) + '，' + c + '/' + d + ' ≈ ' + (Math.round(c/d*100)/100), (big ? (p+'/'+q2) : (c+'/'+d)) + ' 更大'], tip: '一大一小直接判；同大同小看变化率：分子增幅大于分母增幅则分数变大。' }; } },
+      { t: '差分法', f: '差分数 = 分子差 ÷ 分母差；差分数>小分数 → 大分数大', tip: '适用于分子分母同向增大（同大同小）的两个分数比较。',
+        gen: function () { var p = 3+Math.floor(Math.random()*6), q2 = p+2+Math.floor(Math.random()*4); var m = 1+Math.floor(Math.random()*4), n = 1+Math.floor(Math.random()*4); var c = p+m, d = q2+n; var v = Math.round(m/n*100)/100; return { q: '大分数 ' + c + '/' + d + '，小分数 ' + p + '/' + q2 + '，差分数 = (' + c + '−' + p + ')/(' + d + '−' + q2 + ') ≈ 多少（保留2位小数）？', a: v, steps: ['差分数 = 分子差 ÷ 分母差', '= ' + m + ' ÷ ' + n + ' ≈ ' + v, '差分数 > 小分数 → 大分数更大；反之小分数更大'], tip: '差分法专治同大同小：算一次减法一次除法就能定胜负。' }; } },
+      { t: '两期比重升降判断', f: '部分增速 a > 整体增速 b → 比重上升；a < b → 下降', tip: '只看增速差，不用算比重本身；方向看 a−b 的符号。',
+        gen: function () { var a = 3+Math.floor(Math.random()*15), b = 2+Math.floor(Math.random()*17); if (b===a) b = a-1; var up = a>b?1:0; return { q: '部分增速 ' + a + '%，整体增速 ' + b + '%，现期比重比基期上升还是下降？（升填1，降填0）', a: up, steps: ['比较 a=' + a + '% 与 b=' + b + '%', a>b ? 'a > b → 比重上升' : 'a < b → 比重下降'], tip: '两期比重变化只由增速差决定，判断题秒杀技巧。' }; } },
+      { t: '平均数升降判断', f: '总量增速 a > 份数增速 b → 平均数上升；反之下降', tip: '与比重判断同源：分子（总量）跑得快，平均数就涨。',
+        gen: function () { var a = 3+Math.floor(Math.random()*15), b = 2+Math.floor(Math.random()*17); if (b===a) b = a-1; var up = a>b?1:0; return { q: '总量增长 ' + a + '%，份数增长 ' + b + '%，平均数上升还是下降？（升填1，降填0）', a: up, steps: ['比较总量增速 ' + a + '% 与份数增速 ' + b + '%', a>b ? '分子跑得快 → 平均数上升' : '分母跑得快 → 平均数下降'], tip: '人均、单价、单位面积产量都适用：只比两个增速。' }; } },
+      { t: '增长量比较（速判）', f: '增长量 = 现期×r/(1+r)：现期大且 r 大者增长量大', tip: '现期相近时直接比 r；r 也相近时才需要细算 现期×r/(1+r)。',
+        gen: function () { var n1 = (5+Math.floor(Math.random()*5))*100, r1 = 5+Math.floor(Math.random()*15); var n2 = (5+Math.floor(Math.random()*5))*100, r2 = 5+Math.floor(Math.random()*15); if (r2===r1) r2 = r1+1; var g1 = n1*r1/(100+r1), g2 = n2*r2/(100+r2); var big = g1>g2?1:0; return { q: '甲：现期 ' + n1 + '、增速 ' + r1 + '%；乙：现期 ' + n2 + '、增速 ' + r2 + '%。谁的现期增长量大？（甲填1，乙填0）', a: big, steps: ['增长量 = 现期×r/(1+r)', '甲 ≈ ' + (Math.round(g1*10)/10) + '，乙 ≈ ' + (Math.round(g2*10)/10), (big? '甲':'乙') + ' 更大'], tip: '现期相近时直接比 r，r 相差不大时 (1+r) 影响很小。' }; } },
+      { t: '年均增长率估算', f: '(1+r)ⁿ − 1 ≈ n·r + n(n−1)/2·r²', tip: 'r<10% 时一阶 n·r 就够；r 大时补二阶交叉项。',
+        gen: function () { var r = [5,8,10,12][Math.floor(Math.random()*4)], n = 2+Math.floor(Math.random()*3); var v = Math.round((Math.pow(1+r/100,n)-1)*1000)/10; return { q: '年均增长 ' + r + '%，持续 ' + n + ' 年，总增长率约多少%（保留1位小数）？', a: v, steps: ['精确值 = (1+' + r/100 + ')^' + n + ' − 1 = ' + v + '%', '一阶估算 n·r = ' + (n*r) + '%，再补交叉项 n(n−1)/2·r²'], tip: 'n 年总增速略大于 n·r，交叉项别漏。' }; } }
     ]}
   ];
   var CALC_FLAT = [];
@@ -7883,7 +7917,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 
   function viewCalc() {
     colMain.appendChild(el('h1', 'yc-page-h', '速算训练 · 资料分析公式'));
-    colMain.appendChild(el('p', 'yc-page-s', '24 个必考公式分类速查 + 点选类别出题 + 做错立即看完整解析'));
+    colMain.appendChild(el('p', 'yc-page-s', '34 个必考公式与速算法分类速查 + 点选类别出题 + 做错立即看完整解析'));
     calcStats = lsGet('ycgk-pc-calc-v1') || { best: 0, rounds: 0 };
 
     /* ① 公式速查区：大类 tab + 小类公式卡，每张卡可"练这类" */
