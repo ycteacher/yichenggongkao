@@ -1196,6 +1196,23 @@ document.addEventListener('click', function(e){
     writeChk(p.balance || 0);
     refreshPtsShort();
   }
+
+  /* ---------- 等级体系 v1（12-12 站长令：积分分档段位，四字国风命名差异化） ---------- */
+  function ycTier(pts){
+    var tiers=[
+      { n: '青铜学员', min: 0,    ic: '🥉', tip: '每日打卡稳定涨分，起步段位' },
+      { n: '白银书生', min: 100,  ic: '🥈', tip: '申论 AI 批改体验 +2 次/月' },
+      { n: '黄金举人', min: 300,  ic: '🥇', tip: '解锁「高频考点资料包」下载' },
+      { n: '铂金进士', min: 800,  ic: '💠', tip: '积分获取 +10%，段位徽章点亮' },
+      { n: '钻石探花', min: 2000, ic: '💎', tip: '解锁「上岸秘籍」隐藏章节' },
+      { n: '王者状元', min: 5000, ic: '👑', tip: '王者段位 + 全站可见专属称号' }
+    ];
+    var cur=tiers[0];
+    for (var i=0;i<tiers.length;i++){ if ((pts||0)>=tiers[i].min) cur=tiers[i]; }
+    var next = null;
+    for (var j=0;j<tiers.length;j++){ if (tiers[j].min>(pts||0)){ next=tiers[j]; break; } }
+    return { cur: cur, next: next, toNext: next ? next.min-(pts||0) : 0 };
+  }
   /* ---------- 刷积分检测与持续警告 v1 ---------- */
   var PTS_CHK="yicheng-gk-points-chk-v1", CHEAT_FLAG="yicheng-gk-cheat-flag-v1", CHEAT_POOL="ycgk-cheat-v1";
   function writeChk(bal){ try{ localStorage.setItem(PTS_CHK, JSON.stringify({bal:bal, t:Date.now()})); }catch(e){} }
@@ -2636,6 +2653,8 @@ document.addEventListener('click', function(e){
   /* 供邀请好友积分模块调用 */
   window.getPoints = getPoints;
   window.addPoints = addPoints;
+  /* 段位口径全局暴露：个人中心/我的段位/体验馆计划共用（修复 ycTier 私有作用域导致的引用报错） */
+  window.ycTier = ycTier;
 })();
 </script>
 <script>
@@ -2961,7 +2980,7 @@ document.addEventListener('click', function(e){
   var BASELINE_FLAG="yicheng-gk-sync-baseline-v1";   /* lastPushed 基线快照 */
   var WRONGDEL_FLAG="yicheng-gk-wrongdel-v1";        /* 错题删除墓碑（随云同步） */
   var BASE="https://textdb.online", PRE="ycgkS1-", CHUNK_ENC=5000;
-  var KEYS=["yicheng-gk-fav-v1","yicheng-gk-last-v1","yicheng-gk-profile-v1","yicheng-gk-study-v1","yicheng-gk-speed-v1","yicheng-gk-points-v1","yc-quiz-resume-v1","yc-paper-resume-v1","ycgk.skzone.v3","ycgk.yuce.v1","yicheng-gk-wrongdel-v1","yc-quiz-progress-v2"];
+  var KEYS=["yicheng-gk-fav-v1","yicheng-gk-last-v1","yicheng-gk-profile-v1","yicheng-gk-study-v1","yicheng-gk-speed-v1","yicheng-gk-points-v1","yc-quiz-resume-v1","yc-paper-resume-v1","ycgk.skzone.v3","ycgk.yuce.v1","yicheng-gk-wrongdel-v1","yc-quiz-progress-v2","yicheng-gk-idiom-v1"];
   var CODE_CHARS="0123456789";
   var CODE_OFF_TS=Date.UTC(2026,10,30,15,59,59);
   function codeOff(){ try{ if(new URLSearchParams(location.search).has("ycofftest")) return true; }catch(e){} return Date.now()>=CODE_OFF_TS; }
@@ -6092,6 +6111,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 <script src="./assets/yc-mockpop.js?v=4" defer></script><!-- 模考大赛弹窗 v4：默认不弹，仅点模考入口（侧边栏/首页横幅）时弹，暂不参加/×后 24h 不再弹；云端 ycgk-verann-v1 单一数据源 -->
 <script src="./assets/yc-3dtool.js?v=1" defer></script><!-- 3D旋转工具 v1：图形3D强化练习逐题注入可拖拽旋转立方体（展开/折叠+对面配对），仅监听题卡DOM零侵入，独立文件 -->
 <script src="./assets/yc-aifloat.js?v=1" defer></script><!-- 漂浮AI助手 v1：PC端(≥1024px)右下角可拖拽萌萌浮球+聊天窗，DeepSeek流式主通道（每日熔断1500次自动切Pollinations免费兜底），SYS=萌萌身份+功能地图+闲聊放开，独立文件零侵入，<1024px零影响 -->
+<script src="./assets/yc-idiom-bank.js?v=1" defer></script><!-- 成语积累高频成语库 v1（2026-12-12改版清单③）：110个公考高频成语，四组分类，供成语积累视图使用 -->
 
 <script>
 /* ============================================================
@@ -6418,6 +6438,29 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-hd .yc-chip.done{background:#EAF4EC;border-color:#CBE4D0;color:#15803D}',
     '.yc-hd .yc-me-btn{display:flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:999px;background:#15803D;color:#fff;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;white-space:nowrap;border:none;font-family:inherit}',
     '.yc-hd .yc-me-btn:hover{background:#166534}',
+    /* ---------- 账号菜单（2026-12-12改版清单①：点头像弹出菜单，解决账号入口难找、缺退出按钮） ---------- */
+    '.yc-hd .yc-acct{position:relative;flex-shrink:0}',
+    '.yc-hd .yc-acct-btn{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#15803D,#0F5F2E);color:#fff;border:2px solid #fff;box-shadow:0 1px 6px rgba(21,128,61,.28);cursor:pointer;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:inherit;transition:transform .15s,box-shadow .15s;padding:0}',
+    '.yc-hd .yc-acct-btn:hover{transform:scale(1.06);box-shadow:0 2px 10px rgba(21,128,61,.36)}',
+    '.yc-acct-menu{position:absolute;top:calc(100% + 10px);right:0;width:236px;background:#fff;border:1px solid #E8ECF2;border-radius:14px;box-shadow:0 14px 38px rgba(15,23,42,.16);padding:8px;z-index:1300;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .16s,transform .16s,visibility .16s}',
+    '.yc-acct.on .yc-acct-menu{opacity:1;visibility:visible;transform:none}',
+    '.yc-acct-menu .yc-am-head{padding:10px 12px 9px;border-bottom:1px solid #F0F2F5;margin-bottom:6px}',
+    '.yc-acct-menu .yc-am-head b{font-size:14.5px;color:#1F2937;display:block;line-height:1.4}',
+    '.yc-acct-menu .yc-am-head span{font-size:12px;color:#9CA3AF;display:block;margin-top:2px}',
+    '.yc-acct-menu button.yc-am-it{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;border:none;background:none;padding:10px 12px;border-radius:9px;font-size:14px;color:#374151;cursor:pointer;font-family:inherit;text-align:left;transition:background .12s,color .12s;min-height:42px}',
+    '.yc-acct-menu button.yc-am-it:hover{background:#F0F6F1;color:#15803D}',
+    '.yc-acct-menu button.yc-am-it .ic{font-size:16px;width:22px;text-align:center;flex-shrink:0}',
+    '.yc-acct-menu button.yc-am-it.danger{color:#DC2626}',
+    '.yc-acct-menu button.yc-am-it.danger:hover{background:#FEF2F2;color:#B91C1C}',
+    '.yc-acct-menu .yc-am-div{height:1px;background:#F0F2F5;margin:6px 8px}',
+    'html[data-theme="dark"] .yc-acct-menu{background:#1d2025;border-color:#2a2d33;box-shadow:0 14px 38px rgba(0,0,0,.5)}',
+    'html[data-theme="dark"] .yc-acct-menu .yc-am-head b{color:#E8EAED}',
+    'html[data-theme="dark"] .yc-acct-menu .yc-am-head{border-bottom-color:#2a2d33}',
+    'html[data-theme="dark"] .yc-acct-menu button.yc-am-it{color:#B8BEC9}',
+    'html[data-theme="dark"] .yc-acct-menu button.yc-am-it:hover{background:#23262c;color:#7FC79A}',
+    'html[data-theme="dark"] .yc-acct-menu .yc-am-div{background:#2a2d33}',
+    'html[data-theme="eye"] .yc-acct-menu{background:#F4FAF3;border-color:#cfe4cd}',
+    'html[data-theme="eye"] .yc-acct-menu button.yc-am-it:hover{background:#E4F0E2}',
     /* 侧栏 */
     '.yc-sb{position:fixed;top:60px;left:0;bottom:0;width:220px;background:#fff;border-right:1px solid #E8ECF2;padding:16px 10px;overflow-y:auto;z-index:1100}',
     '.yc-sb .yc-sb-item{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;border:none;background:none;padding:12px 16px;border-radius:10px;font-size:15px;color:#4B5563;cursor:pointer;margin-bottom:4px;transition:background .15s,color .15s;font-family:inherit;text-align:left;position:relative}',
@@ -6925,6 +6968,83 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '/* 护眼主题 */',
     'html[data-theme="eye"] body{background:#EAF2E8!important}',
     'html[data-theme="eye"] .yc-card,html[data-theme="eye"] .yc-mod,html[data-theme="eye"] .yc-qk,html[data-theme="eye"] .yc-ml-item,html[data-theme="eye"] .yc-qcard{background:#F4FAF3;border-color:#cfe4cd}',
+    /* ---------- 段位/成语/体验官（2026-12-12改版清单③④⑤） ---------- */
+    '.yc-rank-hero{display:flex;align-items:center;gap:22px;padding:22px 24px}',
+    '.yc-rank-badge{flex:none;width:108px;height:108px;border-radius:50%;border:3px solid #D97706;background:#FFFDF5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}',
+    '.yc-rank-badge .yc-rank-icon{font-size:34px;line-height:1}',
+    '.yc-rank-badge .yc-rank-name{font-size:14px;font-weight:800}',
+    '.yc-rank-info{flex:1;min-width:0}',
+    '.yc-rank-pts{font-size:26px;font-weight:900;color:#1F2937}',
+    '.yc-rank-pts span{font-size:14px;font-weight:600;color:#9CA3AF}',
+    '.yc-rank-bar{height:10px;background:#F5F7FA;border-radius:6px;overflow:hidden;margin:10px 0 6px}',
+    '.yc-rank-bar i{display:block;height:100%;border-radius:6px}',
+    '.yc-rank-next{font-size:13.5px;color:#6B7280}',
+    '.yc-rank-next b{color:#15803D}',
+    '.yc-rank-row{display:flex;align-items:center;gap:12px;padding:11px 6px;border-bottom:1px solid #F0F2F5;font-size:14.5px}',
+    '.yc-rank-row:last-child{border-bottom:none}',
+    '.yc-rank-row .yc-rank-ic{font-size:20px;width:28px;text-align:center}',
+    '.yc-rank-row .yc-rank-nm{font-weight:800;width:52px}',
+    '.yc-rank-row .yc-rank-req{color:#9CA3AF;font-size:13px}',
+    '.yc-rank-row.on{background:#F0F6F1;border-radius:10px;padding-left:12px;padding-right:12px}',
+    '.yc-rank-row .yc-rank-cur{margin-left:auto;font-size:12px;font-weight:800;color:#15803D;background:#EAF4EC;border-radius:999px;padding:3px 12px}',
+    '.yc-exp-ms{display:flex;align-items:center;gap:14px;padding:13px 6px;border-bottom:1px solid #F0F2F5}',
+    '.yc-exp-ms:last-child{border-bottom:none}',
+    '.yc-exp-ms .yc-exp-ic{font-size:24px;flex-shrink:0}',
+    '.yc-exp-ms .yc-exp-body{flex:1;min-width:0}',
+    '.yc-exp-ms .yc-exp-t{font-size:14.5px;font-weight:700;color:#1F2937}',
+    '.yc-exp-ms .yc-exp-ok{font-size:12px;color:#15803D;background:#EAF4EC;border-radius:999px;padding:2px 10px;margin-left:6px}',
+    '.yc-exp-ms .yc-exp-bar{height:8px;background:#F5F7FA;border-radius:5px;overflow:hidden;margin:6px 0 4px}',
+    '.yc-exp-ms .yc-exp-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#2FB56E,#15803D)}',
+    '.yc-exp-ms .yc-exp-sub{font-size:12.5px;color:#9CA3AF}',
+    '.yc-exp-ms.got .yc-exp-bar i{background:linear-gradient(90deg,#F59E0B,#D97706)}',
+    '.yc-share-card{background:linear-gradient(160deg,#F3F8F5 0%,#FBF7EE 100%);border:2px solid #15803D;border-radius:16px;padding:26px 20px;text-align:center}',
+    '.yc-share-card .yc-sc-brand{font-size:13px;font-weight:700;color:#15803D;letter-spacing:1px}',
+    '.yc-share-card .yc-sc-name{font-size:26px;font-weight:900;color:#1F2937;margin:14px 0 18px}',
+    '.yc-share-card .yc-sc-stats{display:flex;justify-content:center;gap:26px}',
+    '.yc-share-card .yc-sc-stats b{display:block;font-size:22px;font-weight:900;color:#15803D}',
+    '.yc-share-card .yc-sc-stats span{font-size:12px;color:#9CA3AF}',
+    '.yc-share-card .yc-sc-slogan{margin-top:18px;font-size:13px;color:#9CA3AF;letter-spacing:2px}',
+    '.yc-idiom-tasks{display:grid;grid-template-columns:1fr 1fr;gap:12px}',
+    '.yc-idiom-task{border:1.5px solid #E8ECF2;background:#FAFDFB;border-radius:12px;padding:14px;cursor:pointer;font-family:inherit;text-align:left;transition:border-color .15s;min-height:64px}',
+    '.yc-idiom-task b{display:block;font-size:15px;color:#1F2937}',
+    '.yc-idiom-task span{display:block;font-size:12.5px;color:#9CA3AF;margin-top:4px}',
+    '.yc-idiom-task:hover{border-color:#15803D}',
+    '.yc-idiom-task.done{border-color:#CBE4D0;background:#F0F6F1}',
+    '.yc-idiom-task.done b{color:#15803D}',
+    '.yc-idiom-ov{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}',
+    '.yc-idiom-ov b{display:block;font-size:22px;font-weight:900;color:#15803D}',
+    '.yc-idiom-ov span{font-size:12px;color:#9CA3AF}',
+    '.yc-idiom-grp{display:flex;align-items:center;justify-content:space-between;width:100%;box-sizing:border-box;border:none;background:none;padding:13px 8px;border-bottom:1px solid #F0F2F5;font-size:15px;color:#374151;cursor:pointer;font-family:inherit;text-align:left;min-height:44px}',
+    '.yc-idiom-grp:last-child{border-bottom:none}',
+    '.yc-idiom-grp:hover{color:#15803D}',
+    '.yc-idiom-grp .n{font-size:12.5px;color:#9CA3AF}',
+    '.yc-idiom-big{font-size:34px;font-weight:900;color:#1F2937;text-align:center;letter-spacing:4px;margin:18px 0 4px}',
+    '.yc-idiom-py{text-align:center;font-size:14px;color:#9CA3AF;margin-bottom:16px}',
+    '.yc-idiom-detail{font-size:14.5px;color:#4B5563;line-height:1.9;background:#FAFDFB;border-radius:10px;padding:10px 14px;margin-bottom:8px}',
+    '.yc-idiom-detail b{color:#15803D;margin-right:8px;font-size:13px}',
+    '.yc-idiom-detail.warn{background:#FFF7E6}',
+    '.yc-idiom-detail.warn b{color:#B45309}',
+    '.yc-idiom-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}',
+    '.yc-idiom-keys button{border:1.5px solid #E8ECF2;background:#fff;border-radius:12px;padding:12px 6px;font-size:14.5px;font-weight:700;color:#374151;cursor:pointer;font-family:inherit;min-height:48px;transition:all .15s}',
+    '.yc-idiom-keys button:hover{border-color:#15803D;color:#15803D}',
+    '.yc-idiom-q{font-size:16.5px;color:#1F2937;line-height:2;margin:14px 0 16px}',
+    '.yc-idiom-q span{font-size:13px;color:#9CA3AF}',
+    '.yc-idiom-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}',
+    '.yc-idiom-opts button{border:1.5px solid #E8ECF2;background:#fff;border-radius:12px;padding:13px 12px;font-size:15px;color:#374151;cursor:pointer;font-family:inherit;text-align:left;min-height:48px;transition:all .15s}',
+    '.yc-idiom-opts button i{font-style:normal;color:#9CA3AF;margin-right:8px;font-weight:700}',
+    '.yc-idiom-opts button:hover{border-color:#15803D}',
+    '.yc-idiom-opts button.right{border-color:#15803D;background:#F0F6F1;color:#15803D;font-weight:700}',
+    '.yc-idiom-opts button.wrong{border-color:#FECACA;background:#FEF2F2;color:#DC2626}',
+    '.yc-idiom-opts button:disabled{cursor:default;opacity:.85}',
+    '.yc-idiom-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:14px}',
+    '.yc-idiom-card{background:linear-gradient(160deg,#FFFDF5,#FBF3E4);border:1.5px solid #E7D5B0;border-radius:12px;padding:12px 8px;text-align:center;min-height:76px;display:flex;flex-direction:column;justify-content:center;gap:4px}',
+    '.yc-idiom-card b{font-size:15px;color:#92600A;letter-spacing:1px}',
+    '.yc-idiom-card span{font-size:11px;color:#B9A98F;line-height:1.5}',
+    'html[data-theme="dark"] .yc-idiom-task,html[data-theme="dark"] .yc-idiom-opts button,html[data-theme="dark"] .yc-idiom-keys button{background:#23262c;border-color:#2a2d33;color:#B8BEC9}',
+    'html[data-theme="dark"] .yc-idiom-detail{background:#23262c;color:#B8BEC9}',
+    'html[data-theme="dark"] .yc-rank-badge{background:#23262c}',
+    'html[data-theme="dark"] .yc-idiom-card{background:#23262c;border-color:#2a2d33}',
+    'html[data-theme="eye"] .yc-idiom-task,html[data-theme="eye"] .yc-idiom-opts button,html[data-theme="eye"] .yc-idiom-keys button{background:#F4FAF3;border-color:#cfe4cd}',
     /* 水平测试 + 专属测评报告（2026-12-11站长令：多选方向+考试时间预估+五维诊断+红章） */
     '.yc-chipset{display:flex;flex-wrap:wrap;gap:8px}',
     '.yc-chipset .yc-pchip{border:1px solid #E8ECF2;background:#F5F7FA;color:#374151;border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer;font-family:inherit;transition:all .15s}',
@@ -6981,7 +7101,20 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '</nav>' +
     '<div class="yc-hd-right">' +
       '<button type="button" class="yc-chip" data-chip="pts">💰 积分 <b>0</b></button>' +
-      '<button type="button" class="yc-me-btn" title="个人中心">👤 <span>个人中心</span></button>' +
+      /* 账号菜单（2026-12-12改版清单①）：点头像弹出下拉，含退出账号 */
+      '<div class="yc-acct" id="ycAcct">' +
+        '<button type="button" class="yc-acct-btn" id="ycAcctBtn" title="账号菜单" aria-haspopup="menu" aria-expanded="false">👤</button>' +
+        '<div class="yc-acct-menu" id="ycAcctMenu" role="menu">' +
+          '<div class="yc-am-head" id="ycAmHead"><b>访客</b><span>登录后同步进度与积分</span></div>' +
+          '<button type="button" class="yc-am-it" data-act="me"><span class="ic">👤</span>个人中心</button>' +
+          '<button type="button" class="yc-am-it" data-act="rank"><span class="ic">🏆</span>我的段位</button>' +
+          '<button type="button" class="yc-am-it" data-act="explorer"><span class="ic">🎖️</span>体验官计划</button>' +
+          '<button type="button" class="yc-am-it" data-act="feedback"><span class="ic">💬</span>意见反馈</button>' +
+          '<button type="button" class="yc-am-it" data-act="changelog"><span class="ic">📋</span>更新日志</button>' +
+          '<div class="yc-am-div"></div>' +
+          '<button type="button" class="yc-am-it danger" data-act="logout" id="ycAmLogout"><span class="ic">🚪</span>退出账号</button>' +
+        '</div>' +
+      '</div>' +
     '</div>';
   shell.appendChild(hd);
 
@@ -7014,6 +7147,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   sbItem({ r: 'assess', ic: '🎓', t: '水平测试' });
   sbItem({ r: 'knowledge', ic: '🧩', t: '知识拆解' });
   sbItem({ r: 'graph3d', ic: '🧊', t: '图形3D强化练习' });
+  sbItem({ r: 'idiom', ic: '📚', t: '成语积累' });
   sbItem({ r: 'plan', ic: '🗓️', t: '学习计划' });
   sbItem({ r: 'ai-chat', ic: '🤖', t: 'AI聊天' });
   sbItem({ u: './interview.html', ic: '🎤', t: '面试专区' });
@@ -7022,7 +7156,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   sbItem({ r: 'shenlun-special', ic: '✍️', t: '申论专项' });
   sbGroup('数据');
   sbItem({ r: 'report', ic: '📊', t: '学习报告' });
+  sbItem({ r: 'rank', ic: '🏆', t: '我的段位' });
   sbItem({ r: 'me', ic: '👤', t: '个人中心' });
+  sbItem({ r: 'experience', ic: '🎖️', t: '体验馆计划' });
   shell.appendChild(sb);
 
   var mn = el('main', 'yc-mn');
@@ -7072,9 +7208,63 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         return;
       }
     }
-    if (e.target.closest('.yc-me-btn')) {
-      location.hash = '#/me'; render();
-      return;
+    /* ---------- 账号菜单（2026-12-12改版清单①） ---------- */
+    var acct = hd.querySelector('#ycAcct');
+    var acctBtn = hd.querySelector('#ycAcctBtn');
+    var acctMenu = hd.querySelector('#ycAcctMenu');
+    function acctClose(){ if (acct) { acct.classList.remove('on'); if (acctBtn) acctBtn.setAttribute('aria-expanded','false'); } }
+    function acctRender(){
+      if (!acctMenu) return;
+      var a = accInfo();
+      var head = acctMenu.querySelector('#ycAmHead');
+      var outIt = acctMenu.querySelector('#ycAmLogout');
+      if (a && a.tail) {
+        var nick = (a && a.nick) ? a.nick : '已登录同学';
+        if (head) head.innerHTML = '<b>' + esc(nick) + '</b><span>手机尾号 ' + esc(a.tail) + ' · 积分 ' + pointsBalance() + '</span>';
+        if (outIt) outIt.style.display = '';
+        if (acctBtn) acctBtn.textContent = (nick || '学').slice(0, 1);
+      } else {
+        if (head) head.innerHTML = '<b>访客</b><span>登录后同步进度与积分</span>';
+        if (outIt) outIt.style.display = 'none';
+        if (acctBtn) acctBtn.textContent = '👤';
+      }
+    }
+    if (acctBtn) {
+      acctBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        acctRender();
+        var on = acct.classList.toggle('on');
+        acctBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+    }
+    document.addEventListener('click', function (e) {
+      if (acct && !acct.contains(e.target)) acctClose();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') acctClose();
+    });
+    if (acctMenu) {
+      acctMenu.addEventListener('click', function (e) {
+        var it = e.target.closest('.yc-am-it');
+        if (!it) return;
+        var act = it.dataset.act;
+        acctClose();
+        if (act === 'me') { enterApp(); location.hash = '#/me'; render(); return; }
+        if (act === 'rank') { enterApp(); location.hash = '#/rank'; render(); return; }
+        if (act === 'explorer') { enterApp(); location.hash = '#/experience'; render(); return; }
+        if (act === 'feedback') { location.href = './feedback.html'; return; }
+        if (act === 'changelog') { enterApp(); location.hash = '#/changelog'; render(); return; }
+        if (act === 'logout') {
+          if (!confirm('退出后清除本机登录状态，再次进入将变为访客；用同一手机号重新登录，进度自动接回。确定退出？')) return;
+          var outKeys = ["yicheng-gk-account-v1", "yicheng-gk-sync-v1", "yicheng-gk-mig-v1", "ycgk-bk2", "ycgk.user.bump.pv", "ycgk.user.bump.qz", "ycgk.user.bump.vid", "yicheng-gk-user-v1", "yicheng-gk-points-v1", "yicheng-gk-points-chk-v1"];
+          outKeys.forEach(function (k) { try { localStorage.removeItem(k); } catch (err) {} });
+          try { document.cookie = 'ycgk.acc.v1=;max-age=0;path=/;SameSite=Lax'; } catch (err) {}
+          try { sessionStorage.removeItem('yc-acc-welcome'); } catch (err) {}
+          try { location.hash = '#/home'; } catch (err) {}
+          location.reload();
+          return;
+        }
+      });
     }
     if (e.target.closest('.yc-logo')) {
       /* 2026-12-12站长令：点左上角logo一律回首页(落地页Hero)，不进应用态「进站必读·三步上手」卡。
@@ -7121,7 +7311,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     /* 离开常识学习卡时清理 Enter 监听，避免切页后误触 */
     if (window.__ycCmlKey) { try { document.removeEventListener('keydown', window.__ycCmlKey); } catch (e) {} window.__ycCmlKey = null; }
     var p = parseHash();
-    if (['home', 'qbank', 'special', 'wrong', 'mokao', 'calc', 'report', 'me', 'mustread', 'assess', 'fav', 'notes', 'common', 'news', 'knowledge', 'plan', 'ai-chat', 'shenlun', 'shenlun-special', 'graph3d', 'zhice', 'zongying'].indexOf(p.r) < 0) p.r = 'home';
+    if (['home', 'qbank', 'special', 'wrong', 'mokao', 'calc', 'report', 'me', 'mustread', 'assess', 'fav', 'notes', 'common', 'news', 'knowledge', 'plan', 'ai-chat', 'shenlun', 'shenlun-special', 'graph3d', 'zhice', 'zongying', 'experience', 'rank', 'idiom', 'changelog'].indexOf(p.r) < 0) p.r = 'home';
     if (quiz) {
       if (p.r === 'mokao') { quiz = null; } /* 进入模考视图即结束逐题练习 */
       else if (quiz._internal) { quiz._internal = false; /* 程序内部跳转（beginQuiz），保留答题态 */ }
@@ -7152,6 +7342,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     else if (p.r === 'calc') viewCalc();
     else if (p.r === 'report') viewReport();
     else if (p.r === 'me') viewMe();
+    else if (p.r === 'experience') viewExperience();
     else if (p.r === 'mustread') viewMustread();
     else if (p.r === 'assess') viewAssess();
     else if (p.r === 'fav') viewFav();
@@ -7166,6 +7357,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     else if (p.r === 'zongying') viewEmbed('./shenlun.html', '综应题库', '综合应用能力 · 事业编A-E类主观题训练');
     else if (p.r === 'shenlun-special') viewEmbed('./shenlun.html', '申论专项', '按题型分类专项作答：归纳概括/综合分析/提出对策/应用文/大作文');
     else if (p.r === 'graph3d') viewGraph3D();
+    else if (p.r === 'rank') viewRank();
+    else if (p.r === 'idiom') viewIdiom();
+    else if (p.r === 'changelog') viewChangelog();
     refreshHeader();
   }
   window.addEventListener('hashchange', render);
@@ -8379,6 +8573,105 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   }
 
   /* ---------- 视图：个人中心 ---------- */
+  /* ---------- 视图：体验馆计划（12-12 站长令：BALA结构差异化改版） ---------- */
+  function viewExperience() {
+    colMain.appendChild(el('h1', 'yc-page-h', '体验馆计划'));
+    colMain.appendChild(el('p', 'yc-page-s', '站点共建 · 体验官先行 · 反馈即奖励'));
+    var a0 = accInfo();
+    var card = el('div', 'yc-card');
+    card.appendChild(el('div', 'yc-card-h', '<span class="yc-card-t">计划介绍</span>'));
+    card.appendChild(el('div', 'yc-me-row', '<span>做什么</span><b style="font-weight:400;font-size:12.5px;text-align:right;max-width:70%">申请成为「体验官」，提前试用未上线的新功能 + 提交真实使用反馈，站里据此迭代</b>'));
+    card.appendChild(el('div', 'yc-me-row', '<span>奖励</span><b style="font-weight:400;font-size:12.5px;text-align:right;max-width:70%">入选即送 <b style="color:#DC2626">+50 积分</b>；反馈被采纳再 +50；体验官徽章点亮个人中心</b>'));
+    card.appendChild(el('div', 'yc-me-row', '<span>节奏</span><b style="font-weight:400;font-size:12.5px;text-align:right;max-width:70%">每月 1 期，每期招募 20 名，随新功能批次开放</b>'));
+    colMain.appendChild(card);
+    var form = el('div', 'yc-card');
+    form.appendChild(el('div', 'yc-card-h', '<span class="yc-card-t">申请成为体验官</span></div>'));
+    var f1 = el('div', 'yc-me-row');
+    f1.innerHTML = '<span style="min-width:64px">你的昵称</span><input id="expNick" placeholder="如：上岸在望" style="padding:7px 10px;border:1px solid #E2E8F0;border-radius:8px;font-size:13px;flex:1;max-width:260px;font-family:inherit">';
+    var f2 = el('div', 'yc-me-row');
+    f2.innerHTML = '<span style="min-width:64px">怎么能找到你</span><input id="expContact" placeholder="手机号或微信号，便于站里联系" style="padding:7px 10px;border:1px solid #E2E8F0;border-radius:8px;font-size:13px;flex:1;max-width:260px;font-family:inherit">';
+    var f3 = el('div', 'yc-me-row');
+    f3.innerHTML = '<span style="min-width:64px">最想体验</span><input id="expWish" placeholder="想抢先体验的功能（越具体越好）" style="padding:7px 10px;border:1px solid #E2E8F0;border-radius:8px;font-size:13px;flex:1;max-width:260px;font-family:inherit">';
+    form.appendChild(f1); form.appendChild(f2); form.appendChild(f3);
+    var submit = el('button', 'yc-btn pri', '提交申请（+50 积分到账）');
+    submit.type='button';
+    submit.addEventListener('click', function () {
+      var nick = $('expNick').value.trim(), contact = $('expContact').value.trim(), wish = $('expWish').value.trim();
+      if (!nick || !contact) { toast('昵称和联系方式都填一下才能提交'); return; }
+      var list = rd('ycgk-exp-apply-v1') || [];
+      if (list.some(function (x) { return x.nick === nick && x.at > Date.now() - 30*864e5; })) { toast('30 天内已提交过，查查站内消息～'); return; }
+      list.unshift({ nick: nick, contact: contact, wish: wish, at: Date.now(), status: 'pending' });
+      wr('ycgk-exp-apply-v1', list.slice(0, 100));
+      try { addPoints(50, '体验官申请', '填写体验馆计划申请'); } catch (e) {}
+      toast('申请已提交！+50 积分到账，等站里审核通知');
+      form.querySelector('.yc-card-h').innerHTML = '<span class="yc-card-t">已提交 ✓ 等审核</span>';
+    });
+    form.appendChild(submit);
+    colMain.appendChild(form);
+    var priv = el('div', 'yc-card');
+    priv.appendChild(el('div', 'yc-card-h', '<span class="yc-card-t">体验官特权</span>'));
+    [
+      '🧪 新功能抢先内测（上线前 3 天）',
+      '📢 反馈直达站长，被采纳公开展示「采纳反馈」',
+      '🏅 积分获取 ×2 加成（体验期间）',
+      '🎁 内部资料包优先下载'
+    ].forEach(function (t) { priv.appendChild(el('div', 'yc-me-row', '<span style="font-size:15px">' + t + '</span>')); });
+    colMain.appendChild(priv);
+    /* 12-12改版清单⑤并入：答题里程碑 + 个人分享卡（原独立体验官计划视图合并至此，避免双入口） */
+    var st = expStats();
+    var bal = pointsBalance();
+    var tp = ycTier(bal);
+    var ms = el('div', 'yc-card');
+    ms.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">答题里程碑</span><span style="font-size:12.5px;color:#9CA3AF">已答 ' + st.answered.toLocaleString() + ' 题</span></div>';
+    YC_EXP_MILESTONES.forEach(function (m) {
+      var got = st.answered >= m.n;
+      var pct = Math.min(100, Math.round(st.answered / m.n * 100));
+      var row = el('div', 'yc-exp-ms' + (got ? ' got' : ''));
+      row.innerHTML =
+        '<span class="yc-exp-ic">' + m.icon + '</span>' +
+        '<div class="yc-exp-body">' +
+          '<div class="yc-exp-t">' + m.t + (got ? ' <span class="yc-exp-ok">已达成</span>' : '') + '</div>' +
+          '<div class="yc-exp-bar"><i style="width:' + pct + '%"></i></div>' +
+          '<div class="yc-exp-sub">' + (got ? m.n.toLocaleString() + ' 题 · 已达成' : '还差 ' + (m.n - st.answered).toLocaleString() + ' 题（' + m.n.toLocaleString() + ' 题达成）') + '</div>' +
+        '</div>';
+      ms.appendChild(row);
+    });
+    colMain.appendChild(ms);
+    var logged = !!(a0 && a0.tail);
+    var nick = (logged && a0.nick) ? a0.nick : '亿成同学';
+    var share = el('div', 'yc-card');
+    share.innerHTML =
+      '<div class="yc-card-h"><span class="yc-card-t">我的分享卡</span></div>' +
+      '<div class="yc-share-card" id="ycShareCard">' +
+        '<div class="yc-sc-brand">亿成公考 · 备考神器</div>' +
+        '<div class="yc-sc-name">' + esc(nick) + '</div>' +
+        '<div class="yc-sc-stats">' +
+          '<div><b>' + st.answered.toLocaleString() + '</b><span>累计刷题</span></div>' +
+          '<div><b>' + bal + '</b><span>积分</span></div>' +
+          '<div><b>' + tp.cur.ic + '</b><span>' + tp.cur.n + '</span></div>' +
+        '</div>' +
+        '<div class="yc-sc-slogan">亿成公考，上岸有道</div>' +
+      '</div>' +
+      '<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">' +
+        '<button type="button" class="yc-btn pri" id="ycShareCopy">复制分享文案</button>' +
+        '<button type="button" class="yc-btn ghost" id="ycShareSave">保存分享卡图片</button>' +
+      '</div>';
+    colMain.appendChild(share);
+    document.getElementById('ycShareCopy').addEventListener('click', function () {
+      var txt = '我在「亿成公考」已刷 ' + st.answered.toLocaleString() + ' 题，积分 ' + bal + '，段位 ' + tp.cur.n + ' ' + tp.cur.ic + '。和我一起刷题上岸！亿成公考，上岸有道 → ' + location.origin + location.pathname;
+      var done = function () { toast('文案已复制，去粘贴给朋友吧'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(function () { fallbackCopyText(txt); done(); });
+      else { fallbackCopyText(txt); done(); }
+    });
+    document.getElementById('ycShareSave').addEventListener('click', function () {
+      try {
+        var node = document.getElementById('ycShareCard');
+        renderShareCard(node, nick, st, bal, tp);
+      } catch (e) { toast('生成图片暂不可用，可先复制文案'); }
+    });
+  }
+
+  /* ---------- 视图：个人中心 ---------- */
   function viewMe() {
     colMain.appendChild(el('h1', 'yc-page-h', '个人中心'));
     colMain.appendChild(el('p', 'yc-page-s', '账号 · 积分 · 备考设置'));
@@ -8386,8 +8679,20 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     colMain.appendChild(grid);
     var a = accInfo();
     var acc = el('div', 'yc-card');
-    acc.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">账号</span></div>';
+    var _tp = (a && a.tail) ? ycTier((getPoints().balance)||0) : null;
+    acc.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">账号</span>' + (_tp ? '<span style="margin-left:auto;font-size:22px">' + _tp.cur.ic + ' ' + _tp.cur.n + '</span>' : '') + '</div>';
     acc.appendChild(el('div', 'yc-me-row', '<span>账号状态</span><b>' + (a && a.tail ? '已登录' : '访客') + '</b>'));
+    if (a && a.tail) {
+      var _nick = a.nick || a.nickname || '';
+      acc.appendChild(el('div', 'yc-me-row', '<span>账号昵称</span><b>' + esc(_nick || '未设置') + '</b>'));
+      acc.appendChild(el('div', 'yc-me-row', '<span>手机尾号</span><b>' + esc(String(a.tail)) + '</b>'));
+      acc.appendChild(el('div', 'yc-me-row', '<span>注册时间</span><b>' + (a.ts || a.createdAt ? new Date(a.ts || a.createdAt).toLocaleDateString('zh-CN') : '—') + '</b>'));
+      var st = studyRead();
+      var tot = 0, cor = 0;
+      try { for (var mk in (st.moduleProgress||{})) { tot += (st.moduleProgress[mk].answered||0); cor += (st.moduleProgress[mk].correct||0); } } catch(e){}
+      acc.appendChild(el('div', 'yc-me-row', '<span>累计做题</span><b>' + tot + ' 题 · 答对 ' + cor + ' · 正确率 ' + (tot ? Math.round(cor/tot*100) : 0) + '%</b>'));
+      acc.appendChild(el('div', 'yc-me-row', '<span>当前等级</span><b>' + _tp.cur.ic + ' ' + _tp.cur.n + '</b>' + (_tp.next ? '<span style="color:#6B7280;font-size:12px">（距「' + _tp.next.n + '」还差 ' + _tp.toNext + ' 分）</span>' : '<span style="color:#6B7280;font-size:12px">（已达最高等级 🎉）</span>')));
+    }
     acc.appendChild(el('div', 'yc-me-row', '<span>积分余额</span><b>' + pointsBalance() + '</b>'));
     acc.appendChild(el('div', 'yc-me-row', '<span>连续打卡</span><b>' + streakFromCheckin() + ' 天</b>'));
     if (!isReg()) {
@@ -8396,6 +8701,11 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       rb.addEventListener('click', openReg);
       acc.appendChild(rb);
     } else {
+      /* 12-12站长令：体验馆计划入口（BALA结构差异化改版） */
+      var expBtn = el('button', 'yc-btn ghost', '🎖️ 体验馆计划 · 成为体验官');
+      expBtn.type='button'; expBtn.style.cssText='margin-top:10px';
+      expBtn.addEventListener('click', function(){ location.hash='#/experience'; });
+      acc.appendChild(expBtn);
       var outBtn = el('button', 'yc-btn', '退出登录');
       outBtn.type = 'button';
       outBtn.style.cssText = 'margin-top:12px;color:#DC2626;border:1px solid #FECACA;background:#fff';
@@ -8442,6 +8752,342 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     instRow.appendChild(ib);
     set.appendChild(instRow);
     grid.appendChild(set);
+  }
+
+  /* ---------- 视图：我的段位（2026-12-12改版清单④：等级换游戏段位，段位由积分实时计算不单独存，天然多端同步） ---------- */
+  /* 段位口径与个人中心 ycTier 完全一致（12-12统一：六档四字国风命名，阈值同源） */
+  var YC_RANKS = [
+    { name: '青铜学员', icon: '🥉', min: 0,    color: '#A16207' },
+    { name: '白银书生', icon: '🥈', min: 100,  color: '#6B7280' },
+    { name: '黄金举人', icon: '🥇', min: 300,  color: '#D97706' },
+    { name: '铂金进士', icon: '💠', min: 800,  color: '#0891B2' },
+    { name: '钻石探花', icon: '💎', min: 2000, color: '#2563EB' },
+    { name: '王者状元', icon: '👑', min: 5000, color: '#DC2626' }
+  ];
+  function rankOf(balance) {
+    var idx = 0;
+    for (var i = 0; i < YC_RANKS.length; i++) { if (balance >= YC_RANKS[i].min) idx = i; }
+    var cur = YC_RANKS[idx];
+    var next = YC_RANKS[idx + 1] || null;
+    var pct = next ? Math.min(100, Math.round((balance - cur.min) / (next.min - cur.min) * 100)) : 100;
+    return { idx: idx, cur: cur, next: next, pct: pct };
+  }
+  function viewRank() {
+    colMain.appendChild(el('h1', 'yc-page-h', '我的段位'));
+    colMain.appendChild(el('p', 'yc-page-s', '积分越多段位越高 · 段位跟随账号走'));
+    var bal = pointsBalance();
+    var rk = rankOf(bal);
+    var a = accInfo();
+    if (!a || !a.tail) {
+      var tip = el('div', 'yc-card');
+      tip.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">段位</span></div>' +
+        '<p style="font-size:14.5px;color:#4B5563;line-height:1.9">登录后积分自动云端同步，段位跟着账号走：换手机、换平板，同一手机号登录，段位原样接上。</p>';
+      var lb = el('button', 'yc-btn pri', '登录 / 注册（同步进度领积分）');
+      lb.type = 'button';
+      lb.style.marginTop = '12px';
+      lb.addEventListener('click', openReg);
+      tip.appendChild(lb);
+      colMain.appendChild(tip);
+      return;
+    }
+    /* 当前段位大卡 */
+    var hero = el('div', 'yc-card yc-rank-hero');
+    hero.innerHTML =
+      '<div class="yc-rank-badge" style="border-color:' + rk.cur.color + '">' +
+        '<div class="yc-rank-icon">' + rk.cur.icon + '</div>' +
+        '<div class="yc-rank-name" style="color:' + rk.cur.color + '">' + rk.cur.name + '段位</div>' +
+      '</div>' +
+      '<div class="yc-rank-info">' +
+        '<div class="yc-rank-pts">💰 ' + bal + ' <span>积分</span></div>' +
+        (rk.next
+          ? '<div class="yc-rank-bar"><i style="width:' + rk.pct + '%;background:' + rk.cur.color + '"></i></div>' +
+            '<div class="yc-rank-next">再赚 <b>' + (rk.next.min - bal) + '</b> 积分升 <b style="color:' + rk.next.color + '">' + rk.next.name + '</b></div>'
+          : '<div class="yc-rank-next">已是最高段位，站内登顶！</div>') +
+      '</div>';
+    colMain.appendChild(hero);
+    /* 段位阶梯 */
+    var ladder = el('div', 'yc-card');
+    ladder.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">段位阶梯</span></div>';
+    YC_RANKS.forEach(function (r, i) {
+      var row = el('div', 'yc-rank-row' + (i === rk.idx ? ' on' : ''));
+      row.innerHTML =
+        '<span class="yc-rank-ic">' + r.icon + '</span>' +
+        '<span class="yc-rank-nm" style="color:' + r.color + '">' + r.name + '</span>' +
+        '<span class="yc-rank-req">' + (i === 0 ? r.min + ' 积分起' : r.min.toLocaleString() + ' 积分') + '</span>' +
+        (i === rk.idx ? '<span class="yc-rank-cur">当前</span>' : '');
+      ladder.appendChild(row);
+    });
+    colMain.appendChild(ladder);
+    /* 积分怎么赚（规则梳理自现有积分系统） */
+    var rules = el('div', 'yc-card');
+    rules.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">积分怎么赚</span></div>';
+    [
+      ['每日打卡', '每天打开应用自动打卡', '+2'],
+      ['完成刷题', '每答 1 题 +1，每日上限 100 分', '+1/题'],
+      ['答对加分', '答对再 +1，与刷题共享每日上限', '+1/题'],
+      ['邀请好友', '新同学通过你的链接加入', '+50/人'],
+      ['连续打卡', '连续打卡额外奖励，坚持越久越多', '额外+']
+    ].forEach(function (r) {
+      rules.appendChild(el('div', 'yc-me-row', '<span>' + r[0] + '<br><small style="color:#9CA3AF">' + r[1] + '</small></span><b style="color:#15803D;white-space:nowrap">' + r[2] + '</b>'));
+    });
+    colMain.appendChild(rules);
+  }
+
+  /* ---------- 视图：体验官计划（2026-12-12改版清单⑤：答题里程碑奖励 + 个人分享卡） ---------- */
+  var YC_EXP_MILESTONES = [
+    { n: 100,    t: '百题体验官',   icon: '🥉' },
+    { n: 500,    t: '五百题体验官', icon: '🥈' },
+    { n: 1000,   t: '千题体验官',   icon: '🥇' },
+    { n: 5000,   t: '五千题体验官', icon: '💠' },
+    { n: 10000,  t: '万题体验官',   icon: '👑' }
+  ];
+  function expStats() {
+    var s = {};
+    try { s = JSON.parse(localStorage.getItem('yicheng-gk-study-v1') || '{}') || {}; } catch (e) {}
+    return { answered: s.totalAnswered || 0, correct: s.totalCorrect || 0, streak: s.streakDays || 0 };
+  }
+  function fallbackCopyText(txt) {
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function renderShareCard(node, nick, st, bal, tp) {
+    var W = 600, H = 800;
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#F3F8F5'); g.addColorStop(1, '#FBF7EE');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#15803D'; ctx.lineWidth = 4; ctx.strokeRect(24, 24, W - 48, H - 48);
+    ctx.fillStyle = '#15803D'; ctx.font = 'bold 30px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('亿成公考 · 备考神器', W / 2, 110);
+    ctx.fillStyle = '#1F2937'; ctx.font = 'bold 52px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText(nick, W / 2, 230);
+    ctx.fillStyle = '#6B7280'; ctx.font = '26px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('坚持刷题，见证上岸', W / 2, 280);
+    ctx.fillStyle = '#15803D'; ctx.font = 'bold 64px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText(st.answered.toLocaleString() + ' 题', W / 2, 420);
+    ctx.fillStyle = '#6B7280'; ctx.font = '26px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('累计刷题', W / 2, 460);
+    ctx.fillStyle = '#D97706'; ctx.font = 'bold 44px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText(tp.cur.ic + ' ' + tp.cur.n + ' · ' + bal + ' 积分', W / 2, 560);
+    ctx.fillStyle = '#9CA3AF'; ctx.font = '24px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('亿成公考，上岸有道', W / 2, 720);
+    var url = cv.toDataURL('image/png');
+    var a = document.createElement('a');
+    a.href = url; a.download = '亿成公考分享卡.png';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    toast('分享卡已生成，去相册查看');
+  }
+
+  /* ---------- 视图：更新日志（2026-12-12改版清单①账号菜单配套） ---------- */
+  function viewChangelog() {
+    colMain.appendChild(el('h1', 'yc-page-h', '更新日志'));
+    colMain.appendChild(el('p', 'yc-page-s', '站内功能持续更新，这里记录重要变化'));
+    var logs = [
+      { d: '2026-12-12', t: '账号菜单上线', b: '右上角点头像即可打开账号菜单：个人中心、我的段位、体验官计划、意见反馈、更新日志、退出账号，一键直达，退出不用再翻设置。' },
+      { d: '2026-12-12', t: '我的段位上线', b: '积分换段位：青铜学员→白银书生→黄金举人→铂金进士→钻石探花→王者状元。段位由积分实时计算，与个人中心等级同源，跟随账号云端同步，换设备不掉段。' },
+      { d: '2026-12-12', t: '成语积累上线', b: '公考高频成语库 + 闯关集卡玩法：每日新学复习任务、分组学习、认识/模糊/不认识三键标记，闯关答对集卡。' },
+      { d: '2026-12-12', t: '体验馆计划升级', b: '体验官申请流程之上新增答题里程碑称号（百题/千题/万题体验官）与个人分享卡，一键生成图片发给朋友。' },
+      { d: '2026-12-12', t: '申论并入主站导航', b: '申论专区与主站统一导航，电脑端顶部导航条新增「申论学习」，不再两头找。' },
+      { d: '2026-12-11', t: '萌萌AI助教通道优化', b: 'AI聊天双通道兜底：主通道无响应自动切备用，提问不再干等。' },
+      { d: '2026-12-11', t: '图形3D强化练习', b: '图推立体类专项上线，3D 模型逐题化持续扩充。' }
+    ];
+    logs.forEach(function (l) {
+      var c = el('div', 'yc-card');
+      c.style.marginBottom = '14px';
+      c.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">' + l.t + '</span><span style="font-size:12.5px;color:#9CA3AF">' + l.d + '</span></div>' +
+        '<p style="font-size:14.5px;color:#4B5563;line-height:1.9">' + l.b + '</p>';
+      colMain.appendChild(c);
+    });
+  }
+
+  /* ---------- 视图：成语积累（2026-12-12改版清单③：自建高频成语库+闯关集卡，骨架参考竞品玩法自研） ---------- */
+  function idiomData() {
+    try { return JSON.parse(localStorage.getItem('yicheng-gk-idiom-v1') || 'null') || { seen: {}, quiz: {}, cards: [], daily: {} }; } catch (e) { return { seen: {}, quiz: {}, cards: [], daily: {} }; }
+  }
+  function idiomSave(d) { try { localStorage.setItem('yicheng-gk-idiom-v1', JSON.stringify(d)); } catch (e) {} }
+  var IDIOM_GROUPS = ['言语高频', '数字比喻', '历史典故', '易错易混'];
+  function idiomBank() { return (window.YC_IDIOM_BANK || []).slice(); }
+  function idiomToday() { return new Date().toISOString().slice(0, 10); }
+  function viewIdiom() {
+    colMain.appendChild(el('h1', 'yc-page-h', '成语积累'));
+    colMain.appendChild(el('p', 'yc-page-s', '公考高频成语 · 每日新学复习 · 闯关集卡'));
+    var bank = idiomBank();
+    if (!bank.length) {
+      colMain.appendChild(el('div', 'yc-empty', '成语库加载中，刷新一下再试'));
+      return;
+    }
+    var d = idiomData();
+    var today = idiomToday();
+    if (d.daily.date !== today) {
+      d.daily = { date: today, newDone: false, revDone: false };
+      idiomSave(d);
+    }
+    /* 每日任务 */
+    var daily = el('div', 'yc-card');
+    daily.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">今日任务</span><span style="font-size:12.5px;color:#9CA3AF">' + today + '</span></div>';
+    var learnedN = Object.keys(d.seen).length;
+    var toReview = bank.filter(function (x) { return d.seen[x.id] && d.seen[x.id] !== 'know'; });
+    var newPool = bank.filter(function (x) { return !d.seen[x.id]; });
+    var tasks = el('div', 'yc-idiom-tasks');
+    tasks.innerHTML =
+      '<button type="button" class="yc-idiom-task' + (d.daily.newDone ? ' done' : '') + '" data-t="new">' +
+        '<b>📖 新学 5 个</b><span>' + (d.daily.newDone ? '今日已完成' : '还剩 ' + Math.min(5, newPool.length) + ' 个') + '</span></button>' +
+      '<button type="button" class="yc-idiom-task' + (d.daily.revDone ? ' done' : '') + '" data-t="rev">' +
+        '<b>🔁 复习薄弱</b><span>' + (d.daily.revDone ? '今日已完成' : (toReview.length ? '待复习 ' + toReview.length + ' 个' : '暂无薄弱成语')) + '</span></button>';
+    daily.appendChild(tasks);
+    colMain.appendChild(daily);
+    tasks.querySelector('[data-t="new"]').addEventListener('click', function () { idiomLearn(newPool, d, 'new'); });
+    tasks.querySelector('[data-t="rev"]').addEventListener('click', function () { idiomLearn(toReview, d, 'rev'); });
+    /* 总览 */
+    var ov = el('div', 'yc-card');
+    ov.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">我的进度</span></div>' +
+      '<div class="yc-idiom-ov">' +
+        '<div><b>' + learnedN + '</b><span>已学</span></div>' +
+        '<div><b>' + bank.filter(function (x) { return d.seen[x.id] === 'know'; }).length + '</b><span>认识</span></div>' +
+        '<div><b>' + toReview.length + '</b><span>薄弱</span></div>' +
+        '<div><b>' + (d.cards || []).length + '</b><span>集卡</span></div>' +
+      '</div>';
+    colMain.appendChild(ov);
+    /* 分组学习 */
+    var grp = el('div', 'yc-card');
+    grp.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">分组学习</span></div>';
+    IDIOM_GROUPS.forEach(function (gname) {
+      var list = bank.filter(function (x) { return x.group === gname; });
+      if (!list.length) return;
+      var row = el('button', 'yc-idiom-grp');
+      row.type = 'button';
+      row.innerHTML = '<span>' + gname + '</span><span class="n">' + list.length + ' 个</span>';
+      row.addEventListener('click', function () { idiomLearn(list, d, 'grp:' + gname); });
+      grp.appendChild(row);
+    });
+    colMain.appendChild(grp);
+    /* 闯关集卡 */
+    var quizCard = el('div', 'yc-card');
+    quizCard.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">闯关集卡</span></div>' +
+      '<p style="font-size:14px;color:#4B5563;line-height:1.8">每关 10 题四选一，答对 8 题过关集一张成语卡。已集 <b style="color:#D97706">' + (d.cards || []).length + '</b> 张卡。</p>';
+    var goBtn = el('button', 'yc-btn pri', '开始闯关');
+    goBtn.type = 'button';
+    goBtn.style.marginTop = '10px';
+    goBtn.addEventListener('click', function () { idiomQuizStart(d); });
+    quizCard.appendChild(goBtn);
+    if ((d.cards || []).length) {
+      var wall = el('div', 'yc-idiom-cards');
+      (d.cards || []).forEach(function (cid) {
+        var c = bank.find(function (x) { return x.id === cid; });
+        if (c) wall.appendChild(el('div', 'yc-idiom-card', '<b>' + c.chengyu + '</b><span>' + c.shiyi.slice(0, 14) + '…</span>'));
+      });
+      quizCard.appendChild(wall);
+    }
+    colMain.appendChild(quizCard);
+  }
+  function idiomLearn(pool, d, tag) {
+    if (!pool.length) { toast(tag === 'rev' ? '没有待复习的成语，先去新学吧' : '这一组已学完'); return; }
+    var list = pool.slice(0, 5);
+    var i = 0;
+    var box = el('div', 'yc-card yc-idiom-learn');
+    colMain.innerHTML = '';
+    colMain.appendChild(el('h1', 'yc-page-h', tag === 'rev' ? '复习薄弱' : (tag.indexOf('grp:') === 0 ? tag.slice(4) : '新学成语')));
+    colMain.appendChild(el('p', 'yc-page-s', '第 ' + (i + 1) + ' / ' + list.length + ' 个 · 想起来就点「认识」'));
+    colMain.appendChild(box);
+    function show() {
+      var x = list[i];
+      box.innerHTML =
+        '<div class="yc-idiom-big">' + x.chengyu + '</div>' +
+        '<div class="yc-idiom-py">' + x.pinyin + '</div>' +
+        '<div class="yc-idiom-detail"><b>释义</b>' + x.shiyi + '</div>' +
+        (x.jinyi ? '<div class="yc-idiom-detail"><b>近义</b>' + x.jinyi + '</div>' : '') +
+        (x.cuo ? '<div class="yc-idiom-detail warn"><b>易错</b>' + x.cuo + '</div>' : '') +
+        '<div class="yc-idiom-keys">' +
+          '<button type="button" data-v="know">😊 认识</button>' +
+          '<button type="button" data-v="fuzzy">🤔 模糊</button>' +
+          '<button type="button" data-v="no">😵 不认识</button>' +
+        '</div>' +
+        '<button type="button" class="yc-btn ghost" id="ycIdiomBack" style="margin-top:14px">返回</button>';
+      box.querySelectorAll('.yc-idiom-keys button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          d.seen[x.id] = b.dataset.v;
+          idiomSave(d);
+          if (tag === 'new' && i + 1 >= list.length) { d.daily.newDone = true; idiomSave(d); }
+          if (tag === 'rev' && i + 1 >= list.length) { d.daily.revDone = true; idiomSave(d); }
+          i++;
+          if (i < list.length) {
+            colMain.querySelectorAll('.yc-page-s')[0].textContent = '第 ' + (i + 1) + ' / ' + list.length + ' 个 · 想起来就点「认识」';
+            show();
+            if (typeof window.addPoints === 'function' && i % 5 === 0) window.addPoints(2, '成语学习', '完成一组成语学习');
+          } else {
+            toast('这组学完了，明天再来');
+            render();
+          }
+        });
+      });
+      box.querySelector('#ycIdiomBack').addEventListener('click', render);
+    }
+    show();
+  }
+  function idiomQuizStart(d) {
+    var bank = idiomBank();
+    if (bank.length < 10) { toast('成语库加载中'); return; }
+    var qs = [];
+    var pool = bank.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 10);
+    pool.forEach(function (x) {
+      var opts = [x.chengyu];
+      var others = bank.filter(function (y) { return y.id !== x.id; }).sort(function () { return Math.random() - 0.5; }).slice(0, 3);
+      others.forEach(function (o) { opts.push(o.chengyu); });
+      opts.sort(function () { return Math.random() - 0.5; });
+      qs.push({ q: x, opts: opts });
+    });
+    var qi = 0, right = 0;
+    colMain.innerHTML = '';
+    colMain.appendChild(el('h1', 'yc-page-h', '成语闯关'));
+    colMain.appendChild(el('p', 'yc-page-s', '第 ' + (qi + 1) + ' / 10 题 · 答对 8 题过关'));
+    var box = el('div', 'yc-card');
+    colMain.appendChild(box);
+    function show() {
+      var cur = qs[qi];
+      box.innerHTML =
+        '<div class="yc-idiom-q">「' + cur.q.shiyi + '」<br><span>形容哪个成语？</span></div>' +
+        '<div class="yc-idiom-opts">' + cur.opts.map(function (o, n) {
+          return '<button type="button" data-o="' + esc(o) + '"><i>' + 'ABCD'[n] + '</i>' + o + '</button>';
+        }).join('') + '</div>';
+      box.querySelectorAll('.yc-idiom-opts button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var ok = b.dataset.o === cur.q.chengyu;
+          if (ok) right++;
+          b.classList.add(ok ? 'right' : 'wrong');
+          if (!ok) {
+            box.querySelectorAll('.yc-idiom-opts button').forEach(function (bb) {
+              if (bb.dataset.o === cur.q.chengyu) bb.classList.add('right');
+            });
+          }
+          box.querySelectorAll('.yc-idiom-opts button').forEach(function (bb) { bb.disabled = true; });
+          setTimeout(function () {
+            qi++;
+            if (qi < qs.length) {
+              colMain.querySelectorAll('.yc-page-s')[0].textContent = '第 ' + (qi + 1) + ' / 10 题 · 答对 8 题过关';
+              show();
+            } else {
+              if (right >= 8) {
+                var cid = cur.q.id;
+                d.cards = d.cards || [];
+                if (d.cards.indexOf(cid) < 0) d.cards.push(cid);
+                idiomSave(d);
+                if (typeof window.addPoints === 'function') window.addPoints(10, '成语闯关', '闯关成功集卡 +10');
+                toast('🎉 过关！集得「' + cur.q.chengyu + '」卡，+10 积分');
+              } else {
+                toast('差一点，答对 ' + right + ' 题，再来一关');
+              }
+              render();
+            }
+          }, 900);
+        });
+      });
+    }
+    show();
   }
 
   /* ---------- 视图：进站必读三步判断页（BALA式：①考什么②什么水平③练什么，每步一个按钮） ---------- */
