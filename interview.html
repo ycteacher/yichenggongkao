@@ -913,7 +913,9 @@ function prewarmAudio(){
   if (IS_IOS) {
     navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
       micPreAuthorized = true;
-      heldMicStream = s;   /* 保留流：连续录音复用，自动开麦无需再 getUserMedia */
+      /* 12-12 回退：拿到授权立即释放流，绝不持有——持有会抢占麦克风导致原生识别启动失败(完全录不上) */
+      try { s.getTracks().forEach(function(t){ t.stop(); }); } catch(e){}
+      heldMicStream = null;
     }).catch(function(){ /* 用户拒绝：真正开麦时 onRecError 会引导重试 */ });
     return;
   }
@@ -1024,7 +1026,7 @@ function startListening(auto){
   /* 12-12 修复：iOS 上 getUserMedia 必须在用户手势同步栈里授权；自动开麦(TTS回调)无手势 →
      Safari 必拒麦克风，这就是"完全录不上"的根因。iOS 回到原生 webkitSpeechRecognition
      （无需手势，之前能录上靠的就是它）；安卓/鸿蒙继续走云端录音通道。 */
-  if (canCloudASR()) {   /* 12-12 终版：iOS/安卓全走连续录音(停顿不断)，原生识别仅失败兜底 */
+  if (!IS_IOS && canCloudASR()) {   /* 12-12 回退：iOS用原生识别(实测可用+有实时文字)，安卓/鸿蒙走云端连续录音 */
     wantListen = true;
     if (!auto) emptyRestarts = 0;
     startCloudRec();
