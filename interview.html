@@ -14,6 +14,7 @@ body {
 }
 /* 顶栏 */
 .iv-hd {
+  position:relative; z-index:1100; /* 高于弹窗遮罩：退出/返回任何状态永远可点 */
   flex:0 0 auto; background:#1F2A44; color:#fff;
   padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;
   display:flex; align-items:center; gap:10px;
@@ -57,7 +58,10 @@ body {
 .mic-btn:active { transform:scale(.98); }
 .mic-btn.listening { background:linear-gradient(135deg,#15803D,#22A355); }
 .mic-btn.speaking { background:#8A94A6; cursor:not-allowed; }
-.mic-btn.thinking { background:#8A94A6; cursor:progress; }
+.mic-btn.thinking { background:#8A94A6; cursor:default; }
+.aux-row { display:none; gap:10px; margin-top:10px; }
+.aux-row.on { display:flex; }
+.aux-btn { flex:1; border:1px solid #C0392B; border-radius:20px; padding:10px 0; background:#fff; color:#C0392B; font-size:14px; cursor:pointer; }
 /* 说话波纹 */
 .wave { display:none; align-items:flex-end; justify-content:center; gap:4px; height:22px; margin-bottom:8px; }
 .wave.on { display:flex; }
@@ -158,6 +162,10 @@ body {
   <div class="mic-wrap">
     <button class="mic-btn" type="button" id="micBtn">🎤 开始练习</button>
   </div>
+  <div class="aux-row" id="auxRow">
+    <button class="aux-btn" type="button" id="cancelBtn">取消本次批改</button>
+    <button class="aux-btn" type="button" id="skipBtn">跳过播报</button>
+  </div>
   <div class="type-row" id="typeRow">
     <input type="text" id="typeInput" placeholder="语音不可用时可直接打字作答" enterkeyhint="send">
     <button type="button" id="typeSend">发送</button>
@@ -185,13 +193,44 @@ body {
 /* ================= AI 通道：与拍题讲解/诊断页同源（本地配置优先，回退 COS，密钥不进代码） ================= */
 var COS_BASE = 'https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/';
 var ep = null;
-function loadEp(u){ return fetch(u, {cache:'no-store'}).then(function(r){ if (!r.ok) throw new Error('404'); return r.json(); }); }
+function fetchWithTimeout(u, opt, ms){
+  opt = opt || {};
+  if (typeof AbortController === 'function') {
+    var c = new AbortController();
+    opt.signal = c.signal;
+    var t = setTimeout(function(){ try { c.abort(); } catch(e){} }, ms || 4000);
+    return fetch(u, opt).then(function(r){ clearTimeout(t); return r; }, function(e){ clearTimeout(t); throw e; });
+  }
+  return fetch(u, opt);
+}
+function loadEp(u){ return fetchWithTimeout(u, {cache:'no-store'}, 3500).then(function(r){ if (!r.ok) throw new Error('404'); return r.json(); }); }
 function initEp(){
   return loadEp('./assets/ai-endpoint.json?t=' + Date.now())
     .catch(function(){ return loadEp(COS_BASE + 'assets/ai-endpoint.json?t=' + Date.now()); })
-    .then(function(j){ if (j && j.url && j.key) { ep = j; return true; } return false; })
+    .then(function(j){ if (j && j.url) { ep = j; return true; } return false; })
     .catch(function(){ return false; });
 }
+/* 12-11 真机修复：全局异常上报驾驶舱 ycgk-err-v1，限速防风暴，失败静默不阻塞主流程 */
+var lastErrReport = 0;
+function reportCabin(type, msg, extra){
+  try {
+    var now = Date.now();
+    if (now - lastErrReport < 8000) return;
+    lastErrReport = now;
+    var rec = { t:new Date().toISOString(), type:'AI面试官·' + type, title:String(msg || '未知异常').slice(0,120), q:String(extra || '').slice(0,500), sev:'urgent', status:'待处理', src:'interview.html', id:'', pos:'' };
+    fetchWithTimeout('https://textdb.online/ycgk-err-v1?t=' + now, {cache:'no-store'}, 3500)
+      .then(function(r){ return r.text(); })
+      .then(function(t){
+        var arr=[]; try { arr=JSON.parse(t)||[]; } catch(e){}
+        if (!Array.isArray(arr)) arr=[];
+        arr.push(rec); if (arr.length > 300) arr = arr.slice(-300);
+        return fetchWithTimeout('https://textdb.online/update/?key=ycgk-err-v1', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:'value=' + encodeURIComponent(JSON.stringify(arr))}, 3500);
+      })
+      .catch(function(){});
+  } catch(e) {}
+}
+window.addEventListener('error', function(e){ reportCabin('JS异常', e.message, (e.filename || '') + ':' + (e.lineno || '') + ' ' + ((e.error && e.error.stack) || '')); });
+window.addEventListener('unhandledrejection', function(e){ reportCabin('Promise异常', (e.reason && (e.reason.message || e.reason)) || 'unhandledrejection', (e.reason && e.reason.stack) || ''); });
 
 /* 站长定稿（12-11 四批令，采纳 DeepSeek 方案）：每题满分10分、五大官方维度按权重打分+扣分规则，强制输出结构化JSON */
 var SYS_PROMPT = '你是公务员结构化面试考官，正在逐题训练一名考生（目的是帮他把题练明白，不是真实考试打分）。考生每答完一题，你严格只输出一个JSON对象，禁止任何Markdown代码块、解释文字或多余内容，格式：{"total_score":7.5,"dimensions":[{"name":"综合分析","score":2.5,"max":3,"comment":"观点较全面，但对策不够具体"},{"name":"计划组织与应变","score":2,"max":3,"comment":"流程基本完整，缺少事后复盘"},{"name":"言语表达","score":1.5,"max":2,"comment":"条理清晰，有两处卡顿"},{"name":"人际合作意识","score":0.5,"max":1,"comment":"角色定位基本准确"},{"name":"岗位匹配与举止仪表","score":1,"max":1,"comment":"动机端正，表现自然"}],"weakness":["对策空洞","缺少事后复盘"],"suggestions":["每个对策落到主体加动作加效果","结尾加一句事后我会复盘"],"model_answer_hint":"表态-分析原因-三条对策-总结升华"}。评分口径：综合分析3分（透过现象看本质、观点全面有深度；只有观点没有对策扣1.5分）；计划组织与应变3分（事前事中事后流程清晰、突发反应快；流程缺失扣1.5-2分）；言语表达2分（条理清晰有连接词、用词准确流畅；严重卡顿或逻辑跳跃扣1-1.5分）；人际合作意识1分（角色定位准确、原则性与灵活性兼顾）；岗位匹配与举止仪表1分（动机纯正、价值观契合政府工作）。偏题跑题该项直接0分并在建议中指出。客观打分不抬分不放水：答得像样总分6-7.5，有亮点8分以上，跑题或太短4分以下。comment每条20字以内，weakness最多3条每条8字以内，suggestions最多3条每条30字以内且具体可操作，model_answer_hint一句话给本题示范答题框架。';
@@ -226,7 +265,8 @@ function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace
 var chat = $('chat'), stateBar = $('stateBar'), micBtn = $('micBtn'),
     typeRow = $('typeRow'), typeInput = $('typeInput'), typeSend = $('typeSend'),
     endBtn = $('endBtn'), mask = $('mask'), dlgTitle = $('dlgTitle'), dlgBody = $('dlgBody'), dlgOk = $('dlgOk'),
-    liveBox = $('liveBox'), liveTxt = $('liveTxt'), liveHint = $('liveHint');
+    liveBox = $('liveBox'), liveTxt = $('liveTxt'), liveHint = $('liveHint'),
+    auxRow = $('auxRow'), cancelBtn = $('cancelBtn'), skipBtn = $('skipBtn');
 
 /* 实时转写框 */
 function liveShow(){ liveBox.hidden = false; liveBox.classList.add('hot'); liveHint.textContent = '正在听你说…（不会自动断，点「完成作答」提交）'; }
@@ -305,25 +345,58 @@ if (window.speechSynthesis) {
   pickVoice();
   speechSynthesis.addEventListener('voiceschanged', pickVoice);
 }
+var speakSeq = 0, activeSpeakDone = null, speakGuard = null, audioCtx = null;
+/* 12-11 真机调优：TTS 结束后播放一段无声音频解锁 WebKit 音频会话，再开麦 */
+function unlockAudio(){
+  return new Promise(function(resolve){
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return resolve();
+      audioCtx = audioCtx || new AC();
+      if (audioCtx.resume) audioCtx.resume().catch(function(){});
+      var b = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * 0.06), audioCtx.sampleRate);
+      var s = audioCtx.createBufferSource();
+      s.buffer = b; s.connect(audioCtx.destination); s.start(0);
+      setTimeout(resolve, 140);
+    } catch(e) { resolve(); }
+  });
+}
 function speak(text, onDone){
-  if (!window.speechSynthesis) { if (onDone) setTimeout(onDone, 300); return; }
-  speechSynthesis.cancel();
+  var seq = ++speakSeq;
+  activeSpeakDone = onDone || null;
+  if (!window.speechSynthesis) { setTimeout(function(){ if (seq === speakSeq) { activeSpeakDone = null; if (onDone) onDone(); } }, 300); return; }
+  try { speechSynthesis.cancel(); } catch(e){}
   var u = new SpeechSynthesisUtterance(text);
   u.lang = 'zh-CN';
   if (zhVoice) u.voice = zhVoice;
-  u.rate = 0.92; u.pitch = voicePitch();
-  var done = false;
-  function fin(){ if (!done) { done = true; if (onDone) onDone(); } }
+  u.rate = 0.96; u.pitch = voicePitch();
+  function fin(){
+    if (seq !== speakSeq) return;
+    speakSeq++;
+    clearTimeout(speakGuard);
+    var cb = activeSpeakDone; activeSpeakDone = null;
+    if (cb) cb();
+  }
   /* 兜底：部分安卓 onend 不触发，按字数估算最长等待 */
-  var guard = setTimeout(fin, Math.max(4000, text.length * 460));
-  u.onend = function(){ clearTimeout(guard); fin(); };
-  u.onerror = function(){ clearTimeout(guard); fin(); };
-  speechSynthesis.speak(u);
+  speakGuard = setTimeout(fin, Math.max(3500, text.length * 380));
+  u.onend = fin;
+  u.onerror = fin;
+  try { speechSynthesis.speak(u); } catch(e) { fin(); }
+}
+function skipSpeak(){
+  var cb = activeSpeakDone;
+  if (!cb) return;
+  speakSeq++;
+  clearTimeout(speakGuard);
+  activeSpeakDone = null;
+  try { speechSynthesis.cancel(); } catch(e){}
+  cb();
 }
 
 /* ================= 语音识别（耳朵） ================= */
 var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 var rec = null, listening = false, wantListen = false, emptyRestarts = 0;
+var lastStartTs = 0;
 var inited = false;
 /* iOS 兼容（12-11 站长令）：苹果手机 SpeechRecognition 可能开麦后永远不返回结果也不触发 onend，
    页面卡在「正在听」。加看门狗：开麦后一段时间无任何识别事件 → 停下来让考生点麦克风再试（不永久锁死语音）。 */
@@ -370,11 +443,17 @@ function hardStopVoice(){
 var audioPrewarmed = false;
 function prewarmAudio(){
   if (audioPrewarmed || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+  /* iOS：开场预热会与后续 TTS/识别抢音频会话导致死锁 → 改为首次点麦克风时再预热，加 3 秒超时放弃 */
+  if (IS_IOS) { audioPrewarmed = true; return; }
+  var done = false;
+  var t = setTimeout(function(){ if (!done) { done = true; audioPrewarmed = true; } }, 3000);
   navigator.mediaDevices.getUserMedia({ audio:true }).then(function(s){
+    if (done) return;
+    done = true; clearTimeout(t);
     var tracks = s.getTracks();
     for (var i = 0; i < tracks.length; i++) tracks[i].stop();
     audioPrewarmed = true;
-  }).catch(function(){ /* 授权未给：真正开麦时会再走权限提示 */ });
+  }).catch(function(){ if (!done) { done = true; } /* 授权未给：真正开麦时会再走权限提示 */ });
 }
 
 function initRec(){
@@ -447,10 +526,16 @@ function onRecEnd(){
   listening = false;
   if (suppressEnd) return;
   if (wantListen && phase === 'answering') {
-    /* 作答中识别被系统打断：立刻静默续听，答案已累积不丢 */
+    /* 作答中识别被系统打断：乖乖等 ≥1 秒再续听，避免与 start ladder 互相触发死循环 */
     if (emptyRestarts < 40) {
       emptyRestarts++;
-      setTimeout(function(){ if (wantListen && phase === 'answering') startListening(true); }, 500);
+      setTimeout(function(){
+        if (!wantListen || phase !== 'answering') return;
+        /* 距上次 start 不足 1 秒则再等 */
+        var now = Date.now();
+        if (now - lastStartTs < 1000) { setTimeout(arguments.callee, 1000 - (now - lastStartTs)); return; }
+        startListening(true);
+      }, 1000);
     } else {
       wantListen = false;
       liveHide();
@@ -469,6 +554,7 @@ function startListening(auto){
   try {
     rec.start();
     listening = true;
+    lastStartTs = Date.now();
     liveShow();
     setState('正在听你说话…（点「完成作答」提交，说多久都行）', 'listening');
     setMic('listening');
@@ -480,6 +566,7 @@ function startListening(auto){
       try {
         rec.start();
         listening = true;
+        lastStartTs = Date.now();
         liveShow();
         setState('正在听你说话…（点「完成作答」提交，说多久都行）', 'listening');
         setMic('listening');
@@ -726,10 +813,10 @@ function setWave(mode){
 function setMic(mode){
   micBtn.classList.remove('listening','speaking','thinking');
   setWave(mode);
-  if (mode === 'listening') { micBtn.classList.add('listening'); micBtn.textContent = '🎤 完成作答（点按提交）'; }
-  else if (mode === 'speaking') { micBtn.classList.add('speaking'); micBtn.textContent = '🔊 面试官正在说…'; }
-  else if (mode === 'thinking') { micBtn.classList.add('thinking'); micBtn.textContent = '⏳ 面试官批改中…'; }
-  else micBtn.textContent = '🎤 按下说话';
+  if (mode === 'listening') { micBtn.classList.add('listening'); micBtn.textContent = '🎤 完成作答（点按提交）'; auxRow.classList.remove('on'); }
+  else if (mode === 'speaking') { micBtn.classList.add('speaking'); micBtn.textContent = '🔊 面试官正在说…'; if (auxRow) { skipBtn.style.display = ''; cancelBtn.style.display = 'none'; auxRow.classList.add('on'); } }
+  else if (mode === 'thinking') { micBtn.classList.add('thinking'); micBtn.textContent = '⏳ 面试官批改中…'; if (auxRow) { cancelBtn.style.display = ''; skipBtn.style.display = 'none'; auxRow.classList.add('on'); } }
+  else { micBtn.textContent = '🎤 按下说话'; if (auxRow) auxRow.classList.remove('on'); }
 }
 
 /* ================= 打字兜底 ================= */
@@ -759,6 +846,27 @@ function sendTyped(){
 }
 typeSend.addEventListener('click', sendTyped);
 typeInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') sendTyped(); });
+
+/* 12-11 站长令补充：thinking 状态给「取消本次批改」、speaking 状态给「跳过播报」 */
+cancelBtn.addEventListener('click', function(){
+  if (phase !== 'thinking' || !busy) return;
+  busy = false;
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  history.pop();
+  phase = 'failed';
+  setMic('idle');
+  setState('已取消本次批改，可重新提交或打字作答');
+  auxRow.classList.remove('on');
+  addBubble('ai', '已取消本次批改。点麦克风可重新提交刚才的作答，或用打字作答。');
+});
+skipBtn.addEventListener('click', function(){
+  if (phase !== 'speaking') return;
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  phase = phase === 'scored' ? 'scored' : (phase === 'reading' ? 'reading' : 'scored');
+  micBtn.textContent = '🎤 下一题';
+  setState('播报已跳过，点「下一题」继续练');
+  auxRow.classList.remove('on');
+});
 
 /* ================= 主流程 ================= */
 var started = false;
