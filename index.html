@@ -6990,7 +6990,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       return;
     }
     if (e.target.closest('.yc-logo')) {
-      try{ if(!lsGet('yicheng-gk-assess-report-v1')) localStorage.removeItem('ycgk.pc-entered-v1'); }catch(e){}
+      /* 2026-12-11质检整改：点logo回主页=进入应用态直达应用首页，不再清K_ENTERED弹回落地页（游客「回不到主页」根因） */
+      enterApp();
       try{ var __o2=document.getElementById('yc-dir-overlay'); if(__o2) __o2.remove(); }catch(e){}
       if (location.hash === '#/home') { render(); } else { location.hash = '#/home'; }
       try{ window.scrollTo(0,0); }catch(e){}
