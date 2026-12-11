@@ -2028,9 +2028,23 @@ document.addEventListener('click', function(e){
     card.style.cssText = "display:flex;align-items:center;gap:12px;padding:14px 16px;margin:10px 0;border-radius:16px;background:linear-gradient(135deg,#B91C1C,#DC2626 55%,#F59E0B);color:#fff;box-shadow:0 4px 14px rgba(185,28,28,.35);cursor:pointer";
     card.innerHTML =
       '<span style="font-size:26px">🏆</span>' +
-      '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">模考大赛·报名已开启 <span style="font-size:10px;background:rgba(255,255,255,.28);border-radius:99px;padding:2px 7px;vertical-align:2px">12月13日开考</span></div>' +
-      '<div style="font-size:12px;opacity:.92;margin-top:3px">130题全真模考·抽10名送1980元技巧课，报名截止13日13:00</div></div>' +
-      '<span style="font-size:13px;font-weight:700;opacity:.95">去报名 ›</span>';
+      '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">模考大赛·报名冲刺！ <span id="yc-mock-cd" style="font-size:10px;background:rgba(255,255,255,.28);border-radius:99px;padding:2px 7px;vertical-align:2px;margin-left:4px">计算中…</span></div>' +
+      '<div style="font-size:12px;opacity:.96;margin-top:3px">130题全真模考·今晚19:00开考·抽10名送1980元技巧课<br>报名截止 <b style="background:rgba(255,255,255,.22);border-radius:6px;padding:1px 6px">13日13:00</b>，倒计时结束前报名有效</div></div>' +
+      '<span style="font-size:13px;font-weight:700;background:#fff;color:#B91C1C;border-radius:99px;padding:6px 14px">一键报名 ›</span>';
+    /* 12-13 站长令：报名池0人催报——截止倒计时实时刷新，制造紧迫感促报名 */
+    (function(){
+      var DEADLINE = new Date('2026-12-13T13:00:00+08:00').getTime();
+      var cd = document.getElementById('yc-mock-cd');
+      function tick(){
+        if (!cd || !document.body.contains(cd)) return;
+        var left = DEADLINE - Date.now();
+        if (left <= 0) { cd.textContent = '报名已截止'; return; }
+        var h = Math.floor(left/3600000), m = Math.floor(left%3600000/60000);
+        cd.textContent = '距报名截止 ' + (h<10?'0':'') + h + ':' + (m<10?'0':'') + m;
+      }
+      tick();
+      setInterval(tick, 30000);
+    })();
     card.addEventListener("click", function(){
       window.location.href = "mokao.html";
     });
