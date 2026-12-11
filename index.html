@@ -7376,26 +7376,44 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     }
     /* 左：难度档（题量加载后实时回填；图推3D题无简单档，加载后为0则不显示该档） */
     left.innerHTML = '<button type="button" class="yc-sp-mod on"><b>⏳ 题库统计中…</b></button>';
-    loadModule('tuitui').then(function () {
-      var pool = poolOf('tuitui').filter(function (q) { return dedupOk(q.id) && ycIs3DQ(q); });
-      var cnt = { 0: pool.length, 2: 0, 3: 0 };
-      pool.forEach(function (q) { if (q.diff === 2) cnt[2]++; else if (q.diff === 3) cnt[3]++; });
-      left.innerHTML = '';
-      var tabs = [
-        { d: 0, t: '🧊 全部3D题' },
-        { d: 2, t: '📗 中等难度' },
-        { d: 3, t: '📕 困难难度' }
-      ];
-      tabs.forEach(function (tb) {
-        if (tb.d !== 0 && !cnt[tb.d]) return; /* 空难度档不显示 */
-        var b = el('button', 'yc-sp-mod' + (tb.d === selDiff ? ' on' : ''),
-          '<b>' + tb.t + '</b><span class="yc-sp-cnt">' + cnt[tb.d] + '题</span>');
-        b.type = 'button';
-        b.dataset.diff = tb.d;
-        b.addEventListener('click', function () { selDiff = tb.d; refreshDiffSel(); });
-        left.appendChild(b);
-      });
-    });
+    /* 12-12质检整改：增量分批加载（原 loadModule 一次性94片2.8MB串/并行都>15s超时卡死「统计中」）——每批6片边载边显真实进度，3D题够开练量即出选项；全部载完再补精确题数 */
+    (function load3D(){
+      function getIdxShards(){ try{ return (bankIdx && bankIdx.modules && bankIdx.modules.tuitui && bankIdx.modules.tuitui.files) || []; }catch(e){ return []; } }
+      function curPool(){ return poolOf('tuitui').filter(function (q) { return dedupOk(q.id) && ycIs3DQ(q); }); }
+      function finish(allDone){
+        var pool = curPool();
+        var cnt = { 0: pool.length, 2: 0, 3: 0 };
+        pool.forEach(function (q) { if (q.diff === 2) cnt[2]++; else if (q.diff === 3) cnt[3]++; });
+        left.innerHTML = '';
+        var tabs = [
+          { d: 0, t: '🧊 全部3D题' },
+          { d: 2, t: '📗 中等难度' },
+          { d: 3, t: '📕 困难难度' }
+        ];
+        tabs.forEach(function (tb) {
+          if (tb.d !== 0 && !cnt[tb.d]) return; /* 空难度档不显示 */
+          var b = el('button', 'yc-sp-mod' + (tb.d === selDiff ? ' on' : ''),
+            '<b>' + tb.t + '</b><span class="yc-sp-cnt">' + cnt[tb.d] + (allDone ? '题' : '+题') + '</span>');
+          b.type = 'button';
+          b.dataset.diff = tb.d;
+          b.addEventListener('click', function () { selDiff = tb.d; refreshDiffSel(); });
+          left.appendChild(b);
+        });
+      }
+      function step(shards, bi) {
+        var batch = shards.slice(bi, bi + 6); bi += 6;
+        if (!batch.length) { finish(true); return; }
+        Promise.all(batch.map(function (f) { return loadShard(f); })).then(function () {
+          var pool = curPool();
+          left.innerHTML = '<button type="button" class="yc-sp-mod on"><b>⏳ 已加载 ' + Math.min(bi, shards.length) + '/' + shards.length + ' 片 · 3D题 ' + pool.length + '+</b></button>';
+          if (pool.length >= Math.max(selCount * 3, 30) || bi >= shards.length) finish(false);
+          else step(shards, bi);
+        });
+      }
+      var sh = getIdxShards();
+      if (sh.length) step(sh, 0);
+      else loadBankIndex().then(function () { step(getIdxShards(), 0); });
+    })();
     /* 右：题量选择器（复用专项练习样式） */
     var optRow = el('div', 'yc-sp-opts');
     [10, 20, 30].forEach(function (n) {
@@ -8496,6 +8514,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     s1.appendChild(syWrap);
     chipRow(s1, '考什么（类别，可多选）：', ASSESS_CATS, pickedC, false);
     chipRow(s1, '每天什么时间段能学习（可多选，学习计划按这个排）：', ASSESS_SLOTS, pickedS, false);
+    try { /* 12-12质检：标签行与上方控件拉开14px，根治0间距堆叠 */ var __labs = s1.querySelectorAll('.yc-plan-s'); for (var __i = 0; __i < __labs.length; __i++) __labs[__i].style.marginTop = '14px'; } catch (e) {}
     var est = el('div', 'yc-dir-est', '选好地区和类别后，这里会告诉你大概什么时候考试。');
     s1.appendChild(est);
     function refreshEst() {
