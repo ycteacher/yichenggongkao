@@ -871,13 +871,26 @@ function skipSpeak(){
 /* ================= 云端语音识别（耳朵·主力通道：录音→本地编码mp3→云端ASR，苹果/鸿蒙/安卓通用） ================= */
 /* 12-11 深夜令：苹果Safari/鸿蒙对网页原生SpeechRecognition支持极差（开麦卡死/无结果），
    改走 getUserMedia 录音 → lamejs 本地编码 mp3 → 云端 asr 接口识别。只需麦克风授权。 */
-var cloudRec = null, cloudStream = null, cloudChunks = [], cloudBusy = false;
+var cloudRec = null, cloudStream = null, cloudChunks = [], cloudBusy = false, lastAsrErr = '';
 function canCloudASR(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder && window.lamejs && window.fetch); }
 /* 选录制的 mime：iOS 只支持 audio/mp4；安卓/鸿蒙支持 webm/opus；拿不到就交给浏览器默认 */
 function pickRecorderMime(){
   var cands = ['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
   try { for (var i=0;i<cands.length;i++) if (window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(cands[i])) return cands[i]; } catch(e){}
   return '';
+}
+/* 12-12 二次事故修复：iOS 录的是 audio/mp4(m4a)，腾讯云一句话识别原生支持 m4a，
+   直接 blob→base64 上传，跳过 decodeAudioData+lamejs —— 解 m4a 是 iOS Safari 公认崩溃点(返回空→识别不到内容)。 */
+function blobToBase64(blob, cb){
+  try {
+    var fr = new FileReader();
+    fr.onload = function(){
+      var s = String(fr.result), i = s.indexOf(',');
+      cb(i >= 0 ? s.slice(i + 1) : s);
+    };
+    fr.onerror = function(){ cb(null); };
+    fr.readAsDataURL(blob);
+  } catch(e){ cb(null); }
 }
 /* 任意格式 blob → 解码为 16k 单声道 PCM → lamejs 编码 mp3 → base64 */
 function blobToMp3Base64(blob, cb){
@@ -974,17 +987,26 @@ function stopCloudRec(cb){
     /* 复用的预授权流留给下一题，只停现场申请的流 */
     try { if (cloudStream && cloudStream !== heldMicStream) cloudStream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){}
     cloudRec = null; cloudStream = null;
-    var blob = new Blob(cloudChunks, {type: rec0.mimeType || 'audio/webm'});
+    var mime = rec0.mimeType || 'audio/webm';
+    var blob = new Blob(cloudChunks, {type: mime});
     cloudChunks = [];
     if (!blob.size) { cloudBusy=false; cb(''); return; }
     setState('正在识别你说的话…');
-    blobToMp3Base64(blob, function(b64){
+    /* iOS 的 audio/mp4=m4a：腾讯云原生支持，直传 base64；其余走 mp3 转码 */
+    var isM4a = /mp4|m4a/i.test(mime);
+    var toB64 = isM4a ? blobToBase64 : blobToMp3Base64;
+    var fmt = isM4a ? 'm4a' : 'mp3';
+    toB64(blob, function(b64){
       if (!b64) { cloudBusy=false; cb(''); return; }
       fetch(VOICE_API, {method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({op:'asr', audio:b64, format:'mp3'})})
+        body:JSON.stringify({op:'asr', audio:b64, format:fmt})})
         .then(function(r){ return r.json(); })
-        .then(function(d){ cloudBusy=false; cb(d && d.text ? String(d.text) : ''); })
-        .catch(function(){ cloudBusy=false; cb(''); });
+        .then(function(d){
+          cloudBusy=false;
+          lastAsrErr = (d && d.error) ? String(d.error) : '';
+          cb(d && d.text ? String(d.text) : '');
+        })
+        .catch(function(e){ cloudBusy=false; lastAsrErr = '网络请求失败'; cb(''); });
     });
   };
   try { rec0.stop(); } catch(e){ cloudBusy=false; cb(''); }
@@ -1411,7 +1433,12 @@ function submitAnswer(){
       if (text) answerBuf += (answerBuf ? '' : '') + text;
       liveHide();
       var said = (answerBuf || '').trim();
-      if (!said) { enableTyping('这次没识别到声音。已打开打字框——直播/演示可直接打字救场，或点麦克风重录。'); setState('没识别到内容——可打字提交，或点麦克风重录'); setMic('idle'); phase = 'answering-paused'; return; }
+      if (!said) {
+        var why = lastAsrErr ? ('（识别服务返回：' + lastAsrErr + '）') : '（录音可能太长超过50秒，或没收音）';
+        enableTyping('这次没识别到声音' + why + '。已打开打字框可先救场；也可点麦克风重录，尽量50秒内说完。');
+        setState('没识别到内容——可打字提交，或点麦克风重录');
+        setMic('idle'); phase = 'answering-paused'; return;
+      }
       addBubble('me', said);
       sendToAI(said);
     });
