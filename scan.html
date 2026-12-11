@@ -7,36 +7,42 @@
 <script src="./assets/yc-track.js?v=9"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#F7F4EF;color:#202020;min-height:100vh;padding:16px 14px 40px}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#FFFFFF;color:#1F2937;min-height:100vh;padding:16px 14px 40px}
 .wrap{max-width:48rem;margin:0 auto}
 h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
-.sub{font-size:12px;color:#8A8378;margin-top:4px;line-height:1.6}
-.card{background:#FFFDF8;border:1.5px solid #F0E4D4;border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 2px 10px rgba(32,32,32,.04)}
+.flow{margin-top:10px;background:#F5F7FA;border:1px solid #E8ECF2;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:800;color:#B02A2A;text-align:center;letter-spacing:.5px}
+.sub{font-size:12.5px;color:#6B7280;margin-top:8px;line-height:1.7}
+.supply{margin-top:14px;background:#FEF2F2;border:1.5px solid #FECACA;border-radius:14px;padding:14px 16px}
+.supply .st{font-size:14px;font-weight:800;color:#B91C1C;line-height:1.6}
+.supply p{font-size:12.5px;color:#7A5252;margin-top:6px;line-height:1.7}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px;padding:12px 20px}
 .btn-p{background:#B02A2A;color:#fff;width:100%}
 .btn-p:disabled{opacity:.55;cursor:default}
-.btn-g{background:#F3F0E9;color:#5b5560;font-size:12px;padding:8px 14px}
-.photo-box{border:2px dashed #D9CFC0;border-radius:14px;padding:22px 14px;text-align:center;cursor:pointer}
-.photo-box:active{background:#FAF6EE}
+.btn-g{background:#F3F4F6;color:#4B5563;font-size:12px;padding:8px 14px}
+.btn-supply{background:#B91C1C;color:#fff;font-size:13.5px;padding:10px 22px;margin-top:10px}
+.btn-supply:disabled{opacity:.55;cursor:default}
+.card{background:#FFFFFF;border:1px solid #E8ECF2;border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 2px 10px rgba(31,41,55,.05)}
+.photo-box{border:2px dashed #D6DCE4;border-radius:14px;padding:22px 14px;text-align:center;cursor:pointer}
+.photo-box:active{background:#F7F9FB}
 .photo-box .big{font-size:34px}
 .photo-box p{font-size:13px;font-weight:700;margin-top:6px}
-.photo-box span{display:block;font-size:11px;color:#B3AC9E;margin-top:3px}
+.photo-box span{display:block;font-size:11px;color:#9CA3AF;margin-top:3px}
 #imgPrev{max-width:100%;max-height:300px;border-radius:10px;display:block;margin:0 auto}
-.prog{height:8px;background:#F0E9DC;border-radius:99px;overflow:hidden;margin-top:10px}
+.prog{height:8px;background:#EEF1F5;border-radius:99px;overflow:hidden;margin-top:10px}
 .prog i{display:block;height:100%;background:linear-gradient(90deg,#B02A2A,#DC2626);width:0%;transition:width .3s}
-.hint{font-size:11px;color:#B3AC9E;margin-top:6px;line-height:1.6}
-label.lb{display:block;font-size:12px;font-weight:800;color:#6B6558;margin-bottom:6px}
-textarea#ocrText{width:100%;min-height:120px;border:1.5px solid #E4DACA;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.7;font-family:inherit;background:#fff;resize:vertical}
-.match{border:1.5px solid #E4DACA;border-radius:12px;padding:12px;margin-top:10px;background:#fff}
+.hint{font-size:11px;color:#9CA3AF;margin-top:6px;line-height:1.6}
+label.lb{display:block;font-size:12px;font-weight:800;color:#4B5563;margin-bottom:6px}
+textarea#ocrText{width:100%;min-height:120px;border:1.5px solid #E8ECF2;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.7;font-family:inherit;background:#fff;resize:vertical}
+.match{border:1.5px solid #E8ECF2;border-radius:12px;padding:12px;margin-top:10px;background:#fff}
 .match .mh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .match .mt{font-size:13px;font-weight:800;color:#B02A2A}
-.match .ms{font-size:11px;color:#8A8378}
-.match .mq{font-size:13px;line-height:1.7;margin-top:8px;color:#3a3630}
-.match .ma{font-size:12.5px;line-height:1.8;margin-top:8px;color:#5b5560;background:#F7F5F0;border-radius:10px;padding:9px 11px}
+.match .ms{font-size:11px;color:#6B7280}
+.match .mq{font-size:13px;line-height:1.7;margin-top:8px;color:#1F2937}
+.match .ma{font-size:12.5px;line-height:1.8;margin-top:8px;color:#4B5563;background:#F5F7FA;border-radius:10px;padding:9px 11px}
 .match a{color:#B02A2A;font-weight:700;font-size:12.5px;text-decoration:none}
-.ai-out{white-space:pre-wrap;font-size:13.5px;line-height:1.9;margin-top:10px;color:#3a3630}
+.ai-out{white-space:pre-wrap;font-size:13.5px;line-height:1.9;margin-top:10px;color:#1F2937}
 .tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:99px;padding:3px 9px}
-.none{margin-top:10px;font-size:12.5px;color:#8A8378;background:#F7F5F0;border-radius:10px;padding:10px 12px;line-height:1.7}
+.none{margin-top:10px;font-size:12.5px;color:#6B7280;background:#F5F7FA;border-radius:10px;padding:10px 12px;line-height:1.7}
 .crop-wrap{position:relative;overflow:hidden;border-radius:12px;background:#141210;width:fit-content;max-width:100%;margin:0 auto}
 .crop-wrap img{display:block;max-width:100%;max-height:58vh;width:auto;height:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
 .crop-box{position:absolute;border:2.5px solid #FFD54D;border-radius:4px;box-shadow:0 0 0 9999px rgba(10,8,6,.55);cursor:move;touch-action:none}
@@ -46,19 +52,27 @@ textarea#ocrText{width:100%;min-height:120px;border:1.5px solid #E4DACA;border-r
 .crop-h.bl{left:-13px;bottom:-13px;cursor:nesw-resize}
 .crop-h.br{right:-13px;bottom:-13px;cursor:nwse-resize}
 .hist-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-.hist-item{border:1.5px solid #E4DACA;border-radius:12px;padding:10px 12px;margin-top:8px;background:#fff;cursor:pointer}
-.hist-item .ht{font-size:13px;font-weight:700;color:#3a3630;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hist-item .hs{font-size:11px;color:#8A8378;margin-top:3px;line-height:1.6}
-.home{display:inline-flex;align-items:center;gap:4px;color:#8A8378;font-size:12px;text-decoration:none;margin-bottom:10px}
+.hist-item{border:1.5px solid #E8ECF2;border-radius:12px;padding:10px 12px;margin-top:8px;background:#fff;cursor:pointer}
+.hist-item .ht{font-size:13px;font-weight:700;color:#1F2937;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist-item .hs{font-size:11px;color:#6B7280;margin-top:3px;line-height:1.6}
+.home{display:inline-flex;align-items:center;gap:4px;color:#6B7280;font-size:12px;text-decoration:none;margin-bottom:10px}
 </style>
 <link rel="stylesheet" href="./assets/yc-pc-frame.css?v=1">
-<script src="./assets/yc-pc-frame.js?v=1" defer></script>
+<!-- PC导航条已下线（12-12站长令）：全站统一左侧边栏导航，独立页不再注入第二套顶部导航；仅保留宽屏样式层 -->
 </head>
 <body>
 <div class="wrap">
   <a class="home" href="./index.html">‹ 返回首页</a>
   <h1>📷 拍题讲解</h1>
-  <p class="sub">拍一道题 → 框住题目 → AI 先认出题目文字给你核对 → 确认无误再讲解：这是什么题、最简单的解法、过程和答案。认错的字随手改掉，讲得才准。真题卷、练习册、讲义上的题都能拍。</p>
+  <div class="flow">拍一道题 → AI 识别题目 → 语音讲解思路与考点</div>
+  <p class="sub">真题卷、练习册、讲义上的题都能拍。AI 先认出题目文字给你核对，认错的字随手改掉，讲得才准：这是什么题、最简单的解法、过程和答案。</p>
+
+  <div class="supply">
+    <div class="st">📷 需要修改/补充的题目：可拍照上传，补充进题库供全站使用</div>
+    <p>发现题目答案有误、题干有错字，或者题库里还没有的好题？点下面按钮拍下来传给教研组，核对通过后就补充进题库，全站同学都能刷到。上传的题目请拍清楚题干和选项。</p>
+    <button class="btn btn-supply" id="supplyPick">📷 拍照上传题目（补充/修改）</button>
+    <span id="supplyMsg" style="display:none;font-size:12px;color:#15803D;font-weight:700;margin-left:10px"></span>
+  </div>
 
   <div class="card">
     <label class="lb">第 1 步 · 拍题或选照片</label>
@@ -89,6 +103,8 @@ textarea#ocrText{width:100%;min-height:120px;border:1.5px solid #E4DACA;border-r
     <label class="lb">第 3 步 · 点提交，AI 先认字，你核对后再讲解</label>
     <textarea id="ocrText" placeholder="AI 认出的题目文字会出现在这里，认错的地方直接改；也可以手动输入题目文字"></textarea>
     <button class="btn btn-p" id="goAi" style="margin-top:12px;width:100%">✦ 提交 · AI 讲解这道题</button>
+    <button class="btn btn-supply" id="supplyGo" style="width:100%">📚 补充进题库（供全站使用）</button>
+    <p class="hint" style="text-align:center">发现题目有错或题库没有？核对完文字点上面按钮，教研组核对后补充进题库。</p>
     <div id="confirmBar" style="display:none;margin-top:10px;background:#FDF6E3;border:1.5px solid #EAD9A8;border-radius:12px;padding:10px 12px">
       <p style="font-size:12.5px;font-weight:700;color:#8A6D1F;line-height:1.7">上面是 AI 认出的题目文字，请核对一遍：认错字直接改对，没问题再点下面按钮——文字对了，讲解才不会跑偏。</p>
       <button class="btn btn-p" id="confirmGo" style="margin-top:8px;width:100%">✓ 没错，开始讲解</button>
@@ -420,6 +436,83 @@ textarea#ocrText{width:100%;min-height:120px;border:1.5px solid #E4DACA;border-r
     track('yc_scan_confirm');
     doExplain(document.getElementById('ocrText').value.trim(), this);
   });
+
+  /* ===== 题目补充/纠错上传：拍照认字后一键提交教研组，核对后补充进全站题库 =====
+     走站点统一云池（textdb），只传学生核对过的题目文字；本机留底，断网自动补传 */
+  var SUPPLY_KEY = 'ycgk-qsupply-v1';
+  var SUPPLY_PEND = 'yc_scan_supply_pending_v1';
+  var SUPPLY_GET = ['https://textdb.online/' + SUPPLY_KEY, 'https://textdb.dev/api/data/' + SUPPLY_KEY];
+  var SUPPLY_PUT = [
+    function(v){ return fetch('https://textdb.online/update/?key=' + encodeURIComponent(SUPPLY_KEY) + '&value=' + encodeURIComponent(v)); },
+    function(v){ return fetch('https://textdb.dev/api/data/' + SUPPLY_KEY, { method:'POST', headers:{'Content-Type':'text/plain'}, body:v }); }
+  ];
+  function supplyMsg(t, ok){
+    var el = document.getElementById('supplyMsg');
+    el.textContent = t; el.style.display = 'inline-block';
+    el.style.color = ok ? '#15803D' : '#B91C1C';
+  }
+  function supplyPendLoad(){ try{ return JSON.parse(localStorage.getItem(SUPPLY_PEND) || '[]'); }catch(e){ return []; } }
+  function supplyPendSave(a){ try{ localStorage.setItem(SUPPLY_PEND, JSON.stringify(a.slice(-50))); }catch(e){} }
+  function supplyPush(item, done){
+    /* 先取双源合并，再写入双通道（与全站报错池同一套机制） */
+    Promise.allSettled(SUPPLY_GET.map(function(u){ return fetch(u, {cache:'no-store'}).then(function(r){ return r.text(); }); }))
+      .then(function(rs){
+        var list = [];
+        for (var i = 0; i < rs.length; i++) {
+          if (rs[i].status !== 'fulfilled') continue;
+          try { var d = JSON.parse(rs[i].value); if (d && Array.isArray(d.list)) list = list.concat(d.list); } catch(e){}
+        }
+        var seen = {}, merged = [];
+        for (var j = 0; j < list.length; j++) { if (list[j] && list[j].id && !seen[list[j].id]) { seen[list[j].id] = 1; merged.push(list[j]); } }
+        merged.unshift(item);
+        if (merged.length > 300) merged = merged.slice(0, 300);
+        return Promise.allSettled(SUPPLY_PUT.map(function(f){ return f(JSON.stringify({ list: merged })); }));
+      })
+      .then(function(wr){
+        var ok = wr && wr.some && wr.some(function(x){ return x.status === 'fulfilled'; });
+        done(ok);
+      });
+  }
+  function supplySubmit(){
+    var q = document.getElementById('ocrText').value.trim();
+    if (q.length < 6) { supplyMsg('先把题目文字补全（拍照认字或手动输入）', false); return; }
+    var btn = document.getElementById('supplyGo');
+    btn.disabled = true; btn.textContent = '正在上传…';
+    var item = { id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+                 t: Date.now(), q: q.slice(0, 2000), src: 'scan', hasImg: !!lastCropCanvas };
+    track('yc_scan_supply');
+    supplyPush(item, function(ok){
+      btn.disabled = false; btn.textContent = '📚 补充进题库（供全站使用）';
+      if (ok) {
+        supplyMsg('✓ 上传成功，教研组核对后补充进题库', true);
+        track('yc_scan_supply_ok');
+      } else {
+        var pend = supplyPendLoad(); pend.push(item); supplyPendSave(pend);
+        supplyMsg('这会儿网络不通，已存到本机，下次打开本页自动补传', false);
+      }
+    });
+  }
+  document.getElementById('supplyGo').addEventListener('click', supplySubmit);
+  /* 上传按钮与拍照入口共用同一个选图器：点了就进同一条拍照流程 */
+  document.getElementById('supplyPick').addEventListener('click', function(){
+    track('yc_scan_supply_pick');
+    file.click();
+  });
+  /* 断网补传：进页面时把上次没传出去的题目补上 */
+  (function supplyRetry(){
+    var pend = supplyPendLoad();
+    if (!pend.length) return;
+    var rest = [], doneN = 0;
+    pend.forEach(function(item){
+      supplyPush(item, function(ok){ if (!ok) rest.push(item); doneN++; });
+    });
+    var iv = setInterval(function(){
+      if (doneN < pend.length) return; /* 全部有结果再落盘，避免半途覆盖 */
+      clearInterval(iv);
+      supplyPendSave(rest);
+      if (pend.length - rest.length > 0) supplyMsg('✓ 上次未传出的 ' + (pend.length - rest.length) + ' 道题已补传', true);
+    }, 800);
+  })();
 })();
 </script>
 </body>

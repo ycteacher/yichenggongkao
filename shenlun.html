@@ -83,26 +83,26 @@
 
   /* ===== 电脑宽版专属布局（仅≥1024px生效，与手机版完全独立）===== */
   @media (min-width:1024px){
-    /* —— 题目列表：三列卡片网格 —— */
-    .sl-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;}
+    /* —— 题目列表：三列卡片网格（12-12满屏令：卡片放大、间距加宽） —— */
+    .sl-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;}
     .sl-list .sl-head,.sl-list .sl-stats,.sl-list .sl-tip,.sl-list .sl-resume,.sl-list .sl-chips{grid-column:1/-1;}
-    .sl-list .card{margin-top:0!important;display:flex;flex-direction:column;}
+    .sl-list .card{margin-top:0!important;display:flex;flex-direction:column;padding:22px 24px!important;}
     .sl-list .card p:last-child{margin-bottom:0;}
     .sl-list .sl-head{padding:4px 2px 2px;}
-    .sl-list .sl-head h1{font-size:26px!important;}
-    .sl-list .sl-stats p{font-size:26px!important;}
-    .sl-list .sl-chips{display:flex;flex-wrap:wrap;gap:10px;}
-    .sl-list .sl-chips .chip{font-size:13px;padding:8px 18px;}
-    /* —— 作答页：左材料右作答双栏 —— */
-    .sl-practice{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;}
+    .sl-list .sl-head h1{font-size:30px!important;}
+    .sl-list .sl-stats p{font-size:30px!important;}
+    .sl-list .sl-chips{display:flex;flex-wrap:wrap;gap:12px;}
+    .sl-list .sl-chips .chip{font-size:14px;padding:9px 22px;}
+    /* —— 作答页：左材料右作答双栏（作答区铺满视口高度） —— */
+    .sl-practice{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;}
     .sl-practice .sl-head{grid-column:1/-1;padding:4px 2px 2px;}
-    .sl-practice .sl-head h1{font-size:26px!important;}
+    .sl-practice .sl-head h1{font-size:30px!important;}
     .sl-practice .sl-mat{grid-column:1;grid-row:2;margin-top:0!important;}
     .sl-practice .sl-req{grid-column:1;grid-row:3;margin-top:0!important;}
     .sl-practice .sl-ans{grid-column:2;grid-row:2/span 2;margin-top:0!important;position:sticky;top:76px;}
     .sl-practice #reviewBox,.sl-practice #aiBox,.sl-practice .sl-hist{grid-column:1/-1;}
     .sl-practice .material-para{font-size:15px;line-height:2;}
-    .sl-practice textarea.ans{min-height:560px;}
+    .sl-practice textarea.ans{min-height:calc(100vh - 320px);}
     /* —— 弹窗加宽 —— */
     .modal{max-width:960px!important;}
     .modal pre.prompt,.modal .prompt{font-size:14px;}
@@ -115,7 +115,8 @@
 <style>
 @media (min-width:1024px){
   body{background:#FFFFFF !important}
-  #app{max-width:1160px !important;margin:0 auto !important;padding-left:24px !important;padding-right:24px !important}
+  /* 12-12站长令「满屏」：容器铺满全宽，不再缩在中间一条（提高优先级压过宽屏层的1160px限定） */
+  #app,html body.yc-pc-on #app{max-width:100% !important;margin:0 !important;padding-left:28px !important;padding-right:28px !important;min-height:calc(100vh - 60px)}
   .card{border-radius:18px !important}
 }
 #loading{color:#4A463F !important;font-size:15px !important}
