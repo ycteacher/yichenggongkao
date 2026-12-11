@@ -58,9 +58,31 @@ body {
 .mic-btn.listening { background:linear-gradient(135deg,#15803D,#22A355); }
 .mic-btn.speaking { background:#8A94A6; cursor:not-allowed; }
 .mic-btn.thinking { background:#8A94A6; cursor:progress; }
+/* 说话波纹（12-11 站长令：说话时要有波纹） */
+.wave { display:none; align-items:flex-end; justify-content:center; gap:4px; height:22px; margin-bottom:8px; }
+.wave.on { display:flex; }
+.wave i { width:4px; height:8px; border-radius:2px; background:#15803D; animation:wv .9s ease-in-out infinite; }
+.wave i:nth-child(1){animation-delay:0s}
+.wave i:nth-child(2){animation-delay:.12s}
+.wave i:nth-child(3){animation-delay:.24s}
+.wave i:nth-child(4){animation-delay:.36s}
+.wave i:nth-child(5){animation-delay:.48s}
+.wave.sv i { background:#8A94A6; animation-duration:1.3s; }
+@keyframes wv { 0%,100%{height:6px} 50%{height:22px} }
 /* 打字兜底 */
 .type-row { display:none; gap:8px; margin-top:10px; }
 .type-row.on { display:flex; }
+/* 实时转写框（12-11 站长令：说话时文字实时显示在中间） */
+.live-box {
+  display:flex; flex-direction:column; gap:4px;
+  border:1.5px dashed #B9C6D8; border-radius:14px; background:#F8FAFC;
+  padding:10px 14px; margin-bottom:10px; min-height:58px;
+}
+.live-box.hot { border-color:#15803D; background:#F0F9F3; }
+.live-hint { font-size:11px; color:#8A94A6; }
+.live-box.hot .live-hint { color:#15803D; font-weight:600; }
+.live-txt { font-size:15px; line-height:1.6; color:#1F2A44; word-break:break-word; min-height:22px; }
+.live-txt:empty::before { content:'（你说的内容会实时显示在这里）'; color:#B9C6D8; font-size:13px; }
 .type-row input {
   flex:1; border:1px solid #D7DEE9; border-radius:20px; padding:10px 16px; font-size:15px; outline:none;
 }
@@ -107,6 +129,11 @@ body {
 <div class="iv-state" id="stateBar"></div>
 
 <footer class="iv-foot">
+  <div class="live-box" id="liveBox" hidden>
+    <span class="live-hint" id="liveHint">正在听你说…</span>
+    <span class="live-txt" id="liveTxt"></span>
+  </div>
+  <div class="wave" id="wave" hidden><i></i><i></i><i></i><i></i><i></i></div>
   <div class="mic-wrap">
     <button class="mic-btn" type="button" id="micBtn">🎤 开始面试</button>
   </div>
@@ -155,7 +182,13 @@ var OPENING = '考生你好，欢迎参加本次面试。下面开始第一题�
 function $(id){ return document.getElementById(id); }
 var chat = $('chat'), stateBar = $('stateBar'), micBtn = $('micBtn'),
     typeRow = $('typeRow'), typeInput = $('typeInput'), typeSend = $('typeSend'),
-    endBtn = $('endBtn'), mask = $('mask'), dlgTitle = $('dlgTitle'), dlgBody = $('dlgBody'), dlgOk = $('dlgOk');
+    endBtn = $('endBtn'), mask = $('mask'), dlgTitle = $('dlgTitle'), dlgBody = $('dlgBody'), dlgOk = $('dlgOk'),
+    liveBox = $('liveBox'), liveTxt = $('liveTxt'), liveHint = $('liveHint');
+
+/* 实时转写框 */
+function liveShow(){ liveBox.hidden = false; liveBox.classList.add('hot'); liveHint.textContent = '正在听你说…'; }
+function liveSet(t){ liveTxt.textContent = t || ''; }
+function liveHide(){ liveBox.hidden = true; liveBox.classList.remove('hot'); liveTxt.textContent = ''; }
 
 function setState(txt, cls){
   stateBar.textContent = txt || '';
@@ -185,14 +218,15 @@ function showDialog(title, body){
 dlgOk.addEventListener('click', function(){ mask.classList.remove('on'); });
 
 /* ================= 语音合成（嘴） ================= */
+/* 12-11 站长令：声音要好听——优先挑各平台音质最好的中文音色，语速略放缓更自然 */
 var zhVoice = null;
 function pickVoice(){
   var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
   if (!vs.length) return;
-  var pref = ['Ting-Ting','Tingting','Xiaoxiao','XiaoXiao','Meijia','Sinji'];
+  var pref = ['Xiaoxiao','Xiao-Xiao','XiaoXiao','Yu-Shu','Yushu','Ting-Ting','Tingting','Google 普通话','Google Mandarin','Huihui','Yaoyao','Kangkang','Li-mu','Limu','Meijia','Sinji'];
   for (var i = 0; i < pref.length; i++) {
     for (var j = 0; j < vs.length; j++) {
-      if (vs[j].name.indexOf(pref[i]) > -1) { zhVoice = vs[j]; return; }
+      if (vs[j].name.indexOf(pref[i]) > -1 && /^zh/i.test(vs[j].lang)) { zhVoice = vs[j]; return; }
     }
   }
   for (var k = 0; k < vs.length; k++) {
@@ -209,13 +243,13 @@ function speak(text, onDone){
   var u = new SpeechSynthesisUtterance(text);
   u.lang = 'zh-CN';
   if (zhVoice) u.voice = zhVoice;
-  u.rate = 1; u.pitch = 1;
+  u.rate = 0.95; u.pitch = 1;
   var done = false;
   function fin(){ if (!done) { done = true; if (onDone) onDone(); } }
   u.onend = fin;
   u.onerror = fin;
   /* 兜底：部分安卓 onend 不触发，按字数估算最长等待 */
-  var guard = setTimeout(fin, Math.max(4000, text.length * 420));
+  var guard = setTimeout(fin, Math.max(4000, text.length * 460));
   u.onend = function(){ clearTimeout(guard); fin(); };
   u.onerror = function(){ clearTimeout(guard); fin(); };
   speechSynthesis.speak(u);
@@ -225,6 +259,26 @@ function speak(text, onDone){
 var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 var rec = null, listening = false, wantListen = false, emptyRestarts = 0;
 var inited = false;
+/* iOS 兼容（12-11 站长令）：苹果手机 SpeechRecognition 可能开麦后永远不返回结果也不触发 onend，
+   页面卡在「正在听」。加看门狗：开麦后一段时间无任何识别事件 → 判定通道不可用，自动切打字。 */
+var IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+var wdTimer = null, gotResultEver = false, voiceBroken = false;
+function clearWatchdog(){ if (wdTimer) { clearTimeout(wdTimer); wdTimer = null; } }
+function armWatchdog(ms){
+  clearWatchdog();
+  wdTimer = setTimeout(function(){
+    if (!listening) return;
+    voiceBroken = true;
+    hardStopVoice();
+    enableTyping('这台手机的语音识别暂时收不到结果（苹果手机对网页语音支持不稳定），已切换为打字作答，面试官点评仍会语音播报。');
+    setMic('idle');
+  }, ms || 7000);
+}
+function hardStopVoice(){
+  listening = false; wantListen = false;
+  clearWatchdog();
+  if (rec) { try { rec.abort(); } catch(e){} }
+}
 
 function initRec(){
   if (!SR) return false;
@@ -241,23 +295,30 @@ function initRec(){
 }
 var interimBubble = null;
 function onRecResult(e){
+  gotResultEver = true;
+  clearWatchdog();
   var fin = '', interim = '';
   for (var i = e.resultIndex; i < e.results.length; i++) {
     if (e.results[i].isFinal) fin += e.results[i][0].transcript;
     else interim += e.results[i][0].transcript;
   }
   if (interim) {
-    if (!interimBubble) interimBubble = addBubble('me', interim, true);
-    else { interimBubble.textContent = interim; interimBubble.classList.add('interim'); scrollBottom(); }
+    /* 12-11 站长令：说话内容实时进中间转写框 */
+    liveShow();
+    liveSet(interim);
+    scrollBottom();
+    armWatchdog(12000);   /* 有中间结果但迟迟不出最终结果：再等 12 秒 */
   }
   if (fin) {
-    if (interimBubble) { interimBubble.textContent = fin; interimBubble.classList.remove('interim'); interimBubble = null; }
-    else addBubble('me', fin);
+    liveHide();
+    addBubble('me', fin);
     listening = false; wantListen = false;
+    clearWatchdog();
     sendToAI(fin.trim());
   }
 }
 function onRecError(e){
+  clearWatchdog();
   listening = false;
   if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
     wantListen = false;
@@ -285,12 +346,16 @@ function onRecEnd(){
       setTimeout(function(){ if (wantListen) startListening(true); }, 350);
     } else {
       wantListen = false;
+      liveHide();
       setState('等待你点击麦克风继续作答');
       setMic('idle');
     }
+  } else {
+    liveHide();
   }
 }
 function startListening(auto){
+  if (voiceBroken) { enableTyping(); typeInput.focus(); return; }
   if (!rec && !initRec()) { enableTyping('当前浏览器不支持语音识别，已切换为打字作答。'); return; }
   if (listening) return;
   wantListen = true;
@@ -298,13 +363,16 @@ function startListening(auto){
   try {
     rec.start();
     listening = true;
+    liveShow();
     setState(auto ? '面试官说完了，请作答（说完停顿即自动提交）' : '正在听你说话…（说完停顿即自动提交）', 'listening');
     setMic('listening');
+    armWatchdog(7000);   /* iOS 兜底：7 秒无任何识别事件 → 自动切打字，绝不卡死 */
   } catch(e) { /* start 异常（已在运行等）静默 */ }
 }
 function stopListening(){
   wantListen = false;
   listening = false;
+  clearWatchdog();
   if (rec) { try { rec.abort(); } catch(e){} }
 }
 
@@ -367,9 +435,16 @@ function aiReply(text){
 }
 
 /* ================= 按钮状态 ================= */
+function setWave(mode){
+  var w = $('wave');
+  if (!w) return;
+  if (mode === 'listening' || mode === 'speaking') { w.hidden = false; w.className = 'wave on' + (mode === 'speaking' ? ' sv' : ''); }
+  else { w.hidden = true; w.className = 'wave'; }
+}
 function setMic(mode){
   micBtn.classList.remove('listening','speaking','thinking');
-  if (mode === 'listening') { micBtn.classList.add('listening'); micBtn.textContent = '🎤 正在听你说…点按可打断'; }
+  setWave(mode);
+  if (mode === 'listening') { micBtn.classList.add('listening'); micBtn.textContent = '🎤 正在听你说…点按停止'; }
   else if (mode === 'speaking') { micBtn.classList.add('speaking'); micBtn.textContent = '🔊 面试官正在说…'; }
   else if (mode === 'thinking') { micBtn.classList.add('thinking'); micBtn.textContent = '⏳ 面试官思考中…'; }
   else micBtn.textContent = '🎤 按下说话';
@@ -416,6 +491,7 @@ function startInterview(){
   }
   if (!window.speechSynthesis) enableTyping('当前浏览器不支持语音播报，面试官的话会以文字显示。');
   if (!SR && !initRec()) enableTyping('当前浏览器不支持语音识别，已切换为打字作答。');
+  if (IS_IOS && SR) addSysTip('苹果手机提示：iOS 对网页语音识别支持不稳定，如果说了话没反应，稍等几秒会自动切换打字作答，面试官点评不受影响。');
 
   /* 开场：内置首题，播报完自动开麦 */
   addBubble('ai', OPENING);
@@ -430,12 +506,21 @@ function startInterview(){
 micBtn.addEventListener('click', function(){
   if (!started) { startInterview(); return; }
   if (busy) return;
-  if (listening) { stopListening(); setState('已暂停，点麦克风继续'); setMic('idle'); }
-  else startListening(false);
+  if (listening) {
+    /* 手动停止：转写框里已有话就当作答案提交，不丢你说的话 */
+    var said = (liveTxt.textContent || '').trim();
+    stopListening();
+    liveHide();
+    if (said) { addBubble('me', said); sendToAI(said); }
+    else { setState('已暂停，点麦克风继续'); setMic('idle'); }
+  } else startListening(false);
 });
 endBtn.addEventListener('click', function(){
-  stopListening();
-  if (window.speechSynthesis) speechSynthesis.cancel();
+  try {
+    stopListening();
+    liveHide();
+    if (window.speechSynthesis) speechSynthesis.cancel();
+  } catch(e) {}
   addSysTip('本次面试已结束。坚持每天开口练，考场就不慌。');
   endBtn.hidden = true;
   started = false;
@@ -450,7 +535,7 @@ endBtn.addEventListener('click', function(){
 
 /* 页面隐藏时收摊 */
 document.addEventListener('visibilitychange', function(){
-  if (document.hidden) { stopListening(); if (window.speechSynthesis) speechSynthesis.cancel(); }
+  if (document.hidden) { stopListening(); liveHide(); if (window.speechSynthesis) speechSynthesis.cancel(); }
 });
 })();
 </script>
