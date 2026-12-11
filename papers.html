@@ -73,7 +73,7 @@ h1{font-size:21px;font-weight:800;text-align:center}
 (function(){
 'use strict';
 /* 筛选chip（对标 BALA 行测题库版式）：全部/国考/省考/冲刺/事业单位 + 地区 */
-var CHIPS=[['all','全部'],['gk','国考'],['sk','省考'],['cc','冲刺'],['sy','事业单位'],['江苏','江苏'],['山东','山东'],['浙江','浙江'],['北京','北京']];
+var CHIPS=[['all','全部'],['gk','国考'],['sk','省考'],['cc','冲刺'],['sy','事业单位'],['江苏','江苏'],['山东','山东'],['浙江','浙江'],['北京','北京'],['四川','四川'],['广东','广东'],['天津','天津']];
 function chipMatch(k,p){
   if(k==='all')return true;
   if(k==='gk')return p.tag==='国考押题卷'||p.tag==='国考卷';
@@ -92,7 +92,16 @@ var REGIONS=[
  {name:'2027浙江省考行测全真预测卷',href:'./zj-full.html',tag:'浙江',count:135,diff:5},
  {name:'2027北京市考行测全真预测卷',href:'./bj-full.html',tag:'北京',count:135,diff:5}
 ];
-var ALL=papers.concat(REGIONS);
+/* 12·6省考网友回忆版（对答案专区数据，持续更新；只上完整可还原的题） */
+var HUIXIANG=[
+ {name:'2026天津市考行测·网友回忆版',href:'./duisheng.html#prov-天津',tag:'天津',count:13,diff:4,note:'12·6省考网友回忆整理 · 带参考答案与解析 · 持续更新'},
+ {name:'2026山东省考行测·网友回忆版',href:'./duisheng.html#prov-山东',tag:'山东',count:10,diff:4,note:'12·6省考网友回忆整理 · 带参考答案与解析 · 持续更新'},
+ {name:'2026四川省考行测·网友回忆版',href:'./duisheng.html#prov-四川',tag:'四川',count:6,diff:4,note:'12·5-6省考网友回忆整理 · 带参考答案与解析 · 持续更新'},
+ {name:'2026江苏省考行测·网友回忆版',href:'./duisheng.html#prov-江苏',tag:'江苏',count:4,diff:4,note:'12·6省考网友回忆整理 · 带参考答案与解析 · 持续更新'},
+ {name:'2026浙江省考行测·网友回忆版',href:'./duisheng.html#prov-浙江',tag:'浙江',count:3,diff:4,note:'12·6省考网友回忆整理 · 带参考答案与解析 · 持续更新'},
+ {name:'2026广东省考行测·网友回忆版',href:'./duisheng.html#prov-广东',tag:'广东',count:1,diff:4,note:'12·6省考网友回忆整理 · 带参考答案与解析 · 持续更新'}
+];
+var ALL=papers.concat(REGIONS,HUIXIANG);
 var cur='all',kw='';
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function stars(d){return d>=5?'★★★★★':d>=4?'★★★★':'★★★'}
