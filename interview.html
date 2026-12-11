@@ -208,7 +208,11 @@ function initEp(){
   return loadEp('./assets/ai-endpoint.json?t=' + Date.now())
     .catch(function(){ return loadEp(COS_BASE + 'assets/ai-endpoint.json?t=' + Date.now()); })
     .then(function(j){ if (j && j.url) { ep = j; return true; } return false; })
-    .catch(function(){ return false; });
+    .catch(function(){
+      /* 双源都失败时用硬编码兜底（12-11 站长令：换可用通道） */
+      ep = { url:'https://text.pollinations.ai/openai', key:'', model:'openai-fast' };
+      return true;
+    });
 }
 /* 12-11 真机修复：全局异常上报驾驶舱 ycgk-err-v1，限速防风暴，失败静默不阻塞主流程 */
 var lastErrReport = 0;
@@ -622,7 +626,7 @@ function attempt(n, useStream){
   }
   var msgs = [{ role:'system', content:SYS_PROMPT }].concat(history);
   fetch(ep.url, { method:'POST',
-      headers: { 'Content-Type':'application/json', 'Authorization':'Bearer ' + ep.key },
+      headers: { 'Content-Type':'application/json', 'Authorization':'Bearer ' + (ep.key || '') },
       body: JSON.stringify({ model:ep.model, temperature:0.6, stream:useStream, messages:msgs }) })
     .then(function(r){
       if (!r.ok) return r.json().catch(function(){ return null; }).then(function(d){ throw new Error((d && d.error && d.error.message) || ('HTTP ' + r.status)); });
