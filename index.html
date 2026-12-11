@@ -7462,7 +7462,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   var CALC_CATS = [
     { g: '📈 增长类', items: [
       { t: '增长量 = 现期 − 基期', f: '增长量 = 现期量 − 基期量', tip: '尾数法：两数尾数相减，直接锁定答案尾数。',
-        gen: function () { var b = 100 + Math.floor(Math.random()*900), d = 12 + Math.floor(Math.random()*180); return { q: '某市产值现期 ' + (b+d) + ' 亿元、基期 ' + b + ' 亿元，增长量是多少亿元？', a: d, steps: ['增长量 = 现期 − 基期', '= ' + (b+d) + ' − ' + b, '= ' + d + ' 亿元'], tip: '尾数法：' + ((b+d)%10) + ' − ' + (b%10) + ' 得尾数 ' + (d%10) + '。' }; } },
+        gen: function () { var b = 100 + Math.floor(Math.random()*900), d = 12 + Math.floor(Math.random()*180); return { q: '某市产值现期 ' + (b+d) + ' 亿元、基期 ' + b + ' 亿元，增长量是多少亿元？', a: d, steps: ['增长量 = 现期 − 基期', '= ' + (b+d) + ' − ' + b, '= ' + d + ' 亿元'], tip: '尾数法核对：答案末位应为 ' + (d%10) + '；若个位不够减需向十位借位，直接看选项末位更快。' }; } },
       { t: '增长率 = 增长量 / 基期', f: '增长率 r = (现期−基期) / 基期 = 增长量 / 基期', tip: '现期÷基期−1 也可；结果保留一位小数。',
         gen: function () { var b = 200 + Math.floor(Math.random()*800), d = 20 + Math.floor(Math.random()*180); var p = Math.round(d/b*1000)/10; return { q: '产值由基期 ' + b + ' 增至现期 ' + (b+d) + '，增长率约多少%（保留1位小数）？', a: p, steps: ['增长率 = 增长量 / 基期', '增长量 = ' + (b+d) + ' − ' + b + ' = ' + d, '= ' + d + ' / ' + b + ' ≈ ' + p + '%'], tip: '先算增长量再除基期；别用现期做分母。' }; } },
       { t: '基期 = 现期 / (1+r)', f: '基期量 = 现期量 ÷ (1 + 增长率)', tip: '增长率为负（下降）时用 1−|r|。',
