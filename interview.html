@@ -520,7 +520,7 @@ function initEp(){
     .then(function(j){ if (j && j.url) { ep = j; return true; } return false; })
     .catch(function(){
       /* 双源都失败时用硬编码兜底（12-11 站长令：换可用通道） */
-      ep = { url:'https://text.pollinations.ai/openai', key:'', model:'openai-fast' };
+      ep = { url:'https://api.deepseek.com/chat/completions', key:'sk-d2fafd70e9704cd3833113d70dc2690b', model:'deepseek-chat' };
       return true;
     });
 }
