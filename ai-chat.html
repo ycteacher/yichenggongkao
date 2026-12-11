@@ -98,7 +98,7 @@ function send(){
   hist.push({ role: 'user', content: q });
   var pend = bubble('think', '萌萌在想');
   var msgs = [{ role: 'system', content: SYS }].concat(hist.slice(-12));
-  /* 备用通道：主通道挂起/超时/报错时自动切换（2026-12-11站长令「一直思考+网络不通畅」修复） */
+  /* 双通道：Pollinations 优先（2026-12-11晚 agnes 持续挂起，站长令「只要稳定」临时提主），agnes 恢复后换回 */
   var FB_EP = { url: 'https://text.pollinations.ai/openai', key: '', model: 'openai' };
   function ask(useFb){
     var ch = useFb ? FB_EP : ep;
@@ -111,10 +111,10 @@ function send(){
     }
     btn.disabled = true; btn.textContent = '发送中…';
     var fin = false;
-    var timer = setTimeout(function(){ fail(new Error('fetch timeout')); }, useFb ? 45000 : 20000);
+    var timer = setTimeout(function(){ fail(new Error('fetch timeout')); }, useFb ? 45000 : 25000);
     function fail(e){
       if (fin) return;
-      if (!useFb) { pend.textContent = '主通道没响应，换备用通道再试…'; ask(true); }
+      if (useFb) { pend.textContent = '这条通道没响应，换一条再试…'; ask(false); }
       else { fin = true; clearTimeout(timer); pend.className = 'msg err'; pend.textContent = netErrMsg(e) + '，再发一次就行'; hist.pop(); done(); }
     }
     var headers = { 'Content-Type': 'application/json' };
@@ -137,7 +137,7 @@ function send(){
         fail(e);
       });
   }
-  ask(false);
+  ask(true);
 }
 btn.addEventListener('click', send);
 inp.addEventListener('keydown', function(ev){ if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); send(); } });
