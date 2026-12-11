@@ -1196,6 +1196,23 @@ document.addEventListener('click', function(e){
     writeChk(p.balance || 0);
     refreshPtsShort();
   }
+
+  /* ---------- 等级体系 v1（12-12 站长令：积分分档段位，四字国风命名差异化） ---------- */
+  function ycTier(pts){
+    var tiers=[
+      { n: '青铜学员', min: 0,    ic: '🥉', tip: '每日打卡稳定涨分，起步段位' },
+      { n: '白银书生', min: 100,  ic: '🥈', tip: '申论 AI 批改体验 +2 次/月' },
+      { n: '黄金举人', min: 300,  ic: '🥇', tip: '解锁「高频考点资料包」下载' },
+      { n: '铂金进士', min: 800,  ic: '💠', tip: '积分获取 +10%，段位徽章点亮' },
+      { n: '钻石探花', min: 2000, ic: '💎', tip: '解锁「上岸秘籍」隐藏章节' },
+      { n: '王者状元', min: 5000, ic: '👑', tip: '王者段位 + 全站可见专属称号' }
+    ];
+    var cur=tiers[0];
+    for (var i=0;i<tiers.length;i++){ if ((pts||0)>=tiers[i].min) cur=tiers[i]; }
+    var next = null;
+    for (var j=0;j<tiers.length;j++){ if (tiers[j].min>(pts||0)){ next=tiers[j]; break; } }
+    return { cur: cur, next: next, toNext: next ? next.min-(pts||0) : 0 };
+  }
   /* ---------- 刷积分检测与持续警告 v1 ---------- */
   var PTS_CHK="yicheng-gk-points-chk-v1", CHEAT_FLAG="yicheng-gk-cheat-flag-v1", CHEAT_POOL="ycgk-cheat-v1";
   function writeChk(bal){ try{ localStorage.setItem(PTS_CHK, JSON.stringify({bal:bal, t:Date.now()})); }catch(e){} }
@@ -7023,6 +7040,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   sbGroup('数据');
   sbItem({ r: 'report', ic: '📊', t: '学习报告' });
   sbItem({ r: 'me', ic: '👤', t: '个人中心' });
+  sbItem({ r: 'experience', ic: '🎖️', t: '体验馆计划' });
   shell.appendChild(sb);
 
   var mn = el('main', 'yc-mn');
@@ -7120,7 +7138,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     /* 离开常识学习卡时清理 Enter 监听，避免切页后误触 */
     if (window.__ycCmlKey) { try { document.removeEventListener('keydown', window.__ycCmlKey); } catch (e) {} window.__ycCmlKey = null; }
     var p = parseHash();
-    if (['home', 'qbank', 'special', 'wrong', 'mokao', 'calc', 'report', 'me', 'mustread', 'assess', 'fav', 'notes', 'common', 'news', 'knowledge', 'plan', 'ai-chat', 'shenlun', 'shenlun-special', 'graph3d', 'zhice', 'zongying'].indexOf(p.r) < 0) p.r = 'home';
+    if (['home', 'qbank', 'special', 'wrong', 'mokao', 'calc', 'report', 'me', 'mustread', 'assess', 'fav', 'notes', 'common', 'news', 'knowledge', 'plan', 'ai-chat', 'shenlun', 'shenlun-special', 'graph3d', 'zhice', 'zongying', 'experience'].indexOf(p.r) < 0) p.r = 'home';
     if (quiz) {
       if (p.r === 'mokao') { quiz = null; } /* 进入模考视图即结束逐题练习 */
       else if (quiz._internal) { quiz._internal = false; /* 程序内部跳转（beginQuiz），保留答题态 */ }
@@ -7151,6 +7169,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     else if (p.r === 'calc') viewCalc();
     else if (p.r === 'report') viewReport();
     else if (p.r === 'me') viewMe();
+    else if (p.r === 'experience') viewExperience();
     else if (p.r === 'mustread') viewMustread();
     else if (p.r === 'assess') viewAssess();
     else if (p.r === 'fav') viewFav();
@@ -8378,6 +8397,52 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   }
 
   /* ---------- 视图：个人中心 ---------- */
+  /* ---------- 视图：体验馆计划（12-12 站长令：BALA结构差异化改版） ---------- */
+  function viewExperience() {
+    colMain.appendChild(el('h1', 'yc-page-h', '体验馆计划'));
+    colMain.appendChild(el('p', 'yc-page-s', '站点共建 · 体验官先行 · 反馈即奖励'));
+    var card = el('div', 'yc-card');
+    card.appendChild(el('div', 'yc-card-h', '<span class="yc-card-t">计划介绍</span>'));
+    card.appendChild(el('div', 'yc-me-row', '<span>做什么</span><b style="font-weight:400;font-size:12.5px;text-align:right;max-width:70%">申请成为「体验官」，提前试用未上线的新功能 + 提交真实使用反馈，站里据此迭代</b>'));
+    card.appendChild(el('div', 'yc-me-row', '<span>奖励</span><b style="font-weight:400;font-size:12.5px;text-align:right;max-width:70%">入选即送 <b style="color:#DC2626">+50 积分</b>；反馈被采纳再 +50；体验官徽章点亮个人中心</b>'));
+    card.appendChild(el('div', 'yc-me-row', '<span>节奏</span><b style="font-weight:400;font-size:12.5px;text-align:right;max-width:70%">每月 1 期，每期招募 20 名，随新功能批次开放</b>'));
+    colMain.appendChild(card);
+    var form = el('div', 'yc-card');
+    form.appendChild(el('div', 'yc-card-h', '<span class="yc-card-t">申请成为体验官</span></div>'));
+    var f1 = el('div', 'yc-me-row');
+    f1.innerHTML = '<span style="min-width:64px">你的昵称</span><input id="expNick" placeholder="如：上岸在望" style="padding:7px 10px;border:1px solid #E2E8F0;border-radius:8px;font-size:13px;flex:1;max-width:260px;font-family:inherit">';
+    var f2 = el('div', 'yc-me-row');
+    f2.innerHTML = '<span style="min-width:64px">怎么能找到你</span><input id="expContact" placeholder="手机号或微信号，便于站里联系" style="padding:7px 10px;border:1px solid #E2E8F0;border-radius:8px;font-size:13px;flex:1;max-width:260px;font-family:inherit">';
+    var f3 = el('div', 'yc-me-row');
+    f3.innerHTML = '<span style="min-width:64px">最想体验</span><input id="expWish" placeholder="想抢先体验的功能（越具体越好）" style="padding:7px 10px;border:1px solid #E2E8F0;border-radius:8px;font-size:13px;flex:1;max-width:260px;font-family:inherit">';
+    form.appendChild(f1); form.appendChild(f2); form.appendChild(f3);
+    var submit = el('button', 'yc-btn pri', '提交申请（+50 积分到账）');
+    submit.type='button';
+    submit.addEventListener('click', function () {
+      var nick = $('expNick').value.trim(), contact = $('expContact').value.trim(), wish = $('expWish').value.trim();
+      if (!nick || !contact) { toast('昵称和联系方式都填一下才能提交'); return; }
+      var list = rd('ycgk-exp-apply-v1') || [];
+      if (list.some(function (x) { return x.nick === nick && x.at > Date.now() - 30*864e5; })) { toast('30 天内已提交过，查查站内消息～'); return; }
+      list.unshift({ nick: nick, contact: contact, wish: wish, at: Date.now(), status: 'pending' });
+      wr('ycgk-exp-apply-v1', list.slice(0, 100));
+      try { addPoints(50, '体验官申请', '填写体验馆计划申请'); } catch (e) {}
+      toast('申请已提交！+50 积分到账，等站里审核通知');
+      form.querySelector('.yc-card-h').innerHTML = '<span class="yc-card-t">已提交 ✓ 等审核</span>';
+    });
+    form.appendChild(submit);
+    colMain.appendChild(form);
+    var priv = el('div', 'yc-card');
+    priv.appendChild(el('div', 'yc-card-h', '<span class="yc-card-t">体验官特权</span>'));
+    [
+      '🧪 新功能抢先内测（上线前 3 天）',
+      '📢 反馈直达站长，被采纳公开展示「采纳反馈」',
+      '🏅 积分获取 ×2 加成（体验期间）',
+      '🎁 内部资料包优先下载'
+    ].forEach(function (t) { priv.appendChild(el('div', 'yc-me-row', '<span style="font-size:15px">' + t + '</span>')); });
+    colMain.appendChild(priv);
+  }
+
+  /* ---------- 视图：个人中心 ---------- */
   function viewMe() {
     colMain.appendChild(el('h1', 'yc-page-h', '个人中心'));
     colMain.appendChild(el('p', 'yc-page-s', '账号 · 积分 · 备考设置'));
@@ -8385,8 +8450,20 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     colMain.appendChild(grid);
     var a = accInfo();
     var acc = el('div', 'yc-card');
-    acc.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">账号</span></div>';
+    var _tp = (a && a.tail) ? ycTier((getPoints().balance)||0) : null;
+    acc.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">账号</span>' + (_tp ? '<span style="margin-left:auto;font-size:22px">' + _tp.cur.ic + ' ' + _tp.cur.n + '</span>' : '') + '</div>';
     acc.appendChild(el('div', 'yc-me-row', '<span>账号状态</span><b>' + (a && a.tail ? '已登录' : '访客') + '</b>'));
+    if (a && a.tail) {
+      var _nick = a.nick || a.nickname || '';
+      acc.appendChild(el('div', 'yc-me-row', '<span>账号昵称</span><b>' + esc(_nick || '未设置') + '</b>'));
+      acc.appendChild(el('div', 'yc-me-row', '<span>手机尾号</span><b>' + esc(String(a.tail)) + '</b>'));
+      acc.appendChild(el('div', 'yc-me-row', '<span>注册时间</span><b>' + (a.ts || a.createdAt ? new Date(a.ts || a.createdAt).toLocaleDateString('zh-CN') : '—') + '</b>'));
+      var st = studyRead();
+      var tot = 0, cor = 0;
+      try { for (var mk in (st.moduleProgress||{})) { tot += (st.moduleProgress[mk].answered||0); cor += (st.moduleProgress[mk].correct||0); } } catch(e){}
+      acc.appendChild(el('div', 'yc-me-row', '<span>累计做题</span><b>' + tot + ' 题 · 答对 ' + cor + ' · 正确率 ' + (tot ? Math.round(cor/tot*100) : 0) + '%</b>'));
+      acc.appendChild(el('div', 'yc-me-row', '<span>当前等级</span><b>' + _tp.cur.ic + ' ' + _tp.cur.n + '</b>' + (_tp.next ? '<span style="color:#6B7280;font-size:12px">（距「' + _tp.next.n + '」还差 ' + _tp.toNext + ' 分）</span>' : '<span style="color:#6B7280;font-size:12px">（已达最高等级 🎉）</span>')));
+    }
     acc.appendChild(el('div', 'yc-me-row', '<span>积分余额</span><b>' + pointsBalance() + '</b>'));
     acc.appendChild(el('div', 'yc-me-row', '<span>连续打卡</span><b>' + streakFromCheckin() + ' 天</b>'));
     if (!isReg()) {
@@ -8395,6 +8472,11 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       rb.addEventListener('click', openReg);
       acc.appendChild(rb);
     } else {
+      /* 12-12站长令：体验馆计划入口（BALA结构差异化改版） */
+      var expBtn = el('button', 'yc-btn ghost', '🎖️ 体验馆计划 · 成为体验官');
+      expBtn.type='button'; expBtn.style.cssText='margin-top:10px';
+      expBtn.addEventListener('click', function(){ location.hash='#/experience'; });
+      acc.appendChild(expBtn);
       var outBtn = el('button', 'yc-btn', '退出登录');
       outBtn.type = 'button';
       outBtn.style.cssText = 'margin-top:12px;color:#DC2626;border:1px solid #FECACA;background:#fff';
