@@ -6173,7 +6173,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var __lmT = new Promise(function (_, rej) { setTimeout(function () { rej(new Error('module-load-timeout:' + mod)); }, 15000); });
     return Promise.race([loadBankIndex().then(function (idx) {
       var files = (idx && idx.modules && idx.modules[mod] && idx.modules[mod].files) || [];
-      return files.reduce(function (p, f) { return p.then(function () { return loadShard(f); }); }, Promise.resolve());
+      return Promise.all((files || []).map(function (f) { return loadShard(f); })); /* 12-12质检：分片并行加载（串行94片→并行，首屏3D强化/题库加载10-20s→秒级；浏览器对脚本下载并行化） */
     }).then(function () {
       try {
         var mi = bankIdx && bankIdx.modules && bankIdx.modules[mod];
@@ -6893,6 +6893,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       '<button type="button" class="yc-nav-a" data-u="#/ai-chat">AI聊天</button>' +
       '<button type="button" class="yc-nav-a" data-u="#/qbank">行测学习</button>' +
       '<button type="button" class="yc-nav-a" data-u="#/shenlun">申论学习</button>' +
+      '<button type="button" class="yc-nav-a" data-u="#/zhice">职测学习</button>' +
+      '<button type="button" class="yc-nav-a" data-u="#/zongying">综应学习</button>' +
     '</nav>' +
     '<div class="yc-hd-right">' +
       '<button type="button" class="yc-chip" data-chip="pts">💰 积分 <b>0</b></button>' +
@@ -7034,10 +7036,13 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     /* 离开常识学习卡时清理 Enter 监听，避免切页后误触 */
     if (window.__ycCmlKey) { try { document.removeEventListener('keydown', window.__ycCmlKey); } catch (e) {} window.__ycCmlKey = null; }
     var p = parseHash();
-    if (['home', 'qbank', 'special', 'wrong', 'mokao', 'calc', 'report', 'me', 'mustread', 'assess', 'fav', 'notes', 'common', 'news', 'knowledge', 'plan', 'ai-chat', 'shenlun', 'shenlun-special', 'graph3d'].indexOf(p.r) < 0) p.r = 'home';
+    if (['home', 'qbank', 'special', 'wrong', 'mokao', 'calc', 'report', 'me', 'mustread', 'assess', 'fav', 'notes', 'common', 'news', 'knowledge', 'plan', 'ai-chat', 'shenlun', 'shenlun-special', 'graph3d', 'zhice', 'zongying'].indexOf(p.r) < 0) p.r = 'home';
     if (quiz) {
       if (p.r === 'mokao') { quiz = null; } /* 进入模考视图即结束逐题练习 */
       else if (quiz._internal) { quiz._internal = false; /* 程序内部跳转（beginQuiz），保留答题态 */ }
+      else if (p.r === 'qbank' && quiz) {
+        /* 12-12质检根治：hashchange 回到 qbank 视图（专项练习入口 beginQuiz 置 hash 后异步再渲染、_internal 已被同步 render 复位）不算用户离开——否则刚开的练习被自己「退出」（P0-2误杀竞态，报告行7037-7045） */
+      }
       else {
         /* 做题中途点侧栏按钮：视为退出本次练习（已答题已记录），跳到目标页（P0-2 跳转卡死修复） */
         var lq = quiz.label || '本次练习';
@@ -7070,6 +7075,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     else if (p.r === 'plan') viewPlan();
     else if (p.r === 'ai-chat') viewAiChat();
     else if (p.r === 'shenlun') viewEmbed('./shenlun.html', '申论题库', '给定材料 + 作答方格，写完提交AI批改参考');
+    else if (p.r === 'zhice') { window.__ycT = '职测学习'; window.__ycS = '行政职业能力测验 · 事业编方向真题，与行测同源题库'; viewQbank(); }
+    else if (p.r === 'zongying') viewEmbed('./shenlun.html', '综应题库', '综合应用能力 · 事业编A-E类主观题训练');
     else if (p.r === 'shenlun-special') viewEmbed('./shenlun.html', '申论专项', '按题型分类专项作答：归纳概括/综合分析/提出对策/应用文/大作文');
     else if (p.r === 'graph3d') viewGraph3D();
     refreshHeader();
@@ -7327,8 +7334,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     return b;
   }
   function viewQbank(q) {
-    colMain.appendChild(el('h1', 'yc-page-h', '题库刷题'));
-    colMain.appendChild(el('p', 'yc-page-s', '55,000+ 真题任你刷 · 每组 10 题 · 自动记录进度与错题'));
+    colMain.appendChild(el('h1', 'yc-page-h', window.__ycT || '题库刷题'));
+    colMain.appendChild(el('p', 'yc-page-s', window.__ycS || '55,000+ 真题任你刷 · 每组 10 题 · 自动记录进度与错题'));
     var list = el('div', 'yc-modlist');
     colMain.appendChild(list);
     var s = studyRead();
@@ -8475,6 +8482,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     });
     var syAll = el('button', 'yc-pchip sy-sub-all', '＋ 事业编分类');
     syAll.type = 'button';
+    syAll.style.marginTop = '12px'; /* 12-12质检：与其他地区输入框隔开，与「考什么」标签行拉开距离（0间距堆叠修复） */
     syAll.addEventListener('click', function () {
       var box = document.getElementById('yc-sy-subs');
       if (box) { box.style.display = box.style.display === 'none' ? '' : 'none'; }
