@@ -664,7 +664,10 @@ var speakSeq = 0, activeSpeakDone = null, speakGuard = null, audioCtx = null;
 var VOICE_API = 'https://1538963435-5yez13g7g0.ap-shanghai.tencentscf.com';
 var cloudAudio = null;
 function stopCloudAudio(){
-  if (cloudAudio) { try { cloudAudio.pause(); } catch(e){} cloudAudio.onended=null; cloudAudio.onerror=null; cloudAudio=null; }
+  if (cloudAudio) {
+    try { cloudAudio.pause(); cloudAudio.currentTime = 0; cloudAudio.load(); } catch(e){}   /* 12-12 重置进度，防iOS续播只读后半句 */
+    cloudAudio.onended=null; cloudAudio.onerror=null; cloudAudio=null;
+  }
 }
 /* 腾讯云 TTS 优先；失败自动回退浏览器原生，保证一定能播报 */
 function speakCloud(text, fin, seq){
@@ -684,7 +687,7 @@ function speakCloud(text, fin, seq){
   }
   if (!window.fetch) { nativeFallback(); return; }
   fetch(VOICE_API, {method:'POST', headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({op:'tts',text:text})})
+    body:JSON.stringify({op:'tts',text:text,voice:1})})
   .then(function(r){ return r.json(); })
   .then(function(d){
     if(seq!==speakSeq){ clearTimeout(guard); return; }
