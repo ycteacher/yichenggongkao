@@ -805,7 +805,7 @@ function blobToMp3Base64(blob, cb){
 function startCloudRec(onGot){
   if (!canCloudASR()) return false;
   if (cloudBusy) return true;
-  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+  function begin(stream){
     cloudStream = stream;
     var mime = pickRecorderMime();
     try { cloudRec = mime ? new MediaRecorder(stream, {mimeType:mime}) : new MediaRecorder(stream); }
@@ -818,8 +818,9 @@ function startCloudRec(onGot){
     };
     cloudRec.start();
     cloudRec._onGot = onGot;
-  }).catch(function(){
-    /* 麦克风授权被拒或不支持录音 → 让考生打字 */
+  }
+  if (heldMicStream && heldMicStream.active) { begin(heldMicStream); return true; }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(begin).catch(function(){
     wantListen = false; listening = false;
     enableTyping('没拿到麦克风权限。请点地址栏的麦克风图标选「允许」，或直接打字作答。');
     setMic('idle');
@@ -832,7 +833,8 @@ function stopCloudRec(cb){
   cloudBusy = true;
   var rec0 = cloudRec;
   rec0.onstop = function(){
-    try { if (cloudStream) cloudStream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){}
+    /* 复用的预授权流留给下一题，只停现场申请的流 */
+    try { if (cloudStream && cloudStream !== heldMicStream) cloudStream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){}
     cloudRec = null; cloudStream = null;
     var blob = new Blob(cloudChunks, {type: rec0.mimeType || 'audio/webm'});
     cloudChunks = [];
@@ -901,14 +903,14 @@ function hardStopVoice(){
    播报回调里自动开麦无手势 → Safari 直接拒绝 → 这就是反复"录不上音"的真凶。
    点「开始练习」是有手势的，此时同步申请权限并立即释放，权限即被本页记住，
    之后播报完自动开麦不再需要手势。 */
-var audioPrewarmed = false, micPreAuthorized = false;
+var audioPrewarmed = false, micPreAuthorized = false, heldMicStream = null;   /* 预授权流保留供连续录音复用 */
 function prewarmAudio(){
   if (audioPrewarmed || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
   audioPrewarmed = true;
   if (IS_IOS) {
     navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
       micPreAuthorized = true;
-      try { s.getTracks().forEach(function(t){ t.stop(); }); } catch(e){}
+      heldMicStream = s;   /* 保留流：连续录音复用，自动开麦无需再 getUserMedia */
     }).catch(function(){ /* 用户拒绝：真正开麦时 onRecError 会引导重试 */ });
     return;
   }
@@ -1019,7 +1021,7 @@ function startListening(auto){
   /* 12-12 修复：iOS 上 getUserMedia 必须在用户手势同步栈里授权；自动开麦(TTS回调)无手势 →
      Safari 必拒麦克风，这就是"完全录不上"的根因。iOS 回到原生 webkitSpeechRecognition
      （无需手势，之前能录上靠的就是它）；安卓/鸿蒙继续走云端录音通道。 */
-  if (!IS_IOS && canCloudASR()) {
+  if (canCloudASR()) {   /* 12-12 终版：iOS/安卓全走连续录音(停顿不断)，原生识别仅失败兜底 */
     wantListen = true;
     if (!auto) emptyRestarts = 0;
     startCloudRec();
