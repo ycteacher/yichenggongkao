@@ -1,5 +1,18 @@
 <!DOCTYPE html><html lang="zh-CN"><head>
     <meta charset="utf-8">
+    <script>
+    /* ===== 平板识别（12-12 施工令第3项）：平板 UA 打标 data-yc-tab =====
+       竖屏平板 768~1023px 原本套手机布局导致「乱」；打标后由 CSS 平板适配层接管：
+       内容区 640px 居中、触控目标 44px、侧栏项加高。手机 <600px 零改动。 */
+    try{
+      var __ycUa = navigator.userAgent || '';
+      if(/iPad|Tablet|PlayBook|Silk|SM-T\d|SM-P\d|Tab\d|MatePad|Pad/i.test(__ycUa)
+         || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+         || (/Android/i.test(__ycUa) && !/Mobile/i.test(__ycUa))){
+        document.documentElement.dataset.ycTab = '1';
+      }
+    }catch(e){}
+    </script>
     <style id="yc-pc-firstframe">
     /* 宽屏首帧守门（修「弹一下闪到手机版再弹回」）：在 React 渲染前就按视口隐藏/显示，
        不等主 JS 注入宽屏样式，避免先闪手机版。骨架屏 #yc-skeleton 覆盖期间无感。 */
@@ -763,6 +776,25 @@ html[data-theme="eye"] .yc-theme-btn{ background:#F3FAF3; border-color:#b2d4b6; 
   .mx-auto.max-w-3xl{ max-width:1000px; }
   /* 电脑端基础字号再抬一档，阅读更舒展 */
   body{ font-size:16.5px; }
+}
+
+/* ---------- 平板适配层（12-12 施工令第3项，data-yc-tab）：竖屏平板不再挤手机布局 ---------- */
+@media (min-width:600px) and (max-width:1023px){
+  /* 内容区收窄居中，不再横向铺满导致卡片错乱 */
+  html[data-yc-tab] .page-shell,
+  html[data-yc-tab] .page-shell-compact{ max-width:640px; margin-left:auto; margin-right:auto; }
+  html[data-yc-tab] .mx-auto.max-w-3xl{ max-width:640px; }
+  /* 触控目标抬到 44px（仅平板层，手机 <600px 不受影响） */
+  html[data-yc-tab] .page-shell button,
+  html[data-yc-tab] .page-shell input,
+  html[data-yc-tab] .page-shell textarea,
+  html[data-yc-tab] .page-shell select{ min-height:44px; }
+  /* 卡片间距加大，阅读更松 */
+  html[data-yc-tab] .page-shell .grid{ gap:16px; }
+}
+/* 横屏平板（≥1024 套 PC 壳）：侧栏项加高到 44px 触控标准 */
+@media (min-width:1024px){
+  html[data-yc-tab] .yc-sb-item{ min-height:44px; }
 }
 </style></head>
   <body>
@@ -3288,11 +3320,39 @@ document.addEventListener('click', function(e){
 
   /* ---- UI：状态徽标 / 面板（沿用 v1 结构，状态语义更新） ---- */
   var chip=null,chipState="";
+  /* 12-12 施工令第4项：成功后记录时间戳，芯片显示「已同步·刚刚/N分钟前」 */
+  var lastOkTs=0;
+  function relSyncText(){
+    if(!lastOkTs)return"已同步";
+    var m=Math.floor((Date.now()-lastOkTs)/60000);
+    if(m<1)return"已同步·刚刚";
+    if(m<60)return"已同步·"+m+"分钟前";
+    var h=Math.floor(m/60);
+    if(h<24)return"已同步·"+h+"小时前";
+    return"已同步·"+Math.floor(h/24)+"天前";
+  }
   function setChip(st){
+    var prev=chipState;
     chipState=st;if(!chip)return;
+    if(st==="ok"&&prev!=="ok")lastOkTs=Date.now();  /* 仅状态跃迁入 ok 时刷新时间戳，轮询刷新不重置 */
     if(!myCode()){chip.classList.add("yc-sync-off");chip.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a5 5 0 0 1 5 5v3h1a2 2 0 0 1 2 2v6H4v-6a2 2 0 0 1 2-2h1V8a5 5 0 0 1 5-5z"/></svg><span>登录同步</span>';return}
     chip.classList.remove("yc-sync-off");
-    chip.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 19a4.5 4.5 0 1 1 .42-8.98 6 6 0 0 1 11.7 1.6A3.5 3.5 0 0 1 17.5 19z"/></svg><span>'+(st==="busy"?"同步中…":st==="err"?"同步失败·点重试":st==="offline"?"离线中·改动已本地保存":"已同步")+'</span>';
+    chip.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 19a4.5 4.5 0 1 1 .42-8.98 6 6 0 0 1 11.7 1.6A3.5 3.5 0 0 1 17.5 19z"/></svg><span>'+(st==="busy"?"同步中…":st==="err"?"同步失败·点重试":st==="offline"?"离线中·改动已本地保存":relSyncText())+'</span>';
+  }
+  /* 12-12 施工令第4项：芯片一键重试（失败态点芯片直接重推，不开弹窗） */
+  function retrySync(){
+    if(!myCode()){openModal();return}
+    if(pushing){toast("同步进行中，请稍候");return}
+    setChip("busy");
+    push(function(e,r){
+      if(e){
+        setChip("err");
+        toast(e==="nocode"?"尚未登录同步账号，请先登录":e==="busy"?"同步进行中，请稍候":e.net?"网络不稳定，同步失败；本地改动已保存，可再点重试":e.conflict?"其他设备正在同时写入，请稍后再试":"同步失败，请重试");
+      }else{
+        setChip("ok");
+        toast(r&&r.conflictMerged?"发现其他设备更新，已同步最新数据":"同步完成");
+      }
+    });
   }
   var ov=null,card=null;
   function ensureUI(){
@@ -3382,16 +3442,32 @@ document.addEventListener('click', function(e){
       card.innerHTML='<h3>学习账号 · 多设备同步</h3>'+
         '<div class="yc-sync-tip">当前登录：尾号 '+esc((acc2&&acc2.tail)||'')+'。刷题进度、错题、收藏、积分已通过云端自动同步，换设备登录同一手机号即可接上。</div>'+
         '<button class="yc-sync-btn main" id="ycSyncNow">立即同步</button>'+
+        '<div class="yc-sync-err" id="ycSyncNowErr"></div>'+
         (codeOff()?'':'<button class="yc-sync-btn" id="ycSyncOut">复制同步数据（发到另一台设备）</button>')+
         (codeOff()?'':'<button class="yc-sync-btn" id="ycSyncOff">退出同步</button>');
       card.querySelector("#ycSyncNow").addEventListener("click",function(){
         var btn=this;btn.disabled=true;btn.textContent="同步中…";
         setChip("busy");
+        var errEl=card.querySelector("#ycSyncNowErr");if(errEl)errEl.textContent="";
         push(function(e,r){
-          btn.disabled=false;btn.textContent="立即同步";
-          if(e){setChip("err");toast("同步失败，请检查网络后重试")}
-          else if(r&&r.conflictMerged){setChip("ok");toast("发现其他设备更新，已同步最新数据");openModal()}  /* 豆包微调④ */
-          else{setChip("ok");toast("同步完成");openModal()}
+          btn.disabled=false;
+          if(e){
+            /* 12-12 施工令第4项：失败原因分类提示 + 按钮变「重试同步」一键重试 */
+            setChip("err");
+            var msg=e==="nocode"?"尚未登录同步账号，请先登录":
+                    e==="busy"?"同步进行中，请稍候":
+                    e.net?"网络不稳定，同步失败；本地改动已保存，点「重试同步」再试":
+                    e.conflict?"其他设备正在同时写入，请稍后点「重试同步」":
+                    "同步失败，请重试";
+            btn.textContent="重试同步";
+            if(errEl)errEl.textContent="✗ "+msg;
+            toast(msg);
+          }
+          else{
+            btn.textContent="立即同步";
+            if(r&&r.conflictMerged){setChip("ok");toast("发现其他设备更新，已同步最新数据");openModal()}  /* 豆包微调④ */
+            else{setChip("ok");toast("同步完成");openModal()}
+          }
         });
       });
       var outBtn=card.querySelector("#ycSyncOut");
@@ -3417,9 +3493,16 @@ document.addEventListener('click', function(e){
     chip=document.createElement("button");
     chip.id="ycChipAcc";chip.type="button";
     chip.style.cssText="position:fixed;right:12px;bottom:76px;z-index:2147483000;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #E5E1D8;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;color:#4D4D4D;box-shadow:0 4px 14px rgba(32,32,32,.10);cursor:pointer;font-family:inherit";
-    chip.addEventListener("click",openModal);
+    chip.addEventListener("click",function(){
+      /* 12-12 施工令第4项：芯片点击即时反馈——失败态直接重试，同步中给提示，其余开面板 */
+      if(chipState==="err"){retrySync();return}
+      if(chipState==="busy"){toast("同步进行中，请稍候");return}
+      openModal();
+    });
     document.body.appendChild(chip);
     setChip(myCode()?"":"off");
+    /* 12-12 施工令第4项：每30秒刷新「已同步·N分钟前」相对时间（仅 ok 态重绘，不重置时间戳） */
+    setInterval(function(){ if(chipState==="ok"&&chip&&myCode())setChip("ok"); },30000);
     return !!document.getElementById("ycChipAcc");
   }
   function hint(){}
@@ -6933,6 +7016,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   sbItem({ r: 'graph3d', ic: '🧊', t: '图形3D强化练习' });
   sbItem({ r: 'plan', ic: '🗓️', t: '学习计划' });
   sbItem({ r: 'ai-chat', ic: '🤖', t: 'AI聊天' });
+  sbItem({ u: './interview.html', ic: '🎤', t: '面试专区' });
   sbGroup('申论');
   sbItem({ r: 'shenlun', ic: '📄', t: '申论题库' });
   sbItem({ r: 'shenlun-special', ic: '✍️', t: '申论专项' });
