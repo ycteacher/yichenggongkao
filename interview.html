@@ -1006,8 +1006,10 @@ function onRecEnd(){
 }
 function startListening(auto){
   if (listening) return;
-  /* 12-11 深夜令：优先云端录音通道（苹果/鸿蒙通用） */
-  if (canCloudASR()) {
+  /* 12-12 修复：iOS 上 getUserMedia 必须在用户手势同步栈里授权；自动开麦(TTS回调)无手势 →
+     Safari 必拒麦克风，这就是"完全录不上"的根因。iOS 回到原生 webkitSpeechRecognition
+     （无需手势，之前能录上靠的就是它）；安卓/鸿蒙继续走云端录音通道。 */
+  if (!IS_IOS && canCloudASR()) {
     wantListen = true;
     if (!auto) emptyRestarts = 0;
     startCloudRec();
@@ -1237,7 +1239,10 @@ function askQuestion(i){
     phase = 'answering';
     emptyRestarts = 0;
     startRetries = 0;
-    startListening(true);   /* 读题完毕才开麦：首次会在这里弹出麦克风授权 */
+    /* 12-12 修复：iOS 播报后先播一段无声音频解锁 WebKit 音频会话，再开原生识别；
+       unlockAudio 之前定义了却从没被调用，导致 TTS 后麦克风会话被挂起 → 时好时坏。 */
+    if (IS_IOS && typeof unlockAudio === 'function') unlockAudio().then(function(){ startListening(true); });
+    else startListening(true);   /* 读题完毕才开麦 */
   });
 }
 function submitAnswer(){
