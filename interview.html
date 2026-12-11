@@ -150,15 +150,11 @@ body {
 .bank-card .ar{color:#B9C6D8;font-size:18px}
 .bank-ft{text-align:center;font-size:11px;opacity:.65;margin-top:16px;line-height:1.7}
 .bank-page .src-tag{display:inline-block;font-size:11px;color:#FFD9A0;opacity:.9;margin-top:2px}
-/* PC 端提示：≥1024px 视为电脑端，功能隐藏 */
-.pc-notice { display:none; }
+/* PC 端适配（12-12 站长授权）：保留全流程 UI，仅隐藏录音键、打字框常驻 */
+.pc-notice { display:none !important; }
 @media (min-width:1024px) {
-  .iv-hd, .iv-chat, .iv-state, .iv-foot { display:none !important; }
-  .pc-notice {
-    display:flex; flex:1; flex-direction:column; align-items:center; justify-content:center;
-    gap:10px; color:#5B6B84; font-size:15px; padding:24px; text-align:center;
-  }
-  .pc-notice .big { font-size:40px; }
+  .mic-btn { display:none !important; }
+  .type-row { display:flex !important; }
 }
 </style>
 </head>
@@ -1099,6 +1095,10 @@ var inited = false;
 /* iOS 兼容（12-11 站长令）：苹果手机 SpeechRecognition 可能开麦后永远不返回结果也不触发 onend，
    页面卡在「正在听」。加看门狗：开麦后一段时间无任何识别事件 → 停下来让考生点麦克风再试（不永久锁死语音）。 */
 var IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+/* 12-12 站长授权：PC 端（≥1024px 且无触摸）无麦克风，统一打字作答，不走录音通道 */
+var IS_PC = (navigator.maxTouchPoints === 0) && window.matchMedia && window.matchMedia('(min-width:1024px)').matches;
+/* 无录音能力 = iOS(网页录音不稳，走键盘语音/打字) 或 PC(无麦克风) */
+var NO_REC = IS_IOS || IS_PC;
 var wdTimer = null, srFailCount = 0;
 function clearWatchdog(){ if (wdTimer) { clearTimeout(wdTimer); wdTimer = null; } }
 /* 12-11 四批令（采纳 DeepSeek 方案）：开麦 4 秒无任何识别结果 → 按 300ms/1s/2s/3.5s 快速重试最多4次，仍不行才建议打字 */
@@ -1497,15 +1497,15 @@ function askQuestion(i){
     phase = 'answering';
     emptyRestarts = 0;
     startRetries = 0;
-    if (IS_IOS) {
-      /* 12-12：苹果网页录音反复失败，不再触发必失败的录音。按钮改纯提交，打字框常驻，
-         学员用键盘自带语音输入或打字作答。彻底删掉那个按了没反应的假录音键。 */
+    if (NO_REC) {
+      /* 苹果(网页录音不稳) / PC(无麦克风)：不触发录音，按钮改纯提交，打字框常驻。
+         学员用键盘自带语音输入或打字作答。 */
       setMic('idle');
       micBtn.textContent = '✅ 完成作答（提交答案）';
-      enableTyping('请用键盘自带的语音输入或打字作答，说完点上方「完成作答」提交。');
-      setState('请用键盘语音或打字作答…');
+      enableTyping(IS_PC ? '请在下方输入框打字作答，完成后点「发送」提交。' : '请用键盘自带的语音输入或打字作答，说完点上方「完成作答」提交。');
+      setState(IS_PC ? '请打字作答…' : '请用键盘语音或打字作答…');
     } else {
-      /* 安卓/鸿蒙/电脑：仍走云端连续录音通道 */
+      /* 安卓/鸿蒙：仍走云端连续录音通道 */
       startListening(true);
     }
   });
@@ -1640,7 +1640,15 @@ function startInterview(){
   if (!SR && !initRec()) enableTyping('当前浏览器不支持语音识别，已切换为打字作答。');
   qIndex = 0;
   addBubble('ai', '咱们一题一题练：每答完一题我给你打分点评（满分10分，按五个官方维度），你可以继续下一题，也可以随时退出。');
-  if (IS_IOS) {
+  if (IS_PC) {
+    /* 12-12 站长授权：电脑端无麦克风，考官开场说明用打字作答 */
+    var pcTip = '温馨提示：电脑端暂未开启语音收音功能，请在下方输入框打字作答，完成后点击发送提交即可，判分标准与手机端一致。';
+    addSysTip(pcTip);
+    addBubble('ai', '电脑端请用打字作答：在下方输入框输入你的回答，点「发送」提交，我会按五个维度给你评分。');
+    setState('考官提示中…');
+    setMic('speaking');
+    speak(pcTip, function(){ askQuestion(0); });
+  } else if (IS_IOS) {
     /* 12-12：苹果网页端语音识别不稳定，开场由考官播报温馨提示，引导用键盘自带语音或打字作答 */
     var iosTip = '温馨提示：由于苹果设备系统正在升级，本机网页语音识别暂不稳定。建议您使用键盘自带的语音输入功能作答——长按键盘上的麦克风说话，文字会自动填入；也可以直接打字回答。说完点击完成作答提交即可，不影响评分。';
     addSysTip(iosTip);
@@ -1683,8 +1691,8 @@ micBtn.addEventListener('click', function(){
   if (!started) { if (!$('bankPage').hidden) { return; } startInterview(); return; }
   if (busy) { setState('正在批改，请稍等（会自动重试，说过的话不会丢）'); return; }
   if (phase === 'answering') {
-    /* 苹果端：录音键已删，按钮=提交打字框内容（键盘语音输入也落在打字框里） */
-    if (IS_IOS) { sendTyped(); return; }
+    /* 苹果/PC：录音键已删，按钮=提交打字框内容（键盘语音输入也落在打字框里） */
+    if (NO_REC) { sendTyped(); return; }
     /* 站长令：只有考生自己确定才提交 */
     submitAnswer();
   } else if (phase === 'answering-paused') {
