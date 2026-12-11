@@ -6280,13 +6280,31 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     /* 落地页通栏：100vw 铺满，中央一个 slogan（2026-12-11 全量照搬BALA施工令） */
     '.yc-landing .yc-hero{width:100vw;margin-left:calc(50% - 50vw);background:linear-gradient(165deg,#F0F7F1 0%,#FAF8F2 100%);border:none;border-radius:0;text-align:center;padding:60px 30px 50px;margin-top:0;min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;box-sizing:border-box;box-shadow:none}',
     '.yc-landing .yc-hero-l{max-width:640px;margin:0 auto}',
-    '.yc-landing .yc-hero-brand{font-size:15px;letter-spacing:7px}',
-    '.yc-landing .yc-hero-slogan{font-size:46px;margin-top:10px}',
-    '.yc-landing .yc-hero .yc-go{font-size:20px;padding:18px 30px;border-radius:999px;justify-content:center;text-align:center;margin-top:8px;background:linear-gradient(135deg,#1B8A4C 0%,#2FB56E 100%);box-shadow:0 12px 30px rgba(21,128,61,.32)}',
+    '.yc-landing .yc-hero-brand{font-size:16px;letter-spacing:8px;color:#6B7280;font-weight:700}',
+    '.yc-landing .yc-hero-slogan{font-size:52px;font-weight:900;color:#1F2A44;margin-top:12px;letter-spacing:1px}',
+    '.yc-landing .yc-hero .yc-go{font-size:20px;font-weight:800;padding:18px 40px;border-radius:999px;justify-content:center;text-align:center;margin-top:8px;background:#1F2A44;color:#FFFFFF;border:none;box-shadow:0 12px 30px rgba(31,42,68,.28)}',
     '.yc-landing .yc-hero-ctas{justify-content:center}',
     '.yc-landing .yc-hero-r{display:none}',
     '.yc-hero .yc-mascot-land{display:none}',
-    '.yc-landing .yc-hero .yc-mascot-land{display:block;width:150px;margin:0 auto 12px}',
+    '.yc-landing .yc-hero .yc-mascot-land{display:block;width:200px;margin:0 auto 8px;filter:drop-shadow(0 12px 24px rgba(79,70,229,.18))}',
+    /* 落地页下方功能区（项目总监接手 2026-12-11：cardsBelow>0，照BALA首页全量功能入口） */
+    '.yc-landing-features{width:100vw;margin-left:calc(50% - 50vw);background:#FFFFFF;padding:44px 24px 56px;border-top:1px solid #E8ECF2}',
+    '.yc-landing-features-in{max-width:1200px;margin:0 auto}',
+    '.yc-lf-h{text-align:center;margin-bottom:26px}',
+    '.yc-lf-h h2{font-size:26px;font-weight:900;color:#1F2A44;margin:0 0 8px}',
+    '.yc-lf-h p{font-size:14px;color:#6B7280;margin:0}',
+    '.yc-lf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}',
+    '.yc-lf-card{background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:20px 18px;text-align:left;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;font-family:inherit}',
+    '.yc-lf-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(23,28,23,.10);border-color:#BFE0C8}',
+    '.yc-lf-card .yc-lf-ic{font-size:30px;display:block;margin-bottom:10px}',
+    '.yc-lf-card b{font-size:16px;font-weight:800;color:#1F2A44;display:block;margin-bottom:4px}',
+    '.yc-lf-card span{font-size:12.5px;color:#9CA3AF;line-height:1.5;display:block}',
+    '.yc-lf-sec{margin-top:30px}',
+    '.yc-lf-sec-t{font-size:15px;font-weight:800;color:#374151;margin:0 0 12px;padding-left:10px;border-left:3px solid #15803D}',
+    '.yc-lf-more{display:flex;flex-wrap:wrap;gap:10px}',
+    '.yc-lf-chip{background:#F5F7FA;border:1px solid #E8ECF2;border-radius:10px;padding:10px 16px;font-size:13.5px;font-weight:600;color:#374151;cursor:pointer;transition:all .15s;font-family:inherit}',
+    '.yc-lf-chip:hover{background:#EAF4EC;border-color:#BFE0C8;color:#15803D}',
+    '@media(max-width:760px){.yc-lf-grid{grid-template-columns:repeat(2,1fr)}.yc-landing-features{padding:32px 16px 40px}}',
     /* 顶栏 slogan 条（BALA式：logo + slogan + 搜索 + 积分/登录） */
     '.yc-hd .yc-slogan{font-size:13px;color:#6B7280;letter-spacing:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto}',
     /* 主区 */
@@ -6543,7 +6561,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   var hd = el('header', 'yc-hd');
   hd.innerHTML =
     '<div class="yc-logo"><img src="./assets/ycicon-192-a.png?v=4" alt=""><span>亿成公考</span></div>' +
-    '<div class="yc-slogan">亿成公考，一程上岸</div>' +
+    '<div class="yc-slogan">亿成公考，上岸有道</div>' +
     '<div class="yc-search"><span class="yc-s-ic">🔍</span><input type="text" placeholder="搜题 / 搜知识点，如：资料分析、模考" aria-label="全局搜索"></div>' +
     '<div class="yc-hd-right">' +
       '<button type="button" class="yc-chip" data-chip="pts">💰 积分 <b>0</b></button>' +
@@ -6722,16 +6740,16 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var rt = resumeTarget();
     var s = studyRead();
 
-    /* ① Hero：通栏铺满 100vw，中央一个 slogan「亿成公考，一程上岸」（BALA式：点进去才进完整应用）
+    /* ① Hero：通栏铺满 100vw，中央一个 slogan「亿成公考，上岸有道」（BALA式：点进去才进完整应用）
        落地页/应用态单一真源（2026-12-11质检回访态整改）：渲染只认 K_ENTERED(ycgk.pc-entered-v1)，
        已进入应用(=1)时落地页 DOM 一律不渲染；刷新回访由启动渲染统一判断，不依赖点击时的临时 DOM 操作 */
     if (!appEntered()) {
     var hero = el('section', 'yc-card yc-hero');
     hero.innerHTML =
       '<div class="yc-hero-l">' +
-        '<img class="yc-mascot-land" src="./assets/yc-mascot.svg?v=1" alt="吉祥物成成">' +
+        '<img class="yc-mascot-land" src="./assets/yc-mascot-chengcheng.png?v=1" alt="吉祥物成成">' +
         '<div class="yc-hero-brand">亿成公考</div>' +
-        '<div class="yc-hero-slogan">亿成公考，<em>一程上岸</em></div>' +
+        '<div class="yc-hero-slogan">亿成公考，<em>上岸有道</em></div>' +
         '<div class="yc-count">' +
           (dl === null
             ? '📅 还没设置考试日期 <a href="#/me" style="color:#15803D">去设置</a>，备考更有节奏'
@@ -6761,6 +6779,53 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       b.addEventListener('click', function () { location.href = b.dataset.u; });
     });
     colMain.appendChild(hero);
+
+    /* 落地页下方全量功能入口（项目总监接手 2026-12-11）：照BALA首页，功能只增不减 */
+    var feat = el('section', 'yc-landing-features');
+    var core4 = [
+      { ic: '📝', t: '行测题库', s: '常识·言语·判断·数量·资料·政治 六科真题', u: '#/qbank' },
+      { ic: '🎯', t: '专项练习', s: '按模块+题量组卷，弱项优先', u: '#/special' },
+      { ic: '📄', t: '申论题库', s: '给定材料 + 作答方格', u: '#/shenlun' },
+      { ic: '🏆', t: '模考大赛', s: '全真模拟，练考试节奏', u: '#/mokao' }
+    ];
+    var fh = '<div class="yc-lf-h"><h2>从哪开始练？</h2><p>刷题 · 测评 · 报告，一台电脑全搞定</p></div>';
+    var fg = '<div class="yc-lf-grid">';
+    core4.forEach(function (c) {
+      fg += '<button type="button" class="yc-lf-card" data-u="' + c.u + '"><span class="yc-lf-ic">' + c.ic + '</span><b>' + c.t + '</b><span>' + c.s + '</span></button>';
+    });
+    fg += '</div>';
+    var sec2 = '<div class="yc-lf-sec"><div class="yc-lf-sec-t">做题与申论</div><div class="yc-lf-more">' +
+      '<button type="button" class="yc-lf-chip" data-u="#/wrong">错题本</button>' +
+      '<button type="button" class="yc-lf-chip" data-u="#/calc">速算训练</button>' +
+      '<button type="button" class="yc-lf-chip" data-u="#/graph3d">图形推理3D</button>' +
+      '<button type="button" class="yc-lf-chip" data-u="#/shenlun-special">申论专项</button>' +
+      '<button type="button" class="yc-lf-chip" data-u="./duisheng.html">综应练习</button>' +
+      '</div></div>';
+    var sec3 = '<div class="yc-lf-sec"><div class="yc-lf-sec-t">常识与工具</div><div class="yc-lf-more">' +
+      '<button type="button" class="yc-lf-chip" data-u="#/common">常识知识</button>' +
+      '<button type="button" class="yc-lf-chip" data-u="#/news">今日时政</button>' +
+      '<button type="button" class="yc-lf-chip" data-u="#/knowledge">知识拆解</button>' +
+      '<button type="button" class="yc-lf-chip" data-u="./materials.html">资料合集</button>' +
+      '<button type="button" class="yc-lf-chip" data-u="./videos.html">视频课程</button>' +
+      '<button type="button" class="yc-lf-chip" data-u="#/ai-chat">AI聊天</button>' +
+      '</div></div>';
+    var sec4 = '<div class="yc-lf-sec"><div class="yc-lf-sec-t">数据与我的</div><div class="yc-lf-more">' +
+      '<button type="button" class="yc-lf-chip" data-u="#/report">学习报告</button>' +
+      '<button type="button" class="yc-lf-chip" data-u="#/assess">学习测评</button>' +
+      '<button type="button" class="yc-lf-chip" data-u="#/me">个人中心</button>' +
+      '<button type="button" class="yc-lf-chip" data-u="#/fav">收藏</button>' +
+      '<button type="button" class="yc-lf-chip" data-u="#/notes">题目笔记</button>' +
+      '<button type="button" class="yc-lf-chip" data-u="#/plan">学习计划</button>' +
+      '</div></div>';
+    feat.innerHTML = fh + '<div class="yc-landing-features-in">' + fg + sec2 + sec3 + sec4 + '</div>';
+    feat.querySelectorAll('[data-u]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var u = b.dataset.u;
+        if (u.charAt(0) === '#') { enterApp(); location.hash = u; render(); }
+        else location.href = u;
+      });
+    });
+    colMain.appendChild(feat);
     } /* end if(!appEntered()) 落地页 DOM 仅未进入时渲染 */
 
     if (appEntered()) {
