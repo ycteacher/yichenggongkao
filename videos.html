@@ -271,9 +271,30 @@
   }
   .sp-btn.on { background:#15803D; border-color:#15803D; color:#fff; }
   .sp-btn.fs { background:#15803D; border-color:#15803D; color:#fff; }
+  /* ===== 视频课·电脑版全屏（亿成老师令：去手机窄条感+二级分类） ===== */
+  @media (min-width:1024px){
+    .wrap{max-width:1240px !important;padding:16px 32px 48px}
+    .cat-grid{grid-template-columns:repeat(3,1fr) !important;gap:18px}
+    .cat-card{padding:22px 20px}
+    .cat-card .ico{width:54px;height:54px;font-size:27px}
+    .cat-card .nm{font-size:18px}
+    .cat-card .ct{font-size:13px}
+    .vgrid{grid-template-columns:repeat(5,1fr) !important;gap:16px}
+    .vcard{border-radius:16px;overflow:hidden}
+    .vcover{aspect-ratio:16/9;min-height:150px}
+    .vc-big{font-size:16px}
+    .subf-bar{gap:12px}
+    .subf-chip{padding:6px 16px;font-size:14px}
+    .topbar .tt h1{font-size:24px}
+  }
+  .subf-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .subf-chip{border:1.5px solid #E5E7EB;background:#fff;color:#4B5563;border-radius:999px;padding:5px 14px;font-size:13px;cursor:pointer;transition:all .15s}
+  .subf-chip:hover{border-color:#3B82F6;color:#1D4ED8}
+  .subf-chip.on{background:#1D4ED8;border-color:#1D4ED8;color:#fff;font-weight:700}
+  .subf-more{color:#9CA3AF;font-size:12px;padding:5px 10px}
 </style>
-  <link rel="stylesheet" href="./assets/yc-fourtab.css?v=1">
-<link rel="stylesheet" href="./assets/yc-pc-frame.css?v=1">
+  <link rel="stylesheet" href="./assets/yc-pc-frame.css?v=1">
+<link rel="stylesheet" href="./assets/yc-fourtab.css?v=1">
 <script src="./assets/yc-pc-frame.js?v=1" defer></script>
 </head>
 <body>
@@ -1445,7 +1466,7 @@ var VIDEOS = [
   { doc: "kejian/panduan/index.html#b10", cat: "判断推理", title: "判断推理技巧全解 第10块：速查总表·口诀·陷阱（总复习·3分49秒）", desc: "全题型速查大表、十块口诀合集、十大高频陷阱、考场做题顺序与时间分配；考前 5 分钟过一遍。", pic: "", kicker: "判断推理·技巧全解", big: "第10块 速查总表·口诀·陷阱", sub: "总复习·3分49秒" }
 ];
 
-var state = { view: "home", cat: null, idx: -1 };
+var state = { view: "home", cat: null, idx: -1, sub: null };
 
 /* 调试日志（临时） */
 window.vlogArr = window.vlogArr || [];
@@ -2079,6 +2100,130 @@ function catOf(name){
   for (var i = 0; i < CATS.length; i++) if (CATS[i].name === name) return CATS[i];
   return { name: name || "视频", icon: "🎬", c1: "#374151", c2: "#6B7280" };
 }
+/* ===== 二级考点小类（亿成老师令：模块→考点两级，套卷不切分） ===== */
+function subOf(v){
+  var cat = v.cat, k = String(v.kicker||"").trim(), b = String(v.big||"").trim();
+  if (cat === "数量关系") {
+    if (k === "300题") return "总合集速刷";
+    if (/^300题·/.test(k)) {
+      var m = b.match(/^(工程问题|行程问题|经济利润|排列组合|几何问题|容斥原理|计算问题|最值问题)/);
+      if (!m) return "分集精讲";
+      var map = { "工程问题":"工程问题", "行程问题":"行程问题", "经济利润":"经济利润", "排列组合":"排列组合与概率", "几何问题":"几何问题", "容斥原理":"容斥与集合", "计算问题":"和差倍比与计算", "最值问题":"最值与周期" };
+      return map[m[1]];
+    }
+    if (k.indexOf("小题精讲") >= 0) {
+      if (/几何/.test(b)) return "几何问题";
+      if (/排列组合|概率/.test(b)) return "排列组合与概率";
+      if (/行程/.test(b)) return "行程问题";
+      if (/利润/.test(b)) return "经济利润";
+      if (/和差倍比|十字交叉/.test(b)) return "和差倍比与计算";
+      if (/容斥/.test(b)) return "容斥与集合";
+      return "小题精讲";
+    }
+    if (k.indexOf("工程") >= 0) return "工程问题";
+    if (k.indexOf("行程") >= 0) return "行程问题";
+    if (k.indexOf("经济利润") >= 0) return "经济利润";
+    if (k.indexOf("和差倍比") >= 0) return "和差倍比与计算";
+    if (k.indexOf("排列组合") >= 0) return "排列组合与概率";
+    if (k.indexOf("几何") >= 0) return "几何问题";
+    if (k.indexOf("容斥") >= 0) return "容斥与集合";
+    if (k.indexOf("最值") >= 0) return "最值与周期";
+    return null;
+  }
+  if (cat === "言语理解") {
+    if (k === "100题") return "七大题型合集";
+    if (k.indexOf("逻辑填空") >= 0) return "逻辑填空";
+    if (k.indexOf("片段阅读") >= 0) return "片段阅读";
+    if (k.indexOf("语句表达") >= 0) return "语句表达";
+    if (k.indexOf("综合专项") >= 0) return "综合专项";
+    return null;
+  }
+  if (cat === "资料分析") {
+    if (k === "资料分析") return "基础方法与真题";
+    if (k === "小题精讲") {
+      if (/基期比重/.test(b)) return "基期与比重";
+      if (/平均数/.test(b)) return "平均数与增长";
+      if (/间隔增长率/.test(b)) return "间隔增长率";
+      if (/错位加减/.test(b)) return "速算技巧";
+      return "小题精讲";
+    }
+    return null;
+  }
+  if (cat === "判断推理") {
+    if (/12月8省/.test(k)) return "12月8省专区";
+    if (k === "判断推理") {
+      if (/定义判断/.test(b)) return "定义判断";
+      if (/类比推理/.test(b)) return "类比推理";
+      if (/逻辑判断/.test(b)) return "逻辑判断";
+      if (/300题/.test(b)) return "300题合集";
+      return "总合集";
+    }
+    if (k.indexOf("技巧全解") >= 0) {
+      if (/全套10块/.test(b)) return "技巧总集";
+      var m2 = b.match(/第\d+块\s*([^（(·\s]+)/);
+      if (m2) {
+        var t = m2[1];
+        if (/三段论/.test(t)) return "集合与三段论";
+        if (/前提假设|日常结论|原因解释/.test(t)) return "前提与结论";
+        if (/速查/.test(t)) return "速查口诀";
+        return t;
+      }
+      return "技巧精讲";
+    }
+    return null;
+  }
+  if (cat === "常识") {
+    if (/知识地图/.test(b)) return "知识地图";
+    if (k.indexOf("7集精讲") >= 0) {
+      if (/全套7集/.test(b)) return "7集合集";
+      var m3 = b.match(/第\d+集\s*([^\s]+)/);
+      if (m3) return m3[1].trim();
+      return "7集精讲";
+    }
+    return null;
+  }
+  if (cat === "政治理论") {
+    if (k.indexOf("高频考点") >= 0) return "高频考点串讲";
+    return "300题合集";
+  }
+  if (cat === "12月8省考试专区") {
+    if (/广东卷/.test(k)) return "广东卷全卷精讲";
+    if (/上海/.test(k)) return "上海卷";
+    if (/江苏A/.test(k)) return "江苏卷·A类";
+    if (/江苏B/.test(k)) return "江苏卷·B类";
+    if (/江苏C/.test(k)) return "江苏卷·C类";
+    if (/北京一/.test(k)) return "北京卷·第一套";
+    if (/北京二/.test(k)) return "北京卷·第二套";
+    if (/难题/.test(k)) return "江苏卷·难题精讲";
+    if (/江苏/.test(k)) return "江苏卷";
+    return "专区随堂精讲";
+  }
+  if (cat === "12月五大自主命题省考·精讲长课") {
+    if (/本土化/.test(k)) {
+      if (/广东/.test(b)) return "广东本土化精讲";
+      if (/江苏/.test(b)) return "江苏本土化精讲";
+      if (/浙江/.test(b)) return "浙江本土化精讲";
+      if (/山东/.test(b)) return "山东本土化精讲";
+      return "四川本土化精讲";
+    }
+    return "五省全程精讲";
+  }
+  if (cat === "12月五省市自主命题·高频题型全盘点") return "高频题型全盘点";
+  /* 套卷精讲 / 高频题型混讲：整卷整讲，不切分（亿成老师令） */
+  return null;
+}
+function subListOf(cat){
+  var map = {}, order = [];
+  for (var i = 0; i < VIDEOS.length; i++) {
+    var v = VIDEOS[i];
+    if (!v || !(v.bvid || v.oss || v.srcs || v.doc) || v.cat !== cat) continue;
+    var s = subOf(v);
+    if (s && map[s] === undefined) { map[s] = 0; order.push(s); }
+    if (s) map[s]++;
+  }
+  return order.map(function(s){ return { name: s, n: map[s] }; });
+}
+
 function videosOf(cat){
   var out = [];
   for (var i = 0; i < VIDEOS.length; i++) if (VIDEOS[i] && (VIDEOS[i].bvid || VIDEOS[i].oss || VIDEOS[i].srcs || VIDEOS[i].doc) && VIDEOS[i].cat === cat) out.push(i);
@@ -2086,6 +2231,7 @@ function videosOf(cat){
 }
 
 function renderHome(){
+  state.sub = null;
   document.getElementById("pageTitle").textContent = "视频讲解";
   document.getElementById("pageSub").textContent = "六大模块 · 点开就能学";
   /* 首页也显示返回：点它回到刷题 App 主页 */
@@ -2104,7 +2250,7 @@ function renderHome(){
   document.getElementById("view").innerHTML = html;
   var cards = document.querySelectorAll(".cat-card");
   for (var j = 0; j < cards.length; j++) {
-    cards[j].addEventListener("click", function(){ state.view = "module"; state.cat = this.getAttribute("data-cat"); render(); });
+    cards[j].addEventListener("click", function(){ state.view = "module"; state.cat = this.getAttribute("data-cat"); state.sub = null; render(); });
   }
   window.scrollTo(0, 0);
 }
@@ -2379,7 +2525,16 @@ function renderModule(){
     '<div class="quiz-tip-bar">💡 学习方法：先花 30 分钟刷完本模块题 → 再回来看视频逐题解析；也可以边看视频边对照讲义动手做，正确率提升最快。</div>' :
     (state.cat === "12月8省考试专区" ?
     '<div class="quiz-tip-bar">🗺️ 12月6日笔试：四川、广东、上海、江苏、北京、山东、浙江、天津八省同日开考、各自独立命题。本专区已上架<b>广东卷全卷精讲25段</b>、<b>上海 · 六大模块</b>、<b>北京 · 两套全卷精讲12节</b>、<b>江苏难题30题逐题精讲</b>与<b>江苏 · A/B/C三类全真预测卷精讲21节</b>（主讲：亿成老师），其余四省制作中。上海资料包完整版同步提供下载入口（<a href="https://www.workbuddy.cn/space/d/lu121vRBniwALyDuZTLJ9z" target="_blank" rel="noopener" style="color:inherit;font-weight:700">源包入口</a>）。<a href="files/' + encodeURIComponent('12月8省考试专区_分段视频加讲义.html') + '" target="_blank" rel="noopener" style="color:inherit;font-weight:700">📖 打开分段讲义页</a>。本课程只讲考点规律与方法，不押题、不保过。</div>' : '');
-  var html = tipBar + '<div class="vgrid">';
+    var allList = list;
+  if (state.sub && state.sub !== "全部") list = list.filter(function(i2){ return subOf(VIDEOS[i2]) === state.sub; });
+    var subs = subListOf(state.cat);
+  var subHtml = '';
+  if (subs.length) {
+    subHtml = '<div class="subf-bar"><span class="subf-chip' + (!state.sub ? ' on' : '') + '" data-sub="全部">全部 · ' + allList.length + '</span>';
+    for (var sb = 0; sb < subs.length; sb++) subHtml += '<span class="subf-chip' + (state.sub === subs[sb].name ? ' on' : '') + '" data-sub="' + esc(subs[sb].name) + '">' + esc(subs[sb].name) + ' · ' + subs[sb].n + '</span>';
+    subHtml += '</div>';
+  }
+var html = subHtml + tipBar + '<div class="vgrid">';
   for (var k = 0; k < list.length; k++) {
     var v = VIDEOS[list[k]];
     var cc = catOf(v.cat);
@@ -2389,7 +2544,7 @@ function renderModule(){
       '<div class="vc-shade"></div>' +
       '<div class="vc-ring"></div>' +
       '<div class="vc-body">' +
-        '<div class="vc-kicker"><span class="ico">' + cc.icon + '</span><span class="kt">' + esc(v.kicker || cc.name) + '</span></div>' +
+        '<div class="vc-kicker"><span class="ico">' + cc.icon + '</span><span class="kt">' + esc(subOf(v) || v.kicker || cc.name) + '</span></div>' +
         '<div class="vc-big">' + esc(v.big || v.title || "视频讲解") + '</div>' +
         '<div class="vc-sub">' + esc(v.sub || "") + '</div>' +
       '</div>' +
@@ -2406,6 +2561,10 @@ function renderModule(){
   }
   html += '</div>';
   document.getElementById("view").innerHTML = html;
+  var chips = document.querySelectorAll(".subf-chip");
+  for (var c1 = 0; c1 < chips.length; c1++) {
+    chips[c1].addEventListener("click", function(){ state.sub = this.getAttribute("data-sub"); renderModule(); });
+  }
   var cards = document.querySelectorAll(".vcard");
   for (var j = 0; j < cards.length; j++) {
     cards[j].addEventListener("click", function(){ state.view = "play"; state.idx = parseInt(this.getAttribute("data-idx"), 10); render(); });
