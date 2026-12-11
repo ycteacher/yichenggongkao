@@ -6567,6 +6567,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '<div class="yc-slogan">亿成公考，上岸有道</div>' +
     '<div class="yc-search"><span class="yc-s-ic">🔍</span><input type="text" placeholder="搜题 / 搜知识点，如：资料分析、模考" aria-label="全局搜索"></div>' +
     '<div class="yc-hd-right">' +
+      '<button type="button" class="yc-chip" data-chip="home">🏠 首页</button>' +
       '<button type="button" class="yc-chip" data-chip="pts">💰 积分 <b>0</b></button>' +
       '<button type="button" class="yc-chip" data-chip="ck">📅 打卡</button>' +
       '<div class="yc-avatar" title="个人中心">登录</div>' +
@@ -6639,6 +6640,13 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   hd.addEventListener('click', function (e) {
     var chip = e.target.closest('.yc-chip');
     if (chip) {
+      if (chip.dataset.chip === 'home') {
+        try{ localStorage.removeItem('ycgk.pc-entered-v1'); }catch(e){}
+        try{ var __o=document.getElementById('yc-dir-overlay'); if(__o) __o.remove(); }catch(e){}
+        if (location.hash === '#/home') { render(); } else { location.hash = '#/home'; }
+        try{ window.scrollTo(0,0); }catch(e){}
+        return;
+      }
       if (chip.dataset.chip === 'pts') { location.hash = '#/me'; return; }
       if (chip.dataset.chip === 'ck') {
         if (checkedInToday()) toast('今天已打卡，连续 ' + streakFromCheckin() + ' 天，保持住！');
@@ -6650,7 +6658,12 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       if (isReg()) location.hash = '#/me'; else openReg();
       return;
     }
-    if (e.target.closest('.yc-logo')) { location.hash = '#/home'; }
+    if (e.target.closest('.yc-logo')) {
+      try{ localStorage.removeItem('ycgk.pc-entered-v1'); }catch(e){}
+      try{ var __o2=document.getElementById('yc-dir-overlay'); if(__o2) __o2.remove(); }catch(e){}
+      if (location.hash === '#/home') { render(); } else { location.hash = '#/home'; }
+      try{ window.scrollTo(0,0); }catch(e){}
+    }
   });
   var searchInput = hd.querySelector('.yc-search input');
   searchInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') doSearch(searchInput.value); });

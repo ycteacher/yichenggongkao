@@ -850,7 +850,8 @@ window.__ycOpenModule=function(mod,cb){window.__ycLoadModules([mod],cb)};
   function boot() {
     injectHome();
     window.addEventListener('hashchange', function () { var o = document.getElementById('yc-dir-overlay'); if (o) o.remove(); });
-    if (!getDir()) {
+    /* 2026-12-11站长反馈：进应用自动弹「选择备考方向」全屏遮罩盖住首页+拦截所有点击，取消自动弹；方向改由用户主动入口触发 */
+    if (false && !getDir()) {
       setTimeout(function () { if (getDir() || document.getElementById("yc-dir-overlay")) return; if (document.body.classList.contains("yc-landing")) return; if (document.querySelector('[data-testid="quiz-exit"],[data-testid="pick-exit"]')) return; if (document.getElementById("yc-plan-name")) return; openDirModal(true); }, 800);
     }
   }
