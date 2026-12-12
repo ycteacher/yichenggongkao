@@ -1,5 +1,7 @@
 /* 亿成公考 · 刷题增强 v3：浮条贴在「答题卡」右侧空白处（跟随滚动，滚出屏幕自动隐藏）
-   + 作答后才计时（每题60秒，规则可见）+ 一键报错分类。纯 DOM 层增强。 */
+   + 作答后才计时（每题60秒，规则可见）+ 一键报错分类。纯 DOM 层增强。
+   v33（2026-12-13 站长令）：①逐题练习顶栏自带报错按钮时浮条报错入口隐藏，不再重复；
+   ②PC(≥1024px) 独立页不再挂报错浮窗，手机端保留；③申论/综应页左下角报错保留。 */
 (function(){
   if (window.__ycEnhance) return; window.__ycEnhance = true;
 
@@ -520,7 +522,8 @@
           if (pos && pos !== lastPos){ flushQ(); lastPos = pos; }
         }
       }
-      errBtn.style.display = 'block';
+      /* 站长令 2026-12-13：逐题练习顶栏自带「⚠ 报错」按钮时，浮条报错入口不再重复显示 */
+      errBtn.style.display = document.querySelector('.yc-q-report') ? 'none' : 'block';
       placeBar();
       flushPending();
     } else {
@@ -561,6 +564,8 @@
   /* 全页面统一一键报错（P1-6）：独立页面（资料/专项/对答案/视频等，无 #root 主应用）
      也提供同款报错入口——固定右下角，报错自动带上页面标题，走同一报错池 */
   function liteMode(){
+    /* 站长令 2026-12-13：PC 独立页不挂报错浮窗（固定功能区已够用），手机端保留 */
+    if (window.innerWidth >= 1024) return;
     mountBar();
     bar.style.display = 'flex';
     bar.style.top = 'auto'; bar.style.bottom = '20px'; bar.style.right = '12px'; bar.style.left = 'auto';
