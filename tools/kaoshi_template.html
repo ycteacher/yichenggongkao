@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12·6省考全真模考大赛 · 考场</title>
+<meta name="robots" content="noindex">
+<style>
+:root { --bg:#fdece4; --card:#fff; --main:#c8102e; --deep:#a40d24; --ink:#3a2420; --sub:#8a6f68; --line:#f0dcd2; --ok:#1d9e57; --warn:#e67e22; }
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body { background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif; font-size:15px; line-height:1.6; padding-bottom:env(safe-area-inset-bottom); }
+.wrap { max-width:640px; margin:0 auto; padding:14px 14px 40px; }
+.top { display:flex; align-items:center; justify-content:space-between; padding:10px 2px; }
+.top .brand { font-weight:700; font-size:15px; color:var(--deep); }
+.top a { font-size:13px; color:var(--sub); text-decoration:none; }
+.card { background:var(--card); border-radius:14px; padding:18px 16px; box-shadow:0 2px 10px rgba(58,36,32,.07); margin-top:12px; }
+h1 { font-size:20px; line-height:1.4; }
+h2 { font-size:17px; margin-bottom:10px; }
+.muted { color:var(--sub); font-size:13px; }
+.btn { display:block; width:100%; border:none; border-radius:12px; background:linear-gradient(135deg,var(--deep),var(--main)); color:#fff; font-size:16px; font-weight:600; padding:13px; margin-top:14px; cursor:pointer; }
+.btn:disabled { opacity:.55; }
+.btn.ghost { background:#fff; color:var(--main); border:1px solid var(--main); }
+input[type=tel] { width:100%; border:1px solid var(--line); border-radius:10px; padding:12px 14px; font-size:16px; margin-top:12px; background:#fff; }
+input[type=tel]:focus { outline:none; border-color:var(--main); }
+.err { color:var(--main); font-size:13px; margin-top:8px; min-height:18px; }
+.hide { display:none !important; }
+/* 倒计时 */
+.cd-box { text-align:center; padding:30px 16px; }
+.cd-num { font-size:44px; font-weight:700; color:var(--deep); font-variant-numeric:tabular-nums; letter-spacing:1px; }
+/* 考试 */
+.exam-head { position:sticky; top:0; z-index:20; background:rgba(253,236,228,.96); backdrop-filter:blur(6px); padding:8px 2px; }
+.exam-head .row { display:flex; align-items:center; justify-content:space-between; }
+.timer { font-weight:700; color:var(--deep); font-variant-numeric:tabular-nums; font-size:16px; }
+.timer.low { color:#fff; background:var(--main); border-radius:8px; padding:1px 8px; }
+.pbar { height:5px; background:#f3d9cd; border-radius:3px; margin-top:8px; overflow:hidden; }
+.pbar i { display:block; height:100%; background:linear-gradient(90deg,var(--deep),var(--main)); border-radius:3px; transition:width .3s; }
+.qmeta { display:flex; gap:8px; align-items:center; margin:14px 0 4px; flex-wrap:wrap; }
+.qno { font-weight:700; color:var(--deep); font-size:15px; }
+.tag { font-size:11px; color:var(--sub); background:#fff; border:1px solid var(--line); border-radius:999px; padding:1px 9px; }
+.qtext { white-space:pre-wrap; margin-top:8px; font-size:16px; }
+.qfig { margin-top:10px; text-align:center; }
+.qfig img { max-width:100%; border-radius:8px; }
+.opt { display:flex; gap:10px; align-items:flex-start; background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; margin-top:10px; cursor:pointer; font-size:15.5px; }
+.opt .l { font-weight:700; color:var(--deep); flex:none; }
+.opt.sel { border-color:var(--main); background:#fff5f1; box-shadow:0 0 0 1.5px var(--main) inset; }
+.exam-foot { position:fixed; bottom:0; left:0; right:0; z-index:20; background:rgba(253,236,228,.97); backdrop-filter:blur(6px); border-top:1px solid var(--line); padding:10px 14px calc(10px + env(safe-area-inset-bottom)); }
+.exam-foot .row { max-width:640px; margin:0 auto; display:flex; gap:10px; }
+.fbtn { flex:1; border:none; border-radius:10px; padding:12px 0; font-size:15px; font-weight:600; cursor:pointer; background:#fff; color:var(--ink); border:1px solid var(--line); }
+.fbtn.pri { background:linear-gradient(135deg,var(--deep),var(--main)); color:#fff; border:none; }
+.fbtn:disabled { opacity:.4; }
+/* 答题卡 */
+.mask { position:fixed; inset:0; background:rgba(40,20,15,.5); z-index:50; display:flex; align-items:flex-end; }
+.sheet { background:#fff; width:100%; border-radius:18px 18px 0 0; padding:16px 14px calc(18px + env(safe-area-inset-bottom)); max-height:72vh; overflow:auto; }
+.sheet h3 { font-size:16px; margin-bottom:10px; }
+.grid { display:grid; grid-template-columns:repeat(10,1fr); gap:6px; }
+.cell { aspect-ratio:1; border-radius:8px; background:#f7ede7; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--sub); cursor:pointer; }
+.cell.done { background:var(--main); color:#fff; border-color:var(--main); font-weight:600; }
+.cell.cur { outline:2px solid var(--deep); }
+.msec { font-size:11px; color:var(--sub); margin:8px 0 2px; }
+/* 弹层 */
+.modal { position:fixed; inset:0; z-index:60; background:rgba(40,20,15,.55); display:flex; align-items:center; justify-content:center; padding:24px; }
+.modal .box { background:#fff; border-radius:16px; padding:20px 18px; max-width:340px; width:100%; }
+.modal h3 { font-size:17px; margin-bottom:8px; }
+.toast { position:fixed; top:14%; left:50%; transform:translateX(-50%); z-index:70; background:rgba(40,20,15,.88); color:#fff; padding:10px 18px; border-radius:999px; font-size:14px; max-width:86vw; text-align:center; }
+/* 成绩 */
+.score-big { font-size:52px; font-weight:700; color:var(--deep); text-align:center; line-height:1.2; }
+.mods { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
+.mod { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+.mod b { display:block; font-size:18px; color:var(--deep); }
+.mod span { font-size:12px; color:var(--sub); }
+.stat { display:flex; gap:8px; margin-top:10px; }
+.stat .mod { flex:1; }
+/* 解析 */
+.rev { margin-top:12px; }
+.rev .q { background:#fff; border-radius:12px; padding:14px; margin-top:10px; box-shadow:0 1px 6px rgba(58,36,32,.05); }
+.rev .q .hd { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:6px; }
+.badge { font-size:11px; border-radius:999px; padding:1px 9px; }
+.badge.ok { background:#e2f5ea; color:var(--ok); }
+.badge.no { background:#fde5e5; color:var(--main); }
+.badge.skip { background:#f2e8e2; color:var(--sub); }
+.rev .opt { margin-top:6px; font-size:14.5px; padding:9px 12px; }
+.rev .opt.right { border-color:var(--ok); background:#f0faf4; }
+.rev .opt.mine { border-color:var(--main); background:#fff5f1; }
+.expl { margin-top:10px; font-size:14px; color:#5a4a44; background:#fdf7f3; border-radius:8px; padding:10px 12px; white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="brand">亿成公考 · 模考大赛</span><a href="mokao.html">← 返回活动页</a></div>
+
+  <!-- 进场 -->
+  <div id="gate" class="card hide">
+    <h1>12·6省考全真模考大赛</h1>
+    <p class="muted" style="margin-top:6px">省考+事业编混合卷 · 130题 / 120分钟 · 交卷即出分<br>开考 <b id="gateTime">2026-12-13 19:00</b>，21:00 自动收卷</p>
+    <input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="输入报名手机号进入考场">
+    <div id="gateErr" class="err"></div>
+    <button id="gateGo" class="btn">进入考场</button>
+    <p class="muted" style="margin-top:10px">未收到报名手机号？先在活动页报名，再回来进场。</p>
+  </div>
+
+  <!-- 等待开考 -->
+  <div id="wait" class="card cd-box hide">
+    <h2>已进场 · 等待开考</h2>
+    <div class="cd-num" id="waitCd">--:--:--</div>
+    <p class="muted" style="margin-top:10px"><time datetime="2026-12-13T19:00:00+08:00">今晚 19:00</time> 准时开考，本页到点自动进入答题。<br>开考后共用 120 分钟，请提前安排好环境，考试期间尽量不要切出页面。</p>
+  </div>
+
+  <!-- 考试中 -->
+  <div id="exam" class="hide">
+    <div class="exam-head">
+      <div class="row">
+        <span class="qno" id="pos">第 1 / 130 题</span>
+        <span class="timer" id="timer">--:--</span>
+        <button class="fbtn" id="sheetBtn" style="flex:none;padding:6px 14px;font-size:13px;">答题卡</button>
+      </div>
+      <div class="pbar"><i id="pbar" style="width:0%"></i></div>
+    </div>
+    <div class="card" id="qcard">
+      <div class="qmeta"><span class="tag" id="qTag"></span><span class="tag" id="qDone"></span></div>
+      <div class="qtext" id="qText"></div>
+      <div class="qfig" id="qFig"></div>
+      <div id="qOpts"></div>
+    </div>
+    <div style="height:76px"></div>
+    <div class="exam-foot"><div class="row">
+      <button class="fbtn" id="prevBtn">上一题</button>
+      <button class="fbtn" id="nextBtn">下一题</button>
+      <button class="fbtn pri" id="submitBtn">交卷</button>
+    </div></div>
+  </div>
+
+  <!-- 成绩 -->
+  <div id="result" class="hide">
+    <div class="card">
+      <h2 id="resTitle">交卷成功</h2>
+      <div class="score-big"><span id="scoreNum">0</span><span style="font-size:16px;color:var(--sub)"> / 130</span></div>
+      <p class="muted" style="text-align:center;margin-top:4px" id="resNote"></p>
+      <div class="mods" id="modGrid"></div>
+      <div class="stat">
+        <div class="mod"><b id="stTime">--</b><span>用时</span></div>
+        <div class="mod"><b id="stSw">0</b><span>切屏记录</span></div>
+        <div class="mod"><b id="stDone">0</b><span>已答题数</span></div>
+      </div>
+      <button id="revBtn" class="btn hide">查看逐题解析</button>
+      <p class="muted" style="margin-top:10px" id="revNote">全场 21:00 考试结束后统一开放逐题解析，本页到时可刷新查看。</p>
+    </div>
+    <div class="rev hide" id="revList"></div>
+  </div>
+</div>
+
+<!-- 答题卡 -->
+<div class="mask hide" id="sheetMask">
+  <div class="sheet">
+    <h3>答题卡 <span class="muted" style="font-size:12px">点题号跳转</span></h3>
+    <div id="sheetGrid"></div>
+    <button class="btn" id="sheetClose">继续答题</button>
+  </div>
+</div>
+
+<!-- 交卷确认 -->
+<div class="modal hide" id="confirmBox">
+  <div class="box">
+    <h3>确认交卷？</h3>
+    <p class="muted" id="confirmTxt"></p>
+    <button class="btn" id="confirmYes">确认交卷，立即出分</button>
+    <button class="btn ghost" id="confirmNo">再检查一下</button>
+  </div>
+</div>
+
+<script>
+/* ===== 数据：整卷 base64（含答案与解析，轻度混淆，运行时解码） ===== */
+var PAPER_B64 = '__PAPER_B64__';
+function paperDecode() {
+  var s = atob(PAPER_B64), u = new Uint8Array(s.length);
+  for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+  return JSON.parse(new TextDecoder('utf-8').decode(u));
+}
+/* ===== 常量 ===== */
+var START = new Date('2026-12-13T19:00:00+08:00').getTime();
+var END   = new Date('2026-12-13T21:00:00+08:00').getTime();
+var SIGNUP_POOL = 'ycgk-mock-signup-v1', SCORE_POOL = 'ycgk-mock-score-v1';
+var MOD_NAMES = { yanyu:'言语理解', tuitui:'图形推理', panduan:'判断推理', shuliang:'数量关系', ziliao:'资料分析', changshi:'常识与公基' };
+var LS_KEY = function(ph){ return 'yc-mock-exam-' + ph; };
+var $ = function(id){ return document.getElementById(id); };
+function show(id){ $(id).classList.remove('hide'); }
+function hide(id){ $(id).classList.add('hide'); }
+
+/* ===== 云池双源（同活动页） ===== */
+function poolRead(key, cb){
+  var urls = ['https://textdb.online/'+key, 'https://textdb.dev/api/data/'+key], i = 0;
+  (function next(){
+    if (i >= urls.length){ cb(null); return; }
+    fetch(urls[i] + '?t=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ return r.text(); })
+      .then(function(t){ var d = null; try{ d = JSON.parse(t); }catch(e){} cb(d); })
+      .catch(function(){ i++; next(); });
+  })();
+}
+function poolWrite(key, data, cb){
+  var body = JSON.stringify(data), ok = false, done = 0;
+  function fin(){ done++; if (done >= 2 && cb) cb(ok); }
+  fetch('https://textdb.dev/api/data/'+key, {method:'POST', headers:{'Content-Type':'text/plain'}, body:body})
+    .then(function(r){ if (r.ok) ok = true; fin(); }, fin);
+  if (body.length < 1500) {
+    fetch('https://textdb.online/update/?key='+encodeURIComponent(key)+'&value='+encodeURIComponent(body))
+      .then(fin, fin);
+  } else fin();
+}
+/* 服务器时间校准：COS Date 响应头，防止本机时钟偏差 */
+var clockOffset = 0;
+(function(){
+  try {
+    fetch('https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/ttimg/ping.png', {method:'HEAD', cache:'no-store'})
+      .then(function(r){
+        var d = r.headers.get('date');
+        if (!d) return;
+        var srv = new Date(d).getTime();
+        if (!isNaN(srv)) clockOffset = srv - Date.now();
+      }).catch(function(){});
+  } catch(e) {}
+})();
+function now(){ return Date.now() + clockOffset; }
+
+/* ===== 全局状态 ===== */
+var PAPER = paperDecode(), N = PAPER.length;
+var MOD_RANGE = (function(){
+  var arr = [], last = null, start = 0;
+  for (var i = 0; i < N; i++) {
+    if (PAPER[i].m !== last) { if (last !== null) arr.push([last, start, i]); last = PAPER[i].m; start = i; }
+  }
+  arr.push([last, start, N]);
+  return arr;
+})();
+var phone = '', answers = [], cur = 0, switches = 0, startTs = 0, submitted = false, timerId = null;
+
+/* ===== 进场 ===== */
+var gateGo = $('gateGo'), gateErr = $('gateErr');
+function gateMsg(m){ gateErr.textContent = m; }
+gateGo.addEventListener('click', function(){
+  var ph = ($('phone').value || '').replace(/\D/g, '');
+  if (!/^1\d{10}$/.test(ph)) { gateMsg('请输入正确的 11 位手机号'); return; }
+  gateMsg(''); gateGo.disabled = true; gateGo.textContent = '核验中…';
+  phone = ph;
+  /* 已交卷拦截 */
+  poolRead(SCORE_POOL, function(sd){
+    if (sd && sd.v === 1 && sd.p && sd.p[ph]) {
+      /* 已交过卷：直接看成绩 */
+      enterResult(sd.p[ph]);
+      return;
+    }
+    poolRead(SIGNUP_POOL, function(d){
+      gateGo.disabled = false; gateGo.textContent = '进入考场';
+      if (d && d.v === 1 && d.p) {
+        if (!d.p[ph]) { gateMsg('该手机号未报名本场模考，请先回活动页报名'); return; }
+        enter();
+      } else {
+        /* 池读失败：降级放行 */
+        enter(true);
+      }
+    });
+  });
+});
+$('phone').addEventListener('keydown', function(e){ if (e.key === 'Enter') gateGo.click(); });
+
+function enter(degraded){
+  hide('gate');
+  /* 已交卷：直接看成绩，不重考、不重算 */
+  try {
+    var saved = JSON.parse(localStorage.getItem(LS_KEY(phone)) || 'null');
+    if (saved && saved.done) {
+      var du = Math.min(Math.max(Math.round((END - (saved.ts || START)) / 1000), 0), 7200);
+      enterResult({ t: saved.ts || now(), a: toAnsStr(saved.astr || saved.a), s: saved.score || 0, sw: saved.sw || 0, du: du });
+      return;
+    }
+    if (saved && saved.a && saved.a.length === N) {
+      answers = saved.a; switches = saved.sw || 0; startTs = saved.ts || now();
+      cur = saved.cur || 0;
+    }
+  } catch(e) {}
+  if (now() >= END) {
+    /* 考试已结束且无作答记录：不允许再答 */
+    $('gateGo').disabled = true;
+    $('gateTime').textContent = '本场考试已结束（21:00 收卷）';
+    show('gate');
+    return;
+  }
+  if (!answers.length) { answers = new Array(N).fill(-1); startTs = now(); }
+  if (now() < START) {
+    show('wait');
+    timerId = setInterval(function(){
+      var s = Math.floor((START - now()) / 1000);
+      if (s <= 0) { clearInterval(timerId); hide('wait'); startExam(); return; }
+      var h = Math.floor(s/3600), m = Math.floor(s%3600/60), sec = s%60;
+      $('waitCd').textContent = (h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;
+    }, 250);
+  } else if (now() < END) {
+    startExam();
+  } else {
+    /* 已过考试时间：未交卷者直接出已答部分成绩 */
+    finishExam(true);
+  }
+  if (degraded) { /* 池读失败降级，不提示，避免打扰 */ }
+}
+
+/* ===== 考试 ===== */
+function startExam(){
+  show('exam');
+  renderQ();
+  timerId = setInterval(tick, 500);
+  tick();
+  document.addEventListener('visibilitychange', onVis);
+}
+function tick(){
+  var left = Math.floor((END - now()) / 1000);
+  if (left <= 0) { finishExam(true); return; }
+  var h = Math.floor(left/3600), m = Math.floor(left%3600/60), s = left%60;
+  var t = (h>0 ? h+':' : '') + (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  var el = $('timer');
+  el.textContent = t;
+  el.classList.toggle('low', left < 300);
+}
+function onVis(){
+  if (document.visibilityState === 'hidden' && !submitted) {
+    switches++;
+    saveState();
+    setTimeout(function(){ showToast('⚠️ 检测到切屏，已记录（第 ' + switches + ' 次）'); }, 300);
+  }
+}
+var toastId = null;
+function showToast(msg){
+  var t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  clearTimeout(toastId);
+  toastId = setTimeout(function(){ t.remove(); }, 2600);
+}
+function saveState(){
+  try { localStorage.setItem(LS_KEY(phone), JSON.stringify({ a:answers, sw:switches, ts:startTs, cur:cur, done:submitted })); } catch(e) {}
+}
+function renderQ(){
+  var q = PAPER[cur];
+  $('pos').textContent = '第 ' + (cur+1) + ' / ' + N + ' 题';
+  $('qTag').textContent = MOD_NAMES[q.m] || q.m;
+  $('qDone').textContent = answers[cur] >= 0 ? '已作答' : '未作答';
+  $('qText').textContent = q.p;
+  $('qFig').innerHTML = q.f || '';
+  var box = $('qOpts'); box.innerHTML = '';
+  for (var i = 0; i < 4; i++) {
+    (function(i){
+      var d = document.createElement('div');
+      d.className = 'opt' + (answers[cur] === i ? ' sel' : '');
+      d.innerHTML = '<span class="l">' + 'ABCD'[i] + '.</span><span>' + q.o[i] + '</span>';
+      d.addEventListener('click', function(){
+        answers[cur] = (answers[cur] === i ? -1 : i);
+        saveState(); renderQ();
+      });
+      box.appendChild(d);
+    })(i);
+  }
+  $('pbar').style.width = Math.round((cur+1)/N*100) + '%';
+  $('prevBtn').disabled = cur === 0;
+  $('nextBtn').disabled = cur === N-1;
+}
+$('prevBtn').addEventListener('click', function(){ if (cur > 0) { cur--; saveState(); renderQ(); } });
+$('nextBtn').addEventListener('click', function(){ if (cur < N-1) { cur++; saveState(); renderQ(); } });
+$('sheetBtn').addEventListener('click', openSheet);
+$('sheetClose').addEventListener('click', function(){ hide('sheetMask'); });
+$('sheetMask').addEventListener('click', function(e){ if (e.target === this) hide('sheetMask'); });
+function openSheet(){
+  var g = $('sheetGrid'); g.innerHTML = '';
+  MOD_RANGE.forEach(function(r, ri){
+    var lab = document.createElement('div');
+    lab.className = 'msec'; lab.textContent = MOD_NAMES[r[0]] + '（' + (r[1]+1) + '-' + r[2] + '）';
+    g.appendChild(lab);
+    var grid = document.createElement('div'); grid.className = 'grid';
+    for (var i = r[1]; i < r[2]; i++) {
+      (function(i){
+        var c = document.createElement('div');
+        c.className = 'cell' + (answers[i] >= 0 ? ' done' : '') + (i === cur ? ' cur' : '');
+        c.textContent = i+1;
+        c.addEventListener('click', function(){ cur = i; saveState(); renderQ(); hide('sheetMask'); });
+        grid.appendChild(c);
+      })(i);
+    }
+    g.appendChild(grid);
+  });
+  show('sheetMask');
+}
+$('submitBtn').addEventListener('click', function(){
+  var done = answers.filter(function(a){ return a >= 0; }).length;
+  $('confirmTxt').textContent = '已答 ' + done + ' / ' + N + ' 题' + (done < N ? '，还有 ' + (N-done) + ' 题未作答，未答题按 0 分计。' : '。');
+  show('confirmBox');
+});
+$('confirmNo').addEventListener('click', function(){ hide('confirmBox'); });
+$('confirmYes').addEventListener('click', function(){ hide('confirmBox'); finishExam(false); });
+
+/* ===== 交卷与判分 ===== */
+function ansStr(){ return answers.map(function(a){ return a >= 0 ? String(a) : '-'; }).join(''); }
+function toAnsStr(a){ return Array.isArray(a) ? a.map(function(x){ return x >= 0 ? String(x) : '-'; }).join('') : (a || ''); }
+function finishExam(auto){
+  if (submitted) return;
+  submitted = true;
+  if (timerId) clearInterval(timerId);
+  document.removeEventListener('visibilitychange', onVis);
+  var score = 0, modScore = {}, done = 0;
+  MOD_RANGE.forEach(function(r){ modScore[r[0]] = 0; });
+  for (var i = 0; i < N; i++) {
+    if (answers[i] >= 0) done++;
+    if (answers[i] === PAPER[i].a) { score++; modScore[PAPER[i].m]++; }
+  }
+  var rec = { t: now(), a: ansStr(), s: score, sw: switches, du: Math.min(Math.max(Math.round((now()-startTs)/1000),0), 7200) };
+  saveState();
+  try { localStorage.setItem(LS_KEY(phone), JSON.stringify({ a:answers, astr:ansStr(), sw:switches, ts:startTs, cur:cur, done:true, score:score })); } catch(e) {}
+  /* 成绩上云（merge 写入，读不到不覆盖） */
+  poolRead(SCORE_POOL, function(d){
+    if (d && d.v === 1 && d.p) {
+      var dd = d; dd.p[phone] = rec; poolWrite(SCORE_POOL, dd);
+    } else if (!d) {
+      /* 池为空或读失败：尝试初始化（仅当确认读不到时） */
+      poolRead(SCORE_POOL, function(d2){
+        if (d2 && d2.v === 1 && d2.p) { d2.p[phone] = rec; poolWrite(SCORE_POOL, d2); }
+        else poolWrite(SCORE_POOL, { v:1, p:(function(){ var o={}; o[phone]=rec; return o; })() });
+      });
+    }
+  });
+  enterResult(rec, auto, modScore, done);
+}
+function fmtDur(sec){
+  var m = Math.floor(sec/60), s = sec%60;
+  if (m >= 60) { var h = Math.floor(m/60); return h+'小时'+(m%60)+'分'; }
+  return m+'分'+(s<10?'0':'')+s+'秒';
+}
+function enterResult(rec, auto, modScore, doneCnt){
+  hide('gate'); hide('wait'); hide('exam');
+  if (timerId) clearInterval(timerId);
+  var score = rec.s, modScore2 = modScore, done = doneCnt;
+  if (modScore2 == null) {
+    modScore2 = {}; done = 0;
+    MOD_RANGE.forEach(function(r){ modScore2[r[0]] = 0; });
+    for (var i = 0; i < N; i++) {
+      var a = rec.a.charAt(i);
+      if (a !== '-') done++;
+      if (a !== '-' && Number(a) === PAPER[i].a) modScore2[PAPER[i].m]++;
+    }
+  } else if (done == null) {
+    done = rec.a.split('').filter(function(c){ return c !== '-'; }).length;
+  }
+  $('scoreNum').textContent = score;
+  $('resTitle').textContent = auto ? '考试时间到，已自动收卷' : '交卷成功';
+  $('resNote').textContent = '本场共 130 题，每题 1 分';
+  var g = $('modGrid'); g.innerHTML = '';
+  MOD_RANGE.forEach(function(r){
+    var cnt = r[2]-r[1];
+    var d = document.createElement('div'); d.className = 'mod';
+    d.innerHTML = '<b>' + modScore2[r[0]] + ' / ' + cnt + '</b><span>' + MOD_NAMES[r[0]] + '</span>';
+    g.appendChild(d);
+  });
+  $('stTime').textContent = fmtDur(rec.du || 0);
+  $('stSw').textContent = rec.sw || 0;
+  $('stDone').textContent = done;
+  show('result');
+  /* 解析：21:00 后开放 */
+  if (now() >= END) { $('revBtn').classList.remove('hide'); $('revNote').style.display = 'none'; }
+  else {
+    $('revNote').style.display = '';
+    timerId = setInterval(function(){
+      if (now() >= END) { clearInterval(timerId); $('revBtn').classList.remove('hide'); $('revNote').style.display = 'none'; }
+    }, 30000);
+  }
+  $('revBtn').onclick = showReview;
+}
+function showReview(){
+  var list = $('revList'); list.innerHTML = '';
+  var myAns = null;
+  try { var saved = JSON.parse(localStorage.getItem(LS_KEY(phone)) || 'null'); if (saved) myAns = toAnsStr(saved.astr || saved.a); } catch(e) {}
+  PAPER.forEach(function(q, i){
+    var mine = myAns ? Number(myAns.charAt(i)) : -1;
+    var right = q.a;
+    var d = document.createElement('div'); d.className = 'q';
+    var badge = mine < 0 ? '<span class="badge skip">未答</span>' : (mine === right ? '<span class="badge ok">答对</span>' : '<span class="badge no">答错</span>');
+    var hd = '<div class="hd"><b>' + (i+1) + '. ' + (MOD_NAMES[q.m]||'') + '</b>' + badge + '<span class="muted">正确答案 ' + 'ABCD'[right] + (mine >= 0 ? ' · 你的答案 ' + 'ABCD'[mine] : '') + '</span></div>';
+    var opts = '';
+    for (var k = 0; k < 4; k++) {
+      var cls = 'opt' + (k === right ? ' right' : '') + (k === mine && k !== right ? ' mine' : '');
+      opts += '<div class="' + cls + '"><span class="l">' + 'ABCD'[k] + '.</span><span>' + q.o[k] + '</span></div>';
+    }
+    d.innerHTML = hd + '<div class="qtext" style="font-size:15px">' + q.p + '</div>' + (q.f ? '<div class="qfig">' + q.f + '</div>' : '') + opts + '<div class="expl">【解析】' + (q.e || '略') + '</div>';
+    list.appendChild(d);
+  });
+  $('revList').classList.remove('hide');
+  $('revBtn').textContent = '解析已展开';
+  $('revBtn').disabled = true;
+  list.scrollIntoView({ behavior:'smooth' });
+}
+
+/* ===== 首屏：按时间决定显示 ===== */
+(function(){
+  var t = now();
+  if (t >= START && t < END) { show('gate'); $('gateTime').textContent = '进行中 · 21:00 收卷'; }
+  else show('gate');
+})();
+</script>
+</body>
+</html>
