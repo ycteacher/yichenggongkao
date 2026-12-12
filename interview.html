@@ -860,7 +860,12 @@ function speakCloud(text, fin, seq){
       if(!d || !d.audio){ clearTimeout(guard); nativeFallback(); return; }
       try{
         stopCloudAudio();
-        cloudAudio=new Audio('data:audio/mp3;base64,'+d.audio);
+        try {
+          var bin = atob(d.audio), len = bin.length, bytes = new Uint8Array(len);
+          for (var i=0;i<len;i++) bytes[i] = bin.charCodeAt(i);
+          var blobUrl = URL.createObjectURL(new Blob([bytes], {type:'audio/mp3'}));
+          cloudAudio = new Audio(blobUrl);
+        } catch(e){ cloudAudio = new Audio('data:audio/mp3;base64,'+d.audio); }
         var once=false;
         function f3(){ if(once) return; once=true; clearTimeout(guard); fin(); }
         cloudAudio.onended=f3; cloudAudio.onerror=function(){ clearTimeout(guard); cloudAudio=null; nativeFallback(); };
@@ -889,7 +894,7 @@ function speakNative(text, fin){
     if (si >= segs.length) { finOnce = true; clearTimeout(totalGuard); fin(); return; }
     var u = new SpeechSynthesisUtterance(segs[si]);
     u.lang='zh-CN'; if(zhVoice) u.voice=zhVoice;
-    u.rate=0.96; u.pitch=voicePitch();
+    u.rate=0.96; u.pitch=(IS_IOS ? voicePitch() : 0.7);   /* 12-13：安卓回退女声压到0.7接近低沉 */
     var segDone = false;
     var segWd = setTimeout(function(){ if(!segDone){ segDone=true; si++; speakSeg(); } }, Math.max(4000, segs[si].length * 380 + 2000));
     u.onend = function(){ if(segDone) return; segDone=true; clearTimeout(segWd); si++; setTimeout(speakSeg, 60); };
