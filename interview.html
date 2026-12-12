@@ -932,7 +932,13 @@ function skipSpeak(){
 /* 12-11 深夜令：苹果Safari/鸿蒙对网页原生SpeechRecognition支持极差（开麦卡死/无结果），
    改走 getUserMedia 录音 → lamejs 本地编码 mp3 → 云端 asr 接口识别。只需麦克风授权。 */
 var cloudRec = null, cloudStream = null, cloudChunks = [], cloudBusy = false, lastAsrErr = '';
-function canCloudASR(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder && window.lamejs && window.fetch); }
+/* 12-13 站长令实测：腾讯云ASR服务端已坏（大小payload均返回 audio data empty，TTS正常）——云端录音通道全平台不可用。
+   路由修正：浏览器自带原生 SpeechRecognition 可用时（安卓/鸿蒙 Chrome）优先走原生直录，不再绕坏掉的云端通道；
+   仅原生也不可用时（iOS Safari）才保留云端兜底。 */
+function canCloudASR(){
+  if (window.SpeechRecognition || window.webkitSpeechRecognition) return false;   /* 有原生识别→原生优先 */
+  return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder && window.lamejs && window.fetch);
+}
 /* 选录制的 mime：iOS 只支持 audio/mp4；安卓/鸿蒙支持 webm/opus；拿不到就交给浏览器默认 */
 function pickRecorderMime(){
   var cands = ['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
@@ -1687,6 +1693,10 @@ function startInterview(){
     setMic('speaking');
     speak(iosTip, function(){ askQuestion(0); });   /* 考官说完提示，再读第一题 */
   } else {
+    /* 12-13：安卓/鸿蒙走原生录音——开场简短说明怎么作答 */
+    var andTip = '作答方式：点「完成作答」按钮开始录音，直接说话；说完再点一次提交。也可用键盘语音输入或打字。';
+    addSysTip(andTip);
+    setState('请点「完成作答」开始录音作答');
     askQuestion(0);
   }
 }
