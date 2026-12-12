@@ -832,6 +832,30 @@ function stopCloudAudio(){
 /* 腾讯云 TTS 优先；失败自动回退浏览器原生，保证一定能播报 */
 function speakCloud(text, fin, seq){
   var guard = setTimeout(fin, Math.max(8000, text.length * 600));
+  /* 12-12 站长令：苹果端不念题修复——腾讯云返回的 data-URL 音频在 iOS 上第二次播放会被系统静默吞掉（提示念了、题没声），
+     且兜底原生 TTS 不在手势调用栈时 iOS 同样静默拒绝。苹果端统一改原生 speechSynthesis 按句分段连播：
+     开场提示已在用户手势链内激活过语音会话，后续调用可连续播报；分段播放规避 iOS 长文本自动截断 bug。 */
+  if (IS_IOS) {
+    clearTimeout(guard);
+    if (!window.speechSynthesis) { fin(); return; }
+    try { speechSynthesis.cancel(); } catch(e){}
+    var segs = String(text).replace(/([。！？；\n])/g, '$1\u0001').split('\u0001').filter(function(s){ return s.trim(); });
+    var si = 0, segOnce = false, segGuard = setTimeout(function(){ if(!segOnce){ segOnce=true; fin(); } }, Math.max(8000, text.length * 600));
+    function speakSeg(){
+      if (segOnce) return;
+      if (si >= segs.length) { segOnce = true; clearTimeout(segGuard); fin(); return; }
+      var u = new SpeechSynthesisUtterance(segs[si]);
+      u.lang='zh-CN'; if(zhVoice) u.voice=zhVoice;
+      u.rate=0.96; u.pitch=voicePitch();
+      var segDone = false;
+      var segWd = setTimeout(function(){ if(!segDone){ segDone=true; si++; speakSeg(); } }, Math.max(4000, segs[si].length * 380 + 2000));
+      u.onend = function(){ if(segDone) return; segDone=true; clearTimeout(segWd); si++; setTimeout(speakSeg, 60); };
+      u.onerror = function(){ if(segDone) return; segDone=true; clearTimeout(segWd); si++; setTimeout(speakSeg, 60); };
+      try{ speechSynthesis.speak(u); }catch(e){ if(segDone) return; segDone=true; clearTimeout(segWd); si++; speakSeg(); }
+    }
+    speakSeg();
+    return;
+  }
   function nativeFallback(){
     clearTimeout(guard);
     if (!window.speechSynthesis) { fin(); return; }
