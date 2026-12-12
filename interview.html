@@ -833,63 +833,60 @@ function stopCloudAudio(){
 /* 腾讯云 TTS 优先；失败自动回退浏览器原生，保证一定能播报 */
 function speakCloud(text, fin, seq){
   var guard = setTimeout(fin, Math.max(8000, text.length * 600));
-  /* 12-12 站长令：苹果端不念题修复——腾讯云返回的 data-URL 音频在 iOS 上第二次播放会被系统静默吞掉（提示念了、题没声），
-     且兜底原生 TTS 不在手势调用栈时 iOS 同样静默拒绝。苹果端统一改原生 speechSynthesis 按句分段连播：
-     开场提示已在用户手势链内激活过语音会话，后续调用可连续播报；分段播放规避 iOS 长文本自动截断 bug。 */
-  if (IS_IOS) {
-    clearTimeout(guard);
-    if (!window.speechSynthesis) { fin(); return; }
-    try { speechSynthesis.cancel(); } catch(e){}
-    var segs = String(text).replace(/([。！？；\n])/g, '$1\u0001').split('\u0001').filter(function(s){ return s.trim(); });
-    var si = 0, segOnce = false, segGuard = setTimeout(function(){ if(!segOnce){ segOnce=true; fin(); } }, Math.max(8000, text.length * 600));
-    function speakSeg(){
-      if (segOnce) return;
-      if (si >= segs.length) { segOnce = true; clearTimeout(segGuard); fin(); return; }
-      var u = new SpeechSynthesisUtterance(segs[si]);
-      u.lang='zh-CN'; if(zhVoice) u.voice=zhVoice;
-      u.rate=0.96; u.pitch=voicePitch();
-      var segDone = false;
-      var segWd = setTimeout(function(){ if(!segDone){ segDone=true; si++; speakSeg(); } }, Math.max(4000, segs[si].length * 380 + 2000));
-      u.onend = function(){ if(segDone) return; segDone=true; clearTimeout(segWd); si++; setTimeout(speakSeg, 60); };
-      u.onerror = function(){ if(segDone) return; segDone=true; clearTimeout(segWd); si++; setTimeout(speakSeg, 60); };
-      try{ speechSynthesis.speak(u); }catch(e){ if(segDone) return; segDone=true; clearTimeout(segWd); si++; speakSeg(); }
-    }
-    speakSeg();
-    return;
-  }
+  /* 12-13 站长令修正：苹果端仍优先腾讯云自然音（男声 voice:1）——昨天好的男声就是它；
+     若一律原生，系统中文语音无男声会把男声换成女生音。腾讯云失败才回原生（男声偏好仍尽量挑）。 */
   function nativeFallback(){
     clearTimeout(guard);
-    if (!window.speechSynthesis) { fin(); return; }
-    try { speechSynthesis.cancel(); } catch(e){}
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang='zh-CN'; if(zhVoice) u.voice=zhVoice;
-    u.rate=0.96; u.pitch=voicePitch();
-    var once=false;
-    function f2(){ if(once) return; once=true; clearTimeout(speakGuard); fin(); }
-    speakGuard=setTimeout(f2, Math.max(3500, text.length*380));
-    u.onend=f2; u.onerror=f2;
-    try{ speechSynthesis.speak(u); }catch(e){ f2(); }
+    speakNative(text, fin);
   }
   if (!window.fetch) { nativeFallback(); return; }
-  fetch(VOICE_API, {method:'POST', headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({op:'tts',text:text,voice:1})})
-  .then(function(r){ return r.json(); })
-  .then(function(d){
-    if(seq!==speakSeq){ clearTimeout(guard); return; }
-    if(!d || !d.audio){ clearTimeout(guard); nativeFallback(); return; }
-    try{
-      stopCloudAudio();
-      cloudAudio=new Audio('data:audio/mp3;base64,'+d.audio);
-      var once=false;
-      function f3(){ if(once) return; once=true; clearTimeout(guard); fin(); }
-      cloudAudio.onended=f3; cloudAudio.onerror=function(){ clearTimeout(guard); nativeFallback(); };
-      var p=cloudAudio.play();
-      if(p && p.catch) p.catch(function(){ clearTimeout(guard); nativeFallback(); });
-    }catch(e){ clearTimeout(guard); nativeFallback(); }
-  })
-  .catch(function(){ clearTimeout(guard); if(seq===speakSeq) nativeFallback(); });
+  var doFetch = function(){
+    fetch(VOICE_API, {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({op:'tts',text:text,voice:1})})
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(seq!==speakSeq){ clearTimeout(guard); return; }
+      if(!d || !d.audio){ clearTimeout(guard); nativeFallback(); return; }
+      try{
+        stopCloudAudio();
+        cloudAudio=new Audio('data:audio/mp3;base64,'+d.audio);
+        var once=false;
+        function f3(){ if(once) return; once=true; clearTimeout(guard); fin(); }
+        cloudAudio.onended=f3; cloudAudio.onerror=function(){ clearTimeout(guard); cloudAudio=null; nativeFallback(); };
+        var p=cloudAudio.play();
+        if(p && p.catch) p.catch(function(){ clearTimeout(guard); cloudAudio=null; nativeFallback(); });
+      }catch(e){ clearTimeout(guard); cloudAudio=null; nativeFallback(); }
+    })
+    .catch(function(){ clearTimeout(guard); if(seq===speakSeq) nativeFallback(); });
+  };
+  if (IS_IOS) {
+    /* iOS 深链手势链保护：腾讯云失败立即回原生，原生开场已有手势激活 */
+    doFetch();
+    return;
+  }
+  doFetch();
 }
-/* 12-11 真机调优：TTS 结束后播放一段无声音频解锁 WebKit 音频会话，再开麦 */
+/* 12-13：原生兜底播报（腾讯云失败时）——男声偏好 pickVoice 已挑 zhVoice（MALE_PREF 优先），按句分段防 iOS 长文截断 */
+function speakNative(text, fin){
+  if (!window.speechSynthesis) { fin(); return; }
+  try { speechSynthesis.cancel(); } catch(e){}
+  var segs = String(text).replace(/([。！？；\n])/g, '$1\u0001').split('\u0001').filter(function(s){ return s.trim(); });
+  var si = 0, finOnce = false;
+  var totalGuard = setTimeout(function(){ if(!finOnce){ finOnce=true; fin(); } }, Math.max(8000, text.length * 600));
+  function speakSeg(){
+    if (finOnce) return;
+    if (si >= segs.length) { finOnce = true; clearTimeout(totalGuard); fin(); return; }
+    var u = new SpeechSynthesisUtterance(segs[si]);
+    u.lang='zh-CN'; if(zhVoice) u.voice=zhVoice;
+    u.rate=0.96; u.pitch=voicePitch();
+    var segDone = false;
+    var segWd = setTimeout(function(){ if(!segDone){ segDone=true; si++; speakSeg(); } }, Math.max(4000, segs[si].length * 380 + 2000));
+    u.onend = function(){ if(segDone) return; segDone=true; clearTimeout(segWd); si++; setTimeout(speakSeg, 60); };
+    u.onerror = function(){ if(segDone) return; segDone=true; clearTimeout(segWd); si++; setTimeout(speakSeg, 60); };
+    try{ speechSynthesis.speak(u); }catch(e){ if(segDone) return; segDone=true; clearTimeout(segWd); si++; speakSeg(); }
+  }
+  speakSeg();
+}
 function unlockAudio(){
   return new Promise(function(resolve){
     try {
