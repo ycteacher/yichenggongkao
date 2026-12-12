@@ -845,6 +845,24 @@ if (window.speechSynthesis) {
   speechSynthesis.addEventListener('voiceschanged', pickVoice);
 }
 var speakSeq = 0, activeSpeakDone = null, speakGuard = null, audioCtx = null;
+/* 12-13 站长令修复4（iOS 扬声器根因修复）：
+   修复3没生效的原因有两个——①AudioContext 是在播报回调链里（非用户手势）创建的，
+   iOS 上这种上下文是 suspended 状态，灌进去的静音 buffer 根本没播出来；
+   ②_silentPlayed 一次性标记导致整个会话只灌一次，考生用键盘语音输入作答后，
+   系统把音频会话抢成「听筒模式」，后续播报全部走听筒、点评念不出来。
+   正确做法：首次创建必须挂在用户手势里（startInterview 由类型卡点击触发），
+   之后每次播报前都 resume + 重灌一段静音缓冲，把会话踢回扬声器。 */
+function iosKickSpeaker(){
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audioCtx = audioCtx || new AC();
+    if (audioCtx.resume) { var pr = audioCtx.resume(); if (pr && pr.catch) pr.catch(function(){}); }
+    var buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * 0.06), audioCtx.sampleRate);
+    var src = audioCtx.createBufferSource();
+    src.buffer = buf; src.connect(audioCtx.destination); src.start(0);
+  } catch(e){}
+}
 /* ===== 腾讯云语音代理（服务端签名，声音自然不机械） ===== */
 var VOICE_API = 'https://1538963435-5yez13g7g0.ap-shanghai.tencentscf.com';
 var cloudAudio = null;
@@ -859,25 +877,7 @@ function speakCloud(text, fin, seq){
   var guard = setTimeout(fin, Math.max(8000, text.length * 600));
   /* 12-13 站长令修正：苹果端仍优先腾讯云自然音（男声 voice:1）——昨天好的男声就是它；
      若一律原生，系统中文语音无男声会把男声换成女生音。腾讯云失败才回原生（男声偏好仍尽量挑）。 */
-  /* 12-13 站长令修复3：AudioContext 入口创建后必须灌静音缓冲——iOS 上只 resume() 不够，
-     必须实际往 AudioContext 灌一段静音 buffer 才能激活 playback 会话路由到扬声器。
-     旧版 unlockAudio() 就是这么干的（创建 buffer→source→connect→start）。 */
-  if (IS_IOS) {
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) {
-        audioCtx = audioCtx || new AC();
-        if (audioCtx.resume) audioCtx.resume().catch(function(){});
-        /* 灌静音缓冲强制扬声器——这是 iOS 路由到扬声器的关键 */
-        if (!audioCtx._silentPlayed) {
-          audioCtx._silentPlayed = true;
-          var buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * 0.06), audioCtx.sampleRate);
-          var src = audioCtx.createBufferSource();
-          src.buffer = buf; src.connect(audioCtx.destination); src.start(0);
-        }
-      }
-    } catch(e){}
-  }
+  if (IS_IOS) iosKickSpeaker();
   function nativeFallback(){
     clearTimeout(guard);
     speakNative(text, fin);
@@ -1705,6 +1705,8 @@ function sendTyped(){
     return;
   }
   typeInput.value = '';
+  typeInput.blur();   /* 12-13 修复4：提交即收键盘——iOS 键盘收起后视口常停留在偏移位，底部按钮看得见点不到（误判「按钮失灵」） */
+  setTimeout(function(){ try { window.scrollTo(0, 0); } catch(e){} }, 120);
   addBubble('me', v);
   if (phase === 'answering' || phase === 'answering-paused') { stopListening(); liveHide(); }
   sendToAI(v);
@@ -1741,6 +1743,7 @@ function startInterview(){
   started = true;
   endBtn.hidden = false;
   micBtn.removeEventListener('click', startInterview);
+  if (IS_IOS) iosKickSpeaker();   /* 12-13 修复4：首次创建 AudioContext 必须在用户手势里，否则 suspended 静音 buffer 播不出去 */
   prewarmAudio();   /* 先预热音频通道，规避苹果播报后麦克风被挂起 */
   /* 环境体检 */
   var isIOSWeChat = /MicroMessenger/i.test(navigator.userAgent) && /iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -1820,6 +1823,10 @@ micBtn.addEventListener('click', function(){
     else startListening(false);
   } else if (phase === 'scored') {
     nextQuestion();
+  } else if (phase === 'speaking') {
+    /* 12-13 修复4：播报中点主按钮=跳过播报——iOS 上播报可能无声（会话被键盘语音输入抢占），
+       页面停在「正在说…」主按钮按了没反应，站长误判按钮失灵；给每次点按一个出口 */
+    skipSpeak();
   } else if (phase === 'done') {
     location.reload();
   } else if (phase === 'idle' || phase === 'reading') {
