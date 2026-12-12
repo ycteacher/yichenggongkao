@@ -130,13 +130,13 @@ function send(){
   hist.push({ role: 'user', content: q });
   var pend = bubble('think', '萌萌在想');
   var msgs = [{ role: 'system', content: SYS }].concat(hist.slice(-12));
-  /* 三通道：DeepSeek 流式优先（2026-12-12站长令接通，国内直连快且稳）→ Pollinations 免费兜底 → agnes 恢复后末位 */
+  /* 12-13 站长令：DeepSeek 欠费烧穿——Pollinations 免费通道提为第一通道（实测可用），DeepSeek 降为兜底 */
   var DS_EP = { url: 'https://api.deepseek.com/chat/completions', key: 'sk-d2fafd70e9704cd3833113d70dc2690b', model: 'deepseek-chat' };
   var FB_EP = { url: 'https://text.pollinations.ai/openai', key: '', model: 'openai' };
   function ask(idx){
     var ch, useStream = false;
-    if (idx === 0) { ch = DS_EP; useStream = true; }
-    else if (idx === 1) { ch = FB_EP; }
+    if (idx === 0) { ch = FB_EP; }
+    else if (idx === 1) { ch = DS_EP; useStream = true; }
     else { ch = ep; }
     if (!ch) {
       initEp().then(function(got){

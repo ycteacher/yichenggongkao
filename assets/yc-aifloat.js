@@ -225,8 +225,8 @@
     hist.push({ role: 'user', content: q });
     var pend = bubble('think', '萌萌在想…');
     var msgs = [{ role: 'system', content: SYS }].concat(hist.slice(-12));
-    var useDs = dsAllowed();
-    if (!useDs) panel.querySelector('.yc-af-cap').textContent = '今日高速通道已达熔断线，已自动切换免费通道（次日恢复）';
+    /* 12-13 站长令：DeepSeek 欠费烧穿——Pollinations 免费通道提为第一通道，DeepSeek 降为兜底 */
+    var useDs = false;
     ask(msgs, pend, useDs, 0);
   }
 
