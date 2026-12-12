@@ -111,6 +111,13 @@ body {
 .weak-tags span { display:inline-block; background:#FDF2F2; color:#B91C1C; border-radius:10px; padding:2px 10px; font-size:12px; margin:2px 4px 0 0; }
 .sug-list { margin-top:8px; font-size:13px; color:#1F2A44; line-height:1.7; }
 .hint-box { margin-top:10px; font-size:12px; color:#5B6B84; background:#F5F7FA; border-radius:8px; padding:8px 10px; line-height:1.6; }
+.tpl-box { margin-top:10px; border-radius:8px; padding:8px 10px; font-size:12px; line-height:1.6; }
+.tpl-box.tpl-low { background:#F0F9F3; color:#166534; }
+.tpl-box.tpl-mid { background:#FFFBEB; color:#92400E; }
+.tpl-box.tpl-hi  { background:#FDF2F2; color:#B91C1C; }
+.tpl-box b { font-size:13px; }
+.tpl-meta { color:#8A94A6; }
+.tpl-tip { margin-top:4px; }
 .next-row { display:flex; gap:10px; margin-top:12px; }
 .next-row button { flex:1; border:none; border-radius:10px; padding:11px 0; font-size:15px; cursor:pointer; }
 .btn-next { background:#1F2A44; color:#fff; }
@@ -592,7 +599,7 @@ window.addEventListener('error', function(e){ reportCabin('JS异常', e.message,
 window.addEventListener('unhandledrejection', function(e){ reportCabin('Promise异常', (e.reason && (e.reason.message || e.reason)) || 'unhandledrejection', (e.reason && e.reason.stack) || ''); });
 
 /* 站长定稿（12-11 四批令，采纳 DeepSeek 方案）：每题满分10分、五大官方维度按权重打分+扣分规则，强制输出结构化JSON */
-var SYS_PROMPT = '你是严格的国家公务员面试模拟考官，负责日常大框架训练评分。目的是快速暴露问题、逼近真实考场，不给鼓励分。评分要狠，改写要具体，评语要说人话。考生每答完一题，你严格只输出一个JSON对象，禁止Markdown代码块和解释文字或多余内容，格式：{"total_score":6,"dimensions":[{"name":"审题与观点","score":2,"max":3,"comment":"引用考生原句为依据的一句话理由"},{"name":"实务具体可执行","score":2,"max":4,"comment":"引用原句说明是否具体可落地"},{"name":"语言自然与逻辑","score":1,"max":2,"comment":"引用原句说明模板腔或逻辑"},{"name":"应变与价值观","score":1,"max":1,"comment":"引用原句说明处置或价值观"}],"weakness":["模板化表达（触发红线N）"],"suggestions":["具体可操作的改进"],"model_answer_hint":"改写示范：原句→具体自然表达；总评：最需要改的一点"}。判分口径（10分制整数判分，不放宽，同等内容比宽松标准低0.5-1分取整）：一、审题与观点3分（抓题干核心矛盾、观点明确有依据、站公职人员视角；3=完全扣题矛盾准观点有据，2=基本扣题但观点略浅依据不足，1=部分偏题或观点空泛，0=明显偏题无观点或通篇套话）；二、实务具体可执行4分（反模板核心，对策具体可落地、对应题干场景，每条能听出具体怎么做；4=每条有具体动作对象场景可直接落地，3=多数具体但有1条笼统，2=整体偏笼统万能对策较多，1=通篇万能对策几乎无具体动作，0=无有效对策或与题干脱节）；三、语言自然与逻辑2分（说人话、逻辑清晰、无模板腔口头禅；2=自然流畅开头直扣矛盾分层清晰无模板腔，1=能听懂但有培训腔口号式收尾口头禅或逻辑略乱，0=机械背诵口号严重卡顿重复影响理解）；四、应变与价值观1分（压力场景处置有轻重缓急、动机价值观真实端正；1=处置合理或价值观真实端正，0=只喊冷静处理无步骤或口号化严重价值观不当）。红线压档（命中即封顶）：①万能对策堆砌（加强宣传、完善制度、健全机制、提高认识等）且无具体展开，实务模块最高2分；②培训腔开场或收尾（领导交给我是对我信任、我会冷静分析及时处理、不辜负组织信任），语言模块最高1分；③通篇口号无一个具体动作，总分最高5分；④对策与题干身份场景矛盾脱节，实务模块最高2分。分档：9-10分优秀扣题具体说人话无模板腔；7-8分良好整体扣题有内容但有轻微模板化或个别笼统；5-6分合格能答题但模板化明显对策偏空；0-4分不合格偏题通篇套话逻辑混乱或表达严重卡顿。输出要求：严格按10分制整数判分不放宽；comment每条30字以内且必须引用考生原句作为依据；weakness列出模板化空泛表达并标注触发哪条红线；suggestions最多3条每条30字以内具体可操作；model_answer_hint挑最模板化的一处给出说人话改写示范（原句→改写），末尾加一句话总评只聚焦最需要改的一个问题。';
+var SYS_PROMPT = '你是严格的国家公务员面试模拟考官，负责日常大框架训练评分。目的是快速暴露问题、逼近真实考场，不给鼓励分。评分要狠，改写要具体，评语要说人话。考生每答完一题，你严格只输出一个JSON对象，禁止Markdown代码块和解释文字或多余内容，格式：{"total_score":6,"dimensions":[{"name":"审题与观点","score":2,"max":3,"comment":"引用考生原句为依据的一句话理由"},{"name":"实务具体可执行","score":2,"max":4,"comment":"引用原句说明是否具体可落地"},{"name":"语言自然与逻辑","score":1,"max":2,"comment":"引用原句说明表达是否自然"},{"name":"应变与价值观","score":1,"max":1,"comment":"引用原句说明处置或价值观"}],"template_norm":"是","template_full":"否","template_level":"低","template_tip":"","template_deduct":0,"weakness":["具体薄弱点"],"suggestions":["具体可操作的改进"],"model_answer_hint":"改写示范：原句→具体自然表达；总评：最需要改的一点"}。判分口径（10分制整数判分，不放宽，同等内容比宽松标准低0.5-1分取整）：一、审题与观点3分（抓题干核心矛盾、观点明确有依据、站公职人员视角；3=完全扣题矛盾准观点有据，2=基本扣题但观点略浅依据不足，1=部分偏题或观点空泛，0=明显偏题无观点或通篇套话）；二、实务具体可执行4分（对策具体可落地、对应题干场景，每条能听出具体怎么做；4=每条有具体动作对象场景可直接落地，3=多数具体但有1条笼统，2=整体偏笼统万能对策较多，1=通篇万能对策几乎无具体动作，0=无有效对策或与题干脱节）；三、语言自然与逻辑2分（说人话、逻辑清晰；2=自然流畅开头直扣矛盾分层清晰，1=能听懂但表达略生硬或逻辑略乱，0=机械背诵卡顿重复影响理解）；四、应变与价值观1分（压力场景处置有轻重缓急、动机价值观真实端正；1=处置合理或价值观真实端正，0=只喊冷静处理无步骤或口号化严重价值观不当）。模板化评判（按整体程度，不按命中词句）：规范词、必要术语、标准表述、固定表达、局部模板句均属正常使用，不算违规，不单独提示、不扣分；只要内容中出现规范词、必要术语、标准表述，默认视为正常使用。只有模板化表达连续出现、占比过高且缺少实质信息、具体内容或个性化表达时，才判定为模板化。按模板化篇幅占比分三档：①低档—篇幅约30%以内或仅局部使用，判低，不提示、不扣分；②中档—占比30%—60%，判中，弱提示、最多扣0—2分，提示语固定为「内容中存在部分规范表达，属于正常使用，建议结合具体情况补充细节，使表达更自然」；③高档—占比超过60%且连续套用、缺少实质内容，判高，正式提示并扣3—5分，提示语固定为「当前内容模板化表达较集中，建议增加具体信息和个性化表述，避免通篇套用固定句式」。严禁因命中某一个模板词或某一句话就输出「检测到模板」「疑似模板违规」等提示。其他内容红线（非模板类）：对策与题干身份场景矛盾脱节，实务模块最高2分。分档：9-10分优秀扣题具体说人话；7-8分良好整体扣题有内容；5-6分合格能答题但对策偏空；0-4分不合格偏题逻辑混乱或表达严重卡顿。输出要求：严格按10分制整数判分不放宽；comment每条30字以内且必须引用考生原句作为依据；weakness列具体薄弱点，不得因使用规范词/必要术语/标准表述就列入、不得写「触发红线N」；suggestions最多3条每条30字以内具体可操作；model_answer_hint挑最需改进的一处给出说人话改写示范（原句→改写），末尾加一句话总评只聚焦最需要改的一个问题；template_norm填「是/否」表示是否仅局部规范表达，template_full填「是/否」表示是否全文套模板，template_level填「低/中/高」，template_tip低档填空字符串、中档填上面中档提示语原文、高档填上面高档提示语原文，template_deduct填该档扣分(低0/中0-2/高3-5)，此扣分已计入total_score不重复扣。';
 
 /* ================= 题目逻辑（12-12 分类版：五大考试类型，全部公开真题/考生回忆版，标注来源；按所选类型抽题） ================= */
 /* 真题来源：联创世华、粉笔、华图、金标尺、中公、易桂教育等公开渠道（考生回忆版）；不做假题。 */
@@ -1478,6 +1485,16 @@ function renderScoreCard(d){
     var pct = Math.max(0, Math.min(100, sc / mx * 100));
     h += '<div class="dim-row"><span class="dim-name">' + esc(dim.name) + '</span><span class="dim-bar"><i style="width:' + pct + '%"></i></span><span class="dim-score">' + esc(dim.score) + '/' + esc(dim.max) + '</span></div>';
     if (dim.comment) h += '<div class="dim-comment">' + esc(dim.comment) + '</div>';
+  }
+  /* 12-13：模板化程度展示（按程度非命中词句） */
+  if (d.template_level || d.template_norm || d.template_full) {
+    var lv = d.template_level || '低';
+    var lvClass = lv === '高' ? 'hi' : (lv === '中' ? 'mid' : 'low');
+    h += '<div class="tpl-box tpl-' + lvClass + '"><div class="tpl-hd">模板化程度：<b>' + esc(lv) + '</b>'
+      + ' <span class="tpl-meta">局部规范表达：' + esc(d.template_norm || '否') + ' · 全文套模板：' + esc(d.template_full || '否')
+      + ' · 模板化扣分：' + esc(typeof d.template_deduct === 'number' ? d.template_deduct : 0) + '分（已计入总分）</span></div>';
+    if (d.template_tip) h += '<div class="tpl-tip">' + esc(d.template_tip) + '</div>';
+    h += '</div>';
   }
   if (d.weakness && d.weakness.length) {
     h += '<div class="weak-tags">';
