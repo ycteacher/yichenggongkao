@@ -578,4 +578,37 @@
     }
   }
   start();
+
+  /* ---------- 首页视频专区置顶（2026-12-12 站长令：手机版视频入口藏太深，提到首页顶上） ----------
+     仅主站首页生效：①应用内首页把「视频讲解」横幅从页底移到吉祥物横幅正下方（首屏可见）；
+     ②落地页在「快捷入口」标题上方插一张醒目的视频专区大卡。index.html 零改动，纯注入层。 */
+  (function(){
+    if (!/index\.html$|\/$/.test(location.pathname)) return;
+    function promoteAppBanner(){
+      var banner = document.getElementById('yc-video-banner');
+      var mascot = document.querySelector('.yc-mascot-bar');
+      if (!banner || !mascot || banner.previousElementSibling === mascot) return;
+      mascot.parentNode.insertBefore(banner, mascot.nextSibling);
+    }
+    function landingCard(){
+      var head = document.querySelector('.yc-lf-quick-h');
+      if (!head || document.getElementById('yc-video-top-card')) return;
+      var card = document.createElement('div');
+      card.id = 'yc-video-top-card';
+      card.style.cssText = 'display:flex;align-items:center;gap:12px;padding:15px 16px;margin:14px 0 10px;border-radius:16px;background:linear-gradient(135deg,#7C2D12,#C2410C 60%,#F59E0B);color:#fff;box-shadow:0 4px 14px rgba(194,65,12,.35);cursor:pointer';
+      card.innerHTML = '<span style="font-size:26px">🎬</span>' +
+        '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">视频讲解专区</div>' +
+        '<div style="font-size:12px;opacity:.92;margin-top:3px">亿成老师精讲课 · 跨省精讲 · 逐题配音讲解</div></div>' +
+        '<span style="font-size:13px;font-weight:700;opacity:.95">去看 ›</span>';
+      card.addEventListener('click', function(){ location.href = './videos.html'; });
+      head.parentNode.insertBefore(card, head);
+    }
+    var homeMo = new MutationObserver(function(){
+      promoteAppBanner();
+      landingCard();
+    });
+    homeMo.observe(document.body, { childList: true, subtree: true });
+    promoteAppBanner();
+    landingCard();
+  })();
 })();
