@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>申论 · 综应练习专区 - 亿成公考</title>
+<title>申论练习专区 - 亿成公考</title>
     <meta name="description" content="亿成公考——免费刷题、押题资料、备考数据看板。">
     <meta property="og:title" content="亿成公考 · 免费刷题应用">
     <meta property="og:description" content="常识、行测、申论全模块免费刷题，押题资料一键保存。">
@@ -131,16 +131,17 @@
   <div id="loading" style="text-align:center;padding:80px 0;color:#8A8378;">题库加载中…</div>
 </div>
 
-<script src="./assets/shl-bank-2.js?v=slb4"></script>
-<script src="./assets/zy-bank-2.js?v=zyb3"></script>
+<script src="./assets/shl-bank-2.js?v=slb5"></script>
+<script src="./assets/shl-bank-3.js?v=slb1"></script>
+<script src="./assets/shl-bank-4.js?v=slb1"></script>
 <script>
 (function(){
-  var SHL = window.YC_SHL_BANK || [];
-  var ZY = window.YC_ZY_BANK || [];
+  var SHL = (window.YC_SHL_BANK || []).concat(window.YC_SHL_BANK3 || [], window.YC_SHL_BANK4 || []);
   var app = document.getElementById('app');
   var params = new URLSearchParams(location.search);
+  if(params.get('cat') === 'zy'){ location.replace('./zongying.html'); }
   var state = {
-    tab: params.get('cat') === 'zy' ? 'zy' : 'shl',
+    tab: 'shl',
     cat: '全部',
     cur: null,        // 当前题目
     draft: '',
@@ -151,8 +152,8 @@
     aiCfg: (function(){ try{ return JSON.parse(localStorage.getItem('yc_ai_cfg')||'null'); }catch(e){ return null; } })()
   };
 
-  function banks(){ return state.tab === 'shl' ? SHL : ZY; }
-  function tabName(){ return state.tab === 'shl' ? '申论' : '综应'; }
+  function banks(){ return SHL; }
+  function tabName(){ return '申论'; }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function countChars(s){ return (s||'').replace(/\s/g,'').length; }
   function saveHistory(){ localStorage.setItem('yc_essay_history', JSON.stringify(state.history)); }
@@ -262,7 +263,7 @@
 
   function buildAiPrompt(q, answer, g){
     var lines = [];
-    lines.push('你是公考申论/综合应用能力阅卷专家。请严格按真实考试采分点标准批阅。');
+    lines.push('你是公考申论阅卷专家。请严格按真实考试采分点标准批阅。');
     lines.push('');
     lines.push('【题型】' + tabName() + ' · ' + (q.category||'') + '（满分 ' + g.full + ' 分，本题 ' + g.total + ' 分）');
     lines.push('【题目】' + q.question);
@@ -349,10 +350,15 @@
     html += '<div class="card sl-tip" style="margin-top:12px;padding:14px 18px;font-size:12px;line-height:1.8;color:#6B6558;">';
     html += '🖊️ 已升级为<strong>方格稿纸</strong>作答，像在真实考场写字；写完点「交卷批阅」按考试采分点给分，点「AI 深度批阅」立刻拿到逐句精细点评（网页直接用，无需 App）。</div>';
     html += '<div class="card sl-guide" style="margin-top:12px;padding:16px 20px;font-size:12.5px;line-height:1.9;color:#4A463F;background:#F5F7FA;border:none;border-radius:14px;box-shadow:none;">' +
-      (state.tab === 'shl'
-        ? '<b>🔍 申论考什么：</b>归纳概括、综合分析、提出对策、应用文写作、大作文五大题型，全部来自真实政策文件与官方媒体。<br><b>✂️ 采分点怎么给：</b>阅卷按要点给分——答案里出现一个采分点关键词即得分，漏点就是最大失分点。写完先自检「关键词齐不齐」，再交卷批阅。'
-        : '<b>🔍 综应考什么：</b>案例分析·公文写作·大材料大作文（B/C/A类各有侧重），测的是「把材料读透、要点找全」的真功夫。<br><b>✂️ 采分点怎么给：</b>同样按要点给分——材料里的关键句、关键数据、关键结论就是采分点，读材料时划出来，写答案时逐点回应，别写大而空的套话。') +
-      '</div>';
+      '<b>🔍 申论考什么：</b>归纳概括、综合分析、提出对策、应用文写作、大作文五大题型，全部来自真实政策文件与官方媒体。<br><b>✂️ 采分点怎么给：</b>阅卷按要点给分——答案里出现一个采分点关键词即得分，漏点就是最大失分点。写完先自检「关键词齐不齐」，再交卷批阅。' +
+      '<details style="margin-top:10px;"><summary style="cursor:pointer;font-weight:800;font-size:13px;">📖 申论五大题型怎么作答（点开看方法）</summary>' +
+      '<div style="margin-top:8px;display:grid;gap:8px;">' +
+      '<div style="background:#fff;border-radius:10px;padding:10px 12px;"><b>① 归纳概括</b>：四步走——<b>审题</b>（定对象：问题/做法/原因/变化）→<b>找点</b>（逐段精读，圈动词短语）→<b>加工</b>（同义合并、动宾规范）→<b>书写</b>（总括句+分条）。口诀：答案在材料里，抄关键词不抄故事，一条一点序号分明。</div>' +
+      '<div style="background:#fff;border-radius:10px;padding:10px 12px;"><b>② 综合分析</b>：三段式——先<b>释含义</b>（这句话/这个观点是什么），再<b>析缘由</b>（多角度：原因、影响、问题，正反都写），最后<b>给结论</b>（对策或总结一句）。观点从材料来，不自己发挥。</div>' +
+      '<div style="background:#fff;border-radius:10px;padding:10px 12px;"><b>③ 提出对策</b>：三个来源——材料直接给的（抄）、问题反推的（有什么问题就给什么办法）、经验教训推的（别人怎么做）。好对策五要素：<b>主体+手段+内容+对象+目的</b>，缺一就空。</div>' +
+      '<div style="background:#fff;border-radius:10px;padding:10px 12px;"><b>④ 贯彻执行（应用文）</b>：格式分别丢——标题、称谓（视文种）、正文、落款。正文三段：开头（背景/目的）→主体（按任务分条）→结尾（号召/希望）。倡议书、讲话稿、通知、短评的框架要背熟。</div>' +
+      '<div style="background:#fff;border-radius:10px;padding:10px 12px;"><b>⑤ 大作文</b>：立意定生死——总论点从题干关键词+材料主旨来，不跑题是底线。结构求稳：五段三分式（开头亮观点→三个分论点各一段→结尾升华）。每段论证：分论点+道理+例子+回扣。标题对称工整，卷面干净。</div>' +
+      '</div></details></div>';
     var slLast = null;
     try { slLast = JSON.parse(localStorage.getItem('yc_sl_last_v1') || 'null'); } catch(e){}
     var slLastQ = (slLast && slLast.tab === state.tab) ? banks().find(function(x){return x.id === slLast.qid;}) : null;
@@ -727,7 +733,7 @@
     ta.remove();
   }
 
-  if(!SHL.length && !ZY.length){
+  if(!SHL.length){
     document.getElementById('loading').textContent = '题库暂时没有内容，请稍后再试。';
   } else {
     render();
