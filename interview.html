@@ -888,6 +888,9 @@ function speakNative(text, fin){
   speakSeg();
 }
 function unlockAudio(){
+  /* 12-13 站长令修复：iOS 不创建 AudioContext——系统中文语音无男声且创建 AudioContext 会
+     锁住音频会话，干扰微信键盘自带语音输入（正常微信无此调用故不受影响）。安卓/PC 保留。 */
+  if (IS_IOS) return Promise.resolve();
   return new Promise(function(resolve){
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
@@ -1171,13 +1174,9 @@ function prewarmAudio(){
   if (audioPrewarmed || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
   audioPrewarmed = true;
   if (IS_IOS) {
-    /* 12-12 直播事故修复：iOS 改走云端录音通道，必须在手势里拿到并【保留】授权流，
-       供后续每题录音直接复用——这样 TTS 播完后的回调里无需再次 getUserMedia(无手势必被 Safari 拒)。 */
-    prewarmPromise = navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
-      micPreAuthorized = true;
-      heldMicStream = s;
-      return s;
-    }).catch(function(){ return null; }); /* 用户拒绝：startCloudRec 会再次申请并引导授权 */
+    /* 12-13 站长令修复：iOS 已改打字/键盘语音作答，不再录音——跳过 getUserMedia，
+       避免锁住音频会话干扰微信键盘自带语音输入（正常微信无此调用故不受影响）。
+       安卓/PC 保持原逻辑预授权麦克风。 */
     return;
   }
   var done = false;
@@ -1614,7 +1613,16 @@ function addSysTip(t){
 }
 function sendTyped(){
   var v = typeInput.value.trim();
-  if (!v || busy) return;
+  if (busy) return;
+  if (!v) {
+    /* 12-13 站长令修复：打字框为空时点提交给明确提示，不再静默无反应（站长实测「按键不管用」） */
+    typeInput.focus();
+    typeInput.placeholder = '请先在打字框输入你的答案（可用键盘语音输入），再点提交';
+    var shake = typeRow; shake.style.transition = 'transform .08s'; shake.style.transform = 'translateX(-4px)';
+    setTimeout(function(){ shake.style.transform = 'translateX(4px)'; }, 80);
+    setTimeout(function(){ shake.style.transform = ''; shake.style.transition = ''; }, 160);
+    return;
+  }
   typeInput.value = '';
   addBubble('me', v);
   if (phase === 'answering' || phase === 'answering-paused') { stopListening(); liveHide(); }
