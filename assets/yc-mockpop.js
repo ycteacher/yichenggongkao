@@ -1,4 +1,8 @@
-/* yc-mockpop.js v4: 模考大赛活动弹窗（2026-12-13 周日 19:00 开考）
+/* yc-mockpop.js v5: 模考大赛活动弹窗（2026-12-13 周日 19:00 开考）
+   v5（2026-12-12 站长批准放宽，报名0人救急）：恢复进站自动弹——
+   加载后延迟6秒自动弹一次（每次进站会话最多一次，sessionStorage 记忆）；
+   已报名不弹、24h内点过暂不参加/×不弹、答题进行中不弹、活动结束后不自动弹；
+   入口点击逻辑不变。
    v4（2026-12-10 二次整改令 P0-4）：默认不弹——去掉进站自动弹；
    仅用户主动点模考入口（侧边栏「模考大赛」/ 首页顶部横幅按钮）时弹；
    点「暂不参加」或 × 后写 localStorage yc-mockpop-snooze-v1，24 小时内不再弹；
@@ -105,5 +109,18 @@
     var ov = document.getElementById('yc-mockpop');
     if (ov && !/mokao/.test(location.hash || '')) ov.remove();
   });
+  /* v5 自动弹：进站延迟6秒，每会话最多一次；未报名/未静默/非答题中/活动未结束才弹 */
+  function autoShow(){
+    try{
+      if (phase()==='after') return;
+      if (registered()) return;
+      if (snoozed()) return;
+      if (inExamView()) return;
+      if (document.getElementById('yc-mockpop')) return;
+      try{ if (sessionStorage.getItem('yc-mockpop-auto-v5')) return; sessionStorage.setItem('yc-mockpop-auto-v5','1'); }catch(e){}
+      show();
+    }catch(e){}
+  }
+  setTimeout(autoShow, 6000);
   window.YCMockPop = { show: show };
 })();
