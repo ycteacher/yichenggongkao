@@ -1532,8 +1532,11 @@ function askQuestion(i){
       enableTyping(IS_PC ? '请在下方输入框打字作答，完成后点「发送」提交。' : '请用键盘自带的语音输入或打字作答，说完点上方「完成作答」提交。');
       setState(IS_PC ? '请打字作答…' : '请用键盘语音或打字作答…');
     } else {
-      /* 安卓/鸿蒙：仍走云端连续录音通道 */
-      startListening(true);
+      /* 12-13 站长令：安卓/鸿蒙念完题不自动开麦（原生识别可能没真正起来），
+         等用户第一次点「完成作答」才开麦，说完再点一次提交 */
+      setMic('idle');
+      micBtn.textContent = '🎤 点我开始录音';
+      setState('点「完成作答」开始录音，说完再点一次提交');
     }
   });
 }
@@ -1733,7 +1736,8 @@ micBtn.addEventListener('click', function(){
   if (phase === 'answering') {
     /* 苹果/PC：录音键已删，按钮=提交打字框内容（键盘语音输入也落在打字框里） */
     if (NO_REC) { sendTyped(); return; }
-    /* 站长令：只有考生自己确定才提交 */
+    /* 安卓/鸿蒙：第一次点=开麦录音，第二次点=提交 */
+    if (!listening) { startListening(true); return; }
     submitAnswer();
   } else if (phase === 'answering-paused') {
     phase = 'answering';
