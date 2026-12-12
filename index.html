@@ -2493,9 +2493,10 @@ document.addEventListener('click', function(e){
   /* ---------- 今日计划悬浮按钮（FAB + 弹层，图推题库已清零，任务列表用类比推理替代） ---------- */
   (function(){
     if (document.getElementById("yc-plan-fab")) return;
+    try { if (sessionStorage.getItem("yc-plan-fab-hidden")==="1") return; } catch(e) {} /* 站长令 2026-12-13：FAB 可关，关掉本次会话不再出现，下次登录恢复 */
     var fab=document.createElement("button");
     fab.id="yc-plan-fab"; fab.className="yc-fab"; fab.type="button"; fab.setAttribute("aria-label","今日计划");
-    fab.textContent="📋 今日计划";
+    fab.innerHTML="📋 今日计划"+'<span id="yc-plan-fab-x" title="关闭今日计划" style="position:absolute;top:-7px;right:-7px;width:18px;height:18px;line-height:16px;text-align:center;font-size:13px;font-weight:800;color:#fff;background:#8A8F99;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer;z-index:1">×</span>';
     var panel=document.createElement("div");
     panel.id="yc-plan-box"; panel.className="yc-fab-panel";
     document.body.appendChild(panel);
@@ -2534,6 +2535,13 @@ document.addEventListener('click', function(e){
       if(x) x.addEventListener("click",function(){ close(); });
     }
     function close(){ panel.classList.remove("open"); }
+    var fx=fab.querySelector("#yc-plan-fab-x");
+    if(fx) fx.addEventListener("click",function(e){
+      e.stopPropagation();
+      try { sessionStorage.setItem("yc-plan-fab-hidden","1"); } catch(err) {}
+      fab.style.display="none";
+      close();
+    });
     fab.addEventListener("click",function(){
       if(panel.classList.contains("open")){ close(); return; }
       renderPanel();
@@ -3581,7 +3589,7 @@ document.addEventListener('click', function(e){
     if(document.getElementById("ycChipAcc")){chip=document.getElementById("ycChipAcc");return true}
     chip=document.createElement("button");
     chip.id="ycChipAcc";chip.type="button";
-    chip.style.cssText="position:fixed;right:12px;bottom:130px;z-index:2147483000;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #E5E1D8;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;color:#4D4D4D;box-shadow:0 4px 14px rgba(32,32,32,.10);cursor:pointer;font-family:inherit";
+    chip.style.cssText="position:fixed;right:12px;bottom:130px;z-index:2147483000;display:flex;align-items:center;gap:6px;white-space:nowrap;background:#fff;border:1.5px solid #E5E1D8;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;color:#4D4D4D;box-shadow:0 4px 14px rgba(32,32,32,.10);cursor:pointer;font-family:inherit";
     chip.addEventListener("click",function(){
       /* 12-12 施工令第4项：芯片点击即时反馈——失败态直接重试，同步中给提示，其余开面板 */
       if(chipState==="err"){retrySync();return}
@@ -5855,7 +5863,7 @@ document.addEventListener('click', function(e){
 })();
 </script>
 <script src="./assets/yc-paper-link.js?v=3" defer></script><!-- 深链：?paper=<id> 直达套卷；?bank=<分片>&from=video 视频配套一键刷题（v3） -->
-<script src="./assets/yc-group-qr.js?v=10" defer></script><!-- 内测群二维码投放：数据源 assets/group_qr_config.json，改配置即全站换码；v9 弹层z-index降级1050 -->
+<script src="./assets/yc-group-qr.js?v=11" defer></script><!-- 内测群二维码投放：数据源 assets/group_qr_config.json，改配置即全站换码；v9 弹层z-index降级1050；v11 小卡加×关闭钮（关掉本次不再出现） -->
 <script src="./assets/yc-notice.js?v=4" defer></script><!-- 通用强推通知栏：云端 ycgk-notice-v1 单一数据源，强推一次+两按钮反馈+点击统计，后台看板「通知反馈」卡展示 -->
 <script src="./assets/yc-ackpop.js?v=1" defer></script><!-- 站长晚安弹窗：云端 ycgk-msg-v1 中 form:'ack' 定向消息，弹卡片+「我知道啦」回执写 ycgk-msg-ack-v1，仅注册学员 -->
 <script>
@@ -5865,7 +5873,7 @@ document.addEventListener('click', function(e){
 (function(){
   /* 修改点（P0-0c）：精简模式跳过增强脚本，降级预案不加载非核心脚本 */
   try{ if(localStorage.getItem('yc-lite')==='1') return; }catch(e){}
-  var V='32'; /* v32：yc-enhance.js 一键报错类型弹窗z-index降级1050；v31：yc-enhance.js 报错自动带题型（cat 字段，模块名/标题/路径三级识别）；v30：yc-enhance.js 全页面统一一键报错（独立页面 lite 模式，固定右下角，走同一报错池）；v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v25：yc-draft.js v3 修草稿纸长按弹剪切粘贴框（整页禁选+touch-callout+contextmenu拦截+手掌防误触）；v26：yc-draft.js v3 真实落地（v161仅升参数漏改文件）+国考喜报弹窗；v27：yc-draft.js v4 手机端彻底停用草稿纸（触屏短边<600px 判手机直接退出，平板/电脑保留）；v28：yc-enhance.js v25 报错池双源合并上报（修报错停在49条）；v29：yc-enhance.js 表格题报错抓取保留竖线结构（修报错快照挤连文本） */
+  var V='33'; /* v33：yc-enhance.js 逐题练习有自带报错按钮时浮条隐藏+PC独立页不挂浮窗；v32：yc-enhance.js 一键报错类型弹窗z-index降级1050；v31：yc-enhance.js 报错自动带题型（cat 字段，模块名/标题/路径三级识别）；v30：yc-enhance.js 全页面统一一键报错（独立页面 lite 模式，固定右下角，走同一报错池）；v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v25：yc-draft.js v3 修草稿纸长按弹剪切粘贴框（整页禁选+touch-callout+contextmenu拦截+手掌防误触）；v26：yc-draft.js v3 真实落地（v161仅升参数漏改文件）+国考喜报弹窗；v27：yc-draft.js v4 手机端彻底停用草稿纸（触屏短边<600px 判手机直接退出，平板/电脑保留）；v28：yc-enhance.js v25 报错池双源合并上报（修报错停在49条）；v29：yc-enhance.js 表格题报错抓取保留竖线结构（修报错快照挤连文本） */
   /* 本批（v244，2026-12-06 现场核验整改）：①计时全域接入 qp 组件（专项刷题/整套卷子/随机组卷），正/倒计时切换+50秒/题+开考播报+剩10分钟/2-3分钟预警；②营销卡对比度修复（副标题/徽章/登录态）；③响应式 ≥768px/≥1024px 容器加宽；④一键报错链路实测正常（textdb.dev）；⑤index.html 原生 runQuiz 路径开考播报文案统一为「欢迎参加本次练习…」并补剩2-3分钟预警；题目数据零改动；qk-kongjian-01.js 不随本批 */ /* v31：yc-enhance.js 报错自动带题型（cat 字段，模块名/标题/路径三级识别）；v30：yc-enhance.js 全页面统一一键报错（独立页面 lite 模式，固定右下角，走同一报错池）；v24：云池写回 fail-closed（报错池读异常禁写回，防清空）；v25：yc-draft.js v3 修草稿纸长按弹剪切粘贴框（整页禁选+touch-callout+contextmenu拦截+手掌防误触）；v26：yc-draft.js v3 真实落地（v161仅升参数漏改文件）+国考喜报弹窗；v27：yc-draft.js v4 手机端彻底停用草稿纸（触屏短边<600px 判手机直接退出，平板/电脑保留）；v28：yc-enhance.js v25 报错池双源合并上报（修报错停在49条）；v29：yc-enhance.js 表格题报错抓取保留竖线结构（修报错快照挤连文本） */
   function load(src){ var s=document.createElement('script'); s.src=src; s.async=false; document.head.appendChild(s); }
   function loadFallback(name){
@@ -6180,7 +6188,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 <script src="./assets/yc-verann.js?v=1" defer></script>
 <script src="./assets/yc-mockpop.js?v=4" defer></script><!-- 模考大赛弹窗 v4：默认不弹，仅点模考入口（侧边栏/首页横幅）时弹，暂不参加/×后 24h 不再弹；云端 ycgk-verann-v1 单一数据源 -->
 <script src="./assets/yc-3dtool.js?v=1" defer></script><!-- 3D旋转工具 v1：图形3D强化练习逐题注入可拖拽旋转立方体（展开/折叠+对面配对），仅监听题卡DOM零侵入，独立文件 -->
-<script src="./assets/yc-aifloat.js?v=1" defer></script><!-- 漂浮AI助手 v1：PC端(≥1024px)右下角可拖拽萌萌浮球+聊天窗，DeepSeek流式主通道（每日熔断1500次自动切Pollinations免费兜底），SYS=萌萌身份+功能地图+闲聊放开，独立文件零侵入，<1024px零影响 -->
+<script src="./assets/yc-aifloat.js?v=2" defer></script><!-- 漂浮AI助手 v2：PC端(≥1024px)右下角可拖拽萌萌浮球+聊天窗，DeepSeek流式主通道（每日熔断1500次自动切Pollinations免费兜底），SYS=萌萌身份+功能地图+闲聊放开，独立文件零侵入，<1024px零影响 -->
 <script src="./assets/yc-idiom-bank.js?v=1" defer></script><!-- 成语积累高频成语库 v1（2026-12-12改版清单③）：110个公考高频成语，四组分类，供成语积累视图使用 -->
 
 <script>

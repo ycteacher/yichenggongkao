@@ -1,4 +1,4 @@
-/* yc-group-qr.js v8: 2026-12-09 站长指令「微信群容易炸，改用QQ群；弹窗位置直接把二维码贴上去」——
+/* yc-group-qr.js v9: 2026-12-09 站长指令「微信群容易炸，改用QQ群；弹窗位置直接把二维码贴上去」——
    内测群二维码投放恢复，全部改挂 QQ 群码（群号 1137514256，长期有效，不再有过期换码问题）：
      - 全屏弹层 showPopup：大图居中 + 群名 + QQ群号 + 引导文案 +「我知道了」/「不再提醒」
      - 自动弹恢复（v2 频控口径）：交卷出分 / 注册完成 / 每日打卡完成触发，每天最多2次；
@@ -179,7 +179,18 @@
       : '<div style="display:flex;align-items:center;gap:7px;background:#FFFDF8;border:1.5px solid #F0D9D2;border-radius:10px;padding:6px 8px;box-shadow:0 4px 12px rgba(176,42,42,.15);cursor:pointer">' +
         '<img src="' + esc(imgSrc()) + '" alt="进群二维码" style="width:38px;height:38px;border-radius:6px;flex-shrink:0;background:#fff" draggable="false">' +
         '<span style="flex-shrink:0;font-size:11px;font-weight:700;color:#fff;background:#B02A2A;border-radius:999px;padding:4px 8px">进群 ›</span></div>';
+    /* v9：小卡加 × 关闭钮（站长令 2026-12-13：可关闭，关掉本次不再出现，下次登录才再出现） */
+    var closeBtn = document.createElement('span');
+    closeBtn.textContent = '×';
+    closeBtn.style.cssText = 'position:absolute;top:-7px;right:-7px;width:18px;height:18px;line-height:16px;text-align:center;font-size:13px;font-weight:800;color:#fff;background:#B02A2A;border-radius:50%;box-shadow:0 2px 6px rgba(176,42,42,.35);cursor:pointer;z-index:1';
+    closeBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      try { sessionStorage.setItem(SESS_MUTE, '1'); } catch(err) {}
+      removeHomeCard();
+      track('yc_group_qr_close', 'home', 'manual');
+    });
     homeCard.innerHTML = inner;
+    homeCard.appendChild(closeBtn);
     homeCard.addEventListener('click', function(){ track('yc_group_qr_click', 'home', 'manual'); manual('home'); });
     document.body.appendChild(homeCard);
     track('yc_group_qr_show', 'home', 'auto');
