@@ -616,4 +616,40 @@
     promoteAppBanner();
     landingCard();
   })();
+
+  /* ---------- 手机误开「电脑版/桌面版网站」救回提示 v1 ----------
+     现象：学生在手机浏览器菜单里误开了「电脑版/桌面版网站」后，整站按电脑宽度渲染，
+     页面缩成一小条，且站内没有入口能切回来（该开关只在浏览器菜单里）。
+     方案：触屏 + 手机级屏幕（短边<600）+ 视口却达到电脑宽度（≥900px）时，
+     判定为电脑版渲染，弹出一条可关闭的提示，教学生一步切回手机版。平板不打扰。 */
+  (function(){
+    function isTouch(){ try{ return ('ontouchstart' in window) || navigator.maxTouchPoints > 0; }catch(e){ return false; } }
+    function shortSide(){ try{ return Math.min(screen.width || 9999, screen.height || 9999); }catch(e){ return 9999; } }
+    function looksLikeDesktopModeOnPhone(){
+      if (!isTouch()) return false;
+      if (shortSide() >= 600) return false;            /* 平板不算 */
+      return (window.innerWidth || 0) >= 900;           /* 手机屏幕却按电脑宽度渲染 */
+    }
+    function showHint(){
+      if (document.getElementById('yc-dm-hint')) return;
+      var el = document.createElement('div');
+      el.id = 'yc-dm-hint';
+      el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:76px;z-index:2147483000;background:#111827;color:#fff;border-radius:14px;padding:13px 14px;font-size:14px;line-height:1.6;box-shadow:0 8px 28px rgba(0,0,0,.4);font-family:inherit';
+      el.innerHTML = '<b style="color:#FBBF24">📱 当前打开的是「电脑版」页面</b><br>' +
+        '点浏览器右上角 <b>⋮</b>（或 ☰）菜单，找到<b>「电脑版 / 桌面版网站」</b>，把它关掉再刷新，就回手机版了。' +
+        '<span id="yc-dm-ok" style="float:right;font-weight:800;opacity:.85;cursor:pointer;padding:2px 6px">知道了</span>';
+      el.querySelector('#yc-dm-ok').addEventListener('click', function(){ el.remove(); });
+      document.body.appendChild(el);
+      try{ sessionStorage.setItem('yc-dm-hint','1'); }catch(e){}
+    }
+    function check(){
+      if (!looksLikeDesktopModeOnPhone()) return;
+      try{ if(sessionStorage.getItem('yc-dm-hint')) return; }catch(e){}
+      showHint();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', check);
+    else check();
+    setTimeout(check, 1500);
+    window.addEventListener('resize', function(){ try{ var h=document.getElementById('yc-dm-hint'); if(h && !looksLikeDesktopModeOnPhone()) h.remove(); }catch(e){} });
+  })();
 })();
