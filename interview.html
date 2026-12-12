@@ -859,6 +859,15 @@ function speakCloud(text, fin, seq){
   var guard = setTimeout(fin, Math.max(8000, text.length * 600));
   /* 12-13 站长令修正：苹果端仍优先腾讯云自然音（男声 voice:1）——昨天好的男声就是它；
      若一律原生，系统中文语音无男声会把男声换成女生音。腾讯云失败才回原生（男声偏好仍尽量挑）。 */
+  /* 12-13 站长令修复2：AudioContext 在 speakCloud 入口就创建（不在 fetch 回调里）——
+     iOS 音频会话在 fetch 期间就会被锁到听筒，必须在 fetch 之前就激活 playback 模式路由到扬声器。
+     录屏也才能录到扬声器输出的声音。 */
+  if (IS_IOS) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) { audioCtx = audioCtx || new AC(); if (audioCtx.resume) audioCtx.resume().catch(function(){}); }
+    } catch(e){}
+  }
   function nativeFallback(){
     clearTimeout(guard);
     speakNative(text, fin);
@@ -879,14 +888,6 @@ function speakCloud(text, fin, seq){
           var blobUrl = URL.createObjectURL(new Blob([bytes], {type:'audio/mp3'}));
           cloudAudio = new Audio(blobUrl);
         } catch(e){ cloudAudio = new Audio('data:audio/mp3;base64,'+d.audio); }
-        /* 12-13 站长令：iOS 腾讯云音频走扬声器——创建 AudioContext 激活 playback 会话路由到扬声器，
-           否则 iOS 默认走听筒（录屏也录不到）。答题打字时不创建，不干扰键盘语音输入。 */
-        if (IS_IOS) {
-          try {
-            var AC = window.AudioContext || window.webkitAudioContext;
-            if (AC) { audioCtx = audioCtx || new AC(); if (audioCtx.resume) audioCtx.resume().catch(function(){}); }
-          } catch(e){}
-        }
         var once=false;
         function f3(){ if(once) return; once=true; clearTimeout(guard); fin(); }
         cloudAudio.onended=f3; cloudAudio.onerror=function(){ clearTimeout(guard); cloudAudio=null; nativeFallback(); };
