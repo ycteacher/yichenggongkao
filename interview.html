@@ -874,7 +874,9 @@ function stopCloudAudio(){
 }
 /* 腾讯云 TTS 优先；失败自动回退浏览器原生，保证一定能播报 */
 function speakCloud(text, fin, seq){
-  var guard = setTimeout(fin, Math.max(8000, text.length * 600));
+  var guard = null;
+  function armGuard(){ clearTimeout(guard); guard = setTimeout(fin, Math.max(8000, text.length * 600)); }
+  armGuard();
   /* 12-13 站长令修正：苹果端仍优先腾讯云自然音（男声 voice:1）——昨天好的男声就是它；
      若一律原生，系统中文语音无男声会把男声换成女生音。腾讯云失败才回原生（男声偏好仍尽量挑）。 */
   if (IS_IOS) iosKickSpeaker();
@@ -883,13 +885,21 @@ function speakCloud(text, fin, seq){
     speakNative(text, fin);
   }
   if (!window.fetch) { nativeFallback(); return; }
+  var tries = 0;
+  /* 12-13 修复5：云端偶发一次失败就回原生，会切到系统女声（生硬、还会念「句号逗号」）——
+     先原参静默重试一次，仍失败才回原生，避免整段播报掉进机器音。 */
+  function cloudFail(){
+    if (seq !== speakSeq) { clearTimeout(guard); return; }
+    if (tries++ < 1) { armGuard(); doFetch(); return; }
+    nativeFallback();
+  }
   var doFetch = function(){
     fetch(VOICE_API, {method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify({op:'tts',text:text,voice:1})})
     .then(function(r){ return r.json(); })
     .then(function(d){
       if(seq!==speakSeq){ clearTimeout(guard); return; }
-      if(!d || !d.audio){ clearTimeout(guard); nativeFallback(); return; }
+      if(!d || !d.audio){ cloudFail(); return; }
       try{
         stopCloudAudio();
         try {
@@ -900,18 +910,13 @@ function speakCloud(text, fin, seq){
         } catch(e){ cloudAudio = new Audio('data:audio/mp3;base64,'+d.audio); }
         var once=false;
         function f3(){ if(once) return; once=true; clearTimeout(guard); fin(); }
-        cloudAudio.onended=f3; cloudAudio.onerror=function(){ clearTimeout(guard); cloudAudio=null; nativeFallback(); };
+        cloudAudio.onended=f3; cloudAudio.onerror=function(){ clearTimeout(guard); cloudAudio=null; cloudFail(); };
         var p=cloudAudio.play();
-        if(p && p.catch) p.catch(function(){ clearTimeout(guard); cloudAudio=null; nativeFallback(); });
-      }catch(e){ clearTimeout(guard); cloudAudio=null; nativeFallback(); }
+        if(p && p.catch) p.catch(function(){ clearTimeout(guard); cloudAudio=null; cloudFail(); });
+      }catch(e){ clearTimeout(guard); cloudAudio=null; cloudFail(); }
     })
-    .catch(function(){ clearTimeout(guard); if(seq===speakSeq) nativeFallback(); });
+    .catch(function(){ cloudFail(); });
   };
-  if (IS_IOS) {
-    /* iOS 深链手势链保护：腾讯云失败立即回原生，原生开场已有手势激活 */
-    doFetch();
-    return;
-  }
   doFetch();
 }
 /* 12-13：原生兜底播报（腾讯云失败时）——男声偏好 pickVoice 已挑 zhVoice（MALE_PREF 优先），按句分段防 iOS 长文截断 */
@@ -924,7 +929,9 @@ function speakNative(text, fin){
   function speakSeg(){
     if (finOnce) return;
     if (si >= segs.length) { finOnce = true; clearTimeout(totalGuard); fin(); return; }
-    var u = new SpeechSynthesisUtterance(segs[si]);
+    /* 12-13 修复5：系统语音会把「句号/逗号」念出声——送读前剥掉标点，只留文字（分段停顿已按句切好） */
+    var segText = segs[si].replace(/[，。！？；：、“”‘’（）【】《》…—·\s]/g, '');
+    var u = new SpeechSynthesisUtterance(segText || segs[si]);
     u.lang='zh-CN'; if(zhVoice) u.voice=zhVoice;
     u.rate=0.96; u.pitch=(IS_IOS ? voicePitch() : 0.7);   /* 12-13：安卓回退女声压到0.7接近低沉 */
     var segDone = false;
