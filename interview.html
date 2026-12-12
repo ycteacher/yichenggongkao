@@ -859,13 +859,23 @@ function speakCloud(text, fin, seq){
   var guard = setTimeout(fin, Math.max(8000, text.length * 600));
   /* 12-13 站长令修正：苹果端仍优先腾讯云自然音（男声 voice:1）——昨天好的男声就是它；
      若一律原生，系统中文语音无男声会把男声换成女生音。腾讯云失败才回原生（男声偏好仍尽量挑）。 */
-  /* 12-13 站长令修复2：AudioContext 在 speakCloud 入口就创建（不在 fetch 回调里）——
-     iOS 音频会话在 fetch 期间就会被锁到听筒，必须在 fetch 之前就激活 playback 模式路由到扬声器。
-     录屏也才能录到扬声器输出的声音。 */
+  /* 12-13 站长令修复3：AudioContext 入口创建后必须灌静音缓冲——iOS 上只 resume() 不够，
+     必须实际往 AudioContext 灌一段静音 buffer 才能激活 playback 会话路由到扬声器。
+     旧版 unlockAudio() 就是这么干的（创建 buffer→source→connect→start）。 */
   if (IS_IOS) {
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) { audioCtx = audioCtx || new AC(); if (audioCtx.resume) audioCtx.resume().catch(function(){}); }
+      if (AC) {
+        audioCtx = audioCtx || new AC();
+        if (audioCtx.resume) audioCtx.resume().catch(function(){});
+        /* 灌静音缓冲强制扬声器——这是 iOS 路由到扬声器的关键 */
+        if (!audioCtx._silentPlayed) {
+          audioCtx._silentPlayed = true;
+          var buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * 0.06), audioCtx.sampleRate);
+          var src = audioCtx.createBufferSource();
+          src.buffer = buf; src.connect(audioCtx.destination); src.start(0);
+        }
+      }
     } catch(e){}
   }
   function nativeFallback(){
