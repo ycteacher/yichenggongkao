@@ -184,6 +184,12 @@
     iv.addEventListener('click', function () { location.href = './interview.html'; });
     home.appendChild(iv);
 
+    /* 视频讲解专区（2026-12-12 站长令：手机版视频入口藏太深，放到首页显眼位） */
+    var vd = el('button', 'ycmb-wide', '<span class="ic">🎬</span><span class="tx"><span class="nm">视频讲解专区</span><span class="ct">亿成老师精讲课 · 逐题配音讲解</span></span><span class="ar">›</span>');
+    vd.type = 'button';
+    vd.addEventListener('click', function () { location.href = './videos.html'; });
+    home.appendChild(vd);
+
     /* 六大模块 */
     home.appendChild(el('div', 'ycmb-sec', '<h3>刷题模块</h3><span>点击直达</span>'));
     var g6 = el('div', 'ycmb-grid6');
