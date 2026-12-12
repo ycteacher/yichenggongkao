@@ -866,6 +866,14 @@ function speakCloud(text, fin, seq){
           var blobUrl = URL.createObjectURL(new Blob([bytes], {type:'audio/mp3'}));
           cloudAudio = new Audio(blobUrl);
         } catch(e){ cloudAudio = new Audio('data:audio/mp3;base64,'+d.audio); }
+        /* 12-13 站长令：iOS 腾讯云音频走扬声器——创建 AudioContext 激活 playback 会话路由到扬声器，
+           否则 iOS 默认走听筒（录屏也录不到）。答题打字时不创建，不干扰键盘语音输入。 */
+        if (IS_IOS) {
+          try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) { audioCtx = audioCtx || new AC(); if (audioCtx.resume) audioCtx.resume().catch(function(){}); }
+          } catch(e){}
+        }
         var once=false;
         function f3(){ if(once) return; once=true; clearTimeout(guard); fin(); }
         cloudAudio.onended=f3; cloudAudio.onerror=function(){ clearTimeout(guard); cloudAudio=null; nativeFallback(); };
