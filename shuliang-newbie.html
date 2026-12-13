@@ -4,7 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>数量关系·菜鸟专区 - 亿成公考</title>
-<meta name="description" content="让你从「看到数量就跳过」，变成「敢挑3—5道题」。从0学套路，一节一个第一步。">
+<meta name="description" content="零基础闯关式学数量关系：看视频、做随堂题、闯关解锁，一关一关拿分。">
+<!--
+  菜鸟专区 v2：草图UI合体版（2026-12-14 站长令：草图方案直接上线，三端差异化适配照做）。
+  - 视图：专区首页（Hero+路径缩略图+继续学习）→ 通关地图 → 学习页（v2三栏工作台）→ 我的。
+  - 学习页闯关逻辑保持 v2 不变：视频峰值≥80%（Math.max 记峰值）+ 随堂题全对 → 通关+5积分；
+    答错即点即判 + 引导式解析（默认只展第一步）+ 错题入库 + 老师讲题片段自动暂停。
+  - 三端：PC≥1280px 三栏 230/自适应/280；平板≥900px 180/220；<900px 手机单列+底部固定主按钮+解析抽屉。
+  - 数据 site_data_json/newbie-shuliang/shuliang-newbie-v1.json 一字不改；进度 key ycgk-newbie-progress-v1。
+-->
 <style>
   :root {
     --bg: #f4f7fa;
@@ -21,45 +29,53 @@
     --gray: #9aa7b5;        /* 灰=规划/排除 */
     --gray-soft: #eef1f5;
     --line: #e3e9f0;
+    --line-soft: #eef1f5;
+    --soft: #f3f5f8;
+    --panel: #ffffff;
     --margin: 12px;
     --radius: 14px;
+    --topbar-h: 50px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; }
   body {
-    background: var(--bg);
-    color: var(--ink);
+    background: var(--bg); color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
-    font-size: 15px;
-    line-height: 1.65;
+    font-size: 15px; line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    padding-bottom: 20px;
   }
-  .wrap { max-width: 540px; margin: 0 auto; padding: 0 var(--margin); }
+  button { font-family: inherit; cursor: pointer; }
 
-  /* ===== 顶部静态导航（≥768px 显示，替代底部 Tab） ===== */
-  .topnav { display: none; }
-
-  /* ===== 底部 Tab：本页隐藏（我的入口移到首页右上） ===== */
-  .tabbar { display: none; }
+  /* ===== 顶栏：首页=品牌+我的；学习页=面包屑/手机返回+进度 ===== */
+  .topbar {
+    position: sticky; top: 0; z-index: 40; height: var(--topbar-h);
+    background: var(--panel); border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 12px; padding: 0 16px;
+  }
+  .brand { display: none; font-size: 15px; font-weight: 700; color: var(--blue-deep); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .me-entry {
+    display: none; margin-left: auto; flex: none; border: 1px solid var(--line); background: #fff;
+    border-radius: 999px; padding: 6px 14px; font-size: 13px; color: var(--sub); min-height: 36px;
+    transition: background .12s;
+  }
+  .me-entry:active { background: var(--blue-soft); }
+  .crumb { display: none; font-size: 13px; color: var(--sub); align-items: center; gap: 6px; min-width: 0; }
+  .crumb a { color: var(--blue); text-decoration: none; padding: 4px 2px; min-height: 28px; display: inline-flex; align-items: center; }
+  .crumb .sep { color: #b9c3cf; }
+  .crumb .here { color: var(--ink); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-back { display: none; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; width: 34px; height: 34px; font-size: 16px; flex: none; align-items: center; justify-content: center; }
+  .m-prog { display: none; flex: 1; align-items: center; gap: 10px; min-width: 0; }
+  .m-prog b { font-size: 13px; white-space: nowrap; }
+  .m-prog .bar { flex: 1; height: 6px; background: var(--gray-soft); border-radius: 4px; overflow: hidden; }
+  .m-prog .bar i { display: block; height: 100%; background: var(--blue); width: 0; }
 
   /* ===== 视图切换 ===== */
-  .view { display: none; padding-top: 14px; }
+  .view { display: none; }
   .view.on { display: block; animation: fadein .18s ease; }
   @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .wrap { max-width: 540px; margin: 0 auto; padding: 14px var(--margin) 24px; }
 
-  /* ===== 面包屑（常驻顶部，可点项有反馈） ===== */
-  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 12px; color: var(--sub); padding: 2px 0 10px; }
-  .crumbs .sep { color: #b9c3cf; margin: 0 4px; }
-  .crumbs button {
-    border: 0; background: none; font-family: inherit; font-size: 12px; color: var(--blue);
-    cursor: pointer; padding: 3px 4px; border-radius: 6px; min-height: 28px;
-    transition: background .12s, transform .12s;
-  }
-  .crumbs button:active { background: var(--blue-soft); transform: scale(.96); }
-  .crumbs .here { color: var(--ink); font-weight: 600; padding: 3px 4px; }
-
-  /* ===== 通用卡片 ===== */
+  /* ===== 通用卡片与按钮 ===== */
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-top: 14px; }
   .btn {
     display: block; width: 100%; border: 0; border-radius: 12px; cursor: pointer;
@@ -69,21 +85,24 @@
   }
   .btn:active { transform: scale(.97); }
   .btn:disabled { background: #c9d3e0; color: #fff; cursor: not-allowed; transform: none; }
-  .btn.ghost {
-    background: #fff; color: var(--blue-deep); border: 1.5px solid var(--blue);
-  }
+  .btn.ghost { background: #fff; color: var(--blue-deep); border: 1.5px solid var(--blue); }
   .btn.ghost:active { background: var(--blue-soft); }
-  h1 { font-size: 24px; line-height: 1.35; }
   .page-sub { color: var(--sub); font-size: 14px; margin-top: 6px; }
 
-  /* ===== 屏1 专区首页 ===== */
+  /* ===== 专区首页：Hero ===== */
+  .me-row { display: flex; justify-content: flex-end; margin-top: 2px; }
+  .me-row button {
+    border: 1px solid var(--line); background: #fff; border-radius: 999px;
+    padding: 6px 14px; font-size: 13px; color: var(--sub); font-family: inherit;
+    cursor: pointer; min-height: 36px; transition: background .12s;
+  }
+  .me-row button:active { background: var(--blue-soft); }
   .hero-card {
     position: relative; overflow: hidden;
     margin-top: 14px; border-radius: 18px; padding: 24px 18px 22px; color: #fff;
     background: linear-gradient(120deg, #16296b 0%, #1d4ed8 48%, #3b82f6 100%);
     box-shadow: 0 12px 28px rgba(29, 78, 216, .28);
   }
-  /* 暗纹：逻辑网格，往右渐显 */
   .hero-card::before {
     content: ''; position: absolute; inset: 0; pointer-events: none;
     background:
@@ -101,7 +120,7 @@
   .hero-illu { flex: none; width: 106px; }
   .hero-illu svg { width: 100%; height: auto; display: block; }
   .hero-card .kicker { font-size: 12px; letter-spacing: 3px; color: rgba(255,255,255,.75); font-weight: 600; }
-  .hero-card h1 { margin-top: 6px; font-size: 24px; }
+  .hero-card h1 { margin-top: 6px; font-size: 24px; line-height: 1.35; }
   .hero-card h1 em { font-style: normal; color: #ffce3d; text-shadow: 0 2px 8px rgba(0,0,0,.18); }
   .hero-card .promise { font-size: 15px; color: rgba(255,255,255,.92); margin-top: 8px; line-height: 1.6; }
   .cd-badge {
@@ -112,18 +131,9 @@
     box-shadow: 0 4px 14px rgba(255, 122, 0, .38); font-weight: 600;
   }
   .cd-badge .cd-num { font-size: 20px; font-weight: 800; line-height: 1; }
-  @media (max-width: 540px) {
-    .cd-badge .cd-date { display: none; }
-  }
-  .me-row { display: flex; justify-content: flex-end; margin-top: 10px; }
-  .me-row button {
-    border: 1px solid var(--line); background: #fff; border-radius: 999px;
-    padding: 6px 14px; font-size: 13px; color: var(--sub); font-family: inherit;
-    cursor: pointer; min-height: 36px; transition: background .12s;
-  }
-  .me-row button:active { background: var(--blue-soft); }
-  .home-actions { margin-top: 18px; gap: 16px; }
-  .home-actions .ghost { margin-top: 0; }
+  @media (max-width: 540px) { .cd-badge .cd-date { display: none; } }
+
+  .home-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 16px; }
   .home-actions .btn { min-height: 52px; }
   .btn.go-btn {
     background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
@@ -135,7 +145,10 @@
   .path-card { background: linear-gradient(180deg, #fbfdff 0%, #f2f6fc 100%); }
   .path-card b.pt { font-size: 15px; }
   .mini-map { display: flex; align-items: flex-start; margin-top: 14px; }
-  .mini-map .node { flex: 1; text-align: center; font-size: 11px; color: var(--sub); cursor: pointer; border: 0; background: none; font-family: inherit; padding: 0; min-height: 44px; transition: transform .12s; }
+  .mini-map .node {
+    flex: 1; text-align: center; font-size: 11px; color: var(--sub); cursor: pointer;
+    border: 0; background: none; font-family: inherit; padding: 0; min-height: 44px; transition: transform .12s;
+  }
   .mini-map .node:active { transform: scale(.92); }
   .mini-map .node .dot {
     width: 34px; height: 34px; margin: 0 auto 4px; border-radius: 50%;
@@ -151,7 +164,6 @@
     0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, .35); }
     50% { box-shadow: 0 0 0 7px rgba(37, 99, 235, 0); }
   }
-  /* 连线：节点间短横线 */
   .mini-map .link { flex: none; width: 14px; height: 2px; background: #d4dce6; margin-top: 17px; }
   .mini-map .link.done { background: var(--green); }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 13px; color: var(--ink); }
@@ -160,17 +172,19 @@
     width: 16px; height: 16px; border-radius: 50%; flex: none;
     display: inline-flex; align-items: center; justify-content: center; font-size: 10px;
   }
+  .path-hint { margin-top: 8px; font-size: 12px; color: var(--sub); }
 
-  /* 「怎么用」说明卡：浅黄引导风 */
+  /* 「每节怎么学」说明卡：浅黄引导风 */
   .howto-card { background: #fff9e6; border: 1.5px dashed #e8d49a; }
-
-  /* 「怎么用」说明卡 */
   .howto { display: flex; gap: 10px; align-items: flex-start; }
-  .howto .no { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--blue-soft); color: var(--blue-deep); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .howto .no {
+    flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--blue-soft);
+    color: var(--blue-deep); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
   .howto .txt { font-size: 14px; }
   .howto .txt span { display: block; font-size: 12px; color: var(--sub); margin-top: 2px; }
 
-  /* ===== 屏2 通关地图：竖线路径感 ===== */
+  /* ===== 通关地图：竖线路径 ===== */
   .tl { position: relative; margin-top: 6px; padding-left: 26px; }
   .tl::before { content: ''; position: absolute; left: 9px; top: 14px; bottom: 14px; width: 2px; background: #d4dce6; }
   .tl-item { position: relative; margin-top: 16px; }
@@ -189,10 +203,7 @@
   .ch-card .info { flex: 1; min-width: 0; }
   .ch-card .info b { font-size: 17px; }
   .ch-card .info .tags { font-size: 12px; color: var(--sub); margin-top: 3px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .tier {
-    font-size: 11px; padding: 1px 8px; border-radius: 999px; font-weight: 600;
-    background: var(--blue-soft); color: var(--blue-deep);
-  }
+  .tier { font-size: 11px; padding: 1px 8px; border-radius: 999px; font-weight: 600; background: var(--blue-soft); color: var(--blue-deep); }
   .tier.watch { background: var(--gray-soft); color: var(--sub); }
   .ch-card .enter {
     flex: none; border: 0; border-radius: 999px; padding: 7px 14px; font-size: 13px;
@@ -200,100 +211,13 @@
     background: var(--blue); color: #fff; transition: transform .12s;
   }
   .ch-card .enter:active { transform: scale(.94); }
+  .card-in { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
   .tl-item.planned .card-in { border: 1.5px dashed #c9d2dd; background: #fafbfd; }
   .tl-item.planned .enter { background: var(--gray-soft); color: var(--gray); cursor: not-allowed; transform: none; }
   .tl-item.done .enter { background: var(--green); }
   .lock-note { font-size: 12px; color: var(--sub); }
-  .card-in { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
 
-  /* ===== 屏3 章页 ===== */
-  .ch-head { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
-  .ch-head .badge {
-    width: 46px; height: 46px; border-radius: 12px; flex: none;
-    display: flex; align-items: center; justify-content: center; font-size: 22px;
-    background: var(--blue-soft); color: var(--blue);
-  }
-  .ch-head .badge.done { background: var(--green-soft); color: var(--green); }
-  .lesson-card { display: flex; align-items: center; gap: 12px; }
-  .lesson-card .st { flex: none; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--gray-soft); color: var(--sub); }
-  .lesson-card.doing .st { background: var(--blue-soft); color: var(--blue-deep); }
-  .lesson-card.done .st { background: var(--green-soft); color: var(--green); }
-  .lesson-card .t { flex: 1; min-width: 0; }
-  .lesson-card .t b { display: block; font-size: 15px; }
-  .lesson-card .t span { font-size: 12px; color: var(--sub); }
-  .lesson-card .go {
-    flex: none; border: 1.5px solid var(--blue); background: #fff; border-radius: 999px; padding: 7px 14px;
-    font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; color: var(--blue-deep); min-height: 36px;
-    transition: transform .12s, background .12s;
-  }
-  .lesson-card .go:active { transform: scale(.94); background: var(--blue-soft); }
-  .lesson-card.done .go { border-color: var(--green); color: var(--green); }
-
-  /* ===== 屏4 学习页 ===== */
-  .notice { background: #fff8e8; border: 1px solid #f2e3b8; color: #8a6d2e; border-radius: 10px; padding: 8px 12px; font-size: 12px; margin-top: 12px; }
-  .video-box {
-    position: relative; margin-top: 12px; border-radius: var(--radius); overflow: hidden;
-    aspect-ratio: 16 / 9; background: linear-gradient(135deg, #16294d, #2563eb 60%, #1d4ed8);
-    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px;
-    transition: box-shadow .3s;
-  }
-  .video-box.flash { box-shadow: 0 0 0 3px var(--red); }
-  .video-box .play {
-    width: 58px; height: 58px; border-radius: 50%; border: 0; cursor: pointer;
-    background: rgba(255,255,255,.92); color: var(--blue-deep); font-size: 24px;
-    display: flex; align-items: center; justify-content: center; transition: transform .12s;
-  }
-  .video-box .play:active { transform: scale(.9); }
-  .video-box .vt { color: rgba(255,255,255,.85); font-size: 12px; letter-spacing: 1px; }
-  .video-box .vtag { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,.4); color: #fff; font-size: 11px; padding: 3px 9px; border-radius: 999px; }
-  .script-panel { margin-top: 10px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--ink); }
-  .script-panel .sp-t { font-size: 11px; letter-spacing: 2px; color: var(--sub); font-weight: 600; }
-  .script-panel .sp-b { margin-top: 4px; white-space: pre-wrap; }
-  .seg-bar { display: flex; gap: 6px; margin-top: 10px; }
-  .seg-bar button {
-    flex: 1; border: 1px solid var(--line); border-radius: 9px; padding: 7px 4px; cursor: pointer; font-family: inherit;
-    background: #fff; color: var(--sub); font-size: 11px; line-height: 1.4; min-height: 44px;
-    transition: transform .12s, background .12s;
-  }
-  .seg-bar button:active { transform: scale(.95); }
-  .seg-bar button b { display: block; font-size: 12px; color: var(--ink); }
-  .seg-bar button.hot { background: var(--blue-soft); border-color: var(--blue); color: var(--blue-deep); }
-  .seg-bar button.hot b { color: var(--blue-deep); }
-
-  .action-card { display: flex; gap: 10px; align-items: stretch; }
-  .action-card .kw {
-    flex: none; width: 86px; border-radius: 10px; background: var(--blue-soft); color: var(--blue-deep);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px 4px; text-align: center;
-  }
-  .action-card .kw i { font-style: normal; font-size: 10px; color: var(--sub); }
-  .action-card .kw b { font-size: 14px; line-height: 1.3; }
-  .action-card .blank {
-    flex: 1; border: 1.5px dashed #b9c8dd; border-radius: 10px; padding: 10px;
-    font-size: 12px; color: var(--sub); display: flex; flex-direction: column; justify-content: center; gap: 4px;
-  }
-  .mini-q { margin-top: 10px; }
-  .mini-q .q { font-size: 13px; color: var(--sub); margin-bottom: 8px; }
-  .mini-q .stem { font-size: 14px; margin-bottom: 8px; }
-  .opt { display: block; width: 100%; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 10px 12px; font-size: 14px; cursor: pointer; font-family: inherit; margin-top: 8px; min-height: 44px; transition: transform .1s; }
-  .opt:active { transform: scale(.98); }
-  .opt.ok { border-color: var(--red); background: var(--red-soft); color: var(--red); font-weight: 600; }
-  .opt.no { border-color: #e0d5d3; background: #f7f3f2; color: var(--gray); text-decoration: line-through; }
-  .opt:disabled { cursor: default; transform: none; }
-
-  .prac-item .stem { font-size: 15px; }
-  .prac-item .hint { margin-top: 8px; font-size: 12px; color: var(--sub); background: var(--gray-soft); border-radius: 8px; padding: 7px 10px; }
-  .prac-item .hint b { color: var(--red); }
-  .sol-card { margin-top: 10px; background: #fff; border: 1.5px solid var(--red); border-radius: 10px; padding: 11px 12px; }
-  .sol-card .st { font-size: 11px; color: var(--red); letter-spacing: 2px; font-weight: 700; }
-  .sol-card .ans { font-size: 14px; margin-top: 6px; color: var(--red); font-weight: 700; }
-  .sol-card .fs { font-size: 14px; margin-top: 6px; }
-  .sol-card .koujue { font-size: 12px; color: var(--red); margin-top: 8px; border-top: 1px dashed #e5c4bf; padding-top: 8px; }
-  .sol-card .replay { display: inline-block; margin-top: 8px; font-size: 12px; color: var(--blue); text-decoration: underline; cursor: pointer; background: none; border: 0; font-family: inherit; padding: 0; min-height: 36px; }
-
-  .pass-btn { margin-top: 14px; }
-  .pass-note { font-size: 12px; color: var(--sub); text-align: center; margin-top: 6px; }
-
-  /* ===== 我的页 ===== */
+  /* ===== 我的 ===== */
   .ring-box { display: flex; align-items: center; gap: 16px; }
   .ring-box svg { flex: none; }
   .ring-box .nums b { font-size: 26px; color: var(--blue-deep); }
@@ -303,126 +227,241 @@
   .link-row { display: flex; align-items: center; justify-content: space-between; }
   .link-row a { color: var(--blue); text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 0; }
 
-  /* ===== 进场欢迎卡（PC居中弹窗 / 手机底部抽屉） ===== */
-  .welcome-mask {
-    position: fixed; inset: 0; z-index: 90;
-    background: rgba(0,0,0,.55);
-    display: none; align-items: center; justify-content: center; padding: 20px;
-  }
-  .welcome-mask.show { display: flex; }
-  .welcome-card {
-    position: relative; background: #fff; border-radius: 16px;
-    max-width: 460px; width: 100%; max-height: 82vh; overflow-y: auto;
-    padding: 22px 20px 20px; box-shadow: 0 18px 48px rgba(0,0,0,.3);
-    animation: wcpopin .22s ease;
-  }
-  @keyframes wcpopin { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
-  .welcome-card .wc-close {
-    position: absolute; top: 10px; right: 10px; width: 34px; height: 34px;
-    border: 0; border-radius: 50%; background: var(--gray-soft); color: var(--sub);
-    font-size: 15px; cursor: pointer; font-family: inherit; min-height: 34px;
-  }
-  .welcome-card h2 { font-size: 19px; color: var(--ink); line-height: 1.4; }
-  .welcome-card .wc-body { margin-top: 10px; font-size: 14px; color: var(--ink); line-height: 1.75; white-space: pre-wrap; }
-  .welcome-card .wc-btn {
-    display: block; width: 100%; margin-top: 16px; border: 0; border-radius: 12px;
-    background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
-    font-size: 16px; font-weight: 600; font-family: inherit; padding: 13px 16px;
-    cursor: pointer; min-height: 50px; box-shadow: 0 6px 16px rgba(37,99,235,.35);
-    transition: transform .12s;
-  }
-  .welcome-card .wc-btn:active { transform: scale(.97); }
-  @media (max-width: 767px) {
-    .welcome-mask { align-items: flex-end; padding: 0; }
-    .welcome-card {
-      max-width: none; border-radius: 18px 18px 0 0; max-height: 72vh;
-      animation: wcslideup .26s ease;
-    }
-    @keyframes wcslideup { from { transform: translateY(40%); opacity: .6; } to { transform: none; opacity: 1; } }
-  }
+  /* ===== 学习页三栏工作台（.on 时显示） ===== */
+  .bench { display: none; min-height: calc(100vh - var(--topbar-h)); }
+  .bench.on { display: block; }
+  .col-map { border-bottom: 1px solid var(--line); background: var(--panel); }
+  .col-main { padding: 14px; min-width: 0; }
+  .col-ana { display: none; }
 
-  /* ===== Toast ===== */
+  /* 左栏 通关地图 */
+  .map-head { padding: 12px 14px 4px; font-size: 13px; color: var(--sub); }
+  .map-head b { display: block; color: var(--ink); font-size: 14px; }
+  .map-list { position: relative; padding: 10px 14px 16px; }
+  .map-list::before { content: ''; position: absolute; left: 27px; top: 20px; bottom: 20px; width: 2px; background: var(--line-soft); }
+  .mnode { position: relative; display: flex; align-items: center; gap: 10px; padding: 7px 0; border: 0; background: none; width: 100%; text-align: left; }
+  .mnode .pip {
+    position: relative; z-index: 1; flex: none; width: 26px; height: 26px; border-radius: 50%;
+    border: 2px solid transparent; background: var(--gray-soft); color: var(--gray);
+    display: flex; align-items: center; justify-content: center; font-size: 12px;
+  }
+  .mnode .nm { font-size: 13px; color: var(--sub); min-width: 0; }
+  .mnode.done .pip { background: var(--green); color: #fff; font-weight: 700; box-shadow: 0 3px 8px rgba(21,128,61,.3); }
+  .mnode.done .nm { color: var(--ink); }
+  .mnode.cur .pip { background: var(--blue); color: #fff; font-weight: 700; animation: nodepulse 1.8s ease-in-out infinite; }
+  .mnode.cur .nm { color: var(--ink); font-weight: 700; }
+  .mnode.locked .pip { background: #e3e8ef; color: #66748a; }
+  .mnode.locked .nm { color: #8a97a8; }
+  .mnode .stamp { margin-left: auto; font-size: 11px; color: var(--green); background: var(--green-soft); border-radius: 4px; padding: 0 5px; }
+
+  /* 中栏 */
+  .vcard { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); overflow: hidden; }
+  .vbox {
+    position: relative; aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #16294d, #2563eb 60%, #1d4ed8);
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px;
+    transition: box-shadow .3s;
+  }
+  .vbox.flash { box-shadow: 0 0 0 3px var(--red); }
+  .vbox video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  .vbox .ph-t { color: rgba(255,255,255,.85); font-size: 12px; letter-spacing: 1px; }
+  .vplay {
+    width: 58px; height: 58px; border-radius: 50%; border: 0; cursor: pointer;
+    background: rgba(255,255,255,.92); color: var(--blue-deep); font-size: 24px;
+    display: flex; align-items: center; justify-content: center; transition: transform .12s;
+  }
+  .vplay:active { transform: scale(.9); }
+  .vctrl { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-top: 1px solid var(--line-soft); font-size: 12px; color: var(--sub); }
+  .vctrl .bar { flex: 1; height: 8px; background: var(--gray-soft); border-radius: 4px; overflow: hidden; }
+  .vctrl .bar i { display: block; height: 100%; background: var(--blue); width: 0; }
+  .segbar { display: flex; border-top: 1px solid var(--line-soft); }
+  .segbar button {
+    flex: 1; border: 0; border-right: 1px solid var(--line-soft); background: var(--panel);
+    padding: 8px 4px; font-size: 11px; color: var(--sub); min-height: 44px; line-height: 1.4;
+    transition: transform .12s, background .12s;
+  }
+  .segbar button:last-child { border-right: 0; }
+  .segbar button b { display: block; font-size: 12px; color: var(--ink); }
+  .segbar button:active { transform: scale(.95); }
+  .segbar button.hot { background: var(--blue-soft); color: var(--blue-deep); }
+  .segbar button.hot b { color: var(--blue-deep); }
+
+  .tabs { display: flex; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); margin-top: 12px; overflow: hidden; }
+  .tabs button { flex: 1; border: 0; border-right: 1px solid var(--line-soft); background: none; padding: 11px 0; font-size: 14px; color: var(--sub); min-height: 44px; }
+  .tabs button:last-child { border-right: 0; }
+  .tabs button.on { background: var(--blue-soft); color: var(--blue-deep); font-weight: 700; }
+
+  .qcard { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 16px; margin-top: 12px; }
+  .qcard .qno { font-size: 12px; color: var(--sub); margin-bottom: 8px; }
+  .qcard .stem { font-size: 16px; font-weight: 600; }
+  .opts { display: flex; gap: 10px; margin-top: 14px; }
+  .opts button {
+    flex: 1; border: 1px solid var(--line); border-radius: 10px; background: #fff;
+    padding: 14px 6px; font-size: 16px; min-height: 48px; transition: transform .1s;
+  }
+  .opts button:active { transform: scale(.98); }
+  .opts button.ok { border-color: var(--red); background: var(--red-soft); color: var(--red); font-weight: 700; }
+  .opts button.bad { border-color: #e0d5d3; background: #f7f3f2; color: var(--gray); text-decoration: line-through; }
+  .opts button:disabled { cursor: default; }
+  .qfeed { margin-top: 10px; font-size: 13px; color: var(--sub); min-height: 20px; }
+
+  .act-wrap { margin-top: 14px; }
+  .act-btn {
+    display: block; width: 100%; border: 0; border-radius: 12px;
+    background: #c9d3e0; color: #fff; padding: 14px 16px; font-size: 16px; font-weight: 600; min-height: 50px;
+    transition: transform .12s, box-shadow .12s;
+  }
+  .act-btn:active { transform: scale(.97); }
+  .act-btn.go {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, .35);
+  }
+  .act-btn.re { background: var(--gray-soft); color: var(--sub); font-weight: 400; box-shadow: none; }
+  .act-btn:disabled { cursor: not-allowed; }
+
+  /* 右栏 引导式解析 */
+  .ana { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 14px; margin: 14px; }
+  .ana-h { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+  .step { border: 1px solid var(--line-soft); border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
+  .step .st { font-size: 12px; color: var(--sub); letter-spacing: 1px; }
+  .step .bd { font-size: 14px; margin-top: 4px; }
+  .step.dim .bd { filter: blur(5px); user-select: none; pointer-events: none; }
+  .step.dim { position: relative; }
+  .step.dim::after { content: '虚化预览 · 未展开'; position: absolute; right: 8px; top: 8px; font-size: 10px; color: #aaa; }
+  .ana-all { display: block; width: 100%; margin-top: 12px; border: 1px dashed var(--line); border-radius: 8px; background: none; padding: 9px 0; font-size: 13px; color: var(--sub); min-height: 40px; }
+  .clip-note { margin-top: 10px; font-size: 12px; color: var(--sub); border-top: 1px dashed var(--line-soft); padding-top: 8px; }
+  .clip-note button { border: 0; background: none; color: var(--blue); text-decoration: underline; font-size: 12px; padding: 4px 0; }
+
+  /* 手机底部固定主按钮 */
+  .m-act { display: none; }
+
+  /* 底部抽屉（手机解析） */
+  .drawer {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    background: var(--panel); border-top: 1px solid var(--line);
+    border-radius: 14px 14px 0 0; box-shadow: 0 -6px 24px rgba(0,0,0,.12);
+    transform: translateY(105%); transition: transform .25s ease;
+    max-height: 72vh; overflow: auto; padding: 14px 14px calc(100px + env(safe-area-inset-bottom));
+  }
+  .drawer.open { transform: none; }
+  .drawer .d-grab { width: 44px; height: 4px; border-radius: 2px; background: #ccc; margin: 0 auto 10px; }
+  .drawer .d-close { position: absolute; right: 12px; top: 10px; border: 0; background: none; font-size: 18px; color: var(--sub); padding: 6px; }
+
+  /* 沉浸提示 / 通关弹窗 */
+  .veil { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; }
+  .veil.show { display: flex; }
+  .veil .imm { color: #fff; font-size: 22px; font-weight: 700; letter-spacing: 2px; text-align: center; }
+  .veil .imm small { display: block; font-size: 13px; font-weight: 400; color: rgba(255,255,255,.8); margin-top: 8px; }
+  .modal { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 26px 22px; width: min(86vw, 360px); text-align: center; }
+  .modal b { font-size: 20px; }
+  .modal p { font-size: 14px; color: var(--sub); margin: 10px 0 16px; }
+  .modal button {
+    display: block; width: 100%; border: 0; border-radius: 10px; padding: 12px 0; font-size: 15px; font-weight: 700;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #fff;
+  }
+  .modal button + button { margin-top: 10px; background: #fff; color: var(--blue-deep); border: 1.5px dashed var(--blue); font-weight: 400; }
+
   .toast {
-    position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%) translateY(10px);
+    position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%) translateY(8px);
     background: rgba(31, 42, 68, .92); color: #fff; font-size: 13px; padding: 9px 16px;
-    border-radius: 999px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 99; max-width: 86vw; text-align: center;
+    border-radius: 999px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 90; max-width: 86vw; text-align: center;
   }
   .toast.show { opacity: 1; transform: translateX(-50%); }
-  .load-err { text-align: center; color: var(--sub); padding: 40px 0; }
+  .load-err { text-align: center; color: var(--sub); padding: 40px 16px; }
 
-  /* ===== 平板 ≥768px：640px 居中 + 顶部静态导航 + 视频 280px ===== */
-  @media (min-width: 768px) {
-    body { padding-bottom: 24px; }
+  /* ===== 平板 ≥900px：三栏（180/220）+ 首页 640 居中 ===== */
+  @media (min-width: 900px) {
     .wrap { max-width: 640px; }
-    .tabbar { display: none; }
-    .topnav {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 20px; background: #fff; border-bottom: 1px solid var(--line);
-    }
-    .topnav .brand { font-size: 15px; font-weight: 700; color: var(--blue-deep); }
-    .topnav .navs { display: flex; gap: 8px; }
-    .topnav .navs button {
-      border: 0; background: none; font-family: inherit; font-size: 14px; cursor: pointer;
-      color: var(--sub); padding: 8px 14px; border-radius: 999px; min-height: 44px; transition: background .12s;
-    }
-    .topnav .navs button:active { background: var(--blue-soft); }
-    .topnav .navs button.on { background: var(--blue-soft); color: var(--blue-deep); font-weight: 600; }
+    .bench.on { display: grid; grid-template-columns: 180px minmax(0, 1fr) 220px; }
+    .col-map { border-bottom: 0; border-right: 1px solid var(--line); }
+    .col-ana { display: block; border-left: 1px solid var(--line); }
+    .col-ana .ana { margin: 14px; }
+    .opts button { padding: 12px 6px; }
     .toast { bottom: 32px; }
-    .video-box { aspect-ratio: auto; height: 280px; }
+    .vbox { aspect-ratio: auto; height: 280px; }
   }
-
-  /* ===== 桌面 ≥1100px：1000px 双列 grid + Hero/主按钮通栏 + 卡片间距加大 ===== */
-  @media (min-width: 1100px) {
+  /* ===== 桌面 ≥1280px：整屏铺满 230/280 + 首页 1000 双列 ===== */
+  @media (min-width: 1280px) {
+    .bench.on { grid-template-columns: 230px minmax(0, 1fr) 280px; }
+    .col-main { padding: 20px 24px; }
+    .mnode .nm { font-size: 14px; }
     .wrap { max-width: 1000px; }
-    .topnav { padding: 14px max(20px, calc((100% - 1000px) / 2)); }
-    .topnav .brand { font-size: 17px; }
-    .view.on .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-    .cols .col { min-width: 0; }
-    .span2 { grid-column: 1 / -1; }
-    .card { padding: 22px; margin-top: 20px; }
-    .video-box { height: 320px; }
-    /* 桌面首页：Hero 通栏放大、路线图 4+3 两行不挤断行 */
-    #v-home .hero-card { padding: 36px 32px 30px; }
-    #v-home .hero-card h1 { font-size: 34px; }
-    #v-home .hero-card .promise { font-size: 17px; margin-top: 10px; }
-    #v-home .hero-card .kicker { font-size: 13px; letter-spacing: 4px; }
-    .home-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
-    .home-actions .ghost { margin-top: 0; }
+    .brand { font-size: 17px; }
+    .hero-card { padding: 36px 32px 30px; }
+    .hero-card h1 { font-size: 34px; }
+    .hero-card .promise { font-size: 17px; margin-top: 10px; }
+    .hero-card .kicker { font-size: 13px; letter-spacing: 4px; }
+    .home-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; align-items: start; }
+    .home-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; grid-column: 1 / -1; }
     .mini-map { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 8px; margin-top: 16px; }
     .mini-map .link { display: none; }
     .mini-map .node { font-size: 12px; }
     .mini-map .node .dot { width: 44px; height: 44px; font-size: 19px; margin-bottom: 6px; }
-    .go-btn { font-size: 18px; padding: 17px 16px; }
+    .btn.go-btn { font-size: 18px; padding: 17px 16px; }
     #mapList { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     #mapList .tl { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-left: 0; }
     #mapList .tl::before { display: none; }
     #mapList .tl-item { margin-top: 0; }
     #mapList .tl-item .pip { display: none; }
-    #lessonList { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    #lessonList .card { margin-top: 0; }
+    .vbox { height: 320px; }
+  }
+  /* ===== 手机 <900px：单列 + 底部固定按钮 + 顶部返回/进度 ===== */
+  @media (max-width: 899.9px) {
+    .crumb { display: none; }
+    .col-map { padding-bottom: 4px; }
+    .map-list { display: flex; overflow-x: auto; padding: 8px 12px 12px; }
+    .map-list::before { display: none; }
+    .mnode { width: auto; flex: none; flex-direction: column; gap: 4px; padding: 4px 8px; }
+    .mnode .nm { font-size: 11px; max-width: 72px; text-align: center; }
+    .mnode .stamp { display: none; }
+    .opts { flex-direction: column; }
+    .opts button { width: 100%; text-align: left; padding: 13px 14px; min-height: 44px; }
+    .col-ana { display: none; }
+    body.in-lesson .m-act {
+      display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: var(--panel); border-top: 1px solid var(--line);
+    }
+    .m-act .act-btn { margin: 0; }
+    body.in-lesson { padding-bottom: 84px; }
+    .toast { bottom: 100px; }
+  }
+  /* 顶栏状态：首页=品牌+我的；其余=面包屑/返回/进度 */
+  body.at-home .crumb, body.at-home .m-back, body.at-home .m-prog { display: none !important; }
+  body.at-home .brand { display: block; }
+  body.at-home .me-entry { display: inline-flex; }
+  body.in-lesson .m-prog { display: flex; }
+  @media (max-width: 899.9px) {
+    body.in-lesson .m-back, body.in-map .m-back, body.in-me .m-back { display: flex; }
+  }
+  @media (min-width: 900px) {
+    body.in-lesson .crumb, body.in-map .crumb, body.in-me .crumb { display: flex; }
+    .m-back, .m-prog { display: none !important; }
   }
   @media (prefers-reduced-motion: reduce) {
     .view.on { animation: none; }
-    .video-box, .toast, .btn, .opt, .seg-bar button { transition: none; }
+    .drawer, .toast, .btn, .opts button, .segbar button { transition: none; }
+    .mini-map .node.doing .dot, .mnode.cur .pip { animation: none; }
   }
 </style>
 </head>
-<body>
+<body class="at-home">
 
-<header class="topnav">
-  <span class="brand">亿成公考 · 数量关系菜鸟专区</span>
-  <span class="navs">
-    <button type="button" id="navHome" class="on">专区</button>
-    <button type="button" id="navMe">我的</button>
-  </span>
+<header class="topbar">
+  <button class="m-back" id="mBack" type="button" aria-label="返回">‹</button>
+  <div class="m-prog" id="mProg"><b id="mProgTxt">第1关/共7关</b><span class="bar"><i id="mProgFill"></i></span></div>
+  <nav class="crumb" id="crumb">
+    <a href="#" id="crumbHome">专区</a><span class="sep" id="sep1">›</span><span id="crumbCh">第X章</span><span class="sep" id="sep2">›</span><span class="here" id="crumbLes">第X节</span>
+  </nav>
+  <span class="brand" id="brandHome">亿成公考 · 数量关系菜鸟专区</span>
+  <button class="me-entry" id="meEntry" type="button">🙂 我的</button>
 </header>
 
-<div class="wrap" id="app">
-  <!-- 屏1 专区首页 -->
-  <div class="view on" id="v-home">
-    <div class="me-row"><button type="button" id="meEntry">🙂 我的</button></div>
-    <div class="cols">
-      <div class="hero-card span2">
+<!-- 专区首页 -->
+<div class="view on" id="viewHome">
+  <div class="wrap">
+    <div class="home-cols">
+      <div class="hero-card" style="grid-column:1/-1">
         <span class="sym" style="top:10px; right:132px; font-size:26px;">∑</span>
         <span class="sym" style="bottom:12px; left:44%; font-size:22px;">π</span>
         <span class="sym" style="top:42%; right:6px; font-size:19px;">√x</span>
@@ -457,7 +496,7 @@
           </div>
         </div>
       </div>
-      <div class="col">
+      <div>
         <div class="card path-card">
           <b class="pt">7 章学习路径</b>
           <div class="mini-map" id="miniMap"></div>
@@ -467,114 +506,126 @@
             <span class="lg"><span class="sw" style="background:#e3e8ef;color:#66748a">🔒</span>未解锁</span>
             <span class="lg"><span class="sw" style="background:#f3f5f8;color:#c3ccd6">·</span>规划中</span>
           </div>
-          <p class="path-hint" style="margin-top:8px">点节点直达对应章节</p>
+          <p class="path-hint">点节点直达对应章节</p>
         </div>
       </div>
-      <div class="col">
+      <div>
         <div class="card howto-card">
           <div class="howto">
             <span class="no">?</span>
             <div class="txt">
               每节怎么学？
-              <span>看视频 → 填行动卡 → 做即时练（只判识别）→ 全对通关，解锁下一节。</span>
+              <span>看视频 → 做随堂题（即点即判）→ 全对通关，解锁下一节。</span>
             </div>
           </div>
         </div>
       </div>
-      <div class="col span2 home-actions">
+      <div class="home-actions">
         <button class="btn go-btn" id="btnGo">继续学习</button>
         <button class="btn ghost" id="btnMap">看通关地图</button>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- 屏2 通关地图 -->
-  <div class="view" id="v-map">
-    <div class="crumbs" id="crumbMap"></div>
-    <div class="hero"><h1 style="font-size:20px">通关地图</h1><p class="page-sub">本章保底层通关，下一章自动解锁</p></div>
+<!-- 通关地图 -->
+<div class="view" id="viewMap">
+  <div class="wrap">
+    <h1 style="font-size:20px">通关地图</h1>
+    <p class="page-sub">本章保底层通关，下一章自动解锁</p>
     <div class="tl" id="mapList"></div>
-  </div>
-
-  <!-- 屏3 章页 -->
-  <div class="view" id="v-chapter">
-    <div class="crumbs" id="crumbCh"></div>
-    <div class="ch-head">
-      <div class="badge" id="chBadge">📘</div>
-      <div><h1 style="font-size:20px" id="chName"></h1><p class="page-sub" id="chNote" style="margin-top:2px"></p></div>
-    </div>
-    <div id="lessonList"></div>
-  </div>
-
-  <!-- 屏4 学习页 -->
-  <div class="view" id="v-lesson">
-    <div class="crumbs" id="crumbLes"></div>
-    <div class="cols">
-      <div class="col">
-        <div class="notice">📌 本视频模拟占位 · 正式版将配讲解视频</div>
-        <div class="video-box" id="videoBox">
-          <span class="vtag">占位</span>
-          <button class="play" id="btnPlay" aria-label="播放">▶</button>
-          <span class="vt" id="videoTip">点击播放（占位）</span>
-        </div>
-        <div class="seg-bar" id="segBar"></div>
-        <div class="script-panel" id="scriptPanel" style="display:none">
-          <div class="sp-t" id="spTitle">口播稿</div>
-          <div class="sp-b" id="spBody"></div>
-        </div>
-      </div>
-      <div class="col">
-        <div class="card" style="margin-top:12px">
-          <div class="action-card">
-            <div class="kw"><i>识别关键词</i><b id="kwTxt"></b></div>
-            <div class="blank"><b style="color:var(--ink);font-size:13px">第一步写什么？</b><span>先别看解析。拿到题，第一步落笔写什么——想好了再做下面的题。</span></div>
-          </div>
-          <div class="mini-q" id="miniQ"></div>
-        </div>
-        <div id="pracList"></div>
-      </div>
-    </div>
-    <button class="btn pass-btn span2" id="btnPass" disabled>本节通关</button>
-    <p class="pass-note" id="passNote">通关条件：看过视频 + 即时练全对，通关 +5 积分</p>
-  </div>
-
-  <!-- 我的 -->
-  <div class="view" id="v-me">
-    <div class="crumbs" id="crumbMe"></div>
-    <div class="hero"><h1 style="font-size:20px">我的</h1></div>
-    <div class="cols">
-      <div class="col">
-        <div class="card ring-box" style="margin-top:12px">
-          <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true">
-            <circle cx="43" cy="43" r="36" fill="none" stroke="#e8eef6" stroke-width="9"/>
-            <circle id="ringFill" cx="43" cy="43" r="36" fill="none" stroke="#15803d" stroke-width="9"
-                    stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 43 43)"/>
-            <text id="ringTxt" x="43" y="49" text-anchor="middle" font-size="16" font-weight="700" fill="#15803d">0/0</text>
-          </svg>
-          <div class="nums"><b id="meStreak">0 天</b><span>连续学习（断一天不清零惩罚，接着学就续上）</span></div>
-        </div>
-      </div>
-      <div class="col">
-        <div class="card" id="doneList"><p class="page-sub" style="margin:0">还没有通关的章，去地图开第一关吧</p></div>
-        <div class="card link-row"><span style="font-size:14px">错题都收进站内错题本了</span><a href="index.html">去错题本 ›</a></div>
-      </div>
-    </div>
   </div>
 </div>
 
-<nav class="tabbar">
-  <button id="tabHome" class="on"><span class="ic">🏠</span>专区</button>
-  <button id="tabMe"><span class="ic">🙂</span>我的</button>
-</nav>
+<!-- 我的 -->
+<div class="view" id="viewMe">
+  <div class="wrap">
+    <h1 style="font-size:20px">我的</h1>
+    <div class="card ring-box">
+      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true">
+        <circle cx="43" cy="43" r="36" fill="none" stroke="#e8eef6" stroke-width="9"/>
+        <circle id="ringFill" cx="43" cy="43" r="36" fill="none" stroke="#15803d" stroke-width="9"
+                stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 43 43)"/>
+        <text id="ringTxt" x="43" y="49" text-anchor="middle" font-size="16" font-weight="700" fill="#15803d">0/0</text>
+      </svg>
+      <div class="nums"><b id="meStreak">0 天</b><span>连续学习（断一天不清零惩罚，接着学就续上）</span></div>
+    </div>
+    <div class="card" id="doneList"><p class="page-sub" style="margin:0">还没有通关的章，去地图开第一关吧</p></div>
+    <div class="card link-row"><span style="font-size:14px">错题都收进站内错题本了</span><a href="./index.html">去错题本 ›</a></div>
+  </div>
+</div>
 
-<div class="welcome-mask" id="welcomeMask" role="dialog" aria-modal="true" aria-label="欢迎来到菜鸟专区">
-  <div class="welcome-card">
-    <button class="wc-close" id="wcClose" type="button" aria-label="关闭">✕</button>
-    <h2>为什么这里叫「菜鸟专区」？</h2>
-    <div class="wc-body">因为我们懂你的难处：数学基础差、离开学校太久、甚至过了33岁，看到数量关系就头疼，连题目都不想读。
-但我们更想告诉你：公考的数量关系，不是让你去拼奥数。这个专区，不教你花里胡哨的“秒杀”，只教你最笨、最稳的第一步。
-这里的题型有限，只要你愿意跟着我们的节奏，一点一点把最基础的吃透，我们向你保证，你在考场上绝对能稳稳拿到属于你的分数。
-我们做这个网站，不为别的，就是想帮每一个想上岸的你提分。别怕，一步步来，成哥陪你走到最后。</div>
-    <button class="wc-btn" id="wcOk" type="button">我懂了，开始学习 →</button>
+<!-- 学习页：三栏工作台 -->
+<main class="bench" id="bench">
+  <!-- 左栏：通关地图（7章节点纵排） -->
+  <aside class="col-map">
+    <div class="map-head"><b id="mapCur">当前为第X关</b><span id="mapCond">解锁条件：视频看到80% + 随堂题做对</span></div>
+    <div class="map-list" id="benchMapList"></div>
+  </aside>
+
+  <!-- 中栏：视频 + 讲义/随堂题 -->
+  <section class="col-main">
+    <div class="vcard">
+      <div class="vbox" id="vbox">
+        <button class="vplay" id="vplay" type="button" aria-label="播放">▶</button>
+        <span class="ph-t" id="vph">视频占位 · 正式版配讲解视频</span>
+      </div>
+      <div class="vctrl">
+        <span id="vTime">0:00 / 2:05</span>
+        <span class="bar"><i id="vFill"></i></span>
+        <span id="vPeak">峰值0%</span>
+      </div>
+      <div class="segbar" id="segbar"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button type="button" data-t="handout">讲义</button>
+      <button type="button" data-t="quiz" class="on">随堂题</button>
+      <button type="button" data-t="ana" id="tabAna" style="display:none">解析</button>
+    </div>
+
+    <div class="qcard" id="handoutPane" style="display:none">
+      <div class="qno">本节讲义</div>
+      <div class="stem" id="handoutTitle">讲义占位：随正式视频一起上线</div>
+      <div class="opts" style="flex-direction:row">
+        <button type="button" id="hdView">查看</button>
+        <button type="button" id="hdDown">下载</button>
+      </div>
+    </div>
+
+    <div class="qcard" id="quizPane">
+      <div class="qno" id="qNo">随堂题 1/1</div>
+      <div class="stem" id="qStem">加载中…</div>
+      <div class="opts" id="qOpts"></div>
+      <div class="qfeed" id="qFeed"></div>
+      <div class="act-wrap"><button class="act-btn" id="actBtn" disabled>请选择答案</button></div>
+    </div>
+  </section>
+
+  <!-- 右栏：引导式解析（PC/平板横屏） -->
+  <aside class="col-ana" id="anaCol">
+    <div class="ana" id="anaPanel"></div>
+  </aside>
+</main>
+
+<!-- 手机底部固定主按钮 -->
+<div class="m-act" id="mAct"><button class="act-btn" id="mActBtn" disabled>请选择答案</button></div>
+
+<!-- 手机解析抽屉 -->
+<div class="drawer" id="drawer">
+  <div class="d-grab"></div>
+  <button class="d-close" id="dClose" type="button" aria-label="收起">✕</button>
+  <div id="drawerBody"></div>
+</div>
+
+<!-- 沉浸提示 / 通关弹窗 -->
+<div class="veil" id="veil"><div class="imm" id="veilTxt"></div></div>
+<div class="veil" id="passVeil">
+  <div class="modal">
+    <b>🎉 闯关成功</b>
+    <p id="passTxt">+5 积分已入账，下一关已点亮。</p>
+    <button type="button" id="passNext">进入下一关 →</button>
+    <button type="button" id="passStay">留在本关</button>
   </div>
 </div>
 
@@ -585,13 +636,15 @@
   'use strict';
   /* ===== 常量 ===== */
   var DATA_URL = './site_data_json/newbie-shuliang/shuliang-newbie-v1.json';
-  var SCRIPTS_URL = './site_data_json/newbie-shuliang/shuliang-newbie-scripts-v1.json'; /* 口播稿：文件到位即自动接上，缺失降级占位 */
   var K_PROG = 'ycgk-newbie-progress-v1';
   var K_POINTS = 'yicheng-gk-points-v1';
-  var K_CHK = 'yicheng-gk-points-chk-v1'; /* 主站刷积分检测校验和：加积分必须同步更新，否则学员回主站会被误判作弊 */
+  var K_CHK = 'yicheng-gk-points-chk-v1';
   var K_STUDY = 'yicheng-gk-study-v1';
-  var K_WSRC = 'yicheng-gk-wrong-src-v1'; /* 错题来源标签独立键：study-v1 云同步会丢弃白名单外字段，标签不能写进去 */
+  var K_WSRC = 'yicheng-gk-wrong-src-v1';
   var PASS_POINTS = 5;
+  var SIM_DUR = 125;            /* 占位视频名义时长（秒），与三段 0-30/30-95/95-125 对齐 */
+  var WATCH_RATIO = 0.8;        /* 峰值进度≥80% 记看过 */
+  var SEGS = [['识别它', 0, 30], ['最笨第一步', 30, 95], ['变体长什么样', 95, 125]];
 
   /* 层标签映射（数据文件一字不改，展示层定义）：保底=通用工具，延伸=高频重点，瞭望=进阶视野 */
   var TIER_MAP = { hcbe: '保底', gongcheng: '延伸', lirun: '延伸', xingcheng: '瞭望', rongchi: '瞭望', jihe: '瞭望', pailie: '瞭望' };
@@ -602,19 +655,17 @@
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
   var toastTimer = null;
   function toast(msg) {
     var t = $('toast'); t.textContent = msg; t.classList.add('show');
-    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
   }
-  function fmtLocalDate(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  function today() { return fmtLocalDate(new Date()); }
+  function today() { return new Date().toISOString().slice(0, 10); }
+  function isMobile() { return window.matchMedia('(max-width: 899.9px)').matches; }
 
   /* ===== 数据与进度 ===== */
-  var DATA = null, PROG = null, SCRIPTS = null;
-  var cur = { ch: null, lesson: null };
-  var lessonState = null; /* 当前节临时状态 {videoStarted, answered:{idx:'ok'}} */
-
+  var DATA = null, PROG = null;
   function loadProg() {
     var p = lsGet(K_PROG);
     if (!p || typeof p !== 'object') p = {};
@@ -622,6 +673,7 @@
     p.streakDays = p.streakDays || 0;
     PROG = p;
   }
+  function saveProg() { lsSet(K_PROG, PROG); }
   function realChapters() {
     return (DATA.chapters || []).filter(function (c) { return c && c.status !== 'planned' && Array.isArray(c.lessons) && c.lessons.length > 0; });
   }
@@ -638,14 +690,13 @@
     var t = today();
     if (PROG.lastActiveDate === t) return;
     var y = new Date(); y.setDate(y.getDate() - 1);
-    var ys = fmtLocalDate(y);
+    var ys = y.toISOString().slice(0, 10);
     PROG.streakDays = (PROG.lastActiveDate === ys) ? (PROG.streakDays + 1) : 1;
     PROG.lastActiveDate = t;
     saveProg();
   }
-  function saveProg() { lsSet(K_PROG, PROG); }
 
-  /* ===== 积分（对齐站内 yicheng-gk-points-v1 结构 + 校验和） ===== */
+  /* ===== 积分（沿用站内体系与校验和） ===== */
   function addPoints(amount, reason, detail) {
     var p = lsGet(K_POINTS) || {};
     p.balance = (p.balance || 0) + amount;
@@ -656,11 +707,10 @@
     p.ledger.unshift({ id: 'yc-' + Date.now(), time: new Date().toLocaleString('zh-CN', { hour12: false }).slice(0, 16), amount: amount, reason: reason, detail: detail });
     p.ledger = p.ledger.slice(0, 30);
     lsSet(K_POINTS, p);
-    /* 同步校验和：主站 detectCheat() 比对 balance 与 chk.bal，不同步会被误判刷积分 */
     try { localStorage.setItem(K_CHK, JSON.stringify({ bal: p.balance || 0, t: Date.now() })); } catch (e) {}
   }
 
-  /* ===== 错题本（ID 进 study-v1，来源标签进独立键，原结构不动） ===== */
+  /* ===== 错题本（ID 进 study-v1，来源标签独立键） ===== */
   function wrongAdd(qid, src) {
     try {
       var s = lsGet(K_STUDY) || {};
@@ -685,7 +735,46 @@
     } catch (e) {}
   }
 
-  /* ===== 省考倒计时（Hero 小徽章，同款口径：下一战 3 月省考） ===== */
+  /* ===== 视图切换 ===== */
+  var curView = 'home';
+  function show(view) {
+    curView = view;
+    $('viewHome').classList.toggle('on', view === 'home');
+    $('viewMap').classList.toggle('on', view === 'map');
+    $('viewMe').classList.toggle('on', view === 'me');
+    $('bench').classList.toggle('on', view === 'lesson');
+    document.body.classList.toggle('at-home', view === 'home');
+    document.body.classList.toggle('in-lesson', view === 'lesson');
+    document.body.classList.toggle('in-map', view === 'map');
+    document.body.classList.toggle('in-me', view === 'me');
+    if (view === 'home') renderHome();
+    if (view === 'map') renderMapView();
+    if (view === 'me') renderMe();
+    window.scrollTo(0, 0);
+  }
+  function crumbPath(mid) {
+    /* 二级页面包屑：专区 › 当前页 */
+    $('crumbCh').textContent = mid;
+    $('crumbCh').className = 'here';
+    $('sep2').style.display = 'none';
+    $('crumbLes').style.display = 'none';
+  }
+  function crumbLesson(chName, lesName) {
+    /* 学习页面包屑：专区 › 章 › 节 */
+    $('crumbCh').textContent = chName;
+    $('crumbCh').className = '';
+    $('sep2').style.display = '';
+    $('crumbLes').textContent = lesName;
+    $('crumbLes').style.display = '';
+  }
+
+  /* ===== 关卡定位：关=章（7章节点），节=lesson ===== */
+  var S = { ch: null, lesson: null, chIdx: 0, itemIdx: 0, done: false, okCnt: 0,
+            cur: 0, peak: 0, watched: false, playing: false, clipEnd: 0, timer: null, video: null };
+
+  function lessonRec(id) { return PROG.lessons[id] || null; }
+
+  /* ===== 省考倒计时（Hero 小徽章：下一战 3 月省考） ===== */
   function renderCountdown() {
     var d = null;
     try {
@@ -696,59 +785,28 @@
     $('cdBadge').innerHTML = (d && d > 0) ? ('距3月省考<span class="cd-date">（2027-03-15）</span>还有 <span class="cd-num">' + d + '</span> 天') : '下一战：3月省考';
   }
 
-  /* ===== 面包屑 ===== */
-  function crumb(el, items) {
-    /* items: [{t:'专区首页', v:'v-home'}, ..., {t:'当前页'}] 最后一级为当前位置不可点 */
-    el.innerHTML = '';
-    items.forEach(function (it, i) {
-      if (i > 0) { var s = document.createElement('span'); s.className = 'sep'; s.textContent = '›'; el.appendChild(s); }
-      if (i === items.length - 1 || !it.v) {
-        var h = document.createElement('span'); h.className = 'here'; h.textContent = it.t; el.appendChild(h);
-      } else {
-        var b = document.createElement('button'); b.type = 'button'; b.textContent = it.t;
-        b.addEventListener('click', function () {
-          if (it.v === 'v-home') goHome();
-          else if (it.v === 'v-map') { renderMap(); show('v-map'); }
-          else if (it.v === 'v-chapter' && cur.ch) { renderChapter(cur.ch); show('v-chapter'); }
-        });
-        el.appendChild(b);
-      }
-    });
+  /* ===== 专区首页 ===== */
+  function firstUnfinished(ch) {
+    var t = null;
+    ch.lessons.forEach(function (l) { if (!t && !(PROG.lessons[l.id] && PROG.lessons[l.id].done)) t = l; });
+    return t || ch.lessons[0];
   }
-
-  /* ===== 导航 ===== */
-  function show(viewId) {
-    ['v-home', 'v-map', 'v-chapter', 'v-lesson', 'v-me'].forEach(function (v) { $(v).classList.toggle('on', v === viewId); });
-    var isMe = viewId === 'v-me';
-    $('tabHome').classList.toggle('on', !isMe);
-    $('tabMe').classList.toggle('on', isMe);
-    $('navHome').classList.toggle('on', !isMe);
-    $('navMe').classList.toggle('on', isMe);
-    window.scrollTo(0, 0);
-  }
-  function goHome() { renderHome(); show('v-home'); }
-  function goMe() { renderMe(); show('v-me'); }
-  $('tabHome').addEventListener('click', goHome);
-  $('tabMe').addEventListener('click', goMe);
-  $('navHome').addEventListener('click', goHome);
-  $('navMe').addEventListener('click', goMe);
-  $('meEntry').addEventListener('click', goMe);
-  $('btnMap').addEventListener('click', function () { renderMap(); show('v-map'); });
-
-  /* ===== 屏1 首页 ===== */
   function renderHome() {
     var reals = realChapters();
-    var doneCnt = reals.filter(chapterDone).length;
     /* 继续学习：上次未完成的节 → 第一个未通关章的第一节 */
-    var target = null, targetCh = null;
+    var target = null, targetCh = null, targetCi = 0;
     if (PROG.lastLessonId) {
-      reals.forEach(function (c) { c.lessons.forEach(function (l) { if (l.id === PROG.lastLessonId && !(PROG.lessons[l.id] && PROG.lessons[l.id].done)) { target = l; targetCh = c; } }); });
+      reals.forEach(function (c, ci) {
+        c.lessons.forEach(function (l) {
+          if (l.id === PROG.lastLessonId && !(PROG.lessons[l.id] && PROG.lessons[l.id].done)) { target = l; targetCh = c; targetCi = ci; }
+        });
+      });
     }
     if (!target) {
       for (var i = 0; i < reals.length && !target; i++) {
         if (!chapterOpen(i)) break;
         for (var j = 0; j < reals[i].lessons.length && !target; j++) {
-          if (!(PROG.lessons[reals[i].lessons[j].id] && PROG.lessons[reals[i].lessons[j].id].done)) { target = reals[i].lessons[j]; targetCh = reals[i]; }
+          if (!(PROG.lessons[reals[i].lessons[j].id] && PROG.lessons[reals[i].lessons[j].id].done)) { target = reals[i].lessons[j]; targetCh = reals[i]; targetCi = i; }
         }
       }
     }
@@ -756,16 +814,16 @@
     if (target) {
       btn.disabled = false;
       btn.textContent = '继续学习 · ' + target.lessonTitle;
-      btn.onclick = function () { openLesson(targetCh, target); };
+      btn.onclick = function () { openLesson(targetCh, targetCi, target); };
     } else if (reals.length && reals.every(chapterDone)) {
       btn.disabled = false;
       btn.textContent = '保底已全部通关 · 再练一遍';
-      btn.onclick = function () { openLesson(reals[0], reals[0].lessons[0]); };
+      btn.onclick = function () { openLesson(reals[0], 0, reals[0].lessons[0]); };
     } else {
       btn.disabled = true; btn.textContent = '暂无可学内容';
       btn.onclick = null;
     }
-    /* 底部缩略地图：7 章节点横排+连线 */
+    /* 路径缩略地图：7 章节点横排+连线 */
     var mm = $('miniMap'); mm.innerHTML = '';
     var chapters = DATA.chapters || [];
     chapters.forEach(function (c, ci) {
@@ -778,14 +836,14 @@
       if (planned) ic = '🔒';
       else if (done) ic = '✓';
       else if (open) ic = '📘';
-      if (cur.ch && cur.ch.id === c.id) cls += ' cur';
+      if (S.ch && S.ch.id === c.id && curView === 'lesson') cls += ' cur';
       var n = document.createElement('button');
       n.type = 'button'; n.className = cls;
       n.innerHTML = '<div class="dot">' + ic + '</div>' + esc(c.name) + (planned ? '<span class="lock-tag">未解锁</span>' : '');
       n.addEventListener('click', function () {
         if (planned) { toast('「' + c.name + '」规划中 · 内容制作后上线'); return; }
         if (!open) { toast('先通关上一章'); return; }
-        openChapter(c);
+        openLesson(c, realsIdx, firstUnfinished(c));
       });
       mm.appendChild(n);
       if (ci < chapters.length - 1) {
@@ -796,9 +854,9 @@
     });
   }
 
-  /* ===== 屏2 地图：竖线时间线 ===== */
-  function renderMap() {
-    crumb($('crumbMap'), [{ t: '专区首页', v: 'v-home' }, { t: '通关地图' }]);
+  /* ===== 通关地图：竖线时间线 ===== */
+  function renderMapView() {
+    crumbPath('通关地图');
     var box = $('mapList'); box.innerHTML = '';
     var reals = realChapters();
     (DATA.chapters || []).forEach(function (c) {
@@ -825,7 +883,7 @@
         btn.disabled = true;
         card.addEventListener('click', function () { toast('先通关上一章'); });
       } else {
-        btn.addEventListener('click', function () { openChapter(c); });
+        btn.addEventListener('click', function () { openLesson(c, ri, firstUnfinished(c)); });
       }
       card.appendChild(btn);
       item.appendChild(card);
@@ -833,222 +891,9 @@
     });
   }
 
-  /* ===== 屏3 章页 ===== */
-  function openChapter(ch) {
-    cur.ch = ch;
-    renderChapter(ch);
-    show('v-chapter');
-  }
-  function renderChapter(ch) {
-    cur.ch = ch;
-    crumb($('crumbCh'), [{ t: '专区首页', v: 'v-home' }, { t: '通关地图', v: 'v-map' }, { t: ch.name }]);
-    var done = chapterDone(ch);
-    $('chName').textContent = ch.name;
-    $('chNote').textContent = (ch.note || '') + ' · ' + tierOf(ch) + '层';
-    var bd = $('chBadge');
-    bd.textContent = done ? '🏅' : '📘';
-    bd.className = 'badge' + (done ? ' done' : '');
-    var box = $('lessonList'); box.innerHTML = '';
-    ch.lessons.forEach(function (l) {
-      var rec = PROG.lessons[l.id];
-      var st = rec && rec.done ? 'done' : (rec ? 'doing' : '');
-      var card = document.createElement('div');
-      card.className = 'card lesson-card ' + st;
-      card.innerHTML =
-        '<div class="t"><b>' + esc(l.lessonTitle) + '</b><span>套路：' + esc(l.coreType) + '</span></div>' +
-        '<span class="st">' + (st === 'done' ? '已通关' : (st === 'doing' ? '学习中' : '未学')) + '</span>';
-      var btn = document.createElement('button');
-      btn.className = 'go'; btn.type = 'button';
-      btn.textContent = st === 'done' ? '再学' : '开始学习';
-      btn.addEventListener('click', function () { openLesson(ch, l); });
-      card.appendChild(btn);
-      box.appendChild(card);
-    });
-  }
-
-  /* ===== 屏4 学习页 ===== */
-  function openLesson(ch, lesson) {
-    cur.ch = ch; cur.lesson = lesson;
-    lessonState = { videoStarted: false, answered: {} };
-    PROG.lastChapterId = ch.id; PROG.lastLessonId = lesson.id;
-    saveProg(); touchStreak();
-    crumb($('crumbLes'), [{ t: '专区首页', v: 'v-home' }, { t: '通关地图', v: 'v-map' }, { t: ch.name, v: 'v-chapter' }, { t: lesson.lessonTitle }]);
-    $('kwTxt').textContent = lesson.coreType;
-    /* 视频占位复位 */
-    $('videoBox').classList.remove('flash');
-    $('btnPlay').textContent = '▶';
-    $('videoTip').textContent = '点击播放（占位）';
-    /* 口播稿面板：有稿显示稿，无稿隐藏 */
-    renderScript(lesson);
-    /* 三段进度条 */
-    var segs = [['识别它', '0-30s'], ['最笨第一步', '30-95s'], ['变体长什么样', '95-125s']];
-    var sb = $('segBar'); sb.innerHTML = '';
-    segs.forEach(function (s, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.innerHTML = '<b>' + s[0] + '</b>' + s[1];
-      b.addEventListener('click', function () {
-        Array.prototype.forEach.call(sb.children, function (x) { x.classList.remove('hot'); });
-        b.classList.add('hot');
-        showSegment(lesson, s[0]);
-      });
-      sb.appendChild(b);
-    });
-    renderMiniQ(ch, lesson);
-    renderPrac(ch, lesson);
-    updatePass(ch, lesson);
-    show('v-lesson');
-  }
-
-  /* 口播稿：SCRIPTS.lessons[lessonId].segments[{t,text}]；缺失降级占位 */
-  function renderScript(lesson) {
-    var panel = $('scriptPanel');
-    var rec = SCRIPTS && SCRIPTS.lessons && SCRIPTS.lessons[lesson.id];
-    if (rec && Array.isArray(rec.segments) && rec.segments.length) {
-      panel.style.display = 'block';
-      $('spTitle').textContent = '口播稿 · ' + (rec.voice || '云健音色');
-      $('spBody').textContent = rec.segments.map(function (s) { return '【' + s.t + '】' + s.text; }).join('\n');
-    } else {
-      panel.style.display = 'none';
-    }
-  }
-  function showSegment(lesson, segName) {
-    var vb = $('videoBox');
-    vb.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    vb.classList.add('flash');
-    setTimeout(function () { vb.classList.remove('flash'); }, 1200);
-    var rec = SCRIPTS && SCRIPTS.lessons && SCRIPTS.lessons[lesson.id];
-    var seg = rec && Array.isArray(rec.segments) ? rec.segments.filter(function (s) { return s.t === segName; })[0] : null;
-    if (seg && seg.text) {
-      $('spTitle').textContent = '口播稿 · ' + segName;
-      $('spBody').textContent = seg.text;
-      $('scriptPanel').style.display = 'block';
-      toast('片段「' + segName + '」· 正式版可从 ' + lesson.firstStepTs + 's 处看起');
-    } else {
-      toast('片段「' + segName + '」· 正式版可从 ' + lesson.firstStepTs + 's 处看起');
-    }
-  }
-
-  $('btnPlay').addEventListener('click', function () {
-    if (!lessonState) return;
-    if (!lessonState.videoStarted) {
-      lessonState.videoStarted = true;
-      $('btnPlay').textContent = '⏸';
-      $('videoTip').textContent = '已登记观看（占位）';
-      toast('正式版施工中 · 现已登记观看');
-      touchStreak();
-      updatePass(cur.ch, cur.lesson);
-    } else {
-      toast('正式版施工中');
-    }
-  });
-
-  /* 迷你识别题：拿本节第一题的题干，认套路 */
-  function renderMiniQ(ch, lesson) {
-    var box = $('miniQ'); box.innerHTML = '';
-    if (!lesson.items || !lesson.items.length) return;
-    var first = lesson.items[0];
-    var pool = [];
-    (DATA.chapters || []).forEach(function (c) { (c.lessons || []).forEach(function (l) {
-      if (l.coreType && pool.indexOf(l.coreType) === -1) pool.push(l.coreType);
-      (l.items || []).forEach(function (it) { if (it.coreType && pool.indexOf(it.coreType) === -1) pool.push(it.coreType); });
-    }); });
-    if (pool.indexOf(first.coreType) === -1) pool.unshift(first.coreType);
-    var opts = pool.slice(0, 4);
-    if (opts.indexOf(first.coreType) === -1) { opts = [first.coreType].concat(opts.slice(0, 3)); }
-    opts.sort(function () { return Math.random() - 0.5; });
-    var q = document.createElement('div');
-    q.innerHTML = '<div class="q">🎯 迷你识别题：下面这道题，第一步该套哪个套路？</div><div class="stem">' + esc(first.stem) + '</div>';
-    opts.forEach(function (name) {
-      var b = document.createElement('button');
-      b.className = 'opt'; b.type = 'button'; b.textContent = name;
-      b.addEventListener('click', function () {
-        if (name === first.coreType) {
-          b.classList.add('ok');
-          Array.prototype.forEach.call(q.querySelectorAll('.opt'), function (x) { x.disabled = true; });
-          toast('认对了！就是「' + first.coreType + '」');
-        } else {
-          b.classList.add('no'); b.disabled = true;
-          toast('再想想：先看题里「和/差/倍」这些字眼');
-        }
-      });
-      q.appendChild(b);
-    });
-    box.appendChild(q);
-  }
-
-  /* 即时练 */
-  function renderPrac(ch, lesson) {
-    var box = $('pracList'); box.innerHTML = '';
-    (lesson.items || []).forEach(function (it, idx) {
-      var card = document.createElement('div');
-      card.className = 'card prac-item';
-      card.innerHTML = '<div class="stem"><b>' + (idx + 1) + '.</b> ' + esc(it.stem) + '</div>';
-      var opts = document.createElement('div');
-      it.options.forEach(function (op, oi) {
-        var b = document.createElement('button');
-        b.className = 'opt'; b.type = 'button'; b.textContent = String.fromCharCode(65 + oi) + '．' + op;
-        b.addEventListener('click', function () { answerPrac(ch, lesson, it, idx, oi, card, b); });
-        opts.appendChild(b);
-      });
-      card.appendChild(opts);
-      box.appendChild(card);
-    });
-  }
-  function answerPrac(ch, lesson, it, idx, oi, card, btn) {
-    touchStreak();
-    if (lessonState.answered[idx] === 'ok') return;
-    var qid = 'slnewbie-' + lesson.id + '-' + idx;
-    if (oi === it.correct) {
-      lessonState.answered[idx] = 'ok';
-      wrongRemove(qid);
-      Array.prototype.forEach.call(card.querySelectorAll('.opt'), function (x) { x.disabled = true; x.classList.remove('no'); });
-      btn.classList.add('ok');
-      var old = card.querySelector('.sol-card'); if (old) old.remove();
-      var sol = document.createElement('div');
-      sol.className = 'sol-card';
-      sol.innerHTML =
-        '<div class="st">解法卡 · ' + esc(it.coreType || lesson.coreType) + '</div>' +
-        '<div class="ans">答案：' + esc(it.options[it.correct]) + '</div>' +
-        '<div class="fs">' + esc(it.firstStep) + '</div>' +
-        '<div class="koujue">口诀收尾：先认「' + esc(it.coreType || lesson.coreType) + '」，第一步照着写——这一步落笔，题就解了一半。</div>';
-      var rp = document.createElement('button');
-      rp.className = 'replay'; rp.type = 'button'; rp.textContent = '如果这一步你写不出来，点这里重看 40 秒';
-      rp.addEventListener('click', function () { showSegment(lesson, '最笨第一步'); });
-      sol.appendChild(rp);
-      card.appendChild(sol);
-      updatePass(ch, lesson);
-    } else {
-      btn.classList.add('no'); btn.disabled = true;
-      wrongAdd(qid, '数量菜鸟-' + ch.name + '-' + lesson.coreType);
-      var hint = card.querySelector('.hint');
-      if (!hint) { hint = document.createElement('div'); hint.className = 'hint'; card.appendChild(hint); }
-      hint.innerHTML = '💡 提示：这题是「<b>' + esc(it.coreType || lesson.coreType) + '</b>」· ' + esc(it.distractorsNote || '换条路再试') + '（可重答，不扣分）';
-    }
-  }
-
-  function updatePass(ch, lesson) {
-    var total = (lesson.items || []).length;
-    var okCnt = Object.keys(lessonState.answered).filter(function (k) { return lessonState.answered[k] === 'ok'; }).length;
-    var ready = lessonState.videoStarted && total > 0 && okCnt === total;
-    var btn = $('btnPass');
-    btn.disabled = !ready;
-    btn.textContent = ready ? '本节通关 · 领 ' + PASS_POINTS + ' 积分' : '本节通关';
-    $('passNote').textContent = ready ? '条件齐了，点上面领积分！' : '通关条件：看过视频（' + (lessonState.videoStarted ? '✓' : '还没看') + '）+ 即时练全对（' + okCnt + '/' + total + '）';
-    btn.onclick = ready ? function () { doPass(ch, lesson); } : null;
-  }
-  function doPass(ch, lesson) {
-    PROG.lessons[lesson.id] = { done: 1, ts: Date.now() };
-    saveProg();
-    addPoints(PASS_POINTS, '菜鸟专区通关', '「' + ch.name + ' · ' + lesson.lessonTitle + '」通关 +' + PASS_POINTS);
-    toast('🎉 通关！+' + PASS_POINTS + ' 积分已入账');
-    renderChapter(ch);
-    show('v-chapter');
-  }
-
   /* ===== 我的 ===== */
   function renderMe() {
-    crumb($('crumbMe'), [{ t: '专区首页', v: 'v-home' }, { t: '我的' }]);
+    crumbPath('我的');
     var reals = realChapters();
     var doneCh = reals.filter(chapterDone);
     $('ringTxt').textContent = doneCh.length + '/' + reals.length;
@@ -1069,40 +914,353 @@
     });
   }
 
-  /* ===== 进场欢迎卡：每天首次进入弹出，关闭后当天不再弹 ===== */
-  var K_WELCOME = 'ycgk-newbie-welcome-v1';
-  function initWelcome() {
-    var w = lsGet(K_WELCOME);
-    if (w && w.date === today()) return;
-    $('welcomeMask').classList.add('show');
+  /* ===== 左栏地图渲染（学习页内） ===== */
+  function renderBenchMap() {
+    var box = $('benchMapList'); box.innerHTML = '';
+    var chapters = DATA.chapters || [];
+    var reals = realChapters();
+    chapters.forEach(function (c, ci) {
+      var planned = isPlanned(c);
+      var ri = reals.indexOf(c);
+      var done = !planned && chapterDone(c);
+      var open = !planned && chapterOpen(ri);
+      var isCur = S.ch && S.ch.id === c.id;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mnode' + (planned ? ' locked' : (done ? ' done' : (isCur ? ' cur' : (open ? ' cur' : ' locked'))));
+      if (!planned && done) b.className = 'mnode done' + (isCur ? ' cur' : '');
+      var pip = done ? '✓' : (planned ? '🔒' : (open ? String(ci + 1) : '🔒'));
+      b.innerHTML = '<span class="pip">' + pip + '</span><span class="nm">' + esc(c.name) + '</span>' + (done ? '<span class="stamp">已通关</span>' : '');
+      b.addEventListener('click', function () {
+        if (planned) { toast('「' + c.name + '」规划中 · 内容制作后上线'); return; }
+        if (!open && !done) { toast('先通关上一章'); return; }
+        openLesson(c, reals.indexOf(c), firstUnfinished(c));
+      });
+      box.appendChild(b);
+    });
   }
-  function closeWelcome() {
-    $('welcomeMask').classList.remove('show');
-    lsSet(K_WELCOME, { date: today() });
-  }
-  $('wcOk').addEventListener('click', closeWelcome);
-  $('wcClose').addEventListener('click', closeWelcome);
-  $('welcomeMask').addEventListener('click', function (e) { if (e.target === this) closeWelcome(); });
 
-  /* ===== 启动 ===== */
+  /* ===== 顶栏 ===== */
+  function renderTop() {
+    crumbLesson(S.ch ? S.ch.name : '第X章', S.lesson ? S.lesson.lessonTitle : '第X节');
+    $('mProgTxt').textContent = '第' + (S.chIdx + 1) + '关/共' + (DATA.chapters || []).length + '关';
+    $('mProgFill').style.width = Math.round(((S.chIdx + 1) / (DATA.chapters || []).length) * 100) + '%';
+    $('mapCur').textContent = '当前为第' + (S.chIdx + 1) + '关 · ' + (S.ch ? S.ch.name : '');
+  }
+
+  /* ===== 沉浸提示 ===== */
+  function immersion() {
+    $('veilTxt').innerHTML = '当前为第' + (S.chIdx + 1) + '关<small>' + esc(S.ch ? S.ch.name : '') + ' · ' + esc(S.lesson ? S.lesson.lessonTitle : '') + '</small>';
+    $('veil').classList.add('show');
+    setTimeout(function () { $('veil').classList.remove('show'); }, 1400);
+  }
+
+  /* ===== 视频（占位模拟播放 / 真视频二合一） ===== */
+  function buildVideo() {
+    var box = $('vbox');
+    box.innerHTML = '';
+    S.video = null;
+    if (S.lesson.videoPath) {
+      var v = document.createElement('video');
+      v.src = S.lesson.videoPath; v.playsInline = true; v.preload = 'metadata';
+      v.addEventListener('timeupdate', function () {
+        S.cur = v.currentTime;
+        bumpPeak(SIM_DUR && v.duration ? v.currentTime / v.duration : 0);
+        clipCheck();
+        paintVideo();
+      });
+      v.addEventListener('ended', function () { S.playing = false; paintVideo(); });
+      box.appendChild(v);
+      S.video = v;
+    } else {
+      var ph = document.createElement('div');
+      ph.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:8px;';
+      ph.innerHTML = '<button class="vplay" id="vplay" type="button" aria-label="播放">▶</button><span class="ph-t">视频占位 · 正式版配讲解视频</span>';
+      box.appendChild(ph);
+      ph.querySelector('#vplay').addEventListener('click', togglePlay);
+    }
+    paintVideo();
+  }
+  function togglePlay() {
+    if (S.video) { S.video.paused ? S.video.play() : S.video.pause(); return; }
+    if (S.playing) { S.playing = false; clearInterval(S.timer); }
+    else {
+      S.playing = true;
+      S.timer = setInterval(function () {
+        S.cur = Math.min(SIM_DUR, S.cur + 0.2);
+        bumpPeak(S.cur / SIM_DUR);
+        clipCheck();
+        paintVideo();
+        if (S.cur >= SIM_DUR) { S.playing = false; clearInterval(S.timer); }
+      }, 200);
+    }
+    paintVideo();
+  }
+  function bumpPeak(r) {
+    if (!(r > 0)) return;
+    /* Math.max 记峰值：回拖进度条不清零，触发过80%即算看过 */
+    S.peak = Math.max(S.peak, r);
+    if (!S.watched && S.peak >= WATCH_RATIO) {
+      S.watched = true;
+      persist();
+      toast('视频已看完 ✓（峰值' + Math.round(S.peak * 100) + '%）');
+      /* 视频看完时若题已答完，立即放行通关 */
+      var total = (S.lesson && S.lesson.items || []).length;
+      if (total > 0 && S.okCnt >= total && !S.done) { S.done = true; setAction('pass'); }
+    } else {
+      persist();
+    }
+  }
+  function clipCheck() {
+    if (S.clipEnd && S.cur >= S.clipEnd) {
+      S.clipEnd = 0;
+      if (S.video) S.video.pause(); else { S.playing = false; clearInterval(S.timer); }
+      toast('已为你讲完该题解析，点此继续做题');
+    }
+  }
+  function seekTo(sec) {
+    S.cur = Math.max(0, Math.min(SIM_DUR, sec));
+    if (S.video) { S.video.currentTime = Math.min(S.video.duration || SIM_DUR, sec); }
+    paintVideo();
+  }
+  function playClip(fromTs, toTs) {
+    /* 「老师讲这道题」：跳片段起点播放，到 endTs 立即暂停，不任其往下播 */
+    S.clipEnd = toTs;
+    seekTo(fromTs);
+    if (S.video) { S.video.play(); } else if (!S.playing) { togglePlay(); }
+    toast('老师讲这道题 · 片段播放中');
+  }
+  function paintVideo() {
+    var fill = $('vFill');
+    if (fill) fill.style.width = Math.round((S.cur / SIM_DUR) * 100) + '%';
+    $('vTime').textContent = fmt(S.cur) + ' / ' + fmt(SIM_DUR);
+    $('vPeak').textContent = '峰值' + Math.round(S.peak * 100) + '%';
+    var vp = $('vplay');
+    if (vp) vp.textContent = S.playing ? '⏸' : '▶';
+  }
+  function renderSegbar() {
+    var sb = $('segbar'); sb.innerHTML = '';
+    SEGS.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<b>' + s[0] + '</b>' + s[1] + '-' + s[2] + 's';
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(sb.children, function (x) { x.classList.remove('hot'); });
+        b.classList.add('hot');
+        seekTo(s[1]);
+        if (S.video) S.video.play(); else if (!S.playing) togglePlay();
+      });
+      sb.appendChild(b);
+    });
+  }
+  function persist() {
+    var id = S.lesson.id;
+    var rec = PROG.lessons[id] || {};
+    rec.peak = S.peak; rec.watched = S.watched ? 1 : 0;
+    if (rec.done) rec.done = 1;
+    PROG.lessons[id] = rec;
+    saveProg();
+  }
+
+  /* ===== Tab ===== */
+  $('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var t = b.dataset.t;
+    if (t === 'ana') { openDrawer(); return; }
+    Array.prototype.forEach.call($('tabs').children, function (x) { x.classList.toggle('on', x === b); });
+    $('handoutPane').style.display = t === 'handout' ? 'block' : 'none';
+    $('quizPane').style.display = t === 'quiz' ? 'block' : 'none';
+  });
+  $('hdView').addEventListener('click', function () { toast('讲义制作中 · 正式版随视频一起上线'); });
+  $('hdDown').addEventListener('click', function () { toast('讲义下载制作中 · 正式版随视频一起上线'); });
+
+  /* ===== 引导式解析（渐进展开：默认只展第一步） ===== */
+  function anaHTML(it) {
+    var core = esc(it.coreType || S.lesson.coreType);
+    return '<div class="ana-h">引导式解析 · ' + core + '</div>' +
+      '<div class="step"><div class="st">第一步 · 识别关键词</div><div class="bd">' + core + '</div></div>' +
+      '<div class="step dim"><div class="st">第二步 · 第一步写什么</div><div class="bd">' + esc(it.firstStep || '') + '</div></div>' +
+      '<div class="step dim"><div class="st">第三步 · 完整解法</div><div class="bd">答案 ' + esc(it.options[it.correct]) + ' · ' + esc(it.distractorsNote || '') + '</div></div>' +
+      '<button class="ana-all" type="button" data-anaall>展开全部</button>' +
+      '<div class="clip-note">答错时自动跳到老师讲题片段（' + (S.lesson.firstStepTs || 0) + 's 起，' + (it.endTs || (S.lesson.firstStepTs || 0) + 40) + 's 停）。<button type="button" data-replay>重听一遍</button></div>';
+  }
+  function wireAna(root) {
+    root.querySelectorAll('[data-anaall]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        root.querySelectorAll('.step.dim').forEach(function (s) { s.classList.remove('dim'); });
+        b.disabled = true; b.textContent = '已全部展开';
+      });
+    });
+    root.querySelectorAll('[data-replay]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var it = S.lesson.items[S.itemIdx];
+        playClip(S.lesson.firstStepTs || 0, it.endTs || (S.lesson.firstStepTs || 0) + 40);
+      });
+    });
+  }
+  function renderAna(it) {
+    var p = $('anaPanel');
+    p.innerHTML = anaHTML(it);
+    wireAna(p);
+    var d = $('drawerBody');
+    d.innerHTML = anaHTML(it);
+    wireAna(d);
+  }
+
+  /* ===== 手机抽屉 ===== */
+  function openDrawer() {
+    if (!S.lesson) return;
+    renderAna(S.lesson.items[S.itemIdx]);
+    $('drawer').classList.add('open');
+  }
+  $('dClose').addEventListener('click', function () { $('drawer').classList.remove('open'); });
+
+  /* ===== 随堂题（即点即判） ===== */
+  function renderQuiz() {
+    var items = S.lesson.items || [];
+    var it = items[S.itemIdx];
+    $('qNo').textContent = '随堂题 ' + (S.itemIdx + 1) + '/' + items.length;
+    $('qStem').textContent = it.stem;
+    $('qFeed').textContent = '';
+    var box = $('qOpts'); box.innerHTML = '';
+    it.options.forEach(function (op, oi) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = String.fromCharCode(65 + oi) + '．' + op;
+      b.addEventListener('click', function () { answer(oi, b); });
+      box.appendChild(b);
+    });
+    renderAna(it);
+    setAction('idle');
+  }
+  function answer(oi, btn) {
+    if (S.done) return;
+    touchStreak();
+    var it = S.lesson.items[S.itemIdx];
+    var qid = 'slnewbie-' + S.lesson.id + '-' + S.itemIdx;
+    if (oi === it.correct) {
+      btn.classList.add('ok');
+      Array.prototype.forEach.call($('qOpts').children, function (x) { x.disabled = true; });
+      $('qFeed').textContent = '答对了 ✓';
+      wrongRemove(qid);
+      S.okCnt++;
+      var last = S.itemIdx >= (S.lesson.items || []).length - 1;
+      if (last) {
+        /* 通关门控：答完最后一题，还须视频峰值到过80%才算通关 */
+        if (S.watched) { S.done = true; setAction('pass'); }
+        else setAction('wait');
+      }
+      else setAction('next');
+    } else {
+      btn.classList.add('bad');
+      Array.prototype.forEach.call($('qOpts').children, function (x) { if (x !== btn) x.disabled = true; });
+      btn.disabled = false;
+      $('qFeed').textContent = '答错了 · 已弹解析，可重新作答';
+      wrongAdd(qid, '数量菜鸟-' + S.ch.name + '-' + (it.coreType || S.lesson.coreType));
+      renderAna(it);
+      if (isMobile()) openDrawer();
+      playClip(S.lesson.firstStepTs || 0, it.endTs || (S.lesson.firstStepTs || 0) + 40);
+      setAction('retry');
+    }
+  }
+  function resetItem() {
+    /* 重做只清当前题反馈，不清进度；顺手收起解析抽屉露出题目 */
+    $('drawer').classList.remove('open');
+    renderQuiz();
+  }
+
+  /* ===== 底部主按钮三态 ===== */
+  function setAction(state) {
+    var btns = [$('actBtn'), $('mActBtn')];
+    btns.forEach(function (b) {
+      b.className = 'act-btn'; b.disabled = false;
+      b.onclick = null;
+    });
+    if (state === 'idle') {
+      btns.forEach(function (b) { b.disabled = true; b.textContent = '请选择答案'; });
+    } else if (state === 'retry') {
+      btns.forEach(function (b) { b.classList.add('re'); b.textContent = '重新作答'; b.onclick = function () { resetItem(); }; });
+    } else if (state === 'next') {
+      btns.forEach(function (b) { b.classList.add('go'); b.textContent = '下一题 →'; b.onclick = function () { S.itemIdx++; renderQuiz(); }; });
+    } else if (state === 'wait') {
+      btns.forEach(function (b) { b.disabled = true; b.textContent = '看完视频即可通关'; });
+    } else if (state === 'pass') {
+      btns.forEach(function (b) { b.classList.add('go'); b.textContent = '恭喜通关，进入下一关 →'; b.onclick = doPass; });
+    }
+  }
+
+  /* ===== 通关 ===== */
+  function doPass() {
+    if (!S.done) return;
+    var rec = PROG.lessons[S.lesson.id] || {};
+    if (!rec.done) {
+      rec.done = 1; rec.ts = Date.now();
+      PROG.lessons[S.lesson.id] = rec;
+      saveProg();
+      addPoints(PASS_POINTS, '菜鸟专区通关', '「' + S.ch.name + ' · ' + S.lesson.lessonTitle + '」通关 +' + PASS_POINTS);
+    }
+    renderBenchMap();
+    /* 下一关定位：同章下一节 → 下一开放章第一节 */
+    var reals = realChapters();
+    var next = null, nextCh = null, nextCi = 0;
+    var ls = S.ch.lessons;
+    var li = ls.indexOf(S.lesson);
+    if (li > -1 && li < ls.length - 1) { next = ls[li + 1]; nextCh = S.ch; nextCi = S.chIdx; }
+    else if (S.chIdx < reals.length - 1 && chapterOpen(S.chIdx + 1)) { nextCh = reals[S.chIdx + 1]; next = nextCh.lessons[0]; nextCi = S.chIdx + 1; }
+    $('passTxt').textContent = next ? ('+' + PASS_POINTS + ' 积分已入账，「' + next.lessonTitle + '」已就绪。') : ('+' + PASS_POINTS + ' 积分已入账。当前内容已全部通关，后续章节制作中。');
+    $('passNext').textContent = next ? '进入下一关 →' : '知道了';
+    $('passNext').onclick = function () {
+      $('passVeil').classList.remove('show');
+      if (next) openLesson(nextCh, nextCi, next);
+      else show('home');
+    };
+    $('passStay').onclick = function () { $('passVeil').classList.remove('show'); };
+    $('passVeil').classList.add('show');
+  }
+
+  /* ===== 进入某节 ===== */
+  function openLesson(ch, chIdx, lesson) {
+    S.ch = ch; S.chIdx = chIdx; S.lesson = lesson;
+    S.itemIdx = 0; S.done = false; S.okCnt = 0; S.cur = 0; S.clipEnd = 0; S.playing = false;
+    clearInterval(S.timer);
+    var rec = lessonRec(lesson.id) || {};
+    S.peak = rec.peak || 0;
+    S.watched = !!rec.watched || !!rec.done;
+    PROG.lastChapterId = ch.id; PROG.lastLessonId = lesson.id;
+    saveProg(); touchStreak();
+    show('lesson');
+    renderTop();
+    renderBenchMap();
+    buildVideo();
+    renderSegbar();
+    /* Tab 复位到随堂题 */
+    Array.prototype.forEach.call($('tabs').children, function (x) { x.classList.toggle('on', x.dataset.t === 'quiz'); });
+    $('handoutPane').style.display = 'none';
+    $('quizPane').style.display = 'block';
+    $('tabAna').style.display = isMobile() ? 'block' : 'none';
+    renderQuiz();
+    immersion();
+    if (isMobile()) $('drawer').classList.remove('open');
+    window.scrollTo(0, 0);
+  }
+
+  /* ===== 导航事件 ===== */
+  $('mBack').addEventListener('click', function () { show('home'); });
+  $('crumbHome').addEventListener('click', function (e) { e.preventDefault(); show('home'); });
+  $('meEntry').addEventListener('click', function () { show('me'); });
+  $('btnMap').addEventListener('click', function () { show('map'); });
+
+  /* ===== 启动：进专区首页，由「继续学习」进入当前关 ===== */
   loadProg();
   renderCountdown();
-  initWelcome();
   fetch(DATA_URL, { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
     .then(function (j) {
       DATA = j;
-      renderHome();
-      renderMap();
+      show('home');
     })
     .catch(function () {
-      $('app').insertAdjacentHTML('afterbegin', '<p class="load-err">内容加载失败，请刷新重试</p>');
+      document.body.insertAdjacentHTML('beforeend', '<p class="load-err">内容加载失败，请刷新重试</p>');
     });
-  /* 口播稿：独立加载，失败静默降级（视频区保持占位） */
-  fetch(SCRIPTS_URL, { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-    .then(function (j) { SCRIPTS = j; if (cur.lesson) renderScript(cur.lesson); })
-    .catch(function () {});
 })();
 </script>
 </body>
