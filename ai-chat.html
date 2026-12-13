@@ -44,6 +44,9 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 /* 跳转按钮（2026-12-12站长令：萌萌能直接带用户跳功能） */
 .msg .jump{display:inline-block;margin-top:9px;border:none;background:#15803D;color:#fff;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
 .msg .jump:hover{background:#0F5F2E}
+/* 每日免费次数提示条（12-13 站长令：每日5次免费，超出走积分商城兑换次数包） */
+.quota-bar{margin-top:10px;padding:8px 12px;border-radius:10px;background:#F3EEFB;border:1px solid #E4D9F7;color:#6D28D9;font-size:12.5px;line-height:1.6;text-align:center}
+.quota-bar.empty{background:#FFF8E8;border-color:#F0E0B8;color:#7A6A3A;font-weight:700}
 </style>
 </head>
 <body>
@@ -56,6 +59,7 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
     </div>
     <button class="close-x" id="closeX" type="button" title="关闭" aria-label="关闭">✕</button>
   </div>
+  <div class="quota-bar" id="quotaBar"></div>
   <div class="af-restore" id="afRestore">电脑版萌萌浮球已关闭，<a id="afRestoreBtn">点这里重新显示</a></div>
   <div class="log" id="log"></div>
   <div class="inputrow">
@@ -108,6 +112,41 @@ function netErrMsg(e){
 
 var log = document.getElementById('log'), inp = document.getElementById('inp'), btn = document.getElementById('btn') || document.getElementById('send');
 
+/* 每日免费次数（12-13 站长令）：每日5次免费，发送成功才扣；跨天重置；用完可去积分商城兑换次数包（extra 次数当日有效） */
+var QUOTA_KEY = 'ycgk-aichat-quota-v1', QUOTA_FREE = 5;
+function quotaToday(){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function quotaRead(){
+  try {
+    var q = JSON.parse(localStorage.getItem(QUOTA_KEY) || 'null');
+    if (!q || q.date !== quotaToday()) q = { date: quotaToday(), free: QUOTA_FREE, extra: 0 };
+    return q;
+  } catch (e) { return { date: quotaToday(), free: QUOTA_FREE, extra: 0 }; }
+}
+function quotaWrite(q){ try { localStorage.setItem(QUOTA_KEY, JSON.stringify(q)); } catch (e) {} }
+function quotaRemain(){ var q = quotaRead(); return (q.free || 0) + (q.extra || 0); }
+function quotaConsume(){
+  var q = quotaRead();
+  if ((q.free || 0) > 0) q.free = q.free - 1;
+  else if ((q.extra || 0) > 0) q.extra = q.extra - 1;
+  quotaWrite(q);
+  renderQuota();
+}
+function renderQuota(){
+  var bar = document.getElementById('quotaBar');
+  if (!bar) return;
+  var r = quotaRemain();
+  if (r > 0) {
+    bar.className = 'quota-bar';
+    bar.textContent = '🤖萌萌 AI 助教 · 今日免费 5 次 · 剩余 ' + r + ' 次';
+  } else {
+    bar.className = 'quota-bar empty';
+    bar.textContent = '今日免费次数已用完，可在积分商城兑换 AI 对话次数';
+    btn.disabled = true;
+    btn.textContent = '次数已用完 · 可在积分商城兑换次数包';
+  }
+}
+renderQuota();
+
 /* 跳转协议（2026-12-12站长令）：解析【跳转:功能名】→剔除文本→渲染可点按钮；iframe内改父页hash，外部页走top跳转 */
 var JUMP_MAP = {
   '题库刷题':'#/qbank', '专项练习':'#/special', '图推3D':'#/graph3d', '图形3D':'#/graph3d', '图形3D强化练习':'#/graph3d',
@@ -150,6 +189,7 @@ function done(){ btn.disabled = false; btn.textContent = '发送'; }
 function send(){
   var q = inp.value.trim();
   if (!q || btn.disabled) return;
+  if (quotaRemain() <= 0) { renderQuota(); return; }
   inp.value = '';
   bubble('me', q);
   hist.push({ role: 'user', content: q });
@@ -175,6 +215,7 @@ function send(){
     var timer = setTimeout(function(){ fail(new Error('fetch timeout')); }, useStream ? 30000 : (idx === 1 ? 45000 : 25000));
     function finish(t){
       fin = true; clearTimeout(timer); done();
+      quotaConsume();
       var j = stripJumps(t);
       pend.className = 'msg'; pend.textContent = j.t;
       j.js.forEach(function(n){ appendJumpBtn(pend, n); });
