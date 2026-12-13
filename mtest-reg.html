@@ -4714,4 +4714,41 @@ try{
 #yc-yiyuan-card .yc-yy-go{ flex:none;background:linear-gradient(135deg,#f5d78e,#e8b44a);color:#7a1a12;font-size:13.5px;font-weight:900;padding:10px 16px;border-radius:999px;letter-spacing:.03em; }
 @media (min-width:640px){ #yc-yiyuan-card{padding:15px 20px} #yc-yiyuan-card .yc-yy-t{font-size:17px} }
 </style>
+<script>
+/* 12-13 模考开考提醒 + 3天带刷课赠送弹窗（仅12月13日展示） */
+(function(){
+  try{
+    var now2 = new Date();
+    var bj = new Date(now2.getTime() + (now2.getTimezoneOffset()+480)*60000);
+    if (bj.getFullYear()!==2026 || bj.getMonth()!==11 || bj.getDate()!==13) return;
+    if (sessionStorage.getItem('yc-mokao-pop')) return;
+    function openPop(){
+      if (document.getElementById('yc-mk-pop')) return;
+      sessionStorage.setItem('yc-mokao-pop','1');
+      var wrap = document.createElement('div');
+      wrap.id = 'yc-mk-pop';
+      wrap.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(32,32,32,.55);display:flex;align-items:center;justify-content:center;padding:20px';
+      wrap.innerHTML = '<div style="background:#FAF8F2;border-radius:18px;max-width:420px;width:100%;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.25)">'
+        + '<div style="background:linear-gradient(135deg,#c0271d,#9e1f17);padding:18px 20px;color:#fff">'
+        + '<div style="font-size:18px;font-weight:900;letter-spacing:.5px">📣 今晚 19:00 模考大赛准时开考</div>'
+        + '<div style="font-size:12.5px;opacity:.9;margin-top:4px">大家准备好哦，我们 7 点钟见！</div></div>'
+        + '<div style="padding:16px 20px 8px;color:#3A362F;font-size:14px;line-height:1.8">'
+        + '<p style="margin:0 0 10px">请提前 <b>10 分钟</b>进场，备好纸笔，安静环境作答，考出真实水平。</p>'
+        + '<div style="background:#FFF7E8;border:1px solid #E8B44A;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.9">'
+        + '<div style="font-weight:900;color:#9E5A0B;margin-bottom:4px">🎁 额外赠送：3天带刷课</div>'
+        + '· <b>12月14日（明天）晚上开始</b>，明天会有短信提示，请注意查收<br>'
+        + '· 请添加助教老师，正常听课就行<br>'
+        + '· 听课跟本次活动没有关系<br>'
+        + '· 课程由一池老师根据 <b>153 个技巧</b>，3 天带大家刷题</div>'
+        + '<button id="yc-mk-ok" style="display:block;width:100%;margin:14px 0 16px;padding:12px;border:none;border-radius:999px;background:#DC2626;color:#fff;font-size:15px;font-weight:900;letter-spacing:.05em;cursor:pointer">好的，我会准时参加的</button>'
+        + '</div></div>';
+      document.body.appendChild(wrap);
+      document.getElementById('yc-mk-ok').addEventListener('click', function(){ wrap.remove(); });
+      wrap.addEventListener('click', function(e){ if(e.target===wrap) wrap.remove(); });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(openPop, 600); });
+    else setTimeout(openPop, 600);
+  }catch(e){}
+})();
+</script>
 </body></html>
