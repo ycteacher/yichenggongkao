@@ -64,8 +64,8 @@
     '错题本':'#/wrong', '速算训练':'#/calc', '学习报告':'#/report', '申论学习':'#/shenlun', '水平测试':'#/assess',
     '每日积累':'#/news', '成语积累':'#/idiom', '我的段位':'#/rank', '体验馆计划':'#/experience', '体验官计划':'#/experience',
     '个人中心':'#/me', '更新日志':'#/changelog', 'AI聊天':'#/ai-chat', '模考大赛':'#/mokao',
-    '真题卷库':'./papers.html', '拍题AI讲解':'./scan.html', '视频课':'./videos.html', '对答案':'./duisheng.html',
-    '12·6对答案':'./duisheng.html', 'AI面试官':'./interview.html', '考试通告':'./notices.html', '资料合集':'./materials.html'
+    '真题卷库':'./papers.html', '拍题AI讲解':'./scan.html', '视频课':'./videos.html',
+    'AI面试官':'./interview.html', '考试通告':'./notices.html', '资料合集':'./materials.html'
   };
   function stripJumps(t) {
     var js = [];
