@@ -6479,6 +6479,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   var SIX = ['changshi', 'yanyu', 'panduan', 'shuliang', 'ziliao', 'zhengzhi']; /* 六模块口径：图形推理归判断推理专项，不单列 */
   var QBANK_MODS = ['changshi', 'yanyu', 'panduan', 'tuitui', 'shuliang', 'ziliao', 'zhengzhi']; /* 2026-12-11图形推理入口拍板令B：判断推理板块下单列「图形推理」模块卡，点进只刷tuitui题池(2245道)，测评/弱项智能选题仍走SIX六模块 */
   function modName(k) { if (k === 'assess') return '水平测试'; for (var i = 0; i < MODS.length; i++) if (MODS[i].k === k) return MODS[i].n; return k; }
+  /* 难度三档（2026-12-14站长令：不再叫简单/中等/困难，改用趣味档位名；diff:1→初出茅庐 2→渐入佳境 3/4→登峰造极） */
+  var TIER_NAMES = { 1: '初出茅庐', 2: '渐入佳境', 3: '登峰造极' };
+  function tierOf(d) { d = d | 0; return d <= 1 ? 1 : (d === 2 ? 2 : 3); }
   var SEARCH_MAP = [
     { kw: ['常识'], k: 'changshi' }, { kw: ['言语', '逻辑填空', '片段阅读'], k: 'yanyu' },
     { kw: ['判断', '图形推理', '类比', '定义判断'], k: 'panduan' }, { kw: ['数量', '数学'], k: 'shuliang' },
@@ -6775,7 +6778,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-spx-ico{font-size:19px;flex:none;width:26px;text-align:center}',
     '.yc-spx-name{font-size:15.5px;font-weight:700;color:#1F2937;white-space:nowrap;flex:none}',
     '.yc-spx-prog{font-size:11.5px;color:#9CA3AF;background:#F3F4F6;border-radius:5px;padding:2px 7px;white-space:nowrap;flex:none}',
-    '.yc-spx-ctrl{margin-left:auto;display:flex;align-items:center;gap:8px}',
+    '.yc-spx-ctrl{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}',
+    '.yc-spx-tierseg button{padding:6px 10px;font-size:12px}',
     '.yc-spx-seg{display:flex;border:1px solid #D7DCE4;border-radius:8px;overflow:hidden}',
     '.yc-spx-seg button{border:none;background:#fff;color:#4B5563;font-size:13px;padding:8px 14px;cursor:pointer;font-family:inherit;border-right:1px solid #E5E7EB;white-space:nowrap}',
     '.yc-spx-seg button:last-child{border-right:none}',
@@ -7877,8 +7881,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         left.innerHTML = '';
         var tabs = [
           { d: 0, t: '🧊 全部3D题' },
-          { d: 2, t: '📗 中等难度' },
-          { d: 3, t: '📕 困难难度' }
+          { d: 2, t: '📗 渐入佳境' },
+          { d: 3, t: '📕 登峰造极' }
         ];
         tabs.forEach(function (tb) {
           if (tb.d !== 0 && !cnt[tb.d]) return; /* 空难度档不显示 */
@@ -7929,7 +7933,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     go.type = 'button';
     go.addEventListener('click', function () {
       var d = selDiff;
-      startQuiz('tuitui', selCount, null, function (q) { return ycIs3DQ(q) && (!d || q.diff === d); }, '图形3D强化练习');
+      startQuiz('tuitui', selCount, null, function (q) { return ycIs3DQ(q) && (!d || (d === 2 ? q.diff === 2 : (q.diff | 0) >= 3)); }, '图形3D强化练习');
     });
     right.appendChild(go);
   }
@@ -7981,11 +7985,23 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         row.appendChild(el('span', 'yc-spx-prog', a + '/' + total + ' 题'));
 
         var ctrl = el('div', 'yc-spx-ctrl');
-        var selCount = m.units[0], inp, segBtns = [];
+        var selCount = m.units[0], selTier = 0, inp, segBtns = [], tierBtns = [];
         function sync() {
           for (var i = 0; i < segBtns.length; i++) segBtns[i].classList.toggle('on', +segBtns[i].dataset.n === selCount);
           if (inp) inp.value = selCount;
         }
+        function syncTier() {
+          for (var i = 0; i < tierBtns.length; i++) tierBtns[i].classList.toggle('on', +tierBtns[i].dataset.t === selTier);
+        }
+        /* 难度三档选择（2026-12-14站长令：每板块可选档位，0=全部） */
+        var tierSeg = el('div', 'yc-spx-seg yc-spx-tierseg');
+        [0, 1, 2, 3].forEach(function (t, i) {
+          var b = el('button', i === 0 ? 'on' : '', t === 0 ? '全部' : TIER_NAMES[t]);
+          b.type = 'button'; b.dataset.t = t; b.title = t === 0 ? '全部难度' : (t === 1 ? '基础档' : (t === 2 ? '进阶档' : '挑战档'));
+          b.addEventListener('click', function () { selTier = t; syncTier(); });
+          tierBtns.push(b); tierSeg.appendChild(b);
+        });
+        ctrl.appendChild(tierSeg);
         var seg = el('div', 'yc-spx-seg');
         m.units.forEach(function (n, i) {
           var b = el('button', i === 0 ? 'on' : '', m.group ? (n + '组') : (n + ' 题'));
@@ -8011,7 +8027,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         go.addEventListener('click', function () {
           var cnt = m.group ? selCount * 10 : selCount;
           var label = m.group ? (m.n + ' · 第' + selCount + '组') : null;
-          startQuiz(m.k, cnt, null, null, label);
+          var tf = selTier ? function (q) { return tierOf(q && q.diff) === selTier; } : null;
+          if (tf) label = m.n + ' · ' + TIER_NAMES[selTier];
+          startQuiz(m.k, cnt, null, tf, label);
         });
         ctrl.appendChild(go);
 
@@ -8257,7 +8275,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     loadModule(mod).then(function () {
       var pool = poolOf(mod).filter(function (q) { return dedupOk(q.id); });
       if (filterFn) pool = pool.filter(filterFn); /* 专项过滤（如图形3D强化练习只取立体类考点） */
-      if (!filterFn && pool.length < 5) pool = poolOf(mod);
+      if (filterFn && !pool.length) { toast('该难度档暂无可练题目，先按全部出题'); pool = poolOf(mod).filter(function (q) { return dedupOk(q.id); }); }
+      else if (!filterFn && pool.length < 5) pool = poolOf(mod);
       if (!pool.length) { toast('这个模块题库加载失败，请稍后再试'); return; }
       beginQuiz(mod, shuffle(pool).slice(0, count || 10), label);
     });
