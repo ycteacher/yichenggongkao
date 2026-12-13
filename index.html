@@ -6858,6 +6858,15 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-mo-list .v b{color:#C8102E;font-weight:700}',
     '.yc-mo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}',
     '@media(max-width:1023px){.yc-mo-grid{grid-template-columns:1fr}}',
+    '.yc-mo-winners{background:linear-gradient(135deg,#FFF8F0,#FFF3F3);border:1px solid #F5D9C8;border-radius:14px;padding:22px 24px;margin-bottom:26px}',
+    '.yc-mo-winners h3{font-size:17px;font-weight:800;color:#C8102E;margin:0 0 8px}',
+    '.yc-mo-winners p{font-size:13.5px;color:#4B5563;line-height:1.7;margin:0 0 12px}',
+    '.yc-mo-win-row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #F1E4D8;border-radius:10px;padding:9px 14px;margin-bottom:7px}',
+    '.yc-mo-win-row .rk{width:26px;height:26px;border-radius:50%;background:#C8102E;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}',
+    '.yc-mo-win-row .ph{font-size:14.5px;font-weight:700;color:#1F2937;letter-spacing:1px}',
+    '.yc-mo-win-row .sc{margin-left:auto;font-size:14px;font-weight:800;color:#C8102E}',
+    '.yc-mo-win-note{font-size:12.5px !important;color:#9CA3AF !important;margin:10px 0 0 !important}',
+    '.yc-mo-prize-img{width:100%;height:150px;object-fit:contain;margin:6px 0 10px;display:block}',
     '.yc-mo-prize{background:#fff;border:1px solid #EEF1F5;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.03);display:flex;flex-direction:column}',
     '.yc-mo-rank{font-size:12px;color:#C8102E;font-weight:800;letter-spacing:1px;margin-bottom:8px}',
     '.yc-mo-prize h3{font-size:15.5px;font-weight:800;color:#1F2937;margin:0 0 10px}',
@@ -6903,6 +6912,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-mo-mask{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:1200;display:none;align-items:center;justify-content:center}',
     '.yc-mo-mask.show{display:flex}',
     'html[data-theme="dark"] .yc-mo-list,html[data-theme="dark"] .yc-mo-grid .yc-mo-prize,html[data-theme="dark"] .yc-mo-form,html[data-theme="dark"] .yc-mo-done,html[data-theme="dark"] .yc-mo-rules2,html[data-theme="dark"] .yc-mo-notice{background:#1d2025;border-color:#2a2d33}',
+    'html[data-theme="dark"] .yc-mo-winners{background:#1d2025;border-color:#2a2d33}',
+    'html[data-theme="dark"] .yc-mo-win-row{background:#23262c;border-color:#2a2d33}',
+    'html[data-theme="dark"] .yc-mo-win-row .ph,html[data-theme="dark"] .yc-mo-winners p{color:#E8EAED}',
     'html[data-theme="dark"] .yc-mo-hero,html[data-theme="dark"] .yc-mo-list li b,html[data-theme="dark"] .yc-mo-sec-h,html[data-theme="dark"] .yc-mo-prize h3,html[data-theme="dark"] .yc-mo-rules2 li b,html[data-theme="dark"] .yc-mo-rules2 li strong,html[data-theme="dark"] .yc-mo-form h3,html[data-theme="dark"] .yc-mo-done b{color:#E8EAED}',
     /* 全量照搬BALA施工令新增视图：三步判断/测评/收藏/笔记/时政/常识/知识拆解/计划/AI占位/内嵌页 */
     '.yc-steps .yc-step{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:20px 22px;margin-bottom:14px}',
@@ -7699,7 +7711,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 
     var quick = el('div', 'yc-core4');
     [
-      { ic: '🏆', t: '模考大赛', s: '12月13日 19:00 开考', u: '#/mokao' },
+      { ic: '🏆', t: '模考大赛', s: '12月14日 19:00 开考', u: '#/mokao' },
       { ic: '🎬', t: '视频课', s: '跨省精讲 · 逐题配音', u: './videos.html' },
       { ic: '📚', t: '资料合集', s: '讲义 · 课件 · 预测卷', u: './materials.html' },
       { ic: '📢', t: '考试通告', s: '最新招考公告', u: './notices.html' },
@@ -8037,15 +8049,15 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   }
   function viewMokao() {
     colMain.appendChild(el('h1', 'yc-page-h', '模考大赛'));
-    colMain.appendChild(el('p', 'yc-page-s', '首届全真模考 · 130 题 · 真实排名真实发奖 · 12月13日（周日）19:00 开考'));
+    colMain.appendChild(el('p', 'yc-page-s', '第2次全真模考 · 12月14日（周一）19:00 开考 · 首届获奖名单已公布'));
     /* 倒计时条 */
     var cdWrap = el('div', 'yc-mo-cd');
     var cdT = el('span', 'yc-mo-cd-t', '距开考');
     var cdV = el('span', 'yc-mo-cd-v', '');
     cdWrap.appendChild(cdT); cdWrap.appendChild(cdV);
     colMain.appendChild(cdWrap);
-    var OPEN_AT = new Date('2026-12-13T19:00:00').getTime();
-    var END_AT = new Date('2026-12-13T21:00:00').getTime();
+    var OPEN_AT = new Date('2026-12-14T19:00:00').getTime();
+    var END_AT = new Date('2026-12-14T21:00:00').getTime();
     function tickCd() {
       var now = Date.now();
       if (now >= END_AT) { cdT.textContent = '本场考试'; cdV.textContent = '已结束'; return; }
@@ -8058,10 +8070,10 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     tickCd(); setInterval(tickCd, 1000);
     /* Hero */
     var hero = el('div', 'yc-mo-hero');
-    hero.innerHTML = '<span class="yc-mo-hero-tag">报名已开启 · 12月13日开考</span>' +
-      '<h2>一次模考，把真实奖品考回家</h2>' +
+    hero.innerHTML = '<span class="yc-mo-hero-tag">报名已开启 · 12月14日晚开考</span>' +
+      '<h2>第2次模考，把真实奖品考回家</h2>' +
       '<p class="yc-mo-hero-sub">国考 · 省考 · 事业编 · 军队文职 · 三支一扶 · 央国企都能考 · 真实排名真实发奖</p>' +
-      '<p style="margin-top:6px;font-size:13px;color:#8A8378">冲刺营 12月10日晚开课 · 模考 12月13日（周日）19:00 开考</p>';
+      '<p style="margin-top:6px;font-size:13px;color:#8A8378">第2次模考 12月14日（周一）19:00 开考 · 首届获奖名单见下方公告</p>';
     colMain.appendChild(hero);
     var openFormBtn = el('button', 'yc-mo-go', '立即报名');
     openFormBtn.type = 'button';
@@ -8070,6 +8082,22 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       if (f) { f.scrollIntoView({ behavior: 'smooth' }); var p = document.getElementById('ycMoPhone'); if (p) p.focus(); }
     });
     hero.appendChild(openFormBtn);
+    /* 首届获奖公告 */
+    var winSec = el('div', 'yc-mo-winners');
+    var winRows = [
+      ['1', '182****4127', '118 分'],
+      ['2', '138****4626', '117 分'],
+      ['3', '131****4129', '116 分'],
+      ['4', '134****4131', '115 分'],
+      ['5', '187****1012', '114 分']
+    ].map(function (r) {
+      return '<div class="yc-mo-win-row"><span class="rk">' + r[0] + '</span><span class="ph">' + r[1] + '</span><span class="sc">' + r[2] + '</span></div>';
+    }).join('');
+    winSec.innerHTML = '<h3>🏆 首届模考大赛圆满结束 · 获奖名单公布</h3>' +
+      '<p>本次模考大赛已经结束，中奖的同学就是下面这 5 位。我们会通过<b>后台通知</b>你们索要地址信息，奖品随后<b>邮寄到家</b>，请留意站内消息。</p>' +
+      winRows +
+      '<p class="yc-mo-win-note">第 2 次模考大赛定于 12月14日（周一）19:00 开考，奖品已全新升级，往下看。</p>';
+    colMain.appendChild(winSec);
     function sec(h) { var t = el('h2', 'yc-mo-sec-h', h); colMain.appendChild(t); return t; }
     function list(items) {
       var ul = el('ul', 'yc-mo-list');
@@ -8079,7 +8107,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     /* 考试安排 */
     sec('考试安排');
     list([
-      { k: '首场时间 ', v: '12月13日（周日）19:00–21:00，全网统一开考，到点自动收卷' },
+      { k: '第2场时间 ', v: '12月14日（周一）19:00–21:00，全网统一开考，到点自动收卷 '},
       { k: '卷型 ', v: '省考 + 事业编混合卷，130 题 / 120 分钟：言语 30 题、判断推理 30 题、数量 15 题、<b>资料分析 20 题（4 篇大题 · 20 小题）</b>、常识与公基 35 题' },
       { k: '题目来源 ', v: '全部从<b>近一年国考、省考、事业编及各类公职考试真题</b>中甄选拼凑，不出模拟原创题；逐题标注来源与考点，考完对答案时来源一目了然' },
       { k: '谁能参加 ', v: '备考国考、省考、事业编、军队文职、三支一扶、央国企的同学都可以参加，免费报名' },
@@ -8089,12 +8117,12 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     sec('奖品设置');
     var grid = el('div', 'yc-mo-grid');
     [
-      ['一等奖 · 1 名', '米家无雾加湿器 3-800', '参考价约 <b>589 元</b>，800mL/h 大加湿量，整夜静音舒润', '共 <b>1</b> 名'],
-      ['二等奖 · 5 名', '米家台灯 2 Lite', '参考价约 <b>250 元</b>，国标 AA 级照度，备考书桌刚需', '共 <b>5</b> 名'],
-      ['三等奖 · 10 名', '米家保温杯（弹盖版）', '参考价约 <b>99 元</b>，316L 不锈钢内胆，图书馆刷题随身带', '共 <b>10</b> 名']
+      ['一等奖 · 1 名', '小米平板', '参考价约 <b>1,499 元</b>，大屏看课刷题两不误，上岸路上的主力装备', '共 <b>1</b> 名', './assets/prize-pad.svg'],
+      ['二等奖 · 5 名', '米家空气净化器', '参考价约 <b>899 元</b>，高效过滤颗粒物，书房宿舍都能用', '共 <b>5</b> 名', './assets/prize-purifier.svg'],
+      ['三等奖 · 10 名', '小米手表', '参考价约 <b>399 元</b>，久坐提醒加运动监测，备考健康两不误', '共 <b>10</b> 名', './assets/prize-watch.svg']
     ].forEach(function (p) {
       var c = el('div', 'yc-mo-prize');
-      c.innerHTML = '<p class="yc-mo-rank">' + p[0] + '</p><h3>' + p[1] + '</h3><p class="yc-mo-spec">' + p[2] + '</p><p class="yc-mo-count">' + p[3] + '</p>';
+      c.innerHTML = '<p class="yc-mo-rank">' + p[0] + '</p><img class="yc-mo-prize-img" src="' + p[4] + '" alt="' + p[1] + '"><h3>' + p[1] + '</h3><p class="yc-mo-spec">' + p[2] + '</p><p class="yc-mo-count">' + p[3] + '</p>';
       grid.appendChild(c);
     });
     colMain.appendChild(grid);
@@ -8143,7 +8171,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       '<label class="yc-mo-camp"><input type="checkbox" id="ycMoCamp" checked><span><b>参加 3 天刷题训练营（默认参加）</b>：12 月 10–12 日连续三晚，亿成老师直播带练；勾选后 24 小时内收到邀约短信，凭手机号建档排课。参加过体验课 / 训练营的手机号提交时会自动取消本项，只报模考。</span></label>' +
       '<button class="yc-mo-go" id="ycMoGo" type="button">立即报名</button>' +
       '<p class="yc-mo-notice" id="ycMoErr"></p>' +
-      '<p class="yc-mo-notice" style="text-align:center">报名截止：12月13日 13:00 · 开考前 10 分钟进场</p>';
+      '<p class="yc-mo-notice" style="text-align:center">报名截止：12月14日 18:50 · 开考前 10 分钟进场</p>';
     formSec.appendChild(fld);
     colMain.appendChild(formSec);
     function makeCode(phone) {
@@ -8230,7 +8258,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       { k: '手机号 ', v: '<b>必填，且须为站内已注册手机号</b>，注册过的自动带入；还没注册的先注册再报名，一人一号仅报一次' },
       { k: '备考方向 ', v: '单选：省考 / 事业编 / 两者都考，方便赛后给你推针对性解析' },
       { k: '训练营 ', v: '默认勾选「参加 3 天刷题训练营」，不需要可取消；<b>24 小时内收到邀约短信</b>，老师对接排课' },
-      { k: '报名截止 ', v: '12月13日 13:00 截止报名，报上名记得提前 10 分钟进场' },
+      { k: '报名截止 ', v: '12月14日 18:50 截止报名，报上名记得提前 10 分钟进场' },
       { k: '开考准备 ', v: '电脑充满电、连稳 Wi-Fi、开启免打扰；考试中页面不要关闭，意外断网重新进入可续考' }
     ]);
     /* 免责声明 */
