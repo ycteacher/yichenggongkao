@@ -18,6 +18,7 @@
   var LS_POS = 'ycgk-aifloat-pos-v1';
   var LS_USE = 'ycgk-aifloat-usage-v1';
   var LS_HIST = 'ycgk-aifloat-hist-v1';
+  var LS_OFF = 'ycgk-aifloat-off-v1';   /* 12-13：用户可永久关闭浮球（省钱），AI答疑页可重新打开 */
 
   /* SYS（2026-12-12站长令调教升级：公考知识库+全站功能跳转+放开闲聊天气） */
   var SYS = '【核心身份设定】\n' +
@@ -115,6 +116,8 @@
     '.yc-af-hd{background:linear-gradient(135deg,#1F2A44,#15803D);color:#fff;padding:11px 14px;display:flex;align-items:center;gap:8px;flex:none;}' +
     '.yc-af-hd b{font-size:14px;}.yc-af-hd span{font-size:11px;opacity:.85;}' +
     '.yc-af-x{margin-left:auto;background:none;border:none;color:#fff;font-size:17px;cursor:pointer;opacity:.85;}' +
+    '.yc-af-off{margin-left:auto;background:rgba(255,255,255,.16);border:none;color:#fff;font-size:11px;cursor:pointer;opacity:.9;border-radius:999px;padding:3px 9px;}' +
+    '.yc-af-x{margin-left:0;}' +
     '.yc-af-x:hover{opacity:1;}' +
     '.yc-af-log{flex:1;overflow-y:auto;padding:12px 10px;background:#F7F9FC;display:flex;flex-direction:column;gap:8px;}' +
     '.yc-af-m{max-width:82%;padding:8px 12px;border-radius:12px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;}' +
@@ -149,7 +152,7 @@
     panel = document.createElement('div');
     panel.id = 'yc-aifloat-panel';
     panel.innerHTML =
-      '<div class="yc-af-hd"><b>萌萌</b><span>亿成公考AI助教</span><button class="yc-af-x" type="button" title="收起">✕</button></div>' +
+      '<div class="yc-af-hd"><b>萌萌</b><span>亿成公考AI助教</span><button class="yc-af-off" type="button" title="不再显示萌萌浮球">不再显示</button><button class="yc-af-x" type="button" title="收起">✕</button></div>' +
       '<div class="yc-af-log"></div>' +
       '<div class="yc-af-ft"><textarea class="yc-af-inp" rows="1" placeholder="问功能、问考公、聊聊天…"></textarea><button class="yc-af-go" type="button">发送</button></div>' +
       '<div class="yc-af-cap"></div>';
@@ -158,6 +161,12 @@
     inp = panel.querySelector('.yc-af-inp');
     btn = panel.querySelector('.yc-af-go');
     panel.querySelector('.yc-af-x').addEventListener('click', function () { panel.classList.remove('open'); });
+    /* 12-13：不再显示——永久关闭浮球（学生不想用可关掉省AI开销），AI答疑页提供恢复入口 */
+    panel.querySelector('.yc-af-off').addEventListener('click', function () {
+      try { localStorage.setItem(LS_OFF, '1'); } catch (er) {}
+      if (panel && panel.parentNode) panel.parentNode.removeChild(panel);
+      if (orb && orb.parentNode) orb.parentNode.removeChild(orb);
+    });
 
     hist.forEach(function (m) { bubble(m.role === 'user' ? 'me' : 'ai', m.content); });
 
@@ -307,6 +316,7 @@
 
   function init() {
     if (window.innerWidth < 1024) return;   /* 仅PC端 */
+    try { if (localStorage.getItem(LS_OFF) === '1') return; } catch (e) {}
     build();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

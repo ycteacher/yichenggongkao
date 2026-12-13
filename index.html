@@ -241,6 +241,9 @@
 {"navigationBar":{"visible":false,"title":"亿成公考刷题应用","backgroundColor":"#F7F4EF","foregroundColor":"#202020"},"localStorage":true}
     </script>
     <script>
+    /* 全局 $ 简写（12-13修复）：全页39处 $('id') 调用此前从未定义，走到即抛 $ is not defined
+       ——体验官计划「提交申请(+50积分到账)」点不动即此因。此处统一定义，39处一次修复。 */
+    window.$ = window.$ || function(id){ return document.getElementById(id); };
     /* 动态 base（P0 提速）：从 COS 入口/本地开发/离线文件打开时，以当前目录为基——
        全站资源与页面跳转自洽走快通道，不再被固定 base 拽回 github.io 慢通道；
        从 github.io 正式入口打开时行为与原静态 base 完全一致，零变化。 */
@@ -3064,6 +3067,9 @@ document.addEventListener('click', function(e){
   function codeOff(){ try{ if(new URLSearchParams(location.search).has("ycofftest")) return true; }catch(e){} return Date.now()>=CODE_OFF_TS; }
   function rd(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
   function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  /* 全局暴露（12-13修复）：体验官计划等视图代码引用 rd/wr 但不在本闭包内，此前抛 rd is not defined */
+  window.rd = window.rd || rd;
+  window.wr = window.wr || wr;
   function getSync(){return rd(SYNC_FLAG)||{}}
   function setSync(o){wr(SYNC_FLAG,o)}
   function myCode(){var s=getSync();return (s&&s.code)||""}
@@ -4956,8 +4962,12 @@ document.addEventListener('click', function(e){
           '<button type="button" id="ycObCdUp" style="border:none;padding:3px 10px;font-size:10.5px;font-weight:700;font-family:inherit;cursor:pointer;background:'+(timerMode==='up'?'#2456A6':'transparent')+';color:'+(timerMode==='up'?'#fff':'#8A8378')+'">正计时</button>'+
           '</span>';
       }
+      /* 收藏本题（12-13修复：runQuiz弹窗此前无星标，整套卷子/模拟卷/随机组卷做题时收藏缺失） */
+      var favNow=(function(){try{var a=JSON.parse(localStorage.getItem('yicheng-gk-fav-v1'));return Array.isArray(a)?a:[]}catch(e){return[]}})();
+      var favOn=favNow.indexOf(q.id)>-1;
+      var favHtml='<button type="button" id="ycObFav" style="border:none;background:'+(favOn?'#FEF3C7':'#fff')+';color:'+(favOn?'#B45309':'#8a8378')+';border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.10)">'+(favOn?'★ 已收藏':'☆ 收藏')+'</button>';
       var html='<div class="yc-ob-h" style="font-size:17px">'+esc(title)+'</div>'+
-        '<div class="yc-ob-prog"><span>第 '+(idx+1)+' / '+qs.length+' 题</span><span>'+esc(MODN[q.module]||'综合')+'</span>'+cdHtml+'</div>'+
+        '<div class="yc-ob-prog"><span>第 '+(idx+1)+' / '+qs.length+' 题</span><span>'+esc(MODN[q.module]||'综合')+'</span>'+cdHtml+favHtml+'</div>'+
         '<div class="yc-ob-bar"><i style="width:'+pct+'%"></i></div>'+
         '<div class="yc-ob-q">'+esc(q.prompt)+'</div>'+qImage(q)+
         opts2+
@@ -4984,6 +4994,14 @@ document.addEventListener('click', function(e){
       ovEl.addEventListener('click',function(e){
         var o=e.target.closest?e.target.closest('[data-o]'):null;
         if(o){ answers[idx]=parseInt(o.getAttribute('data-o'),10); var all=ovEl.querySelectorAll('.yc-ob-opt'); for(var k=0;k<all.length;k++)all[k].classList.remove('sel'); o.classList.add('sel'); }
+      });
+      var favBtn2=$('ycObFav');
+      if(favBtn2) favBtn2.addEventListener('click',function(){
+        var qid=q.id;
+        var arr=(function(){try{var a=JSON.parse(localStorage.getItem('yicheng-gk-fav-v1'));return Array.isArray(a)?a:[]}catch(e){return[]}})();
+        var i2=arr.indexOf(qid);
+        if(i2>-1){ arr.splice(i2,1); try{localStorage.setItem('yicheng-gk-fav-v1',JSON.stringify(arr))}catch(e){}; favBtn2.style.background='#fff'; favBtn2.style.color='#8a8378'; favBtn2.textContent='☆ 收藏'; }
+        else { arr.push(qid); try{localStorage.setItem('yicheng-gk-fav-v1',JSON.stringify(arr))}catch(e){}; favBtn2.style.background='#FEF3C7'; favBtn2.style.color='#B45309'; favBtn2.textContent='★ 已收藏'; }
       });
       $('qPrev').addEventListener('click',function(){ if(idx>0){idx--;render();} });
       $('qNext').addEventListener('click',function(){

@@ -360,6 +360,12 @@
       '<div style="background:#fff;border-radius:10px;padding:10px 12px;"><b>④ 贯彻执行（应用文）</b>：格式分别丢——标题、称谓（视文种）、正文、落款。正文三段：开头（背景/目的）→主体（按任务分条）→结尾（号召/希望）。倡议书、讲话稿、通知、短评的框架要背熟。</div>' +
       '<div style="background:#fff;border-radius:10px;padding:10px 12px;"><b>⑤ 大作文</b>：立意定生死——总论点从题干关键词+材料主旨来，不跑题是底线。结构求稳：五段三分式（开头亮观点→三个分论点各一段→结尾升华）。每段论证：分论点+道理+例子+回扣。标题对称工整，卷面干净。</div>' +
       '</div></details></div>';
+    /* 人物志入口（12-13站长令：人物志板块+填满内容） */
+    html += '<div class="card" style="margin-top:12px;padding:16px 20px;display:flex;align-items:center;gap:12px;cursor:pointer;" onclick="location.href=\'./renwu.html\'">';
+    html += '<span style="font-size:26px;">📖</span>';
+    html += '<div style="flex:1;"><b style="font-size:14.5px;">公考人物志</b>';
+    html += '<p style="margin:3px 0 0;font-size:12px;color:#8A8378;line-height:1.7;">18位申论面试高频人物素材：事迹 + 适用主题 + 运用示范，直接背、直接用</p></div>';
+    html += '<span style="color:#8A8378;">›</span></div>';
     var slLast = null;
     try { slLast = JSON.parse(localStorage.getItem('yc_sl_last_v1') || 'null'); } catch(e){}
     var slLastQ = (slLast && slLast.tab === state.tab) ? banks().find(function(x){return x.id === slLast.qid;}) : null;

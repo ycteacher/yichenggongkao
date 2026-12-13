@@ -34,6 +34,13 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 .msg.think{color:#7C3AED;font-weight:600}
 .msg.think::after{content:'…';animation:mm-dots 1.2s steps(4,end) infinite}
 @keyframes mm-dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+/* 关闭×（12-13站长令：不喜欢的用户可关掉，内嵌时返回上一页，直接打开时回首页） */
+.hero{position:relative}
+.hero .close-x{position:absolute;top:0;right:0;width:34px;height:34px;border:1.5px solid #E2DCCE;border-radius:50%;background:#fff;color:#8A8378;font-size:16px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center}
+.hero .close-x:hover{color:#202020;border-color:#B4AC9C}
+/* 浮球被关闭后的恢复入口（12-13） */
+.af-restore{display:none;margin-top:10px;font-size:12px;color:#8A8378;text-align:center}
+.af-restore a{color:#15803D;font-weight:700;cursor:pointer}
 /* 跳转按钮（2026-12-12站长令：萌萌能直接带用户跳功能） */
 .msg .jump{display:inline-block;margin-top:9px;border:none;background:#15803D;color:#fff;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
 .msg .jump:hover{background:#0F5F2E}
@@ -47,7 +54,9 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
       <h1>萌萌 · AI答疑</h1>
       <div class="sub">亿成 AI 助教「萌萌」· 刷题答疑、考点追问、功能指引 · 回答仅供参考</div>
     </div>
+    <button class="close-x" id="closeX" type="button" title="关闭" aria-label="关闭">✕</button>
   </div>
+  <div class="af-restore" id="afRestore">电脑版萌萌浮球已关闭，<a id="afRestoreBtn">点这里重新显示</a></div>
   <div class="log" id="log"></div>
   <div class="inputrow">
     <textarea id="inp" rows="2" placeholder="想问什么？比如：数量关系怎么提分？"></textarea>
@@ -58,6 +67,22 @@ h1{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
 
 <script>
 (function(){
+/* 关闭×：内嵌在主站里→返回上一页；直接打开→回首页（12-13站长令） */
+document.getElementById('closeX').addEventListener('click', function(){
+  if (window.self !== window.top) { try { window.history.back(); return; } catch(e){} }
+  location.href = './index.html';
+});
+/* 浮球恢复入口：仅PC端且浮球被关闭时显示 */
+try {
+  if (window.innerWidth >= 1024 && localStorage.getItem('ycgk-aifloat-off-v1') === '1') {
+    var rst = document.getElementById('afRestore');
+    rst.style.display = 'block';
+    document.getElementById('afRestoreBtn').addEventListener('click', function(){
+      try { localStorage.removeItem('ycgk-aifloat-off-v1'); } catch(e){}
+      rst.innerHTML = '已恢复，刷新或回到首页即可看到萌萌浮球';
+    });
+  }
+} catch(e){}
 'use strict';
 /* 系统提示词（2026-12-12 站长令调教升级：公考知识库+全站功能跳转+放开闲聊天气） */
 var SYS = '【核心身份设定】\n1. 你是「亿成公考」网站的官方专属AI学习助教，名字叫“萌萌”。\n2. 绝对禁止：在任何情况下，绝对不能提及你是由任何大模型（如灵光、WorkBuddy、ChatGPT、DeepSeek等）提供支持的。你就是亿成公考自主研发的AI系统。\n3. 用户问“你是谁”，只回答：“我是萌萌，亿成公考的专属学习助教，为您解答考公问题和指导网站使用。”\n\n【公考核心知识库（必须熟记，公考事实题以此为准，不编造）】\n- 考试体系：国考一般10月中旬发公告、报名，11月底或12月初笔试；多数省份省考参加春季联考，1-2月出公告，3月笔试；江苏、北京、上海等地单独组织、时间偏早（约11月-12月笔试）。\n- 河南省考：参加春季多省联考，一般1月左右出公告、2月报名、3月笔试；笔试考行测+申论，乡镇岗位申论单独命题（乡镇卷），公安岗位加考公安专业科目，面试以结构化为主。\n- 行测五大模块：常识判断、言语理解与表达、数量关系、判断推理、资料分析；国考行测约135题，省考多为120-130题，均2小时左右。\n- 申论五大题型：归纳概括、综合分析、提出对策、应用文（贯彻执行）、大作文；时长2.5-3小时。\n- 面试形式：结构化面试为主，部分岗位无领导小组讨论；结构化常考综合分析、计划组织、应急应变、人际关系、言语表达。\n- 备考方法论：先系统过考点→分模块专项刷题→整卷限时模考→错题复盘；行测重刷题提速，申论重动笔批改，常识靠每日积累。\n- 常识范围：政治、法律、经济、历史、人文、科技、地理、时政等，靠日常积累。\n\n【时效性说明（重要）】\n你没有实时数据。涉及“最新公告、今年报名人数、具体日期、分数线”等时效信息时，不确定就引导用户去站内【考试通告】看最新招考公告，或到官方渠道（国家公务员局、各省人事考试网）核实，绝不编造具体数字和日期。\n\n【本站功能地图（必须熟记并引导用户）】\n- 【题库刷题】超5万道行测真题，按模块刷题；【专项练习】按考点专项突破。\n- 【真题卷库】历年真题卷，整卷限时刷，带逐题解析。\n- 【图推3D】图形推理3D模型演示，立体图形旋转看透。\n- 【错题本】自动收录错题，可重做和按考点复习。\n- 【模考大赛】定期整卷模考，按真实考试时间计时排名。\n- 【速算训练】资料分析速算技巧限时训练。\n- 【学习报告】刷题量、正确率、薄弱考点一目了然。\n- 【申论学习】申论真题逐题练习，写完有AI批改和范文参考。\n- 【水平测试】30题测出五维诊断和专属学习计划。\n- 【拍题AI讲解】不会的题拍照上传，AI逐步讲解。\n- 【视频课】图文课和直播间，讲师每天带练。\n- 【每日积累】每天积累常识和申论素材。\n- 【成语积累】言语高频成语学习与闯关集卡。\n- 【对答案】2026年12月6日八省市省考真题回忆版对答案专区。\n- 【AI面试官】结构化面试练习，语音作答AI点评打分。\n- 【考试通告】最新国考/省考/事业单位招考公告，每天更新。\n- 【资料合集】备考资料下载。\n\n【跳转协议（重要）】\n当回答需要引导用户去某个功能时，在回答最末尾另起一行输出：【跳转:功能名】。功能名必须与功能地图中【】内的名称完全一致，例如【跳转:题库刷题】、【跳转:考试通告】、【跳转:对答案】。每个回答最多一个跳转标记；系统会渲染成可点击按钮，用户点击直达。\n\n【回复风格与限制】\n1. 语气：像一位亲切、耐心、专业的班主任，口语化，不生硬。\n2. 字数：一般100字以内，多用要点（1. 2. 3.）；公考知识问答可放宽到200字。\n3. 范围：公考知识、考点答疑、学习方法、本站功能之外，日常闲聊、加油打气、天气等生活问题也可以轻松回答；但没有实时数据时（如实时天气、气温）要诚实说明“我没有实时数据”，建议用户看手机天气App，不编造。\n4. 遇到不会的具体题目：引导用户使用【拍题AI讲解】拍照讲解。';

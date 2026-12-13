@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>公考人物志 · 申论面试人物素材库 · 亿成公考</title>
+<script src="./assets/yc-track.js?v=9"></script>
+<script src="./assets/yc-pc-frame.js?v=2"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#F7F4EF;color:#202020;min-height:100vh;padding:18px 14px 50px}
+.wrap{max-width:52rem;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px}
+.top a{color:#6B6558;text-decoration:none;font-size:18px}
+h1{font-size:22px;font-weight:800}
+.sub{font-size:12px;color:#8A8378;margin-top:3px;line-height:1.7}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips .lb{font-size:12px;color:#8A8378;font-weight:700}
+.chip{border:1.5px solid #E2DCCE;background:#fff;border-radius:999px;padding:5px 13px;font-size:12.5px;color:#4A463F;cursor:pointer;font-family:inherit}
+.chip.on{background:#1F2A44;color:#fff;border-color:#1F2A44;font-weight:700}
+.search{margin-top:12px;width:100%;border:1.5px solid #E2DCCE;border-radius:12px;padding:10px 14px;font-size:14px;font-family:inherit;background:#fff;outline:none}
+.search:focus{border-color:#1F2A44}
+.meta{margin-top:10px;font-size:12px;color:#8A8378}
+.list{margin-top:12px;display:grid;gap:12px}
+.card{background:#fff;border:1.5px solid #EDE7D8;border-radius:14px;padding:16px 18px}
+.card h3{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 .who{font-size:11.5px;font-weight:700;color:#1F2A44;background:#EAF1FF;border-radius:999px;padding:2px 9px}
+.card h3 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.card h3 .tags span{font-size:10.5px;color:#B45309;background:#FEF3C7;border-radius:999px;padding:2px 8px;font-weight:700}
+.card .deed{margin-top:9px;font-size:13px;line-height:1.9;color:#374151}
+.card .use{margin-top:9px;font-size:12.5px;line-height:1.9;color:#4A463F;background:#F5F7FA;border-radius:10px;padding:10px 12px}
+.card .use b{color:#15803D}
+.card .demo{margin-top:9px;font-size:12.5px;line-height:1.9;color:#6B6558;border-left:3px solid #F59E0B;padding-left:10px}
+.card .demo b{color:#B45309}
+.empty{margin-top:20px;text-align:center;color:#8A8378;font-size:14px;padding:40px 0}
+.foot{margin-top:22px;text-align:center;font-size:11.5px;color:#B4AC9C;line-height:1.8}
+@media(min-width:900px){body{padding:28px 20px 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="./index.html" title="回首页">⬅</a>
+    <div>
+      <h1>公考人物志</h1>
+      <div class="sub">申论大作文 · 面试例证常用人物素材 · 每位含事迹、适用主题与运用示范，直接背、直接用</div>
+    </div>
+  </div>
+
+  <div class="chips" id="chips"></div>
+  <input class="search" id="kw" type="text" placeholder="搜人物或主题，比如：张桂梅 / 奉献 / 生态文明">
+  <div class="meta" id="total"></div>
+  <div class="list" id="list"></div>
+
+  <div class="foot">素材持续更新 · 事迹以官方通报为准 · 亿成公考</div>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* 人物素材库：事迹均为公开报道的既定事实；运用示范为申论段落写法参考 */
+var PEOPLE=[
+ {n:'张桂梅',w:'云南华坪女子高级中学校长',tags:['教育公平','奉献','初心'],
+  deed:'扎根边疆教育一线40余年。2008年推动创办全国第一所全免费女子高中——华坪女高，专门招收山区困难家庭女孩。身患多种疾病仍坚持每天陪学生晨读晚修，先后帮助2000多名大山女孩考上大学、走出大山，被授予「七一勋章」。',
+  use:'凡涉及教育公平、乡村教育、女性成长、共产党员的初心使命的题目均可选用。',
+  demo:'「我生来就是高山而非溪流。」张桂梅拖着病躯站上讲台，用一所免费女高托起两千多名山区女孩的命运。她证明：教育公平不是抽象口号，而是一个个具体孩子被看见、被托举。'},
+ {n:'黄文秀',w:'广西百色乐业县百坭村驻村第一书记',tags:['青春','脱贫攻坚','担当'],
+  deed:'北京师范大学硕士毕业后放弃大城市工作机会，回到家乡百色投身脱贫攻坚，担任百坭村第一书记。任职期间带领88户418名贫困群众脱贫。2019年6月，在从村里返回县城途中遭遇山洪，因公殉职，年仅30岁，被追授「时代楷模」「全国优秀共产党员」。',
+  use:'凡涉及青年选择、基层奉献、脱贫攻坚、人生价值的题目均可选用。',
+  demo:'有人问黄文秀后悔吗，她在日记里写：「只有扎根泥土，才能懂得人民。」30岁的生命定格在扶贫路上，却把「青春何为」的答案留给了所有年轻人——把个人理想融入时代需要，青春才有分量。'},
+ {n:'袁隆平',w:'「杂交水稻之父」、中国工程院院士',tags:['奋斗','创新','粮食安全'],
+  deed:'毕生致力于杂交水稻研究，带领团队实现水稻亩产一次次突破，让中国人把饭碗牢牢端在自己手中。90岁高龄仍坚持下田，怀揣「禾下乘凉梦」和「杂交水稻覆盖全球梦」。2019年被授予「共和国勋章」。',
+  use:'凡涉及科技创新、工匠精神、粮食安全、把论文写在大地上的题目均可选用。',
+  demo:'袁隆平一生只做一件事，把稻田当成实验室。他说自己有两个梦：禾下乘凉梦、杂交水稻覆盖全球梦。所谓大家风范，不过是把一件事做到极致，再把自己藏进禾苗底下。'},
+ {n:'钟南山',w:'呼吸病学专家、「共和国勋章」获得者',tags:['担当','敬业','科学精神'],
+  deed:'2003年抗击非典，他说「把重病人都送到我这里来」；2020年新冠疫情初期，84岁的他一边提醒公众「没有特殊情况不要去武汉」，一边挤上开往武汉的高铁餐车逆行出征，以专业判断为全国防疫争取了宝贵时间。',
+  use:'凡涉及责任担当、专业精神、医者仁心、敢讲真话的题目均可选用。',
+  demo:'钟南山的可贵，不止于医术，更在于敢说真话、能说对话。专业者的担当，是在众声喧哗时给出经得起检验的判断——这既是科学精神，也是公民责任。'},
+ {n:'樊锦诗',w:'敦煌研究院名誉院长、「文物保护杰出贡献者」',tags:['坚守','文化自信'],
+  deed:'1963年从北京大学毕业后到敦煌文物研究所工作，在大漠戈壁坚守半个多世纪，主持莫高窟保护与研究，推动「数字敦煌」工程让千年壁画永久保存、走向世界，被誉为「敦煌的女儿」。',
+  use:'凡涉及文化传承、坚守平凡、慢功夫与冷板凳、文物保护的题目均可选用。',
+  demo:'从青丝到白发，樊锦诗把57年光阴留给了莫高窟。她说「我心归处是敦煌」。文化自信从来不是喊出来的，是一代代人守出来的——守得住冷板凳，才配得上千年文明。'},
+ {n:'张富清',w:'「共和国勋章」获得者、深藏功名的老英雄',tags:['初心','淡泊名利','平凡伟大'],
+  deed:'解放战争中荣立特等功、一等功多次。1955年转业后主动到湖北最偏远的来凤县工作，把赫赫战功压进箱底60余年，连儿女都不知情，直到2018年底退役军人信息采集才被发现。',
+  use:'凡涉及初心使命、名利观、共产党员本色、平凡与伟大的题目均可选用。',
+  demo:'张富清把军功章锁进箱底，把苦难留给自己，把工作抢在前面。一代人有一代人的功名簿，真正的英雄主义，是事了拂衣去、深藏功与名。'},
+ {n:'王继才',w:'江苏开山岛民兵哨所原所长、「时代楷模」',tags:['爱国','坚守','平凡岗位'],
+  deed:'1986年起与妻子王仕花守卫面积仅0.013平方公里的开山岛，在没水没电、植物都难以存活的孤岛上坚守32年，每天升起国旗，直到2018年在岗上去世。被追授「时代楷模」。',
+  use:'凡涉及爱国主义、坚守岗位、平凡与不凡、家国情怀的题目均可选用。',
+  demo:'一座孤岛，两个人，32年，一万多次升旗。王继才用一生回答了「平凡人如何爱国」：把脚下的哨位站好，把每天的国旗升好，坚守本身就是最深沉的告白。'},
+ {n:'塞罕坝三代造林人',w:'「地球卫士奖」获得者、世界最大人工林建设者',tags:['生态文明','接力奋斗'],
+  deed:'1962年起，三代塞罕坝人在高寒荒漠上接力造林近60年，把「黄沙遮天日、飞鸟无栖树」的荒原变成百万亩人工林海，为京津冀筑起绿色屏障。2017年联合国环境规划署授予其「地球卫士奖」。',
+  use:'凡涉及生态文明建设、绿色发展、久久为功、一代接着一代干的题目均可选用。',
+  demo:'塞罕坝的每棵树，都是三代人种下的答案。生态修复没有捷径，靠的是一张蓝图绘到底、一代接着一代干——「绿水青山就是金山银山」，在塞罕坝是长出来的。'},
+ {n:'毛相林',w:'重庆巫山下庄村原村委会主任、「时代楷模」',tags:['脱贫攻坚','愚公精神','实干'],
+  deed:'1997年起带领村民用最原始的方式，在悬崖峭壁上历时7年凿出一条8公里长的出山公路，被称为「当代愚公」。通路后又带领村民发展柑橘等产业脱贫致富。',
+  use:'凡涉及实干精神、脱贫攻坚、基层带头人的作用的题目均可选用。',
+  demo:'没有机械，就用铁锤钢钎；没有路，就在绝壁上凿一条出来。毛相林证明：贫困的高墙再厚，也挡不住一锤一钎的实干。脱贫致富，等不来、喊不来，只能干出来。'},
+ {n:'南仁东',w:'「中国天眼」FAST首席科学家、「时代楷模」',tags:['科学家精神','执着','自主创新'],
+  deed:'1994年提出建设大射电望远镜设想，此后22年从选址到建成全程坚守，踏遍贵州上百个洼地，主持建成世界最大单口径射电望远镜「中国天眼」，让中国射电天文学实现从追赶走向领跑。2018年被追授「时代楷模」。',
+  use:'凡涉及自主创新、科学家精神、长期主义、坐得住冷板凳的题目均可选用。',
+  demo:'22年做一件事，南仁东把一个大胆的设想变成了大国重器。科学史上从没有轻轻松松的领先——所谓奇迹，不过是执着者把冷板凳坐热的回报。'},
+ {n:'黄大发',w:'贵州遵义草王坝村原支书、「时代楷模」',tags:['实干','为民'],
+  deed:'20世纪60年代起带领村民绝壁凿渠，历时36年绕三重大山、过三道绝壁，修出一条主渠7200米、支渠2200米的「生命渠」，结束当地千百年缺水历史，被群众称为「大发渠」。',
+  use:'凡涉及为民情怀、实干担当、钉钉子精神的题目均可选用。',
+  demo:'36年凿一渠，黄大发凿穿的不只是绝壁，更是「认命」二字。群众路线从来不在文件里，而在干部带头跳下悬崖的那根绳子上——民之所望，政之所向。'},
+ {n:'屠呦呦',w:'药学家、诺贝尔生理学或医学奖获得者',tags:['创新','坚持','文化自信'],
+  deed:'1969年起承担抗疟药物研究任务，从中医药古籍中获得灵感，历经190次失败后于第191次实验成功提取青蒿素。以青蒿素为基础的疗法挽救了全球数百万疟疾患者生命，2015年获诺贝尔生理学或医学奖。',
+  use:'凡涉及守正创新、中医药传承、失败与成功、女性力量的题目均可选用。',
+  demo:'190次失败换来第191次的成功，屠呦呦的实验室里没有运气，只有不放弃。老祖宗的宝库加上现代科学的方法，正是「守正创新」最生动的注脚。'},
+ {n:'张定宇',w:'武汉市金银潭医院原院长、「人民英雄」',tags:['担当','生命价值'],
+  deed:'身患渐冻症仍坚守抗疫一线，拖着逐渐僵硬的腿脚日夜奔波于病房与病区之间，他说自己「跑得更快一点，才能从病毒手里多抢回一些病人」。',
+  use:'凡涉及职业担当、生命意义、向死而生的题目均可选用。',
+  demo:'命运给他按下减速键，他却把自己调成加速档。张定宇用蹒跚的脚步丈量出医者的担当：生命的长度不由己，但生命的密度可以自己写。'},
+ {n:'杜富国',w:'南部战区陆军云南扫雷大队战士、「排雷英雄」',tags:['担当','牺牲奉献','青年榜样'],
+  deed:'2018年10月，在云南麻栗坡扫雷作业中面对复杂爆炸物，对战友喊出「你退后，让我来」，爆炸中失去双手双眼。被授予「排雷英雄战士」荣誉称号，当选「感动中国2018年度人物」。',
+  use:'凡涉及青年担当、牺牲奉献、军人本色的题目均可选用。',
+  demo:'「你退后，让我来」——六个字，重千钧。杜富国挡在战友身前的那一瞬间，诠释了什么叫把危险留给自己。青春的样子有很多种，最动人的是挺身而出的那一种。'},
+ {n:'李保国',w:'河北农业大学教授、「太行山上的新愚公」',tags:['科技为民','奉献','乡村振兴'],
+  deed:'35年如一日扎根太行山，把课堂搬到田间地头，推广实用技术36项，帮助10万农民脱贫致富，让荒山披绿、让果农增收。2016年因积劳成疾去世，被追授「时代楷模」。',
+  use:'凡涉及科技助农、知识分子担当、乡村振兴的题目均可选用。',
+  demo:'李保国说：「我这辈子最过瘾的两件事，一个是把我变成农民，一个是把农民变成我。」论文写在太行山上，成果长在百姓果园里——这才是知识分子的打开方式。'},
+ {n:'江梦南',w:'清华大学博士生、「感动中国2021年度人物」',tags:['自强不息','逆境成长'],
+  deed:'半岁时因药物失聪，靠读唇语学会「听」与「说」，凭借过人毅力一路读到清华大学博士。她以无声世界里的突围，当选「感动中国2021年度人物」。',
+  use:'凡涉及自强不息、逆境成才、教育改变命运的题目均可选用。',
+  demo:'命运把音量键关到零，江梦南却把人生调成了满格。从读唇语到读博士，她走的每一步都是常人的数倍艰辛。逆境不可怕，可怕的是先替自己认了输。'},
+ {n:'苏炳添',w:'男子百米亚洲纪录保持者',tags:['突破','自律','坚持'],
+  deed:'2021年东京奥运会，32岁的他以9秒83刷新男子百米亚洲纪录，成为首位闯入奥运男子百米决赛的中国运动员。为突破极限，他在29岁「高龄」更换起跑脚、重塑技术动作。',
+  use:'凡涉及突破自我、科学训练、年龄与梦想的题目均可选用。',
+  demo:'9秒83的背后，是一个32岁运动员敢于推倒重来的勇气。苏炳添证明：极限不是用来仰望的，是用来逼近的——所谓天花板，往往是留给不敢改起跑脚的人的。'},
+ {n:'八步沙「六老汉」',w:'甘肃古浪治沙群体、「时代楷模」',tags:['生态文明','接力奋斗'],
+  deed:'1981年起，甘肃古浪县六位老汉以联户承包方式组建集体林场，三代人接力治沙38年，完成治沙造林20多万亩，让风沙线后退。2019年被授予「时代楷模」称号。',
+  use:'凡涉及生态治理、代际接力、承诺与坚守的题目均可选用。',
+  demo:'六老汉约定「治不好沙，棺材里也要躺个人」。三代人把一句承诺守成了20万亩绿洲。治沙如此，事业如此——伟大出自平凡，接力成就永恒。'}
+];
+var CATS=[['all','全部'],['奉献','奉献担当'],['坚守','坚守执着'],['创新','创新奋斗'],['生态','生态文明'],['自强','自强励志']];
+var cur='all',kw='';
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function matchCat(p){
+  if(cur==='all')return true;
+  var m={'奉献':['奉献','初心','担当','青春','为民','牺牲奉献','脱贫攻坚'],'坚守':['坚守','执着','愚公精神','接力奋斗','实干','平凡伟大','平凡岗位'],
+         '创新':['创新','奋斗','科学家精神','突破','科学精神','自主创新'],'生态':['生态文明','绿色发展'],'自强':['自强不息','逆境成长','坚持','淡泊名利','生命价值','文化自信','教育公平','爱国','敬业']};
+  return (m[cur]||[]).some(function(t){return p.tags.indexOf(t)>-1});
+}
+function renderChips(){
+  var h='<span class="lb">按主题</span>';
+  CATS.forEach(function(c){h+='<button class="chip'+(cur===c[0]?' on':'')+'" data-c="'+c[0]+'">'+c[1]+'</button>'});
+  document.getElementById('chips').innerHTML=h;
+}
+function renderList(){
+  var k=kw.toLowerCase();
+  var arr=PEOPLE.filter(function(p){
+    if(!matchCat(p))return false;
+    if(k&&((p.n+' '+p.w+' '+p.tags.join(' ')+' '+p.deed+' '+p.use).toLowerCase().indexOf(k)<0))return false;
+    return true;
+  });
+  document.getElementById('total').textContent='共 '+arr.length+' 位人物 · 每位含事迹、适用主题与运用示范';
+  var el=document.getElementById('list');
+  el.innerHTML=arr.length?arr.map(function(p){
+    return '<div class="card"><h3><span>'+esc(p.n)+'</span><span class="who">'+esc(p.w)+'</span>'+
+      '<span class="tags">'+p.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</span></h3>'+
+      '<div class="deed">'+esc(p.deed)+'</div>'+
+      '<div class="use"><b>✅ 适用主题：</b>'+esc(p.use)+'</div>'+
+      '<div class="demo"><b>✍ 运用示范：</b>'+esc(p.demo)+'</div></div>';
+  }).join(''):'<div class="empty">没找到匹配的人物，换个词试试</div>';
+}
+document.getElementById('chips').addEventListener('click',function(e){
+  var t=e.target.closest('.chip');if(!t)return;
+  cur=t.getAttribute('data-c');renderChips();renderList();
+});
+document.getElementById('kw').addEventListener('input',function(e){
+  kw=e.target.value.trim().toLowerCase();renderList();
+});
+renderChips();renderList();
+})();
+</script>
+</body>
+</html>
