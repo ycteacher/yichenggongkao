@@ -590,17 +590,19 @@ function openGiftPop(){
     var wrap = document.createElement('div');
     wrap.id = 'yc-gift-pop';
     wrap.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(32,32,32,.55);display:flex;align-items:center;justify-content:center;padding:20px';
-    wrap.innerHTML = '<div style="background:#FAF8F2;border-radius:18px;max-width:430px;width:100%;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.25)">'
+    wrap.innerHTML = '<div style="background:#FAF8F2;border-radius:18px;max-width:430px;width:100%;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.25);max-height:86vh;overflow-y:auto">'
       + '<div style="background:linear-gradient(135deg,#c0271d,#9e1f17);padding:18px 20px;color:#fff">'
-      + '<div style="font-size:18px;font-weight:900;letter-spacing:.5px">🎁 额外赠送你 3 天技巧直播课</div>'
+      + '<div style="font-size:18px;font-weight:900;letter-spacing:.5px">🎁 交卷福利：1 元学 3 天课程</div>'
       + '<div style="font-size:12.5px;opacity:.9;margin-top:4px">辛苦啦，考完好好收下这份福利～</div></div>'
       + '<div style="padding:16px 20px 8px;color:#3A362F;font-size:14px;line-height:1.9">'
       + '<div style="background:#FFF7E8;border:1px solid #E8B44A;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.95">'
-      + '· 3天课全部由<b>亿成老师亲自去讲</b><br>'
-      + '· 涉及所有模块 <b>153 个技巧</b>，将近 <b>20 个小时</b>课时，全程直播<br>'
-      + '· 上课地址会通过<b>短信</b>发送给大家，注意查收哦<br>'
-      + '· 加上助教老师后，跟老师留言：<b>「我要领取亿成老师的技巧直播课和资料」</b><br>'
-      + '· 你考什么、需要什么资料就跟老师说，老师会用心给你准备，也算是老师给你的小小福利</div>'
+      + '· 只需 <b>1 元</b>，即可解锁 <b>3 天技巧直播课</b>，<b>明晚（12月14日）开课</b><br>'
+      + '· 3天课全部由<b>亿成老师亲自去讲</b>，涉及所有模块 <b>153 个技巧</b>，将近 <b>20 个小时</b>课时，全程直播<br>'
+      + '· <b>明天白天</b>会收到开课<b>短信</b>，注意查收哦<br>'
+      + '· 加上助教老师后，跟老师留言：<b>「我要报名1元3天技巧直播课」</b>，老师会给你安排<br>'
+      + '· 听完课欢迎回来<b>提交问卷调查</b>（本页最下方），或在<b>线客服</b>、加 QQ 群 <b>1137514256</b> 找群主，反馈一下老师的课程怎么样<br>'
+      + '· 认真反馈就送备考礼品：<b>得力中性笔、橡皮、尺子、保温杯</b>等，后续会弹窗让大家填收货地址，包邮到家</div>'
+      + '<p style="font-size:11.5px;color:#A8A29E;line-height:1.7;margin:10px 0 0">本福利为亿成公考平台额外福利，与任何机构、课程平台均无关。</p>'
       + '<button id="yc-gift-ok" style="display:block;width:100%;margin:14px 0 16px;padding:12px;border:none;border-radius:999px;background:#DC2626;color:#fff;font-size:15px;font-weight:900;letter-spacing:.05em;cursor:pointer">我知道了</button>'
       + '</div></div>';
     document.body.appendChild(wrap);
