@@ -168,6 +168,19 @@ body {
 @media (min-width:1024px) {
   .mic-btn { display:none !important; }
   .type-row { display:flex !important; }
+  /* PC端适配v2（12-14 站长令：面试专区改电脑版，不再手机窄条铺满全屏） */
+  .iv-hd { padding-left:max(16px, calc((100vw - 960px)/2)); padding-right:max(16px, calc((100vw - 960px)/2)); }
+  .iv-chat { padding:20px calc((100vw - 860px)/2) 10px; }
+  .bub { max-width:72%; font-size:15.5px; }
+  .iv-foot { padding-left:calc((100vw - 860px)/2); padding-right:calc((100vw - 860px)/2); }
+  .mic-btn { max-width:100%; }
+  .type-row input { font-size:15px; padding:13px 16px; }
+  .type-row button { font-size:15px; padding:0 26px; }
+  .quota-bar { margin-left:calc((100vw - 860px)/2); margin-right:calc((100vw - 860px)/2); }
+  .bank-page { max-width:960px; margin:0 auto; padding:0 24px; }
+  .bank-grid { grid-template-columns:repeat(3,1fr); max-width:100%; gap:14px; }
+  .bank-hd h1 { font-size:26px; }
+  .bank-hd .lg { font-size:44px; }
 }
 /* 每日免费批改次数提示条（12-13 站长令：每日5次，用完明天再来） */
 .quota-bar{margin:8px 14px 0;padding:8px 12px;border-radius:10px;background:#F3EEFB;border:1px solid #E4D9F7;color:#6D28D9;font-size:12.5px;line-height:1.6;text-align:center}
