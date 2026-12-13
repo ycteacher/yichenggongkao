@@ -6560,8 +6560,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-hd .yc-me-btn:hover{background:#166534}',
     /* ---------- 账号菜单（2026-12-12改版清单①：点头像弹出菜单，解决账号入口难找、缺退出按钮） ---------- */
     '.yc-hd .yc-acct{position:relative;flex-shrink:0}',
-    '.yc-hd .yc-acct-btn{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#15803D,#0F5F2E);color:#fff;border:2px solid #fff;box-shadow:0 1px 6px rgba(21,128,61,.28);cursor:pointer;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:inherit;transition:transform .15s,box-shadow .15s;padding:0}',
-    '.yc-hd .yc-acct-btn:hover{transform:scale(1.06);box-shadow:0 2px 10px rgba(21,128,61,.36)}',
+    '.yc-hd .yc-acct-btn{display:flex;align-items:center;gap:7px;height:36px;padding:0 16px;border-radius:999px;background:linear-gradient(135deg,#C23A2C,#9C2A1E);color:#fff;border:none;box-shadow:0 2px 8px rgba(156,42,30,.3);cursor:pointer;font-size:13.5px;font-weight:700;font-family:inherit;white-space:nowrap;transition:transform .15s,box-shadow .15s}',
+    '.yc-hd .yc-acct-btn .ic{font-size:16px;line-height:1}',
+    '.yc-hd .yc-acct-btn:hover{transform:scale(1.04);box-shadow:0 3px 12px rgba(156,42,30,.4)}',
     '.yc-acct-menu{position:absolute;top:calc(100% + 10px);right:0;width:236px;background:#fff;border:1px solid #E8ECF2;border-radius:14px;box-shadow:0 14px 38px rgba(15,23,42,.16);padding:8px;z-index:1300;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .16s,transform .16s,visibility .16s}',
     '.yc-acct.on .yc-acct-menu{opacity:1;visibility:visible;transform:none}',
     '.yc-acct-menu .yc-am-head{padding:10px 12px 9px;border-bottom:1px solid #F0F2F5;margin-bottom:6px}',
@@ -7296,12 +7297,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   var shell = el('div', 'yc-spa-shell');
   var hd = el('header', 'yc-hd');
   hd.innerHTML =
-    /* 三档主题切换（2026-12-12站长令）：明亮/护眼/深色，统一放顶栏最左，文案写完整 */
-    '<div class="yc-theme-seg" id="ycThemeSeg" role="group" aria-label="主题切换">' +
-      '<button type="button" class="yc-seg-b" data-t="">明亮</button>' +
-      '<button type="button" class="yc-seg-b" data-t="eye">护眼</button>' +
-      '<button type="button" class="yc-seg-b" data-t="dark">深色</button>' +
-    '</div>' +
+    /* 三档主题切换（2026-12-14站长令）：明亮/护眼/深色移到顶栏最右、积分前面 */
     '<div class="yc-logo"><img src="./assets/ycicon-192-a.png?v=4" alt=""><span>亿成公考</span></div>' +
     '<div class="yc-slogan">深耕真题，只为公考上岸</div>' +
     '<nav class="yc-nav" aria-label="主导航">' +
@@ -7313,10 +7309,16 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       '<button type="button" class="yc-nav-a" data-u="#/zongying">综应学习</button>' +
     '</nav>' +
     '<div class="yc-hd-right">' +
+      /* 三档主题切换（2026-12-14站长令）：移到最右、积分前面 */
+      '<div class="yc-theme-seg" id="ycThemeSeg" role="group" aria-label="主题切换">' +
+        '<button type="button" class="yc-seg-b" data-t="">明亮</button>' +
+        '<button type="button" class="yc-seg-b" data-t="eye">护眼</button>' +
+        '<button type="button" class="yc-seg-b" data-t="dark">深色</button>' +
+      '</div>' +
       '<button type="button" class="yc-chip" data-chip="pts">💰 积分 <b>0</b></button>' +
       /* 账号菜单（2026-12-12改版清单①）：点头像弹出下拉，含退出账号 */
       '<div class="yc-acct" id="ycAcct">' +
-        '<button type="button" class="yc-acct-btn" id="ycAcctBtn" title="账号菜单" aria-haspopup="menu" aria-expanded="false">👤</button>' +
+        '<button type="button" class="yc-acct-btn" id="ycAcctBtn" title="用户中心" aria-haspopup="menu" aria-expanded="false"><span class="ic">👤</span>用户中心</button>' +
         '<div class="yc-acct-menu" id="ycAcctMenu" role="menu">' +
           '<div class="yc-am-head" id="ycAmHead"><b>访客</b><span>登录后同步进度与积分</span></div>' +
           '<button type="button" class="yc-am-it" data-act="me"><span class="ic">👤</span>个人中心</button>' +
@@ -7449,11 +7451,12 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         var nick = (a && a.nick) ? a.nick : '已登录同学';
         if (head) head.innerHTML = '<b>' + esc(nick) + '</b><span>手机尾号 ' + esc(a.tail) + ' · 积分 ' + pointsBalance() + '</span>';
         if (outIt) outIt.style.display = '';
-        if (acctBtn) acctBtn.textContent = (nick || '学').slice(0, 1);
+        /* 2026-12-14站长令：按钮固定为「用户中心」模块，昵称只在菜单头展示 */
+        if (acctBtn) acctBtn.innerHTML = '<span class="ic">👤</span>用户中心';
       } else {
         if (head) head.innerHTML = '<b>访客</b><span>登录后同步进度与积分</span>';
         if (outIt) outIt.style.display = 'none';
-        if (acctBtn) acctBtn.textContent = '👤';
+        if (acctBtn) acctBtn.innerHTML = '<span class="ic">👤</span>用户中心';
       }
     }
     if (acctBtn) {
