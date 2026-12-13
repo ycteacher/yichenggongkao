@@ -219,13 +219,28 @@
   /* ===== 桌面 ≥1100px：双列 grid 1fr 1fr + 视频 320px + 通栏按钮 ===== */
   @media (min-width: 1100px) {
     .wrap { max-width: 1080px; }
+    .topnav { padding: 14px max(20px, calc((100% - 1080px) / 2)); }
+    .topnav .brand { font-size: 17px; }
     .view.on .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
     .cols .col { min-width: 0; }
     .span2 { grid-column: 1 / -1; }
     #mapList, #lessonList { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     #mapList .card, #lessonList .card { margin-top: 0; }
     .video-box { height: 320px; }
-    .mini-map .node .dot { width: 40px; height: 40px; font-size: 17px; }
+    /* 桌面首页：横幅放大、卡片加厚，路线图 4+3 两行不再挤断行 */
+    #v-home .hero { padding: 40px 0 10px; }
+    #v-home .hero h1 { font-size: 36px; }
+    #v-home .hero .kicker { font-size: 13px; letter-spacing: 4px; }
+    #v-home .hero .page-sub { font-size: 17px; margin-top: 10px; }
+    #v-home .hero .cd-line { font-size: 13px; margin-top: 12px; }
+    .card { padding: 20px; }
+    .prog-card .lab { font-size: 14px; }
+    .prog-bar { height: 10px; margin-top: 12px; }
+    .go-btn { font-size: 18px; padding: 17px 16px; margin-top: 18px; }
+    .mini-map { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 8px; margin-top: 16px; }
+    .mini-map .node { font-size: 12px; }
+    .mini-map .node .dot { width: 44px; height: 44px; font-size: 19px; margin-bottom: 6px; }
+    .mini-map .node b, .mini-map .node span { white-space: normal; word-break: break-all; }
   }
   @media (prefers-reduced-motion: reduce) {
     .view.on { animation: none; }
@@ -247,13 +262,13 @@
   <!-- 屏1 专区首页 -->
   <div class="view on" id="v-home">
     <div class="cols">
+      <div class="hero span2">
+        <div class="kicker">亿成公考 · 数量关系</div>
+        <h1>数量关系·<em>菜鸟专区</em></h1>
+        <p class="page-sub">让你从「看到数量就跳过」，变成「敢挑3—5道题」</p>
+        <p class="cd-line" id="cdLine"></p>
+      </div>
       <div class="col">
-        <div class="hero">
-          <div class="kicker">亿成公考 · 数量关系</div>
-          <h1>数量关系·<em>菜鸟专区</em></h1>
-          <p class="page-sub">让你从「看到数量就跳过」，变成「敢挑3—5道题」</p>
-          <p class="cd-line" id="cdLine"></p>
-        </div>
         <div class="card prog-card">
           <div class="lab"><span>我的进度</span><b id="progTxt">保底已通关 0/0 章</b></div>
           <div class="prog-bar"><i id="progFill" style="width:0%"></i></div>
@@ -261,7 +276,7 @@
         </div>
       </div>
       <div class="col">
-        <div class="card" style="margin-top:14px">
+        <div class="card" style="margin-top:12px">
           <b style="font-size:14px">7 章路线</b>
           <div class="mini-map" id="miniMap"></div>
         </div>
