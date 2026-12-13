@@ -10195,12 +10195,10 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 <script src="./assets/yc-fourtab.js?v=3" defer></script>
 
 <script>window.addEventListener("load",function(){setTimeout(function(){document.querySelectorAll("img[data-src]").forEach(function(im){im.src=im.getAttribute("data-src");});},300);});</script>
-<script>/* ===== 安全通告弹窗 v1（2026-12-13）：反黑客宣言+攻击者实锤信息，点按钮后永久关闭；12-13考试时段(19-22点)不弹，避免打扰模考同学 ===== */
+<script>/* ===== 安全通告弹窗 v1（2026-12-13）：反黑客宣言+攻击者实锤信息，点按钮后永久关闭；v2(12-13晚)：移除考试时段限制，新访客即进即弹一次 ===== */
 (function(){
   try{
     if(localStorage.getItem("yc-sec-notice-v1"))return;
-    var now=new Date(),d=now.getDate(),h=now.getHours(),mo=now.getMonth();
-    if(mo===11&&d===13&&h>=19&&h<22)return;
     if(window.__ycSecNotice)return;window.__ycSecNotice=1;
     var css=document.createElement("style");css.textContent=
       ".yc-sec-mask{position:fixed;inset:0;background:rgba(6,12,24,.72);z-index:2147483000;opacity:0;pointer-events:none;transition:opacity .25s}"+
