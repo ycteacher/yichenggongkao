@@ -7016,6 +7016,41 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-wrong-tb .yc-w-act button{border:1px solid #E8ECF2;background:#fff;border-radius:8px;padding:6px 12px;font-size:12.5px;cursor:pointer;margin-right:6px;font-family:inherit;transition:all .15s}',
     '.yc-wrong-tb .yc-w-act button:hover{border-color:#15803D;color:#15803D}',
     '.yc-wrong-tb .yc-w-act button.mastered:hover{border-color:#D97706;color:#D97706}',
+    /* 错题本 v2：统计概览 + 模块卡片 + 筛选搜索（2026-12-13） */
+    '.yc-wb-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:2px}',
+    '.yc-wb-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 18px}',
+    '.yc-wb-stat{background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:16px 18px}',
+    '.yc-wb-stat b{display:block;font-size:24px;font-weight:800;color:#1F2937;line-height:1.2}',
+    '.yc-wb-stat.hi b{color:#15803D}',
+    '.yc-wb-stat span{font-size:12.5px;color:#9CA3AF}',
+    '.yc-wb-mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}',
+    '.yc-wb-mod{background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}',
+    '.yc-wb-mod .l{display:flex;align-items:center;gap:10px;min-width:0}',
+    '.yc-wb-mod .ic{font-size:22px;flex:0 0 auto}',
+    '.yc-wb-mod b{font-size:14.5px;color:#1F2937;display:block;line-height:1.3}',
+    '.yc-wb-mod small{font-size:12px;color:#9CA3AF;display:block;margin-top:2px}',
+    '.yc-wb-mod button{border:none;background:#EAF4EC;color:#15803D;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;flex:0 0 auto;transition:background .15s,color .15s}',
+    '.yc-wb-mod button:hover{background:#15803D;color:#fff}',
+    '.yc-wb-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}',
+    '.yc-wb-bar>b{font-size:15px;color:#1F2937;margin-right:4px}',
+    '.yc-wb-tab{border:1px solid #E1E7EF;background:#F8FAFC;color:#374151;border-radius:999px;padding:7px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}',
+    '.yc-wb-tab:hover{border-color:#BFE0C8;background:#EAF4EC}',
+    '.yc-wb-tab.on{background:#15803D;color:#fff;border-color:#15803D}',
+    '.yc-wb-search{flex:1;min-width:160px;border:1px solid #E8ECF2;border-radius:999px;padding:8px 16px;font-size:13px;font-family:inherit;outline:none;color:#1F2937;background:#fff}',
+    '.yc-wb-search:focus{border-color:#15803D}',
+    '.yc-wb-sec{margin-bottom:18px}',
+    '.yc-wb-sec-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}',
+    '.yc-wb-tag{display:inline-block;background:#F0FDF4;color:#15803D;border-radius:6px;padding:2px 10px;font-size:12px;font-weight:800}',
+    '.yc-wb-sec-h .cnt{font-size:12px;color:#9CA3AF}',
+    '.yc-wb-item{background:#fff;border:1px solid #E8ECF2;border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:border-color .15s,box-shadow .15s}',
+    '.yc-wb-item:hover{border-color:#BFE0C8;box-shadow:0 4px 12px rgba(21,128,61,.08)}',
+    '.yc-wb-p{font-size:14px;color:#1F2937;line-height:1.6;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}',
+    '.yc-wb-a{display:flex;gap:8px}',
+    '.yc-wb-a button{border:1px solid #E8ECF2;background:#fff;border-radius:999px;padding:5px 14px;font-size:12.5px;cursor:pointer;font-family:inherit;color:#4B5563;transition:all .15s}',
+    '.yc-wb-a button:hover{border-color:#15803D;color:#15803D}',
+    '.yc-wb-a button.mastered:hover{border-color:#D97706;color:#D97706}',
+    '.yc-wb-a button.rm:hover{border-color:#DC2626;color:#DC2626}',
+    '@media(max-width:760px){.yc-wb-stats{grid-template-columns:repeat(2,1fr)}.yc-wb-mods{grid-template-columns:repeat(2,1fr)}}',
     /* 速算 */
     '.yc-calc-q{font-size:34px;font-weight:800;color:#1F2937;text-align:center;letter-spacing:2px;margin:18px 0 26px}',
     '.yc-calc-solbox{min-height:250px}',
@@ -8386,85 +8421,168 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     colMain.appendChild(box);
   }
 
-  /* ---------- 视图：错题本 ---------- */
+  /* ---------- 视图：错题本 v2（2026-12-13：统计概览+模块卡片+筛选搜索，对标竞品体验） ---------- */
   function viewWrong() {
-    colMain.appendChild(el('h1', 'yc-page-h', '错题本'));
-    colMain.appendChild(el('p', 'yc-page-s', '自动收录做错的题 · 反复攻克直到掌握'));
     var s = studyRead();
     var mm = masteredMap();
+    var favArr = (function () { try { var a = lsGet('yicheng-gk-fav-v1'); return Array.isArray(a) ? a : []; } catch (e) { return []; } })();
     var ids = s.wrongQuestions.filter(function (id) { return !mm[id]; });
-    var box = el('div');
-    colMain.appendChild(box);
-    if (!ids.length) {
-      box.appendChild(el('div', 'yc-empty', '暂无待复习错题，去刷几组题吧'));
-      return;
-    }
-    /* 按模块分组展示（2026-12-11亿成老师令：错题集按常识/言语等归类，太长平铺看不清） */
-    var status = el('p', 'yc-page-s', '共 ' + ids.length + ' 道 · 题库内容加载中…');
-    colMain.insertBefore(status, box);
-    box.innerHTML = '';
-    var grouped = {};
-    var order = [];
-    function renderGroup(modKey) {
-      var g = grouped[modKey];
-      if (!g || !g.items.length) return;
-      var sec = el('section', 'yc-wg-sec');
-      sec.innerHTML = '<div class="yc-wg-h"><b>' + esc(modName(modKey)) + '</b><span class="yc-wg-cnt">' + g.items.length + ' 道</span></div>';
-      g.items.forEach(function (q) {
-        var item = el('div', 'yc-wg-item',
-          '<div class="yc-wg-prompt">' + esc(String(q.prompt).replace(/<[^>]+>/g, '').slice(0, 70)) + (String(q.prompt).replace(/<[^>]+>/g, '').length > 70 ? '…' : '') + '</div>' +
-          '<div class="yc-wg-act"><button type="button" data-a="redo">重做</button><button type="button" data-a="m" class="mastered">已掌握</button><button type="button" data-a="rm">移出</button></div>');
+    var masteredCnt = Object.keys(mm).length;
+    var acc = s.totalAnswered ? Math.round(s.totalCorrect / s.totalAnswered * 100) : 0;
+
+    /* 顶部：标题 + 随机练习 */
+    var top = el('div', 'yc-wb-top');
+    top.innerHTML = '<div><h1 class="yc-page-h" style="margin-bottom:4px">错题本</h1><p class="yc-page-s" style="margin:0">自动收录做错的题 · 反复攻克直到掌握</p></div>';
+    var btnRandom = el('button', 'yc-btn pri', '▶ 随机练习');
+    btnRandom.type = 'button';
+    btnRandom.disabled = true;
+    btnRandom.title = '从待复习错题中随机抽 10 道重做';
+    btnRandom.addEventListener('click', function () {
+      if (!allQ.length) return;
+      var pick = shuffle(allQ.map(function (x) { return x.q; })).slice(0, 10);
+      if (pick.length) startQuiz(pick[0].module, pick.length, pick, null, '错题随机练习');
+    });
+    top.appendChild(btnRandom);
+    colMain.appendChild(top);
+
+    /* 统计概览 */
+    var stats = el('div', 'yc-wb-stats');
+    stats.innerHTML =
+      '<div class="yc-wb-stat hi"><b id="wbPending">' + ids.length + '</b><span>待复习错题</span></div>' +
+      '<div class="yc-wb-stat"><b>' + masteredCnt + '</b><span>已掌握</span></div>' +
+      '<div class="yc-wb-stat"><b id="wbFav">-</b><span>收藏错题</span></div>' +
+      '<div class="yc-wb-stat"><b>' + acc + '%</b><span>累计正确率</span></div>';
+    colMain.appendChild(stats);
+
+    /* 模块卡片（加载后填充） */
+    var modBox = el('div', 'yc-wb-mods');
+    colMain.appendChild(modBox);
+
+    /* 错题列表：筛选 + 搜索 + 按模块分组 */
+    var listCard = el('div', 'yc-card');
+    var bar = el('div', 'yc-wb-bar');
+    bar.innerHTML = '<b>错题列表</b>';
+    var tabAll = el('button', 'yc-wb-tab on', '全部'); tabAll.type = 'button';
+    var tabFav = el('button', 'yc-wb-tab', '收藏'); tabFav.type = 'button';
+    var search = el('input', 'yc-wb-search');
+    search.type = 'text';
+    search.placeholder = '搜索题目关键词…';
+    bar.appendChild(tabAll); bar.appendChild(tabFav); bar.appendChild(search);
+    listCard.appendChild(bar);
+    var listBox = el('div');
+    listCard.appendChild(listBox);
+    colMain.appendChild(listCard);
+
+    var wf = { tab: 'all', kw: '' };
+    var allQ = []; /* {q, mod} */
+    tabAll.addEventListener('click', function () { wf.tab = 'all'; tabAll.classList.add('on'); tabFav.classList.remove('on'); renderList(); });
+    tabFav.addEventListener('click', function () { wf.tab = 'fav'; tabFav.classList.add('on'); tabAll.classList.remove('on'); renderList(); });
+    search.addEventListener('input', function () { wf.kw = search.value.trim().toLowerCase(); renderList(); });
+
+    function plain(p) { return String(p).replace(/<[^>]+>/g, ''); }
+    function renderList() {
+      listBox.innerHTML = '';
+      var rows = allQ.filter(function (x) {
+        if (wf.tab === 'fav' && favArr.indexOf(x.q.id) < 0) return false;
+        if (wf.kw && plain(x.q.prompt).toLowerCase().indexOf(wf.kw) < 0) return false;
+        return true;
+      });
+      if (!rows.length) {
+        listBox.innerHTML = '<div class="yc-empty">' + (allQ.length ? '没有符合条件的错题' : (ids.length ? '错题内容加载中，稍等片刻或先去刷题' : '暂无待复习错题，去刷几组题吧')) + '</div>';
+        return;
+      }
+      var seen = {};
+      rows.forEach(function (x) {
+        var g = seen[x.mod];
+        if (!g) {
+          var sec = el('section', 'yc-wb-sec');
+          sec.innerHTML = '<div class="yc-wb-sec-h"><span class="yc-wb-tag">' + esc(modName(x.mod)) + '</span><span class="cnt"></span></div>';
+          listBox.appendChild(sec);
+          g = seen[x.mod] = { sec: sec, n: 0 };
+        }
+        g.n++;
+        var q = x.q;
+        var ptxt = plain(q.prompt);
+        var item = el('div', 'yc-wb-item');
+        item.innerHTML = '<p class="yc-wb-p">' + esc(ptxt.slice(0, 90)) + (ptxt.length > 90 ? '…' : '') + '</p>' +
+          '<div class="yc-wb-a"><button type="button" data-a="redo">重做</button><button type="button" data-a="m" class="mastered">已掌握</button><button type="button" data-a="rm" class="rm">移出</button></div>';
         item.querySelector('[data-a="redo"]').addEventListener('click', function () { startQuiz(q.module, 1, [q]); });
         item.querySelector('[data-a="m"]').addEventListener('click', function () {
           markMastered(q.id);
-          item.parentNode.removeChild(item);
-          g.items = g.items.filter(function (x) { return x.id !== q.id; });
-          var cnt = sec.querySelector('.yc-wg-cnt');
-          if (cnt) cnt.textContent = g.items.length + ' 道';
-          if (!g.items.length) sec.parentNode.removeChild(sec);
-          recount();
+          removeItem(x, item);
           toast('已标为掌握，加油！');
         });
         item.querySelector('[data-a="rm"]').addEventListener('click', function () {
           var st2 = studyRead();
           var idx = (st2.wrongQuestions || []).indexOf(q.id);
           if (idx > -1) { st2.wrongQuestions.splice(idx, 1); lsSet(K_STUDY, st2); }
-          item.parentNode.removeChild(item);
-          g.items = g.items.filter(function (x) { return x.id !== q.id; });
-          var cnt2 = sec.querySelector('.yc-wg-cnt');
-          if (cnt2) cnt2.textContent = g.items.length + ' 道';
-          if (!g.items.length) sec.parentNode.removeChild(sec);
-          recount();
+          removeItem(x, item);
           toast('已从错题集移出');
         });
-        sec.appendChild(item);
+        g.sec.appendChild(item);
+        g.sec.querySelector('.cnt').textContent = g.n + ' 道';
       });
-      box.appendChild(sec);
     }
-    function recount() {
-      var shown = 0;
-      var secs2 = box.querySelectorAll('.yc-wg-sec');
-      for (var i = 0; i < secs2.length; i++) shown += grouped[secs2[i].dataset.m].items.length;
-      status.textContent = shown ? '共 ' + ids.length + ' 道 · 已显示 ' + shown + ' 道' : '暂无待复习错题，去刷几组题吧';
+    function removeItem(x, item) {
+      item.parentNode.removeChild(item);
+      allQ = allQ.filter(function (y) { return y.q.id !== x.q.id; });
+      ids = ids.filter(function (id) { return id !== x.q.id; });
+      var pend = document.getElementById('wbPending');
+      if (pend) pend.textContent = ids.length;
+      /* 所在分组与模块卡同步 */
+      var secs = listBox.querySelectorAll('.yc-wb-sec');
+      for (var i = 0; i < secs.length; i++) {
+        if (!secs[i].querySelector('.yc-wb-item')) secs[i].parentNode.removeChild(secs[i]);
+      }
+      var modsLeft = {};
+      allQ.forEach(function (y) { modsLeft[y.mod] = 1; });
+      var cards = modBox.querySelectorAll('.yc-wb-mod');
+      for (var j = 0; j < cards.length; j++) {
+        if (!modsLeft[cards[j].dataset.m]) cards[j].parentNode.removeChild(cards[j]);
+      }
+      if (!allQ.length) listBox.innerHTML = '<div class="yc-empty">暂无待复习错题，去刷几组题吧</div>';
+      else if (!listBox.querySelector('.yc-wb-item')) renderList();
     }
+
+    if (!ids.length) {
+      listBox.innerHTML = '<div class="yc-empty">暂无待复习错题，去刷几组题吧</div>';
+      return;
+    }
+
+    /* 异步加载各模块题池，解析错题 ID → 题目 */
+    var favWrong = 0;
     var mods = FIVE.concat(MODS.map(function (m) { return m.k; }).filter(function (k) { return FIVE.indexOf(k) < 0; }));
     (function next(mi) {
       if (mi >= mods.length) {
-        if (!order.length) box.innerHTML = '<div class="yc-empty">错题内容加载中，稍等片刻或先去刷题</div>';
-        else recount();
+        if (!allQ.length) { listBox.innerHTML = '<div class="yc-empty">错题内容加载中，稍等片刻或先去刷题</div>'; return; }
+        btnRandom.disabled = false;
+        var favEl = document.getElementById('wbFav');
+        if (favEl) favEl.textContent = allQ.filter(function (x) { return favArr.indexOf(x.q.id) > -1; }).length;
+        /* 模块卡片 */
+        modBox.innerHTML = '';
+        var byMod = {};
+        allQ.forEach(function (x) { (byMod[x.mod] = byMod[x.mod] || []).push(x.q); });
+        Object.keys(byMod).forEach(function (mk) {
+          var hits = byMod[mk];
+          var ic = '';
+          MODS.forEach(function (m) { if (m.k === mk) ic = m.ic; });
+          var card = el('div', 'yc-wb-mod');
+          card.dataset.m = mk;
+          card.innerHTML = '<div class="l"><span class="ic">' + (ic || '📕') + '</span><div><b>' + esc(modName(mk)) + '</b><small>错题 ' + hits.length + ' 道</small></div></div>';
+          var b = el('button', '', '开始刷题'); b.type = 'button';
+          b.addEventListener('click', function () { startQuiz(mk, hits.length, hits.slice(), null, modName(mk) + '·错题重做'); });
+          card.appendChild(b);
+          modBox.appendChild(card);
+        });
+        renderList();
         return;
       }
       (function (mk) {
         loadModule(mk).then(function () {
-          var hits = [];
-          poolOf(mk).forEach(function (q) { if (ids.indexOf(q.id) > -1) hits.push(q); });
-          if (hits.length) { grouped[mk] = { items: hits }; order.push(mk); renderGroup(mk); recount(); }
-          next2();
+          poolOf(mk).forEach(function (q) { if (ids.indexOf(q.id) > -1) allQ.push({ q: q, mod: mk }); });
+          next(mi + 1);
         });
       })(mods[mi]);
-      function next2() {
-        next(mi + 1);
-      }
     })(0);
   }
 
