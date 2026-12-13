@@ -7310,6 +7310,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   sbItem({ r: 'knowledge', ic: '🧩', t: '知识拆解' });
   sbItem({ r: 'graph3d', ic: '🧊', t: '图形3D强化练习' });
   sbItem({ r: 'idiom', ic: '📚', t: '成语积累' });
+  sbItem({ u: './renwu.html', ic: '📖', t: '公考人物志' });
   sbItem({ r: 'plan', ic: '🗓️', t: '学习计划' });
   sbItem({ r: 'ai-chat', ic: '🤖', t: 'AI聊天' });
   sbItem({ u: './interview.html', ic: '🎤', t: '面试专区' });
@@ -7520,7 +7521,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     else if (p.r === 'ai-chat') viewAiChat();
     else if (p.r === 'shenlun') viewEmbed('./shenlun.html', '申论题库', '给定材料 + 作答方格，写完提交AI批改参考');
     else if (p.r === 'zhice') { window.__ycT = '职测学习'; window.__ycS = '行政职业能力测验 · 事业编方向真题，与行测同源题库'; viewQbank(); }
-    else if (p.r === 'zongying') viewEmbed('./shenlun.html', '综应题库', '综合应用能力 · 事业编A-E类主观题训练');
+    else if (p.r === 'zongying') viewEmbed('./zongying.html', '综应题库', '综合应用能力 · 事业编A-E类主观题训练');
     else if (p.r === 'shenlun-special') viewEmbed('./shenlun.html', '申论专项', '按题型分类专项作答：归纳概括/综合分析/提出对策/应用文/大作文');
     else if (p.r === 'graph3d') viewGraph3D();
     else if (p.r === 'rank') viewRank();
