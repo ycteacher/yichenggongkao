@@ -1406,14 +1406,77 @@ function stopListening(){
 var history = [];   /* {role:'user'|'assistant', content} */
 var busy = false;
 var lastSent = null;
-function sendToAI(text){
+/* ===== 12-13 站长令：防恶意刷量——云端批改/播报按量计费，加三道闸：每天限次、提交间隔、最短作答 =====
+   设备号同时写 localStorage 和一年期 cookie，清缓存也难重置；每次提交在服务端独立格子留痕，配额以服务端为准（清本地缓存绕不过）。 */
+var ABUSE = { DAY_LIMIT: 15, COOLDOWN_MS: 30000, MIN_CHARS: 20, LKEY: 'yc_iv_abuse_v1', DKEY: 'yc_iv_did_v1' };
+function ivDeviceId(){
+  var id = '';
+  try { id = localStorage.getItem(ABUSE.DKEY) || ''; } catch(e){}
+  if (!id) { var m = document.cookie.match(/(?:^|;\s*)yc_iv_did=([^;]+)/); if (m) id = m[1]; }
+  if (!id) id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  try { localStorage.setItem(ABUSE.DKEY, id); } catch(e){}
+  document.cookie = 'yc_iv_did=' + id + ';max-age=31536000;path=/;samesite=lax';
+  return id;
+}
+function ivToday(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function abuseLoad(){
+  var s = null;
+  try { s = JSON.parse(localStorage.getItem(ABUSE.LKEY) || 'null'); } catch(e){}
+  if (!s || s.date !== ivToday()) s = { date: ivToday(), used: 0, lastAt: 0 };
+  return s;
+}
+function abuseLocalBlock(text){
+  var s = abuseLoad();
+  if ((s.used || 0) >= ABUSE.DAY_LIMIT) return '今日体验次数已用完（每天 ' + ABUSE.DAY_LIMIT + ' 次），明天再来练吧。';
+  var gap = Date.now() - (s.lastAt || 0);
+  if (gap < ABUSE.COOLDOWN_MS) return '提交有点快，歇 ' + Math.ceil((ABUSE.COOLDOWN_MS - gap) / 1000) + ' 秒再交下一题。';
+  if ((text || '').replace(/\s/g, '').length < ABUSE.MIN_CHARS) return '这次作答太短（不足 ' + ABUSE.MIN_CHARS + ' 字），展开说说再提交——太短没法按五个维度打分。';
+  return '';
+}
+function abuseShowBlock(msg, dead){
+  addSysTip(msg);
+  setState(msg);
+  setMic('idle');
+  if (dead) { phase = 'done'; micBtn.textContent = '🎤 明天再来'; }
+  else phase = 'answering-paused';
+  busy = false;
+}
+function abuseCount(text){
+  var s = abuseLoad();
+  s.used = (s.used || 0) + 1;
+  s.lastAt = Date.now();
+  try { localStorage.setItem(ABUSE.LKEY, JSON.stringify(s)); } catch(e){}
+  try {
+    fetchWithTimeout('https://textdb.online/update/?key=ycgk-iv-use-' + encodeURIComponent(ivDeviceId()), { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:'value=' + encodeURIComponent(JSON.stringify({ date: s.date, used: s.used, lastAt: s.lastAt, len: (text || '').length })) }, 3500);
+  } catch(e){}
+}
+function sendToAI(text, isRetry){
   if (busy) return;
+  if (!isRetry) {
+    var block = abuseLocalBlock(text);
+    if (block) { abuseShowBlock(block, block.indexOf('已用完') >= 0); return; }
+  }
   busy = true;
   phase = 'thinking';
   lastSent = text;
   setMic('thinking');
   setState('面试官批改中…');
   liveHide();
+  if (!isRetry) {
+    /* 服务端配额复核：清了本地缓存也绕不过（设备号同时存在一年期 cookie 里） */
+    fetchWithTimeout('https://textdb.online/ycgk-iv-use-' + encodeURIComponent(ivDeviceId()) + '?t=' + Date.now(), { cache:'no-store' }, 3500)
+      .then(function(r){ return r.text(); })
+      .then(function(t){
+        try { var r = JSON.parse(t); if (r && r.date === ivToday() && (r.used || 0) >= ABUSE.DAY_LIMIT) { abuseShowBlock('今日体验次数已用完（每天 ' + ABUSE.DAY_LIMIT + ' 次），明天再来练吧。', true); return; } } catch(e){}
+        abuseCount(text);
+        aiProceed(text);
+      })
+      .catch(function(){ abuseCount(text); aiProceed(text); });
+    return;
+  }
+  aiProceed(text);
+}
+function aiProceed(text){
   history.push({ role:'user', content:text });
   if (history.length > 12) history = history.slice(-12);
   if (!ep) {
@@ -1755,6 +1818,8 @@ var started = false;
 var phase = 'idle';   /* idle|reading|answering|answering-paused|thinking|scored|failed|done */
 function startInterview(){
   if (started) return;
+  var quotaMsg = abuseLocalBlock('x');
+  if (quotaMsg.indexOf('已用完') >= 0) { showDialog('今天练够啦', quotaMsg + ' 每天限量是为了让更多同学都能免费用上，明天同一时间再来。'); return; }
   started = true;
   endBtn.hidden = false;
   micBtn.removeEventListener('click', startInterview);
@@ -1834,7 +1899,7 @@ micBtn.addEventListener('click', function(){
     startListening(false);
   } else if (phase === 'failed') {
     /* 一键重交：不丢你刚才说的内容 */
-    if (lastSent) sendToAI(lastSent);
+    if (lastSent) sendToAI(lastSent, true);
     else startListening(false);
   } else if (phase === 'scored') {
     nextQuestion();
