@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>数量关系·菜鸟专区 - 亿成公考</title>
+<meta name="description" content="让你从「看到数量就跳过」，变成「敢挑3—5道题」。从0学套路，一节一个第一步。">
+<style>
+  :root {
+    --bg: #f4f7f5;
+    --card: #ffffff;
+    --ink: #22302a;
+    --sub: #6b7a72;
+    --pri: #0f7b5f;
+    --pri-deep: #0b5c47;
+    --pri-soft: #e3f1ec;
+    --gold: #c8862e;
+    --gold-soft: #fdf3e3;
+    --line: #e2eae5;
+    --danger: #c0564a;
+    --margin: 16px;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 0 var(--margin); }
+  @media (min-width: 768px) { .wrap { max-width: 560px; } }
+
+  /* ===== 底部 Tab ===== */
+  .tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    display: flex; background: #fff; border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .tabbar button {
+    flex: 1; border: 0; background: none; padding: 9px 0 7px; cursor: pointer;
+    font-size: 11px; color: var(--sub); font-family: inherit;
+  }
+  .tabbar button .ic { display: block; font-size: 20px; line-height: 1.2; }
+  .tabbar button.on { color: var(--pri); font-weight: 600; }
+
+  /* ===== 视图切换 ===== */
+  .view { display: none; padding-top: 14px; }
+  .view.on { display: block; animation: fadein .18s ease; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* ===== 通用卡片 ===== */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-top: 12px; }
+  .btn {
+    display: block; width: 100%; border: 0; border-radius: 12px; cursor: pointer;
+    padding: 13px 16px; font-size: 16px; font-weight: 600; font-family: inherit;
+    background: var(--pri); color: #fff; text-align: center;
+  }
+  .btn:disabled { background: #c9d6d0; color: #fff; cursor: not-allowed; }
+  .btn.ghost { background: var(--pri-soft); color: var(--pri-deep); }
+  h1 { font-size: 24px; line-height: 1.35; }
+  .page-sub { color: var(--sub); font-size: 14px; margin-top: 6px; }
+
+  /* ===== 屏1 专区首页 ===== */
+  .hero { padding: 18px 0 4px; }
+  .hero .kicker { font-size: 12px; letter-spacing: 3px; color: var(--pri); font-weight: 600; }
+  .hero h1 { margin-top: 6px; }
+  .hero h1 em { font-style: normal; color: var(--pri); }
+  .cd-line { font-size: 12px; color: var(--sub); margin-top: 8px; }
+  .prog-card { margin-top: 14px; }
+  .prog-card .lab { display: flex; justify-content: space-between; font-size: 13px; color: var(--sub); }
+  .prog-card .lab b { color: var(--ink); }
+  .prog-bar { height: 8px; background: #e8efeb; border-radius: 999px; margin-top: 8px; overflow: hidden; }
+  .prog-bar i { display: block; height: 100%; background: linear-gradient(90deg, #17a07c, #0f7b5f); border-radius: 999px; transition: width .4s; }
+  .go-btn { margin-top: 14px; font-size: 17px; padding: 15px 16px; }
+  .mini-map { display: flex; justify-content: space-between; gap: 4px; margin-top: 14px; }
+  .mini-map .node { flex: 1; text-align: center; font-size: 10px; color: var(--sub); }
+  .mini-map .node .dot {
+    width: 34px; height: 34px; margin: 0 auto 4px; border-radius: 50%;
+    background: #eef3f0; color: #a9b6af; display: flex; align-items: center; justify-content: center; font-size: 15px;
+  }
+  .mini-map .node.done .dot { background: var(--gold-soft); color: var(--gold); }
+  .mini-map .node.doing .dot { background: var(--pri-soft); color: var(--pri); }
+  .mini-map .node.cur .dot { outline: 2px solid var(--pri); outline-offset: 2px; }
+
+  /* ===== 屏2 通关地图 ===== */
+  .ch-card { display: flex; align-items: center; gap: 12px; }
+  .ch-card .badge {
+    width: 44px; height: 44px; border-radius: 12px; flex: none;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+    background: #eef3f0; color: #a9b6af;
+  }
+  .ch-card.open .badge { background: var(--pri-soft); color: var(--pri); }
+  .ch-card.done .badge { background: var(--gold-soft); color: var(--gold); }
+  .ch-card .info { flex: 1; min-width: 0; }
+  .ch-card .info b { font-size: 16px; }
+  .ch-card .info .tags { font-size: 11px; color: var(--sub); margin-top: 2px; }
+  .ch-card .info .tags i { font-style: normal; margin-right: 6px; }
+  .ch-card .enter {
+    flex: none; border: 0; border-radius: 999px; padding: 7px 14px; font-size: 13px;
+    font-weight: 600; font-family: inherit; cursor: pointer;
+    background: var(--pri); color: #fff;
+  }
+  .ch-card.planned { opacity: .62; }
+  .ch-card.planned .enter { background: #dfe7e2; color: #93a39b; cursor: not-allowed; }
+  .ch-card.done .enter { background: var(--gold); }
+  .lock-note { font-size: 11px; color: var(--sub); }
+
+  /* ===== 屏3 章页 ===== */
+  .lesson-card { display: flex; align-items: center; gap: 12px; }
+  .lesson-card .st { flex: none; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #eef3f0; color: var(--sub); }
+  .lesson-card.doing .st { background: var(--pri-soft); color: var(--pri-deep); }
+  .lesson-card.done .st { background: var(--gold-soft); color: var(--gold); }
+  .lesson-card .t { flex: 1; min-width: 0; }
+  .lesson-card .t b { display: block; font-size: 15px; }
+  .lesson-card .t span { font-size: 12px; color: var(--sub); }
+  .lesson-card .go { flex: none; border: 0; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; background: var(--pri); color: #fff; }
+  .back-link { border: 0; background: none; color: var(--pri); font-size: 14px; cursor: pointer; font-family: inherit; padding: 6px 0; }
+
+  /* ===== 屏4 学习页 ===== */
+  .notice { background: #fff8e8; border: 1px solid #f2e3b8; color: #8a6d2e; border-radius: 10px; padding: 8px 12px; font-size: 12px; margin-top: 12px; }
+  .video-box {
+    position: relative; margin-top: 12px; border-radius: var(--radius); overflow: hidden;
+    aspect-ratio: 16 / 9; background: linear-gradient(135deg, #173f33, #0f7b5f 55%, #0b5c47);
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px;
+    transition: box-shadow .3s;
+  }
+  .video-box.flash { box-shadow: 0 0 0 3px var(--gold); }
+  .video-box .play {
+    width: 58px; height: 58px; border-radius: 50%; border: 0; cursor: pointer;
+    background: rgba(255,255,255,.92); color: var(--pri-deep); font-size: 24px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .video-box .vt { color: rgba(255,255,255,.85); font-size: 12px; letter-spacing: 1px; }
+  .video-box .vtag { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,.4); color: #fff; font-size: 11px; padding: 3px 9px; border-radius: 999px; }
+  .seg-bar { display: flex; gap: 6px; margin-top: 10px; }
+  .seg-bar button {
+    flex: 1; border: 0; border-radius: 9px; padding: 7px 4px; cursor: pointer; font-family: inherit;
+    background: #eef3f0; color: var(--sub); font-size: 11px; line-height: 1.4;
+  }
+  .seg-bar button b { display: block; font-size: 12px; color: var(--ink); }
+  .seg-bar button.hot { background: var(--pri-soft); color: var(--pri-deep); }
+  .seg-bar button.hot b { color: var(--pri-deep); }
+
+  .action-card { display: flex; gap: 10px; align-items: stretch; }
+  .action-card .kw {
+    flex: none; width: 86px; border-radius: 10px; background: var(--pri-soft); color: var(--pri-deep);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px 4px; text-align: center;
+  }
+  .action-card .kw i { font-style: normal; font-size: 10px; color: var(--sub); }
+  .action-card .kw b { font-size: 14px; line-height: 1.3; }
+  .action-card .blank {
+    flex: 1; border: 1.5px dashed #c4d2ca; border-radius: 10px; padding: 10px;
+    font-size: 12px; color: var(--sub); display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .mini-q { margin-top: 10px; }
+  .mini-q .q { font-size: 13px; color: var(--sub); margin-bottom: 8px; }
+  .mini-q .stem { font-size: 14px; margin-bottom: 8px; }
+  .opt { display: block; width: 100%; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 10px 12px; font-size: 14px; cursor: pointer; font-family: inherit; margin-top: 8px; }
+  .opt.ok { border-color: var(--pri); background: var(--pri-soft); color: var(--pri-deep); font-weight: 600; }
+  .opt.no { border-color: #e8c8c4; background: #fbf1f0; color: var(--danger); }
+  .opt:disabled { cursor: default; }
+
+  .prac-item .stem { font-size: 15px; }
+  .prac-item .hint { margin-top: 8px; font-size: 12px; color: var(--danger); background: #fbf1f0; border-radius: 8px; padding: 7px 10px; }
+  .sol-card { margin-top: 10px; background: var(--pri-soft); border: 1px solid #cfe4db; border-radius: 10px; padding: 11px 12px; }
+  .sol-card .st { font-size: 11px; color: var(--pri-deep); letter-spacing: 2px; font-weight: 600; }
+  .sol-card .fs { font-size: 14px; margin-top: 6px; }
+  .sol-card .koujue { font-size: 12px; color: var(--pri-deep); margin-top: 8px; border-top: 1px dashed #b7d4c9; padding-top: 8px; }
+  .sol-card .replay { display: inline-block; margin-top: 8px; font-size: 12px; color: var(--pri); text-decoration: underline; cursor: pointer; background: none; border: 0; font-family: inherit; padding: 0; }
+
+  .pass-btn { margin-top: 14px; }
+  .pass-note { font-size: 11px; color: var(--sub); text-align: center; margin-top: 6px; }
+
+  /* ===== 我的页 ===== */
+  .ring-box { display: flex; align-items: center; gap: 16px; }
+  .ring-box svg { flex: none; }
+  .ring-box .nums b { font-size: 26px; color: var(--pri-deep); }
+  .ring-box .nums span { font-size: 13px; color: var(--sub); display: block; }
+  .ability { font-size: 13px; color: var(--ink); }
+  .ability i { font-style: normal; color: var(--gold); margin-right: 6px; }
+  .link-row { display: flex; align-items: center; justify-content: space-between; }
+  .link-row a { color: var(--pri); text-decoration: none; font-size: 14px; font-weight: 600; }
+
+  /* ===== Toast ===== */
+  .toast {
+    position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%) translateY(10px);
+    background: rgba(34,48,42,.92); color: #fff; font-size: 13px; padding: 9px 16px;
+    border-radius: 999px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 99; max-width: 86vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%); }
+  .load-err { text-align: center; color: var(--sub); padding: 40px 0; }
+</style>
+</head>
+<body>
+
+<div class="wrap" id="app">
+  <!-- 屏1 专区首页 -->
+  <div class="view on" id="v-home">
+    <div class="hero">
+      <div class="kicker">亿成公考 · 数量关系</div>
+      <h1>数量关系·<em>菜鸟专区</em></h1>
+      <p class="page-sub">让你从「看到数量就跳过」，变成「敢挑3—5道题」</p>
+      <p class="cd-line" id="cdLine"></p>
+    </div>
+    <div class="card prog-card">
+      <div class="lab"><span>我的进度</span><b id="progTxt">保底已通关 0/0 章</b></div>
+      <div class="prog-bar"><i id="progFill" style="width:0%"></i></div>
+      <button class="btn go-btn" id="btnGo">继续学习</button>
+    </div>
+    <div class="mini-map" id="miniMap"></div>
+  </div>
+
+  <!-- 屏2 通关地图 -->
+  <div class="view" id="v-map">
+    <div class="hero"><h1 style="font-size:20px">通关地图</h1><p class="page-sub">本章保底层通关，下一章自动解锁</p></div>
+    <div id="mapList"></div>
+    <button class="back-link" data-nav="v-home">‹ 回专区首页</button>
+  </div>
+
+  <!-- 屏3 章页 -->
+  <div class="view" id="v-chapter">
+    <button class="back-link" data-nav="v-map">‹ 回通关地图</button>
+    <div class="hero" style="padding-top:6px"><h1 style="font-size:20px" id="chName"></h1><p class="page-sub" id="chNote"></p></div>
+    <div id="lessonList"></div>
+  </div>
+
+  <!-- 屏4 学习页 -->
+  <div class="view" id="v-lesson">
+    <button class="back-link" data-nav="v-chapter">‹ 回本章列表</button>
+    <div class="notice">📌 本视频模拟占位 · 正式版将配讲解视频</div>
+    <div class="video-box" id="videoBox">
+      <span class="vtag">占位</span>
+      <button class="play" id="btnPlay" aria-label="播放">▶</button>
+      <span class="vt" id="videoTip">点击播放（占位）</span>
+    </div>
+    <div class="seg-bar" id="segBar"></div>
+    <div class="card">
+      <div class="action-card">
+        <div class="kw"><i>识别关键词</i><b id="kwTxt"></b></div>
+        <div class="blank"><b style="color:var(--ink);font-size:13px">第一步写什么？</b><span>先别看解析。拿到题，第一步落笔写什么——想好了再做下面的题。</span></div>
+      </div>
+      <div class="mini-q" id="miniQ"></div>
+    </div>
+    <div id="pracList"></div>
+    <button class="btn pass-btn" id="btnPass" disabled>本节通关</button>
+    <p class="pass-note" id="passNote">通关条件：看过视频 + 即时练全对，通关 +5 积分</p>
+  </div>
+
+  <!-- 我的 -->
+  <div class="view" id="v-me">
+    <div class="hero"><h1 style="font-size:20px">我的</h1></div>
+    <div class="card ring-box">
+      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true">
+        <circle cx="43" cy="43" r="36" fill="none" stroke="#e8efeb" stroke-width="9"/>
+        <circle id="ringFill" cx="43" cy="43" r="36" fill="none" stroke="#0f7b5f" stroke-width="9"
+                stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 43 43)"/>
+        <text id="ringTxt" x="43" y="49" text-anchor="middle" font-size="16" font-weight="700" fill="#0b5c47">0/0</text>
+      </svg>
+      <div class="nums"><b id="meStreak">0 天</b><span>连续学习（断一天不清零惩罚，接着学就续上）</span></div>
+    </div>
+    <div class="card" id="doneList"><p class="page-sub" style="margin:0">还没有通关的章，去地图开第一关吧</p></div>
+    <div class="card link-row"><span style="font-size:14px">错题都收进站内错题本了</span><a href="index.html">去错题本 ›</a></div>
+  </div>
+</div>
+
+<nav class="tabbar">
+  <button id="tabMap" class="on"><span class="ic">🗺️</span>地图</button>
+  <button id="tabMe"><span class="ic">🙂</span>我的</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+  /* ===== 常量 ===== */
+  var DATA_URL = './site_data_json/newbie-shuliang/shuliang-newbie-v1.json';
+  var K_PROG = 'ycgk-newbie-progress-v1';
+  var K_POINTS = 'yicheng-gk-points-v1';
+  var K_STUDY = 'yicheng-gk-study-v1';
+  var K_WSRC = 'yicheng-gk-wrong-src-v1';
+  var PASS_POINTS = 5;
+
+  /* ===== 小工具 ===== */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+  function today() { return new Date().toISOString().slice(0, 10); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ===== 数据与进度 ===== */
+  var DATA = null, PROG = null;
+  var cur = { ch: null, lesson: null };
+  var lessonState = null; /* 当前节临时状态 {videoStarted, answered:{idx:'ok'}} */
+
+  function loadProg() {
+    var p = lsGet(K_PROG);
+    if (!p || typeof p !== 'object') p = {};
+    p.lessons = (p.lessons && typeof p.lessons === 'object') ? p.lessons : {};
+    p.streakDays = p.streakDays || 0;
+    PROG = p;
+  }
+  function realChapters() {
+    return (DATA.chapters || []).filter(function (c) { return c && !c.plannedHidden && Array.isArray(c.lessons) && c.lessons.length > 0; });
+  }
+  function chapterDone(ch) {
+    return ch.lessons.length > 0 && ch.lessons.every(function (l) { return PROG.lessons[l.id] && PROG.lessons[l.id].done; });
+  }
+  function chapterOpen(ci) {
+    var reals = realChapters();
+    if (ci === 0) return true;
+    return chapterDone(reals[ci - 1]);
+  }
+  function touchStreak() {
+    var t = today();
+    if (PROG.lastActiveDate === t) return;
+    var y = new Date(); y.setDate(y.getDate() - 1);
+    var ys = y.toISOString().slice(0, 10);
+    PROG.streakDays = (PROG.lastActiveDate === ys) ? (PROG.streakDays + 1) : 1;
+    PROG.lastActiveDate = t;
+    saveProg();
+  }
+  function saveProg() { lsSet(K_PROG, PROG); }
+
+  /* ===== 积分（对齐站内 yicheng-gk-points-v1 结构） ===== */
+  function addPoints(amount, reason, detail) {
+    var p = lsGet(K_POINTS) || {};
+    p.balance = (p.balance || 0) + amount;
+    var t = today();
+    if (p.todayDate !== t) { p.todayEarned = 0; p.todayDate = t; }
+    if (amount > 0) p.todayEarned = (p.todayEarned || 0) + amount;
+    p.ledger = p.ledger || [];
+    p.ledger.unshift({ id: 'yc-' + Date.now(), time: new Date().toLocaleString('zh-CN', { hour12: false }).slice(0, 16), amount: amount, reason: reason, detail: detail });
+    p.ledger = p.ledger.slice(0, 30);
+    lsSet(K_POINTS, p);
+  }
+
+  /* ===== 错题本（ID 进 study-v1，来源标签进独立键，原结构不动） ===== */
+  function wrongAdd(qid, src) {
+    try {
+      var s = lsGet(K_STUDY) || {};
+      var wq = Array.isArray(s.wrongQuestions) ? s.wrongQuestions.slice() : [];
+      if (wq.indexOf(qid) === -1) { wq.push(qid); s.wrongQuestions = wq.slice(-200); lsSet(K_STUDY, s); }
+    } catch (e) {}
+    try {
+      var m = lsGet(K_WSRC) || {};
+      if (!m[qid]) { m[qid] = src; lsSet(K_WSRC, m); }
+    } catch (e) {}
+  }
+  function wrongRemove(qid) {
+    try {
+      var s = lsGet(K_STUDY) || {};
+      var wq = Array.isArray(s.wrongQuestions) ? s.wrongQuestions : [];
+      var i = wq.indexOf(qid);
+      if (i > -1) { wq.splice(i, 1); s.wrongQuestions = wq; lsSet(K_STUDY, s); }
+    } catch (e) {}
+  }
+
+  /* ===== 省考倒计时（小字，同款口径：下一战 3 月省考） ===== */
+  function renderCountdown() {
+    var d = null;
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var o = {}; parts.forEach(function (x) { o[x.type] = x.value; });
+      d = Math.round((Date.UTC(2027, 2, 15) - Date.UTC(+o.year, +o.month - 1, +o.day)) / 86400000);
+    } catch (e) {}
+    $('cdLine').textContent = (d && d > 0) ? ('⏳ 距3月省考（2027-03-15）还有 ' + d + ' 天 · 现在打基础正合适') : ('下一战：3月省考 · 现在打基础正合适');
+  }
+
+  /* ===== 导航 ===== */
+  function show(viewId) {
+    ['v-home', 'v-map', 'v-chapter', 'v-lesson', 'v-me'].forEach(function (v) { $(v).classList.toggle('on', v === viewId); });
+    var isMe = viewId === 'v-me';
+    $('tabMap').classList.toggle('on', !isMe);
+    $('tabMe').classList.toggle('on', isMe);
+    window.scrollTo(0, 0);
+  }
+  $('tabMap').addEventListener('click', function () { renderHome(); show('v-home'); });
+  $('tabMe').addEventListener('click', function () { renderMe(); show('v-me'); });
+  document.querySelectorAll('[data-nav]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-nav');
+      if (v === 'v-home') renderHome();
+      if (v === 'v-map') renderMap();
+      if (v === 'v-chapter' && cur.ch) renderChapter(cur.ch);
+      show(v);
+    });
+  });
+
+  /* ===== 屏1 首页 ===== */
+  function renderHome() {
+    var reals = realChapters();
+    var doneCnt = reals.filter(chapterDone).length;
+    $('progTxt').textContent = '保底已通关 ' + doneCnt + '/' + reals.length + ' 章';
+    $('progFill').style.width = (reals.length ? Math.round(doneCnt / reals.length * 100) : 0) + '%';
+    /* 继续学习：上次未完成的节 → 第一个未通关章的第一节 */
+    var target = null, targetCh = null;
+    if (PROG.lastLessonId) {
+      reals.forEach(function (c) { c.lessons.forEach(function (l) { if (l.id === PROG.lastLessonId && !(PROG.lessons[l.id] && PROG.lessons[l.id].done)) { target = l; targetCh = c; } }); });
+    }
+    if (!target) {
+      for (var i = 0; i < reals.length && !target; i++) {
+        if (!chapterOpen(i)) break;
+        for (var j = 0; j < reals[i].lessons.length && !target; j++) {
+          if (!(PROG.lessons[reals[i].lessons[j].id] && PROG.lessons[reals[i].lessons[j].id].done)) { target = reals[i].lessons[j]; targetCh = reals[i]; }
+        }
+      }
+    }
+    var btn = $('btnGo');
+    if (target) {
+      btn.disabled = false;
+      btn.textContent = '继续学习 · ' + target.lessonTitle;
+      btn.onclick = function () { openLesson(targetCh, target); };
+    } else if (reals.length && reals.every(chapterDone)) {
+      btn.disabled = false;
+      btn.textContent = '保底已全部通关 · 再练一遍';
+      btn.onclick = function () { openLesson(reals[0], reals[0].lessons[0]); };
+    } else {
+      btn.disabled = true; btn.textContent = '暂无可学内容';
+      btn.onclick = null;
+    }
+    /* 底部缩略地图：7 章节点 */
+    var mm = $('miniMap'); mm.innerHTML = '';
+    (DATA.chapters || []).forEach(function (c) {
+      var realsIdx = reals.indexOf(c);
+      var cls = 'node', ic = '·', txt = esc(c.name);
+      if (c.status === 'planned' || !c.lessons || !c.lessons.length) { ic = '🔒'; txt += '<br>规划'; }
+      else if (chapterDone(c)) { cls += ' done'; ic = '🏅'; }
+      else if (realsIdx === 0 || chapterOpen(realsIdx)) { cls += ' doing'; ic = '▶'; }
+      if (cur.ch && cur.ch.id === c.id) cls += ' cur';
+      var n = document.createElement('div');
+      n.className = cls;
+      n.innerHTML = '<div class="dot">' + ic + '</div>' + txt;
+      mm.appendChild(n);
+    });
+  }
+
+  /* ===== 屏2 地图 ===== */
+  function renderMap() {
+    var box = $('mapList'); box.innerHTML = '';
+    var reals = realChapters();
+    (DATA.chapters || []).forEach(function (c) {
+      var planned = (c.status === 'planned') || !c.lessons || !c.lessons.length;
+      var ri = reals.indexOf(c);
+      var open = !planned && chapterOpen(ri);
+      var done = !planned && chapterDone(c);
+      var card = document.createElement('div');
+      card.className = 'card ch-card' + (planned ? ' planned' : '') + (done ? ' done' : (open ? ' open' : ''));
+      var tags = '<i>保底</i><i>延伸</i><i>瞭望</i>';
+      var note = planned ? '规划中 · 内容制作后上线' : (done ? '已通关 🏅' : (open ? (c.note || '') : '通关上一章后解锁'));
+      card.innerHTML =
+        '<div class="badge">' + (planned ? '🔒' : (done ? '🏅' : (open ? '▶' : '🔒'))) + '</div>' +
+        '<div class="info"><b>' + esc(c.name) + '</b><div class="tags">' + (planned ? '' : tags) + '</div>' +
+        '<div class="lock-note">' + esc(note) + '</div></div>';
+      var btn = document.createElement('button');
+      btn.className = 'enter'; btn.type = 'button';
+      btn.textContent = planned ? '规划中' : (done ? '再练' : '进入本章');
+      if (planned) { btn.disabled = true; }
+      else { btn.addEventListener('click', function () { openChapter(c); }); }
+      card.appendChild(btn);
+      box.appendChild(card);
+    });
+  }
+
+  /* ===== 屏3 章页 ===== */
+  function openChapter(ch) {
+    cur.ch = ch;
+    renderChapter(ch);
+    show('v-chapter');
+  }
+  function renderChapter(ch) {
+    cur.ch = ch;
+    $('chName').textContent = ch.name;
+    $('chNote').textContent = ch.note || '';
+    var box = $('lessonList'); box.innerHTML = '';
+    ch.lessons.forEach(function (l) {
+      var rec = PROG.lessons[l.id];
+      var st = rec && rec.done ? 'done' : (rec ? 'doing' : '');
+      var card = document.createElement('div');
+      card.className = 'card lesson-card ' + st;
+      card.innerHTML =
+        '<div class="t"><b>' + esc(l.lessonTitle) + '</b><span>套路：' + esc(l.coreType) + '</span></div>' +
+        '<span class="st">' + (st === 'done' ? '已通关' : (st === 'doing' ? '学习中' : '未学')) + '</span>';
+      var btn = document.createElement('button');
+      btn.className = 'go'; btn.type = 'button';
+      btn.textContent = st === 'done' ? '再学' : '开始学习';
+      btn.addEventListener('click', function () { openLesson(ch, l); });
+      card.appendChild(btn);
+      box.appendChild(card);
+    });
+  }
+
+  /* ===== 屏4 学习页 ===== */
+  function openLesson(ch, lesson) {
+    cur.ch = ch; cur.lesson = lesson;
+    lessonState = { videoStarted: false, answered: {} };
+    PROG.lastChapterId = ch.id; PROG.lastLessonId = lesson.id;
+    saveProg(); touchStreak();
+    $('kwTxt').textContent = lesson.coreType;
+    /* 视频占位复位 */
+    $('videoBox').classList.remove('flash');
+    $('btnPlay').textContent = '▶';
+    $('videoTip').textContent = '点击播放（占位）';
+    /* 三段进度条 */
+    var segs = [['识别它', '0-30s'], ['最笨第一步', '30-95s'], ['变体长什么样', '95-125s']];
+    var sb = $('segBar'); sb.innerHTML = '';
+    segs.forEach(function (s, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<b>' + s[0] + '</b>' + s[1];
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(sb.children, function (x) { x.classList.remove('hot'); });
+        b.classList.add('hot');
+        var vb = $('videoBox');
+        vb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        vb.classList.add('flash');
+        setTimeout(function () { vb.classList.remove('flash'); }, 1200);
+        toast('片段「' + s[0] + '」· 正式版可从 ' + lesson.firstStepTs + 's 处看起');
+      });
+      sb.appendChild(b);
+    });
+    renderMiniQ(ch, lesson);
+    renderPrac(ch, lesson);
+    updatePass(ch, lesson);
+    show('v-lesson');
+  }
+
+  $('btnPlay').addEventListener('click', function () {
+    if (!lessonState) return;
+    if (!lessonState.videoStarted) {
+      lessonState.videoStarted = true;
+      $('btnPlay').textContent = '⏸';
+      $('videoTip').textContent = '已登记观看（占位）';
+      toast('视频施工中 · 正式版将配讲解视频');
+      touchStreak();
+      updatePass(cur.ch, cur.lesson);
+    } else {
+      toast('视频施工中 · 正式版将配讲解视频');
+    }
+  });
+
+  /* 迷你识别题：拿本节第一题的题干，认套路 */
+  function renderMiniQ(ch, lesson) {
+    var box = $('miniQ'); box.innerHTML = '';
+    if (!lesson.items || !lesson.items.length) return;
+    var first = lesson.items[0];
+    var pool = [];
+    (DATA.chapters || []).forEach(function (c) { (c.lessons || []).forEach(function (l) {
+      if (l.coreType && pool.indexOf(l.coreType) === -1) pool.push(l.coreType);
+      (l.items || []).forEach(function (it) { if (it.coreType && pool.indexOf(it.coreType) === -1) pool.push(it.coreType); });
+    }); });
+    if (pool.indexOf(first.coreType) === -1) pool.unshift(first.coreType);
+    var opts = pool.slice(0, 4);
+    if (opts.indexOf(first.coreType) === -1) { opts = [first.coreType].concat(opts.slice(0, 3)); }
+    opts.sort(function () { return Math.random() - 0.5; });
+    var q = document.createElement('div');
+    q.innerHTML = '<div class="q">🎯 迷你识别题：下面这道题，第一步该套哪个套路？</div><div class="stem">' + esc(first.stem) + '</div>';
+    opts.forEach(function (name) {
+      var b = document.createElement('button');
+      b.className = 'opt'; b.type = 'button'; b.textContent = name;
+      b.addEventListener('click', function () {
+        if (name === first.coreType) {
+          b.classList.add('ok');
+          Array.prototype.forEach.call(q.querySelectorAll('.opt'), function (x) { x.disabled = true; });
+          toast('认对了！就是「' + first.coreType + '」');
+        } else {
+          b.classList.add('no'); b.disabled = true;
+          toast('再想想：先看题里「和/差/倍」这些字眼');
+        }
+      });
+      q.appendChild(b);
+    });
+    box.appendChild(q);
+  }
+
+  /* 即时练 */
+  function renderPrac(ch, lesson) {
+    var box = $('pracList'); box.innerHTML = '';
+    (lesson.items || []).forEach(function (it, idx) {
+      var card = document.createElement('div');
+      card.className = 'card prac-item';
+      card.innerHTML = '<div class="stem"><b>' + (idx + 1) + '.</b> ' + esc(it.stem) + '</div>';
+      var opts = document.createElement('div');
+      it.options.forEach(function (op, oi) {
+        var b = document.createElement('button');
+        b.className = 'opt'; b.type = 'button'; b.textContent = String.fromCharCode(65 + oi) + '．' + op;
+        b.addEventListener('click', function () { answerPrac(ch, lesson, it, idx, oi, card, b); });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+      box.appendChild(card);
+    });
+  }
+  function answerPrac(ch, lesson, it, idx, oi, card, btn) {
+    touchStreak();
+    if (lessonState.answered[idx] === 'ok') return;
+    var qid = 'slnewbie-' + lesson.id + '-' + idx;
+    if (oi === it.correct) {
+      lessonState.answered[idx] = 'ok';
+      wrongRemove(qid);
+      Array.prototype.forEach.call(card.querySelectorAll('.opt'), function (x) { x.disabled = true; x.classList.remove('no'); });
+      btn.classList.add('ok');
+      var old = card.querySelector('.sol-card'); if (old) old.remove();
+      var sol = document.createElement('div');
+      sol.className = 'sol-card';
+      sol.innerHTML =
+        '<div class="st">解法卡 · ' + esc(it.coreType || lesson.coreType) + '</div>' +
+        '<div class="fs">' + esc(it.firstStep) + '</div>' +
+        '<div class="koujue">口诀收尾：先认「' + esc(it.coreType || lesson.coreType) + '」，第一步照着写——这一步落笔，题就解了一半。</div>';
+      var rp = document.createElement('button');
+      rp.className = 'replay'; rp.type = 'button'; rp.textContent = '如果这一步你写不出来，点这里重看 40 秒';
+      rp.addEventListener('click', function () {
+        var vb = $('videoBox');
+        vb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        vb.classList.add('flash');
+        setTimeout(function () { vb.classList.remove('flash'); }, 1200);
+        toast('回看「最笨第一步」片段（正式版从 ' + lesson.firstStepTs + 's 起）');
+      });
+      sol.appendChild(rp);
+      card.appendChild(sol);
+      updatePass(ch, lesson);
+    } else {
+      btn.classList.add('no'); btn.disabled = true;
+      wrongAdd(qid, '数量菜鸟-' + ch.name + '-' + lesson.coreType);
+      var hint = card.querySelector('.hint');
+      if (!hint) { hint = document.createElement('div'); hint.className = 'hint'; card.appendChild(hint); }
+      hint.innerHTML = '💡 提示：这题是「<b>' + esc(it.coreType || lesson.coreType) + '</b>」· ' + esc(it.distractorsNote || '换条路再试') + '（可重答，不扣分）';
+    }
+  }
+
+  function updatePass(ch, lesson) {
+    var total = (lesson.items || []).length;
+    var okCnt = Object.keys(lessonState.answered).filter(function (k) { return lessonState.answered[k] === 'ok'; }).length;
+    var ready = lessonState.videoStarted && total > 0 && okCnt === total;
+    var btn = $('btnPass');
+    btn.disabled = !ready;
+    btn.textContent = ready ? '本节通关 · 领 ' + PASS_POINTS + ' 积分' : '本节通关';
+    $('passNote').textContent = ready ? '条件齐了，点上面领积分！' : '通关条件：看过视频（' + (lessonState.videoStarted ? '✓' : '还没看') + '）+ 即时练全对（' + okCnt + '/' + total + '）';
+    btn.onclick = ready ? function () { doPass(ch, lesson); } : null;
+  }
+  function doPass(ch, lesson) {
+    PROG.lessons[lesson.id] = { done: 1, ts: Date.now() };
+    saveProg();
+    addPoints(PASS_POINTS, '菜鸟专区通关', '「' + ch.name + ' · ' + lesson.lessonTitle + '」通关 +' + PASS_POINTS);
+    toast('🎉 通关！+' + PASS_POINTS + ' 积分已入账');
+    renderChapter(ch);
+    show('v-chapter');
+  }
+
+  /* ===== 我的 ===== */
+  function renderMe() {
+    var reals = realChapters();
+    var doneCh = reals.filter(chapterDone);
+    $('ringTxt').textContent = doneCh.length + '/' + reals.length;
+    var C = 2 * Math.PI * 36;
+    $('ringFill').setAttribute('stroke-dashoffset', String(C * (1 - (reals.length ? doneCh.length / reals.length : 0))));
+    $('meStreak').textContent = (PROG.streakDays || 0) + ' 天';
+    var box = $('doneList'); box.innerHTML = '';
+    if (!doneCh.length) {
+      box.innerHTML = '<p class="page-sub" style="margin:0">还没有通关的章，去地图开第一关吧</p>';
+      return;
+    }
+    doneCh.forEach(function (c) {
+      var d = document.createElement('div');
+      d.className = 'card ability';
+      d.style.marginTop = '10px';
+      d.innerHTML = '<i>🏅</i>你现在能在「' + esc(c.name) + '」里做的第一步：<b>' + esc(c.lessons[0].coreType) + '</b>';
+      box.appendChild(d);
+    });
+  }
+
+  /* ===== 启动 ===== */
+  loadProg();
+  renderCountdown();
+  fetch(DATA_URL, { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(function (j) {
+      DATA = j;
+      renderHome();
+      renderMap();
+    })
+    .catch(function () {
+      $('app').insertAdjacentHTML('afterbegin', '<p class="load-err">内容加载失败，请刷新重试</p>');
+    });
+})();
+</script>
+</body>
+</html>
