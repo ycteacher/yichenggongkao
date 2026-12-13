@@ -141,6 +141,11 @@ input[type=tel]:focus { outline:none; border-color:var(--main); }
         <div class="mod"><b id="stSw">0</b><span>切屏记录</span></div>
         <div class="mod"><b id="stDone">0</b><span>已答题数</span></div>
       </div>
+      <div id="rankBox" style="margin-top:14px;background:#fff7ea;border:1.5px solid #e8d9b0;border-radius:12px;padding:12px 14px;text-align:left">
+        <div style="font-size:13.5px;font-weight:700;color:#8a6a1f">📊 实时排名 <span style="font-weight:400;font-size:11.5px;color:#a09070">每分钟自动刷新</span></div>
+        <div id="rankLine" style="margin-top:6px;font-size:13.5px;color:#5a4a2a;font-weight:700">排名统计中…</div>
+        <div id="rankList" style="margin-top:6px;font-size:12.5px;color:#6a5a3a;line-height:1.9"></div>
+      </div>
       <button id="revBtn" class="btn hide">查看逐题解析</button>
       <p class="muted" style="margin-top:10px" id="revNote">全场 21:00 考试结束后统一开放逐题解析，本页到时可刷新查看。</p>
     </div>
@@ -468,6 +473,40 @@ function enterResult(rec, auto, modScore, doneCnt){
     }, 30000);
   }
   $('revBtn').onclick = showReview;
+  /* 实时排名：交卷即公布，每分钟刷新 */
+  if (rankTimer) clearInterval(rankTimer);
+  updateRank();
+  rankTimer = setInterval(updateRank, 60000);
+}
+var rankTimer = null;
+function updateRank(){
+  var line = $('rankLine'), list = $('rankList');
+  poolRead(SCORE_POOL, function(d){
+    if (!d || d.v !== 1 || !d.p) { line.textContent = '排名数据暂时读不到，稍后自动重试'; list.innerHTML = ''; return; }
+    var keys = Object.keys(d.p);
+    if (!keys.length) { line.textContent = '暂无人交卷，你可能是第一个！'; list.innerHTML = ''; return; }
+    var arr = keys.map(function(k){
+      var r = d.p[k] || {};
+      return { k: k, s: (r.s || 0) | 0, du: r.du || 0, t: r.t || 0 };
+    });
+    arr.sort(function(x, y){ return y.s - x.s || x.du - y.du || x.t - y.t; });
+    var myIdx = -1;
+    for (var i = 0; i < arr.length; i++) { if (arr[i].k === phone) { myIdx = i; break; } }
+    if (myIdx >= 0) {
+      line.textContent = '你的成绩 ' + arr[myIdx].s + ' 分，目前排第 ' + (myIdx + 1) + ' 名 / 共 ' + arr.length + ' 人交卷';
+    } else {
+      line.textContent = '共 ' + arr.length + ' 人已交卷，你的成绩正在同步…';
+    }
+    var html = '';
+    arr.slice(0, 10).forEach(function(r, i){
+      var me = (i === myIdx) ? ' 👈' : '';
+      html += '<div>第' + (i + 1) + '名 · 尾号' + String(r.k).slice(-4) + ' · ' + r.s + '分' + me + '</div>';
+    });
+    if (arr.length > 10 && myIdx >= 10) {
+      html += '<div>…</div><div>第' + (myIdx + 1) + '名 · 尾号' + String(arr[myIdx].k).slice(-4) + ' · ' + arr[myIdx].s + '分 👈</div>';
+    }
+    list.innerHTML = html;
+  });
 }
 function showReview(){
   var list = $('revList'); list.innerHTML = '';
@@ -502,3 +541,4 @@ function showReview(){
 </script>
 </body>
 </html>
+
