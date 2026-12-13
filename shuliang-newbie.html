@@ -133,13 +133,40 @@
   .cd-badge .cd-num { font-size: 20px; font-weight: 800; line-height: 1; }
   @media (max-width: 540px) { .cd-badge .cd-date { display: none; } }
 
-  .home-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 16px; }
+  /* 成哥陪跑行：微缩头像+一句话陪伴 */
+  .hero-escort {
+    position: relative; display: flex; align-items: center; gap: 10px;
+    margin-top: 16px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.25);
+  }
+  .escort-ava {
+    flex: none; width: 32px; height: 32px; border-radius: 50%; overflow: hidden;
+    border: 2px solid rgba(255,255,255,.65); box-shadow: 0 2px 8px rgba(0,0,0,.25); background: #ffd9b3;
+  }
+  .escort-ava svg { width: 100%; height: 100%; display: block; }
+  .hero-escort .escort-txt { font-size: 13px; line-height: 1.55; color: rgba(255,255,255,.95); }
+  .hero-escort .escort-txt b { color: #ffce3d; }
+
+  .home-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
   .home-actions .btn { min-height: 52px; }
   .btn.go-btn {
     background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
     box-shadow: 0 6px 16px rgba(37, 99, 235, .35);
     font-size: 17px;
   }
+  /* 「看通关地图」弱化为文字链 */
+  .btn.map-link {
+    background: none; box-shadow: none; border: 0; color: var(--blue);
+    font-size: 13px; min-height: 30px; padding: 4px 8px; text-decoration: underline;
+    text-underline-offset: 3px; align-self: center;
+  }
+  .btn.map-link:active { background: var(--blue-soft); border-radius: 8px; }
+  /* 成哥叮嘱通栏卡：浅灰底+虚线框 */
+  .advice-card {
+    grid-column: 1 / -1; margin-top: 2px;
+    background: #f6f8fb; border: 1.5px dashed #c3cfdf; border-radius: 14px;
+    padding: 13px 16px; color: #4b5563; font-size: 14px; line-height: 1.75;
+  }
+  .advice-card b { color: #374151; }
 
   /* 学习路径缩略图：7节点横排+连线 */
   .path-card { background: linear-gradient(180deg, #fbfdff 0%, #f2f6fc 100%); }
@@ -160,6 +187,12 @@
   .mini-map .node.cur .dot { border-color: var(--blue); }
   .mini-map .node.planned .dot { background: #e3e8ef; color: #66748a; }
   .mini-map .node .lock-tag { display: block; font-size: 10px; color: #8a97a8; margin-top: 1px; }
+  .mini-map .node .now-tag {
+    display: block; font-size: 10px; color: var(--blue); font-weight: 700; margin-top: 1px;
+    animation: nowblink 1.8s ease-in-out infinite;
+  }
+  @keyframes nowblink { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+  .mini-map .node .lock-hint { display: block; font-size: 9px; color: #a9b4c4; margin-top: 2px; line-height: 1.4; }
   @keyframes nodepulse {
     0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, .35); }
     50% { box-shadow: 0 0 0 7px rgba(37, 99, 235, 0); }
@@ -173,16 +206,28 @@
     display: inline-flex; align-items: center; justify-content: center; font-size: 10px;
   }
   .path-hint { margin-top: 8px; font-size: 12px; color: var(--sub); }
+  .lock-hint-m { display: none; }
 
-  /* 「每节怎么学」说明卡：浅黄引导风 */
+  /* 「三步法」说明卡：浅黄引导风 + 全局进度条 */
   .howto-card { background: #fff9e6; border: 1.5px dashed #e8d49a; }
+  .howto-card b.ht { display: block; font-size: 15px; margin-bottom: 13px; }
+  .howto-list { display: flex; flex-direction: column; gap: 12px; }
   .howto { display: flex; gap: 10px; align-items: flex-start; }
   .howto .no {
     flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--blue-soft);
     color: var(--blue-deep); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;
   }
   .howto .txt { font-size: 14px; }
-  .howto .txt span { display: block; font-size: 12px; color: var(--sub); margin-top: 2px; }
+  .howto .txt b { display: block; }
+  .howto .txt span { display: block; font-size: 12.5px; color: var(--sub); margin-top: 2px; line-height: 1.6; }
+  .prog-wrap { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #e8d49a; }
+  .prog-bar { height: 12px; background: #fff; border: 1px solid #eadfba; border-radius: 999px; overflow: hidden; }
+  .prog-bar i {
+    display: block; height: 100%; width: 0;
+    background: linear-gradient(90deg, #22c55e, #2563eb); border-radius: 999px; transition: width .6s ease;
+  }
+  .prog-txt { margin-top: 8px; font-size: 13px; color: var(--ink); }
+  .prog-txt b { color: var(--green); }
 
   /* ===== 通关地图：竖线路径 ===== */
   .tl { position: relative; margin-top: 6px; padding-left: 26px; }
@@ -403,8 +448,8 @@
     .hero-card h1 { font-size: 34px; }
     .hero-card .promise { font-size: 17px; margin-top: 10px; }
     .hero-card .kicker { font-size: 13px; letter-spacing: 4px; }
-    .home-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; align-items: start; }
-    .home-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; grid-column: 1 / -1; }
+    .home-cols { display: grid; grid-template-columns: 3fr 2fr; gap: 0 24px; align-items: start; }
+    .home-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; grid-column: 1 / -1; }
     .mini-map { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 8px; margin-top: 16px; }
     .mini-map .link { display: none; }
     .mini-map .node { font-size: 12px; }
@@ -416,6 +461,16 @@
     #mapList .tl-item { margin-top: 0; }
     #mapList .tl-item .pip { display: none; }
     .vbox { height: 320px; }
+  }
+  /* ===== 平板 900–1279px：首页同样双栏（路径左、三步法右） ===== */
+  @media (min-width: 900px) and (max-width: 1279.9px) {
+    .home-cols { display: grid; grid-template-columns: 3fr 2fr; gap: 0 20px; align-items: start; }
+    .home-actions { grid-column: 1 / -1; }
+  }
+  /* <1280px 节点窄：逐节点锁提示收起，改用图例下通栏提示 */
+  @media (max-width: 1279.9px) {
+    .mini-map .node .lock-hint { display: none; }
+    .lock-hint-m { display: block; }
   }
   /* ===== 手机 <900px：单列 + 底部固定按钮 + 顶部返回/进度 ===== */
   @media (max-width: 899.9px) {
@@ -454,6 +509,7 @@
     .view.on { animation: none; }
     .drawer, .toast, .btn, .opts button, .segbar button { transition: none; }
     .mini-map .node.doing .dot, .mnode.cur .pip { animation: none; }
+    .mini-map .node .now-tag { animation: none; }
   }
 </style>
 </head>
@@ -508,6 +564,10 @@
             </svg>
           </div>
         </div>
+        <div class="hero-escort">
+          <span class="escort-ava" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#ffd9b3"/><path d="M7 17 q2 -13 13 -13 q11 0 13 11 q-7 -6 -15 -4 q-9 2 -11 6z" fill="#3b2f2f"/><circle cx="14" cy="21" r="2" fill="#3b2f2f"/><circle cx="26" cy="21" r="2" fill="#3b2f2f"/><path d="M14 28 q6 -4 12 0" stroke="#3b2f2f" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+          <div class="escort-txt"><b>成哥陪跑</b>：每天只学一点点，考场多拿保底分。</div>
+        </div>
       </div>
       <div>
         <div class="card path-card">
@@ -519,24 +579,38 @@
             <span class="lg"><span class="sw" style="background:#e3e8ef;color:#66748a">🔒</span>未解锁</span>
             <span class="lg"><span class="sw" style="background:#f3f5f8;color:#c3ccd6">·</span>规划中</span>
           </div>
+          <p class="path-hint lock-hint-m">🔒 未解锁的章节：学完上一关自动解锁，别急</p>
           <p class="path-hint">点节点直达对应章节</p>
         </div>
       </div>
       <div>
         <div class="card howto-card">
-          <div class="howto">
-            <span class="no">?</span>
-            <div class="txt">
-              每节怎么学？
-              <span>看视频 → 做随堂题（即点即判）→ 全对通关，解锁下一节。</span>
+          <b class="ht">别怕基础差，就按这三步走</b>
+          <div class="howto-list">
+            <div class="howto">
+              <span class="no">1</span>
+              <div class="txt"><b>看视频</b><span>只教最笨的第一步，不讲秒杀。</span></div>
             </div>
+            <div class="howto">
+              <span class="no">2</span>
+              <div class="txt"><b>做随堂题</b><span>点选立刻判对错，绝不让你蒙。</span></div>
+            </div>
+            <div class="howto">
+              <span class="no">3</span>
+              <div class="txt"><b>看解析</b><span>听不懂？点击跳转视频，讲到你懂。</span></div>
+            </div>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-bar"><i id="progFill"></i></div>
+            <p class="prog-txt">你的当前进度：<b id="progTxt">已拿下 0 个保底分</b>，继续加油！</p>
           </div>
         </div>
       </div>
       <div class="home-actions">
         <button class="btn go-btn" id="btnGo">继续学习</button>
-        <button class="btn ghost" id="btnMap">看通关地图</button>
+        <button class="btn map-link" id="btnMap">看通关地图</button>
       </div>
+      <div class="advice-card"><b>成哥叮嘱：</b>别管难题，先把最简单的基础分死死攥在手里！哪怕离开学校10年，初中数学水平就能听懂。</div>
     </div>
   </div>
 </div>
@@ -853,9 +927,12 @@
       else if (done) ic = '✓';
       else if (open) ic = '📘';
       if (S.ch && S.ch.id === c.id && curView === 'lesson') cls += ' cur';
+      var extra = '';
+      if (planned) extra = '<span class="lock-tag">未解锁</span><span class="lock-hint">学完上一关自动解锁，别急</span>';
+      else if (open && !done) extra = '<span class="now-tag">▶ 当前学习</span>';
       var n = document.createElement('button');
       n.type = 'button'; n.className = cls;
-      n.innerHTML = '<div class="dot">' + ic + '</div>' + esc(c.name) + (planned ? '<span class="lock-tag">未解锁</span>' : '');
+      n.innerHTML = '<div class="dot">' + ic + '</div>' + esc(c.name) + extra;
       n.addEventListener('click', function () {
         if (planned) { toast('「' + c.name + '」规划中 · 内容制作后上线'); return; }
         if (!open) { toast('先通关上一章'); return; }
@@ -868,6 +945,12 @@
         mm.appendChild(lk);
       }
     });
+    /* 全局进度条：已通关的保底章数 */
+    var doneN = 0;
+    reals.forEach(function (c) { if (chapterDone(c)) doneN++; });
+    var pf = $('progFill'), pt = $('progTxt');
+    if (pf) pf.style.width = (reals.length ? Math.round(doneN / reals.length * 100) : 0) + '%';
+    if (pt) pt.textContent = '已拿下 ' + doneN + ' 个保底分';
   }
 
   /* ===== 通关地图：竖线时间线 ===== */
