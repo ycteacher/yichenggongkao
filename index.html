@@ -6835,8 +6835,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-mo-cd-t{font-size:13px;font-weight:700;letter-spacing:1px;opacity:.92}',
     '.yc-mo-cd-v{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px}',
     '.yc-mo-cd-v small{font-size:13px;font-weight:600;opacity:.85;margin-left:6px}',
-    '.yc-mo-hero{display:grid;grid-template-columns:1fr 340px;gap:22px;background:#fff;border:1px solid #EEF1F5;border-radius:16px;padding:26px 28px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.03)}',
-    '@media(max-width:1023px){.yc-mo-hero{grid-template-columns:1fr}}',
+    '.yc-mo-hero{display:block;background:#fff;border:1px solid #EEF1F5;border-radius:16px;padding:26px 28px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.03)}',
     '.yc-mo-hero img{width:100%;height:100%;object-fit:contain;max-height:220px;border-radius:12px;background:#FAFBFC}',
     '.yc-mo-kick{font-size:12.5px;color:#C8102E;font-weight:700;letter-spacing:2px;margin-bottom:10px}',
     '.yc-mo-hero h2{font-size:30px;font-weight:800;color:#1F2937;margin:0 0 10px;letter-spacing:1px}',
@@ -6855,6 +6854,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-mo-list li{display:flex;gap:18px;padding:13px 0;border-bottom:1px solid #F3F4F6;font-size:13.5px;color:#4B5563;line-height:1.7}',
     '.yc-mo-list li:last-child{border-bottom:none}',
     '.yc-mo-list .k{flex:none;width:84px;font-weight:700;color:#1F2937}',
+    '.yc-mo-list .v{flex:1;min-width:0}',
+    '.yc-mo-list .v b{color:#C8102E;font-weight:700}',
     '.yc-mo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}',
     '@media(max-width:1023px){.yc-mo-grid{grid-template-columns:1fr}}',
     '.yc-mo-prize{background:#fff;border:1px solid #EEF1F5;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.03);display:flex;flex-direction:column}',
@@ -6872,6 +6873,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-mo-rules2 li:last-child{border-bottom:none}',
     '.yc-mo-rules2 li::before{content:"";position:absolute;left:4px;top:19px;width:8px;height:8px;border-radius:2px;background:#C8102E;transform:rotate(45deg)}',
     '.yc-mo-rules2 li strong{color:#1F2937}',
+    '.yc-mo-rules2 li b{color:#1F2937}',
     '.yc-mo-form{background:#fff;border:1px solid #EEF1F5;border-radius:14px;padding:26px 28px;margin-bottom:26px;box-shadow:0 1px 3px rgba(0,0,0,.03)}',
     '.yc-mo-form h3{font-size:18px;font-weight:800;color:#1F2937;margin:0 0 6px}',
     '.yc-mo-form .sub{font-size:12.5px;color:#9CA3AF;margin-bottom:22px}',
@@ -6880,6 +6882,10 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-mo-fld label{display:block;font-size:12.5px;color:#4B5563;font-weight:600;margin-bottom:7px}',
     '.yc-mo-fld select,.yc-mo-fld input{width:100%;height:40px;border:1px solid #E8ECF2;border-radius:9px;padding:0 12px;font-family:inherit;font-size:13.5px;box-sizing:border-box;background:#FAFBFC;color:#1F2937}',
     '.yc-mo-fld select:focus,.yc-mo-fld input:focus{border-color:#C8102E;outline:none;background:#fff}',
+    '.yc-mo-flbl{display:block;font-size:12.5px;color:#4B5563;font-weight:600;margin-bottom:7px}',
+    '.yc-mo-mods{display:flex;gap:18px;flex-wrap:wrap}',
+    '.yc-mo-mods label{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#1F2937;font-weight:600;margin-bottom:0}',
+    '.yc-mo-mods input{accent-color:#C8102E;width:16px;height:16px;flex:none}',
     '.yc-mo-camp{border:1px solid #EEF1F5;border-radius:10px;padding:13px 16px;display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:#6B7280;line-height:1.7;margin-top:18px}',
     '.yc-mo-camp input{margin-top:2px;accent-color:#C8102E}',
     '.yc-mo-go{width:100%;margin-top:20px;padding:14px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,#C8102E,#E8543E);border:none;border-radius:10px;cursor:pointer;letter-spacing:2px;box-shadow:0 4px 14px rgba(200,16,46,.2);font-family:inherit}',
@@ -6897,7 +6903,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-mo-mask{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:1200;display:none;align-items:center;justify-content:center}',
     '.yc-mo-mask.show{display:flex}',
     'html[data-theme="dark"] .yc-mo-list,html[data-theme="dark"] .yc-mo-grid .yc-mo-prize,html[data-theme="dark"] .yc-mo-form,html[data-theme="dark"] .yc-mo-done,html[data-theme="dark"] .yc-mo-rules2,html[data-theme="dark"] .yc-mo-notice{background:#1d2025;border-color:#2a2d33}',
-    'html[data-theme="dark"] .yc-mo-hero,html[data-theme="dark"] .yc-mo-list li b,html[data-theme="dark"] .yc-mo-sec-h,html[data-theme="dark"] .yc-mo-prize h3,html[data-theme="dark"] .yc-mo-rules2 li strong,html[data-theme="dark"] .yc-mo-form h3,html[data-theme="dark"] .yc-mo-done b{color:#E8EAED}',
+    'html[data-theme="dark"] .yc-mo-hero,html[data-theme="dark"] .yc-mo-list li b,html[data-theme="dark"] .yc-mo-sec-h,html[data-theme="dark"] .yc-mo-prize h3,html[data-theme="dark"] .yc-mo-rules2 li b,html[data-theme="dark"] .yc-mo-rules2 li strong,html[data-theme="dark"] .yc-mo-form h3,html[data-theme="dark"] .yc-mo-done b{color:#E8EAED}',
     /* 全量照搬BALA施工令新增视图：三步判断/测评/收藏/笔记/时政/常识/知识拆解/计划/AI占位/内嵌页 */
     '.yc-steps .yc-step{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:20px 22px;margin-bottom:14px}',
     '.yc-steps .yc-step b{flex:none;width:30px;height:30px;border-radius:50%;background:#EAF4EC;color:#15803D;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}',
@@ -8039,9 +8045,13 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     cdWrap.appendChild(cdT); cdWrap.appendChild(cdV);
     colMain.appendChild(cdWrap);
     var OPEN_AT = new Date('2026-12-13T19:00:00').getTime();
+    var END_AT = new Date('2026-12-13T21:00:00').getTime();
     function tickCd() {
-      var diff = OPEN_AT - Date.now();
-      if (diff <= 0) { cdV.textContent = '已开考'; return; }
+      var now = Date.now();
+      if (now >= END_AT) { cdT.textContent = '本场考试'; cdV.textContent = '已结束'; return; }
+      var diff = OPEN_AT - now;
+      if (diff <= 0) { cdT.textContent = '本场考试'; cdV.textContent = '进行中'; return; }
+      cdT.textContent = '距开考';
       var d = Math.floor(diff / 86400000), h = Math.floor(diff % 86400000 / 3600000), m = Math.floor(diff % 3600000 / 60000), s = Math.floor(diff % 60000 / 1000);
       cdV.textContent = d + '天 ' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
     }
@@ -8063,7 +8073,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     function sec(h) { var t = el('h2', 'yc-mo-sec-h', h); colMain.appendChild(t); return t; }
     function list(items) {
       var ul = el('ul', 'yc-mo-list');
-      items.forEach(function (it) { var li = el('li', '', '<b>' + it.k + '</b>' + it.v); ul.appendChild(li); });
+      items.forEach(function (it) { var li = el('li', '', '<span class="k">' + it.k + '</span><span class="v">' + it.v + '</span>'); ul.appendChild(li); });
       colMain.appendChild(ul);
     }
     /* 考试安排 */
@@ -8104,7 +8114,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     });
     /* 防作弊规则 */
     sec('防作弊规则');
-    var rules = el('ul', 'yc-mo-rules');
+    var rules = el('ul', 'yc-mo-rules2');
     [
       '<b>全网统一开考</b>：固定时间开考，倒计时结束自动收卷，开考与交卷时间全程留痕。',
       '<b>切屏检测</b>：考试中切出页面即被记录，切屏次数与离开时长计入成绩单，并在切屏瞬间弹出提醒。',
@@ -8120,15 +8130,15 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     formSec.id = 'ycMoFormSec';
     var fld = el('div', 'yc-mo-fields');
     fld.innerHTML =
-      '<div class="yc-mo-fld"><span class="yc-mo-st">备考方向（单选）</span>' +
+      '<div class="yc-mo-fld"><span class="yc-mo-flbl">备考方向（单选）</span>' +
       '<div class="yc-mo-mods"><label><input type="radio" name="ycMoDir" value="省考" checked>省考</label>' +
       '<label><input type="radio" name="ycMoDir" value="事业编">事业编</label>' +
       '<label><input type="radio" name="ycMoDir" value="两者都考">两者都考</label></div></div>' +
-      '<div class="yc-mo-fld"><span class="yc-mo-st">所在省份（选填，用于赛后分省统计）</span>' +
+      '<div class="yc-mo-fld"><span class="yc-mo-flbl">所在省份（选填，用于赛后分省统计）</span>' +
       '<select id="ycMoProv"><option value="">不填</option>' +
       ['北京','天津','河北','山西','内蒙古','辽宁','吉林','黑龙江','上海','江苏','浙江','安徽','福建','江西','山东','河南','湖北','湖南','广东','广西','海南','重庆','四川','贵州','云南','西藏','陕西','甘肃','青海','宁夏','新疆'].map(function (x) { return '<option>' + x + '</option>'; }).join('') +
       '</select></div>' +
-      '<div class="yc-mo-fld"><span class="yc-mo-st">手机号（必填，须与站内注册一致）</span>' +
+      '<div class="yc-mo-fld"><span class="yc-mo-flbl">手机号（必填，须与站内注册一致）</span>' +
       '<input type="tel" id="ycMoPhone" maxlength="11" placeholder="请输入 11 位手机号" inputmode="numeric"></div>' +
       '<label class="yc-mo-camp"><input type="checkbox" id="ycMoCamp" checked><span><b>参加 3 天刷题训练营（默认参加）</b>：12 月 10–12 日连续三晚，亿成老师直播带练；勾选后 24 小时内收到邀约短信，凭手机号建档排课。参加过体验课 / 训练营的手机号提交时会自动取消本项，只报模考。</span></label>' +
       '<button class="yc-mo-go" id="ycMoGo" type="button">立即报名</button>' +
@@ -8205,7 +8215,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     sec('考前加餐：3 天刷题训练营');
     var campIntro = el('div', 'yc-mo-camp');
     campIntro.innerHTML = '<p>光考一场不够？报名时勾选「参加训练营」，即可预约亿成老师的 3 天冲刺带练课——<b>12月10日、11日、12日连续三晚</b>，老师带你疯狂刷题、狂学技巧。</p>' +
-      '<ul class="yc-mo-rules">' +
+      '<ul class="yc-mo-rules2">' +
       '<li><b>第 1 天（12 月 10 日晚）· 言语理解 + 判断推理</b>：一节课 3～4 小时，讲一道练一道</li>' +
       '<li><b>第 2 天（12 月 11 日晚）· 常识 + 政治理论</b>：高频考点串讲，边讲边刷</li>' +
       '<li><b>第 3 天（12 月 12 日晚）· 数量关系 + 资料分析</b>：速算技巧当堂上手，理科弱项重点带练</li>' +
