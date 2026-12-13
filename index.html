@@ -1661,7 +1661,8 @@ document.addEventListener('click', function(e){
     {id:"g3",name:"加湿器",cost:12000,kind:"goods",desc:"桌面静音款，备考宿舍必备"},
     {id:"g4",name:"智能电饭煲",cost:25000,kind:"goods",desc:"家用迷你款"},
     {id:"g5",name:"小米平板",cost:80000,kind:"goods",desc:"刷题看课两不误"},
-    {id:"g6",name:"千元手机",cost:200000,kind:"goods",desc:"红米/荣耀新款，上岸换机"}
+    {id:"g6",name:"千元手机",cost:200000,kind:"goods",desc:"红米/荣耀新款，上岸换机"},
+    {id:"a1",name:"AI 对话次数包",cost:50,kind:"service",desc:"兑换后今日 AI 对话次数 +10"}
   ];
   function getRedeems(){ return ls("yicheng-gk-redeems-v1") || []; }
   function saveRedeems(r){ ls("yicheng-gk-redeems-v1", r); }
@@ -1738,14 +1739,14 @@ document.addEventListener('click', function(e){
     var p=getPoints(), bal=p.balance||0, done=[];
     getRedeems().forEach(function(x){ done.push(x.itemId); });
     var items=SHOP_ITEMS.map(function(it){
-      var has=done.indexOf(it.id)>-1, can=bal>=it.cost, btn;
+      var has=done.indexOf(it.id)>-1&&it.id!=="a1", can=bal>=it.cost, btn;
       if(has) btn='<span class="yc-shop-done">已兑换 ✓</span>';
       else if(can) btn='<button class="yc-shop-btn" data-rid="'+it.id+'">立即兑换</button>';
       else btn='<span class="yc-shop-lack">还差 '+(it.cost-bal)+' 分</span>';
       return '<div class="yc-shop-item"><div class="yc-shop-l"><div class="yc-shop-nm">'+esc(it.name)+(it.kind==="service"?'<i class="yc-shop-tag">服务</i>':'<i class="yc-shop-tag goods">实物</i>')+'</div><div class="yc-shop-ds">'+esc(it.desc)+'</div></div><div class="yc-shop-r"><div class="yc-shop-pv">'+it.cost+' 分</div>'+btn+'</div></div>';
     }).join("");
     modal.innerHTML=
-      '<h3>积分兑换商城</h3><span class="yc-tagline">当前余额 '+bal+' 分 · 每档限兑 1 次</span>'+
+      '<h3>积分兑换商城</h3><span class="yc-tagline">当前余额 '+bal+' 分 · 每档限兑 1 次（AI 对话次数包可重复兑换）</span>'+
       '<div class="yc-shop-list">'+items+'</div>'+
       '<div class="yc-shop-note">积分怎么来：每天打卡 +2；刷题/答对每题 +1（每天最多 100 分）；邀请同学 +50/人。兑换成功后会生成订单号，亿成老师收到后尽快落实：服务类 24 小时内联系你排期；实物类发货前通知你填收货信息，都会通过站内消息通知你。实物兑换需已注册手机号，老师发放前会核对积分记录。</div>'+
       '<button class="yc-shop-link" id="ycMyRedeems">我的兑换记录 ›</button>'+
@@ -1760,7 +1761,7 @@ document.addEventListener('click', function(e){
   function redeemConfirm(id){
     var it=shopItem(id); if(!it) return;
     var p=getPoints(), bal=p.balance||0;
-    if(getRedeems().some(function(x){return x.itemId===id})){ openShop(); return; }
+    if(id!=="a1"&&getRedeems().some(function(x){return x.itemId===id})){ openShop(); return; }
     if(bal<it.cost){
       modal.innerHTML=
         '<h3>积分还不够</h3>'+
@@ -1786,7 +1787,7 @@ document.addEventListener('click', function(e){
   function redeemDo(id){
     var it=shopItem(id); if(!it) return;
     var p=getPoints();
-    if((p.balance||0)<it.cost || getRedeems().some(function(x){return x.itemId===id})){ openShop(); return; }
+    if((p.balance||0)<it.cost || (id!=="a1"&&getRedeems().some(function(x){return x.itemId===id}))){ openShop(); return; }
     /* 实物类需已注册手机号（注册是唯一凭证，老师凭档案核实发放） */
     if(it.kind==="goods"){
       var accRd=null;
@@ -1801,6 +1802,18 @@ document.addEventListener('click', function(e){
       }
     }
     addPoints(-it.cost,"积分兑换","兑换「"+it.name+"」");
+    /* AI 对话次数包（12-13 站长令）：兑换成功立即给今日 AI 聊天加 10 次（写 ycgk-aichat-quota-v1 的 extra，当日有效） */
+    if(it.id==="a1"){
+      try{
+        var qk="ycgk-aichat-quota-v1", dq=new Date();
+        var qtoday=dq.getFullYear()+"-"+("0"+(dq.getMonth()+1)).slice(-2)+"-"+("0"+dq.getDate()).slice(-2);
+        var q=null;
+        try{ q=JSON.parse(localStorage.getItem(qk)||"null"); }catch(e){ q=null; }
+        if(!q||q.date!==qtoday) q={date:qtoday,free:5,extra:0};
+        q.extra=(q.extra||0)+10;
+        localStorage.setItem(qk,JSON.stringify(q));
+      }catch(e){}
+    }
     /* 积分流水快照随订单上报：老师后台可核对积分来源，异常订单不发货 */
     var ptsSnap=null;
     try{
@@ -1815,7 +1828,9 @@ document.addEventListener('click', function(e){
   function openRedeemDone(rec){
     var steps;
     var qrBlock='<div style="text-align:center;margin:10px 0 2px"><img src="./assets/wx-qr-yicheng.jpg" alt="亿成老师微信二维码" style="width:180px;height:auto;border-radius:12px;border:1px solid var(--yc-line);display:inline-block"><div style="font-size:11px;color:var(--yc-mut);margin-top:4px">长按识别加微信 · 备注「积分兑换」· 微信号 mshongwen</div></div>';
-    if(rec.kind==="service"){
+    if(rec.itemId==="a1"){
+      steps='<div class="yc-rd-step"><b>✓</b><span>今日 AI 对话次数已 <b>+10</b>，回到 AI 聊天页即可继续提问（当日有效）</span></div>';
+    }else if(rec.kind==="service"){
       steps='<div class="yc-rd-step"><b>1</b><span>亿成老师会在 <b>24 小时内</b>通过站内消息联系你，和你约时间（批改 / 咨询都是老师亲自来）</span></div>'+
             '<div class="yc-rd-step"><b>2</b><span>着急的话，<b>长按识别下方二维码</b>加老师微信，备注「积分兑换」优先安排</span></div>'+qrBlock;
     }else{
