@@ -2071,6 +2071,34 @@ document.addEventListener('click', function(e){
     else anchor.parentNode.insertBefore(card, anchor);
   }
 
+  /* ---------- 数量关系菜鸟专区入口卡片（12-14 站长令：专区已上线但首页无入口） ---------- */
+  function addNewbieCard(){
+    if (document.getElementById("yc-newbie-card")) return;
+    var anchor = document.getElementById("yc-mock-card"), mode = "after";
+    if (!anchor || !anchor.parentNode) {
+      var dui = document.getElementById("yc-dui-card");
+      if (dui && dui.parentNode) { anchor = dui; mode = "before"; }
+      else {
+        var scan = document.getElementById("yc-scan-card");
+        if (scan && scan.parentNode) { anchor = scan; mode = "before"; }
+        else return;
+      }
+    }
+    var card = document.createElement("div");
+    card.id = "yc-newbie-card";
+    card.style.cssText = "display:flex;align-items:center;gap:12px;padding:14px 16px;margin:10px 0;border-radius:16px;background:linear-gradient(135deg,#1E40AF,#2E5BFF 55%,#3B82F6);color:#fff;box-shadow:0 4px 14px rgba(46,91,255,.3);cursor:pointer";
+    card.innerHTML =
+      '<span style="font-size:26px">🧮</span>' +
+      '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">数量关系·菜鸟专区 <span style="font-size:10px;background:rgba(255,255,255,.28);border-radius:99px;padding:2px 7px;vertical-align:2px;margin-left:4px">NEW</span></div>' +
+      '<div style="font-size:12px;opacity:.96;margin-top:3px">从「看到数量就跳过」到「敢挑3—5道题」<br>通关地图 · 三步精讲 · 只判第一步，零基础也能走</div></div>' +
+      '<span style="font-size:13px;font-weight:700;background:#fff;color:#1E40AF;border-radius:99px;padding:6px 14px;white-space:nowrap">进入专区 ›</span>';
+    card.addEventListener("click", function(){
+      window.location.href = "shuliang-newbie.html";
+    });
+    if (mode === "before") anchor.parentNode.insertBefore(card, anchor);
+    else anchor.parentNode.insertBefore(card, anchor.nextSibling);
+  }
+
   /* ---------- 2027国考对答案入口卡片（置于拍题讲解上方，考后更新回忆版） ---------- */
   function addDuiCard(){
     if (document.getElementById("yc-dui-card")) return;
@@ -2705,9 +2733,9 @@ document.addEventListener('click', function(e){
       if (g.textContent.indexOf("国考专题页") > -1) g.classList.add("yc-grid-3");
     });
   }
-  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addMockCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner(); addVideoBanner(); });
+  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addMockCard(); addNewbieCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner(); addVideoBanner(); });
     mo.observe(document.body, {childList: true, subtree: true});
-    addScanCard(); addMockCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner(); addVideoBanner();
+    addScanCard(); addMockCard(); addNewbieCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner(); addVideoBanner();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
