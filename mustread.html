@@ -20,10 +20,49 @@ header p{margin-top:8px;font-size:14.5px;opacity:.92}
 .btn.ghost{background:#fff;color:#15803D;border:1.5px solid #15803D}
 footer{text-align:center;font-size:12.5px;color:#9CA3AF;margin-top:24px}
 footer a{color:#15803D;text-decoration:none}
+/* ===== 信任背书模块（2026-12-14 施工令·模块一）：纯展示，不卡进度 ===== */
+.ti-banner{display:block;width:100%;border:0;border-radius:12px;background:#22252A;color:#fff;
+  padding:15px 18px;font-size:15px;font-weight:700;text-align:left;cursor:pointer;margin-bottom:14px;line-height:1.5}
+.ti-banner small{display:block;font-weight:400;font-size:12.5px;opacity:.75;margin-top:3px}
+.ti-panel{overflow:hidden;max-height:0;opacity:0;transition:max-height .45s ease,opacity .35s ease}
+.ti-panel.open{max-height:6000px;opacity:1}
+.ti-math{border:1px dashed #C8A96A;background:#FDF9F0;border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:14px}
+.ti-math a{color:#15803D;font-weight:700;text-decoration:none}
+.survey{background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:20px;margin-bottom:16px}
+.survey h2{font-size:16.5px;font-weight:800;color:#1F2937;margin-bottom:14px}
+.sv-q{margin-bottom:14px}
+.sv-q b{display:block;font-size:14px;margin-bottom:8px}
+.sv-opts{display:flex;gap:8px;flex-wrap:wrap}
+.sv-opts button{border:1.5px solid #D7DDE6;background:#fff;border-radius:999px;padding:8px 16px;font-size:13.5px;cursor:pointer;color:#444}
+.sv-opts button.on{border-color:#15803D;background:#EAF4EC;color:#15803D;font-weight:700}
+.sv-save{display:block;width:100%;border:0;border-radius:999px;background:#15803D;color:#fff;
+  padding:13px 0;font-size:15.5px;font-weight:800;cursor:pointer;margin-top:6px}
+.sv-tip{font-size:12.5px;color:#9CA3AF;margin-top:8px;text-align:center}
 </style>
+<script src="./assets/yc-team-intro.js?v=1"></script>
 </head>
 <body>
 <div class="wrap">
+  <button class="ti-banner" id="tiBanner" type="button" aria-expanded="false">
+    100%实战考过，95%体制内出身。看看是哪20位老师在陪你 →
+    <small>点开认识我们：我们是谁，为什么做这个网站</small>
+  </button>
+  <div class="ti-panel" id="tiPanel"><div id="tiBody"></div></div>
+
+  <div class="ti-math">数学底子薄、看见数量关系就头大？别硬扛——<a href="./shuliang-newbie.html">去「菜鸟专区」</a>跟着关卡一步步磨，必拿的分先咬住。</div>
+
+  <div class="survey" id="svBox">
+    <h2>为了帮你安排最舒服的节奏，选一下你的情况：</h2>
+    <div class="sv-q"><b>1. 你每天能抽出多少时间学习？</b>
+      <div class="sv-opts" data-k="time"><button type="button">半小时内</button><button type="button">1-2小时</button><button type="button">3小时以上</button></div></div>
+    <div class="sv-q"><b>2. 你习惯熬夜学习吗？</b>
+      <div class="sv-opts" data-k="night"><button type="button">不熬夜</button><button type="button">偶尔熬夜</button><button type="button">夜猫子</button></div></div>
+    <div class="sv-q"><b>3. 你的数学基础怎么样？</b>
+      <div class="sv-opts" data-k="math"><button type="button">零基础</button><button type="button">有点底子做题慢</button><button type="button">基础不错想拔高</button></div></div>
+    <button class="sv-save" id="svSave" type="button">保存计划，进入菜鸟专区 →</button>
+    <div class="sv-tip" id="svTip">选不选都不影响你用站的任何功能，只是帮我们把节奏调得更贴你。</div>
+  </div>
+
   <header>
     <h1>📖 进站必读 · 三步判断</h1>
     <p>亿成公考，一程上岸。三步定方向，少走弯路，直接开刷。</p>
@@ -62,5 +101,46 @@ footer a{color:#15803D;text-decoration:none}
 
   <footer>亿成公考 · 一程上岸 · <a href="./index.html">ycteacher.github.io/yichenggongkao</a></footer>
 </div>
+<script>
+(function () {
+  'use strict';
+  /* ===== 信任背书：点横幅平滑展开团队介绍（纯展示，不关联任何题目） ===== */
+  var panel = document.getElementById('tiPanel');
+  var banner = document.getElementById('tiBanner');
+  if (window.YCTeamIntro) window.YCTeamIntro.render(document.getElementById('tiBody'));
+  banner.addEventListener('click', function () {
+    var open = panel.classList.toggle('open');
+    banner.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) setTimeout(function () { panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 120);
+  });
+
+  /* ===== 摸底问卷：可选可不选，选了存本地；保存后进菜鸟专区 ===== */
+  var K_SURVEY = 'ycgk-newbie-survey-v1';
+  var picked = {};
+  try {
+    var saved = JSON.parse(localStorage.getItem(K_SURVEY) || 'null');
+    if (saved && typeof saved === 'object') picked = saved;
+  } catch (e) {}
+  document.querySelectorAll('.sv-opts').forEach(function (group) {
+    var k = group.dataset.k;
+    var btns = Array.prototype.slice.call(group.children);
+    btns.forEach(function (b, i) {
+      if (picked[k] === b.textContent) b.classList.add('on');
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        picked[k] = b.textContent;
+      });
+    });
+  });
+  document.getElementById('svSave').addEventListener('click', function () {
+    try { localStorage.setItem(K_SURVEY, JSON.stringify(picked)); } catch (e) {}
+    var tip = document.getElementById('svTip');
+    var n = Object.keys(picked).length;
+    tip.textContent = n >= 3 ? '已保存，按你的节奏来 →' : (n > 0 ? '已保存（选了' + n + '项，随时回来改）→' : '没选也行，直接进 →');
+    setTimeout(function () { location.href = './shuliang-newbie.html'; }, 450);
+  });
+})();
+</script>
 </body>
 </html>
