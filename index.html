@@ -6877,6 +6877,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-mo-extra{background:#fff;border:1px solid #EEF1F5;border-radius:12px;padding:16px 20px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.03)}',
     '.yc-mo-extra h3{font-size:14.5px;font-weight:800;color:#1F2937;margin:0 0 6px}',
     '.yc-mo-extra p{font-size:13px;color:#6B7280;line-height:1.75;margin:0}',
+    '.yc-mo-intro{margin-bottom:26px}',
+    '.yc-mo-intro p{font-size:13.5px;color:#4B5563;line-height:1.8;margin:0 0 12px}',
     '.yc-mo-rules2{background:#fff;border:1px solid #EEF1F5;border-radius:12px;padding:8px 24px;margin-bottom:26px;box-shadow:0 1px 3px rgba(0,0,0,.03)}',
     '.yc-mo-rules2 li{list-style:none;padding:11px 0 11px 26px;position:relative;border-bottom:1px solid #F3F4F6;font-size:13.5px;color:#4B5563;line-height:1.75}',
     '.yc-mo-rules2 li:last-child{border-bottom:none}',
@@ -6916,6 +6918,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     'html[data-theme="dark"] .yc-mo-win-row{background:#23262c;border-color:#2a2d33}',
     'html[data-theme="dark"] .yc-mo-win-row .ph,html[data-theme="dark"] .yc-mo-winners p{color:#E8EAED}',
     'html[data-theme="dark"] .yc-mo-hero,html[data-theme="dark"] .yc-mo-list li b,html[data-theme="dark"] .yc-mo-sec-h,html[data-theme="dark"] .yc-mo-prize h3,html[data-theme="dark"] .yc-mo-rules2 li b,html[data-theme="dark"] .yc-mo-rules2 li strong,html[data-theme="dark"] .yc-mo-form h3,html[data-theme="dark"] .yc-mo-done b{color:#E8EAED}',
+    'html[data-theme="dark"] .yc-mo-intro p,html[data-theme="dark"] .yc-mo-extra p{color:#B8BCC2}',
     /* 全量照搬BALA施工令新增视图：三步判断/测评/收藏/笔记/时政/常识/知识拆解/计划/AI占位/内嵌页 */
     '.yc-steps .yc-step{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:20px 22px;margin-bottom:14px}',
     '.yc-steps .yc-step b{flex:none;width:30px;height:30px;border-radius:50%;background:#EAF4EC;color:#15803D;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}',
@@ -8195,13 +8198,13 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         try { navigator.clipboard && navigator.clipboard.writeText(url); toast('专属链接已复制：' + url); } catch (e) { toast(url); }
       });
       if (rec.camp) {
-        var campTip = el('div', 'yc-mo-camp');
+        var campTip = el('div', 'yc-mo-extra');
         campTip.innerHTML = '<h3>🎯 训练营确认</h3>' +
           '<p>你已预约 3 天刷题训练营，<b>12月10日（周四）晚 19:00 开课</b>，连续三晚：<br>· 第 1 天（12月10日晚）· 言语理解 + 判断推理<br>· 第 2 天（12月11日晚）· 常识 + 政治理论<br>· 第 3 天（12月12日晚）· 数量关系 + 资料分析</p>' +
-          '<p class="yc-mo-notice"><b>怎么上课</b>：24 小时内留意邀约短信，收到后<b>按短信提示反向添加助教老师的企业微信</b>，留言「领取亿成老师的技巧直播课」即可进班上课。</p>' +
-          '<p class="yc-mo-notice" style="color:#8A8378">训练营课程跟本次模考大赛<b>没有任何关联</b>，不参加也一样正常考试、正常排名、正常领奖。</p>' +
+          '<p style="margin-top:8px"><b>怎么上课</b>：24 小时内留意邀约短信，收到后<b>按短信提示反向添加助教老师的企业微信</b>，留言「领取亿成老师的技巧直播课」即可进班上课。</p>' +
+          '<p style="margin-top:8px;color:#8A8378">训练营课程跟本次模考大赛<b>没有任何关联</b>，不参加也一样正常考试、正常排名、正常领奖。</p>' +
           '<button class="yc-mo-go" id="ycMoCampOk" type="button">✅ 确定，12月10日晚19:00开课见</button>' +
-          '<p class="yc-mo-notice" id="ycMoCampOkMsg" style="display:none;text-align:center;color:#1E7A46;font-weight:700">✅ 已确认参加！开课前你会收到一条邀约短信，按短信提示添加助教老师企业微信，领取亿成老师的技巧直播课。</p>';
+          '<p id="ycMoCampOkMsg" style="display:none;text-align:center;color:#1E7A46;font-weight:700;margin-top:8px">✅ 已确认参加！开课前你会收到一条邀约短信，按短信提示添加助教老师企业微信，领取亿成老师的技巧直播课。</p>';
         formSec.appendChild(campTip);
         var okBtn = document.getElementById('ycMoCampOk');
         if (okBtn) okBtn.addEventListener('click', function () {
@@ -8241,7 +8244,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     colMain.appendChild(gzh);
     /* 训练营介绍 */
     sec('考前加餐：3 天刷题训练营');
-    var campIntro = el('div', 'yc-mo-camp');
+    var campIntro = el('div', 'yc-mo-intro');
     campIntro.innerHTML = '<p>光考一场不够？报名时勾选「参加训练营」，即可预约亿成老师的 3 天冲刺带练课——<b>12月10日、11日、12日连续三晚</b>，老师带你疯狂刷题、狂学技巧。</p>' +
       '<ul class="yc-mo-rules2">' +
       '<li><b>第 1 天（12 月 10 日晚）· 言语理解 + 判断推理</b>：一节课 3～4 小时，讲一道练一道</li>' +
