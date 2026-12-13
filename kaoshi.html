@@ -183,9 +183,9 @@ function paperDecode() {
 /* ===== 常量 ===== */
 var START = new Date('2026-12-13T19:00:00+08:00').getTime();
 var END   = new Date('2026-12-13T21:00:00+08:00').getTime();
-var SIGNUP_POOL = 'ycgk-mock-signup-v1', SCORE_POOL = 'ycgk-mock-score-v1', START_POOL = 'ycgk-mock-start-v1';
+var SIGNUP_POOL = 'ycgk-mock-signup-v1', SCORE_POOL = 'ycgk-mock-score-v1', START_POOL = 'ycgk-mock-start-v1', RETAKE_POOL = 'ycgk-mock-retake-v1';
 var MOD_NAMES = { yanyu:'言语理解', tuitui:'图形推理', panduan:'判断推理', shuliang:'数量关系', ziliao:'资料分析', changshi:'常识与公基' };
-var LS_KEY = function(ph){ return 'yc-mock-exam-' + ph; };
+var LS_KEY = function(ph){ return 'yc-mock-' + (retake ? 'retake-' : 'exam-') + ph; };
 var $ = function(id){ return document.getElementById(id); };
 function show(id){ $(id).classList.remove('hide'); }
 function hide(id){ $(id).classList.add('hide'); }
@@ -236,7 +236,7 @@ var MOD_RANGE = (function(){
   arr.push([last, start, N]);
   return arr;
 })();
-var phone = '', answers = [], cur = 0, switches = 0, startTs = 0, submitted = false, timerId = null;
+var phone = '', answers = [], cur = 0, switches = 0, startTs = 0, submitted = false, timerId = null, retake = false;
 
 /* ===== 进场 ===== */
 var gateGo = $('gateGo'), gateErr = $('gateErr');
@@ -246,6 +246,14 @@ gateGo.addEventListener('click', function(){
   if (!/^1\d{10}$/.test(ph)) { gateMsg('请输入正确的 11 位手机号'); return; }
   gateMsg(''); gateGo.disabled = true; gateGo.textContent = '核验中…';
   phone = ph;
+  /* 考试已结束：进入补考模式（重做一遍，成绩不计入本次排名评奖） */
+  if (now() >= END) {
+    retake = true; submitted = false;
+    answers = new Array(N).fill(-1); cur = 0; switches = 0; startTs = now();
+    gateGo.disabled = false; gateGo.textContent = '补考机会';
+    startExam();
+    return;
+  }
   /* 已交卷拦截 */
   poolRead(SCORE_POOL, function(sd){
     if (sd && sd.v === 1 && sd.p && sd.p[ph]) {
@@ -318,7 +326,8 @@ function startExam(){
   try { poolWrite(START_POOL + '-' + phone, { v:1, t: now() }); } catch(e) {}
 }
 function tick(){
-  var left = Math.floor((END - now()) / 1000);
+  var dl = retake ? startTs + 7200000 : END;
+  var left = Math.floor((dl - now()) / 1000);
   if (left <= 0) { finishExam(true); return; }
   var h = Math.floor(left/3600), m = Math.floor(left%3600/60), s = left%60;
   var t = (h>0 ? h+':' : '') + (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
@@ -418,18 +427,21 @@ function finishExam(auto){
   var rec = { t: now(), a: ansStr(), s: score, sw: switches, du: Math.min(Math.max(Math.round((now()-startTs)/1000),0), 7200) };
   saveState();
   try { localStorage.setItem(LS_KEY(phone), JSON.stringify({ a:answers, astr:ansStr(), sw:switches, ts:startTs, cur:cur, done:true, score:score })); } catch(e) {}
-  /* 成绩上云（merge 写入，读不到不覆盖） */
-  poolRead(SCORE_POOL, function(d){
-    if (d && d.v === 1 && d.p) {
-      var dd = d; dd.p[phone] = rec; poolWrite(SCORE_POOL, dd);
-    } else if (!d) {
-      /* 池为空或读失败：尝试初始化（仅当确认读不到时） */
-      poolRead(SCORE_POOL, function(d2){
-        if (d2 && d2.v === 1 && d2.p) { d2.p[phone] = rec; poolWrite(SCORE_POOL, d2); }
-        else poolWrite(SCORE_POOL, { v:1, p:(function(){ var o={}; o[phone]=rec; return o; })() });
-      });
-    }
-  });
+  /* 成绩上云（merge 写入，读不到不覆盖）；补考成绩单独存池，不覆盖正式成绩 */
+  (function(){
+    var pool = retake ? RETAKE_POOL : SCORE_POOL;
+    poolRead(pool, function(d){
+      if (d && d.v === 1 && d.p) {
+        var dd = d; dd.p[phone] = rec; poolWrite(pool, dd);
+      } else if (!d) {
+        /* 池为空或读失败：尝试初始化（仅当确认读不到时） */
+        poolRead(pool, function(d2){
+          if (d2 && d2.v === 1 && d2.p) { d2.p[phone] = rec; poolWrite(pool, d2); }
+          else poolWrite(pool, { v:1, p:(function(){ var o={}; o[phone]=rec; return o; })() });
+        });
+      }
+    });
+  })();
   enterResult(rec, auto, modScore, done);
 }
 function fmtDur(sec){
@@ -455,7 +467,7 @@ function enterResult(rec, auto, modScore, doneCnt){
   }
   $('scoreNum').textContent = score;
   $('resTitle').textContent = auto ? '考试时间到，已自动收卷' : '交卷成功';
-  $('resNote').textContent = '本场共 130 题，每题 1 分';
+  $('resNote').textContent = retake ? '补考模式：本次成绩不计入本场排名与评奖' : '本场共 130 题，每题 1 分';
   var g = $('modGrid'); g.innerHTML = '';
   MOD_RANGE.forEach(function(r){
     var cnt = r[2]-r[1];
@@ -539,6 +551,7 @@ function showReview(){
 (function(){
   var t = now();
   if (t >= START && t < END) { show('gate'); $('gateTime').textContent = '进行中 · 21:00 收卷'; }
+  else if (t >= END) { show('gate'); $('gateTime').textContent = '本场已收卷 · 可补考重做一遍（补考成绩不计入排名评奖）'; $('gateGo').textContent = '补考机会'; }
   else show('gate');
 })();
 </script>
@@ -592,18 +605,17 @@ function openGiftPop(){
     wrap.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(32,32,32,.55);display:flex;align-items:center;justify-content:center;padding:20px';
     wrap.innerHTML = '<div style="background:#FAF8F2;border-radius:18px;max-width:430px;width:100%;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.25);max-height:86vh;overflow-y:auto">'
       + '<div style="background:linear-gradient(135deg,#c0271d,#9e1f17);padding:18px 20px;color:#fff">'
-      + '<div style="font-size:18px;font-weight:900;letter-spacing:.5px">🎁 交卷福利：1 元学 3 天课程</div>'
-      + '<div style="font-size:12.5px;opacity:.9;margin-top:4px">辛苦啦，考完好好收下这份福利～</div></div>'
+      + '<div style="font-size:18px;font-weight:900;letter-spacing:.5px">🎉 恭喜你抽中价值 499 元的 3 天技巧直播课</div>'
+      + '<div style="font-size:12.5px;opacity:.9;margin-top:4px">考完好好收下这份福利～</div></div>'
       + '<div style="padding:16px 20px 8px;color:#3A362F;font-size:14px;line-height:1.9">'
       + '<div style="background:#FFF7E8;border:1px solid #E8B44A;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.95">'
-      + '· 只需 <b>1 元</b>，即可解锁 <b>3 天技巧直播课</b>，<b>明晚（12月14日）开课</b><br>'
-      + '· 3天课全部由<b>亿成老师亲自去讲</b>，涉及所有模块 <b>153 个技巧</b>，将近 <b>20 个小时</b>课时，全程直播<br>'
-      + '· <b>明天白天</b>会收到开课<b>短信</b>，注意查收哦<br>'
-      + '· 加上助教老师后，跟老师留言：<b>「我要领取亿成老师的技巧直播课和资料」</b>，老师会给你安排<br>'
-      + '· 听完课欢迎回来<b>提交问卷调查</b>（本页最下方），或在<b>线客服</b>、加 QQ 群 <b>1137514256</b> 找群主，反馈一下老师的课程怎么样<br>'
-      + '· 认真反馈就送备考礼品：<b>得力中性笔、橡皮、尺子、保温杯</b>等，后续会弹窗让大家填收货地址，包邮到家</div>'
-      + '<p style="font-size:11.5px;color:#A8A29E;line-height:1.7;margin:10px 0 0">本福利为亿成公考平台额外福利，与任何机构、课程平台均无关。</p>'
-      + '<button id="yc-gift-ok" style="display:block;width:100%;margin:14px 0 16px;padding:12px;border:none;border-radius:999px;background:#DC2626;color:#fff;font-size:15px;font-weight:900;letter-spacing:.05em;cursor:pointer">我知道了</button>'
+      + '<b>第1步</b>：你的号码将在 <b>24 小时内收到一条短信</b>，注意添加助教老师的<b>企业微信</b><br>'
+      + '<b>第2步</b>：加上后给老师留言：<b>「我要领取亿成老师的技巧直播课和资料」</b><br>'
+      + '<b>第3步</b>：等助教老师给你安排课程，认真听课就行<br>'
+      + '<b>听完课后</b>：回 QQ 群 <b>1137514256</b> 说说你上课的真实感受（说好说坏都没关系，真实就行），或者直接在本应用<b>最下方的问卷调查</b>里提交上课感受<br>'
+      + '评价有效后，会弹窗请你填<b>收货地址</b>（加密保存，只有你自己看得到），我们会自动把<b>得力的笔、橡皮、尺子、备考包和小周边</b>邮寄到家<br>'
+      + '有任何问题，加 QQ 群找群主就行</div>'
+      + '<button id="yc-gift-ok" style="display:block;width:100%;margin:14px 0 16px;padding:12px;border:none;border-radius:999px;background:#DC2626;color:#fff;font-size:15px;font-weight:900;letter-spacing:.05em;cursor:pointer">我知道了，领取福利</button>'
       + '</div></div>';
     document.body.appendChild(wrap);
     document.getElementById('yc-gift-ok').addEventListener('click', function(){ wrap.remove(); });
