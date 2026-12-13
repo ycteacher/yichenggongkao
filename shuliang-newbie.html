@@ -33,9 +33,11 @@
     padding-bottom: calc(64px + env(safe-area-inset-bottom));
   }
   .wrap { max-width: 480px; margin: 0 auto; padding: 0 var(--margin); }
-  @media (min-width: 768px) { .wrap { max-width: 560px; } }
 
-  /* ===== 底部 Tab ===== */
+  /* ===== 顶部静态导航（≥768px 显示，替代底部 Tab） ===== */
+  .topnav { display: none; }
+
+  /* ===== 底部 Tab（<768px） ===== */
   .tabbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
     display: flex; background: #fff; border-top: 1px solid var(--line);
@@ -43,7 +45,7 @@
   }
   .tabbar button {
     flex: 1; border: 0; background: none; padding: 9px 0 7px; cursor: pointer;
-    font-size: 11px; color: var(--sub); font-family: inherit;
+    font-size: 11px; color: var(--sub); font-family: inherit; min-height: 44px;
   }
   .tabbar button .ic { display: block; font-size: 20px; line-height: 1.2; }
   .tabbar button.on { color: var(--pri); font-weight: 600; }
@@ -58,7 +60,7 @@
   .btn {
     display: block; width: 100%; border: 0; border-radius: 12px; cursor: pointer;
     padding: 13px 16px; font-size: 16px; font-weight: 600; font-family: inherit;
-    background: var(--pri); color: #fff; text-align: center;
+    background: var(--pri); color: #fff; text-align: center; min-height: 44px;
   }
   .btn:disabled { background: #c9d6d0; color: #fff; cursor: not-allowed; }
   .btn.ghost { background: var(--pri-soft); color: var(--pri-deep); }
@@ -99,10 +101,9 @@
   .ch-card .info { flex: 1; min-width: 0; }
   .ch-card .info b { font-size: 16px; }
   .ch-card .info .tags { font-size: 11px; color: var(--sub); margin-top: 2px; }
-  .ch-card .info .tags i { font-style: normal; margin-right: 6px; }
   .ch-card .enter {
     flex: none; border: 0; border-radius: 999px; padding: 7px 14px; font-size: 13px;
-    font-weight: 600; font-family: inherit; cursor: pointer;
+    font-weight: 600; font-family: inherit; cursor: pointer; min-height: 36px;
     background: var(--pri); color: #fff;
   }
   .ch-card.planned { opacity: .62; }
@@ -118,8 +119,8 @@
   .lesson-card .t { flex: 1; min-width: 0; }
   .lesson-card .t b { display: block; font-size: 15px; }
   .lesson-card .t span { font-size: 12px; color: var(--sub); }
-  .lesson-card .go { flex: none; border: 0; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; background: var(--pri); color: #fff; }
-  .back-link { border: 0; background: none; color: var(--pri); font-size: 14px; cursor: pointer; font-family: inherit; padding: 6px 0; }
+  .lesson-card .go { flex: none; border: 0; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; background: var(--pri); color: #fff; min-height: 36px; }
+  .back-link { border: 0; background: none; color: var(--pri); font-size: 14px; cursor: pointer; font-family: inherit; padding: 6px 0; min-height: 36px; }
 
   /* ===== 屏4 学习页 ===== */
   .notice { background: #fff8e8; border: 1px solid #f2e3b8; color: #8a6d2e; border-radius: 10px; padding: 8px 12px; font-size: 12px; margin-top: 12px; }
@@ -140,7 +141,7 @@
   .seg-bar { display: flex; gap: 6px; margin-top: 10px; }
   .seg-bar button {
     flex: 1; border: 0; border-radius: 9px; padding: 7px 4px; cursor: pointer; font-family: inherit;
-    background: #eef3f0; color: var(--sub); font-size: 11px; line-height: 1.4;
+    background: #eef3f0; color: var(--sub); font-size: 11px; line-height: 1.4; min-height: 44px;
   }
   .seg-bar button b { display: block; font-size: 12px; color: var(--ink); }
   .seg-bar button.hot { background: var(--pri-soft); color: var(--pri-deep); }
@@ -160,7 +161,7 @@
   .mini-q { margin-top: 10px; }
   .mini-q .q { font-size: 13px; color: var(--sub); margin-bottom: 8px; }
   .mini-q .stem { font-size: 14px; margin-bottom: 8px; }
-  .opt { display: block; width: 100%; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 10px 12px; font-size: 14px; cursor: pointer; font-family: inherit; margin-top: 8px; }
+  .opt { display: block; width: 100%; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 10px 12px; font-size: 14px; cursor: pointer; font-family: inherit; margin-top: 8px; min-height: 44px; }
   .opt.ok { border-color: var(--pri); background: var(--pri-soft); color: var(--pri-deep); font-weight: 600; }
   .opt.no { border-color: #e8c8c4; background: #fbf1f0; color: var(--danger); }
   .opt:disabled { cursor: default; }
@@ -171,7 +172,7 @@
   .sol-card .st { font-size: 11px; color: var(--pri-deep); letter-spacing: 2px; font-weight: 600; }
   .sol-card .fs { font-size: 14px; margin-top: 6px; }
   .sol-card .koujue { font-size: 12px; color: var(--pri-deep); margin-top: 8px; border-top: 1px dashed #b7d4c9; padding-top: 8px; }
-  .sol-card .replay { display: inline-block; margin-top: 8px; font-size: 12px; color: var(--pri); text-decoration: underline; cursor: pointer; background: none; border: 0; font-family: inherit; padding: 0; }
+  .sol-card .replay { display: inline-block; margin-top: 8px; font-size: 12px; color: var(--pri); text-decoration: underline; cursor: pointer; background: none; border: 0; font-family: inherit; padding: 0; min-height: 36px; }
 
   .pass-btn { margin-top: 14px; }
   .pass-note { font-size: 11px; color: var(--sub); text-align: center; margin-top: 6px; }
@@ -194,25 +195,78 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%); }
   .load-err { text-align: center; color: var(--sub); padding: 40px 0; }
+
+  /* ===== 平板 ≥768px：640px 居中 + 顶部静态导航 + 视频 280px ===== */
+  @media (min-width: 768px) {
+    body { padding-bottom: 24px; }
+    .wrap { max-width: 640px; }
+    .tabbar { display: none; }
+    .topnav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 20px; background: #fff; border-bottom: 1px solid var(--line);
+    }
+    .topnav .brand { font-size: 15px; font-weight: 700; color: var(--pri-deep); }
+    .topnav .navs { display: flex; gap: 8px; }
+    .topnav .navs button {
+      border: 0; background: none; font-family: inherit; font-size: 14px; cursor: pointer;
+      color: var(--sub); padding: 8px 14px; border-radius: 999px; min-height: 44px;
+    }
+    .topnav .navs button.on { background: var(--pri-soft); color: var(--pri-deep); font-weight: 600; }
+    .toast { bottom: 32px; }
+    .video-box { aspect-ratio: auto; height: 280px; }
+  }
+
+  /* ===== 桌面 ≥1100px：双列 grid 1fr 1fr + 视频 320px + 通栏按钮 ===== */
+  @media (min-width: 1100px) {
+    .wrap { max-width: 1080px; }
+    .view.on .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+    .cols .col { min-width: 0; }
+    .span2 { grid-column: 1 / -1; }
+    #mapList, #lessonList { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    #mapList .card, #lessonList .card { margin-top: 0; }
+    .video-box { height: 320px; }
+    .mini-map .node .dot { width: 40px; height: 40px; font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .view.on { animation: none; }
+    .video-box, .prog-bar i, .toast { transition: none; }
+  }
 </style>
 </head>
-<body>
+<body data-visualization-style="knowledge-technology">
+
+<header class="topnav">
+  <span class="brand">亿成公考 · 数量关系菜鸟专区</span>
+  <span class="navs">
+    <button type="button" id="navHome" class="on">专区</button>
+    <button type="button" id="navMe">我的</button>
+  </span>
+</header>
 
 <div class="wrap" id="app">
   <!-- 屏1 专区首页 -->
   <div class="view on" id="v-home">
-    <div class="hero">
-      <div class="kicker">亿成公考 · 数量关系</div>
-      <h1>数量关系·<em>菜鸟专区</em></h1>
-      <p class="page-sub">让你从「看到数量就跳过」，变成「敢挑3—5道题」</p>
-      <p class="cd-line" id="cdLine"></p>
+    <div class="cols">
+      <div class="col">
+        <div class="hero">
+          <div class="kicker">亿成公考 · 数量关系</div>
+          <h1>数量关系·<em>菜鸟专区</em></h1>
+          <p class="page-sub">让你从「看到数量就跳过」，变成「敢挑3—5道题」</p>
+          <p class="cd-line" id="cdLine"></p>
+        </div>
+        <div class="card prog-card">
+          <div class="lab"><span>我的进度</span><b id="progTxt">保底已通关 0/0 章</b></div>
+          <div class="prog-bar"><i id="progFill" style="width:0%"></i></div>
+          <button class="btn go-btn" id="btnGo">继续学习</button>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card" style="margin-top:14px">
+          <b style="font-size:14px">7 章路线</b>
+          <div class="mini-map" id="miniMap"></div>
+        </div>
+      </div>
     </div>
-    <div class="card prog-card">
-      <div class="lab"><span>我的进度</span><b id="progTxt">保底已通关 0/0 章</b></div>
-      <div class="prog-bar"><i id="progFill" style="width:0%"></i></div>
-      <button class="btn go-btn" id="btnGo">继续学习</button>
-    </div>
-    <div class="mini-map" id="miniMap"></div>
   </div>
 
   <!-- 屏2 通关地图 -->
@@ -232,44 +286,56 @@
   <!-- 屏4 学习页 -->
   <div class="view" id="v-lesson">
     <button class="back-link" data-nav="v-chapter">‹ 回本章列表</button>
-    <div class="notice">📌 本视频模拟占位 · 正式版将配讲解视频</div>
-    <div class="video-box" id="videoBox">
-      <span class="vtag">占位</span>
-      <button class="play" id="btnPlay" aria-label="播放">▶</button>
-      <span class="vt" id="videoTip">点击播放（占位）</span>
-    </div>
-    <div class="seg-bar" id="segBar"></div>
-    <div class="card">
-      <div class="action-card">
-        <div class="kw"><i>识别关键词</i><b id="kwTxt"></b></div>
-        <div class="blank"><b style="color:var(--ink);font-size:13px">第一步写什么？</b><span>先别看解析。拿到题，第一步落笔写什么——想好了再做下面的题。</span></div>
+    <div class="cols">
+      <div class="col">
+        <div class="notice">📌 本视频模拟占位 · 正式版将配讲解视频</div>
+        <div class="video-box" id="videoBox">
+          <span class="vtag">占位</span>
+          <button class="play" id="btnPlay" aria-label="播放">▶</button>
+          <span class="vt" id="videoTip">点击播放（占位）</span>
+        </div>
+        <div class="seg-bar" id="segBar"></div>
       </div>
-      <div class="mini-q" id="miniQ"></div>
+      <div class="col">
+        <div class="card">
+          <div class="action-card">
+            <div class="kw"><i>识别关键词</i><b id="kwTxt"></b></div>
+            <div class="blank"><b style="color:var(--ink);font-size:13px">第一步写什么？</b><span>先别看解析。拿到题，第一步落笔写什么——想好了再做下面的题。</span></div>
+          </div>
+          <div class="mini-q" id="miniQ"></div>
+        </div>
+        <div id="pracList"></div>
+      </div>
     </div>
-    <div id="pracList"></div>
-    <button class="btn pass-btn" id="btnPass" disabled>本节通关</button>
+    <button class="btn pass-btn span2" id="btnPass" disabled>本节通关</button>
     <p class="pass-note" id="passNote">通关条件：看过视频 + 即时练全对，通关 +5 积分</p>
   </div>
 
   <!-- 我的 -->
   <div class="view" id="v-me">
     <div class="hero"><h1 style="font-size:20px">我的</h1></div>
-    <div class="card ring-box">
-      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true">
-        <circle cx="43" cy="43" r="36" fill="none" stroke="#e8efeb" stroke-width="9"/>
-        <circle id="ringFill" cx="43" cy="43" r="36" fill="none" stroke="#0f7b5f" stroke-width="9"
-                stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 43 43)"/>
-        <text id="ringTxt" x="43" y="49" text-anchor="middle" font-size="16" font-weight="700" fill="#0b5c47">0/0</text>
-      </svg>
-      <div class="nums"><b id="meStreak">0 天</b><span>连续学习（断一天不清零惩罚，接着学就续上）</span></div>
+    <div class="cols">
+      <div class="col">
+        <div class="card ring-box">
+          <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true">
+            <circle cx="43" cy="43" r="36" fill="none" stroke="#e8efeb" stroke-width="9"/>
+            <circle id="ringFill" cx="43" cy="43" r="36" fill="none" stroke="#0f7b5f" stroke-width="9"
+                    stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 43 43)"/>
+            <text id="ringTxt" x="43" y="49" text-anchor="middle" font-size="16" font-weight="700" fill="#0b5c47">0/0</text>
+          </svg>
+          <div class="nums"><b id="meStreak">0 天</b><span>连续学习（断一天不清零惩罚，接着学就续上）</span></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card" id="doneList"><p class="page-sub" style="margin:0">还没有通关的章，去地图开第一关吧</p></div>
+        <div class="card link-row"><span style="font-size:14px">错题都收进站内错题本了</span><a href="index.html">去错题本 ›</a></div>
+      </div>
     </div>
-    <div class="card" id="doneList"><p class="page-sub" style="margin:0">还没有通关的章，去地图开第一关吧</p></div>
-    <div class="card link-row"><span style="font-size:14px">错题都收进站内错题本了</span><a href="index.html">去错题本 ›</a></div>
   </div>
 </div>
 
 <nav class="tabbar">
-  <button id="tabMap" class="on"><span class="ic">🗺️</span>地图</button>
+  <button id="tabHome" class="on"><span class="ic">🏠</span>专区</button>
   <button id="tabMe"><span class="ic">🙂</span>我的</button>
 </nav>
 
@@ -282,8 +348,9 @@
   var DATA_URL = './site_data_json/newbie-shuliang/shuliang-newbie-v1.json';
   var K_PROG = 'ycgk-newbie-progress-v1';
   var K_POINTS = 'yicheng-gk-points-v1';
+  var K_CHK = 'yicheng-gk-points-chk-v1'; /* 主站刷积分检测校验和：加积分必须同步更新，否则学员回主站会被误判作弊 */
   var K_STUDY = 'yicheng-gk-study-v1';
-  var K_WSRC = 'yicheng-gk-wrong-src-v1';
+  var K_WSRC = 'yicheng-gk-wrong-src-v1'; /* 错题来源标签独立键：study-v1 云同步会丢弃白名单外字段，标签不能写进去 */
   var PASS_POINTS = 5;
 
   /* ===== 小工具 ===== */
@@ -297,7 +364,6 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
   }
   function today() { return new Date().toISOString().slice(0, 10); }
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
 
   /* ===== 数据与进度 ===== */
   var DATA = null, PROG = null;
@@ -312,7 +378,7 @@
     PROG = p;
   }
   function realChapters() {
-    return (DATA.chapters || []).filter(function (c) { return c && !c.plannedHidden && Array.isArray(c.lessons) && c.lessons.length > 0; });
+    return (DATA.chapters || []).filter(function (c) { return c && c.status !== 'planned' && Array.isArray(c.lessons) && c.lessons.length > 0; });
   }
   function chapterDone(ch) {
     return ch.lessons.length > 0 && ch.lessons.every(function (l) { return PROG.lessons[l.id] && PROG.lessons[l.id].done; });
@@ -333,7 +399,7 @@
   }
   function saveProg() { lsSet(K_PROG, PROG); }
 
-  /* ===== 积分（对齐站内 yicheng-gk-points-v1 结构） ===== */
+  /* ===== 积分（对齐站内 yicheng-gk-points-v1 结构 + 校验和） ===== */
   function addPoints(amount, reason, detail) {
     var p = lsGet(K_POINTS) || {};
     p.balance = (p.balance || 0) + amount;
@@ -344,6 +410,8 @@
     p.ledger.unshift({ id: 'yc-' + Date.now(), time: new Date().toLocaleString('zh-CN', { hour12: false }).slice(0, 16), amount: amount, reason: reason, detail: detail });
     p.ledger = p.ledger.slice(0, 30);
     lsSet(K_POINTS, p);
+    /* 同步校验和：主站 detectCheat() 比对 balance 与 chk.bal，不同步会被误判刷积分 */
+    try { localStorage.setItem(K_CHK, JSON.stringify({ bal: p.balance || 0, t: Date.now() })); } catch (e) {}
   }
 
   /* ===== 错题本（ID 进 study-v1，来源标签进独立键，原结构不动） ===== */
@@ -365,6 +433,10 @@
       var i = wq.indexOf(qid);
       if (i > -1) { wq.splice(i, 1); s.wrongQuestions = wq; lsSet(K_STUDY, s); }
     } catch (e) {}
+    try {
+      var m = lsGet(K_WSRC) || {};
+      if (m[qid]) { delete m[qid]; lsSet(K_WSRC, m); }
+    } catch (e) {}
   }
 
   /* ===== 省考倒计时（小字，同款口径：下一战 3 月省考） ===== */
@@ -382,12 +454,18 @@
   function show(viewId) {
     ['v-home', 'v-map', 'v-chapter', 'v-lesson', 'v-me'].forEach(function (v) { $(v).classList.toggle('on', v === viewId); });
     var isMe = viewId === 'v-me';
-    $('tabMap').classList.toggle('on', !isMe);
+    $('tabHome').classList.toggle('on', !isMe);
     $('tabMe').classList.toggle('on', isMe);
+    $('navHome').classList.toggle('on', !isMe);
+    $('navMe').classList.toggle('on', isMe);
     window.scrollTo(0, 0);
   }
-  $('tabMap').addEventListener('click', function () { renderHome(); show('v-home'); });
-  $('tabMe').addEventListener('click', function () { renderMe(); show('v-me'); });
+  function goHome() { renderHome(); show('v-home'); }
+  function goMe() { renderMe(); show('v-me'); }
+  $('tabHome').addEventListener('click', goHome);
+  $('tabMe').addEventListener('click', goMe);
+  $('navHome').addEventListener('click', goHome);
+  $('navMe').addEventListener('click', goMe);
   document.querySelectorAll('[data-nav]').forEach(function (b) {
     b.addEventListener('click', function () {
       var v = b.getAttribute('data-nav');
@@ -457,11 +535,10 @@
       var done = !planned && chapterDone(c);
       var card = document.createElement('div');
       card.className = 'card ch-card' + (planned ? ' planned' : '') + (done ? ' done' : (open ? ' open' : ''));
-      var tags = '<i>保底</i><i>延伸</i><i>瞭望</i>';
       var note = planned ? '规划中 · 内容制作后上线' : (done ? '已通关 🏅' : (open ? (c.note || '') : '通关上一章后解锁'));
       card.innerHTML =
         '<div class="badge">' + (planned ? '🔒' : (done ? '🏅' : (open ? '▶' : '🔒'))) + '</div>' +
-        '<div class="info"><b>' + esc(c.name) + '</b><div class="tags">' + (planned ? '' : tags) + '</div>' +
+        '<div class="info"><b>' + esc(c.name) + '</b>' +
         '<div class="lock-note">' + esc(note) + '</div></div>';
       var btn = document.createElement('button');
       btn.className = 'enter'; btn.type = 'button';
