@@ -129,7 +129,7 @@
       /* 版本统一来源：assets/qbank-index.json 的 v 字段；禁止在页面多处手写版本号 */
       try{
         var K="yc-page-ver";
-        var FALLBACK="tt176"; /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（历史版本注释已折叠：此前多轮追加的未闭合注释导致本脚本块语法错误、FALLBACK 实际未定义，2026-12-10 修复） */
+        var FALLBACK="tt177"; /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（历史版本注释已折叠：此前多轮追加的未闭合注释导致本脚本块语法错误、FALLBACK 实际未定义，2026-12-10 修复） */
         function fixIcons(v){
           try{
             var i1=document.querySelector('link[rel="icon"]'),i2=document.querySelector('link[rel="apple-touch-icon"]'),og=document.querySelector('meta[property="og:image"]');
@@ -6745,6 +6745,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-spx-prog{font-size:11.5px;color:#9CA3AF;background:#F3F4F6;border-radius:5px;padding:2px 7px;white-space:nowrap;flex:none}',
     '.yc-spx-ctrl{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}',
     '.yc-spx-tierseg button{padding:6px 10px;font-size:12px}',
+    '.yc-qb-tier{margin:0 0 14px;flex-wrap:wrap}',
     '.yc-spx-seg{display:flex;border:1px solid #D7DCE4;border-radius:8px;overflow:hidden}',
     '.yc-spx-seg button{border:none;background:#fff;color:#4B5563;font-size:13px;padding:8px 14px;cursor:pointer;font-family:inherit;border-right:1px solid #E5E7EB;white-space:nowrap}',
     '.yc-spx-seg button:last-child{border-right:none}',
@@ -7819,16 +7820,36 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   function viewQbank(q) {
     colMain.appendChild(el('h1', 'yc-page-h', window.__ycT || '题库刷题'));
     colMain.appendChild(el('p', 'yc-page-s', window.__ycS || '55,000+ 真题任你刷 · 每组 10 题 · 自动记录进度与错题'));
+    /* 难度三档选择（2026-12-14站长令「做题的时候要有难度选项」：题库页全模块生效，0=全部；空档由startQuiz兜底提示并按全部出题；PC/平板/手机同页同步） */
+    var qbankTier = 0;
+    var tierBar = el('div', 'yc-spx-seg yc-spx-tierseg yc-qb-tier');
+    var tierBtns = [];
+    [0, 1, 2, 3].forEach(function (t, i) {
+      var b = el('button', i === 0 ? 'on' : '', t === 0 ? '全部' : TIER_NAMES[t]);
+      b.type = 'button'; b.dataset.t = t; b.title = t === 0 ? '全部难度' : (t === 1 ? '基础档' : (t === 2 ? '进阶档' : '挑战档'));
+      b.addEventListener('click', function () {
+        qbankTier = t;
+        for (var j = 0; j < tierBtns.length; j++) tierBtns[j].classList.toggle('on', +tierBtns[j].dataset.t === qbankTier);
+      });
+      tierBtns.push(b); tierBar.appendChild(b);
+    });
+    colMain.appendChild(tierBar);
+    function tierFn() {
+      if (!qbankTier) return null;
+      var t = qbankTier;
+      return function (q) { return tierOf(q && q.diff) === t; };
+    }
+    function tierLabel(mod) { return qbankTier ? (modName(mod) + ' · ' + TIER_NAMES[qbankTier]) : null; }
     var list = el('div', 'yc-modlist');
     colMain.appendChild(list);
     var s = studyRead();
     loadBankIndex().then(function (idx) {
       list.innerHTML = '';
       QBANK_MODS.forEach(function (k) {
-        list.appendChild(moduleCard(k, idx, s, function () { startQuiz(k, 10); }));
+        list.appendChild(moduleCard(k, idx, s, function () { startQuiz(k, 10, null, tierFn(), tierLabel(k)); }));
       });
     });
-    if (q && q.module) startQuiz(q.module, 10);
+    if (q && q.module) startQuiz(q.module, 10, null, tierFn(), tierLabel(q.module));
   }
   /* ---------- 视图：图形3D强化练习（2026-12-11 站长令：3D空间题从图推中单列专项） ----------
      题源=图推题库(module=tuitui)按考点__sub过滤立体类：折纸盒/三视图/截面/立体拼合/空间重构等，
