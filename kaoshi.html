@@ -314,18 +314,8 @@ function startExam(){
   timerId = setInterval(tick, 500);
   tick();
   document.addEventListener('visibilitychange', onVis);
-  /* 进场报数：merge 写入，重复进场按最新时间覆盖，供实时统计进场人数 */
-  try {
-    poolRead(START_POOL, function(d){
-      if (d && d.v === 1 && d.p) { d.p[phone] = { t: now() }; poolWrite(START_POOL, d); }
-      else if (!d) {
-        poolRead(START_POOL, function(d2){
-          if (d2 && d2.v === 1 && d2.p) { d2.p[phone] = { t: now() }; poolWrite(START_POOL, d2); }
-          else poolWrite(START_POOL, { v:1, p:(function(){ var o={}; o[phone]={t:now()}; return o; })() });
-        });
-      }
-    });
-  } catch(e) {}
+  /* 进场报数：每人独立键（ycgk-mock-start-v1-手机号），无合并无覆盖，重复进场刷新时间 */
+  try { poolWrite(START_POOL + '-' + phone, { v:1, t: now() }); } catch(e) {}
 }
 function tick(){
   var left = Math.floor((END - now()) / 1000);
