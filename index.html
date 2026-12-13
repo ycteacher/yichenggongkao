@@ -6864,9 +6864,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-mo-win-row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #F1E4D8;border-radius:10px;padding:9px 14px;margin-bottom:7px}',
     '.yc-mo-win-row .rk{width:26px;height:26px;border-radius:50%;background:#C8102E;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}',
     '.yc-mo-win-row .ph{font-size:14.5px;font-weight:700;color:#1F2937;letter-spacing:1px}',
-    '.yc-mo-win-row .tm{margin-left:auto;font-size:12.5px;color:#6B7280;flex:none}',
-    '.yc-mo-win-row .pv{font-size:12.5px;color:#6B7280;flex:none}',
-    '.yc-mo-win-row .sc{margin-left:0;font-size:14px;font-weight:800;color:#C8102E;flex:none}',
+    '.yc-mo-win-row .tm{font-size:13.5px;color:#1F2937;font-weight:700;flex:none}',
+    '.yc-mo-win-row .pv{font-size:13.5px;color:#1F2937;font-weight:700;flex:none}',
+    '.yc-mo-win-row .sc{margin-left:auto;font-size:14px;font-weight:800;color:#C8102E;flex:none}',
     '.yc-mo-win-note{font-size:12.5px !important;color:#9CA3AF !important;margin:10px 0 0 !important}',
     '.yc-mo-prize-img{width:100%;height:150px;object-fit:contain;margin:6px 0 10px;display:block}',
     '.yc-mo-prize{background:#fff;border:1px solid #EEF1F5;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.03);display:flex;flex-direction:column}',
@@ -8077,7 +8077,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       ['4', '134****4131', '115 分', '用时 84 分钟', '河南'],
       ['5', '187****1012', '114 分', '用时 108 分钟', '浙江']
     ].map(function (r) {
-      return '<div class="yc-mo-win-row"><span class="rk">' + r[0] + '</span><span class="ph">' + r[1] + '</span><span class="tm">' + r[3] + '</span><span class="pv">' + r[4] + '</span><span class="sc">' + r[2] + '</span></div>';
+      return '<div class="yc-mo-win-row"><span class="rk">' + r[0] + '</span><span class="ph">' + r[1] + '</span><span class="tm">· ' + r[3] + '</span><span class="pv">· ' + r[4] + '</span><span class="sc">' + r[2] + '</span></div>';
     }).join('');
     winSec.innerHTML = '<h3>🏆 首届模考大赛圆满结束 · 获奖名单公布</h3>' +
       '<p>本次模考大赛已经结束，中奖的同学就是下面这 5 位。</p>' +
