@@ -35,6 +35,11 @@
 
   var STORY =
     '<h3 class="yc-ti-title">我们是谁？为什么做这个网站？</h3>' +
+    '<div class="yc-ti-sec"><b>成哥是谁</b>' +
+    '<p>成老师，大家常叫“成哥”，公考从业10年，团队遍布全国各地。河南娃，虽然不常回河南，但一直想给河南考生做实事。</p></div>' +
+    '<div class="yc-ti-sec"><b>我们怎么教</b>' +
+    '<p>不讲花里胡哨的“秒杀”，只教零基础能听懂、考场上敢下笔的“最笨第一步”。专门照顾数学基础差、离开学校久、33岁以上、看到数量关系就想跳过的同学。</p>' +
+    '<p>做这个站不是为了营销套路，是想帮每个想上岸的同学稳稳拿到保底分。</p></div>' +
     '<div class="yc-ti-sec"><b>我们的初衷</b>' +
     '<p>考公这条路上，我们见过太多基础差、离开学校太久的同学，被行测的第一道门槛绊倒，连题都不敢读。不是大家不努力，是没人把那些最基础、考场上必考、稍微踮踮脚就能拿到的分，掰开揉碎讲给你听。</p>' +
     '<p>我们做这个网站的初衷很简单：把给企业做教研的那套死磕精神搬到这里，陪你把该拿的分，一分一分咬下来。</p></div>' +
@@ -62,8 +67,19 @@
     return h + '</div>';
   }
 
+  function teamChips() {
+    return '<div class="yc-ti-chips">' +
+      '<i>10年一线公考教学经验</i><i>全国多地团队·教研支持</i><i>专注基础薄弱考生的提分路径</i>' +
+      '</div>';
+  }
+  function guideLine() {
+    return '<p class="yc-ti-guide">想跟着从第一关开始学的，回进站必读/菜鸟专区按路径走就行。</p>';
+  }
   function introHTML() {
-    return '<div class="yc-ti">' + STORY + '<div class="yc-ti-wallhead">团队照片墙 · 20位老师（13男7女）· 形象照由AI生成</div>' + photoWall() + '</div>';
+    return '<div class="yc-ti">' +
+      '<div class="yc-ti-photocol"><div class="yc-ti-wallhead">团队照片墙 · 20位老师（13男7女）· 形象照由AI生成</div>' + photoWall() + '</div>' +
+      '<div class="yc-ti-story">' + STORY + teamChips() + guideLine() + '</div>' +
+      '</div>';
   }
 
   /* ===== 样式（自带，中性线框） ===== */
@@ -74,7 +90,14 @@
     '.yc-ti-sec b{display:block;font-size:15px;margin-bottom:6px}' +
     '.yc-ti-sec p{margin:0 0 8px;font-size:14px;color:#333}' +
     '.yc-ti-wallhead{font-size:13px;color:#767676;margin:16px 0 10px;border-top:1px dashed #d9d9d9;padding-top:12px}' +
+    '.yc-ti{display:flex;flex-direction:column;gap:14px}' +
+    '.yc-ti-photocol{order:1}' +
+    '.yc-ti-story{order:2}' +
+    '.yc-ti-chips{margin:4px 0 2px}' +
+    '.yc-ti-chips i{display:inline-block;font-style:normal;font-size:12px;color:#4a5b8a;background:#eef1f8;border:1px solid #dde3f0;border-radius:999px;padding:3px 10px;margin:2px 4px 2px 0}' +
+    '.yc-ti-guide{font-size:13px;color:#767676;border-top:1px dashed #d9d9d9;padding-top:10px;margin-top:10px}' +
     '.yc-ti-wall{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}' +
+    /* 平板竖屏（<1100px 且竖屏）：保持单列，照片在上文字在下（默认即此布局） */
     '.yc-ti-card{border:1px solid #d9d9d9;border-radius:10px;padding:12px 8px;text-align:center;background:#fff}' +
     '.yc-ti-ava{width:88px;height:88px;margin:0 auto 8px;border-radius:12px;background:#f0f0f0;border:1px solid #d9d9d9;overflow:hidden}' +
     '.yc-ti-ava img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}' +
@@ -83,7 +106,20 @@
     '.yc-ti-ed{font-size:11px;color:#999;margin-top:1px}' +
     '.yc-ti-tags{margin-top:6px}' +
     '.yc-ti-tags i{display:inline-block;font-style:normal;font-size:10px;color:#666;border:1px solid #e0e0e0;border-radius:999px;padding:0 6px;margin:1px 2px 0}' +
-    '@media (min-width:640px){.yc-ti-wall{grid-template-columns:repeat(5,1fr)}}';
+    '@media (min-width:768px){.yc-ti-wall{grid-template-columns:repeat(3,1fr)}}' +
+    /* 平板横屏：左右分栏（左照片/右文字） */
+    '@media (min-width:768px) and (orientation:landscape){' +
+      '.yc-ti{flex-direction:row;gap:20px;align-items:flex-start}' +
+      '.yc-ti-photocol{order:1;flex:0 0 46%}' +
+      '.yc-ti-story{order:2;flex:1}' +
+    '}' +
+    /* PC ≥1100px：居中宽卡，左照片墙（3列）/右文字，与平板明显区分 */
+    '@media (min-width:1100px){' +
+      '.yc-ti{max-width:1080px;margin:0 auto;flex-direction:row;gap:28px}' +
+      '.yc-ti-photocol{flex:0 0 52%}' +
+      '.yc-ti-wall{grid-template-columns:repeat(3,1fr);gap:12px}' +
+      '.yc-ti-title{font-size:22px}' +
+    '}';
 
   var styleTag = null;
   function ensureStyle() {

@@ -466,18 +466,6 @@
   .toast.show { opacity: 1; transform: translateX(-50%); }
   .load-err { text-align: center; color: var(--sub); padding: 40px 16px; }
 
-  /* ===== 关于我们入口（PC学习页左栏底部 / 手机顶栏i图标，2026-12-14施工令·模块一） ===== */
-  .about-btn {
-    display: block; width: calc(100% - 28px); margin: 4px 14px 14px;
-    border: 1px dashed var(--line); border-radius: 8px; background: var(--panel);
-    padding: 9px 8px; font-size: 12.5px; color: var(--sub); min-height: 40px; cursor: pointer;
-  }
-  .i-btn {
-    flex: none; width: 30px; height: 30px; border-radius: 50%;
-    border: 1.5px solid var(--line); background: var(--panel); color: var(--sub);
-    font-size: 14px; font-weight: 700; font-style: italic; cursor: pointer;
-  }
-
   /* ===== 平板 ≥900px：三栏（180/220）+ 首页 640 居中 ===== */
   @media (min-width: 900px) {
     .wrap { max-width: 640px; }
@@ -575,7 +563,6 @@
     <a href="#" id="crumbHome">专区</a><span class="sep" id="sep1">›</span><span id="crumbCh">第X章</span><span class="sep" id="sep2">›</span><span class="here" id="crumbLes">第X节</span>
   </nav>
   <span class="brand" id="brandHome">亿成公考 · 数量关系菜鸟专区</span>
-  <button class="i-btn" id="iBtn" type="button" aria-label="关于我们" title="关于我们">i</button>
   <button class="me-entry" id="meEntry" type="button">🙂 我的</button>
 </header>
 
@@ -728,7 +715,6 @@
   <aside class="col-map">
     <div class="map-head"><b id="mapCur">当前为第X关</b><span id="mapCond">解锁条件：视频看到80% + 随堂题做对</span></div>
     <div class="map-list" id="benchMapList"></div>
-    <button class="about-btn" id="aboutBtn" type="button">关于我们 · 20位老师是谁</button>
   </aside>
 
   <!-- 中栏：视频 + 讲义/随堂题 -->
@@ -799,7 +785,6 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="./assets/yc-team-intro.js?v=2"></script>
 
 <script>
 (function () {
@@ -1466,15 +1451,6 @@
   $('crumbHome').addEventListener('click', function (e) { e.preventDefault(); show('home'); });
   $('meEntry').addEventListener('click', function () { show('me'); });
   $('btnMap').addEventListener('click', function () { show('map'); });
-
-  /* ===== 关于我们：弹团队介绍浮层，打开前暂停视频不打断做题 ===== */
-  function openAbout() {
-    if (S.video) { if (!S.video.paused) S.video.pause(); }
-    else if (S.playing) { S.playing = false; clearInterval(S.timer); paintVideo(); }
-    window.YCTeamIntro.open();
-  }
-  $('aboutBtn').addEventListener('click', openAbout);
-  $('iBtn').addEventListener('click', openAbout);
 
   /* ===== 启动：进专区首页，由「继续学习」进入当前关 ===== */
   loadProg();
