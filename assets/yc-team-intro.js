@@ -77,7 +77,7 @@
   }
   function introHTML() {
     return '<div class="yc-ti">' +
-      '<div class="yc-ti-photocol"><div class="yc-ti-wallhead">团队照片墙 · 20位老师（13男7女）· 形象照由AI生成</div>' + photoWall() + '</div>' +
+      '<div class="yc-ti-photocol"><div class="yc-ti-wallhead">团队照片墙 · 20位老师（13男7女）</div>' + photoWall() + '</div>' +
       '<div class="yc-ti-story">' + STORY + teamChips() + guideLine() + '</div>' +
       '</div>';
   }
