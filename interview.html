@@ -881,7 +881,32 @@ function stopCloudAudio(){
   }
 }
 /* 腾讯云 TTS 优先；失败自动回退浏览器原生，保证一定能播报 */
+/* 12-15 站长令「做精细」：云端接口单次约160字上限（实测171字报 Text too long），点评补念参考答案后超限——
+   改为按句切分、每段≤150字逐段云端合成连播；某段云端失败才把剩余部分交给原生兜底，男声自然音不整段掉机器音 */
+function splitSpeakChunks(text){
+  var s = String(text).replace(/([。！？；\n])/g, '$1\u0001').split('\u0001').filter(function(x){ return x.trim(); });
+  var chunks = [], cur = '';
+  for (var i = 0; i < s.length; i++) {
+    if ((cur + s[i]).length > 150 && cur) { chunks.push(cur); cur = s[i]; }
+    else cur += s[i];
+  }
+  if (cur) chunks.push(cur);
+  return chunks;
+}
 function speakCloud(text, fin, seq){
+  if (!window.fetch) { speakNative(text, fin); return; }
+  var chunks = splitSpeakChunks(text);
+  if (chunks.length <= 1) { speakCloudOne(text, fin, function(){ speakNative(text, fin); }, seq); return; }
+  var idx = 0;
+  function next(){
+    if (seq !== speakSeq) return;
+    if (idx >= chunks.length) { fin(); return; }
+    var c = chunks[idx++];
+    speakCloudOne(c, next, function(){ speakNative(chunks.slice(idx - 1).join(''), fin); }, seq);
+  }
+  next();
+}
+function speakCloudOne(text, fin, onFail, seq){
   var guard = null;
   function armGuard(){ clearTimeout(guard); guard = setTimeout(fin, Math.max(8000, text.length * 600)); }
   armGuard();
@@ -890,9 +915,8 @@ function speakCloud(text, fin, seq){
   if (IS_IOS) iosKickSpeaker();
   function nativeFallback(){
     clearTimeout(guard);
-    speakNative(text, fin);
+    onFail();
   }
-  if (!window.fetch) { nativeFallback(); return; }
   var tries = 0;
   /* 12-13 修复5：云端偶发一次失败就回原生，会切到系统女声（生硬、还会念「句号逗号」）——
      先原参静默重试一次，仍失败才回原生，避免整段播报掉进机器音。 */
