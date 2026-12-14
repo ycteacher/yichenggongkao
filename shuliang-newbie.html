@@ -903,15 +903,6 @@
   font-size:20px;font-weight:900;font-family:"STKaiti","KaiTi",serif}
 .nb2 .teacher-mini b{font-size:14px;color:var(--ink)}
 .nb2 .teacher-mini small{display:block;font-size:12px;color:var(--txt-soft)}
-.nb2 .side-cta{
-  width:100%;background:linear-gradient(180deg,#d4553f,var(--cinnabar) 60%,var(--cinnabar-deep));
-  color:#fff;border-radius:14px;padding:16px;font-size:17px;font-weight:900;letter-spacing:1px;
-  box-shadow:0 5px 0 #7c2418, 0 10px 22px rgba(194,64,47,.3);
-  transition:transform .12s, box-shadow .12s;text-align:center;
-}
-.nb2 .side-cta:hover{transform:translateY(-2px)}
-.nb2 .side-cta:active{transform:translateY(3px);box-shadow:0 2px 0 #7c2418}
-.nb2 .side-cta small{display:block;font-size:12px;font-weight:500;opacity:.85;margin-top:2px}
 
 /* 页脚 */
 .nb2 footer{
@@ -943,6 +934,110 @@
   .nb2 .medals{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nb2 .help-row{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* ===== v3 修订（2026-12-14 二轮施工令）：当前关大面板 / 7章PC铺开 / 口径统一 ===== */
+
+/* --- 7章路径：PC 一行 7 个，不横向滚动 --- */
+.nb2 .path-scroll{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;overflow:visible;padding:4px 0 8px}
+.nb2 .chap{width:auto;min-width:0}
+@media (max-width:1100px){
+  .nb2 .path-scroll{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .nb2 .path-scroll{display:flex;overflow-x:auto;gap:14px;padding:4px 2px 12px;scroll-snap-type:x proximity}
+  .nb2 .chap{width:200px;flex:none;scroll-snap-align:start}
+}
+
+/* --- 当前关大学习面板 --- */
+.nb2 .stage-panel .panel-head h2{font-size:clamp(20px,1.9vw,26px)}
+.nb2 .stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1.1fr);gap:16px;margin-top:16px;align-items:stretch}
+.nb2 .stage-cell{
+  border:1.5px solid var(--line);border-radius:14px;background:var(--card-2);
+  padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;
+}
+.nb2 .sc-t{
+  font-size:14.5px;font-weight:800;color:var(--ink);
+  display:flex;align-items:center;gap:8px;
+  padding-bottom:8px;border-bottom:1px solid var(--line);
+}
+.nb2 .sc-t .tagx{margin-left:auto;font-size:11px;font-weight:700;color:var(--gold-deep);
+  background:var(--gold-soft);padding:2px 8px;border-radius:999px}
+.nb2 .stage-cell .video-cover{flex:none}
+.nb2 .q-text{font-size:15.5px}
+.nb2 .popt{font-size:17px;padding:16px 10px}
+/* 中列撑高：讲义步骤与公式之间自然分布 */
+.nb2 .stage-cell .formula{margin-top:auto}
+.nb2 .stage-cell .dl-row{margin-top:0}
+
+/* --- 三步进度 + 通关奖励 --- */
+.nb2 .stage-foot{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;margin-top:16px}
+.nb2 .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.nb2 .s3{
+  display:flex;gap:10px;align-items:flex-start;
+  border:1.5px solid var(--line);border-radius:12px;background:var(--card-2);
+  padding:10px 12px;
+}
+.nb2 .s3 .n{
+  flex:none;width:26px;height:26px;border-radius:50%;background:#d9d4c4;color:#6b7280;
+  font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;
+}
+.nb2 .s3 b{font-size:13.5px;color:var(--ink);display:block}
+.nb2 .s3 small{font-size:11.5px;color:var(--txt-soft);line-height:1.4;display:block}
+.nb2 .s3.cur{border-color:var(--gold);background:linear-gradient(180deg,#fdf7e3,#fff)}
+.nb2 .s3.cur .n{background:var(--gold);color:var(--ink)}
+.nb2 .s3.done{border-color:var(--ok);background:linear-gradient(180deg,#f0f7f1,#fff)}
+.nb2 .s3.done .n{background:var(--ok);color:#fff}
+.nb2 .s3.done small{color:#15803d}
+.nb2 .reward{
+  display:flex;align-items:center;gap:10px;
+  border:1.5px solid var(--gold);border-radius:12px;
+  background:linear-gradient(120deg,#fdf7e3,#fff);
+  padding:10px 14px;
+}
+.nb2 .reward .r-ic{font-size:22px;flex:none}
+.nb2 .reward b{font-size:14px;color:var(--ink);display:block}
+.nb2 .reward small{font-size:12px;color:var(--txt-soft);display:block;line-height:1.4}
+.nb2 .reward .r-pts{margin-left:auto;flex:none;font-weight:900;color:var(--gold-deep);font-size:16px;font-family:Georgia,serif}
+
+/* --- 补高模块：题型清单 / 成哥提示 / 相邻关卡 --- */
+.nb2 .stage-extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.nb2 .extra-card{border:1.5px dashed var(--line);border-radius:12px;background:#fffdf8;padding:12px 14px;min-width:0}
+.nb2 .extra-card>b{font-size:13.5px;color:var(--ink);display:block;margin-bottom:8px}
+.nb2 .topic-list{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--txt)}
+.nb2 .topic-list li{padding-left:14px;position:relative;line-height:1.5}
+.nb2 .topic-list li::before{content:"◆";position:absolute;left:0;top:0;color:var(--gold);font-size:10px}
+.nb2 .topic-list b{color:var(--ink-2)}
+.nb2 .tip-txt{font-size:12.5px;color:var(--txt);line-height:1.7}
+.nb2 .nb-list{display:flex;flex-direction:column;gap:8px}
+.nb2 .nb-item{
+  display:flex;align-items:center;gap:8px;width:100%;text-align:left;
+  border:1px solid var(--line);border-radius:10px;background:var(--card-2);
+  padding:8px 10px;font-size:12.5px;
+}
+.nb2 .nb-item .nb-l{flex:none;font-weight:800;color:var(--gold-deep);font-size:11.5px;letter-spacing:1px}
+.nb2 .nb-item .nb-n{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb2 .nb-item.done{border-color:#bcdcc7;background:#f0f7f1}
+.nb2 .nb-item.done .nb-l{color:var(--ok)}
+.nb2 .nb-item.next{border-style:dashed}
+.nb2 .nb-item.off{opacity:.75;cursor:default}
+
+/* --- 避坑卡预习注 --- */
+.nb2 .pit-note{display:block;margin-top:8px;font-size:11.5px;color:#a9b4c4}
+
+/* --- 左右两栏底部对齐 --- */
+.nb2 .layout{align-items:stretch}
+.nb2 .col:last-child .side-card:last-child{flex:1}
+
+/* --- 平板/手机降级 --- */
+@media (max-width:1100px){
+  .nb2 .stage{grid-template-columns:minmax(0,1fr)}
+  .nb2 .stage-foot{grid-template-columns:minmax(0,1fr)}
+  .nb2 .stage-extra{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  .nb2 .steps3{grid-template-columns:minmax(0,1fr)}
+  .nb2 .popts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body class="at-home">
@@ -971,7 +1066,7 @@
         </div>
         <h1>让你从<em>看到数量就跳过</em>，<br>变成<em>敢挑 3-5 道题</em>稳稳拿分</h1>
         <div class="promise-quote">
-          <span>「数量关系不用全都会，把必考的 7 章跟着走完，基础再差也能稳稳拿到保底分。每一关我都陪你过。」
+          <span>「数量关系不用全都会，把必考的 7 章跟着走完，基础再差也能稳稳拿到保底分。每一关我都陪你走。」
             <span class="who">—— 成哥 · 亿成公考数量关系主讲</span>
           </span>
         </div>
@@ -986,7 +1081,7 @@
             <div class="cell"><div class="v" id="cd-s">--</div><div class="u">秒</div></div>
           </div>
         </div>
-        <button class="btn-cta" id="btnGo" type="button">继续学习<small id="btnGoSub">加载中…</small></button>
+        <button class="btn-cta" id="btnGo" type="button">继续学习<small>加载中…</small></button>
       </div>
     </div>
     <div class="ticker" aria-label="专区最新动态">
@@ -995,14 +1090,14 @@
         <div class="ticker-inner">
           <span>同学「上岸小王」刚通关 第 2 关 · 已知和与差，求两数</span>
           <span>同学「阿丽」连续打卡 30 天，获得「坚持如一」勋章</span>
-          <span>成哥刚在答疑区回复：工程问题先设总量，别急着列方程</span>
-          <span>同学「老张」解锁 第三章 · 整除与倍数特性</span>
+          <span>成哥刚在答疑区回复：和差问题先认关键词，别急着设未知数</span>
+          <span>同学「老张」解锁 第二章 · 工程问题</span>
           <span>今日已有 328 位菜鸟完成打卡</span>
           <span>同学「小鹿」错题本清空，第 1 章错题全部消灭</span>
           <span>同学「上岸小王」刚通关 第 2 关 · 已知和与差，求两数</span>
           <span>同学「阿丽」连续打卡 30 天，获得「坚持如一」勋章</span>
-          <span>成哥刚在答疑区回复：工程问题先设总量，别急着列方程</span>
-          <span>同学「老张」解锁 第三章 · 整除与倍数特性</span>
+          <span>成哥刚在答疑区回复：和差问题先认关键词，别急着设未知数</span>
+          <span>同学「老张」解锁 第二章 · 工程问题</span>
           <span>今日已有 328 位菜鸟完成打卡</span>
           <span>同学「小鹿」错题本清空，第 1 章错题全部消灭</span>
         </div>
@@ -1013,11 +1108,11 @@
   <main class="layout">
     <!-- ===== 左侧主学习区 ===== -->
     <div class="col">
-      <!-- 7章路径 -->
+      <!-- 7章路径：PC 一行铺开，不横向滚动 -->
       <section class="panel" aria-label="7章学习路径">
         <div class="panel-head">
-          <h2>7 章通关路径 · 一共保底 <span id="pvTotal">--</span> 分</h2>
-          <span class="hint">横向滑动查看全部章节 →</span>
+          <h2>7 章通关路径 · 已上架章节共保底 <span id="pvTotal">--</span> 分</h2>
+          <span class="hint">每通关一节 +5 保底分 · 手机端可左右滑动</span>
           <a class="maplink" id="btnMap" href="javascript:void(0)">看通关地图 ›</a>
         </div>
         <div class="panel-body">
@@ -1026,8 +1121,8 @@
         </div>
       </section>
 
-      <!-- 当前关卡实操预览 -->
-      <section class="panel" aria-label="当前关卡实操">
+      <!-- 当前关大学习面板 -->
+      <section class="panel stage-panel" aria-label="当前关卡实操">
         <div class="panel-head">
           <span class="lv">当前关</span>
           <h2 id="pvLesTitle">加载中…</h2>
@@ -1038,38 +1133,54 @@
             <b>闯关规则</b>：看视频 <span class="arrow">→</span> 看讲义 <span class="arrow">→</span> 做对随堂题 <span class="arrow">→</span> 解锁下一关
             <span class="warn">做错会自动弹出对应讲解，跟着走就行</span>
           </div>
-          <div class="tri">
-            <div class="tri-card">
-              <div class="tc-head">🎬 试看视频<span class="tagx">可播放</span></div>
-              <div class="tc-body">
-                <div class="video-cover" id="pvVideo" role="button" tabindex="0" aria-label="进入本关视频">
-                  <span class="play">▶</span>
-                  <span class="live">成哥主讲</span>
-                  <span class="dur">2:05</span>
-                  <span class="vtitle" id="pvVideoTitle">—</span>
-                </div>
-                <div class="v-meta"><span class="ava">成</span><span>成哥 · 只教最笨的第一步，不讲秒杀</span></div>
-                <div class="v-progress"><i id="pvVBar"></i></div>
-                <span class="v-state" id="pvVState">点击封面进入本关学习</span>
+          <div class="stage">
+            <div class="stage-cell">
+              <div class="sc-t">🎬 试看视频<span class="tagx">成哥主讲</span></div>
+              <div class="video-cover" id="pvVideo" role="button" tabindex="0" aria-label="进入本关视频">
+                <span class="play">▶</span>
+                <span class="live">成哥主讲</span>
+                <span class="dur">2:05</span>
+                <span class="vtitle" id="pvVideoTitle">—</span>
               </div>
+              <div class="v-meta"><span class="ava">成</span><span>成哥 · 只教最笨的第一步，不讲秒杀</span></div>
+              <div class="v-progress"><i id="pvVBar"></i></div>
+              <span class="v-state" id="pvVState">点击封面进入本关学习</span>
             </div>
-            <div class="tri-card">
-              <div class="tc-head">📋 配套讲义<span class="tagx">本关第一步</span></div>
-              <div class="tc-body">
-                <div class="handout-step"><span class="n">1</span><div><b>识别关键词</b><br><span id="pvCore">—</span></div></div>
-                <div class="handout-step"><span class="n">2</span><div><b>第一步写什么</b><br><span id="pvFirst">—</span></div></div>
-                <div class="formula" id="pvFormula">—<small>本关核心一步</small></div>
-                <div class="dl-row"><button class="btn-mini gold" id="pvHdView" type="button">查看完整讲义</button></div>
-              </div>
+            <div class="stage-cell">
+              <div class="sc-t">📋 本关核心第一步<span class="tagx">配套讲义</span></div>
+              <div class="handout-step"><span class="n">1</span><div><b>识别关键词</b><br><span id="pvCore">—</span></div></div>
+              <div class="handout-step"><span class="n">2</span><div><b>第一步写什么</b><br><span id="pvFirst">—</span></div></div>
+              <div class="formula" id="pvFormula">—<small>本关核心一步</small></div>
+              <div class="dl-row"><button class="btn-mini gold" id="pvHdView" type="button">查看完整讲义</button></div>
             </div>
-            <div class="tri-card">
-              <div class="tc-head">✍️ 随堂必考题 · 试做<span class="tagx">即点即判</span></div>
-              <div class="tc-body">
-                <div class="q-text" id="pvQStem">加载中…</div>
-                <div class="popts" id="pvQOpts"></div>
-                <div class="analysis" id="pvQAna" hidden></div>
-                <button class="redo-link" id="pvQRedo" type="button" hidden>再做一题 ›</button>
-              </div>
+            <div class="stage-cell">
+              <div class="sc-t">✍️ 随堂必考题 · 试做<span class="tagx">即点即判</span></div>
+              <div class="q-text" id="pvQStem">加载中…</div>
+              <div class="popts" id="pvQOpts"></div>
+              <div class="analysis" id="pvQAna" hidden></div>
+              <button class="redo-link" id="pvQRedo" type="button" hidden>再做一题 ›</button>
+            </div>
+          </div>
+          <div class="stage-foot">
+            <div class="steps3">
+              <div class="s3" id="pvStep1"><span class="n">1</span><div><b>看视频</b><small id="pvStep1Txt">跟成哥过一遍最笨第一步</small></div></div>
+              <div class="s3" id="pvStep2"><span class="n">2</span><div><b>看讲义</b><small id="pvStep2Txt">对照核心一步，看懂套路</small></div></div>
+              <div class="s3" id="pvStep3"><span class="n">3</span><div><b>做对随堂题</b><small id="pvStep3Txt">做对即通关，解锁下一关</small></div></div>
+            </div>
+            <div class="reward"><span class="r-ic">🏅</span><div><b>通关奖励</b><small id="pvRewardTxt">做对随堂题即通关，+5 保底分入账</small></div><span class="r-pts">+5 分</span></div>
+          </div>
+          <div class="stage-extra">
+            <div class="extra-card">
+              <b>本章必考题型</b>
+              <ul class="topic-list" id="pvTopicList"></ul>
+            </div>
+            <div class="extra-card">
+              <b>成哥提示 · 别踩这个坑</b>
+              <p class="tip-txt" id="pvTip">—</p>
+            </div>
+            <div class="extra-card">
+              <b>相邻关卡</b>
+              <div class="nb-list" id="pvNeighbors"></div>
             </div>
           </div>
         </div>
@@ -1100,9 +1211,10 @@
       </div>
 
       <div class="side-card">
-        <h3>菜鸟避坑</h3>
-        <div class="pitfall"><span class="pi">⚠️</span><div><b>工程问题先赋值</b><br>90%的同学把总量算成具体数字。记住成哥的第一步：先赋值，再列式。</div></div>
-        <div class="pitfall"><span class="pi">⚠️</span><div><b>和差问题别硬设x</b><br>先用（和＋差）÷2 求大数，口算就能出，不用方程。</div></div>
+        <h3>第 1 章避坑 · 和差倍比</h3>
+        <div class="pitfall"><span class="pi">⚠️</span><div><b>求大数求小数别记反</b><br>大数=（和＋差）÷2，小数=（和－差）÷2。先圈出「共多少」「多多少」，再套式子。</div></div>
+        <div class="pitfall"><span class="pi">⚠️</span><div><b>别急着设未知数 x</b><br>和差问题口算就能出：先用（和＋差）÷2 求大数，一步到位，不用方程。</div></div>
+        <span class="pit-note">预习提示：后面章节的避坑，通关到那一章时会在这里更新</span>
       </div>
 
       <div class="side-card">
@@ -1136,8 +1248,6 @@
           <div><b>成哥 · 数量关系主讲</b><small>10年一线教学 · 专教零基础拿保底分</small></div>
         </div>
       </div>
-
-      <button class="side-cta" id="btnGo2" type="button">继续学习<small id="btnGo2Sub">加载中…</small></button>
     </div>
   </main>
 
@@ -1449,7 +1559,7 @@
     cdTimer = setInterval(tick, 1000);
   }
 
-  /* ===== 专区首页（v2 满版） ===== */
+  /* ===== 专区首页（v3 满版） ===== */
   function firstUnfinished(ch) {
     var t = null;
     ch.lessons.forEach(function (l) { if (!t && !(PROG.lessons[l.id] && PROG.lessons[l.id].done)) t = l; });
@@ -1474,7 +1584,7 @@
         }
       }
     }
-    /* 三处入口同 handler：Banner 主按钮 / 右侧大按钮 / 今日任务按钮 */
+    /* 入口 handler：Banner 主按钮 / 当前关面板 / 今日任务按钮 */
     function goTarget() {
       if (target) openLesson(targetCh, targetCi, target);
       else if (reals.length && reals.every(chapterDone)) openLesson(reals[0], 0, reals[0].lessons[0]);
@@ -1486,16 +1596,10 @@
       else if (allDone) { btn.disabled = false; btn.innerHTML = '保底已全部通关 · 再练一遍<small>从头巩固，稳上加稳</small>'; btn.onclick = goTarget; }
       else { btn.disabled = true; btn.innerHTML = '暂无可学内容<small>内容制作中</small>'; btn.onclick = null; }
     }
-    var b2 = $('btnGo2');
-    if (b2) {
-      if (target) { b2.disabled = false; b2.innerHTML = '继续学习 · ' + esc(target.lessonTitle) + '<small>从上次中断的地方接着走</small>'; b2.onclick = goTarget; }
-      else if (allDone) { b2.disabled = false; b2.innerHTML = '全部通关 · 再练一遍<small>从头巩固</small>'; b2.onclick = goTarget; }
-      else { b2.disabled = true; b2.innerHTML = '暂无可学内容<small>内容制作中</small>'; b2.onclick = null; }
-    }
     var tc = $('pvTaskCta');
     if (tc) { tc.disabled = !target && !allDone; tc.textContent = target ? '开始今日任务 · ' + target.lessonTitle + ' →' : '今日任务 · 内容制作中'; tc.onclick = goTarget; }
 
-    /* 7 章路径卡片（横向滑动） */
+    /* 7 章路径卡片（PC 网格铺开，手机横向滑动） */
     var ps = $('pathScroll');
     if (ps) {
       ps.innerHTML = '';
@@ -1532,13 +1636,16 @@
         });
         ps.appendChild(el);
       });
+      /* 口径统一：一共保底 = 已上架章节全部节数 × 每节 5 分（与各章卡片「保底 X 分」同口径） */
+      var totalPts = 0;
+      reals.forEach(function (c) { totalPts += c.lessons.length * PASS_POINTS; });
       var e0;
       e0 = $('pvDoneN'); if (e0) e0.textContent = doneCnt;
       e0 = $('pvPoints'); if (e0) e0.textContent = doneCnt * PASS_POINTS;
-      e0 = $('pvTotal'); if (e0) e0.textContent = reals.length * PASS_POINTS;
+      e0 = $('pvTotal'); if (e0) e0.textContent = totalPts;
     }
 
-    /* 当前关实操预览（试做不计进度、不进错题本） */
+    /* 当前关大学习面板 */
     renderPreview(target, targetCh, targetCi);
 
     /* 统计卡：只读 ycgk-newbie-progress-v1，独立统计，不调全站数据 */
@@ -1572,7 +1679,7 @@
     }
   }
 
-  /* ===== 当前关三卡预览 ===== */
+  /* ===== 当前关大面板：视频 / 讲义 / 随堂题 + 三步进度 + 补高模块（试做不计进度、不进错题本） ===== */
   var PV = { qIdx: 0, ch: null, lesson: null, chIdx: 0 };
   function renderPreview(target, targetCh, targetCi) {
     PV.ch = targetCh; PV.lesson = target; PV.chIdx = targetCi; PV.qIdx = 0;
@@ -1595,6 +1702,67 @@
     if (e) e.onclick = function () { if (PV.lesson) openLesson(PV.ch, PV.chIdx, PV.lesson); };
     var redo = $('pvQRedo');
     if (redo) redo.onclick = function () { PV.qIdx++; pvRenderQ(); };
+    /* 三步进度（1 看视频 → 2 看讲义 → 3 做对题通关） */
+    function setStep(id, state, txt) {
+      var el = $(id); if (!el) return;
+      el.classList.remove('done', 'cur');
+      if (state) el.classList.add(state);
+      if (txt) { var t = $(id + 'Txt'); if (t) t.textContent = txt; }
+    }
+    if (rec && rec.done) {
+      setStep('pvStep1', 'done', '已看完'); setStep('pvStep2', 'done', '已看完'); setStep('pvStep3', 'done', '已做对 · 本关已通关');
+    } else if (rec && rec.watched) {
+      setStep('pvStep1', 'done', '已看完'); setStep('pvStep2', 'cur', null); setStep('pvStep3', null, null);
+    } else {
+      setStep('pvStep1', 'cur', null); setStep('pvStep2', null, null); setStep('pvStep3', null, null);
+    }
+    var rw = $('pvRewardTxt');
+    if (rw) rw.textContent = (rec && rec.done) ? '本关已通关，+5 保底分已入账' : '做对随堂题即通关，+5 保底分入账';
+    /* 本章必考题型清单 */
+    var tl = $('pvTopicList');
+    if (tl) {
+      tl.innerHTML = '';
+      if (targetCh) {
+        var seen = {};
+        targetCh.lessons.forEach(function (l) {
+          var ct = l.coreType || l.lessonTitle;
+          if (seen[ct]) return;
+          seen[ct] = 1;
+          var li = document.createElement('li');
+          li.innerHTML = '<b>' + esc(ct) + '</b> · ' + esc(l.lessonTitle) + '（' + (l.items || []).length + ' 题）';
+          tl.appendChild(li);
+        });
+      }
+    }
+    /* 相邻关卡预览 */
+    var nb = $('pvNeighbors');
+    if (nb) {
+      nb.innerHTML = '';
+      var reals2 = realChapters();
+      function nbRow(label, name, cls, fn) {
+        var d = document.createElement('button');
+        d.type = 'button'; d.className = 'nb-item ' + (cls || '');
+        d.innerHTML = '<span class="nb-l">' + label + '</span><span class="nb-n">' + esc(name) + '</span>';
+        if (fn) d.addEventListener('click', fn); else d.classList.add('off');
+        nb.appendChild(d);
+      }
+      if (targetCh) {
+        var idx = targetCh.lessons.indexOf(target);
+        if (idx > 0) {
+          var pl = targetCh.lessons[idx - 1];
+          nbRow('上一关', pl.lessonTitle, 'done', function () { openLesson(targetCh, PV.chIdx, pl); });
+        } else if (PV.chIdx > 0) {
+          var pc = reals2[PV.chIdx - 1];
+          if (pc) nbRow('上一关', pc.name + ' · ' + pc.lessons[pc.lessons.length - 1].lessonTitle, 'done', function () { openLesson(pc, PV.chIdx - 1, pc.lessons[pc.lessons.length - 1]); });
+        }
+        if (idx < targetCh.lessons.length - 1) {
+          nbRow('下一关', targetCh.lessons[idx + 1].lessonTitle, 'next', function () { toast('先通关当前关，自动解锁下一关'); });
+        } else if (PV.chIdx < reals2.length - 1) {
+          var nc = reals2[PV.chIdx + 1];
+          if (nc) nbRow('下一关', nc.name + ' · ' + nc.lessons[0].lessonTitle, 'next', function () { toast('先通关当前关，自动解锁下一关'); });
+        }
+      }
+    }
     pvRenderQ();
   }
   function pvRenderQ() {
@@ -1603,12 +1771,16 @@
     var les = PV.lesson;
     if (!les || !les.items || !les.items.length) {
       stem.textContent = '暂无可学内容'; box.innerHTML = ''; ana.hidden = true; if (redo) redo.hidden = true;
+      var fm0 = $('pvFormula'); if (fm0) fm0.innerHTML = '—<small>本关核心一步</small>';
+      var tip0 = $('pvTip'); if (tip0) tip0.textContent = '—';
       return;
     }
     var it = les.items[PV.qIdx % les.items.length];
     stem.textContent = it.stem;
     var fm = $('pvFormula');
     if (fm) fm.innerHTML = esc(it.firstStep || '—') + '<small>本关核心一步</small>';
+    var tip = $('pvTip');
+    if (tip) tip.textContent = it.distractorsNote ? ('易错点：' + it.distractorsNote) : ((PV.ch && PV.ch.note) ? PV.ch.note : '跟着成哥的最笨第一步走，先认关键词再动笔。');
     ana.hidden = true; if (redo) redo.hidden = true;
     box.dataset.answered = '';
     box.innerHTML = '';
