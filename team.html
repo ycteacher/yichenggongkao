@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我们的团队 · 亿成公考</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#F5F7FA;color:#1F2937;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+header{background:linear-gradient(135deg,#1B8A4C 0%,#2FB56E 100%);color:#fff;border-radius:18px;padding:34px 28px;margin-bottom:22px}
+header h1{font-size:26px;font-weight:900}
+header p{margin-top:8px;font-size:14.5px;opacity:.92}
+.card{background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:22px;margin-bottom:16px}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:10px 22px;border-radius:999px;background:#15803D;color:#fff;text-decoration:none;font-size:14.5px;font-weight:700}
+.btn.ghost{background:#fff;color:#15803D;border:1.5px solid #15803D}
+footer{text-align:center;font-size:12.5px;color:#9CA3AF;margin-top:24px}
+footer a{color:#15803D;text-decoration:none}
+</style>
+<script src="./assets/yc-team-intro.js?v=1"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>我们的团队</h1>
+    <p>100%实战考过，95%体制内出身。20位老师，陪你把该拿的分一分一分咬下来。</p>
+  </header>
+  <div class="card" id="teamBody"></div>
+  <div style="text-align:center">
+    <a class="btn" href="./index.html">去刷题</a>
+    <a class="btn ghost" href="./mustread.html">进站必读</a>
+  </div>
+  <footer>内容以站内 <a href="./mustread.html">进站必读</a> 为准 · 亿成公考</footer>
+</div>
+<script>
+  YCTeamIntro.render(document.getElementById('teamBody'));
+</script>
+</body>
+</html>
