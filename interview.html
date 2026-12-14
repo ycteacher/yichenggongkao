@@ -168,23 +168,7 @@ body {
 @media (min-width:1024px) {
   .mic-btn { display:none !important; }
   .type-row { display:flex !important; }
-  /* PC端适配v2（12-14 站长令：面试专区改电脑版，不再手机窄条铺满全屏） */
-  .iv-hd { padding-left:max(16px, calc((100vw - 960px)/2)); padding-right:max(16px, calc((100vw - 960px)/2)); }
-  .iv-chat { padding:20px calc((100vw - 860px)/2) 10px; }
-  .bub { max-width:72%; font-size:15.5px; }
-  .iv-foot { padding-left:calc((100vw - 860px)/2); padding-right:calc((100vw - 860px)/2); }
-  .mic-btn { max-width:100%; }
-  .type-row input { font-size:15px; padding:13px 16px; }
-  .type-row button { font-size:15px; padding:0 26px; }
-  .quota-bar { margin-left:calc((100vw - 860px)/2); margin-right:calc((100vw - 860px)/2); }
-  .bank-page { max-width:960px; margin:0 auto; padding:0 24px; }
-  .bank-grid { grid-template-columns:repeat(3,1fr); max-width:100%; gap:14px; }
-  .bank-hd h1 { font-size:26px; }
-  .bank-hd .lg { font-size:44px; }
 }
-/* 每日免费批改次数提示条（12-13 站长令：每日5次，用完明天再来） */
-.quota-bar{margin:8px 14px 0;padding:8px 12px;border-radius:10px;background:#F3EEFB;border:1px solid #E4D9F7;color:#6D28D9;font-size:12.5px;line-height:1.6;text-align:center}
-.quota-bar.empty{background:#FFF8E8;border-color:#F0E0B8;color:#7A6A3A;font-weight:700}
 </style>
 </head>
 <body>
@@ -211,8 +195,6 @@ body {
   <button class="end" type="button" id="reportBtn" style="margin-right:8px">报错</button>
   <button class="end" type="button" id="endBtn" hidden>退出练习</button>
 </header>
-
-<div class="quota-bar" id="quotaBar"></div>
 
 <main class="iv-chat" id="chat"></main>
 <div class="iv-state" id="stateBar"></div>
@@ -578,22 +560,14 @@ function fetchWithTimeout(u, opt, ms){
   return fetch(u, opt);
 }
 function loadEp(u){ return fetchWithTimeout(u, {cache:'no-store'}, 3500).then(function(r){ if (!r.ok) throw new Error('404'); return r.json(); }); }
-/* 12-13 站长令（通道顺序修复）：免费通道优先——此前 initEp 只认 /deepseek|tencentscf/ 配置，
-   会把配置里的免费端点直接丢弃并硬走 DeepSeek；现改为 Pollinations 免费端点优先，
-   仅在免费通道报错/超时/空返回时切 DeepSeek（配置里的 DeepSeek 端点优先，否则硬编码兜底），再失败才报错 */
-var epFree = { url:'https://text.pollinations.ai/v1/chat/completions', key:'', model:'openai' };
-var epDs = null;
 function initEp(){
   return loadEp('./assets/ai-endpoint.json?t=' + Date.now())
     .catch(function(){ return loadEp(COS_BASE + 'assets/ai-endpoint.json?t=' + Date.now()); })
-    .then(function(j){
-      if (j && j.url && /deepseek|tencentscf/i.test(j.url)) epDs = j;   /* 配置里的收费端点留作切换备胎 */
-      return true;
-    })
-    .catch(function(){ return false; })
-    .then(function(){
-      if (!epDs) epDs = { url:'https://api.deepseek.com/chat/completions', key:'sk-d2fafd70e9704cd3833113d70dc2690b', model:'deepseek-chat' };
-      ep = epFree;
+    .then(function(j){ if (j && j.url && /deepseek|tencentscf/i.test(j.url)) { ep = j; return true; } throw new Error('bad endpoint config'); })
+    .catch(function(){
+      /* 双源都失败时用硬编码兜底（12-11 站长令：换可用通道） */
+      /* 双源都失败时用兜底通道（12-13 站长令：批改连环失败修复——COS配置的agnes端点已失效、旧DeepSeek密钥余额不足；改走Pollinations免费端点，实测可用，密钥空即可） */
+      ep = { url:'https://text.pollinations.ai/v1/chat/completions', key:'', model:'openai' };
       return true;
     });
 }
@@ -1432,108 +1406,14 @@ function stopListening(){
 var history = [];   /* {role:'user'|'assistant', content} */
 var busy = false;
 var lastSent = null;
-/* ===== 12-13 站长令：防恶意刷量——云端批改/播报按量计费，加三道闸：每天限次、提交间隔、最短作答 =====
-   设备号同时写 localStorage 和一年期 cookie，清缓存也难重置；每次提交在服务端独立格子留痕，配额以服务端为准（清本地缓存绕不过）。 */
-var ABUSE = { DAY_LIMIT: 15, COOLDOWN_MS: 30000, MIN_CHARS: 20, LKEY: 'yc_iv_abuse_v1', DKEY: 'yc_iv_did_v1' };
-function ivDeviceId(){
-  var id = '';
-  try { id = localStorage.getItem(ABUSE.DKEY) || ''; } catch(e){}
-  if (!id) { var m = document.cookie.match(/(?:^|;\s*)yc_iv_did=([^;]+)/); if (m) id = m[1]; }
-  if (!id) id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-  try { localStorage.setItem(ABUSE.DKEY, id); } catch(e){}
-  document.cookie = 'yc_iv_did=' + id + ';max-age=31536000;path=/;samesite=lax';
-  return id;
-}
-function ivToday(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
-function abuseLoad(){
-  var s = null;
-  try { s = JSON.parse(localStorage.getItem(ABUSE.LKEY) || 'null'); } catch(e){}
-  if (!s || s.date !== ivToday()) s = { date: ivToday(), used: 0, lastAt: 0 };
-  return s;
-}
-function abuseLocalBlock(text){
-  var s = abuseLoad();
-  if ((s.used || 0) >= ABUSE.DAY_LIMIT) return '今日体验次数已用完（每天 ' + ABUSE.DAY_LIMIT + ' 次），明天再来练吧。';
-  var gap = Date.now() - (s.lastAt || 0);
-  if (gap < ABUSE.COOLDOWN_MS) return '提交有点快，歇 ' + Math.ceil((ABUSE.COOLDOWN_MS - gap) / 1000) + ' 秒再交下一题。';
-  if ((text || '').replace(/\s/g, '').length < ABUSE.MIN_CHARS) return '这次作答太短（不足 ' + ABUSE.MIN_CHARS + ' 字），展开说说再提交——太短没法按五个维度打分。';
-  return '';
-}
-function abuseShowBlock(msg, dead){
-  addSysTip(msg);
-  setState(msg);
-  setMic('idle');
-  if (dead) { phase = 'done'; micBtn.textContent = '🎤 明天再来'; }
-  else phase = 'answering-paused';
-  busy = false;
-}
-function abuseCount(text){
-  var s = abuseLoad();
-  s.used = (s.used || 0) + 1;
-  s.lastAt = Date.now();
-  try { localStorage.setItem(ABUSE.LKEY, JSON.stringify(s)); } catch(e){}
-  try {
-    fetchWithTimeout('https://textdb.online/update/?key=ycgk-iv-use-' + encodeURIComponent(ivDeviceId()), { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:'value=' + encodeURIComponent(JSON.stringify({ date: s.date, used: s.used, lastAt: s.lastAt, len: (text || '').length })) }, 3500);
-  } catch(e){}
-}
-/* ================= 每日免费批改次数（12-13 站长令：每日5次；批改成功返回评分卡才扣1次，失败不扣；跨天自动重置；本页不接商城兑换） ================= */
-var IV_QUOTA_KEY = 'ycgk-interview-quota-v1', IV_QUOTA_FREE = 5;
-function ivQuotaRead(){
-  var q = null;
-  try { q = JSON.parse(localStorage.getItem(IV_QUOTA_KEY) || 'null'); } catch (e) { q = null; }
-  if (!q || q.date !== ivToday() || typeof q.free !== 'number') q = { date: ivToday(), free: IV_QUOTA_FREE };
-  return q;
-}
-function ivQuotaWrite(q){ try { localStorage.setItem(IV_QUOTA_KEY, JSON.stringify(q)); } catch (e) {} }
-function ivQuotaRemain(){ return Math.max(0, ivQuotaRead().free || 0); }
-function ivQuotaConsume(){
-  var q = ivQuotaRead();
-  if ((q.free || 0) <= 0) return;
-  q.free--; ivQuotaWrite(q); ivRenderQuota();
-}
-function ivRenderQuota(){
-  var el = document.getElementById('quotaBar'); if (!el) return;
-  var r = ivQuotaRemain();
-  if (r <= 0) {
-    el.textContent = 'AI 面试官 · 今日免费 5 次 · 次数已用完，明天再来';
-    el.classList.add('empty');
-    micBtn.disabled = true;
-    micBtn.textContent = '今日面试机会已用完，明天再来';
-  } else {
-    el.textContent = 'AI 面试官 · 今日免费 5 次 · 剩余 ' + r + ' 次';
-    el.classList.remove('empty');
-    micBtn.disabled = false;
-  }
-}
-ivRenderQuota();
-function sendToAI(text, isRetry){
+function sendToAI(text){
   if (busy) return;
-  if (ivQuotaRemain() <= 0) { ivRenderQuota(); setState('今日面试机会已用完，明天再来'); return; }
-  if (!isRetry) {
-    var block = abuseLocalBlock(text);
-    if (block) { abuseShowBlock(block, block.indexOf('已用完') >= 0); return; }
-  }
   busy = true;
   phase = 'thinking';
   lastSent = text;
   setMic('thinking');
   setState('面试官批改中…');
   liveHide();
-  if (!isRetry) {
-    /* 服务端配额复核：清了本地缓存也绕不过（设备号同时存在一年期 cookie 里） */
-    fetchWithTimeout('https://textdb.online/ycgk-iv-use-' + encodeURIComponent(ivDeviceId()) + '?t=' + Date.now(), { cache:'no-store' }, 3500)
-      .then(function(r){ return r.text(); })
-      .then(function(t){
-        try { var r = JSON.parse(t); if (r && r.date === ivToday() && (r.used || 0) >= ABUSE.DAY_LIMIT) { abuseShowBlock('今日体验次数已用完（每天 ' + ABUSE.DAY_LIMIT + ' 次），明天再来练吧。', true); return; } } catch(e){}
-        abuseCount(text);
-        aiProceed(text);
-      })
-      .catch(function(){ abuseCount(text); aiProceed(text); });
-    return;
-  }
-  aiProceed(text);
-}
-function aiProceed(text){
   history.push({ role:'user', content:text });
   if (history.length > 12) history = history.slice(-12);
   if (!ep) {
@@ -1544,8 +1424,6 @@ function aiProceed(text){
 /* 12-11 四批令（采纳 DeepSeek 方案）：批改改流式输出——边收字边显示，连接15秒/整体60秒超时，最多3次，失败保留原作答一键重交 */
 function attempt(n, useStream){
   if (useStream === undefined) useStream = false;   /* 12-12：非流式更稳，iOS流式getReader易转圈；评分JSON短，0.9秒即回 */
-  /* 12-13 站长令：免费通道优先——前2次尝试走Pollinations免费端点，第3次才切DeepSeek收费通道 */
-  var ch = (n >= 3) ? (epDs || epFree) : (epFree || ep);
   setState(n > 1 ? '面试官批改中（第' + n + '次尝试）…' : '面试官批改中…');
   var fin = false, gotAny = false, got = '', bubble = null;
   var connect = setTimeout(function(){ if (!fin && !gotAny) { fin = true; retry('批改连接超时'); } }, 12000);   /* 12-13：5s→12s，免费端点冷启动慢 */
@@ -1558,9 +1436,9 @@ function attempt(n, useStream){
     else retry('面试官这会儿没回应');
   }
   var msgs = [{ role:'system', content:SYS_PROMPT }].concat(history);
-  fetch(ch.url, { method:'POST',
-      headers: { 'Content-Type':'application/json', 'Authorization':'Bearer ' + (ch.key || '') },
-      body: JSON.stringify({ model:(n >= 2 && ch.model === 'openai-fast' ? 'openai' : ch.model), temperature:0.6, stream:useStream, messages:msgs }) })
+  fetch(ep.url, { method:'POST',
+      headers: { 'Content-Type':'application/json', 'Authorization':'Bearer ' + (ep.key || '') },
+      body: JSON.stringify({ model:(n >= 2 && ep.model === 'openai-fast' ? 'openai' : ep.model), temperature:0.6, stream:useStream, messages:msgs }) })
     .then(function(r){
       if (!r.ok) return r.json().catch(function(){ return null; }).then(function(d){ throw new Error((d && d.error && d.error.message) || ('HTTP ' + r.status)); });
       if (useStream && (!r.body || !r.body.getReader)) throw new Error('NOSTREAM');
@@ -1687,6 +1565,8 @@ function speakSummary(d){
   var parts = ['这道题综合' + d.total_score + '分。'];
   if (d.weakness && d.weakness.length) parts.push('主要薄弱点：' + d.weakness.join('、') + '。');
   if (d.suggestions && d.suggestions.length) parts.push('建议：' + d.suggestions.join('；') + '。');
+  if (d.model_answer_hint) parts.push('参考答案。' + String(d.model_answer_hint).replace(/→/g, '，改成').replace(/；/g, '。'));
+  if (d.redo_demo) parts.push('如果重来一次，可以这样答。' + String(d.redo_demo));
   parts.push('想继续就点下一题，也可以退出练习。');
   setState('面试官正在说…');
   setMic('speaking');
@@ -1703,7 +1583,6 @@ function aiReply(text){
   var d = parseScore(text);
   if (d) {
     renderScoreCard(d);
-    ivQuotaConsume();   /* 12-13 站长令：批改成功返回评分卡才扣1次，失败不扣 */
     phase = 'scored';
     speakSummary(d);
   } else {
@@ -1878,8 +1757,6 @@ var started = false;
 var phase = 'idle';   /* idle|reading|answering|answering-paused|thinking|scored|failed|done */
 function startInterview(){
   if (started) return;
-  var quotaMsg = abuseLocalBlock('x');
-  if (quotaMsg.indexOf('已用完') >= 0) { showDialog('今天练够啦', quotaMsg + ' 每天限量是为了让更多同学都能免费用上，明天同一时间再来。'); return; }
   started = true;
   endBtn.hidden = false;
   micBtn.removeEventListener('click', startInterview);
@@ -1946,7 +1823,6 @@ function startInterview(){
 })();
 
 micBtn.addEventListener('click', function(){
-  if (ivQuotaRemain() <= 0) { ivRenderQuota(); return; }   /* 12-13 站长令：次数用完一律拦截 */
   if (!started) { if (!$('bankPage').hidden) { return; } startInterview(); return; }
   if (busy) { setState('正在批改，请稍等（会自动重试，说过的话不会丢）'); return; }
   if (phase === 'answering') {
@@ -1960,7 +1836,7 @@ micBtn.addEventListener('click', function(){
     startListening(false);
   } else if (phase === 'failed') {
     /* 一键重交：不丢你刚才说的内容 */
-    if (lastSent) sendToAI(lastSent, true);
+    if (lastSent) sendToAI(lastSent);
     else startListening(false);
   } else if (phase === 'scored') {
     nextQuestion();
