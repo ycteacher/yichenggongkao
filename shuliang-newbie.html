@@ -1268,8 +1268,22 @@
     $('handoutPane').style.display = t === 'handout' ? 'block' : 'none';
     $('quizPane').style.display = t === 'quiz' ? 'block' : 'none';
   });
-  $('hdView').addEventListener('click', function () { toast('讲义制作中 · 正式版随视频一起上线'); });
-  $('hdDown').addEventListener('click', function () { toast('讲义下载制作中 · 正式版随视频一起上线'); });
+  function hasHandout() { return !!(S.lesson && S.lesson.notes); }
+  $('hdView').addEventListener('click', function () {
+    if (hasHandout()) { toast('讲义已在上方 · 看完再去做随堂题'); window.scrollTo({ top: $('handoutPane').offsetTop - 90, behavior: 'smooth' }); }
+    else toast('讲义制作中 · 正式版随视频一起上线');
+  });
+  $('hdDown').addEventListener('click', function () {
+    if (!hasHandout()) { toast('讲义下载制作中 · 正式版随视频一起上线'); return; }
+    var html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>讲义 · ' + S.lesson.lessonTitle + '</title><style>body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#1f2933;line-height:1.9}h3{font-size:20px;border-bottom:2px solid #c0392b;padding-bottom:8px}ol{padding-left:24px}li{margin:6px 0}style{margin:0}@media print{body{margin:0}}</style></head><body>' + S.lesson.notes + '<p style="margin-top:24px;color:#9aa7b5;font-size:12px">亿成公考 · 菜鸟专区 · 讲义与随堂视频配套使用</p></body></html>';
+    var blob = new Blob([html], { type: 'text/html' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '讲义_' + S.lesson.id + '.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    toast('讲义已下载，可打印或转发');
+  });
 
   /* ===== 引导式解析（渐进展开：默认只展第一步） ===== */
   function anaHTML(it) {
@@ -1432,6 +1446,10 @@
     renderBenchMap();
     buildVideo();
     renderSegbar();
+    /* 讲义：有 notes 显示讲义卡片，无则保留占位 */
+    $('handoutTitle').innerHTML = S.lesson.notes
+      ? S.lesson.notes
+      : '讲义占位：随正式视频一起上线';
     /* Tab 复位到随堂题 */
     Array.prototype.forEach.call($('tabs').children, function (x) { x.classList.toggle('on', x.dataset.t === 'quiz'); });
     $('handoutPane').style.display = 'none';
