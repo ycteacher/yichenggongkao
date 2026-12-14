@@ -553,6 +553,397 @@
     .hero-ticker .tk-track { animation: none; }
   }
 </style>
+
+<style>
+/* ===== 菜鸟专区首页 v2（满版改版）：全部样式限定在 .nb2 容器内，不影响学习页/地图/我的 ===== */
+.nb2{
+  --ink:#101c33; --ink-2:#1e3050; --ink-3:#2a4066;
+  --paper:#f5f3ed; --card:#ffffff; --card-2:#faf8f2;
+  --gold:#c9a227; --gold-deep:#a8831a; --gold-soft:#f7efd8;
+  --cinnabar:#c2402f; --cinnabar-deep:#a03225;
+  --ok:#2e7d4f; --ok-soft:#e6f2ea; --bad:#c0392b; --bad-soft:#f9e8e5;
+  --line:#e3ded0; --txt:#2a2f3a; --txt-soft:#6b7280;
+  width:100%; background:var(--paper); color:var(--txt); line-height:1.6;
+  font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC",sans-serif;
+  overflow-x:hidden;
+}
+.nb2 a{color:inherit;text-decoration:none}
+.nb2 button{font-family:inherit;cursor:pointer;border:none}
+.nb2 [hidden]{display:none !important}
+.nb2 section,.nb2 main,.nb2 header,.nb2 footer{width:100%}
+
+/* ===== 顶部通栏 Banner ===== */
+.nb2 .banner{
+  background:
+    radial-gradient(ellipse 50% 80% at 85% 0%, rgba(201,162,39,.14), transparent 60%),
+    radial-gradient(ellipse 40% 90% at 5% 100%, rgba(42,64,102,.9), transparent 70%),
+    linear-gradient(120deg, var(--ink) 0%, var(--ink-2) 70%, #24406b 100%);
+  color:#f3edda; padding:clamp(22px,3vw,44px) 2vw clamp(16px,2vw,26px);
+  border-bottom:3px solid var(--gold);
+}
+.nb2 .banner-main{display:flex;gap:clamp(20px,3vw,56px);align-items:center;flex-wrap:wrap}
+.nb2 .banner-left{flex:1;min-width:300px}
+.nb2 .badge-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.nb2 .badge{
+  background:var(--gold);color:var(--ink);font-weight:800;font-size:14px;
+  padding:5px 14px;border-radius:6px;letter-spacing:2px;
+}
+.nb2 .badge.ghost{background:transparent;border:1px solid rgba(201,162,39,.6);color:var(--gold);font-weight:600}
+.nb2 .banner h1{
+  font-size:clamp(24px,3vw,42px);line-height:1.3;letter-spacing:.02em;
+  font-weight:900;color:#fdf8ea;
+}
+.nb2 .banner h1 em{font-style:normal;color:var(--gold);border-bottom:3px solid rgba(201,162,39,.5)}
+.nb2 .promise-quote{
+  margin-top:14px;display:inline-flex;gap:12px;align-items:flex-start;
+  background:rgba(255,255,255,.07);border-left:4px solid var(--gold);
+  padding:12px 18px;border-radius:0 10px 10px 0;max-width:44em;
+  font-size:clamp(14px,1.2vw,17px);color:#e8e2cd;
+}
+.nb2 .promise-quote .who{display:block;margin-top:4px;font-size:13px;color:#b8b09a}
+.nb2 .banner-right{display:flex;flex-direction:column;gap:14px;align-items:stretch;min-width:280px}
+.nb2 .countdown{
+  background:rgba(0,0,0,.28);border:1px solid rgba(201,162,39,.45);
+  border-radius:14px;padding:14px 20px;text-align:center;
+}
+.nb2 .countdown .label{font-size:13px;color:#cfc6a8;letter-spacing:2px}
+.nb2 .countdown .nums{display:flex;gap:10px;justify-content:center;margin-top:8px}
+.nb2 .countdown .cell{min-width:58px}
+.nb2 .countdown .v{
+  font-size:clamp(24px,2.4vw,34px);font-weight:900;color:var(--gold);
+  font-variant-numeric:tabular-nums;font-family:Georgia,serif;
+}
+.nb2 .countdown .u{font-size:12px;color:#b8b09a}
+.nb2 .btn-cta{
+  background:linear-gradient(180deg,#d4553f,var(--cinnabar) 60%,var(--cinnabar-deep));
+  color:#fff;font-size:clamp(17px,1.5vw,21px);font-weight:800;letter-spacing:2px;
+  padding:16px 30px;border-radius:12px;
+  box-shadow:0 6px 0 #7c2418, 0 10px 24px rgba(0,0,0,.35);
+  transition:transform .12s, box-shadow .12s;text-align:center;
+}
+.nb2 .btn-cta:hover{transform:translateY(-2px);box-shadow:0 8px 0 #7c2418, 0 14px 28px rgba(0,0,0,.4)}
+.nb2 .btn-cta:active{transform:translateY(3px);box-shadow:0 2px 0 #7c2418}
+.nb2 .btn-cta small{display:block;font-size:12px;font-weight:500;letter-spacing:1px;opacity:.85}
+
+/* 动态条 */
+.nb2 .ticker{
+  margin-top:clamp(16px,2vw,24px);background:rgba(201,162,39,.1);
+  border:1px solid rgba(201,162,39,.35);border-radius:10px;overflow:hidden;
+  display:flex;align-items:center;
+}
+.nb2 .ticker .tag{
+  flex:none;background:var(--gold);color:var(--ink);font-weight:800;font-size:13px;
+  padding:7px 16px;letter-spacing:1px;
+}
+.nb2 .ticker-viewport{overflow:hidden;flex:1}
+.nb2 .ticker-inner{display:flex;gap:56px;white-space:nowrap;width:max-content;
+  padding:7px 0;font-size:13.5px;color:#e3dcbf}
+.nb2 .ticker-inner span::before{content:"·";color:var(--gold);margin-right:10px;font-weight:900}
+@media (prefers-reduced-motion:no-preference){
+  .nb2 .ticker-inner{animation:nb2tick 36s linear infinite}
+  @keyframes nb2tick{to{transform:translateX(-50%)}}
+}
+@media (prefers-reduced-motion:reduce){
+  .nb2 .ticker-viewport{overflow-x:auto}
+}
+
+/* ===== 主体布局 ===== */
+.nb2 .layout{
+  display:grid;grid-template-columns:minmax(0,2.05fr) minmax(0,1fr);
+  gap:clamp(16px,1.8vw,26px);padding:clamp(18px,2vw,30px) 2vw clamp(40px,4vw,64px);
+  align-items:start;
+}
+.nb2 .col{display:flex;flex-direction:column;gap:clamp(16px,1.8vw,24px);min-width:0}
+.nb2 .panel{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 4px 16px rgba(16,28,51,.07);overflow:hidden;
+}
+.nb2 .panel-head{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:16px clamp(16px,1.6vw,24px);border-bottom:2px solid var(--gold-soft);
+  background:linear-gradient(180deg,#fffdf6,#fbf8ee);
+}
+.nb2 .panel-head h2{font-size:clamp(17px,1.5vw,21px);color:var(--ink);display:flex;align-items:center;gap:10px}
+.nb2 .panel-head h2::before{content:"";width:5px;height:22px;background:var(--gold);border-radius:3px;flex:none}
+.nb2 .panel-head .hint{font-size:13px;color:var(--txt-soft);margin-left:auto}
+.nb2 .maplink{font-size:13px;font-weight:700;color:var(--gold-deep);white-space:nowrap}
+.nb2 .maplink:hover{color:var(--cinnabar)}
+.nb2 .panel-body{padding:clamp(14px,1.6vw,22px)}
+
+/* ===== 7章路径 ===== */
+.nb2 .path-scroll{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity}
+.nb2 .chap{
+  flex:none;width:216px;scroll-snap-align:start;border-radius:14px;border:1.5px solid var(--line);
+  background:var(--card-2);padding:14px 14px 12px;position:relative;
+  display:flex;flex-direction:column;gap:6px;text-align:left;
+}
+.nb2 .chap .st{
+  position:absolute;top:-10px;right:10px;font-size:12px;font-weight:800;
+  padding:3px 10px;border-radius:999px;color:#fff;letter-spacing:1px;
+}
+.nb2 .chap.done{border-color:var(--ok);background:linear-gradient(180deg,#f0f7f1,#fff)}
+.nb2 .chap.done .st{background:var(--ok)}
+.nb2 .chap.now{border-color:var(--gold);background:linear-gradient(180deg,#fdf7e3,#fff);box-shadow:0 6px 18px rgba(201,162,39,.25)}
+.nb2 .chap.now .st{background:var(--gold);color:var(--ink)}
+.nb2 .chap.lock{opacity:.72}
+.nb2 .chap.lock .st{background:#8d93a1}
+.nb2 .chap .no{font-size:12px;color:var(--txt-soft);letter-spacing:1px}
+.nb2 .chap h3{font-size:16.5px;color:var(--ink);line-height:1.4;min-height:46px}
+.nb2 .chap .meta{font-size:12.5px;color:var(--gold-deep);font-weight:700}
+.nb2 .chap .meta small{color:var(--txt-soft);font-weight:400}
+.nb2 .chap .ttag{font-size:11px;padding:1px 8px;border-radius:999px;font-weight:700;
+  background:var(--gold-soft);color:var(--gold-deep);margin-left:6px}
+.nb2 .chap .bar{height:6px;background:#e8e4d6;border-radius:4px;overflow:hidden;margin-top:2px}
+.nb2 .chap .bar i{display:block;height:100%;border-radius:4px}
+.nb2 .chap.done .bar i{background:var(--ok)}
+.nb2 .chap.now .bar i{background:linear-gradient(90deg,var(--gold),#e0be55)}
+.nb2 .chap.lock .bar i{background:#b9bfca}
+.nb2 .chap .go{
+  margin-top:auto;font-size:13.5px;font-weight:800;text-align:center;
+  padding:9px 0;border-radius:9px;letter-spacing:1px;
+}
+.nb2 .chap.done .go{background:var(--ok-soft);color:var(--ok);border:1px solid #bcdcc7}
+.nb2 .chap.now .go{background:var(--cinnabar);color:#fff;box-shadow:0 3px 0 var(--cinnabar-deep)}
+.nb2 .chap.now .go:hover{filter:brightness(1.06)}
+.nb2 .chap.lock .go{background:#eceae2;color:#8d93a1;border:1px dashed #c9c5b8}
+.nb2 .path-foot{margin-top:10px;font-size:13px;color:var(--txt-soft)}
+.nb2 .path-foot b{color:var(--gold-deep)}
+
+/* ===== 当前关卡实操 ===== */
+.nb2 .panel-head .lv{
+  background:var(--cinnabar);color:#fff;font-size:13px;font-weight:800;
+  padding:4px 12px;border-radius:6px;letter-spacing:1px;flex:none;
+}
+.nb2 .rules{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  background:var(--ink);color:#e9e2c8;border-radius:12px;
+  padding:10px 16px;font-size:13.5px;
+}
+.nb2 .rules b{color:var(--gold)}
+.nb2 .rules .arrow{color:var(--gold);font-weight:900}
+.nb2 .rules .warn{margin-left:auto;color:#f0b9ae;font-size:12.5px}
+.nb2 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.nb2 .tri-card{
+  border:1.5px solid var(--line);border-radius:14px;background:var(--card-2);
+  overflow:hidden;display:flex;flex-direction:column;min-width:0;
+}
+.nb2 .tri-card .tc-head{
+  padding:10px 14px;font-size:14px;font-weight:800;color:var(--ink);
+  background:linear-gradient(180deg,#fffdf6,#f7f2e2);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:8px;
+}
+.nb2 .tri-card .tc-head .tagx{margin-left:auto;font-size:11px;font-weight:700;color:var(--gold-deep);
+  background:var(--gold-soft);padding:2px 8px;border-radius:999px}
+.nb2 .tc-body{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+
+/* 视频卡 */
+.nb2 .video-cover{
+  position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;
+  background:
+    radial-gradient(ellipse 60% 70% at 70% 30%, rgba(201,162,39,.25), transparent 60%),
+    linear-gradient(135deg,var(--ink-2),var(--ink));
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.nb2 .video-cover .play{
+  width:58px;height:58px;border-radius:50%;background:rgba(201,162,39,.95);
+  display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--ink);
+  box-shadow:0 0 0 8px rgba(201,162,39,.25);transition:transform .15s;
+}
+.nb2 .video-cover:hover .play{transform:scale(1.08)}
+.nb2 .video-cover .vtitle{
+  position:absolute;left:12px;bottom:10px;right:12px;color:#f3edda;
+  font-size:14px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.5);
+}
+.nb2 .video-cover .dur{
+  position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;
+  font-size:12px;padding:2px 8px;border-radius:6px;font-variant-numeric:tabular-nums;
+}
+.nb2 .video-cover .live{
+  position:absolute;top:10px;left:10px;background:var(--cinnabar);color:#fff;
+  font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;
+}
+.nb2 .v-meta{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--txt-soft)}
+.nb2 .v-meta .ava{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--ink-2),var(--ink-3));
+  color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:none}
+.nb2 .v-progress{height:5px;background:#e8e4d6;border-radius:4px;overflow:hidden}
+.nb2 .v-progress i{display:block;height:100%;width:0;background:var(--cinnabar);border-radius:4px}
+.nb2 .v-state{font-size:12.5px;font-weight:700;color:var(--cinnabar)}
+
+/* 讲义卡 */
+.nb2 .handout-step{display:flex;gap:10px;font-size:13.5px}
+.nb2 .handout-step .n{
+  flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink-2);color:var(--gold);
+  font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.nb2 .formula{
+  background:var(--ink);color:var(--gold);border-radius:10px;padding:10px 14px;
+  font-size:14.5px;font-weight:800;text-align:center;letter-spacing:1px;
+}
+.nb2 .formula small{display:block;font-weight:400;color:#b8b09a;font-size:12px;margin-top:2px}
+.nb2 .dl-row{display:flex;gap:8px;margin-top:auto}
+.nb2 .btn-mini{
+  flex:1;font-size:13px;font-weight:700;padding:9px 0;border-radius:8px;text-align:center;
+  background:var(--ink-2);color:#f3edda;transition:filter .15s;
+}
+.nb2 .btn-mini:hover{filter:brightness(1.15)}
+.nb2 .btn-mini.gold{background:var(--gold);color:var(--ink)}
+
+/* 随堂试做题（预览专用：popts/popt，不与学习页 .opts 冲突） */
+.nb2 .q-text{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.6}
+.nb2 .popts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nb2 .popt{
+  font-size:16px;font-weight:800;padding:14px 10px;border-radius:10px;
+  background:#fff;border:2px solid var(--line);color:var(--ink);
+  transition:transform .1s, border-color .15s, background .15s;
+}
+.nb2 .popt:hover{border-color:var(--gold);transform:translateY(-1px)}
+.nb2 .popt.correct{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.nb2 .popt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.nb2 .analysis{
+  background:#f2f6f0;border:1.5px solid #bcdcc7;border-radius:10px;
+  padding:10px 14px;font-size:13px;color:#2c4a38;
+}
+.nb2 .analysis b{color:var(--ok)}
+.nb2 .redo-link{background:none;color:var(--txt-soft);font-size:12.5px;text-decoration:underline;padding:2px;align-self:flex-start}
+
+/* ===== 底部三模块 ===== */
+.nb2 .trio{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,24px);
+  padding:0 2vw clamp(40px,4vw,64px);
+}
+.nb2 .trio .panel{display:flex;flex-direction:column}
+.nb2 .task-line{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.nb2 .task-line:last-of-type{border-bottom:none}
+.nb2 .task-line .ic{flex:none;font-size:16px}
+.nb2 .task-line b{color:var(--ink)}
+.nb2 .task-line .pts{margin-left:auto;flex:none;color:var(--gold-deep);font-weight:800;font-size:13px}
+.nb2 .task-cta{
+  margin-top:auto;background:var(--ink);color:var(--gold);text-align:center;
+  font-weight:800;font-size:14px;padding:10px;border-radius:10px;letter-spacing:1px;
+}
+.nb2 .task-cta:hover{filter:brightness(1.2)}
+.nb2 .pledge{font-size:14px;color:var(--txt)}
+.nb2 .pledge li{margin:8px 0 8px 18px}
+.nb2 .pledge li::marker{content:"◆ ";color:var(--gold);font-size:11px}
+.nb2 .pledge .big{
+  margin-top:10px;background:var(--gold-soft);border:1px solid #e5d49a;border-radius:10px;
+  padding:10px 14px;font-weight:800;color:var(--ink);font-size:14.5px;
+}
+.nb2 .medals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nb2 .medal{
+  border:1.5px solid var(--line);border-radius:12px;padding:10px;text-align:center;
+  background:var(--card-2);
+}
+.nb2 .medal .m{font-size:26px}
+.nb2 .medal b{display:block;font-size:13px;color:var(--ink)}
+.nb2 .medal small{font-size:11.5px;color:var(--txt-soft);line-height:1.45;display:block}
+.nb2 .medal.unlocked{border-color:var(--ok);background:linear-gradient(180deg,#f0f7f1,#fff)}
+.nb2 .medal.unlocked .m{filter:none}
+.nb2 .medal.unlocked b{color:var(--ok)}
+.nb2 .medal.unlocked small{color:#15803d}
+.nb2 .medal.locked{opacity:.5}
+.nb2 .medal.locked .m{filter:grayscale(1)}
+.nb2 .score-track{margin-top:10px;background:var(--ink);border-radius:10px;padding:10px 14px;color:#e3dcbf;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.nb2 .score-track b{color:var(--gold);font-size:18px;font-family:Georgia,serif}
+
+/* ===== 右侧栏 ===== */
+.nb2 .side-card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 4px 16px rgba(16,28,51,.07);padding:clamp(16px,1.6vw,22px)}
+.nb2 .side-card h3{font-size:16.5px;color:var(--ink);display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.nb2 .side-card h3::before{content:"";width:4px;height:18px;background:var(--gold);border-radius:2px;flex:none}
+.nb2 .steps .step{display:flex;gap:12px;padding:10px 0;border:0;border-bottom:1px dashed var(--line);border-radius:0;margin-top:0;background:none}
+.nb2 .steps .step:last-child{border-bottom:none}
+.nb2 .steps .sn{
+  flex:none;width:30px;height:30px;border-radius:10px;background:var(--ink);color:var(--gold);
+  font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px;
+}
+.nb2 .steps b{font-size:14.5px;color:var(--ink);display:block}
+.nb2 .steps small{font-size:12.5px;color:var(--txt-soft)}
+.nb2 .stat-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nb2 .stat-mini .s{background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.nb2 .stat-mini .v{font-size:22px;font-weight:900;color:var(--ink-2);font-family:Georgia,serif}
+.nb2 .stat-mini .v small{font-size:12px;color:var(--txt-soft);font-weight:400}
+.nb2 .stat-mini .k{font-size:12px;color:var(--txt-soft)}
+.nb2 .overall-bar{margin-top:12px}
+.nb2 .overall-bar .lbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--txt-soft);margin-bottom:5px}
+.nb2 .overall-bar .bar{height:9px;background:#e8e4d6;border-radius:6px;overflow:hidden}
+.nb2 .overall-bar .bar i{display:block;height:100%;width:0;border-radius:6px;
+  background:linear-gradient(90deg,var(--gold),#e0be55)}
+.nb2 .pitfall{display:flex;gap:10px;font-size:13.5px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.nb2 .pitfall:last-child{border-bottom:none}
+.nb2 .pitfall .pi{flex:none;font-size:15px}
+.nb2 .pitfall b{color:var(--cinnabar)}
+.nb2 .wrong-entry{
+  display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#fdf1ee,#fff);
+  border:1.5px solid #ecc8c0;border-radius:12px;padding:12px 14px;
+}
+.nb2 .wrong-entry .wn{flex:none;width:42px;height:42px;border-radius:10px;background:var(--cinnabar);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:20px}
+.nb2 .wrong-entry b{font-size:14.5px;color:var(--ink)}
+.nb2 .wrong-entry small{font-size:12.5px;color:var(--txt-soft);display:block}
+.nb2 .wrong-entry .go{margin-left:auto;flex:none;font-size:13px;font-weight:800;color:var(--cinnabar);border:1.5px solid var(--cinnabar);
+  padding:7px 14px;border-radius:999px;background:#fff}
+.nb2 .wrong-entry .go:hover{background:var(--cinnabar);color:#fff}
+.nb2 .feed{list-style:none;display:flex;flex-direction:column;gap:9px}
+.nb2 .feed li{display:flex;gap:10px;font-size:13px;align-items:flex-start}
+.nb2 .feed .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:7px}
+.nb2 .feed time{margin-left:auto;flex:none;color:var(--txt-soft);font-size:12px}
+.nb2 .feed b{color:var(--ink-2)}
+.nb2 .help-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nb2 .help-row a{
+  text-align:center;font-size:13px;font-weight:700;padding:10px 4px;border-radius:10px;
+  background:var(--card-2);border:1.5px solid var(--line);transition:all .15s;
+}
+.nb2 .help-row a:hover{border-color:var(--gold);background:var(--gold-soft)}
+.nb2 .help-row .em{display:block;font-size:20px;margin-bottom:2px}
+.nb2 .teacher-mini{display:flex;gap:12px;align-items:center;margin-top:12px;background:var(--card-2);
+  border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.nb2 .teacher-mini .ava{flex:none;width:44px;height:44px;border-radius:50%;color:var(--gold);
+  background:linear-gradient(135deg,var(--ink-2),var(--ink));display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:900;font-family:"STKaiti","KaiTi",serif}
+.nb2 .teacher-mini b{font-size:14px;color:var(--ink)}
+.nb2 .teacher-mini small{display:block;font-size:12px;color:var(--txt-soft)}
+.nb2 .side-cta{
+  width:100%;background:linear-gradient(180deg,#d4553f,var(--cinnabar) 60%,var(--cinnabar-deep));
+  color:#fff;border-radius:14px;padding:16px;font-size:17px;font-weight:900;letter-spacing:1px;
+  box-shadow:0 5px 0 #7c2418, 0 10px 22px rgba(194,64,47,.3);
+  transition:transform .12s, box-shadow .12s;text-align:center;
+}
+.nb2 .side-cta:hover{transform:translateY(-2px)}
+.nb2 .side-cta:active{transform:translateY(3px);box-shadow:0 2px 0 #7c2418}
+.nb2 .side-cta small{display:block;font-size:12px;font-weight:500;opacity:.85;margin-top:2px}
+
+/* 页脚 */
+.nb2 footer{
+  background:var(--ink);color:#8f97a8;font-size:13px;
+  padding:20px 2vw;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+  border-top:3px solid var(--gold);
+}
+.nb2 footer b{color:var(--gold)}
+
+/* ===== 平板：两栏收窄 ===== */
+@media (max-width:1100px){
+  .nb2 .layout{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+  .nb2 .tri{grid-template-columns:minmax(0,1fr)}
+  .nb2 .trio{grid-template-columns:minmax(0,1fr)}
+  .nb2 .banner h1{font-size:clamp(22px,3.4vw,30px)}
+}
+/* ===== 手机：单列 ===== */
+@media (max-width:720px){
+  .nb2 .layout{grid-template-columns:minmax(0,1fr);padding:16px 14px 40px}
+  .nb2 .banner{padding:20px 14px 16px}
+  .nb2 .banner-main{flex-direction:column;align-items:stretch}
+  .nb2 .banner-right{flex-direction:column}
+  .nb2 .tri{grid-template-columns:minmax(0,1fr)}
+  .nb2 .trio{padding:0 14px 40px}
+  .nb2 .chap{width:200px}
+  .nb2 .rules{font-size:12.5px}
+  .nb2 .rules .warn{margin-left:0;width:100%}
+  .nb2 .popts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nb2 .medals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nb2 .help-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
 </head>
 <body class="at-home">
 
@@ -568,118 +959,230 @@
 
 <!-- 专区首页 -->
 <div class="view on" id="viewHome">
-  <div class="wrap">
-    <div class="home-cols">
-      <div class="hero-card" style="grid-column:1/-1">
-        <span class="sym" style="top:10px; right:132px; font-size:26px;">∑</span>
-        <span class="sym" style="bottom:12px; left:44%; font-size:22px;">π</span>
-        <span class="sym" style="top:42%; right:6px; font-size:19px;">√x</span>
-        <span class="sym" style="bottom:4px; right:158px; font-size:17px;">÷</span>
-        <span class="sym" style="top:6px; left:38%; font-size:16px;">×</span>
-        <div class="hero-flex">
-          <div class="hero-txt">
-            <div class="kicker">亿成公考 · 数量关系</div>
-            <h1>数量关系·<em>菜鸟专区</em></h1>
-            <p class="promise">让你从「看到数量就跳过」，变成「敢挑3—5道题」</p>
-            <span class="cd-badge" id="cdBadge">⏳ 省考倒计时</span>
-          </div>
-          <div class="hero-illu" aria-hidden="true">
-            <svg viewBox="0 0 120 120">
-              <text x="14" y="28" font-size="17" font-weight="700" fill="rgba(255,255,255,.9)">?</text>
-              <text x="98" y="20" font-size="12" font-weight="700" fill="rgba(255,255,255,.7)">?</text>
-              <text x="8" y="70" font-size="11" font-weight="700" fill="rgba(255,255,255,.55)">?</text>
-              <path d="M30 112 q0 -24 23 -24 q23 0 23 24 z" fill="#ffffff" opacity=".95"/>
-              <circle cx="53" cy="60" r="20" fill="#ffd9b3"/>
-              <path d="M35 56 q3 -20 20 -20 q16 0 18 16 q-9 -8 -20 -6 q-12 2 -18 10z" fill="#3b2f2f"/>
-              <path d="M66 54 q3 -12 8 -12" stroke="#ffd9b3" stroke-width="7" stroke-linecap="round" fill="none"/>
-              <circle cx="75" cy="40" r="6" fill="#ffd9b3"/>
-              <circle cx="47" cy="61" r="2.4" fill="#3b2f2f"/>
-              <circle cx="59" cy="61" r="2.4" fill="#3b2f2f"/>
-              <path d="M47 71 q6 -4 12 0" stroke="#3b2f2f" stroke-width="2" fill="none" stroke-linecap="round"/>
-              <path d="M33 48 q-4 6 0 8 q4 -2 0 -8z" fill="#9ad7ff"/>
-              <rect x="80" y="100" width="32" height="9" rx="2" fill="#ffd98a"/>
-              <rect x="82" y="91" width="28" height="9" rx="2" fill="#ffb4a2"/>
-              <rect x="78" y="82" width="36" height="9" rx="2" fill="#a5f3c9"/>
-              <rect x="84" y="73" width="24" height="9" rx="2" fill="#f9e79f"/>
-            </svg>
-          </div>
+<div class="nb2">
+
+  <!-- ===== 顶部通栏 Banner ===== -->
+  <header class="banner">
+    <div class="banner-main">
+      <div class="banner-left">
+        <div class="badge-row">
+          <span class="badge">数量关系 · 菜鸟专区</span>
+          <span class="badge ghost">零基础专用 · 闯关式拿分</span>
         </div>
-        <div class="hero-escort">
-          <span class="escort-ava" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#ffd9b3"/><path d="M7 17 q2 -13 13 -13 q11 0 13 11 q-7 -6 -15 -4 q-9 2 -11 6z" fill="#3b2f2f"/><circle cx="14" cy="21" r="2" fill="#3b2f2f"/><circle cx="26" cy="21" r="2" fill="#3b2f2f"/><path d="M14 28 q6 -4 12 0" stroke="#3b2f2f" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
-          <div class="escort-txt"><b>成哥陪跑</b>：每天只学一点点，考场多拿保底分。</div>
-        </div>
-        <div class="hero-ticker" aria-hidden="true">
-          <div class="tk-track">
-            <span>🔥 刚刚，郑州的李同学解锁了【工程问题】保底分！</span>
-            <span>💡 成哥说：哪怕离开学校10年，初中数学水平也能听懂。</span>
-            <span>🎯 昨天 328 位菜鸟完成了今日打卡，就差你了</span>
-            <span>🔥 刚刚，郑州的李同学解锁了【工程问题】保底分！</span>
-            <span>💡 成哥说：哪怕离开学校10年，初中数学水平也能听懂。</span>
-            <span>🎯 昨天 328 位菜鸟完成了今日打卡，就差你了</span>
-          </div>
+        <h1>让你从<em>看到数量就跳过</em>，<br>变成<em>敢挑 3-5 道题</em>稳稳拿分</h1>
+        <div class="promise-quote">
+          <span>「数量关系不用全都会，把必考的 7 章跟着走完，基础再差也能稳稳拿到保底分。每一关我都陪你过。」
+            <span class="who">—— 成哥 · 亿成公考数量关系主讲</span>
+          </span>
         </div>
       </div>
-      <div>
-        <div class="card path-card">
-          <div class="path-head">
-            <b class="pt">7 章学习路径</b>
-            <div class="mini-stats">
-              <span class="mst s-blue"><b id="dashTodayN">0</b>/3 关 · 今日已学</span>
-              <span class="mst s-green"><b id="dashPointsN">0</b>分 · 累计保底分</span>
-              <span class="mst s-orange"><b id="dashStreakN">0</b>天 · 连续打卡</span>
-            </div>
-          </div>
-          <div class="mini-map" id="miniMap"></div>
-          <div class="legend">
-            <span class="lg"><span class="sw" style="background:var(--green);color:#fff;font-weight:700">✓</span>已通关</span>
-            <span class="lg"><span class="sw" style="background:var(--blue);color:#fff">📘</span>当前</span>
-            <span class="lg"><span class="sw" style="background:#e3e8ef;color:#66748a">🔒</span>未解锁</span>
-            <span class="lg"><span class="sw" style="background:#f3f5f8;color:#c3ccd6">·</span>规划中</span>
-          </div>
-          <p class="path-hint lock-hint-m">🔒 未解锁的章节：学完上一关自动解锁，别急</p>
-          <p class="path-hint">点节点直达对应章节</p>
-        </div>
-      </div>
-      <div>
-        <div class="card howto-card">
-          <b class="ht">别怕基础差，就按这三步走</b>
-          <div class="howto-list">
-            <div class="howto">
-              <span class="no">1</span>
-              <div class="txt"><b>看视频</b><span>只教最笨的第一步，不讲秒杀。</span></div>
-            </div>
-            <div class="howto">
-              <span class="no">2</span>
-              <div class="txt"><b>做随堂题</b><span>点选立刻判对错，绝不让你蒙。</span></div>
-            </div>
-            <div class="howto">
-              <span class="no">3</span>
-              <div class="txt"><b>看解析</b><span>听不懂？点击跳转视频，讲到你懂。</span></div>
-            </div>
-          </div>
-          <div class="prog-wrap">
-            <div class="prog-bar"><i id="progFill"></i></div>
-            <p class="prog-txt">你的当前进度：<b id="progTxt">已拿下 0 个保底分</b>，继续加油！</p>
+      <div class="banner-right">
+        <div class="countdown" aria-label="距离考试倒计时">
+          <div class="label">距 2027 省考笔试（2027-03-15）还有</div>
+          <div class="nums">
+            <div class="cell"><div class="v" id="cd-d">--</div><div class="u">天</div></div>
+            <div class="cell"><div class="v" id="cd-h">--</div><div class="u">时</div></div>
+            <div class="cell"><div class="v" id="cd-m">--</div><div class="u">分</div></div>
+            <div class="cell"><div class="v" id="cd-s">--</div><div class="u">秒</div></div>
           </div>
         </div>
-        <div class="card pit-card">
-          <b class="pit-t">⚠️ 菜鸟避坑：工程问题</b>
-          <p class="pit-b">90%的同学都会犯的错：把总量算成具体数字。记住成哥的第一步：<b>先赋值！</b></p>
-        </div>
-      </div>
-      <div class="home-actions">
-        <button class="btn go-btn" id="btnGo">继续学习</button>
-        <button class="btn map-link" id="btnMap">看通关地图</button>
-      </div>
-      <div class="advice-card">
-        <div class="achieve" id="achieveBox">
-          <span class="achieve-badge" aria-hidden="true">🔒</span>
-          <span class="achieve-txt" id="achieveTxt">连续打卡 <b>3</b> 天<br>解锁【菜鸟护体】<span class="tomorrow">明天再来打卡哦</span></span>
-        </div>
-        <div class="advice-txt"><b>成哥叮嘱：</b>别管难题，先把最简单的基础分死死攥在手里！哪怕离开学校10年，初中数学水平就能听懂。</div>
+        <button class="btn-cta" id="btnGo" type="button">继续学习<small id="btnGoSub">加载中…</small></button>
       </div>
     </div>
-  </div>
+    <div class="ticker" aria-label="专区最新动态">
+      <span class="tag">实时动态</span>
+      <div class="ticker-viewport">
+        <div class="ticker-inner">
+          <span>同学「上岸小王」刚通关 第 2 关 · 已知和与差，求两数</span>
+          <span>同学「阿丽」连续打卡 30 天，获得「坚持如一」勋章</span>
+          <span>成哥刚在答疑区回复：工程问题先设总量，别急着列方程</span>
+          <span>同学「老张」解锁 第三章 · 整除与倍数特性</span>
+          <span>今日已有 328 位菜鸟完成打卡</span>
+          <span>同学「小鹿」错题本清空，第 1 章错题全部消灭</span>
+          <span>同学「上岸小王」刚通关 第 2 关 · 已知和与差，求两数</span>
+          <span>同学「阿丽」连续打卡 30 天，获得「坚持如一」勋章</span>
+          <span>成哥刚在答疑区回复：工程问题先设总量，别急着列方程</span>
+          <span>同学「老张」解锁 第三章 · 整除与倍数特性</span>
+          <span>今日已有 328 位菜鸟完成打卡</span>
+          <span>同学「小鹿」错题本清空，第 1 章错题全部消灭</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ===== 左侧主学习区 ===== -->
+    <div class="col">
+      <!-- 7章路径 -->
+      <section class="panel" aria-label="7章学习路径">
+        <div class="panel-head">
+          <h2>7 章通关路径 · 一共保底 <span id="pvTotal">--</span> 分</h2>
+          <span class="hint">横向滑动查看全部章节 →</span>
+          <a class="maplink" id="btnMap" href="javascript:void(0)">看通关地图 ›</a>
+        </div>
+        <div class="panel-body">
+          <div class="path-scroll" id="pathScroll"></div>
+          <p class="path-foot">已通关 <b id="pvDoneN">0</b> 章 · 累计保底 <b id="pvPoints">0</b> 分 · 通关一章自动解锁下一章</p>
+        </div>
+      </section>
+
+      <!-- 当前关卡实操预览 -->
+      <section class="panel" aria-label="当前关卡实操">
+        <div class="panel-head">
+          <span class="lv">当前关</span>
+          <h2 id="pvLesTitle">加载中…</h2>
+          <span class="hint" id="pvChName"></span>
+        </div>
+        <div class="panel-body">
+          <div class="rules">
+            <b>闯关规则</b>：看视频 <span class="arrow">→</span> 看讲义 <span class="arrow">→</span> 做对随堂题 <span class="arrow">→</span> 解锁下一关
+            <span class="warn">做错会自动弹出对应讲解，跟着走就行</span>
+          </div>
+          <div class="tri">
+            <div class="tri-card">
+              <div class="tc-head">🎬 试看视频<span class="tagx">可播放</span></div>
+              <div class="tc-body">
+                <div class="video-cover" id="pvVideo" role="button" tabindex="0" aria-label="进入本关视频">
+                  <span class="play">▶</span>
+                  <span class="live">成哥主讲</span>
+                  <span class="dur">2:05</span>
+                  <span class="vtitle" id="pvVideoTitle">—</span>
+                </div>
+                <div class="v-meta"><span class="ava">成</span><span>成哥 · 只教最笨的第一步，不讲秒杀</span></div>
+                <div class="v-progress"><i id="pvVBar"></i></div>
+                <span class="v-state" id="pvVState">点击封面进入本关学习</span>
+              </div>
+            </div>
+            <div class="tri-card">
+              <div class="tc-head">📋 配套讲义<span class="tagx">本关第一步</span></div>
+              <div class="tc-body">
+                <div class="handout-step"><span class="n">1</span><div><b>识别关键词</b><br><span id="pvCore">—</span></div></div>
+                <div class="handout-step"><span class="n">2</span><div><b>第一步写什么</b><br><span id="pvFirst">—</span></div></div>
+                <div class="formula" id="pvFormula">—<small>本关核心一步</small></div>
+                <div class="dl-row"><button class="btn-mini gold" id="pvHdView" type="button">查看完整讲义</button></div>
+              </div>
+            </div>
+            <div class="tri-card">
+              <div class="tc-head">✍️ 随堂必考题 · 试做<span class="tagx">即点即判</span></div>
+              <div class="tc-body">
+                <div class="q-text" id="pvQStem">加载中…</div>
+                <div class="popts" id="pvQOpts"></div>
+                <div class="analysis" id="pvQAna" hidden></div>
+                <button class="redo-link" id="pvQRedo" type="button" hidden>再做一题 ›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== 右侧辅助栏 ===== -->
+    <div class="col">
+      <div class="side-card steps">
+        <h3>别怕基础差，就按这三步走</h3>
+        <div class="step"><span class="sn">1</span><div><b>看视频</b><br><small>只教最笨的第一步，离开学校10年也能听懂。</small></div></div>
+        <div class="step"><span class="sn">2</span><div><b>做随堂题</b><br><small>点选立刻判对错，绝不让你蒙。</small></div></div>
+        <div class="step"><span class="sn">3</span><div><b>看解析</b><br><small>听不懂？点「重听一遍」跳回视频，讲到你懂。</small></div></div>
+      </div>
+
+      <div class="side-card">
+        <h3>我的保底分 · 学习进度</h3>
+        <div class="stat-mini">
+          <div class="s"><div class="v"><span id="dashPointsN">0</span><small> 分</small></div><div class="k">累计保底分</div></div>
+          <div class="s"><div class="v"><span id="pvDoneCh">0</span><small id="pvTotalCh">/0 章</small></div><div class="k">已通关章节</div></div>
+          <div class="s"><div class="v"><span id="dashTodayN">0</span><small> /3 关</small></div><div class="k">今日已学</div></div>
+          <div class="s"><div class="v"><span id="dashStreakN">0</span><small> 天</small></div><div class="k">连续打卡</div></div>
+        </div>
+        <div class="overall-bar">
+          <div class="lbl"><span>通关进度</span><span id="progTxt">已拿下 0 个保底分</span></div>
+          <div class="bar"><i id="progFill"></i></div>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h3>菜鸟避坑</h3>
+        <div class="pitfall"><span class="pi">⚠️</span><div><b>工程问题先赋值</b><br>90%的同学把总量算成具体数字。记住成哥的第一步：先赋值，再列式。</div></div>
+        <div class="pitfall"><span class="pi">⚠️</span><div><b>和差问题别硬设x</b><br>先用（和＋差）÷2 求大数，口算就能出，不用方程。</div></div>
+      </div>
+
+      <div class="side-card">
+        <h3>错题本 · 待复习</h3>
+        <div class="wrong-entry">
+          <span class="wn">✗</span>
+          <div><b>做错的题自动收进站内错题本</b><small>随堂题答错立刻收录，随时回炉重练</small></div>
+          <a class="go" href="./index.html">去复习</a>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h3>同学打卡 · 最近通关</h3>
+        <ul class="feed">
+          <li><span class="dot"></span><span><b>上岸小王</b> 通关「已知和与差，求两数」</span><time>2分钟前</time></li>
+          <li><span class="dot"></span><span><b>阿丽</b> 连续打卡 30 天</span><time>今天 08:20</time></li>
+          <li><span class="dot"></span><span><b>老张</b> 解锁「工程问题」</span><time>昨天 21:36</time></li>
+          <li><span class="dot"></span><span><b>小鹿</b> 清空第 1 章错题</span><time>昨天 19:02</time></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h3>有问题？随时问</h3>
+        <div class="help-row">
+          <a href="./ai-chat.html"><span class="em">💬</span>老师答疑</a>
+          <a href="./ai-chat.html"><span class="em">🤖</span>AI答疑</a>
+          <a href="./index.html"><span class="em">📚</span>回站内</a>
+        </div>
+        <div class="teacher-mini">
+          <span class="ava">成</span>
+          <div><b>成哥 · 数量关系主讲</b><small>10年一线教学 · 专教零基础拿保底分</small></div>
+        </div>
+      </div>
+
+      <button class="side-cta" id="btnGo2" type="button">继续学习<small id="btnGo2Sub">加载中…</small></button>
+    </div>
+  </main>
+
+  <!-- ===== 底部三模块 ===== -->
+  <section class="trio">
+    <div class="panel">
+      <div class="panel-head"><h2>今日保底任务</h2></div>
+      <div class="panel-body">
+        <div class="task-line"><span class="ic">🎬</span><div><b>看 1 个视频</b><br><small>当前关讲解，约 2 分钟</small></div><span class="pts">必做</span></div>
+        <div class="task-line"><span class="ic">✍️</span><div><b>做对随堂题</b><br><small>做对才解锁下一关</small></div><span class="pts">必做</span></div>
+        <div class="task-line"><span class="ic">🏅</span><div><b>通关拿保底分</b><br><small>通关一节 +5 分</small></div><span class="pts">+5 分</span></div>
+        <button class="task-cta" id="pvTaskCta" type="button">开始今日任务 →</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>零基础承诺说明</h2></div>
+      <div class="panel-body">
+        <ul class="pledge">
+          <li>只教<b>必考题</b>，不碰偏题怪题，不浪费时间。</li>
+          <li>只讲<b>最笨的第一步</b>，初中数学水平就能听懂。</li>
+          <li>按路径走完 7 章，考场<b>稳稳拿到保底分</b>。</li>
+        </ul>
+        <div class="big">跟着路径走完，保证拿分 —— 成哥</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>通关奖励 · 成就</h2></div>
+      <div class="panel-body">
+        <div class="medals">
+          <div class="medal" id="achieveBox"><span class="m">🛡</span><b>菜鸟护体</b><small id="achieveTxt">连续打卡 3 天解锁</small></div>
+          <div class="medal" id="pvMedalFirst"><span class="m">🥇</span><b>首关通关</b><small>通关第 1 章解锁</small></div>
+          <div class="medal" id="pvMedalPts"><span class="m">👑</span><b>保底小成</b><small>累计 25 保底分解锁</small></div>
+          <div class="medal"><span class="m">🎯</span><b>全卷通杀</b><small>7 章全部通关解锁</small></div>
+        </div>
+        <div class="score-track"><span>累计保底分</span><b id="pvScoreBig">0</b></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>亿成公考 · 数量关系菜鸟专区 <b>千锤百炼，一战成功</b></span>
+    <span>闯关进度保存在本机，换设备登录自动同步</span>
+  </footer>
+
+</div>
 </div>
 
 <!-- 通关地图 -->
@@ -929,18 +1432,24 @@
 
   function lessonRec(id) { return PROG.lessons[id] || null; }
 
-  /* ===== 省考倒计时（Hero 小徽章：下一战 3 月省考） ===== */
+  /* ===== 省考倒计时（Banner 四格实时走秒：2027-03-15 笔试，北京时间） ===== */
+  var cdTimer = null;
   function renderCountdown() {
-    var d = null;
-    try {
-      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
-      var o = {}; parts.forEach(function (x) { o[x.type] = x.value; });
-      d = Math.round((Date.UTC(2027, 2, 15) - Date.UTC(+o.year, +o.month - 1, +o.day)) / 86400000);
-    } catch (e) {}
-    $('cdBadge').innerHTML = (d && d > 0) ? ('距3月省考<span class="cd-date">（2027-03-15）</span>还有 <span class="cd-num">' + d + '</span> 天') : '下一战：3月省考';
+    var target = Date.UTC(2027, 2, 13, 16, 0, 0); /* 北京时间 2027-03-15 00:00:00 */
+    function tick() {
+      var diff = target - Date.now();
+      if (diff < 0) diff = 0;
+      $('cd-d').textContent = Math.floor(diff / 86400000);
+      $('cd-h').textContent = Math.floor(diff % 86400000 / 3600000);
+      $('cd-m').textContent = Math.floor(diff % 3600000 / 60000);
+      $('cd-s').textContent = Math.floor(diff % 60000 / 1000);
+    }
+    tick();
+    if (cdTimer) clearInterval(cdTimer);
+    cdTimer = setInterval(tick, 1000);
   }
 
-  /* ===== 专区首页 ===== */
+  /* ===== 专区首页（v2 满版） ===== */
   function firstUnfinished(ch) {
     var t = null;
     ch.lessons.forEach(function (l) { if (!t && !(PROG.lessons[l.id] && PROG.lessons[l.id].done)) t = l; });
@@ -965,77 +1474,160 @@
         }
       }
     }
-    var btn = $('btnGo');
-    if (target) {
-      btn.disabled = false;
-      btn.textContent = '继续学习 · ' + target.lessonTitle;
-      btn.onclick = function () { openLesson(targetCh, targetCi, target); };
-    } else if (reals.length && reals.every(chapterDone)) {
-      btn.disabled = false;
-      btn.textContent = '保底已全部通关 · 再练一遍';
-      btn.onclick = function () { openLesson(reals[0], 0, reals[0].lessons[0]); };
-    } else {
-      btn.disabled = true; btn.textContent = '暂无可学内容';
-      btn.onclick = null;
+    /* 三处入口同 handler：Banner 主按钮 / 右侧大按钮 / 今日任务按钮 */
+    function goTarget() {
+      if (target) openLesson(targetCh, targetCi, target);
+      else if (reals.length && reals.every(chapterDone)) openLesson(reals[0], 0, reals[0].lessons[0]);
     }
-    /* 路径缩略地图：7 章节点横排+连线 */
-    var mm = $('miniMap'); mm.innerHTML = '';
-    var chapters = DATA.chapters || [];
-    chapters.forEach(function (c, ci) {
-      var realsIdx = reals.indexOf(c);
-      var planned = isPlanned(c);
-      var done = !planned && chapterDone(c);
-      var open = !planned && (realsIdx === 0 || chapterOpen(realsIdx));
-      var cls = 'node' + (planned ? ' planned' : (done ? ' done' : (open ? ' doing' : '')));
-      var ic = '·';
-      if (planned) ic = '🔒';
-      else if (done) ic = '✓';
-      else if (open) ic = '📘';
-      if (S.ch && S.ch.id === c.id && curView === 'lesson') cls += ' cur';
-      var extra = '';
-      if (planned) extra = '<span class="lock-tag">未解锁</span><span class="lock-hint">学完上一关自动解锁，别急</span>';
-      else if (open && !done) extra = '<span class="now-tag">▶ 当前学习</span>';
-      var n = document.createElement('button');
-      n.type = 'button'; n.className = cls;
-      n.innerHTML = '<div class="dot">' + ic + '</div>' + esc(c.name) + extra;
-      n.addEventListener('click', function () {
-        if (planned) { toast('「' + c.name + '」规划中 · 内容制作后上线'); return; }
-        if (!open) { toast('先通关上一章'); return; }
-        openLesson(c, realsIdx, firstUnfinished(c));
+    var allDone = reals.length && reals.every(chapterDone);
+    var btn = $('btnGo');
+    if (btn) {
+      if (target) { btn.disabled = false; btn.innerHTML = '继续学习 · ' + esc(target.lessonTitle) + '<small>成哥陪你过这一关</small>'; btn.onclick = goTarget; }
+      else if (allDone) { btn.disabled = false; btn.innerHTML = '保底已全部通关 · 再练一遍<small>从头巩固，稳上加稳</small>'; btn.onclick = goTarget; }
+      else { btn.disabled = true; btn.innerHTML = '暂无可学内容<small>内容制作中</small>'; btn.onclick = null; }
+    }
+    var b2 = $('btnGo2');
+    if (b2) {
+      if (target) { b2.disabled = false; b2.innerHTML = '继续学习 · ' + esc(target.lessonTitle) + '<small>从上次中断的地方接着走</small>'; b2.onclick = goTarget; }
+      else if (allDone) { b2.disabled = false; b2.innerHTML = '全部通关 · 再练一遍<small>从头巩固</small>'; b2.onclick = goTarget; }
+      else { b2.disabled = true; b2.innerHTML = '暂无可学内容<small>内容制作中</small>'; b2.onclick = null; }
+    }
+    var tc = $('pvTaskCta');
+    if (tc) { tc.disabled = !target && !allDone; tc.textContent = target ? '开始今日任务 · ' + target.lessonTitle + ' →' : '今日任务 · 内容制作中'; tc.onclick = goTarget; }
+
+    /* 7 章路径卡片（横向滑动） */
+    var ps = $('pathScroll');
+    if (ps) {
+      ps.innerHTML = '';
+      var doneCnt = 0;
+      (DATA.chapters || []).forEach(function (c, ci) {
+        var planned = isPlanned(c);
+        var ri = reals.indexOf(c);
+        var done = !planned && chapterDone(c);
+        var open = !planned && (ri === 0 || chapterOpen(ri));
+        if (done) doneCnt++;
+        var cls = 'chap' + (planned ? ' lock' : (done ? ' done' : (open ? ' now' : ' lock')));
+        var st = planned ? '规划中' : (done ? '已通关' : (open ? '进行中' : '未解锁'));
+        var qn = 0, doneL = 0, frac = 0;
+        if (!planned) {
+          c.lessons.forEach(function (l) {
+            qn += (l.items || []).length;
+            if (PROG.lessons[l.id] && PROG.lessons[l.id].done) doneL++;
+          });
+          frac = c.lessons.length ? Math.round(doneL / c.lessons.length * 100) : 0;
+        }
+        var goTxt = planned ? '敬请期待' : (done ? '再练一遍' : (open ? '进入本章 ›' : '通关上一章解锁'));
+        var el = document.createElement('button');
+        el.type = 'button'; el.className = cls;
+        el.innerHTML = '<span class="st">' + st + '</span>'
+          + '<span class="no">第 ' + (ci + 1) + ' 章<span class="ttag">' + tierOf(c) + '</span></span>'
+          + '<h3>' + esc(c.name) + '</h3>'
+          + '<span class="meta">保底 ' + (planned ? '--' : (c.lessons.length * PASS_POINTS)) + ' 分<small> · ' + (planned ? '--' : (c.lessons.length + ' 节 / ' + qn + ' 题')) + '</small></span>'
+          + '<span class="bar"><i style="width:' + frac + '%"></i></span>'
+          + '<span class="go">' + goTxt + '</span>';
+        el.addEventListener('click', function () {
+          if (planned) { toast('「' + c.name + '」规划中 · 内容制作后上线'); return; }
+          if (!open) { toast('先通关上一章，再来这里'); return; }
+          openLesson(c, ri, firstUnfinished(c));
+        });
+        ps.appendChild(el);
       });
-      mm.appendChild(n);
-      if (ci < chapters.length - 1) {
-        var lk = document.createElement('span');
-        lk.className = 'link' + (done ? ' done' : '');
-        mm.appendChild(lk);
-      }
-    });
-    /* 全局进度条：已通关的保底章数（0-7 关，与仪表盘累计保底分实时联动） */
-    var doneN = 0;
-    reals.forEach(function (c) { if (chapterDone(c)) doneN++; });
-    var pf = $('progFill'), pt = $('progTxt');
-    if (pf) pf.style.width = (reals.length ? Math.round(doneN / reals.length * 100) : 0) + '%';
-    if (pt) pt.textContent = '已拿下 ' + (doneN * PASS_POINTS) + ' 个保底分';
-    /* 数据仪表盘：只读 ycgk-newbie-progress-v1，独立统计，不调全站数据 */
+      var e0;
+      e0 = $('pvDoneN'); if (e0) e0.textContent = doneCnt;
+      e0 = $('pvPoints'); if (e0) e0.textContent = doneCnt * PASS_POINTS;
+      e0 = $('pvTotal'); if (e0) e0.textContent = reals.length * PASS_POINTS;
+    }
+
+    /* 当前关实操预览（试做不计进度、不进错题本） */
+    renderPreview(target, targetCh, targetCi);
+
+    /* 统计卡：只读 ycgk-newbie-progress-v1，独立统计，不调全站数据 */
     var tNow = today();
     var todayN = 0;
     reals.forEach(function (c) { if (PROG.chDoneDates && PROG.chDoneDates[c.id] === tNow) todayN++; });
-    var dEl = $('dashTodayN'); if (dEl) dEl.textContent = todayN;
-    dEl = $('dashPointsN'); if (dEl) dEl.textContent = doneN * PASS_POINTS;
-    dEl = $('dashStreakN'); if (dEl) dEl.textContent = PROG.streakDays || 0;
-    /* 打卡成就：连续打卡满 3 天解锁【菜鸟护体】，只看本专区打卡天数 */
+    var e;
+    e = $('dashTodayN'); if (e) e.textContent = todayN;
+    e = $('dashPointsN'); if (e) e.textContent = doneCnt * PASS_POINTS;
+    e = $('dashStreakN'); if (e) e.textContent = PROG.streakDays || 0;
+    e = $('pvDoneCh'); if (e) e.textContent = doneCnt;
+    e = $('pvTotalCh'); if (e) e.textContent = '/' + reals.length + ' 章';
+    e = $('pvScoreBig'); if (e) e.textContent = doneCnt * PASS_POINTS;
+    var pf = $('progFill'), pt = $('progTxt');
+    if (pf) pf.style.width = (reals.length ? Math.round(doneCnt / reals.length * 100) : 0) + '%';
+    if (pt) pt.textContent = '已拿下 ' + (doneCnt * PASS_POINTS) + ' 个保底分';
+
+    /* 勋章：首关通关 / 保底小成（25 分）/ 菜鸟护体（打卡≥3 天，沿用原逻辑） */
+    var mf = $('pvMedalFirst'), mp = $('pvMedalPts');
+    if (mf) { mf.classList.toggle('unlocked', doneCnt >= 1); mf.classList.toggle('locked', doneCnt < 1); }
+    if (mp) { mp.classList.toggle('unlocked', doneCnt * PASS_POINTS >= 25); mp.classList.toggle('locked', doneCnt * PASS_POINTS < 25); }
     var ab = $('achieveBox');
     if (ab) {
       if ((PROG.streakDays || 0) >= 3) {
         ab.classList.add('unlocked');
-        $('achieveTxt').innerHTML = '🎉 已解锁【菜鸟护体】<br>连续打卡 ' + (PROG.streakDays || 0) + ' 天，保持！';
+        $('achieveTxt').innerHTML = '🎉 已解锁 · 连续打卡 ' + (PROG.streakDays || 0) + ' 天，保持！';
       } else {
         ab.classList.remove('unlocked');
-        $('achieveTxt').innerHTML = '连续打卡 <b>3</b> 天<br>解锁【菜鸟护体】<span class="tomorrow">明天再来打卡哦</span>';
+        $('achieveTxt').innerHTML = '连续打卡 <b>3</b> 天解锁';
       }
     }
   }
 
+  /* ===== 当前关三卡预览 ===== */
+  var PV = { qIdx: 0, ch: null, lesson: null, chIdx: 0 };
+  function renderPreview(target, targetCh, targetCi) {
+    PV.ch = targetCh; PV.lesson = target; PV.chIdx = targetCi; PV.qIdx = 0;
+    var e;
+    e = $('pvLesTitle'); if (e) e.textContent = target ? target.lessonTitle : '暂无可学内容';
+    e = $('pvChName'); if (e) e.textContent = targetCh ? targetCh.name : '';
+    e = $('pvVideoTitle'); if (e) e.textContent = target ? target.lessonTitle : '—';
+    var rec = target ? lessonRec(target.id) : null;
+    var bar = $('pvVBar');
+    if (bar) bar.style.width = (rec && rec.peak) ? Math.min(100, Math.round(rec.peak / SIM_DUR * 100)) + '%' : '0%';
+    var vc = $('pvVideo');
+    if (vc) {
+      vc.onclick = function () { if (PV.lesson) openLesson(PV.ch, PV.chIdx, PV.lesson); };
+      vc.onkeydown = function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); vc.onclick(); } };
+    }
+    e = $('pvVState'); if (e) e.textContent = target ? '点击封面进入本关学习' : '暂无可学内容';
+    e = $('pvCore'); if (e) e.textContent = target ? (target.coreType || '—') : '—';
+    e = $('pvFirst'); if (e) e.textContent = target ? ('看视频 ' + fmt(target.firstStepTs || 0) + ' 处，成哥带你写第一步') : '—';
+    e = $('pvHdView');
+    if (e) e.onclick = function () { if (PV.lesson) openLesson(PV.ch, PV.chIdx, PV.lesson); };
+    var redo = $('pvQRedo');
+    if (redo) redo.onclick = function () { PV.qIdx++; pvRenderQ(); };
+    pvRenderQ();
+  }
+  function pvRenderQ() {
+    var box = $('pvQOpts'), stem = $('pvQStem'), ana = $('pvQAna'), redo = $('pvQRedo');
+    if (!box || !stem) return;
+    var les = PV.lesson;
+    if (!les || !les.items || !les.items.length) {
+      stem.textContent = '暂无可学内容'; box.innerHTML = ''; ana.hidden = true; if (redo) redo.hidden = true;
+      return;
+    }
+    var it = les.items[PV.qIdx % les.items.length];
+    stem.textContent = it.stem;
+    var fm = $('pvFormula');
+    if (fm) fm.innerHTML = esc(it.firstStep || '—') + '<small>本关核心一步</small>';
+    ana.hidden = true; if (redo) redo.hidden = true;
+    box.dataset.answered = '';
+    box.innerHTML = '';
+    it.options.forEach(function (opt, oi) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'popt'; b.textContent = opt;
+      b.addEventListener('click', function () {
+        if (box.dataset.answered === '1') return;
+        box.dataset.answered = '1';
+        if (oi === it.correct) b.classList.add('correct');
+        else { b.classList.add('wrong'); box.children[it.correct].classList.add('correct'); }
+        ana.innerHTML = '<b>' + (oi === it.correct ? '答对了！' : '答错了，没关系——') + '</b>最笨第一步：' + esc(it.firstStep || '')
+          + (it.distractorsNote ? '<br>易错点：' + esc(it.distractorsNote) : '');
+        ana.hidden = false;
+        if (redo) redo.hidden = false;
+      });
+      box.appendChild(b);
+    });
+  }
   /* ===== 通关地图：竖线时间线 ===== */
   function renderMapView() {
     crumbPath('通关地图');
