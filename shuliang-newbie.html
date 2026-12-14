@@ -99,7 +99,7 @@
   .me-row button:active { background: var(--blue-soft); }
   .hero-card {
     position: relative; overflow: hidden;
-    margin-top: 14px; border-radius: 18px; padding: 24px 18px 22px; color: #fff;
+    margin-top: 14px; border-radius: 18px; padding: 24px 18px 46px; color: #fff;
     background: linear-gradient(120deg, #16296b 0%, #1d4ed8 48%, #3b82f6 100%);
     box-shadow: 0 12px 28px rgba(29, 78, 216, .28);
   }
@@ -133,6 +133,20 @@
   .cd-badge .cd-num { font-size: 20px; font-weight: 800; line-height: 1; }
   @media (max-width: 540px) { .cd-badge .cd-date { display: none; } }
 
+  /* 跑马灯动态播报：Banner 底部半透明通栏细条 */
+  .hero-ticker {
+    position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden;
+    background: rgba(255,255,255,.14); padding: 5px 0;
+  }
+  .hero-ticker .tk-track {
+    display: inline-flex; white-space: nowrap; will-change: transform;
+    animation: tickerscroll 30s linear infinite;
+  }
+  .hero-ticker .tk-track span {
+    font-size: 11.5px; color: rgba(255,255,255,.85); padding-right: 56px; letter-spacing: .3px;
+  }
+  @keyframes tickerscroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
   /* 成哥陪跑行：微缩头像+一句话陪伴 */
   .hero-escort {
     position: relative; display: flex; align-items: center; gap: 10px;
@@ -160,13 +174,51 @@
     text-underline-offset: 3px; align-self: center;
   }
   .btn.map-link:active { background: var(--blue-soft); border-radius: 8px; }
-  /* 成哥叮嘱通栏卡：浅灰底+虚线框 */
+  /* 成哥叮嘱通栏卡：浅灰底+虚线框 + 左侧打卡成就锚点 */
   .advice-card {
     grid-column: 1 / -1; margin-top: 2px;
     background: #f6f8fb; border: 1.5px dashed #c3cfdf; border-radius: 14px;
     padding: 13px 16px; color: #4b5563; font-size: 14px; line-height: 1.75;
+    display: flex; align-items: center; gap: 14px;
   }
   .advice-card b { color: #374151; }
+  .achieve {
+    flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding-right: 14px; border-right: 1.5px dashed #c3cfdf;
+  }
+  .achieve-badge {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: #e5eaf1; border: 1.5px dashed #b7c3d4; color: #8a97a8;
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .achieve-txt { font-size: 10.5px; color: #8a97a8; text-align: center; line-height: 1.45; }
+  .achieve-txt b { color: #6b7280; font-size: 12px; }
+  .achieve-txt .tomorrow { display: block; font-size: 9.5px; color: #a9b4c4; }
+  .achieve.unlocked .achieve-badge { background: #e9f7ee; border-color: var(--green); color: var(--green); }
+  .achieve.unlocked .achieve-txt { color: #15803d; }
+  .achieve.unlocked .achieve-txt b { color: var(--green); }
+  .achieve.unlocked .achieve-txt .tomorrow { display: none; }
+  .advice-txt { flex: 1; min-width: 0; }
+
+  /* 学习路径标题行 + 微型数据仪表盘 */
+  .path-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .mini-stats { display: flex; gap: 6px; flex-wrap: wrap; }
+  .mini-stats .mst {
+    background: #eef3fb; border-radius: 8px; padding: 4px 9px;
+    font-size: 11px; color: var(--sub); line-height: 1.4; white-space: nowrap;
+  }
+  .mini-stats .mst b { font-size: 14px; font-weight: 800; margin-right: 2px; }
+  .mini-stats .mst.s-blue b { color: var(--blue); }
+  .mini-stats .mst.s-green { background: #e9f7ee; }
+  .mini-stats .mst.s-green b { color: var(--green); }
+  .mini-stats .mst.s-orange { background: #fdf1e3; }
+  .mini-stats .mst.s-orange b { color: #e07600; }
+
+  /* 菜鸟避坑指南卡：浅灰底 */
+  .pit-card { background: #f6f8fb; border: 1px solid #e2e8f2; margin-top: 12px; }
+  .pit-card .pit-t { display: block; font-size: 14px; color: #374151; margin-bottom: 6px; }
+  .pit-card .pit-b { font-size: 13px; color: #6b7280; line-height: 1.7; }
+  .pit-card .pit-b b { color: #b45309; }
 
   /* 学习路径缩略图：7节点横排+连线 */
   .path-card { background: linear-gradient(180deg, #fbfdff 0%, #f2f6fc 100%); }
@@ -442,15 +494,15 @@
     .bench.on { grid-template-columns: 230px minmax(0, 1fr) 280px; }
     .col-main { padding: 20px 24px; }
     .mnode .nm { font-size: 14px; }
-    .wrap { max-width: 1000px; }
+    .wrap { max-width: 1200px; }
     .brand { font-size: 17px; }
-    .hero-card { padding: 36px 32px 30px; }
+    .hero-card { padding: 36px 32px 54px; }
     .hero-card h1 { font-size: 34px; }
     .hero-card .promise { font-size: 17px; margin-top: 10px; }
     .hero-card .kicker { font-size: 13px; letter-spacing: 4px; }
     .home-cols { display: grid; grid-template-columns: 3fr 2fr; gap: 0 24px; align-items: start; }
     .home-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; grid-column: 1 / -1; }
-    .mini-map { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 8px; margin-top: 16px; }
+    .mini-map { display: grid; grid-template-columns: repeat(7, 1fr); gap: 16px 6px; margin-top: 16px; }
     .mini-map .link { display: none; }
     .mini-map .node { font-size: 12px; }
     .mini-map .node .dot { width: 44px; height: 44px; font-size: 19px; margin-bottom: 6px; }
@@ -510,6 +562,7 @@
     .drawer, .toast, .btn, .opts button, .segbar button { transition: none; }
     .mini-map .node.doing .dot, .mnode.cur .pip { animation: none; }
     .mini-map .node .now-tag { animation: none; }
+    .hero-ticker .tk-track { animation: none; }
   }
 </style>
 </head>
@@ -568,10 +621,27 @@
           <span class="escort-ava" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#ffd9b3"/><path d="M7 17 q2 -13 13 -13 q11 0 13 11 q-7 -6 -15 -4 q-9 2 -11 6z" fill="#3b2f2f"/><circle cx="14" cy="21" r="2" fill="#3b2f2f"/><circle cx="26" cy="21" r="2" fill="#3b2f2f"/><path d="M14 28 q6 -4 12 0" stroke="#3b2f2f" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
           <div class="escort-txt"><b>成哥陪跑</b>：每天只学一点点，考场多拿保底分。</div>
         </div>
+        <div class="hero-ticker" aria-hidden="true">
+          <div class="tk-track">
+            <span>🔥 刚刚，郑州的李同学解锁了【工程问题】保底分！</span>
+            <span>💡 成哥说：哪怕离开学校10年，初中数学水平也能听懂。</span>
+            <span>🎯 昨天 328 位菜鸟完成了今日打卡，就差你了</span>
+            <span>🔥 刚刚，郑州的李同学解锁了【工程问题】保底分！</span>
+            <span>💡 成哥说：哪怕离开学校10年，初中数学水平也能听懂。</span>
+            <span>🎯 昨天 328 位菜鸟完成了今日打卡，就差你了</span>
+          </div>
+        </div>
       </div>
       <div>
         <div class="card path-card">
-          <b class="pt">7 章学习路径</b>
+          <div class="path-head">
+            <b class="pt">7 章学习路径</b>
+            <div class="mini-stats">
+              <span class="mst s-blue"><b id="dashTodayN">0</b>/3 关 · 今日已学</span>
+              <span class="mst s-green"><b id="dashPointsN">0</b>分 · 累计保底分</span>
+              <span class="mst s-orange"><b id="dashStreakN">0</b>天 · 连续打卡</span>
+            </div>
+          </div>
           <div class="mini-map" id="miniMap"></div>
           <div class="legend">
             <span class="lg"><span class="sw" style="background:var(--green);color:#fff;font-weight:700">✓</span>已通关</span>
@@ -605,12 +675,22 @@
             <p class="prog-txt">你的当前进度：<b id="progTxt">已拿下 0 个保底分</b>，继续加油！</p>
           </div>
         </div>
+        <div class="card pit-card">
+          <b class="pit-t">⚠️ 菜鸟避坑：工程问题</b>
+          <p class="pit-b">90%的同学都会犯的错：把总量算成具体数字。记住成哥的第一步：<b>先赋值！</b></p>
+        </div>
       </div>
       <div class="home-actions">
         <button class="btn go-btn" id="btnGo">继续学习</button>
         <button class="btn map-link" id="btnMap">看通关地图</button>
       </div>
-      <div class="advice-card"><b>成哥叮嘱：</b>别管难题，先把最简单的基础分死死攥在手里！哪怕离开学校10年，初中数学水平就能听懂。</div>
+      <div class="advice-card">
+        <div class="achieve" id="achieveBox">
+          <span class="achieve-badge" aria-hidden="true">🔒</span>
+          <span class="achieve-txt" id="achieveTxt">连续打卡 <b>3</b> 天<br>解锁【菜鸟护体】<span class="tomorrow">明天再来打卡哦</span></span>
+        </div>
+        <div class="advice-txt"><b>成哥叮嘱：</b>别管难题，先把最简单的基础分死死攥在手里！哪怕离开学校10年，初中数学水平就能听懂。</div>
+      </div>
     </div>
   </div>
 </div>
@@ -945,12 +1025,30 @@
         mm.appendChild(lk);
       }
     });
-    /* 全局进度条：已通关的保底章数 */
+    /* 全局进度条：已通关的保底章数（0-7 关，与仪表盘累计保底分实时联动） */
     var doneN = 0;
     reals.forEach(function (c) { if (chapterDone(c)) doneN++; });
     var pf = $('progFill'), pt = $('progTxt');
     if (pf) pf.style.width = (reals.length ? Math.round(doneN / reals.length * 100) : 0) + '%';
-    if (pt) pt.textContent = '已拿下 ' + doneN + ' 个保底分';
+    if (pt) pt.textContent = '已拿下 ' + (doneN * PASS_POINTS) + ' 个保底分';
+    /* 数据仪表盘：只读 ycgk-newbie-progress-v1，独立统计，不调全站数据 */
+    var tNow = today();
+    var todayN = 0;
+    reals.forEach(function (c) { if (PROG.chDoneDates && PROG.chDoneDates[c.id] === tNow) todayN++; });
+    var dEl = $('dashTodayN'); if (dEl) dEl.textContent = todayN;
+    dEl = $('dashPointsN'); if (dEl) dEl.textContent = doneN * PASS_POINTS;
+    dEl = $('dashStreakN'); if (dEl) dEl.textContent = PROG.streakDays || 0;
+    /* 打卡成就：连续打卡满 3 天解锁【菜鸟护体】，只看本专区打卡天数 */
+    var ab = $('achieveBox');
+    if (ab) {
+      if ((PROG.streakDays || 0) >= 3) {
+        ab.classList.add('unlocked');
+        $('achieveTxt').innerHTML = '🎉 已解锁【菜鸟护体】<br>连续打卡 ' + (PROG.streakDays || 0) + ' 天，保持！';
+      } else {
+        ab.classList.remove('unlocked');
+        $('achieveTxt').innerHTML = '连续打卡 <b>3</b> 天<br>解锁【菜鸟护体】<span class="tomorrow">明天再来打卡哦</span>';
+      }
+    }
   }
 
   /* ===== 通关地图：竖线时间线 ===== */
@@ -1294,6 +1392,9 @@
     if (!rec.done) {
       rec.done = 1; rec.ts = Date.now();
       PROG.lessons[S.lesson.id] = rec;
+      /* 独立核算：记录本章首次通关日期，供「今日已学」统计（只读本专区进度） */
+      PROG.chDoneDates = PROG.chDoneDates || {};
+      if (!PROG.chDoneDates[S.ch.id] && chapterDone(S.ch)) PROG.chDoneDates[S.ch.id] = today();
       saveProg();
       addPoints(PASS_POINTS, '菜鸟专区通关', '「' + S.ch.name + ' · ' + S.lesson.lessonTitle + '」通关 +' + PASS_POINTS);
     }
