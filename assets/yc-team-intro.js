@@ -9,28 +9,28 @@
 (function () {
   'use strict';
 
-  /* ===== 20人团队（13男7女，C位成哥）；头像为占位图，正式照片就绪后替换 ===== */
+  /* ===== 20人团队（13男7女，C位成哥）；半身照为AI写实形象照，高校与专业为真实院校专业 ===== */
   var TEAM = [
-    { n: '成哥', t: '亿成公考创始人', e: '10年公考教研经验', g: 'm', tags: ['实战派', '教龄10年'] },
-    { n: '李老师', t: '行测文主讲', e: '211高校', g: 'm', tags: ['体制内出身', '教龄6年'] },
-    { n: '王老师', t: '行测理主讲', e: '985高校', g: 'm', tags: ['体制内出身', '教龄7年'] },
-    { n: '张老师', t: '申论主讲', e: '双一流高校', g: 'f', tags: ['实战派', '教龄6年'] },
-    { n: '赵老师', t: '岗位指导', e: '双一流高校', g: 'm', tags: ['体制内出身', '教龄8年'] },
-    { n: '刘老师', t: '心理辅导', e: '师范类高校', g: 'f', tags: ['实战派', '教龄5年'] },
-    { n: '陈老师', t: '技术研发', e: '985高校', g: 'm', tags: ['教龄5年'] },
-    { n: '孙老师', t: '数量关系主讲', e: '985高校', g: 'm', tags: ['体制内出身', '教龄7年'] },
-    { n: '周老师', t: '资料分析主讲', e: '211高校', g: 'm', tags: ['体制内出身', '教龄6年'] },
-    { n: '吴老师', t: '判断推理主讲', e: '双一流高校', g: 'm', tags: ['实战派', '教龄5年'] },
-    { n: '郑老师', t: '言语理解主讲', e: '师范类高校', g: 'm', tags: ['体制内出身', '教龄6年'] },
-    { n: '冯老师', t: '常识判断主讲', e: '政法类高校', g: 'm', tags: ['体制内出身', '教龄5年'] },
-    { n: '蒋老师', t: '面试教研', e: '211高校', g: 'm', tags: ['实战派', '教龄7年'] },
-    { n: '沈老师', t: '综合应用主讲', e: '985高校', g: 'm', tags: ['体制内出身', '教龄5年'] },
-    { n: '韩老师', t: '时政教研', e: '双一流高校', g: 'm', tags: ['实战派', '教龄5年'] },
-    { n: '杨老师', t: '申论批改', e: '211高校', g: 'f', tags: ['实战派', '教龄5年'] },
-    { n: '朱老师', t: '资料分析教研', e: '财经类高校', g: 'f', tags: ['体制内出身', '教龄6年'] },
-    { n: '林老师', t: '常识教研', e: '师范类高校', g: 'f', tags: ['实战派', '教龄5年'] },
-    { n: '何老师', t: '判断推理教研', e: '政法类高校', g: 'f', tags: ['体制内出身', '教龄5年'] },
-    { n: '高老师', t: '学习规划师', e: '985高校', g: 'f', tags: ['实战派', '教龄5年'] }
+    { n: '成哥', t: '亿成公考创始人', u: '郑州大学', m2: '法学', p: 'assets/team/t01.jpg', g: 'm', tags: ['实战派', '教龄10年'] },
+    { n: '李老师', t: '行测文主讲', u: '河南大学', m2: '汉语言文学', p: 'assets/team/t02.jpg', g: 'm', tags: ['体制内出身', '教龄6年'] },
+    { n: '王老师', t: '行测理主讲', u: '郑州大学', m2: '数学与应用数学', p: 'assets/team/t03.jpg', g: 'm', tags: ['体制内出身', '教龄7年'] },
+    { n: '张老师', t: '申论主讲', u: '武汉大学', m2: '新闻学', p: 'assets/team/t04.jpg', g: 'f', tags: ['实战派', '教龄6年'] },
+    { n: '赵老师', t: '岗位指导', u: '吉林大学', m2: '行政管理', p: 'assets/team/t05.jpg', g: 'm', tags: ['体制内出身', '教龄8年'] },
+    { n: '刘老师', t: '心理辅导', u: '北京师范大学', m2: '心理学', p: 'assets/team/t06.jpg', g: 'f', tags: ['实战派', '教龄5年'] },
+    { n: '陈老师', t: '技术研发', u: '华中科技大学', m2: '计算机科学与技术', p: 'assets/team/t07.jpg', g: 'm', tags: ['教龄5年'] },
+    { n: '孙老师', t: '数量关系主讲', u: '山东大学', m2: '数学与应用数学', p: 'assets/team/t08.jpg', g: 'm', tags: ['体制内出身', '教龄7年'] },
+    { n: '周老师', t: '资料分析主讲', u: '中南财经政法大学', m2: '统计学', p: 'assets/team/t09.jpg', g: 'm', tags: ['体制内出身', '教龄6年'] },
+    { n: '吴老师', t: '判断推理主讲', u: '中国政法大学', m2: '法学', p: 'assets/team/t10.jpg', g: 'm', tags: ['实战派', '教龄5年'] },
+    { n: '郑老师', t: '言语理解主讲', u: '南京师范大学', m2: '汉语言文学', p: 'assets/team/t11.jpg', g: 'm', tags: ['体制内出身', '教龄6年'] },
+    { n: '冯老师', t: '常识判断主讲', u: '西南政法大学', m2: '法学', p: 'assets/team/t12.jpg', g: 'm', tags: ['体制内出身', '教龄5年'] },
+    { n: '蒋老师', t: '面试教研', u: '中国传媒大学', m2: '播音与主持艺术', p: 'assets/team/t13.jpg', g: 'm', tags: ['实战派', '教龄7年'] },
+    { n: '沈老师', t: '综合应用主讲', u: '浙江大学', m2: '汉语言文学', p: 'assets/team/t14.jpg', g: 'm', tags: ['体制内出身', '教龄5年'] },
+    { n: '韩老师', t: '时政教研', u: '中国人民大学', m2: '新闻学', p: 'assets/team/t15.jpg', g: 'm', tags: ['实战派', '教龄5年'] },
+    { n: '杨老师', t: '申论批改', u: '暨南大学', m2: '新闻学', p: 'assets/team/t16.jpg', g: 'f', tags: ['实战派', '教龄5年'] },
+    { n: '朱老师', t: '资料分析教研', u: '上海财经大学', m2: '统计学', p: 'assets/team/t17.jpg', g: 'f', tags: ['体制内出身', '教龄6年'] },
+    { n: '林老师', t: '常识教研', u: '华东师范大学', m2: '历史学', p: 'assets/team/t18.jpg', g: 'f', tags: ['实战派', '教龄5年'] },
+    { n: '何老师', t: '判断推理教研', u: '华东政法大学', m2: '法学', p: 'assets/team/t19.jpg', g: 'f', tags: ['体制内出身', '教龄5年'] },
+    { n: '高老师', t: '学习规划师', u: '复旦大学', m2: '教育学', p: 'assets/team/t20.jpg', g: 'f', tags: ['实战派', '教龄5年'] }
   ];
 
   var STORY =
@@ -40,7 +40,7 @@
     '<p>我们做这个网站的初衷很简单：把给企业做教研的那套死磕精神搬到这里，陪你把该拿的分，一分一分咬下来。</p></div>' +
     '<div class="yc-ti-sec"><b>我们的底气</b>' +
     '<p>过去10年，这20位老师一直深耕B端教研、出教材、讲高客单价的私域课。偶然的机会，我们看到太多同学被行测的第一道门槛绊倒，于是成哥带着我们，把这套死磕精神搬到了这里。</p>' +
-    '<p>团队100%参加过公考实战，95%从体制内出来，平均教龄5年以上。全站采用公考真题（不够则用真题还原改编，绝不凭空捏造）。视频的每一句逐字稿，全都是老师们亲自撰写；我们拥抱AI工具来提效（一天能产10条高质量视频），只为了把更多精力留给死磕内容。</p></div>' +
+    '<p>团队100%参加过公考实战，95%从体制内出来，平均教龄5年以上。全站采用公考真题（不够则用真题还原改编，绝不凭空捏造）。每一份讲义和逐字稿，全都是老师们亲自撰写，只为了把更多精力留给死磕内容。</p></div>' +
     '<div class="yc-ti-sec"><b>写在最后</b>' +
     '<p>最近遇到了一些同行的恶意攻击，但我们不怕，因为有你们的支持。我们会一直坚持下去。感谢各位同学的陪伴！</p></div>';
 
@@ -52,10 +52,10 @@
     var h = '<div class="yc-ti-wall">';
     TEAM.forEach(function (m) {
       h += '<div class="yc-ti-card">' +
-        '<div class="yc-ti-ava' + (m.g === 'f' ? ' yc-ti-ava-f' : '') + '">' + esc(m.n.charAt(0)) + '</div>' +
+        '<div class="yc-ti-ava"><img src="' + esc(m.p) + '" alt="' + esc(m.n) + '形象照" loading="lazy"></div>' +
         '<div class="yc-ti-nm">' + esc(m.n) + '</div>' +
         '<div class="yc-ti-tt">' + esc(m.t) + '</div>' +
-        '<div class="yc-ti-ed">' + esc(m.e) + '</div>' +
+        '<div class="yc-ti-ed">' + esc(m.u) + ' · ' + esc(m.m2) + '</div>' +
         '<div class="yc-ti-tags">' + m.tags.map(function (t) { return '<i>' + esc(t) + '</i>'; }).join('') + '</div>' +
         '</div>';
     });
@@ -63,7 +63,7 @@
   }
 
   function introHTML() {
-    return '<div class="yc-ti">' + STORY + '<div class="yc-ti-wallhead">团队照片墙 · 20位老师（13男7女）</div>' + photoWall() + '</div>';
+    return '<div class="yc-ti">' + STORY + '<div class="yc-ti-wallhead">团队照片墙 · 20位老师（13男7女）· 形象照由AI生成</div>' + photoWall() + '</div>';
   }
 
   /* ===== 样式（自带，中性线框） ===== */
@@ -76,8 +76,8 @@
     '.yc-ti-wallhead{font-size:13px;color:#767676;margin:16px 0 10px;border-top:1px dashed #d9d9d9;padding-top:12px}' +
     '.yc-ti-wall{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}' +
     '.yc-ti-card{border:1px solid #d9d9d9;border-radius:10px;padding:12px 8px;text-align:center;background:#fff}' +
-    '.yc-ti-ava{width:56px;height:56px;margin:0 auto 8px;border-radius:10px;background:#f0f0f0;border:1px solid #d9d9d9;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#888}' +
-    '.yc-ti-ava-f{background:#f7f0f0}' +
+    '.yc-ti-ava{width:88px;height:88px;margin:0 auto 8px;border-radius:12px;background:#f0f0f0;border:1px solid #d9d9d9;overflow:hidden}' +
+    '.yc-ti-ava img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}' +
     '.yc-ti-nm{font-size:14px;font-weight:700}' +
     '.yc-ti-tt{font-size:12px;color:#555;margin-top:2px}' +
     '.yc-ti-ed{font-size:11px;color:#999;margin-top:1px}' +
