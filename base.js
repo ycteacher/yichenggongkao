@@ -4908,3 +4908,27 @@ if (typeof document !== "undefined") {
     console.log("[FLASH APP] 通知 app-shell base tail ready 失败", error);
   }
 })();
+
+/* ICP备案号页脚（2026-12-15管局审核通过：豫ICP备2026065148号） */
+(function yicpFooter() {
+  if (typeof document === "undefined") return;
+  function mount() {
+    if (document.getElementById("yc-icp-footer")) return;
+    var bar = document.createElement("div");
+    bar.id = "yc-icp-footer";
+    bar.setAttribute("style", "margin-top:24px;padding:14px 12px;text-align:center;font-size:12px;line-height:1.6;color:rgba(255,255,255,.55);");
+    var link = document.createElement("a");
+    link.href = "https://beian.miit.gov.cn/";
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.setAttribute("style", "color:rgba(255,255,255,.55);text-decoration:none;");
+    link.textContent = "豫ICP备2026065148号";
+    bar.appendChild(link);
+    document.body.appendChild(bar);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mount, { once: true });
+  } else {
+    mount();
+  }
+})();
