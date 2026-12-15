@@ -424,7 +424,7 @@
       rec.done = 1; rec.ts = Date.now();
       PROG.lessons[S.lesson.id] = rec;
       saveProg();
-      addPoints(PASS_POINTS, '菜鸟专区通关', '「资料分析 · ' + S.ch.name + ' · ' + S.lesson.lessonTitle + '」通关 +' + PASS_POINTS);
+      addPoints(PASS_POINTS, '材料专区通关', '「资料分析 · ' + S.ch.name + ' · ' + S.lesson.lessonTitle + '」通关 +' + PASS_POINTS);
     }
     renderMap();
     var reals = realChapters();
