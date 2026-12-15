@@ -172,6 +172,9 @@
   }
 
   /* ===== 视频（占位模拟播放 / 真视频二合一） ===== */
+  function curDur() {
+    return (S.video && S.video.duration && isFinite(S.video.duration)) ? S.video.duration : simDur();
+  }
   function buildVideo() {
     var box = $('zlVbox');
     box.innerHTML = '';
@@ -179,14 +182,23 @@
     if (S.lesson.videoPath) {
       var v = document.createElement('video');
       v.src = S.lesson.videoPath; v.playsInline = true; v.preload = 'metadata';
+      v.muted = false; v.volume = 1;
       v.addEventListener('timeupdate', function () {
         S.cur = v.currentTime;
         bumpPeak(v.duration ? v.currentTime / v.duration : 0);
         clipCheck();
         paintVideo();
       });
+      v.addEventListener('loadedmetadata', function () { paintVideo(); });
       v.addEventListener('ended', function () { S.playing = false; paintVideo(); });
+      v.addEventListener('click', togglePlay);
+      v.addEventListener('error', function () { toast('视频加载失败，请下拉刷新重试'); });
       box.appendChild(v);
+      var pv = document.createElement('button');
+      pv.className = 'zl-vplay'; pv.id = 'zlVplay'; pv.type = 'button';
+      pv.setAttribute('aria-label', '播放'); pv.textContent = '▶';
+      pv.addEventListener('click', function (e) { e.stopPropagation(); togglePlay(); });
+      box.appendChild(pv);
       S.video = v;
     } else {
       var ph = document.createElement('div');
@@ -198,7 +210,14 @@
     paintVideo();
   }
   function togglePlay() {
-    if (S.video) { S.video.paused ? S.video.play() : S.video.pause(); return; }
+    if (S.video) {
+      if (S.video.paused) {
+        var pr = S.video.play();
+        if (pr && pr.catch) pr.catch(function () { toast('点一下视频画面即可播放'); });
+      } else { S.video.pause(); }
+      paintVideo();
+      return;
+    }
     if (S.playing) { S.playing = false; clearInterval(S.timer); }
     else {
       S.playing = true;
@@ -233,8 +252,8 @@
     }
   }
   function seekTo(sec) {
-    S.cur = Math.max(0, Math.min(simDur(), sec));
-    if (S.video) { S.video.currentTime = Math.min(S.video.duration || simDur(), sec); }
+    S.cur = Math.max(0, Math.min(curDur(), sec));
+    if (S.video) { S.video.currentTime = Math.min(S.video.duration || curDur(), sec); }
     paintVideo();
   }
   function playClip(fromTs, toTs) {
@@ -244,12 +263,33 @@
     toast('老师讲这道题 · 片段播放中');
   }
   function paintVideo() {
+    var dur = curDur();
     var fill = $('zlVFill');
-    if (fill) fill.style.width = Math.round((S.cur / simDur()) * 100) + '%';
-    $('zlVTime').textContent = fmt(S.cur) + ' / ' + fmt(simDur());
+    if (fill) fill.style.width = Math.round((S.cur / dur) * 100) + '%';
+    $('zlVTime').textContent = fmt(S.cur) + ' / ' + fmt(dur);
     $('zlVPeak').textContent = '峰值' + Math.round(S.peak * 100) + '%';
     var vp = $('zlVplay');
-    if (vp) vp.textContent = S.playing ? '⏸' : '▶';
+    if (vp) vp.textContent = (S.video ? !S.video.paused : S.playing) ? '⏸' : '▶';
+  }
+  function wireSeekBar() {
+    var bar = document.querySelector('.zl-vctrl .zl-bar');
+    if (!bar || bar.dataset.zlWired) return;
+    bar.dataset.zlWired = '1';
+    var dragging = false;
+    function seekByEvent(e) {
+      var r = bar.getBoundingClientRect();
+      if (!r.width) return;
+      var ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      seekTo(ratio * curDur());
+    }
+    bar.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      if (bar.setPointerCapture) { try { bar.setPointerCapture(e.pointerId); } catch (err) {} }
+      seekByEvent(e);
+    });
+    bar.addEventListener('pointermove', function (e) { if (dragging) seekByEvent(e); });
+    bar.addEventListener('pointerup', function () { dragging = false; });
+    bar.addEventListener('pointercancel', function () { dragging = false; });
   }
   function renderSegbar() {
     var sb = $('zlSegbar'); sb.innerHTML = '';
@@ -463,6 +503,7 @@
     renderMap();
     $('zlHandoutBody').innerHTML = '<div class="zl-rich">' + (lesson.notes || '讲义随本节内容加载…') + '</div>';
     buildVideo();
+    wireSeekBar();
     renderSegbar();
     Array.prototype.forEach.call($('zlTabs').children, function (x) { x.classList.toggle('zl-on', x.dataset.t === 'quiz'); });
     $('zlHandoutPane').style.display = 'none';
