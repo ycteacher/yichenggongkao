@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>资料分析·菜鸟专区 - 亿成公考</title>
+<meta name="description" content="零基础闯关式学资料分析：找对、列对、算前两位。看视频、做随堂题、闯关解锁，一关一关拿分。">
+<!--
+  资料分析菜鸟专区 v1（2026-12-16 施工令，并行施工隔离版）
+  - 独立文件 / 独立 CSS 前缀 .zl-newbie- / 独立 JS 命名空间 window.YCGK_ZILIAO_NEWBIE / 独立进度 key ycgk-newbie-ziliao-progress-v1
+  - 不改 shuliang-newbie.html / interview.html / mokao / scan / 积分商城逻辑；积分只调用站内既有 addPoints(n, reason, detail)
+  - 风格：清新轻量护眼（米白/浅薄荷绿/浅天蓝），与数量专区深蓝风区分
+  - 7关：找数防坑→速算底座→基期与现期→增长率→增长量→比重→平均数与倍数·综合取舍
+  - 每关三层：保底（必学，通关条件）/ 延伸（选学）/ 瞭望（只读）
+  - 通关双条件：视频峰值≥80% + 保底随堂题全对；答错跳片段到 endTs 强制暂停，可重做不惩罚
+-->
+<link rel="stylesheet" href="./css/ziliao-newbie.css?v=1">
+</head>
+<body class="zl-newbie-page">
+
+<header class="zl-topbar">
+  <button class="zl-m-back" id="zlMBack" type="button" aria-label="返回">‹</button>
+  <div class="zl-m-prog" id="zlMProg"><b id="zlMProgTxt">第1关/共7关</b><span class="zl-bar"><i id="zlMProgFill"></i></span></div>
+  <nav class="zl-crumb" id="zlCrumb">
+    <a href="./index.html">专区</a><span class="zl-sep">›</span><span id="zlCrumbCh">第X关</span><span class="zl-sep">›</span><span class="zl-here" id="zlCrumbLes">第X节</span>
+  </nav>
+</header>
+
+<!-- 专区横幅（清新风：浅薄荷→浅天蓝渐变，右侧三步卡） -->
+<section class="zl-hero" style="background:linear-gradient(120deg,#e9f5ee 0%,#e8f1f7 100%);border-bottom:1px solid #e3ebe2;padding:22px 16px 20px;">
+  <div style="max-width:1240px;margin:0 auto;display:flex;gap:20px;flex-wrap:wrap;align-items:stretch;">
+    <div style="flex:1 1 320px;min-width:0;">
+      <div style="font-size:24px;font-weight:900;color:#2b3a31;">资料分析 · <span style="color:#3e9b6e;">菜鸟专区</span></div>
+      <div style="font-size:14px;color:#7d8a80;margin-top:6px;">不用精算，不堆公式。只练三件事：<b style="color:#3e9b6e;">找对、列对、算前两位</b>。</div>
+      <div style="font-size:13px;color:#7d8a80;margin-top:10px;background:#ffffff;border:1px dashed #cfe3d6;border-radius:10px;padding:8px 12px;display:inline-block;">成哥陪跑：每天一关，先把资料分析最容易拿的分拿稳。</div>
+    </div>
+    <div style="flex:1 1 300px;min-width:0;background:#ffffff;border:1px solid #e3ebe2;border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(62,155,110,.06);">
+      <div style="font-size:13px;font-weight:800;color:#2b3a31;margin-bottom:8px;">右侧三步（每题都这么走）</div>
+      <ol style="list-style:none;font-size:13.5px;color:#4b5a50;display:grid;gap:6px;">
+        <li><b style="color:#3e9b6e;">1）先圈数：</b>时间 / 主体 / 单位 / 累计或当月</li>
+        <li><b style="color:#3e9b6e;">2）再定式：</b>只认最基础那一个式子</li>
+        <li><b style="color:#3e9b6e;">3）再速算：</b>截位直除，算前两位就停</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<main class="zl-bench">
+  <!-- 左栏：通关地图（7关） -->
+  <aside class="zl-col-map">
+    <div class="zl-map-head"><b id="zlMapCur">当前为第X关</b><span id="zlMapCond">解锁条件：视频看到80% + 保底随堂题做对</span></div>
+    <div class="zl-map-list" id="zlMapList"></div>
+  </aside>
+
+  <!-- 中栏：视频 + 讲义/随堂题 -->
+  <section class="zl-col-main">
+    <div class="zl-vcard">
+      <div class="zl-vbox" id="zlVbox">
+        <button class="zl-vplay" id="zlVplay" type="button" aria-label="播放">▶</button>
+        <span class="zl-ph-t" id="zlVph">视频占位 · 正式版配讲解视频</span>
+      </div>
+      <div class="zl-vctrl">
+        <span id="zlVTime">0:00 / 2:00</span>
+        <span class="zl-bar"><i id="zlVFill"></i></span>
+        <span id="zlVPeak">峰值0%</span>
+      </div>
+      <div class="zl-segbar" id="zlSegbar"></div>
+    </div>
+
+    <div class="zl-tabs" id="zlTabs">
+      <button type="button" data-t="handout">讲义</button>
+      <button type="button" data-t="quiz" class="zl-on">随堂题</button>
+      <button type="button" data-t="ana" id="zlTabAna" style="display:none">解析</button>
+    </div>
+
+    <div class="zl-qcard zl-handout" id="zlHandoutPane" style="display:none">
+      <div class="zl-qno">本节讲义</div>
+      <div class="zl-rich" id="zlHandoutBody">讲义随本节内容加载…</div>
+    </div>
+
+    <div class="zl-qcard" id="zlQuizPane">
+      <div class="zl-qno" id="zlQNo">随堂题 1/1</div>
+      <div class="zl-material" id="zlQMat" style="display:none"><span class="zl-mat-tag">材料局部</span><div id="zlQMatBody"></div></div>
+      <div class="zl-stem" id="zlQStem">加载中…</div>
+      <div class="zl-opts" id="zlQOpts"></div>
+      <div class="zl-qfeed" id="zlQFeed"></div>
+      <div class="zl-cond-hint" id="zlCondHint"></div>
+      <div class="zl-act-wrap"><button class="zl-act-btn" id="zlActBtn" disabled>请选择答案</button></div>
+    </div>
+
+    <div class="zl-read-card" id="zlReadCard" style="display:none">
+      <div class="zl-qno">瞭望层 · 只读</div>
+      <div id="zlReadBody"></div>
+    </div>
+  </section>
+
+  <!-- 右栏：引导式解析（PC/平板横屏） -->
+  <aside class="zl-col-ana" id="zlAnaCol">
+    <div class="zl-ana" id="zlAnaPanel"></div>
+  </aside>
+</main>
+
+<!-- 手机底部固定主按钮 -->
+<div class="zl-m-act" id="zlMAct"><button class="zl-act-btn" id="zlMActBtn" disabled>请选择答案</button></div>
+
+<!-- 手机解析抽屉 -->
+<div class="zl-drawer" id="zlDrawer">
+  <div class="zl-d-grab"></div>
+  <button class="zl-d-close" id="zlDClose" type="button" aria-label="收起">✕</button>
+  <div id="zlDrawerBody"></div>
+</div>
+
+<!-- 沉浸提示 / 通关弹窗 -->
+<div class="zl-veil" id="zlVeil"><div class="zl-imm" id="zlVeilTxt"></div></div>
+<div class="zl-veil" id="zlPassVeil">
+  <div class="zl-modal">
+    <b>🎉 闯关成功</b>
+    <p id="zlPassTxt">+5 积分已入账，下一关已点亮。</p>
+    <button type="button" id="zlPassNext">进入下一关 →</button>
+    <button type="button" id="zlPassStay">留在本关</button>
+  </div>
+</div>
+
+<div class="zl-toast" id="zlToast"></div>
+
+<script src="./js/ziliao-newbie.js?v=1"></script>
+</body>
+</html>
