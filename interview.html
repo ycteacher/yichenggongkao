@@ -10,47 +10,121 @@
 html,body { height:100%; }
 body {
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
-  background:#F5F7FA; color:#1F2A44; display:flex; flex-direction:column; overflow:hidden;
+  background:linear-gradient(160deg,#0E1526 0%,#16223C 55%,#1F2A44 100%);
+  color:#1F2A44; display:flex; flex-direction:column; overflow:hidden;
 }
-/* 顶栏 */
-.iv-hd {
-  position:relative; z-index:1100; /* 高于弹窗遮罩：退出/返回任何状态永远可点 */
-  flex:0 0 auto; background:#1F2A44; color:#fff;
-  padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;
-  display:flex; align-items:center; gap:10px;
-}
-.iv-hd .back { background:none; border:none; color:#fff; font-size:22px; line-height:1; padding:4px 8px 4px 0; cursor:pointer; }
-.iv-hd .tt { flex:1; }
-.iv-hd .tt b { display:block; font-size:17px; }
-.iv-hd .tt span { font-size:12px; opacity:.72; }
-.iv-hd .end { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); color:#fff; border-radius:18px; padding:6px 14px; font-size:13px; cursor:pointer; }
-/* 对话区 */
-.iv-chat { flex:1; overflow-y:auto; padding:14px 14px 8px; -webkit-overflow-scrolling:touch; }
-.row { display:flex; margin-bottom:12px; }
-.row.me { justify-content:flex-end; }
-.bub {
-  max-width:82%; padding:10px 14px; border-radius:16px; font-size:15px; line-height:1.65;
-  word-break:break-word; white-space:pre-wrap;
-}
-.row.ai .bub { background:#fff; border:1px solid #E3E8F0; border-top-left-radius:4px; box-shadow:0 1px 3px rgba(31,42,68,.06); }
-.row.me .bub { background:#1F2A44; color:#fff; border-top-right-radius:4px; }
-.row.ai .who { font-size:11px; color:#8A94A6; margin-bottom:3px; }
-.bub.interim { opacity:.55; }
-.sys-tip { text-align:center; font-size:12px; color:#8A94A6; margin:10px 0; }
-/* 状态条 */
-.iv-state {
-  flex:0 0 auto; text-align:center; font-size:12px; color:#5B6B84; padding:4px 0;
-  min-height:22px;
-}
-.iv-state.listening { color:#15803D; font-weight:600; }
-/* 底部操作区 */
-.iv-foot {
-  flex:0 0 auto; padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 14px);
-  background:#fff; border-top:1px solid #E3E8F0;
-}
+button { font-family:inherit; }
+[hidden] { display:none !important; }
+
+/* ===== 顶栏：返回首页｜标题｜继续练习｜练习说明 ===== */
+.wb-top { flex:0 0 auto; display:flex; align-items:center; gap:10px; padding:10px 20px; background:rgba(13,20,36,.95); color:#fff; border-bottom:1px solid rgba(255,255,255,.08); position:relative; z-index:1100; }
+.wb-top .back-link { color:#B9C6D8; font-size:13px; text-decoration:none; padding:8px 10px; border-radius:8px; display:inline-flex; align-items:center; min-height:36px; white-space:nowrap; }
+.wb-top .back-link:hover { color:#fff; background:rgba(255,255,255,.08); }
+.wb-top .tt { flex:1; text-align:center; font-size:16px; font-weight:700; letter-spacing:.5px; min-width:0; }
+.wb-top .tt small { display:block; font-size:11px; font-weight:400; opacity:.65; letter-spacing:0; margin-top:1px; }
+.tbtn { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.28); color:#fff; border-radius:18px; padding:8px 16px; font-size:13px; cursor:pointer; min-height:36px; white-space:nowrap; }
+.tbtn:hover { background:rgba(255,255,255,.2); }
+.tbtn.primary { background:#3B6FE0; border-color:#3B6FE0; }
+
+/* ===== 三栏骨架：整屏铺满，宽90%、max 1600 ===== */
+.wb-wrap, .bank-page { flex:1; width:90%; max-width:1600px; margin:0 auto; min-height:0; display:grid; grid-template-columns:240px 1fr 320px; gap:16px; padding:16px 0; overflow:hidden; }
+.wb-col { min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:14px; padding-bottom:4px; }
+.wb-col::-webkit-scrollbar { width:6px; }
+.wb-col::-webkit-scrollbar-thumb { background:rgba(255,255,255,.18); border-radius:3px; }
+
+/* ===== 通用卡片 ===== */
+.wb-card { background:#fff; border-radius:14px; padding:14px 16px; box-shadow:0 6px 22px rgba(0,0,0,.22); }
+.wb-card h3 { font-size:14px; color:#1F2A44; margin-bottom:10px; display:flex; align-items:center; gap:7px; }
+.wb-card h3::before { content:''; width:4px; height:14px; border-radius:2px; background:linear-gradient(#3B6FE0,#1F2A44); flex:0 0 4px; }
+
+/* ===== 首页左栏：考区导航/题型筛选/我的记录 ===== */
+.nav-it { display:flex; align-items:center; gap:9px; width:100%; text-align:left; background:none; border:none; padding:10px; border-radius:10px; cursor:pointer; font-size:13.5px; color:#5B6B84; min-height:44px; }
+.nav-it svg { width:18px; height:18px; flex:0 0 18px; color:#8A94A6; }
+.nav-it.on { background:#EEF3FB; color:#1F2A44; font-weight:700; }
+.nav-it.on svg { color:#3B6FE0; }
+.nav-it:hover { background:#F5F8FC; }
+.chip-row { display:flex; flex-wrap:wrap; gap:6px; }
+.chip { border:1px solid #D7DEE9; background:#F7F9FC; color:#5B6B84; border-radius:14px; padding:5px 11px; font-size:12px; cursor:pointer; min-height:30px; }
+.chip.on { background:#1F2A44; border-color:#1F2A44; color:#fff; }
+.rec-mini { font-size:12.5px; color:#5B6B84; line-height:1.8; }
+.rec-mini b { color:#1F2A44; }
+.empty-tip { font-size:12.5px; color:#B9C6D8; line-height:1.7; }
+
+/* ===== 首页中栏：状态卡/主按钮/考区网格/最近练习 ===== */
+.status-card { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+.status-card .big-ic { flex:0 0 52px; width:52px; height:52px; border-radius:14px; background:#EEF3FB; color:#3B6FE0; display:flex; align-items:center; justify-content:center; }
+.status-card .big-ic svg { width:28px; height:28px; }
+.status-card .st-tx { flex:1; min-width:180px; }
+.status-card .st-tx b { display:block; font-size:17px; }
+.status-card .st-tx span { display:block; font-size:12px; color:#8A94A6; margin-top:3px; line-height:1.55; }
+.status-card .st-stats { margin-left:auto; text-align:right; font-size:12px; color:#5B6B84; line-height:1.7; white-space:nowrap; }
+.status-card .st-stats b { color:#1F2A44; font-size:14px; }
+.btn-row { display:flex; gap:10px; }
+.btn-primary { flex:1.4; border:none; border-radius:12px; min-height:48px; font-size:16px; font-weight:700; color:#fff; cursor:pointer; background:linear-gradient(135deg,#3B6FE0,#1F2A44); }
+.btn-primary:active { transform:scale(.98); }
+.btn-outline { flex:1; border:1.5px solid #C9D6EA; border-radius:12px; min-height:48px; font-size:15px; font-weight:600; color:#1F2A44; background:#fff; cursor:pointer; }
+.btn-outline:hover { border-color:#3B6FE0; color:#3B6FE0; }
+.bank-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.bank-card { display:flex; flex-direction:column; gap:7px; text-align:left; background:#F8FAFD; border:1.5px solid #E3E8F0; border-radius:14px; padding:13px 14px; cursor:pointer; transition:border-color .15s, transform .12s; min-height:44px; }
+.bank-card:hover { border-color:#3B6FE0; }
+.bank-card:active { transform:scale(.985); }
+.bank-card.on { border-color:#3B6FE0; background:#F0F5FF; box-shadow:0 0 0 2px rgba(59,111,224,.15); }
+.bank-card .bc-hd { display:flex; align-items:center; gap:8px; }
+.bank-card .bc-hd svg { width:22px; height:22px; color:#3B6FE0; flex:0 0 22px; }
+.bank-card .bc-hd b { font-size:14.5px; color:#1F2A44; }
+.bank-card .bc-desc { font-size:11.5px; color:#8A94A6; line-height:1.5; }
+.bank-card .bc-tags { display:flex; flex-wrap:wrap; gap:4px; }
+.bank-card .bc-tags span { font-size:10.5px; background:#EEF3FB; color:#3B6FE0; border-radius:8px; padding:2px 8px; }
+.bank-card .bc-last { font-size:11px; color:#15803D; }
+.bank-card .bc-last.none { color:#B9C6D8; }
+.recent-it { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px dashed #EDF1F7; font-size:13px; }
+.recent-it:last-child { border-bottom:none; }
+.recent-it .r-name { font-weight:600; color:#1F2A44; }
+.recent-it .r-meta { margin-left:auto; font-size:12px; color:#8A94A6; white-space:nowrap; }
+
+/* ===== 首页右栏：叮嘱/三步练法/保底框架 ===== */
+.advice-quote { font-size:13.5px; line-height:1.85; color:#4B5563; background:#F6F8FB; border:1.5px dashed #C3CFDF; border-radius:12px; padding:12px 14px; }
+.advice-quote .who { display:block; margin-top:8px; font-size:12px; color:#8A94A6; text-align:right; }
+.step3 { display:flex; gap:10px; padding:8px 0; }
+.step3 .sn { flex:0 0 24px; width:24px; height:24px; border-radius:50%; background:#1F2A44; color:#fff; font-size:13px; display:flex; align-items:center; justify-content:center; font-weight:700; }
+.step3 b { font-size:13.5px; display:block; }
+.step3 small { font-size:12px; color:#8A94A6; line-height:1.5; display:block; margin-top:2px; }
+.frame-card { background:linear-gradient(160deg,#F0F5FF,#F8FAFD); border:1.5px dashed #B9C9E8; border-radius:12px; padding:12px 14px; font-size:13px; line-height:1.8; color:#3A4A66; }
+.frame-card b { color:#1F2A44; }
+.frame-card .fr-line { margin:6px 0; padding-left:10px; border-left:3px solid #3B6FE0; }
+.frame-card .fr-tip { margin-top:8px; font-size:12px; color:#8A94A6; }
+
+/* ===== 工作台左栏：考官区 ===== */
+.ex-hd { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+.ex-hd .ex-tt { font-size:12px; color:#8A94A6; margin-left:auto; }
+.tag-type { display:inline-block; font-size:11.5px; background:#EEF3FB; color:#3B6FE0; border-radius:9px; padding:3px 10px; font-weight:600; }
+.q-text { font-size:17px; line-height:1.85; color:#1F2A44; word-break:break-word; min-height:120px; }
+.ex-foot { display:flex; align-items:center; gap:10px; margin-top:14px; padding-top:12px; border-top:1px dashed #EDF1F7; flex-wrap:wrap; }
+.cd-box { display:flex; align-items:center; gap:8px; background:#F5F8FC; border-radius:10px; padding:8px 12px; }
+.cd-box .cd-label { font-size:12px; color:#5B6B84; }
+.cd-box b { font-size:18px; font-variant-numeric:tabular-nums; color:#1F2A44; }
+.cd-box.over b { color:#C0392B; }
+.btn-ghost { border:1px solid #D7DEE9; background:#fff; color:#1F2A44; border-radius:10px; padding:9px 14px; font-size:13.5px; cursor:pointer; min-height:44px; }
+.btn-ghost:hover { border-color:#3B6FE0; color:#3B6FE0; }
+.tip-mini { font-size:12px; line-height:1.7; background:rgba(255,255,255,.07); color:#B9C6D8; box-shadow:none; border:1px dashed rgba(255,255,255,.22); }
+
+/* ===== 作答区：Tab + 三种作答方式 ===== */
+.tab-bar { display:flex; gap:6px; background:#F1F4F9; border-radius:10px; padding:4px; margin-bottom:12px; }
+.tab { flex:1; border:none; background:none; border-radius:8px; padding:9px 4px; font-size:13.5px; color:#5B6B84; cursor:pointer; min-height:44px; }
+.tab.on { background:#fff; color:#1F2A44; font-weight:700; box-shadow:0 1px 4px rgba(31,42,68,.12); }
+#typeInput, #outlineInput { width:100%; border:1.5px solid #D7DEE9; border-radius:12px; padding:12px 14px; font-size:15px; line-height:1.7; outline:none; resize:vertical; font-family:inherit; min-height:150px; }
+#typeInput:focus, #outlineInput:focus { border-color:#3B6FE0; }
+.pt-row { display:flex; align-items:center; gap:6px; margin:10px 0; flex-wrap:wrap; }
+.pt-lb { font-size:12px; color:#8A94A6; }
+.pt-btn { width:34px; height:34px; border-radius:9px; border:1px solid #D7DEE9; background:#F7F9FC; font-size:14px; cursor:pointer; color:#3B6FE0; }
+.pt-btn:hover { border-color:#3B6FE0; }
+.char-count { margin-left:auto; font-size:12px; color:#8A94A6; font-variant-numeric:tabular-nums; }
+#typeSend { width:100%; border:none; border-radius:12px; min-height:48px; font-size:16px; font-weight:700; color:#fff; cursor:pointer; background:linear-gradient(135deg,#3B6FE0,#1F2A44); }
+#typeSend:active { transform:scale(.98); }
+.type-row { display:flex; flex-direction:column; gap:4px; }
 .mic-wrap { display:flex; justify-content:center; }
 .mic-btn {
-  width:100%; max-width:420px; border:none; border-radius:28px; padding:15px 0;
+  width:100%; max-width:420px; border:none; border-radius:28px; padding:15px 0; min-height:48px;
   font-size:17px; font-weight:600; color:#fff; cursor:pointer;
   background:linear-gradient(135deg,#1F2A44,#35507A);
   transition:transform .12s, background .2s;
@@ -61,8 +135,7 @@ body {
 .mic-btn.thinking { background:#8A94A6; cursor:default; }
 .aux-row { display:none; gap:10px; margin-top:10px; }
 .aux-row.on { display:flex; }
-.aux-btn { flex:1; border:1px solid #C0392B; border-radius:20px; padding:10px 0; background:#fff; color:#C0392B; font-size:14px; cursor:pointer; }
-/* 说话波纹 */
+.aux-btn { flex:1; border:1px solid #C0392B; border-radius:20px; padding:10px 0; min-height:44px; background:#fff; color:#C0392B; font-size:14px; cursor:pointer; }
 .wave { display:none; align-items:flex-end; justify-content:center; gap:4px; height:22px; margin-bottom:8px; }
 .wave.on { display:flex; }
 .wave i { width:4px; height:8px; border-radius:2px; background:#15803D; animation:wv .9s ease-in-out infinite; }
@@ -73,10 +146,6 @@ body {
 .wave i:nth-child(5){animation-delay:.48s}
 .wave.sv i { background:#8A94A6; animation-duration:1.3s; }
 @keyframes wv { 0%,100%{height:6px} 50%{height:22px} }
-/* 打字兜底 */
-.type-row { display:none; gap:8px; margin-top:10px; }
-.type-row.on { display:flex; }
-/* 实时转写框 */
 .live-box {
   display:flex; flex-direction:column; gap:4px;
   border:1.5px dashed #B9C6D8; border-radius:14px; background:#F8FAFC;
@@ -87,17 +156,38 @@ body {
 .live-box.hot .live-hint { color:#15803D; font-weight:600; }
 .live-txt { font-size:15px; line-height:1.6; color:#1F2A44; word-break:break-word; min-height:22px; }
 .live-txt:empty::before { content:'（说话时上方麦克风跳动即表示正在收音，说完点「完成作答」提交识别）'; color:#B9C6D8; font-size:13px; }
-.type-row input {
-  flex:1; border:1px solid #D7DEE9; border-radius:20px; padding:10px 16px; font-size:15px; outline:none;
+.voice-hint { font-size:12px; color:#8A94A6; text-align:center; margin-top:10px; line-height:1.6; }
+
+/* ===== AI互动区：三步折叠 ===== */
+.ai-folds { display:flex; flex-direction:column; gap:10px; }
+.btn-expand { align-self:flex-end; min-height:34px; padding:4px 12px; font-size:12px; }
+.ai-fold { background:#fff; border-radius:14px; box-shadow:0 6px 22px rgba(0,0,0,.22); overflow:hidden; }
+.fold-hd { width:100%; display:flex; align-items:center; gap:8px; border:none; background:none; padding:13px 16px; font-size:14px; font-weight:700; color:#1F2A44; cursor:pointer; text-align:left; min-height:44px; }
+.fold-hd::after { content:'▾'; margin-left:auto; color:#8A94A6; transition:transform .15s; }
+.ai-fold:not(.on) .fold-hd::after { transform:rotate(-90deg); }
+.fold-bd { display:none; padding:0 14px 14px; }
+.ai-fold.on .fold-bd { display:block; }
+.iv-state { text-align:center; font-size:12px; color:#5B6B84; padding:4px 0; min-height:22px; }
+.iv-state.listening { color:#15803D; font-weight:600; }
+.iv-chat { overflow-y:auto; padding:6px 2px; max-height:480px; -webkit-overflow-scrolling:touch; }
+.diag-panel { font-size:13px; }
+.diag-empty { font-size:12.5px; color:#B9C6D8; line-height:1.7; }
+
+/* ===== 对话气泡与评分卡（原样保留） ===== */
+.row { display:flex; margin-bottom:12px; }
+.row.me { justify-content:flex-end; }
+.bub {
+  max-width:88%; padding:10px 14px; border-radius:16px; font-size:14.5px; line-height:1.65;
+  word-break:break-word; white-space:pre-wrap;
 }
-.type-row input:focus { border-color:#1F2A44; }
-.type-row button {
-  border:none; border-radius:20px; padding:0 20px; font-size:15px; color:#fff; background:#1F2A44; cursor:pointer;
-}
-/* 评分卡（12-11 四批令：批改结果结构化呈现） */
+.row.ai .bub { background:#F5F8FC; border:1px solid #E3E8F0; border-top-left-radius:4px; }
+.row.me .bub { background:#1F2A44; color:#fff; border-top-right-radius:4px; }
+.row.ai .who { font-size:11px; color:#8A94A6; margin-bottom:3px; }
+.bub.interim { opacity:.55; }
+.sys-tip { text-align:center; font-size:12px; color:#8A94A6; margin:10px 0; }
 .score-card {
   background:#fff; border:1px solid #E3E8F0; border-radius:14px; padding:14px 16px;
-  margin:0 auto 12px; max-width:88%; box-shadow:0 1px 3px rgba(31,42,68,.06);
+  margin:0 auto 12px; max-width:96%; box-shadow:0 1px 3px rgba(31,42,68,.06);
 }
 .score-total { font-size:15px; color:#1F2A44; }
 .score-total b { font-size:22px; color:#1F2A44; }
@@ -125,10 +215,11 @@ body {
 .diag-dl { background:#FDF2F2; color:#B91C1C; border-color:#F3C9C9; }
 .diag-rd { background:#F5F8FF; color:#1E40AF; border-color:#C7D7FB; }
 .next-row { display:flex; gap:10px; margin-top:12px; }
-.next-row button { flex:1; border:none; border-radius:10px; padding:11px 0; font-size:15px; cursor:pointer; }
+.next-row button { flex:1; border:none; border-radius:10px; padding:11px 0; min-height:44px; font-size:15px; cursor:pointer; }
 .btn-next { background:#1F2A44; color:#fff; }
 .btn-exit { background:#EEF2F7; color:#1F2A44; }
-/* 弹窗 */
+
+/* ===== 弹窗（提示 + 练习说明） ===== */
 .mask {
   position:fixed; inset:0; background:rgba(15,23,42,.55); z-index:1050;
   display:none; align-items:center; justify-content:center; padding:24px;
@@ -140,94 +231,203 @@ body {
 }
 .dialog b { display:block; font-size:17px; margin-bottom:8px; }
 .dialog .ok {
-  margin-top:16px; width:100%; border:none; border-radius:10px; padding:11px 0;
+  margin-top:16px; width:100%; border:none; border-radius:10px; padding:11px 0; min-height:44px;
   background:#1F2A44; color:#fff; font-size:15px; cursor:pointer;
 }
-/* ===== 考试类型选择页 ===== */
-.bank-page{position:fixed;inset:0;z-index:1200;background:linear-gradient(160deg,#1F2A44,#35507A);color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 26px) 18px calc(env(safe-area-inset-bottom,0px) + 24px);}
-.bank-page[hidden]{display:none}
-.bank-back{position:absolute;left:16px;top:calc(env(safe-area-inset-top,0px) + 16px);background:none;border:none;color:#fff;font-size:14px;opacity:.85;cursor:pointer;padding:4px 8px}
-.bank-hd{text-align:center;margin-bottom:18px;position:relative}
-.bank-hd .lg{font-size:34px;line-height:1}
-.bank-hd h1{font-size:21px;margin:8px 0 5px;letter-spacing:.5px}
-.bank-hd p{font-size:12px;opacity:.8;line-height:1.6}
-.bank-note{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px;font-size:11.5px;line-height:1.75;opacity:.95;margin-bottom:16px}
-.bank-note b{display:block;font-size:12.5px;margin-bottom:4px;color:#FFD9A0}
-.bank-grid{display:grid;grid-template-columns:1fr;gap:10px;max-width:520px;width:100%;margin:0 auto}
-.bank-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:none;border-radius:14px;padding:13px 15px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .12s}
-.bank-card:active{transform:scale(.98)}
-.bank-card .ic{flex:0 0 44px;height:44px;border-radius:12px;background:#EEF2F7;display:flex;align-items:center;justify-content:center;font-size:23px}
-.bank-card .tx{flex:1;min-width:0}
-.bank-card .tx b{display:block;color:#1F2A44;font-size:15px;margin-bottom:3px}
-.bank-card .tx span{display:block;color:#8A94A6;font-size:11px;line-height:1.4}
-.bank-card .ar{color:#B9C6D8;font-size:18px}
-.bank-ft{text-align:center;font-size:11px;opacity:.65;margin-top:16px;line-height:1.7}
-.bank-page .src-tag{display:inline-block;font-size:11px;color:#FFD9A0;opacity:.9;margin-top:2px}
-/* PC 端适配（12-12 站长授权）：保留全流程 UI，仅隐藏录音键、打字框常驻 */
-.pc-notice { display:none !important; }
-@media (min-width:1024px) {
-  .mic-btn { display:none !important; }
-  .type-row { display:flex !important; }
-  /* 12-15 站长令：网页版（PC）完整适配——居中卡片式布局，不再是手机窄屏拉伸 */
-  body { background:#EDF1F7; }
-  .iv-hd, .iv-chat, .iv-state, .iv-foot { max-width:760px; margin-left:auto; margin-right:auto; width:100%; }
-  .iv-hd { border-radius:0 0 16px 16px; box-shadow:0 2px 14px rgba(31,42,68,.10); }
-  .iv-chat { padding:20px 24px 10px; }
-  .bub { max-width:70%; font-size:15.5px; }
-  .iv-foot { border:1px solid #E3E8F0; border-bottom:none; border-radius:16px 16px 0 0; box-shadow:0 -2px 14px rgba(31,42,68,.06); }
-  .type-row input, .type-row textarea { font-size:15px; }
-  .bank-page { background:#0F1626; }
-  .bank-hd, .bank-note, .bank-grid, .bank-ft { max-width:640px; margin-left:auto; margin-right:auto; }
+.guide-dlg { max-width:480px; text-align:left; }
+.guide-body { font-size:13px; color:#4B5563; line-height:1.85; }
+.guide-body p { margin-bottom:8px; }
+.guide-body b { color:#1F2A44; }
+
+/* ===== 平板横屏 ≥900px：左右栏收窄 ===== */
+@media (max-width:1279px) and (min-width:900px) {
+  .wb-wrap, .bank-page { width:94%; grid-template-columns:200px 1fr 260px; gap:12px; }
+  .q-text { font-size:15.5px; }
+  .iv-chat { max-height:420px; }
+}
+/* ===== 竖屏 <900px：退化单列，按钮≥44px ===== */
+@media (max-width:899px) {
+  body { overflow:auto; }
+  .wb-wrap, .bank-page { width:100%; flex:none; height:auto; display:flex; flex-direction:column; padding:12px; gap:12px; overflow:visible; }
+  .wb-col { overflow:visible; }
+  #bankPage .col-main { order:-1; }
+  .wb-top { padding:8px 12px; flex-wrap:wrap; row-gap:8px; }
+  .wb-top .tt { flex:1 1 100%; order:-1; text-align:left; font-size:15px; white-space:normal; }
+  .wb-top .tt small { display:none; }
+  .wb-top .tbtn { min-height:44px; padding:8px 12px; }
+  .wb-top .back-link { min-height:44px; font-size:12.5px; }
+  .bank-grid { grid-template-columns:1fr; }
+  .btn-row { flex-direction:column; }
+  .q-text { font-size:16px; min-height:60px; }
+  .iv-chat { max-height:52vh; }
+  .status-card .st-stats { text-align:left; margin-left:0; width:100%; }
+  .btn-expand { min-height:44px; }
 }
 </style>
 </head>
 <body>
 
-<div class="bank-page" id="bankPage">
-  <div class="bank-hd">
-    <button class="bank-back" type="button" onclick="location.href='./index.html'">‹ 返回首页</button>
-    <div class="lg">🎙️</div>
-    <h1>AI 面试官 · 结构化面试练习</h1>
-    <p>选择考试类型 · 匹配对应真题 · 开口练习</p>
-  </div>
-  <div class="bank-note">
-    <b>📌 关于这个练习（请先看）</b>
-    这里全部是<span style="color:#FFD9A0">公开渠道真题</span>（考生回忆版，题干内标注年份来源），按你选的考试类型匹配，不做假题。评分参照公务员结构化面试<span style="color:#FFD9A0">五大官方维度·满分10分</span>，由大模型读取作答内容判分——<span style="color:#FFD9A0">机器判分存在误差，仅供参考</span>。分数不代表你的真实水平，请以训练、找问题、练表达为主。
-  </div>
-  <div class="bank-grid" id="bankGrid"></div>
-  <div class="bank-ft">亿成公考 · 只做真题的面试练习<br>真题来源于公开渠道，如有侵权请联系删除</div>
-</div>
-
-
-<header class="iv-hd">
-  <button class="back" type="button" onclick="location.href='./index.html'" aria-label="返回">‹</button>
-  <div class="tt"><b>AI公考面试官</b><span>结构化面试 · 逐题练习 · 满分10分</span></div>
-  <button class="end" type="button" id="reportBtn" style="margin-right:8px">报错</button>
-  <button class="end" type="button" id="endBtn" hidden>退出练习</button>
+<!-- ===== 顶栏 ===== -->
+<header class="wb-top">
+  <a class="back-link" href="./index.html">‹ 返回首页</a>
+  <div class="tt">AI面试官 · 结构化面试练习<small>五大考区真题 · 提纲 → 作答 → 追问复盘</small></div>
+  <button class="tbtn primary" type="button" id="btnContinueTop">继续练习</button>
+  <button class="tbtn" type="button" id="btnGuide">练习说明</button>
+  <button class="tbtn" type="button" id="reportBtn">报错</button>
+  <button class="tbtn" type="button" id="endBtn" hidden>退出练习</button>
 </header>
 
-<main class="iv-chat" id="chat"></main>
-<div class="iv-state" id="stateBar"></div>
+<!-- ===== 首页：PC三栏工作台 ===== -->
+<div class="bank-page" id="bankPage">
+  <aside class="wb-col col-nav">
+    <div class="wb-card">
+      <h3>考区导航</h3>
+      <div id="navList"></div>
+    </div>
+    <div class="wb-card">
+      <h3>题型筛选</h3>
+      <div class="chip-row" id="filterChips"></div>
+    </div>
+    <div class="wb-card">
+      <h3>我的记录</h3>
+      <div id="myRecords"></div>
+    </div>
+  </aside>
 
-<footer class="iv-foot">
-  <div class="live-box" id="liveBox" hidden>
-    <span class="live-hint" id="liveHint">正在听你说…</span>
-    <span class="live-txt" id="liveTxt"></span>
-  </div>
-  <div class="wave" id="wave" hidden><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="mic-wrap">
-    <button class="mic-btn" type="button" id="micBtn">🎤 开始练习</button>
-  </div>
-  <div class="aux-row" id="auxRow">
-    <button class="aux-btn" type="button" id="cancelBtn">取消本次批改</button>
-    <button class="aux-btn" type="button" id="skipBtn">跳过播报</button>
-  </div>
-  <div class="type-row" id="typeRow">
-    <input type="text" id="typeInput" placeholder="语音不可用时可直接打字作答" enterkeyhint="send">
-    <button type="button" id="typeSend">发送</button>
-  </div>
-</footer>
+  <section class="wb-col col-main">
+    <div class="wb-card status-card" id="homeStatus"></div>
+    <div class="btn-row">
+      <button class="btn-primary" type="button" id="btnStart">开始随机抽题</button>
+      <button class="btn-outline" type="button" id="btnResume">继续上次练习</button>
+    </div>
+    <div class="wb-card">
+      <h3>五大考区</h3>
+      <div class="bank-grid" id="bankGrid"></div>
+    </div>
+    <div class="wb-card">
+      <h3>最近练习</h3>
+      <div id="recentCard"></div>
+    </div>
+  </section>
 
+  <aside class="wb-col col-side">
+    <div class="wb-card">
+      <h3>成哥面试叮嘱</h3>
+      <div class="advice-quote">「面试不是比谁背得多，是比谁说得像真人。不讲花里胡哨的套路，只教零基础能开口、考场上敢说话的最笨第一步。每天开口练三题，先列提纲再作答，答完看追问再改一遍——坚持两周，考场就不慌。」
+        <span class="who">—— 成哥 · 亿成公考创始人</span>
+      </div>
+    </div>
+    <div class="wb-card">
+      <h3>网页端三步练法</h3>
+      <div class="step3"><span class="sn">1</span><div><b>先列提纲</b><small>在「提纲草稿」里只写关键词，30秒搭好框架。</small></div></div>
+      <div class="step3"><span class="sn">2</span><div><b>打字或录音作答</b><small>电脑打字、手机录音都行，说完点提交。</small></div></div>
+      <div class="step3"><span class="sn">3</span><div><b>看追问再改</b><small>按诊断建议把这道题改一遍，比多答三道新题更管用。</small></div></div>
+    </div>
+    <div class="wb-card">
+      <h3>最笨保底框架卡</h3>
+      <div class="frame-card">
+        <div class="fr-line"><b>开头一句亮观点</b>：别绕，第一句就给态度。</div>
+        <div class="fr-line"><b>中间分2-3点</b>：每点「一句做法＋一句效果」，说人话。</div>
+        <div class="fr-line"><b>结尾一句收</b>：联系岗位或自身，一句就够。</div>
+        <div class="fr-tip">卡壳就说「不好意思考官，我稍微整理一下思路」，接上一段继续说，别从头重来。</div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ===== 练习工作台：考官区｜作答区｜AI互动区 ===== -->
+<main class="wb-wrap" id="workView" hidden>
+  <aside class="wb-col col-examiner">
+    <div class="wb-card">
+      <div class="ex-hd"><span class="tag-type" id="qTypeTag">待开考</span><span class="ex-tt">考官区</span></div>
+      <div class="q-text" id="qText">选择考区并点「开始随机抽题」，题目会显示在这里。</div>
+      <div class="ex-foot">
+        <div class="cd-box" id="cdBox"><span class="cd-label" id="cdLabel">—</span><b id="cdTime">--</b></div>
+        <button class="btn-ghost" type="button" id="btnListenQ">🔊 听题</button>
+      </div>
+    </div>
+    <div class="wb-card tip-mini">先想 30 秒再开口：观点 → 分点 → 收尾。想好了就作答，别抢也别拖。</div>
+  </aside>
+
+  <section class="wb-col col-answer">
+    <div class="wb-card">
+      <div class="tab-bar" id="ansTabs">
+        <button type="button" class="tab" data-tab="type">⌨️ 打字作答</button>
+        <button type="button" class="tab" data-tab="voice">🎤 语音作答</button>
+        <button type="button" class="tab" data-tab="outline">📝 提纲草稿</button>
+      </div>
+      <div class="pane" id="paneType">
+        <div class="type-row" id="typeRow">
+          <textarea id="typeInput" rows="7" placeholder="分点作答：先亮观点，再①②③展开，每点一句做法＋一句效果…"></textarea>
+          <div class="pt-row" id="ptRow">
+            <span class="pt-lb">分点：</span>
+            <button type="button" class="pt-btn" data-p="①">①</button>
+            <button type="button" class="pt-btn" data-p="②">②</button>
+            <button type="button" class="pt-btn" data-p="③">③</button>
+            <button type="button" class="pt-btn" data-p="④">④</button>
+            <button type="button" class="pt-btn" data-p="⑤">⑤</button>
+            <span class="char-count" id="charCount">0 字</span>
+          </div>
+          <button class="btn-primary" type="button" id="typeSend">提交诊断</button>
+        </div>
+      </div>
+      <div class="pane" id="paneVoice" hidden>
+        <div class="live-box" id="liveBox" hidden>
+          <span class="live-hint" id="liveHint">正在听你说…</span>
+          <span class="live-txt" id="liveTxt"></span>
+        </div>
+        <div class="wave" id="wave" hidden><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="mic-wrap">
+          <button class="mic-btn" type="button" id="micBtn">🎤 开始练习</button>
+        </div>
+        <div class="aux-row" id="auxRow">
+          <button class="aux-btn" type="button" id="cancelBtn">取消本次批改</button>
+          <button class="aux-btn" type="button" id="skipBtn">跳过播报</button>
+        </div>
+        <p class="voice-hint">说完点「完成作答」提交；语音不可用时切「打字作答」，不会报错卡死。</p>
+      </div>
+      <div class="pane" id="paneOutline" hidden>
+        <textarea id="outlineInput" rows="6" placeholder="只写关键词：①观点 ②对策1 ③对策2… 想好框架再作答"></textarea>
+        <div class="pt-row">
+          <span class="pt-lb">写完点下方按钮，提纲一键带入打字作答框。</span>
+        </div>
+        <button class="btn-ghost" type="button" id="btnOutlineTo">⬇️ 一键带入作答框</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="wb-col col-ai">
+    <div class="ai-folds">
+      <button class="btn-ghost btn-expand" type="button" id="btnExpandAll">一键展开全部</button>
+      <section class="ai-fold on" id="fold1">
+        <button class="fold-hd" type="button" data-fold="fold1">① 追问</button>
+        <div class="fold-bd">
+          <div class="iv-state" id="stateBar"></div>
+          <div class="iv-chat" id="chat"></div>
+        </div>
+      </section>
+      <section class="ai-fold" id="fold2">
+        <button class="fold-hd" type="button" data-fold="fold2">② 诊断</button>
+        <div class="fold-bd">
+          <div class="diag-panel" id="diagPanel"><p class="diag-empty">答完一题后，这里会出现结构化诊断：评分维度、亮点、扣分定位与改进建议。</p></div>
+        </div>
+      </section>
+      <section class="ai-fold" id="fold3">
+        <button class="fold-hd" type="button" data-fold="fold3">③ 最笨保底框架</button>
+        <div class="fold-bd">
+          <div class="frame-card">
+            <div class="fr-line"><b>开头一句亮观点</b>：别绕，第一句就给态度。</div>
+            <div class="fr-line"><b>中间分2-3点</b>：每点「一句做法＋一句效果」，说人话。</div>
+            <div class="fr-line"><b>结尾一句收</b>：联系岗位或自身，一句就够。</div>
+            <div class="fr-tip">卡壳就说「不好意思考官，我稍微整理一下思路」，接上一段继续说，别从头重来。</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </aside>
+</main>
+
+<!-- 提示弹窗（原样保留） -->
 <div class="mask" id="mask">
   <div class="dialog">
     <b id="dlgTitle">提示</b>
@@ -236,11 +436,21 @@ body {
   </div>
 </div>
 
-<div class="pc-notice">
-  <div class="big">🎤</div>
-  <div><b>AI公考面试官</b></div>
-  <div>语音面试功能请在手机或平板上打开本站使用，电脑端暂不支持。</div>
+<!-- 练习说明弹层：免责与评分说明收进这里，不占首屏 -->
+<div class="mask" id="guideMask">
+  <div class="dialog guide-dlg">
+    <b>练习说明</b>
+    <div class="guide-body" id="guideBody">
+      <p><b>题目来源：</b>这里全部是公开渠道真题（考生回忆版，题干内标注年份来源），按你选的考试类型匹配，不做假题。</p>
+      <p><b>评分说明：</b>评分参照公务员结构化面试五大官方维度·满分10分，由大模型读取作答内容判分——机器判分存在误差，<b>仅供参考</b>。分数不代表你的真实水平，请以训练、找问题、练表达为主。</p>
+      <p><b>诚实声明：</b>本页不承诺分数、不写保过；练习数据只保存在你自己的浏览器里。</p>
+      <p><b>三步练法：</b>先列提纲 → 打字或录音作答 → 看追问再改。语音不可用时用打字或提纲，不影响评分。</p>
+    </div>
+    <button class="ok" type="button" id="guideOk">知道了</button>
+  </div>
 </div>
+
+
 
 <script>
 /* ===== lamejs: 本地 PCM 编码 MP3（云端ASR要求mp3格式，零部署） ===== */
@@ -1386,6 +1596,7 @@ function onRecEnd(){
 }
 function startListening(auto){
   if (listening) return;
+  switchToAnswerCd();   /* 12-16 工作台：开口即从「思考」切「作答」倒计时 */
   /* 12-12 直播事故修复：iOS 原生 SpeechRecognition 直播中 onresult 不回字 + 看门狗被 onRecEnd
      每秒重启顶掉 → 界面假"正在听"却录不上。统一改走云端录音通道（授权流已在手势里拿到并保留，
      回调里直接复用，绕开 Safari 原生识别这个死穴）。全平台一致：录音→lamejs编码mp3→腾讯云ASR。 */
@@ -1443,6 +1654,7 @@ var lastSent = null;
 function sendToAI(text){
   if (busy) return;
   busy = true;
+  stopCd();   /* 12-16 工作台：提交即停思考/作答倒计时 */
   phase = 'thinking';
   lastSent = text;
   setMic('thinking');
@@ -1593,6 +1805,9 @@ function renderScoreCard(d){
   scrollBottom();
   card.querySelector('.btn-next').addEventListener('click', nextQuestion);
   card.querySelector('.btn-exit').addEventListener('click', endPractice);
+  /* 12-16 工作台：计入本考区独立统计，并把结构化诊断同步到右栏「②诊断」折叠 */
+  ivRecord(bankKey);
+  fillDiag(d);
 }
 /* 12-11 站长令：点评要用语音念出来——按薄弱点+建议拼成自然中文播报 */
 function speakSummary(d){
@@ -1638,6 +1853,10 @@ var qIndex = 0;
 function askQuestion(i){
   qIndex = i;
   var q = order[i];
+  /* 12-16 工作台：同步考官区题干大字/题型标签，记录进度，启动思考倒计时 */
+  updateExaminer(q, i);
+  ivSaveQ(bankKey, i);
+  startCd('思考', 90);
   addBubble('ai', '第' + (i + 1) + '题：' + q + '\n（想好了就开口说，点「完成作答」提交）');
   setState('面试官正在读题…');
   setMic('speaking');
@@ -1701,9 +1920,11 @@ function endPractice(){
   stopCloudAudio(); if (window.speechSynthesis) speechSynthesis.cancel();
   stopListening();
   liveHide();
+  stopCd();   /* 12-16 工作台：退出即停倒计时 */
   phase = 'done';
   setMic('idle');
   setState('');
+  showView('home');   /* 12-16 工作台：退出练习回首页工作台 */
   speak('本次练习到此结束。坚持每天开口练，考场就不慌。', function(){
     addSysTip('本次练习已完成 ' + (qIndex + 1) + ' 题。点麦克风可再来一轮（题目会换新）。');
     micBtn.textContent = '🎤 再来一轮';
@@ -1732,6 +1953,7 @@ function enableTyping(reason){
   if (!typingOn) {
     typingOn = true;
     typeRow.classList.add('on');
+    setTab('type');   /* 12-16 工作台：语音不可用时自动切到打字作答Tab，不报错卡死 */
     if (reason) addSysTip(reason);
   }
   if (reason) setState('');
@@ -1763,7 +1985,8 @@ function sendTyped(){
   sendToAI(v);
 }
 typeSend.addEventListener('click', sendTyped);
-typeInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') sendTyped(); });
+/* 12-16 工作台：打字框改多行textarea——Ctrl/Cmd+Enter 提交，普通 Enter 换行分点 */
+typeInput.addEventListener('keydown', function(e){ if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); sendTyped(); } });
 
 /* 12-11 站长令补充：thinking 状态给「取消本次批改」、speaking 状态给「跳过播报」 */
 cancelBtn.addEventListener('click', function(){
@@ -1789,9 +2012,10 @@ skipBtn.addEventListener('click', function(){
 /* ================= 主流程 ================= */
 var started = false;
 var phase = 'idle';   /* idle|reading|answering|answering-paused|thinking|scored|failed|done */
-function startInterview(){
+function startInterview(resumeIdx){
   if (started) return;
   started = true;
+  resumeIdx = resumeIdx || 0;   /* 12-16 工作台：支持「继续上次练习」从上次题号续 */
   endBtn.hidden = false;
   micBtn.removeEventListener('click', startInterview);
   if (IS_IOS) iosKickSpeaker();   /* 12-13 修复6：清残留录音轨并用静音媒体元素把音频会话拉回「媒体播放」，详见 iosKickSpeaker 定义处 */
@@ -1812,7 +2036,7 @@ function startInterview(){
     addBubble('ai', '电脑端请用打字作答：在下方输入框输入你的回答，点「发送」提交，我会按五个维度给你评分。');
     setState('考官提示中…');
     setMic('speaking');
-    speak(pcTip, function(){ askQuestion(0); });
+    speak(pcTip, function(){ askQuestion(resumeIdx); });
   } else if (IS_IOS) {
     /* 12-12：苹果网页端语音识别不稳定，开场由考官播报温馨提示，引导用键盘自带语音或打字作答 */
     var iosTip = '温馨提示：由于苹果设备系统正在升级，本机网页语音识别暂不稳定。建议您使用键盘自带的语音输入功能作答——长按键盘上的麦克风说话，文字会自动填入；也可以直接打字回答。说完点击完成作答提交即可，不影响评分。';
@@ -1820,41 +2044,277 @@ function startInterview(){
     addBubble('ai', '温馨提示：苹果设备系统升级中，网页语音暂不稳定。建议用键盘自带的语音输入作答，或直接打字，说完点「完成作答」提交，不影响评分。');
     setState('考官提示中…');
     setMic('speaking');
-    speak(iosTip, function(){ askQuestion(0); });   /* 考官说完提示，再读第一题 */
+    speak(iosTip, function(){ askQuestion(resumeIdx); });   /* 考官说完提示，再读第一题 */
   } else {
     /* 12-13：安卓/鸿蒙走原生录音——开场简短说明怎么作答 */
     var andTip = '作答方式：点「完成作答」按钮开始录音，直接说话；说完再点一次提交。也可用键盘语音输入或打字。';
     addSysTip(andTip);
     setState('请点「完成作答」开始录音作答');
-    askQuestion(0);
+    askQuestion(resumeIdx);
   }
 }
 
-/* ===== 考试类型选择页：渲染 + 进入 ===== */
-(function(){
-  var grid = $('bankGrid');
+/* ===== 12-16 站长令：网页版三栏工作台重构——首页考区选择/题型筛选/独立统计 + 视图切换 ===== */
+/* 内联SVG图标（红线：不引外部框架/CDN，不用AI生图） */
+var BANK_SVG = {
+  guokao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-5h6v5"/><path d="M9 12h.01M15 12h.01"/></svg>',
+  shengkao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8h5v13"/><path d="M14 21V4h5v17"/><path d="M7 11h1M7 15h1M16 8h1M16 12h1M16 16h1"/></svg>',
+  shiye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+  yiliao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',
+  jiaoshi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-4 10 4-10 4z"/><path d="M6 10.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-5.5"/></svg>'
+};
+var filterType = '';
+var Q_TYPES = ['综合分析','组织协调','应急应变','情景模拟','自我认知'];
+/* 题型归类：只做抽题筛选与标签展示，不改题库数据本身 */
+function qType(q){
+  var s = String(q);
+  if (/情景模拟|怎么劝|劝说/.test(s)) return '情景模拟';
+  if (/为什么选择/.test(s)) return '自我认知';
+  if (/怎么组织|如何组织|怎么开展|如何开展|组织一场|班会活动|调研/.test(s)) return '组织协调';
+  if (/怎么办|如何处理|如何处置|怎么解决|该怎么解决|统筹|沟通/.test(s)) return '应急应变';
+  return '综合分析';
+}
+function rebuildOrderFiltered(){
+  var b = curBank();
+  if (!filterType) { rebuildOrder(); return; }
+  var pool = b.pool.filter(function(x){ return qType(x) === filterType; });
+  order = shuffle(pool.length ? pool : b.pool);
+}
+
+/* ---- 视图切换（hash 驱动：#/ 首页，#/work 工作台） ---- */
+function showView(v){
+  var work = v === 'work';
+  var wv = $('workView'), hv = $('bankPage');
+  if (wv) wv.hidden = !work;
+  if (hv) hv.hidden = work;
+  try { var h = work ? '#/work' : '#/'; if (location.hash !== h) history.replaceState(null, '', h); } catch(e){}
+}
+function curView(){ return location.hash.indexOf('/work') > -1 ? 'work' : 'home'; }
+window.addEventListener('hashchange', function(){ showView(curView()); });
+
+/* ---- 独立统计：每考区独立 localStorage 键，不混用行测/菜鸟专区数据 ---- */
+function ivKey(k){ return 'yc_ivwb_stats_' + k; }
+function ivGet(k){ try { var s = JSON.parse(localStorage.getItem(ivKey(k)) || '{}'); return (s && typeof s === 'object') ? s : {}; } catch(e){ return {}; } }
+function ivSet(k, s){ try { localStorage.setItem(ivKey(k), JSON.stringify(s)); } catch(e){} }
+function ivToday(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function ivGap(a, b){
+  try {
+    var p = function(x){ var t = x.split('-'); return new Date(+t[0], +t[1] - 1, +t[2]); };
+    return Math.round((p(b) - p(a)) / 86400000);
+  } catch(e){ return 999; }
+}
+function ivRecord(k){
+  var s = ivGet(k);
+  s.count = (s.count || 0) + 1;
+  var t = ivToday();
+  if (s.lastDate !== t) { var g = s.lastDate ? ivGap(s.lastDate, t) : 999; s.streak = (g === 1) ? (s.streak || 0) + 1 : 1; s.lastDate = t; }
+  s.lastTs = Date.now();
+  ivSet(k, s);
+  renderHomeStats();
+}
+function ivSaveQ(k, i){ var s = ivGet(k); s.lastQ = i; s.lastTs = Date.now(); ivSet(k, s); renderHomeStats(); }
+
+/* ---- 考官区：思考/作答倒计时 ---- */
+var cdTimer = null, cdPhase = '', cdLeft = 0;
+function fmtCd(s){ var m = Math.floor(s / 60), r = s % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
+function renderCd(){
+  var el = $('cdTime'), lb = $('cdLabel'), box = $('cdBox');
+  if (!el) return;
+  lb.textContent = cdPhase || '—';
+  el.textContent = cdLeft > 0 ? fmtCd(cdLeft) : '时间到';
+  box.classList.toggle('over', cdLeft <= 0);
+}
+function startCd(mode, secs){
+  stopCd();
+  cdPhase = mode; cdLeft = secs;
+  renderCd();
+  cdTimer = setInterval(function(){
+    cdLeft--;
+    if (cdLeft <= 0) { stopCd(); renderCd(); return; }
+    renderCd();
+  }, 1000);
+}
+function stopCd(){ if (cdTimer) { clearInterval(cdTimer); cdTimer = null; } }
+function switchToAnswerCd(){ if (cdPhase === '思考') startCd('作答', 180); }
+
+/* ---- 考官区：题干大字 + 题型标签 ---- */
+function updateExaminer(q, i){
+  $('qText').textContent = q;
+  $('qTypeTag').textContent = qType(q);
+}
+
+/* ---- 作答区：Tab 切换（PC默认打字，手机默认语音） ---- */
+function setTab(t){
+  var tabs = document.querySelectorAll('#ansTabs .tab');
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-tab') === t);
+  $('paneType').hidden = t !== 'type';
+  $('paneVoice').hidden = t !== 'voice';
+  $('paneOutline').hidden = t !== 'outline';
+}
+Array.prototype.forEach.call(document.querySelectorAll('#ansTabs .tab'), function(b){
+  b.addEventListener('click', function(){ setTab(b.getAttribute('data-tab')); });
+});
+
+/* ---- AI互动区：三步折叠 + 一键展开全部 ---- */
+function setFold(id, on){ var f = $(id); if (f) f.classList.toggle('on', !!on); }
+Array.prototype.forEach.call(document.querySelectorAll('.fold-hd'), function(b){
+  b.addEventListener('click', function(){ var f = $(b.getAttribute('data-fold')); if (f) f.classList.toggle('on'); });
+});
+$('btnExpandAll').addEventListener('click', function(){
+  setFold('fold1', true); setFold('fold2', true); setFold('fold3', true);
+});
+
+/* ---- 诊断折叠：评分卡同步一份精简诊断 ---- */
+function fillDiag(d){
+  var p = $('diagPanel');
+  var h = '<div class="score-total">综合评分：<b>' + esc(d.total_score) + '</b> 分（满分10分，仅供参考）</div>';
+  var dims = d.dimensions || [];
+  for (var i = 0; i < dims.length; i++) {
+    var dim = dims[i], sc = Number(dim.score) || 0, mx = Number(dim.max) || 1;
+    var pct = Math.max(0, Math.min(100, sc / mx * 100));
+    h += '<div class="dim-row"><span class="dim-name">' + esc(dim.name) + '</span><span class="dim-bar"><i style="width:' + pct + '%"></i></span><span class="dim-score">' + esc(dim.score) + '/' + esc(dim.max) + '</span></div>';
+  }
+  if (d.weakness && d.weakness.length) { h += '<div class="weak-tags">'; for (var w = 0; w < d.weakness.length; w++) h += '<span>' + esc(d.weakness[w]) + '</span>'; h += '</div>'; }
+  if (d.suggestions && d.suggestions.length) { h += '<div class="sug-list">'; for (var s = 0; s < d.suggestions.length; s++) h += '<div>' + (s + 1) + '. ' + esc(d.suggestions[s]) + '</div>'; h += '</div>'; }
+  p.innerHTML = h;
+  setFold('fold2', true);
+}
+
+/* ---- 打字作答：字数统计 + 分点输入 + Ctrl/Cmd+Enter 提交 ---- */
+function updateCharCount(){ var n = typeInput.value.replace(/\s/g, '').length; $('charCount').textContent = n + ' 字'; }
+typeInput.addEventListener('input', function(){
+  updateCharCount();
+  if (typeInput.value.replace(/\s/g, '').length) switchToAnswerCd();   /* 开始动笔即切「作答」倒计时 */
+});
+Array.prototype.forEach.call(document.querySelectorAll('.pt-btn'), function(b){
+  b.addEventListener('click', function(){
+    var v = typeInput.value.replace(/\s*$/, '');
+    typeInput.value = (v ? v + '\n' : '') + b.getAttribute('data-p');
+    updateCharCount();
+    typeInput.focus();
+  });
+});
+
+/* ---- 提纲草稿：一键带入作答框 ---- */
+$('btnOutlineTo').addEventListener('click', function(){
+  var v = $('outlineInput').value.trim();
+  if (!v) { $('outlineInput').focus(); return; }
+  typeInput.value = v;
+  updateCharCount();
+  setTab('type');
+  typeInput.focus();
+});
+
+/* ---- 听题：朗读当前题干（不念来源标注） ---- */
+$('btnListenQ').addEventListener('click', function(){
+  if (!started || !order[qIndex]) { setState('先选考区开始练习，才有题可听'); return; }
+  stopCloudAudio(); if (window.speechSynthesis) speechSynthesis.cancel();
+  var q = String(order[qIndex]).replace(/（[^）]*考生回忆版[^）]*）/g, '').replace(/（20[0-9][0-9][^）]*）/g, '');
+  speak('第' + (qIndex + 1) + '题。' + q, function(){});
+});
+
+/* ---- 首页渲染：导航/筛选/状态卡/考区卡/我的记录/最近练习 ---- */
+function qTypeTags(k){
+  var seen = {}, tags = [];
+  BANKS[k].pool.concat([BANKS[k].q1]).forEach(function(q){ var t = qType(q); if (!seen[t]) { seen[t] = 1; tags.push(t); } });
+  return tags.map(function(t){ return '<span>' + t + '</span>'; }).join('');
+}
+function renderNav(){
+  var box = $('navList'); box.innerHTML = '';
   BANK_KEYS.forEach(function(k){
     var b = BANKS[k];
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'bank-card';
-    btn.innerHTML = '<span class="ic">'+b.icon+'</span><span class="tx"><b>'+b.name+'</b><span>'+b.desc+'</span></span><span class="ar">›</span>';
-    btn.addEventListener('click', function(){
-      bankKey = k;
-      rebuildOrder();
-      $('bankPage').hidden = true;
-      /* 保存本次类型，供下一题/退出重来用 */
-      try { localStorage.setItem('yc_interview_bank', k); } catch(e){}
-      if (!started) startInterview();
-    });
-    grid.appendChild(btn);
+    var it = document.createElement('button');
+    it.type = 'button'; it.className = 'nav-it' + (k === bankKey ? ' on' : '');
+    it.innerHTML = BANK_SVG[k] + '<span>' + esc(b.name) + '</span>';
+    it.addEventListener('click', function(){ selectBank(k); });
+    box.appendChild(it);
   });
-  /* 记忆上次类型：高亮但不自动进入，仍要用户点选确认 */
-  try {
-    var last = localStorage.getItem('yc_interview_bank');
-    if (last && BANKS[last]) bankKey = last;
-  } catch(e){}
-})();
+}
+function renderChips(){
+  var box = $('filterChips'); box.innerHTML = '';
+  ['全部'].concat(Q_TYPES).forEach(function(t){
+    var c = document.createElement('button');
+    c.type = 'button'; c.className = 'chip' + (((t === '全部') && !filterType) || t === filterType ? ' on' : '');
+    c.textContent = t;
+    c.addEventListener('click', function(){ filterType = (t === '全部') ? '' : t; rebuildOrderFiltered(); renderChips(); });
+    box.appendChild(c);
+  });
+}
+function renderStatus(){
+  var b = BANKS[bankKey], s = ivGet(bankKey);
+  $('homeStatus').innerHTML =
+    '<span class="big-ic">' + BANK_SVG[bankKey] + '</span>' +
+    '<span class="st-tx"><b>' + esc(b.name) + '</b><span>' + esc(b.desc) + '<br>' + esc(b.src) + '</span></span>' +
+    '<span class="st-stats">' + (s.count ? ('已练 <b>' + s.count + '</b> 题<br>连续 <b>' + (s.streak || 1) + '</b> 天') : '尚未开始<br>点下方按钮开练') + '</span>';
+}
+function renderBankCards(){
+  var grid = $('bankGrid'); grid.innerHTML = '';
+  BANK_KEYS.forEach(function(k){
+    var b = BANKS[k], s = ivGet(k);
+    var lt = s.count ? ('上次：练了 ' + s.count + ' 题' + (s.lastDate ? ' · ' + s.lastDate : '')) : '还没练过';
+    var card = document.createElement('button');
+    card.type = 'button'; card.className = 'bank-card' + (k === bankKey ? ' on' : '');
+    card.innerHTML = '<span class="bc-hd">' + BANK_SVG[k] + '<b>' + esc(b.name) + '</b></span>' +
+      '<span class="bc-desc">' + esc(b.desc) + '</span>' +
+      '<span class="bc-tags">' + qTypeTags(k) + '</span>' +
+      '<span class="bc-last' + (s.count ? '' : ' none') + '">' + esc(lt) + '</span>';
+    card.addEventListener('click', function(){ selectBank(k); });
+    grid.appendChild(card);
+  });
+}
+function renderRecords(){
+  var s = ivGet(bankKey);
+  $('myRecords').innerHTML = s.count ?
+    ('<div class="rec-mini">当前考区：<b>' + esc(BANKS[bankKey].name) + '</b><br>已练 <b>' + s.count + '</b> 题 · 连续 <b>' + (s.streak || 1) + '</b> 天' + (s.lastDate ? '<br>上次练习：' + esc(s.lastDate) : '') + '</div>') :
+    '<div class="empty-tip">本考区还没有记录。选好考区，点「开始随机抽题」练第一题。</div>';
+  var rows = '', any = false;
+  BANK_KEYS.forEach(function(k){
+    var st = ivGet(k);
+    if (!st.count) return;
+    any = true;
+    rows += '<div class="recent-it"><span class="r-name">' + esc(BANKS[k].name) + '</span><span class="r-meta">已练 ' + st.count + ' 题' + (st.lastDate ? ' · ' + esc(st.lastDate) : '') + '</span></div>';
+  });
+  $('recentCard').innerHTML = any ? rows : '<div class="empty-tip">练完第一题后，这里会记下你的足迹。</div>';
+}
+function renderHomeStats(){ renderNav(); renderStatus(); renderBankCards(); renderRecords(); }
+function selectBank(k){
+  bankKey = k;
+  rebuildOrderFiltered();
+  try { localStorage.setItem('yc_interview_bank', k); } catch(e){}
+  renderHomeStats();
+}
+
+/* ---- 主按钮：开始随机抽题 / 继续上次练习 / 练习说明 ---- */
+$('btnStart').addEventListener('click', function(){
+  showView('work');
+  if (!started) startInterview(0);
+});
+function resumePractice(){
+  var best = null;
+  BANK_KEYS.forEach(function(k){
+    var s = ivGet(k);
+    if (s.lastTs && (!best || s.lastTs > best.ts)) best = { k: k, ts: s.lastTs, q: (typeof s.lastQ === 'number' ? s.lastQ : 0) };
+  });
+  if (!best) { showDialog('还没有练习记录', '先选一个考区，点「开始随机抽题」练第一题吧。'); return; }
+  selectBank(best.k);
+  showView('work');
+  if (!started) startInterview(Math.min(best.q, order.length - 1));
+}
+$('btnResume').addEventListener('click', resumePractice);
+$('btnContinueTop').addEventListener('click', resumePractice);
+$('btnGuide').addEventListener('click', function(){ $('guideMask').classList.add('on'); });
+$('guideOk').addEventListener('click', function(){ $('guideMask').classList.remove('on'); });
+
+/* ---- 初始化：记忆上次考区（高亮不自动进入，仍需点选确认） ---- */
+try {
+  var lastIvBank = localStorage.getItem('yc_interview_bank');
+  if (lastIvBank && BANKS[lastIvBank]) bankKey = lastIvBank;
+} catch(e){}
+showView(curView());
+setTab(IS_PC ? 'type' : 'voice');
+renderChips();
+selectBank(bankKey);
+updateCharCount();
 
 micBtn.addEventListener('click', function(){
   if (!started) { if (!$('bankPage').hidden) { return; } startInterview(); return; }
@@ -1895,6 +2355,8 @@ endBtn.addEventListener('click', function(){
   started = false;
   phase = 'idle';
   history = [];
+  stopCd();   /* 12-16 工作台：退出即停倒计时 */
+  showView('home');   /* 12-16 工作台：退出练习回首页工作台 */
   micBtn.textContent = '🎤 再来一次';
   micBtn.addEventListener('click', function(){
     location.reload();
