@@ -1957,14 +1957,16 @@
     if (S.lesson.videoPath) {
       var v = document.createElement('video');
       v.src = S.lesson.videoPath; v.playsInline = true; v.preload = 'metadata';
+      v.muted = false; v.volume = 1;
       if (S.rate !== 1) v.playbackRate = S.rate;
+      v.addEventListener('loadedmetadata', function () { renderTicks(); paintVideo(); });
+      v.addEventListener('error', function () { toast('视频加载失败，请下拉刷新重试'); });
       v.addEventListener('timeupdate', function () {
         S.cur = v.currentTime;
         bumpPeak(SIM_DUR && v.duration ? v.currentTime / v.duration : 0);
         clipCheck();
         paintVideo();
       });
-      v.addEventListener('loadedmetadata', function () { renderTicks(); paintVideo(); });
       v.addEventListener('ended', function () { S.playing = false; paintVideo(); });
       v.addEventListener('click', togglePlay);
       box.appendChild(v);
