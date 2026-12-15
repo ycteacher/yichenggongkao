@@ -1,10 +1,5 @@
 /* ============================================================
-   亿成公考 · 手机端/平板 UI 重构 v4（yc-mobile-ui.js）
-   v4：刷题模块六宫格/图形推理/图形3D/专项练习改直达 SPA 视图（#/qbank、#/graph3d、#/special），
-       与 PC 同步——先见难度档位条（全部/初出茅庐/渐入佳境/登峰造极）再开练（12-14 站长令）；
-       跳转前 ensureEntered() 对齐 PC enterApp() 效果（写 ycgk.pc-entered-v1、清 yc-landing 与引导层），
-       否则未进过应用的游客会被落地页 DOM 盖住应用壳，档位条 0×0 不可见；
-       其余 proxyEntry 代理入口（开始刷题/申论/速算/错题本/我的页）保持不变
+   亿成公考 · 手机端/平板 UI 重构 v3（yc-mobile-ui.js）
    v3：AI面试官入口卡提到「开始刷题」正下方首位并高亮（12-11 站长令：放显眼位置）
    v2：新增「AI面试官」宽卡入口（interview.html）
    作用域：仅 ≤1023px 生效；PC（≥1024px）直接退出，零影响。
@@ -76,92 +71,6 @@
     leaveHome();
     viaHome(function () { return findEntry(txt); });
   }
-  /* 直达 SPA 视图（2026-12-14 站长令：手机/平板与 PC 同步——先见难度档位条再开练，不再代理点击旧首页入口直接开考）
-     hash 相同时 SPA 不触发 hashchange，先回 '#/' 再落目标，保证重渲染 */
-  /* 进入应用态（对齐 PC enterApp() 效果，该函数未暴露到 window，此处按单一真源 K_ENTERED 复刻）：
-     未进入过应用时落地页 DOM 会盖住应用壳（档位条 0×0 的根因），跳转前先置进入态并清引导层 */
-  function ensureEntered() {
-    try {
-      if (localStorage.getItem('ycgk.pc-entered-v1') !== '1') {
-        localStorage.setItem('ycgk.pc-entered-v1', '1');
-        document.body.classList.remove('yc-landing');
-        var ov = document.getElementById('yc-dir-overlay');
-        if (ov) ov.remove();
-      }
-    } catch (e) { /* 存储异常时按原状继续，不影响跳转 */ }
-  }
-  /* SPA 视图手机端适配（2026-12-14 站长令：手机/平板与 PC 同步见难度档位条）：
-     index.html 中 .yc-spa-shell 写死 display:none，且 SPA 全部样式都包在 @media(min-width:1024px) 内，
-     手机端即使显示 SPA 壳也是无样式裸 DOM。方案：
-     ① 基础覆盖样式（ycmb-spa-css）：SPA 模式下显示壳、隐藏 React 壳与旧移动端 chrome、单列布局；
-     ② 展开 PC 媒体查询（ycmb-spa-expanded）：运行时读取 @media(min-width:1024px) 块内容原样去壳注入，
-        仅 SPA 模式期间挂载，退出即移除，PC（≥1024px）不受影响（本脚本 PC 直接退出） */
-  function injectSpaCss() {
-    if (document.getElementById('ycmb-spa-css')) return;
-    var st = document.createElement('style');
-    st.id = 'ycmb-spa-css';
-    st.textContent =
-      'body.ycmb-spa-on .yc-spa-shell{display:block!important}' +
-      'body.ycmb-spa-on #root,body.ycmb-spa-on .yc-topbar,body.ycmb-spa-on .yc4-bar,' +
-      'body.ycmb-spa-on .yc-fab,body.ycmb-spa-on #yc-gqr-home,body.ycmb-spa-on .yc-sync-off{display:none!important}' +
-      'body.ycmb-spa-on .yc-sb{display:none!important}' +
-      'body.ycmb-spa-on .yc-hd{display:none!important}' +
-      'html body.ycmb-spa-on{padding-top:0!important;background:#F5F7FA!important}' +
-      'body.ycmb-spa-on .yc-mn{margin:0;padding:14px 12px calc(76px + env(safe-area-inset-bottom,0px));min-height:100vh;box-sizing:border-box}' +
-      'body.ycmb-spa-on .yc-mn-in{grid-template-columns:1fr;max-width:none;padding:0;gap:14px}' +
-      'body.ycmb-spa-on .yc-mn-in.has-side{grid-template-columns:1fr}' +
-      'body.ycmb-spa-on .yc-mn-in > .yc-col-side{display:none}';
-    document.head.appendChild(st);
-  }
-  function expandPcMedia() {
-    if (document.getElementById('ycmb-spa-expanded')) return;
-    var parts = [];
-    try {
-      for (var s = 0; s < document.styleSheets.length; s++) {
-        var rules = document.styleSheets[s].cssRules;
-        if (!rules) continue;
-        for (var i = 0; i < rules.length; i++) {
-          var r = rules[i];
-          if (r.type === 4 && /min-width:\s*1024px/.test(r.conditionText || '')) {
-            var inner = r.cssText.replace(/^@media[^{]*\{/, '').replace(/\}\s*$/, '');
-            if (inner.indexOf('yc-spa-shell') > -1 || inner.indexOf('yc-spx-') > -1) parts.push(inner);
-          }
-        }
-      }
-    } catch (e) { /* 读取失败时保持裸 DOM 可用，不阻断跳转 */ }
-    if (!parts.length) return;
-    var ex = document.createElement('style');
-    ex.id = 'ycmb-spa-expanded';
-    ex.textContent = parts.join('\n');
-    document.head.appendChild(ex);
-  }
-  function collapsePcMedia() {
-    var ex = document.getElementById('ycmb-spa-expanded');
-    if (ex) ex.parentNode.removeChild(ex);
-  }
-  /* 当前 hash 是否为 SPA 路由（SPA 专用 hash 路由；'#/' 与 '#/home' 视为回手机首页） */
-  function spaRouteActive() {
-    var m = (location.hash || '').match(/^#\/([a-z0-9-]+)/);
-    return !!(m && m[1] && m[1] !== 'home');
-  }
-  function setSpaMode(on) {
-    document.body.classList.toggle('ycmb-spa-on', !!on);
-    if (on) expandPcMedia(); else collapsePcMedia();
-  }
-  function goSpaView(hash) {
-    ensureEntered();
-    injectSpaCss();
-    setSpaMode(true);
-    leaveHome();
-    setTab('study');
-    if (location.hash === hash) {
-      location.hash = '#/';
-      setTimeout(function () { location.hash = hash; window.scrollTo({ top: 0 }); }, 0);
-    } else {
-      location.hash = hash;
-      window.scrollTo({ top: 0 });
-    }
-  }
 
   /* ---------- 数据读取 ---------- */
   function study() { return lsGet('yicheng-gk-study-v1') || {}; }
@@ -222,9 +131,9 @@
     { t: '资料分析', ic: '📊' }, { t: '政治理论', ic: '🚩' }
   ];
   var GRID4 = [
-    { t: '专项练习', d: '选模块·定题量·开练', ic: '🎯', fn: function () { goSpaView('#/special'); } },
+    { t: '专项练习', d: '选模块·定题量·开练', ic: '🎯', fn: function () { proxyEntry('开始今天的练习'); } },
     { t: '申论练习', d: '归纳·分析·公文·大作文', ic: '📝', fn: function () { proxyEntry('申论练习'); } },
-    { t: '模考大赛', d: '12月13日 19:00 开考', ic: '🏆', fn: function () { leaveHome(); viaHome(function () { return findEntry('模考大赛'); }); } },
+    { t: '模考大赛', d: '12月20日 17:00 开考', ic: '🏆', fn: function () { leaveHome(); viaHome(function () { return findEntry('模考大赛'); }); } },
     { t: '速算特训', d: '草稿验算 + AI 圈错', ic: '⚡', fn: function () { proxyEntry('速算特训'); } }
   ];
 
@@ -288,7 +197,7 @@
     MODULES.forEach(function (m) {
       var b = el('button', 'ycmb-mod', '<span class="ic">' + m.ic + '</span><span class="nm">' + m.t + '</span><span class="ct">—</span>');
       b.type = 'button';
-      b.addEventListener('click', function () { goSpaView('#/qbank'); });
+      b.addEventListener('click', function () { proxyEntry(m.t); });
       g6.appendChild(b);
       refs.mods.push({ t: m.t, ct: b.querySelector('.ct') });
     });
@@ -297,11 +206,11 @@
     /* 图推 + 3D专项 + 错题本 */
     var tt = el('button', 'ycmb-wide', '<span class="ic">🧊</span><span class="tx"><span class="nm">图形推理</span><span class="ct">2242 题题库 · 真题全量</span></span><span class="ar">›</span>');
     tt.type = 'button';
-    tt.addEventListener('click', function () { goSpaView('#/qbank'); });
+    tt.addEventListener('click', function () { proxyEntry('图形推理'); });
     home.appendChild(tt);
     var tt3d = el('button', 'ycmb-wide', '<span class="ic">🧊</span><span class="tx"><span class="nm">图形3D强化练习</span><span class="ct">折纸盒 · 三视图 · 截面 · 立体拼合</span></span><span class="ar">›</span>');
     tt3d.type = 'button';
-    tt3d.addEventListener('click', function () { goSpaView('#/graph3d'); });
+    tt3d.addEventListener('click', function () { proxyEntry('图形3D强化练习'); });
     home.appendChild(tt3d);
     var wr = el('button', 'ycmb-wide', '<span class="ic">📕</span><span class="tx"><span class="nm">错题本</span><span class="ct">未掌握错题优先重练</span></span>');
     wr.type = 'button';
@@ -368,7 +277,6 @@
     document.body.classList.remove('ycmb-home-on');
   }
   function go(k) {
-    setSpaMode(false); /* 任何底部 Tab 导航都退出 SPA 视图，回到 React/手机首页 */
     if (k === 'home') {
       reactTab('study');
       document.body.classList.add('ycmb-home-on');
@@ -518,12 +426,6 @@
     mo.observe(document.body, { childList: true, subtree: true });
     sync();
     go('home'); /* 手机端默认进入新首页 */
-    /* 浏览器前进/后退或站内 hash 跳转时同步 SPA 视图显隐（含刷新后落在 SPA 路由的回访态） */
-    window.addEventListener('hashchange', function () {
-      injectSpaCss();
-      setSpaMode(spaRouteActive());
-    });
-    if (spaRouteActive()) { injectSpaCss(); setSpaMode(true); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
