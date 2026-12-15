@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>数量关系·菜鸟专区 - 亿成公考</title>
+<title>数量关系：材料专区 - 亿成公考</title>
 <meta name="description" content="零基础闯关式学数量关系：看视频、做随堂题、闯关解锁，一关一关拿分。">
 <!--
   菜鸟专区 v2：草图UI合体版（2026-12-14 站长令：草图方案直接上线，三端差异化适配照做）。
@@ -1079,7 +1079,7 @@
   <nav class="crumb" id="crumb">
     <a href="#" id="crumbHome">专区</a><span class="sep" id="sep1">›</span><span id="crumbCh">第X章</span><span class="sep" id="sep2">›</span><span class="here" id="crumbLes">第X节</span>
   </nav>
-  <span class="brand" id="brandHome">亿成公考 · 数量关系菜鸟专区</span>
+  <span class="brand" id="brandHome">亿成公考 · 数量关系：材料专区</span>
   <button class="me-entry" id="meEntry" type="button">🙂 我的</button>
 </header>
 
@@ -1092,7 +1092,7 @@
     <div class="banner-main">
       <div class="banner-left">
         <div class="badge-row">
-          <span class="badge">数量关系 · 菜鸟专区</span>
+          <span class="badge">数量关系 · 材料专区</span>
           <span class="badge ghost">零基础专用 · 闯关式拿分</span>
         </div>
         <h1>让你从<em>看到数量就跳过</em>，<br>变成<em>敢挑 3-5 道题</em>稳稳拿分</h1>
@@ -1319,7 +1319,7 @@
   </section>
 
   <footer>
-    <span>亿成公考 · 数量关系菜鸟专区 <b>千锤百炼，一战成功</b></span>
+    <span>亿成公考 · 数量关系：材料专区 <b>千锤百炼，一战成功</b></span>
     <span>闯关进度保存在本机，换设备登录自动同步</span>
   </footer>
 
@@ -2102,7 +2102,7 @@
   });
   $('hdDown').addEventListener('click', function () {
     if (!hasHandout()) { toast('讲义下载制作中 · 正式版随视频一起上线'); return; }
-    var html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>讲义 · ' + S.lesson.lessonTitle + '</title><style>body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#1f2933;line-height:1.9}h3{font-size:20px;border-bottom:2px solid #c0392b;padding-bottom:8px}ol{padding-left:24px}li{margin:6px 0}style{margin:0}@media print{body{margin:0}}</style></head><body>' + S.lesson.notes + '<p style="margin-top:24px;color:#9aa7b5;font-size:12px">亿成公考 · 菜鸟专区 · 讲义与随堂视频配套使用</p></body></html>';
+    var html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>讲义 · ' + S.lesson.lessonTitle + '</title><style>body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#1f2933;line-height:1.9}h3{font-size:20px;border-bottom:2px solid #c0392b;padding-bottom:8px}ol{padding-left:24px}li{margin:6px 0}style{margin:0}@media print{body{margin:0}}</style></head><body>' + S.lesson.notes + '<p style="margin-top:24px;color:#9aa7b5;font-size:12px">亿成公考 · 材料专区 · 讲义与随堂视频配套使用</p></body></html>';
     var blob = new Blob([html], { type: 'text/html' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -2244,7 +2244,7 @@
       PROG.chDoneDates = PROG.chDoneDates || {};
       if (!PROG.chDoneDates[S.ch.id] && chapterDone(S.ch)) PROG.chDoneDates[S.ch.id] = today();
       saveProg();
-      addPoints(PASS_POINTS, '菜鸟专区通关', '「' + S.ch.name + ' · ' + S.lesson.lessonTitle + '」通关 +' + PASS_POINTS);
+      addPoints(PASS_POINTS, '材料专区通关', '「' + S.ch.name + ' · ' + S.lesson.lessonTitle + '」通关 +' + PASS_POINTS);
     }
     renderBenchMap();
     /* 下一关定位：同章下一节 → 下一开放章第一节 */
