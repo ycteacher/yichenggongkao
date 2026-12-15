@@ -11,7 +11,7 @@
      "id": "hcbe-1",
      "lessonTitle": "已知和与差，求两数",
      "coreType": "和差互补法",
-     "videoPath": "./assets/videos/newbie/hcbe-1_v2.mp4",
+     "videoPath": "./assets/videos/newbie/hcbe-1_v2.mp4?v=2",
      "firstStepTs": 30,
      "items": [
       {
@@ -77,7 +77,7 @@
      "id": "hcbe-2",
      "lessonTitle": "一个数是另一个的几倍多几",
      "coreType": "倍数定位法",
-     "videoPath": "./assets/videos/newbie/hcbe-2_v2.mp4",
+     "videoPath": "./assets/videos/newbie/hcbe-2_v2.mp4?v=2",
      "firstStepTs": 30,
      "items": [
       {
@@ -143,7 +143,7 @@
      "id": "hcbe-3",
      "lessonTitle": "复杂条件不会套公式时，设元列方程",
      "coreType": "设元列方程",
-     "videoPath": "./assets/videos/newbie/hcbe-3_v2.mp4",
+     "videoPath": "./assets/videos/newbie/hcbe-3_v2.mp4?v=2",
      "firstStepTs": 30,
      "items": [
       {
@@ -217,7 +217,7 @@
      "id": "gongcheng-1",
      "lessonTitle": "赋值总量",
      "coreType": "赋值总量",
-     "videoPath": "./assets/videos/newbie/gongcheng-1_v2.mp4",
+     "videoPath": "./assets/videos/newbie/gongcheng-1_v2.mp4?v=2",
      "firstStepTs": 30,
      "notes": "<h3>讲义 · 赋值总量</h3><p><b>题目：</b>一条路，甲队单独修要12天，乙队单独修要6天，两队合作，几天修完？</p><p><b>这题考什么：</b>给了两个「单独要几天」，问「一起要几天」。两队同一天都在干活，<b>天数不能相加</b>（12+6=18 是错的）。</p><p><b>怎么认：</b>出现「单独/各自 + 天数」和「合作/同时」→ 工程问题，用赋值总量。</p><p><b>最笨步骤：</b></p><ol><li>给总量定个数：取 12、6 都能整除的 <b>12 份</b></li><li>甲每天 12÷12 = <b>1 份</b></li><li>乙每天 12÷6 = <b>2 份</b></li><li>合作每天 1+2 = <b>3 份</b></li><li>12 ÷ 3 = <b style='color:#c2401f'>4 天</b>；验算：4天×3份=12份 ✓</li></ol><p><b>口诀：</b>取个好除的总量，把天数换成每天干几份。</p><p><b>易错点：</b>①别把天数相加；②总量取公倍数，别随手取大数除不动。</p><p><b>变体长相：</b>甲10天、乙15天 → 取公倍数30份：甲每天3份、乙每天2份，30÷5=<b style='color:#c2401f'>6天</b>。</p>",
      "items": [
@@ -287,7 +287,7 @@
      "id": "lirun-1",
      "lessonTitle": "利润率问题",
      "coreType": "利润率",
-     "videoPath": "./assets/videos/newbie/lirun-1_v2.mp4",
+     "videoPath": "./assets/videos/newbie/lirun-1_v2.mp4?v=2",
      "firstStepTs": 30,
      "notes": "<h3>讲义 · 利润率问题</h3><p><b>题目：</b>一件衣服进价40元，售价60元，利润率是多少？</p><p><b>这题考什么：</b>给了「进价」和「售价」，问「利润率」——赚的钱占成本的百分之几。</p><p><b>怎么认：</b>题干里出现「进价」「售价」「利润率」三个词凑在一起 → 利润率问题。</p><p><b>最笨步骤：</b></p><ol><li>利润 = 售价 − 进价 = 60 − 40 = 20元</li><li>利润率 = 利润 ÷ 进价 = 20 ÷ 40 = <b style='color:#c2401f'>50%</b></li><li>验算：40 × 50% = 20 ✓</li></ol><p><b>口诀：</b>利润率 = (售价-进价) ÷ 进价，分母是进价不是售价。</p><p><b>易错点：</b>①分母是进价不是售价（最常见错误）；②「提价20%」要先算出售价再算利润。</p><p><b>变体长相：</b>「进价80元，提价20%后出售」→ 售价=80×1.2=96，利润=96-80=16，利润率=16÷80=<b style='color:#c2401f'>20%</b>。</p>",
      "items": [
@@ -361,7 +361,7 @@
      "id": "xingcheng-1",
      "lessonTitle": "基本行程",
      "coreType": "基本行程",
-     "videoPath": "./assets/videos/newbie/xingcheng-1_v2.mp4",
+     "videoPath": "./assets/videos/newbie/xingcheng-1_v2.mp4?v=2",
      "firstStepTs": 30,
      "notes": "<h3>讲义 · 基本行程</h3><p><b>题目：</b>小明从家到学校走了10分钟，每分钟走80米，家到学校有多远？</p><p><b>这题考什么：</b>给了「速度」和「时间」，求「距离」——行程问题最基础的三个量。</p><p><b>怎么认：</b>出现「每分钟走多少」「走了几分钟」「多远」 → 行程问题。</p><p><b>最笨步骤：</b></p><ol><li>速度 = 80 米/分钟</li><li>时间 = 10 分钟</li><li>距离 = 速度 × 时间 = 80 × 10 = <b style='color:#c2401f'>800 米</b></li><li>验算：800 ÷ 10 = 80 ✓</li></ol><p><b>口诀：</b>行程三量：距离 = 速度 × 时间，知道两个求第三个。</p><p><b>易错点：</b>①别把速度和时间相加；②反向求速度时用除法。</p><p><b>变体长相：</b>「2小时行驶180千米，每小时多少？」→ 速度 = 180 ÷ 2 = <b style='color:#c2401f'>90千米/小时</b>。</p>",
      "items": [
@@ -435,7 +435,7 @@
      "id": "rongchi-1",
      "lessonTitle": "两集合容斥",
      "coreType": "两集合容斥",
-     "videoPath": "./assets/videos/newbie/rongchi-1_v2.mp4",
+     "videoPath": "./assets/videos/newbie/rongchi-1_v2.mp4?v=2",
      "firstStepTs": 30,
      "notes": "<h3>讲义 · 两集合容斥</h3><p><b>题目：</b>一个班30人，喜欢语文15人，喜欢数学12人，两样都喜欢的5人，至少喜欢一门的有多少人？</p><p><b>这题考什么：</b>两组数据有重叠，求总数——重复的部分被算了两遍，要扣掉一次。</p><p><b>怎么认：</b>出现「都喜欢」「两样的」「至少一个」 → 容斥问题。</p><p><b>最笨步骤：</b></p><ol><li>喜欢语文 = 15人</li><li>喜欢数学 = 12人</li><li>两组加起来 = 15 + 12 = 27人</li><li>减去重复（两门都喜欢的5人被算了两遍）= 27 − 5 = <b style='color:#c2401f'>22人</b></li><li>验算：22 + 5 = 27 ✓</li></ol><p><b>口诀：</b>两集合容斥：A + B − 重复 = 至少一个。</p><p><b>易错点：</b>①别忘了减去重复；②「至少一个」不等于「两组之和」。</p><p><b>变体长相：</b>「会游泳20人、会骑车15人、两样都会8人」→ 20+15-8 = <b style='color:#c2401f'>27人</b>。</p>",
      "items": [
@@ -509,7 +509,7 @@
      "id": "jihe-1",
      "lessonTitle": "长方形周长与面积",
      "coreType": "周长面积",
-     "videoPath": "./assets/videos/newbie/jihe-1_v2.mp4",
+     "videoPath": "./assets/videos/newbie/jihe-1_v2.mp4?v=2",
      "firstStepTs": 30,
      "notes": "<h3>讲义 · 长方形周长与面积</h3><p><b>题目：</b>一块长方形菜地长12米，宽8米，周长多少米？面积多少平方米？</p><p><b>这题考什么：</b>给了长和宽，求周长（围一圈）和面积（铺满）——几何最基础。</p><p><b>怎么认：</b>出现「长方形」「长」「宽」「周长」「面积」 → 几何基本题。</p><p><b>最笨步骤：</b></p><ol><li>长 = 12米，宽 = 8米</li><li>周长 = (长+宽) × 2 = (12+8) × 2 = <b style='color:#c2401f'>40米</b></li><li>面积 = 长 × 宽 = 12 × 8 = <b style='color:#c2401f'>96平方米</b></li><li>验算：40 ÷ 2 − 8 = 12 ✓</li></ol><p><b>口诀：</b>周长围一圈=(长+宽)×2，面积铺满=长×宽。</p><p><b>易错点：</b>①周长用加、面积用乘，别搞反；②正方形边长全等，周长=边长×4。</p><p><b>变体长相：</b>「正方形边长5米」→ 周长=5×4=<b style='color:#c2401f'>20米</b>，面积=5×5=<b style='color:#c2401f'>25平方米</b>。</p>",
      "items": [
@@ -583,7 +583,7 @@
      "id": "pailie-1",
      "lessonTitle": "基本排列",
      "coreType": "基本排列",
-     "videoPath": "./assets/videos/newbie/pailie-1_v2.mp4",
+     "videoPath": "./assets/videos/newbie/pailie-1_v2.mp4?v=2",
      "firstStepTs": 30,
      "notes": "<h3>讲义 · 基本排列</h3><p><b>题目：</b>3个人排队照相，有多少种不同的排法？</p><p><b>这题考什么：</b>把 n 个人排成一排，有多少种排法——排列问题最基础。</p><p><b>怎么认：</b>出现「排队」「多少种」「不同」 → 排列问题。</p><p><b>最笨步骤：</b></p><ol><li>第1个位置：3人选1 → 3种</li><li>第2个位置：剩2人选1 → 2种</li><li>第3个位置：剩1人选1 → 1种</li><li>总排法 = 3 × 2 × 1 = <b style='color:#c2401f'>6种</b></li></ol><p><b>口诀：</b>排队从左到右选：第1位全选、第2位减1，依次相乘。</p><p><b>易错点：</b>①每步选法数要相乘不是相加；②从前往后逐位选，别跳位。</p><p><b>变体长相：</b>「4人排一排」→ 4×3×2×1 = <b style='color:#c2401f'>24种</b>。</p>",
      "items": [

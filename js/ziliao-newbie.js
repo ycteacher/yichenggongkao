@@ -12,7 +12,7 @@
   window.YCGK_ZILIAO_NEWBIE.version = 'v1';
   window.YCGK_ZILIAO_NEWBIE.progressKey = 'ycgk-newbie-ziliao-progress-v1';
 
-  var DATA_URL = './site_data_json/newbie-ziliao/ziliao-newbie-v1.json';
+  var DATA_URL = './site_data_json/newbie-ziliao/ziliao-newbie-v1.json?v=2';
   var SCRIPTS_URL = './site_data_json/newbie-ziliao/ziliao-newbie-scripts-v1.json';
   var K_PROG = 'ycgk-newbie-ziliao-progress-v1';
   var K_POINTS = 'yicheng-gk-points-v1';
