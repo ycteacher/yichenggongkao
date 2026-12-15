@@ -168,6 +168,16 @@ body {
 @media (min-width:1024px) {
   .mic-btn { display:none !important; }
   .type-row { display:flex !important; }
+  /* 12-15 站长令：网页版（PC）完整适配——居中卡片式布局，不再是手机窄屏拉伸 */
+  body { background:#EDF1F7; }
+  .iv-hd, .iv-chat, .iv-state, .iv-foot { max-width:760px; margin-left:auto; margin-right:auto; width:100%; }
+  .iv-hd { border-radius:0 0 16px 16px; box-shadow:0 2px 14px rgba(31,42,68,.10); }
+  .iv-chat { padding:20px 24px 10px; }
+  .bub { max-width:70%; font-size:15.5px; }
+  .iv-foot { border:1px solid #E3E8F0; border-bottom:none; border-radius:16px 16px 0 0; box-shadow:0 -2px 14px rgba(31,42,68,.06); }
+  .type-row input, .type-row textarea { font-size:15px; }
+  .bank-page { background:#0F1626; }
+  .bank-hd, .bank-note, .bank-grid, .bank-ft { max-width:640px; margin-left:auto; margin-right:auto; }
 }
 </style>
 </head>
@@ -563,7 +573,7 @@ function loadEp(u){ return fetchWithTimeout(u, {cache:'no-store'}, 3500).then(fu
 function initEp(){
   return loadEp('./assets/ai-endpoint.json?t=' + Date.now())
     .catch(function(){ return loadEp(COS_BASE + 'assets/ai-endpoint.json?t=' + Date.now()); })
-    .then(function(j){ if (j && j.url && /deepseek|tencentscf/i.test(j.url)) { ep = j; return true; } throw new Error('bad endpoint config'); })
+    .then(function(j){ if (j && j.url && /deepseek|tencentscf|ycgongkao/i.test(j.url)) { ep = j; return true; } throw new Error('bad endpoint config'); })
     .catch(function(){
       /* 双源都失败时用硬编码兜底（12-11 站长令：换可用通道） */
       /* 双源都失败时用兜底通道（12-13 站长令：批改连环失败修复——COS配置的agnes端点已失效、旧DeepSeek密钥余额不足；改走Pollinations免费端点，实测可用，密钥空即可） */
