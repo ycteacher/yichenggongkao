@@ -411,3 +411,75 @@
     config: cfg
   };
 })();
+
+/* ---------- 模考定向弹窗追加（2026-12-16 站长令：第二次模考9位真实报名学员，上线即弹） ----------
+   独立IIFE，不影响上方二维码功能；白名单只存手机号md5前16位（不含明文）；
+   倒计时目标 2026-12-20 17:00（北京时间），实时滚动到秒；开考后自动停弹；
+   弹出即写回执池 ycgk-mock9-pop-v1（key16→{n,t}，读合并写回 fail-open），供站长核对触达名单；
+   答题视图/已有弹层时延迟60秒重试；每次进站都弹（站长令「无论何时上线都弹出」） */
+(function(){
+  var EXAM_MS = Date.parse('2026-12-20T17:00:00+08:00');
+  var LIST = {'fe4cb5ceb546cba7':1,'d9782bad2b677b7c':1,'b37d7daa4a28e36a':1,'b5c69224a070657e':1,'9d0553feafc78f7b':1,'c6c991fb97a80058':1,'6ff8504da24db87b':1,'47567ff919d6682a':1,'cd2c0a284bba8bd0':1};
+  var POOL = 'ycgk-mock9-pop-v1';
+  var COPY = '还有3天的冲刺课已经给你安排了，注意查收短信，会有助教老师联系你，约听1~2个小时的小课，听完课把你需要的资料说一下，把资料领回来就行';
+  function acc(){ try{ return JSON.parse(localStorage.getItem('yicheng-gk-account-v1'))||{}; }catch(e){ return {}; } }
+  function busy(){
+    if(document.querySelector('[data-testid="quiz-exit"],[data-testid="pick-exit"],[data-testid="essay-exit"]'))return true;
+    if(document.getElementById('ycAckMask')||document.getElementById('yc-mockpop')||document.getElementById('ycMock9Mask'))return true;
+    return false;
+  }
+  function pad(n){ return (n<10?'0':'')+n; }
+  function receipt(k,n){
+    function get(cb){
+      var done=false, urls=['https://textdb.online/'+POOL,'https://textdb.dev/api/data/'+POOL], i=0;
+      (function next(){
+        if(i>=urls.length){cb('{}');return}
+        var ctl=new AbortController(), to=setTimeout(function(){ctl.abort()},6000);
+        fetch(urls[i++],{cache:'no-store',signal:ctl.signal}).then(function(r){clearTimeout(to);return r.ok?r.text():Promise.reject()}).then(function(t){clearTimeout(to);if(done)return;done=true;cb(t&&t.trim()?t:'{}')},function(){clearTimeout(to);next()});
+      })();
+    }
+    function put(v){
+      try{
+        fetch('https://textdb.online/update',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'key='+encodeURIComponent(POOL)+'&value='+encodeURIComponent(v)}).then(function(){},function(){});
+        fetch('https://textdb.dev/api/data/'+POOL,{method:'POST',headers:{'Content-Type':'text/plain'},body:v}).then(function(){},function(){});
+      }catch(e){}
+    }
+    get(function(t){
+      var d={}; try{ var j=JSON.parse(t); if(j&&typeof j==='object'&&!Array.isArray(j))d=j; }catch(e){}
+      d[k]={n:n,t:Date.now()}; put(JSON.stringify(d));
+    });
+  }
+  function show(k,n){
+    if(document.getElementById('ycMock9Mask'))return;
+    var mask=document.createElement('div'); mask.id='ycMock9Mask';
+    mask.style.cssText='position:fixed;inset:0;z-index:2147483840;background:rgba(0,0,0,.66);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;';
+    var box=document.createElement('div');
+    box.style.cssText='background:linear-gradient(160deg,#fffdf8,#fdf3e7);border-radius:18px;max-width:420px;width:100%;padding:24px 20px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 12px 48px rgba(0,0,0,.4);text-align:center;font-family:inherit;box-sizing:border-box;';
+    box.innerHTML=
+      '<div style="font-size:34px;line-height:1">🎯</div>'+
+      '<div style="margin-top:8px;font-size:17px;font-weight:900;color:#1f2937">第二次模考大赛 · 考前安排</div>'+
+      '<div style="margin-top:12px;font-size:12px;color:#7c6f57">距 12月20日（周日）17:00 开考还有</div>'+
+      '<div id="ycMock9Cd" style="margin-top:4px;font-size:26px;font-weight:900;color:#c8102e;font-variant-numeric:tabular-nums;letter-spacing:1px">--</div>'+
+      '<div style="margin-top:12px;font-size:14px;color:#374151;line-height:1.8;text-align:left;word-break:break-word">'+COPY+'</div>'+
+      '<button id="ycMock9Btn" style="margin-top:18px;width:100%;padding:13px 6px;border-radius:12px;border:none;background:#c8102e;color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(200,16,46,.35);font-family:inherit">我知道了</button>';
+    mask.appendChild(box); document.body.appendChild(mask);
+    var cd=document.getElementById('ycMock9Cd'), iv=setInterval(tick,1000); tick();
+    function tick(){
+      var ms=EXAM_MS-Date.now();
+      if(ms<=0){ cd.textContent='已开考'; clearInterval(iv); return; }
+      var s=Math.floor(ms/1000), d=Math.floor(s/86400); s%=86400; var h=Math.floor(s/3600); s%=3600; var m=Math.floor(s/60); s%=60;
+      cd.textContent=d+' 天 '+pad(h)+' 时 '+pad(m)+' 分 '+pad(s)+' 秒';
+    }
+    document.getElementById('ycMock9Btn').addEventListener('click',function(){
+      var el=document.getElementById('ycMock9Mask'); if(el)el.remove(); clearInterval(iv);
+    });
+    receipt(k,n);
+  }
+  function tryShow(){
+    var a=acc(), k=a.md5?String(a.md5).slice(0,16):''; if(!k||!LIST[k])return;
+    if(Date.now()>=EXAM_MS)return;
+    if(busy()){ setTimeout(tryShow,60000); return; }
+    setTimeout(function(){ if(!busy())show(k,a.nick||''); },2500);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tryShow); else tryShow();
+})();
