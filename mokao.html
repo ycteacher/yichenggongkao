@@ -1111,7 +1111,7 @@
         /* 原子写入：走服务器接口串行化读-合并-写，根治并发覆盖；失败回退本地乐观锁重试 */
         (function(){
           var payload = JSON.stringify({ phone: phone, rec: rec });
-          fetch('http://122.51.71.106/api/mock/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload })
+          fetch('https://api.ycgongkao.top/api/mock/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload })
             .then(function(r){ return r.json(); })
             .then(function(j){
               if (j && j.dup) { showErr('数据重复：该手机号已报名过本场模考，不能重复参与'); return; }
