@@ -85,6 +85,19 @@ h2.sect .more:hover{text-decoration:underline}
 .cat-hero .cico{width:64px;height:64px;border-radius:16px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0}
 .cat-hero h1{font-size:24px;font-weight:700}
 .cat-hero p{font-size:13.5px;opacity:.9;margin-top:5px}
+/* 备考指南横幅与指南页 */
+.guide-banner{margin-top:14px;background:var(--card);border:1px solid #BFE3CD;border-radius:14px;padding:16px 20px;display:flex;gap:14px;align-items:center;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+.guide-banner:hover{transform:translateY(-2px);box-shadow:var(--shadow-hv)}
+.guide-banner .gico{width:44px;height:44px;border-radius:11px;background:var(--green-lt);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.guide-banner .gt{font-size:15px;font-weight:700}
+.guide-banner .gs{font-size:12.5px;color:var(--mut);margin-top:3px}
+.guide-banner .go{margin-left:auto;color:#C9C3B6;font-size:20px}
+.guide-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 30px;box-shadow:var(--shadow)}
+.guide-card h1{font-size:21px;font-weight:700;line-height:1.5}
+.guide-card .gsub{font-size:13px;color:var(--mut);margin-top:8px}
+.guide-card .gbody{margin-top:18px;padding-top:18px;border-top:1px dashed var(--line);font-size:14px;line-height:1.9;white-space:pre-wrap;color:#3E3A32}
+.guide-card .gbtns{margin-top:22px;display:flex;gap:12px}
+.guide-card .gbtns .dlbtn{padding:11px 28px;font-size:14px;border-radius:10px}
 .backbtn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:13.5px;color:#5C574D;cursor:pointer;box-shadow:var(--shadow);transition:all .15s}
 .backbtn:hover{border-color:var(--green);color:var(--green)}
 /* tabs */
@@ -263,6 +276,25 @@ function toast(msg){
   clearTimeout(t._tm);
   t._tm = setTimeout(function(){ t.classList.remove("show"); }, 2200);
 }
+/* 真实下载：HTML 资料新标签页在线阅读，PDF 触发浏览器下载 */
+function triggerDownload(r){
+  if(!r || !r.url) return false;
+  if(/\.html?$/i.test(r.url)){
+    window.open(r.url, "_blank");
+    toast("在线阅读：" + r.title);
+  } else {
+    var a = document.createElement("a");
+    a.href = r.url;
+    a.download = r.file || r.title;
+    a.target = "_blank";
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast("开始下载：" + r.title);
+  }
+  return true;
+}
 
 /* ================= 静态兜底数据 ================= */
 var SECTIONS = ["行测","申论","面试","公基","河南特色题目"];
@@ -277,12 +309,72 @@ var CATS = [
 ];
 var GRADS = ["linear-gradient(135deg,#166534,#22C55E)","linear-gradient(135deg,#0E7490,#22D3EE)","linear-gradient(135deg,#B45309,#F59E0B)","linear-gradient(135deg,#6D28D9,#A78BFA)","linear-gradient(135deg,#BE123C,#FB7185)","linear-gradient(135deg,#1E40AF,#60A5FA)"];
 
+/* 真实资料清单（源自「河南考试备考资料总入口」合集，文件均存于 files/ 目录；第 6 项为文件名，缺省则为占位） */
 var MAT_DATA = {
-  guokao:[["2027国考行测高频考点速记手册","PDF","2.4MB","行测","行测五大模块高频考点梳理，附速记口诀"],["国考申论范文精讲20篇（含河南热点）","PDF","3.1MB","申论","议论文写作框架+河南基层治理热点范文"],["国考结构化面试真题解析集","DOC","1.8MB","面试","近五年国考面试真题逐题解析，含答题思路"],["公基法律模块专项突破手册","PDF","2.9MB","公基","宪法民法行政法考点浓缩，配专项练习"],["行测数量关系秒题技巧汇编","PDF","1.5MB","行测","常用秒题公式与代入排除技巧，附例题精讲"],["国考历年进面分数线汇总表","XLS","0.6MB","公基","近三年各岗位进面分数线，可按地区筛选"]],
-  shengkao:[["2027河南省考行测预测卷（第一辑）","PDF","2.2MB","行测","对标河南卷难度，含答案与逐题解析"],["河南省考申论主题范文精选","PDF","2.7MB","申论","乡村振兴、基层治理等河南特色主题范文"],["河南省考面试历年真题解析","DOC","1.9MB","面试","河南结构化面试真题+考情分析"],["河南省情与公基常识手册","PDF","3.3MB","公基","河南省情、时政、公基高频常识一册通"],["资料分析速算技巧专项手册","PDF","1.6MB","行测","增长率、比重等核心考点速算方法"],["河南省考职位表分析报告","XLS","0.8MB","公基","各地市招录人数与竞争比汇总"]],
-  shiye:[["河南事业单位联考职测高频考点","PDF","2.5MB","行测","职测五大模块考点精讲，附练习题"],["事业单位公基6000题精选（河南版）","PDF","4.2MB","公基","法律、政治、经济、管理高频题精选"],["事业单位结构化面试一本通","DOC","2.1MB","面试","面试流程、题型与答题模板全解"],["河南事业编申论写作模板","PDF","1.4MB","申论","小申论写作框架与万能开头结尾"],["职测判断推理专项突破","PDF","1.9MB","行测","图形、定义、类比、逻辑四大题型精讲"],["河南各地市事业编招考日历","XLS","0.5MB","公基","全省联考与地市单招时间一览"]],
-  junwen:[["军队文职公共科目高频考点","PDF","2.6MB","公基","国防、法律、政治公共知识精编"],["军队文职行测专项练习册","PDF","2.3MB","行测","文职卷行测题型专项训练"],["文职面试真题与结构化解析","DOC","1.7MB","面试","文职面试真题+求职动机类答题思路"],["军队文职专业科目备考指南","PDF","2.8MB","公基","各专业科目考纲解读与复习建议"],["文职数量关系与资料分析精讲","PDF","1.6MB","行测","文职卷数资难度对标与技巧"],["军队文职体检政审流程说明","PDF","0.4MB","公基","报考全流程与注意事项说明"]],
-  sanzhi:[["三支一扶公基高频考点手册","PDF","2.0MB","公基","支农支医扶岗公共基础知识精编"],["三支一扶行测速解技巧","PDF","1.7MB","行测","题量分布与限时训练方案"],["河南三支一扶历年真题汇编","PDF","3.0MB","公基","近四年河南卷真题+答案解析"],["三支一扶面试真题与解析","DOC","1.3MB","面试","基层场景面试题逐题解析"],["支农支医专业知识要点","PDF","1.8MB","公基","农业政策与基层医疗常识要点"],["三支一扶申论小写作范文","PDF","1.1MB","申论","基层工作实务类写作范文"]],
+  guokao:[
+    ["27国考备考知识地图·附预测题300道","PDF","1.0MB","公基","知识地图+附预测题300道【核心】","27国考备考知识地图·附预测题300道.pdf"],
+    ["27国考常识知识地图·配套听课讲义","PDF","0.8MB","公基","常识知识地图配套讲义","27国考常识知识地图·配套听课讲义.pdf"],
+    ["27国考常识100考点·亿成老师亲编","PDF","1.1MB","公基","常识100考点亲编","27国考常识100考点·亿成老师亲编.pdf"],
+    ["27国考省级全真押题卷一·行测试题册","PDF","1.7MB","行测","省级押题卷一行测试题册","27国考省级全真押题卷一·行测试题册.pdf"],
+    ["27国考省级全真押题卷一·申论试题册","PDF","0.8MB","申论","省级押题卷一申论试题册","27国考省级全真押题卷一·申论试题册.pdf"],
+    ["27国考省级全真押题卷二·行测试题册","PDF","1.8MB","行测","省级押题卷二行测试题册","27国考省级全真押题卷二·行测试题册.pdf"],
+    ["27国考省级全真押题卷二·申论试题册","PDF","0.8MB","申论","省级押题卷二申论试题册","27国考省级全真押题卷二·申论试题册.pdf"],
+    ["27国考地市级全真押题卷一·行测试题册","PDF","1.7MB","行测","地市级押题卷一行测试题册","27国考地市级全真押题卷一·行测试题册.pdf"],
+    ["27国考地市级全真押题卷二·行测试题册","PDF","1.7MB","行测","地市级押题卷二行测试题册","27国考地市级全真押题卷二·行测试题册.pdf"],
+    ["27国考执法全真押题卷一·行测试题册","PDF","1.2MB","行测","执法押题卷一行测试题册","27国考执法全真押题卷一·行测试题册.pdf"],
+    ["27国考执法全真押题卷三·行测试题册","PDF","1.7MB","行测","执法押题卷三行测试题册","27国考执法全真押题卷三·行测试题册.pdf"],
+    ["27国考行测五大模块冲刺要点","HTML","4KB","行测","行测五大模块冲刺要点","27国考行测五大模块冲刺要点.html"],
+    ["国考申论分级命题差异","HTML","4KB","申论","申论分级命题差异","国考申论分级命题差异.html"]
+  ],
+  shengkao:[
+    ["省考常识考点分省速查","HTML","5KB","公基","分省常识考点（含河南条目）","省考常识考点分省速查.html"],
+    ["省考常识高频考点精选","HTML","8KB","公基","高频常识考点精选","省考常识高频考点精选.html"],
+    ["省考申论分题型写作模板","HTML","4KB","申论","申论分题型写作模板","省考申论分题型写作模板.html"],
+    ["省考申论热点素材与规范表述","HTML","8KB","申论","申论热点素材与规范表述","省考申论热点素材与规范表述.html"],
+    ["省考行测分模块提分手册","HTML","9KB","行测","行测分模块提分手册","省考行测分模块提分手册.html"],
+    ["省考行测专项题集·判断推理60题","HTML","31KB","行测","判断推理专项60题","省考行测专项题集·判断推理60题.html"],
+    ["省考行测专项题集·资料分析40题","HTML","15KB","行测","资料分析专项40题","省考行测专项题集·资料分析40题.html"],
+    ["省考面试结构化要点","HTML","4KB","面试","面试结构化要点","省考面试结构化要点.html"],
+    ["省考事业编备考资料库","HTML","83KB","公基","省考+事业编综合资料库","省考事业编备考资料库.html"]
+  ],
+  shiye:[
+    ["事业编职测与行测差异速览","HTML","4KB","行测","职测vs行测差异速览","事业编职测与行测差异速览.html"],
+    ["事业编职测专项题集65题","HTML","26KB","行测","职测专项题集65题","事业编职测专项题集65题.html"],
+    ["事业编综应分类精讲与范文","HTML","9KB","申论","综应分类精讲与范文","事业编综应分类精讲与范文.html"],
+    ["事业编综合应用能力分类要点","HTML","5KB","申论","综应分类要点","事业编综合应用能力分类要点.html"],
+    ["事业编AE五类考点速查","HTML","5KB","公基","A-E类考点速查","事业编AE五类考点速查.html"],
+    ["综合应用能力A类命题规律与作答方法","HTML","6KB","申论","综应A类命题规律","综合应用能力A类命题规律与作答方法.html"]
+  ],
+  junwen:[
+    ["军队文职公共科目·基本知识精讲","HTML","5KB","公基","公共科目基本知识精讲","军队文职公共科目·基本知识精讲.html"],
+    ["军队文职公共科目·岗位能力精讲","HTML","5KB","行测","公共科目岗位能力精讲","军队文职公共科目·岗位能力精讲.html"],
+    ["军队文职公共科目专项题集60题","HTML","22KB","公基","公共科目专项60题","军队文职公共科目专项题集60题.html"],
+    ["军队文职公共科目高频考点","HTML","5KB","公基","公共科目高频考点","军队文职公共科目高频考点.html"],
+    ["军队文职国防与军队知识专项题集40题","HTML","16KB","公基","国防与军队知识40题","军队文职国防与军队知识专项题集40题.html"],
+    ["军队文职报考政策与待遇解读","HTML","8KB","公基","报考政策与待遇解读","军队文职报考政策与待遇解读.html"],
+    ["军队文职面试备考要点","HTML","9KB","面试","面试备考要点","军队文职面试备考要点.html"],
+    ["军队文职专业科目备考总览","HTML","5KB","公基","专业科目备考总览","军队文职专业科目备考总览.html"],
+    ["军队文职专业科目分类备考指南","HTML","9KB","公基","专业科目分类指南","军队文职专业科目分类备考指南.html"],
+    ["军队文职医学类专业科目考点","HTML","4KB","公基","医学类考点","军队文职医学类专业科目考点.html"],
+    ["军队文职数学类专业科目考点","HTML","5KB","公基","数学类考点","军队文职数学类专业科目考点.html"],
+    ["军队文职管理学专业科目考点","HTML","4KB","公基","管理学类考点","军队文职管理学专业科目考点.html"]
+  ],
+  sanzhi:[
+    ["三支一扶公共基础知识必背100条","HTML","8KB","公基","公基必背100条","三支一扶公共基础知识必背100条.html"],
+    ["三支一扶公基专项题集60题","HTML","23KB","公基","公基专项60题","三支一扶公基专项题集60题.html"],
+    ["三支一扶涉农政策汇编","HTML","6KB","公基","涉农政策汇编","三支一扶涉农政策汇编.html"],
+    ["三支一扶农业农村知识专项题集40题","HTML","16KB","公基","农业农村知识40题","三支一扶农业农村知识专项题集40题.html"],
+    ["三支一扶支教岗备考要点","HTML","5KB","公基","支教岗要点","三支一扶支教岗备考要点.html"],
+    ["三支一扶支农岗备考要点","HTML","4KB","公基","支农岗要点","三支一扶支农岗备考要点.html"],
+    ["三支一扶支医岗备考要点","HTML","5KB","公基","支医岗要点","三支一扶支医岗备考要点.html"],
+    ["三支一扶帮扶乡村振兴岗备考要点","HTML","5KB","公基","乡村振兴岗要点","三支一扶帮扶乡村振兴岗备考要点.html"],
+    ["三支一扶高频考点","HTML","5KB","公基","高频考点","三支一扶高频考点.html"],
+    ["三支一扶面试五大题型通关手册","HTML","10KB","面试","面试五大题型手册","三支一扶面试五大题型通关手册.html"],
+    ["三支一扶面试情境题30例","HTML","7KB","面试","面试情境30例","三支一扶面试情境题30例.html"],
+    ["三支一扶历年考情分省速查","HTML","4KB","公基","历年考情分省速查","三支一扶历年考情分省速查.html"],
+    ["三支一扶考前冲刺手册","HTML","8KB","公基","考前冲刺手册","三支一扶考前冲刺手册.html"],
+    ["三支一扶写作素材与范文框架","HTML","5KB","申论","写作素材与范文框架","三支一扶写作素材与范文框架.html"]
+  ],
   yangqi:[["央国企校招行测真题精选","PDF","2.4MB","行测","国网、中烟、铁路局等笔试真题"],["国企面试半结构化真题解析","DOC","1.6MB","面试","国企常见面试形式与答题要点"],["央国企公基与时政手册","PDF","2.2MB","公基","国企考编常识与时政热点"],["烟草系统笔试专项资料","PDF","1.9MB","行测","河南中烟招聘笔试题型精讲"],["电网招聘行测+专业对照表","XLS","0.7MB","公基","各省电力公司招聘要求一览"],["国企申论写作热点素材","PDF","1.2MB","申论","国企笔试申论热点素材库"]]
 };
 var VID_DATA = {
@@ -294,13 +386,41 @@ var VID_DATA = {
   yangqi:[["国企行测真题带练","13:57","行测"],["半结构化面试答题思路","10:44","面试"],["国企时政热点串讲","14:36","公基"],["烟草笔试题型分析","12:03","行测"],["国企申论素材积累","15:47","申论"],["央企招聘流程解读","07:58","河南特色题目"]]
 };
 
+/* ================= 备考指南（核心指南正文内嵌，源自河南考试备考资料总入口） ================= */
+var GUIDE_DATA = {
+  shengkao:{
+    title:"省考行测考情一本通",
+    sub:"亿成老师精编 · 适用于各省省考/多省联考 · 免费资料",
+    file:"省考备考一本通.html",
+    body:"一、省考行测题量与时间\n多数省份行测 120 题 / 120 分钟，部分省份 130～135 题。联考卷大致结构如下（各省略有差异，以本省公告为准）：\n· 常识判断：15～20 题，建议 8～10 分钟，性价比低（靠积累）\n· 言语理解与表达：30～40 题，建议 30 分钟，性价比高\n· 数量关系：10～15 题，建议 10～15 分钟，性价比中（会做的做）\n· 判断推理：35～40 题，建议 30～35 分钟，性价比高\n· 资料分析：15～20 题，建议 25～30 分钟，性价比极高（必拿）\n\n二、各模块高频考点\n【言语理解】\n· 逻辑填空：高频成语辨析（望其项背/相提并论、南辕北辙/背道而驰等）、实词搭配。\n· 片段阅读：中心理解题找「对策句、结论句」；细节判断题回原文逐一比对。\n· 语句表达：排序题看指代词、关联词、首尾句原则。\n【判断推理】\n· 图形推理：位置类（平移旋转）、样式类（加减同异）、数量类（点线角面素）、空间类（折纸盒、三视图）。\n· 定义判断：拆关键词（主体、方式、目的），逐项对照，不靠常识。\n· 类比推理：造句法、二词关系（近反义/包含/交叉/对应）。\n· 逻辑判断：翻译推理（如果…就…、只有…才…）、加强削弱（找论点→搭桥/断桥）。\n【资料分析】\n· 核心概念：基期与现期、增长率与增长量、比重、平均数、倍数。\n· 速算两招：错位加减法、截位直除（保留三位有效数字）。\n· 常考陷阱：单位换算（％与‰、亿与万）、「接近/超过/约」的表述。\n【数量关系】\n· 高频题型：工程问题、行程问题、经济利润、排列组合、几何、最值。\n· 战略：先挑熟悉的 5～8 道做，其余统一蒙同一选项，不恋战。\n\n亿成老师提醒：省考竞争比国考更看「资料分析＋言语＋判断」三大块的正确率。资料分析务必保证 85% 以上正确率，这是进面的基本盘。图形推理占比低，学了一段时间没提分可以战略性放弃，把时间留给资料分析。\n\n三、60 天备考节奏建议\n· 第 1～20 天：分模块过考点，每天 1 个模块专项 50 题＋错题复盘。\n· 第 21～40 天：套卷限时训练，每两天 1 套，重点练做题顺序与取舍。\n· 第 41～60 天：真题为主，每天 1 套＋错题重做，考前 5 天回归错题本。\n\n四、刷题路径\n打开亿成公考刷题应用 → 首页选择「考公（公务员）」→ 按考试类别选「省考」，即可只刷省考方向的题目；整套卷子区已上线 20 套省考整卷，点开一套一套刷。\n\n亿成老师精编 · 内测版资料 · 免费领取，请勿用于商业用途"
+  },
+  shiye:{
+    title:"事业编联考 A-E 类考情与备考指南",
+    sub:"亿成老师精编 · 适用于事业单位联考及各地事业编统考 · 免费资料",
+    file:"事业编联考考情与备考指南.html",
+    body:"一、五类怎么分，考什么\n事业单位公开招聘按岗位性质分为 A～E 五类，笔试均为两个科目：《职业能力倾向测验》＋《综合应用能力》，但内容侧重不同：\n· A 类（综合管理）：行政管理、文秘等；职测考常识、言语、数量、判断、资料；综应考管理角色意识、分析决策、公文写作。\n· B 类（社会科学专技）：经济、新闻、律师等；职测考言语、数量、判断、资料、综合分析；综应考概念、校阅改错、论证评价、材料分析。\n· C 类（自然科学专技）：工程、农技、科研等；职测同 B 类，实验设计单列；综应考科技文献阅读、实验设计、论证评价。\n· D 类（中小学教师）：中小学教师岗；职测考常识、言语、判断、数量、资料；综应考教育情境分析、教案设计、教育问题对策。\n· E 类（医疗卫生）：医护、药学、公卫等；职测考常识（含医）、言语、判断、数量、资料；综应考医学基础知识＋病例分析。\n\n二、职测与国考行测的区别\n· 题量更小、时间更紧：职测一般 100 题 / 90 分钟，平均每题不到 1 分钟。\n· 难度略低于国考，但考得更「活」，常识占比更高。\n· D 类、E 类含岗位专业相关题目，别只刷通用行测。\n\n三、备考重点\n【职测】\n· 资料分析和判断推理仍是拿分大头，方法与国考一致（截位直除、翻译推理等）。\n· 数量关系题少，做对 5 题以上即可拉开差距。\n【综合应用能力】\n· A 类：练「归纳＋对策＋公文」三件套，格式分不能丢。\n· B/C 类：论证评价题抓「偷换概念、以偏概全、因果倒置」三类错误。\n· D 类：背教育情境常用对策框架（家校沟通、课堂管理、心理疏导）。\n· E 类：医学基础背记为主，病例分析按「诊断依据→鉴别→处理」作答。\n\n亿成老师提醒：事业编卷难度偏高，省考同学不要错刷；先在应用里把考试类别切到「事业编」，只刷对应方向的题。A-E 类岗位差异大，报名前一定看清岗位表的专业和类别要求。\n\n四、刷题路径\n打开亿成公考刷题应用 → 首页选择「考编（事业单位）」→ 练习页考试类别选「事业编」；整套卷子区已上线 20 套事业编联考整卷，点开一套一套刷。\n\n亿成老师精编 · 内测版资料 · 免费领取，请勿用于商业用途"
+  },
+  junwen:{
+    title:"军队文职备考指南",
+    sub:"亿成老师精编 · 适用于全军统一文职人员招考 · 免费资料",
+    file:"军队文职备考指南.html",
+    body:"一、考试结构\n军队文职笔试为两个科目，均在同一天进行：\n· 公共科目：120 分钟，卷面 100 分，考基本知识（50分）＋岗位能力（50分）。\n· 专业科目：120 分钟，卷面 100 分，按报考专业分 40 余个科目（如会计、护理、法学、数学等）。\n\n二、公共科目考什么\n【基本知识（50 分）】\n· 政治：马列原理、毛泽东思想、新时代思想、党史军史。\n· 国防与军队知识：文职人员制度、国防常识——这是与国考最大的差异点。\n· 法律、经济、人文科技常识。\n【岗位能力（50 分）】\n· 言语理解、数量关系、判断推理、资料分析，题型与行测接近但题量小、单题分值高。\n· 岗位能力每道题约 1 分上下，正确率比刷题量更重要。\n\n三、备考策略\n· 公共科目是底线：国防军队知识占基本知识约 1/4，短期突击性价比最高，集中背文职制度、国防常识高频考点。\n· 专业科目定胜负：多数考生公共科目差距小，专业科目才是排名关键；先查岗位表确认自己的专业科目代码，再按大纲复习。\n· 面试有军味：面试常考「为什么报考文职」「如何理解文职人员职责」，回答要体现政治素质和奉献意识。\n\n亿成老师提醒：文职岗位能力部分与行测通用，可以直接刷应用里的「军队文职」类别题；基本知识里的国防军队考点建议单独整理背诵，不要用国考常识直接替代。\n\n四、刷题路径\n打开亿成公考刷题应用 → 首页选择「军队文职」模块，即可刷对应方向的题目；应用会持续补充该类别的题量。\n\n亿成老师精编 · 内测版资料 · 免费领取，请勿用于商业用途"
+  },
+  sanzhi:{
+    title:"三支一扶备考指南",
+    sub:"亿成老师精编 · 适用于各省三支一扶招募考试 · 免费资料",
+    file:"三支一扶备考指南.html",
+    body:"一、什么是三支一扶\n「三支一扶」指高校毕业生到基层从事支教、支农（支牧）、支医和帮扶乡村振兴工作，服务期一般 2 年。各省单独组织考试，多数省份考《公共基础知识》或《职业能力测验》，部分省份加考写作或申论（如支农支医岗位常考涉农政策、公共卫生常识）。\n\n二、考试内容与分值特点\n· 公共基础知识：政治、法律、经济、公文、省情、涉农政策；背记为主，涉农政策是特色。\n· 职业能力测验：言语、数量、判断、资料；与行测同源，难度略低。\n· 写作/申论：基层治理、乡村振兴主题议论文或材料题；重对策与基层视角。\n\n三、备考重点\n· 涉农政策必背：乡村振兴战略、粮食安全、基层治理现代化等中央文件表述，公基和写作都会考。\n· 省情别忽略：很多省份考本省省情（地理、经济、政策），考前 2 周集中过一遍。\n· 行测部分：直接用行测方法（资料分析截位直除、判断推理翻译推理），刷「通用基础」类别即可覆盖。\n· 写作模板：开头引政策、中间三段对策、结尾升华基层情怀，结构分稳拿。\n\n亿成老师提醒：三支一扶服务期满后，多数省份有定向招录公务员、事业单位加分或直接转编政策，是曲线进体制的重要通道。竞争比省考低，但别裸考——公基的涉农政策和省情部分，裸考和准备过的差距非常大。\n\n四、刷题路径\n打开亿成公考刷题应用 → 练习页考试类别选「通用基础」刷行测部分；公基涉农政策、省情考点将在常识模块持续补充。\n\n亿成老师精编 · 内测版资料 · 免费领取，请勿用于商业用途"
+  }
+};
+
 /* 占位条目池（含派生详情） */
 var POOL = {mat:{}, vid:{}};
 CATS.forEach(function(c, ci){
   var mats = MAT_DATA[c.id] || [];
   var vids = VID_DATA[c.id] || [];
   POOL.mat[c.id] = mats.map(function(m, i){
-    return {id:c.id+"-m"+(i+1), cat:c.id, catName:c.name, title:m[0], type:m[1], size:m[2], section:m[3], desc:m[4], date:"2026-12-" + (17 - (i % 6) - (ci % 2) < 10 ? "0"+(17-(i%6)-(ci%2)) : (17-(i%6)-(ci%2))), demo:true};
+    return {id:c.id+"-m"+(i+1), cat:c.id, catName:c.name, title:m[0], type:m[1], size:m[2], section:m[3], desc:m[4], file:m[5]||null, url:m[5]?("../files/"+encodeURIComponent(m[5])):null, date:"2026-12-17", demo:!m[5]};
   });
   POOL.vid[c.id] = vids.map(function(v, i){
     return {id:c.id+"-v"+(i+1), cat:c.id, catName:c.name, title:v[0], dur:v[1], section:v[2], desc:"视频精讲 · " + c.name + " · " + v[2], date:"2026-12-" + (16 - (i % 5)), demo:true, grad:GRADS[(ci + i) % GRADS.length]};
@@ -362,7 +482,8 @@ function bindCards(root, list){
     b.addEventListener("click", function(e){
       e.stopPropagation();
       var r = findItem(b.getAttribute("data-dl"));
-      if(r && r.demo){ toast("示例数据 · 正式资料即将上线，敬请期待"); }
+      if(r && r.url){ triggerDownload(r); }
+      else if(r && r.demo){ toast("示例数据 · 正式资料即将上线，敬请期待"); }
       else if(r){ toast("开始下载：" + r.title); }
     });
   });
@@ -495,6 +616,7 @@ function renderCategory(cid){
     '<div class="crumb"><a href="#/">河南专区</a><span class="sep">/</span><span>' + esc(cat.name) + '</span></div>' +
     '<div style="margin-bottom:14px"><button class="backbtn" id="catBack">‹ 返回上一页</button></div>' +
     '<div class="cat-hero"><div class="cico">' + cat.icon + '</div><div><h1>' + esc(cat.name) + ' · 备考专区</h1><p>' + esc(cat.intro) + '，资料下载与视频课程双线更新</p></div></div>' +
+    (GUIDE_DATA[cat.id] ? '<div class="guide-banner" id="guideBanner"><div class="gico">📖</div><div><div class="gt">' + esc(GUIDE_DATA[cat.id].title) + '</div><div class="gs">亿成老师精编 · 点击阅读完整备考指南</div></div><span class="go">›</span></div>' : '') +
     '<div class="tabs"><div class="tab on" id="tabMat">📄 资料下载专区</div><div class="tab" id="tabVid">🎬 视频专区</div></div>' +
     '<div class="toolbar">' +
       '<div class="tsearch"><span class="sicon">🔍</span><input id="catSearch" type="text" placeholder="搜索本分类内容…"></div>' +
@@ -503,6 +625,8 @@ function renderCategory(cid){
     '</div>' +
     '<div id="catBody"></div>';
   document.getElementById("catBack").addEventListener("click", function(){ location.hash = "#/"; });
+  var gBanner = document.getElementById("guideBanner");
+  if(gBanner) gBanner.addEventListener("click", function(){ location.hash = "#/guide/" + cat.id; });
   document.getElementById("catSearch").addEventListener("input", function(){ curTerm = this.value; loadTab(); });
   document.getElementById("sortSel").addEventListener("change", function(){ curSort = this.value; loadTab(); });
   var tabM = document.getElementById("tabMat"), tabV = document.getElementById("tabVid");
@@ -653,7 +777,7 @@ function renderResource(rid){
           '<div class="big">' + (isVid ? (SECTION_ICONS[r.section] || "🎬") : "📄") + '</div>' +
           '<div class="pt">' + (isVid ? "视频课程 · 时长 " + esc(r.dur || "--:--") : esc(r.type || "资料") + " · " + esc(r.size || "")) + '</div>' +
         '</div>' +
-        '<div class="pbar"><span class="note">' + (r.demo ? "当前为示例占位内容，正式内容即将上线" : "内容加载中") + '</span></div>' +
+        '<div class="pbar"><span class="note">' + (r.demo ? "当前为示例占位内容，正式内容即将上线" : (r.url ? (isVid ? "视频课程整理中" : (/\.html?$/i.test(r.url) ? "资料已就绪，点击下方按钮在线阅读" : "资料已就绪，点击下方按钮下载")) : "内容加载中")) + '</span></div>' +
       '</div>' +
       '<div class="dpanel">' +
         '<h1>' + esc(r.title) + '</h1>' +
@@ -665,7 +789,7 @@ function renderResource(rid){
           (r.dur ? '<span>视频时长：' + esc(r.dur) + '</span>' : '') +
         '</div>' +
         '<div class="dbtns">' +
-          (isVid ? '<button class="dlbtn" id="resPlay">▶ 立即播放</button>' : '<button class="dlbtn" id="resDl">⬇ 下载资料</button>') +
+          (isVid ? '<button class="dlbtn" id="resPlay">▶ 立即播放</button>' : '<button class="dlbtn" id="resDl">' + (r.url && /\.html?$/i.test(r.url) ? "📖 在线阅读" : "⬇ 下载资料") + '</button>') +
         '</div>' +
       '</div>' +
     '</div>' +
@@ -679,11 +803,38 @@ function renderResource(rid){
   });
   var act = document.getElementById(isVid ? "resPlay" : "resDl");
   if(act) act.addEventListener("click", function(){
+    if(r.url && !isVid){ triggerDownload(r); return; }
     if(r.demo) toast(isVid ? "示例视频 · 正式课程即将上线，敬请期待" : "示例数据 · 正式资料即将上线，敬请期待");
     else toast(isVid ? "开始播放：" + r.title : "开始下载：" + r.title);
   });
   view.querySelectorAll(".ritem").forEach(function(el){
     el.addEventListener("click", function(){ location.hash = "#/resource/" + el.getAttribute("data-id"); });
+  });
+}
+
+/* ================= 备考指南页 ================= */
+function renderGuide(gid){
+  setNav("");
+  var view = document.getElementById("view");
+  var cat = catById(gid);
+  var g = GUIDE_DATA[gid];
+  if(!g || !cat){
+    view.innerHTML = '<div class="crumb"><a href="#/">河南专区</a><span class="sep">/</span><span>指南</span></div>' +
+      '<div class="empty" style="margin-top:20px">指南不存在，<a href="#/" style="color:var(--green)">返回首页</a></div>';
+    return;
+  }
+  view.innerHTML =
+    '<div class="crumb"><a href="#/">河南专区</a><span class="sep">/</span><a href="#/category/' + esc(cat.id) + '">' + esc(cat.name) + '</a><span class="sep">/</span><span>备考指南</span></div>' +
+    '<div style="margin-bottom:14px"><button class="backbtn" id="gdBack">‹ 返回上一页</button></div>' +
+    '<div class="guide-card">' +
+      '<h1>📖 ' + esc(g.title) + '</h1>' +
+      '<div class="gsub">' + esc(g.sub) + '</div>' +
+      '<div class="gbody">' + esc(g.body) + '</div>' +
+      '<div class="gbtns"><button class="dlbtn" id="gdDl">⬇ 下载完整版指南</button></div>' +
+    '</div>';
+  document.getElementById("gdBack").addEventListener("click", function(){ location.hash = "#/category/" + cat.id; });
+  document.getElementById("gdDl").addEventListener("click", function(){
+    triggerDownload({title:g.title, url:"../files/" + encodeURIComponent(g.file), file:g.file});
   });
 }
 
@@ -716,6 +867,7 @@ function parseHash(){
   var h = location.hash.replace(/^#/, "");
   var m;
   if((m = h.match(/^\/category\/([A-Za-z0-9_-]+)$/))) return {v:"category", id:m[1]};
+  if((m = h.match(/^\/guide\/([A-Za-z0-9_-]+)$/))) return {v:"guide", id:m[1]};
   if((m = h.match(/^\/resource\/([A-Za-z0-9_-]+)$/))) return {v:"resource", id:m[1]};
   if((m = h.match(/^\/videos(?:\?s=(.+))?$/))) return {v:"videos", s:m[1] ? decodeURIComponent(m[1]) : null};
   if(h === "/redeem") return {v:"redeem"};
@@ -724,6 +876,7 @@ function parseHash(){
 function render(){
   var r = parseHash();
   if(r.v === "category") renderCategory(r.id);
+  else if(r.v === "guide") renderGuide(r.id);
   else if(r.v === "resource") renderResource(r.id);
   else if(r.v === "videos") renderVideos(r.s);
   else if(r.v === "redeem") renderRedeem();
