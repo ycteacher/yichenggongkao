@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <title>页面不存在 · 亿成公考</title>
 <script>
-/* 仅 /henan/* 深链重定向回河南专区单页 hash 路由；其余路径保持 404 提示 */
+/* 仅 henan 深链重定向回河南专区单页 hash 路由；其余路径保持 404 提示。
+   兼容根域名（/henan/*）与 GitHub Pages 项目站点（/yichenggongkao/henan/*）。 */
 (function(){
-  if(/^\/henan(\/|$)/i.test(location.pathname)){
-    var path = location.pathname.replace(/^\/henan\/?/i, "");
-    location.replace("/henan/#/" + path + location.search);
+  var idx = location.pathname.toLowerCase().indexOf("/henan");
+  if (idx >= 0 && (location.pathname.length === idx + 6 || location.pathname.charAt(idx + 6) === "/")) {
+    var prefix = location.pathname.slice(0, idx);
+    var sub = location.pathname.slice(idx + 6).replace(/^\//, "");
+    location.replace(prefix + "/henan/#/" + sub + location.search);
   }
 })();
 </script>
