@@ -61,7 +61,17 @@
     var b = baodiLesson(ch);
     return !!(PROG.lessons[b.id] && PROG.lessons[b.id].done);
   }
+  function isOwnerAcc(){
+    try{
+      var a=JSON.parse(localStorage.getItem('yicheng-gk-account-v1')||'null');
+      if(a&&a.md5==='e7be8d95e5fe5a73a768b6f7a40bcc2d')return true;
+      var m=document.cookie.match(/(?:^|;\s*)ycgk\.acc\.v1=([^;]*)/);
+      if(m){try{var c=JSON.parse(decodeURIComponent(m[1]));if(c&&c.md5==='e7be8d95e5fe5a73a768b6f7a40bcc2d')return true;}catch(e){}}
+      return false;
+    }catch(e){return false;}
+  }
   function chapterOpen(ci) {
+    if (isOwnerAcc()) return true;
     if (ci === 0) return true;
     return chapterDone(realChapters()[ci - 1]);
   }
