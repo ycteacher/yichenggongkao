@@ -1451,7 +1451,7 @@
 (function () {
   'use strict';
   /* ===== 常量 ===== */
-  var DATA_URL = './site_data_json/newbie-shuliang/shuliang-newbie-v1.json?v=3';
+  var DATA_URL = './site_data_json/newbie-shuliang/shuliang-newbie-v1.json?v=4';
   var K_PROG = 'ycgk-newbie-progress-v1';
   var K_POINTS = 'yicheng-gk-points-v1';
   var K_CHK = 'yicheng-gk-points-chk-v1';
@@ -1461,6 +1461,17 @@
   var SIM_DUR = 104.9;          /* hcbe-1 v3 实际时长（秒），与三段 0-20.8/20.8-71/71-104.9 对齐 */
   var WATCH_RATIO = 0.8;        /* 峰值进度≥80% 记看过 */
   var SEGS = [['识别它', 0, 20.8], ['最笨第一步', 20.8, 71], ['变体长什么样', 71, 104.9]];
+  /* 分段优先读课程数据的 segs 字段（[名, 起, 止]×3），无则回退默认值 */
+  function applySegs(lesson) {
+    var sg = lesson && lesson.segs;
+    if (Array.isArray(sg) && sg.length === 3 && sg.every(function (s) { return Array.isArray(s) && s.length === 3 && typeof s[1] === 'number' && typeof s[2] === 'number'; })) {
+      SEGS = sg.map(function (s) { return [String(s[0]), s[1], s[2]]; });
+      SIM_DUR = sg[2][2];
+    } else {
+      SEGS = [['识别它', 0, 20.8], ['最笨第一步', 20.8, 71], ['变体长什么样', 71, 104.9]];
+      SIM_DUR = 104.9;
+    }
+  }
 
   /* 层标签映射（数据文件一字不改，展示层定义）：保底=通用工具，延伸=高频重点，瞭望=进阶视野 */
   var TIER_MAP = { hcbe: '保底', gongcheng: '延伸', lirun: '延伸', xingcheng: '瞭望', rongchi: '瞭望', jihe: '瞭望', pailie: '瞭望' };
@@ -2280,6 +2291,7 @@
   /* ===== 进入某节 ===== */
   function openLesson(ch, chIdx, lesson) {
     S.ch = ch; S.chIdx = chIdx; S.lesson = lesson;
+    applySegs(lesson);
     S.itemIdx = 0; S.done = false; S.okCnt = 0; S.cur = 0; S.clipEnd = 0; S.playing = false;
     clearInterval(S.timer);
     var rec = lessonRec(lesson.id) || {};
