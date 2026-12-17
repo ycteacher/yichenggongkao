@@ -1,4 +1,8 @@
-/* yc-mockpop.js v6: 模考大赛活动弹窗（2026-12-20 周日 17:00 开考）
+/* yc-mockpop.js v7: 模考大赛活动弹窗（2026-12-20 周日 17:00 开考）
+   v7（2026-12-18 站长令「一会儿弹一次，我自己都烦了」）：
+   ①恢复会话频控：本次浏览（sessionStorage）自动弹只弹一次；
+   ②× / 「先逛逛」/ 点遮罩关闭后，本次浏览不再自动弹（写 sessionStorage，
+     关标签页即失效，下次进站照常弹一次）；主动入口（模考页/侧边栏）不受影响。
    v6（2026-12-15 站长令「这个弹窗一直在，现在就上」）：
    ①内容改版：首届模考大赛 5 位获奖同学名单（名次/尾号/分数/奖品）+ 第2次模考大赛
      12月20日（本周日）17:00 开考倒计时，主按钮直达 mokao.html 报名页走原有报名流程；
@@ -14,6 +18,7 @@
 (function(){
   if (window.__ycMockPop) return; window.__ycMockPop = 1;
   var SRC = 'yc-mock-src';
+  var SESS = 'yc-mockpop-sess'; /* v7：本次浏览已关闭标记（sessionStorage，关标签页即失效） */
   var START = new Date('2026-12-20T17:00:00+08:00').getTime();
   var END   = new Date('2026-12-20T19:00:00+08:00').getTime();
   /* 首届模考大赛获奖名单（与 mokao.html 公布口径一致，手机号脱敏） */
@@ -91,8 +96,11 @@
       if(!document.getElementById('yc-mockpop')){ clearInterval(iv); return; }
       tick();
     }, 1000);
-    /* v6：仅关闭本次，不写任何静默记录（站长令：弹窗一直在） */
-    function close(){ var el=document.getElementById('yc-mockpop'); if(el) el.parentNode.removeChild(el); clearInterval(iv); }
+    /* v7：关闭即记会话标记，本次浏览不再自动弹（站长令 2026-12-18） */
+    function close(){
+      var el=document.getElementById('yc-mockpop'); if(el) el.parentNode.removeChild(el); clearInterval(iv);
+      try{ sessionStorage.setItem(SESS,'1'); }catch(e){}
+    }
     ov.querySelector('#yc-mockpop-x').addEventListener('click', close);
     ov.querySelector('#yc-mockpop-no').addEventListener('click', close);
     ov.addEventListener('click', function(e){ if(e.target===ov) close(); });
@@ -119,12 +127,14 @@
     var ov = document.getElementById('yc-mockpop');
     if (ov && !/mokao/.test(location.hash || '')) ov.remove();
   });
-  /* v6 自动弹：延迟2.5秒，每次进站都弹；仅已报名/答题中/考后跳过（无会话记忆、无24h静默） */
+  /* v7 自动弹：延迟2.5秒，本次浏览最多弹一次；关过（×/先逛逛/遮罩）本次不再弹；
+     仅已报名/答题中/考后跳过。主动入口 YCMockPop.show() 不受会话标记限制 */
   function autoShow(){
     try{
       if (phase()==='after') return;
       if (registered()) return;
       if (inExamView()) return;
+      try{ if (sessionStorage.getItem(SESS)==='1') return; }catch(e){}
       if (document.getElementById('yc-mockpop')) return;
       show();
     }catch(e){}
