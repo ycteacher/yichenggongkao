@@ -1108,16 +1108,33 @@
           return;
         }
         rec.code = makeCode(phone);
-        /* 乐观锁写入：只合并本人一条，写入前重读最新池，冲突自动重读合并重试，绝不整池覆盖他人 */
-        poolWriteLocked(POOL, function(dd){
-          dd.p[phone] = rec;
-        }, function(ok){
-          if (!ok) { showErr('网络繁忙，请稍后再试'); return; }
-          try { localStorage.setItem(LS_MINE, JSON.stringify(rec)); } catch(e) {}
-          /* 台账事件：即使云池再被覆盖，埋点池也有完整报名流水可对账 */
-          try { if (window.YCTrack && YCTrack.track) YCTrack.track('mock_signup', {code: rec.code, camp: rec.camp, dir: rec.dir, src: rec.src || ''}); } catch(e) {}
-          showDone(rec, false);
-        });
+        /* 原子写入：走服务器接口串行化读-合并-写，根治并发覆盖；失败回退本地乐观锁重试 */
+        (function(){
+          var payload = JSON.stringify({ phone: phone, rec: rec });
+          fetch('http://122.51.71.106/api/mock/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload })
+            .then(function(r){ return r.json(); })
+            .then(function(j){
+              if (j && j.dup) { showErr('数据重复：该手机号已报名过本场模考，不能重复参与'); return; }
+              if (j && j.ok) {
+                try { localStorage.setItem(LS_MINE, JSON.stringify(rec)); } catch(e) {}
+                try { if (window.YCTrack && YCTrack.track) YCTrack.track('mock_signup', {code: rec.code, camp: rec.camp, dir: rec.dir, src: rec.src || ''}); } catch(e) {}
+                showDone(rec, false);
+                return;
+              }
+              throw new Error('server rejected');
+            })
+            .catch(function(){
+              /* 服务器不可达时回退：乐观锁写入（只合并本人一条，冲突重试） */
+              poolWriteLocked(POOL, function(dd){
+                dd.p[phone] = rec;
+              }, function(ok){
+                if (!ok) { showErr('网络繁忙，请稍后再试'); return; }
+                try { localStorage.setItem(LS_MINE, JSON.stringify(rec)); } catch(e) {}
+                try { if (window.YCTrack && YCTrack.track) YCTrack.track('mock_signup', {code: rec.code, camp: rec.camp, dir: rec.dir, src: rec.src || ''}); } catch(e) {}
+                showDone(rec, false);
+              });
+            });
+        })();
       });
     });
   });
