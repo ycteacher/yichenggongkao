@@ -149,11 +149,20 @@ h2.sect .more:hover{text-decoration:underline}
 .loadmore{display:block;margin:26px auto 0;padding:11px 46px;border:1px solid var(--green);border-radius:999px;background:var(--card);color:var(--green);font-size:14.5px;font-weight:600;cursor:pointer;transition:all .15s}
 .loadmore:hover{background:var(--green);color:#fff}
 /* ===== 详情页 ===== */
+/* ===== 温馨提示卡片 ===== */
+.notice-card{margin-top:14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:14px;padding:24px 28px;box-shadow:var(--shadow)}
+.notice-card .nhead{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.notice-card .nico{font-size:20px}
+.notice-card .ntitle{font-size:16.5px;font-weight:700;color:var(--green-dk)}
+.notice-card .nbody{margin-top:14px;font-size:14px;line-height:1.95;color:#3E3A32}
+.notice-card .nbody p{margin:10px 0}
+.notice-card .nsign{text-align:right;color:var(--mut);margin-top:14px}
+/* ===== 详情页（留白+细边框+柔和点缀） ===== */
+.preview .pv{height:300px;background:linear-gradient(180deg,#F5FAF6,#EEF6F0);border-bottom:1px solid var(--line);color:var(--green-dk)}
+.preview .pv .big{font-size:56px;background:var(--green-lt);border:1px solid #D5EBDD;width:104px;height:104px;border-radius:26px;display:flex;align-items:center;justify-content:center}
+.preview .pv .pt{font-size:14px;color:#4B6B58}
 .detail-cols{display:grid;grid-template-columns:1fr 380px;gap:24px;margin-top:18px;align-items:start}
 .preview{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
-.preview .pv{height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff}
-.preview .pv .big{font-size:72px}
-.preview .pv .pt{font-size:15px;opacity:.9}
 .preview .pbar{padding:14px 18px;display:flex;gap:10px;align-items:center}
 .preview .pbar .note{font-size:12.5px;color:var(--mut);flex:1}
 .dpanel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
@@ -168,17 +177,6 @@ h2.sect .more:hover{text-decoration:underline}
 .rel .ritem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px;cursor:pointer;display:flex;gap:12px;align-items:center;transition:transform .15s,box-shadow .15s}
 .rel .ritem:hover{transform:translateX(4px);box-shadow:var(--shadow-hv)}
 .rel .ritem .rt{font-size:13.5px;font-weight:600;flex:1}
-/* ===== 兑换页 ===== */
-.redeem-wrap{max-width:560px;margin:30px auto 0}
-.redeem-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:36px 34px;box-shadow:var(--shadow)}
-.redeem-card .rico{width:64px;height:64px;border-radius:16px;background:var(--green-lt);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto}
-.redeem-card h1{text-align:center;font-size:20px;margin-top:16px}
-.redeem-card .rsub{text-align:center;font-size:13.5px;color:var(--mut);margin-top:8px;line-height:1.6}
-.redeem-card input{width:100%;margin-top:22px;padding:13px 16px;border:1px solid var(--line);border-radius:11px;font-size:15px;outline:none;letter-spacing:1px}
-.redeem-card input:focus{border-color:var(--green)}
-.redeem-card .rbtn{width:100%;margin-top:16px;padding:13px 0;border:none;border-radius:11px;background:var(--green);color:#fff;font-size:15.5px;font-weight:600;cursor:pointer}
-.redeem-card .rbtn:hover{opacity:.9}
-.redeem-card .rnote{margin-top:16px;font-size:12.5px;color:var(--mut);text-align:center;line-height:1.7}
 /* ===== toast ===== */
 #toast{position:fixed;left:50%;bottom:44px;transform:translateX(-50%) translateY(20px);background:rgba(32,32,32,.88);color:#fff;padding:11px 22px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:99;max-width:86vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -224,7 +222,6 @@ h2.sect .more:hover{text-decoration:underline}
   .sortsel{margin-left:0;width:100%}
   .sortsel select{width:100%}
   .preview .pv{height:220px}
-  .redeem-card{padding:26px 20px}
   .crumb{padding-top:14px}
 }
 @media(max-width:400px){.grid-cats{grid-template-columns:1fr}}
@@ -312,6 +309,7 @@ var GRADS = ["linear-gradient(135deg,#166534,#22C55E)","linear-gradient(135deg,#
 /* 真实资料清单（源自「河南考试备考资料总入口」合集，文件均存于 files/ 目录；第 6 项为文件名，缺省则为占位） */
 var MAT_DATA = {
   guokao:[
+    ["国考通用高频考点手册（亿成老师精编）","PDF","0.5MB","公基","考情概述+行测申论精讲+公式总表+自测题，15页","guokao-tongyong.pdf","https://www.ycgongkao.top/henan/docs/guokao-tongyong.pdf"],
     ["27国考备考知识地图·附预测题300道","PDF","1.0MB","公基","知识地图+附预测题300道【核心】","27国考备考知识地图·附预测题300道.pdf"],
     ["27国考常识知识地图·配套听课讲义","PDF","0.8MB","公基","常识知识地图配套讲义","27国考常识知识地图·配套听课讲义.pdf"],
     ["27国考常识100考点·亿成老师亲编","PDF","1.1MB","公基","常识100考点亲编","27国考常识100考点·亿成老师亲编.pdf"],
@@ -327,6 +325,7 @@ var MAT_DATA = {
     ["国考申论分级命题差异","HTML","4KB","申论","申论分级命题差异","国考申论分级命题差异.html"]
   ],
   shengkao:[
+    ["河南省考高频考点手册（2027）","PDF","0.6MB","公基","河南卷考情+行测申论精讲+省情深度梳理+自测题，15页","henan-shengkao-2027.pdf","https://www.ycgongkao.top/henan/docs/henan-shengkao-2027.pdf"],
     ["省考常识考点分省速查","HTML","5KB","公基","分省常识考点（含河南条目）","省考常识考点分省速查.html"],
     ["省考常识高频考点精选","HTML","8KB","公基","高频常识考点精选","省考常识高频考点精选.html"],
     ["省考申论分题型写作模板","HTML","4KB","申论","申论分题型写作模板","省考申论分题型写作模板.html"],
@@ -338,6 +337,7 @@ var MAT_DATA = {
     ["省考事业编备考资料库","HTML","83KB","公基","省考+事业编综合资料库","省考事业编备考资料库.html"]
   ],
   shiye:[
+    ["河南事业单位高频考点手册（亿成老师精编）","PDF","0.5MB","公基","公基职测精讲+地市考情差异+案例题示范，15页","henan-shiye.pdf","https://www.ycgongkao.top/henan/docs/henan-shiye.pdf"],
     ["事业编职测与行测差异速览","HTML","4KB","行测","职测vs行测差异速览","事业编职测与行测差异速览.html"],
     ["事业编职测专项题集65题","HTML","26KB","行测","职测专项题集65题","事业编职测专项题集65题.html"],
     ["事业编综应分类精讲与范文","HTML","9KB","申论","综应分类精讲与范文","事业编综应分类精讲与范文.html"],
@@ -346,6 +346,7 @@ var MAT_DATA = {
     ["综合应用能力A类命题规律与作答方法","HTML","6KB","申论","综应A类命题规律","综合应用能力A类命题规律与作答方法.html"]
   ],
   junwen:[
+    ["军队文职高频考点手册（亿成老师精编）","PDF","0.5MB","公基","国防法规+军队时政+专业科目分大类要点，15页","junwen-wenzhi.pdf","https://www.ycgongkao.top/henan/docs/junwen-wenzhi.pdf"],
     ["军队文职公共科目·基本知识精讲","HTML","5KB","公基","公共科目基本知识精讲","军队文职公共科目·基本知识精讲.html"],
     ["军队文职公共科目·岗位能力精讲","HTML","5KB","行测","公共科目岗位能力精讲","军队文职公共科目·岗位能力精讲.html"],
     ["军队文职公共科目专项题集60题","HTML","22KB","公基","公共科目专项60题","军队文职公共科目专项题集60题.html"],
@@ -360,6 +361,7 @@ var MAT_DATA = {
     ["军队文职管理学专业科目考点","HTML","4KB","公基","管理学类考点","军队文职管理学专业科目考点.html"]
   ],
   sanzhi:[
+    ["三支一扶高频考点手册（河南）","PDF","0.5MB","公基","河南政策要点+支农支医常识+乡村振兴案例，15页","sanzhi-yifu.pdf","https://www.ycgongkao.top/henan/docs/sanzhi-yifu.pdf"],
     ["三支一扶公共基础知识必背100条","HTML","8KB","公基","公基必背100条","三支一扶公共基础知识必背100条.html"],
     ["三支一扶公基专项题集60题","HTML","23KB","公基","公基专项60题","三支一扶公基专项题集60题.html"],
     ["三支一扶涉农政策汇编","HTML","6KB","公基","涉农政策汇编","三支一扶涉农政策汇编.html"],
@@ -375,7 +377,7 @@ var MAT_DATA = {
     ["三支一扶考前冲刺手册","HTML","8KB","公基","考前冲刺手册","三支一扶考前冲刺手册.html"],
     ["三支一扶写作素材与范文框架","HTML","5KB","申论","写作素材与范文框架","三支一扶写作素材与范文框架.html"]
   ],
-  yangqi:[["央国企校招行测真题精选","PDF","2.4MB","行测","国网、中烟、铁路局等笔试真题"],["国企面试半结构化真题解析","DOC","1.6MB","面试","国企常见面试形式与答题要点"],["央国企公基与时政手册","PDF","2.2MB","公基","国企考编常识与时政热点"],["烟草系统笔试专项资料","PDF","1.9MB","行测","河南中烟招聘笔试题型精讲"],["电网招聘行测+专业对照表","XLS","0.7MB","公基","各省电力公司招聘要求一览"],["国企申论写作热点素材","PDF","1.2MB","申论","国企笔试申论热点素材库"]]
+  yangqi:[["央国企招聘高频考点手册（亿成老师精编）","PDF","0.5MB","公基","EPI题型+重点企业笔试特点+面试技巧，15页","yangqi-guoqi.pdf","https://www.ycgongkao.top/henan/docs/yangqi-guoqi.pdf"],["央国企校招行测真题精选","PDF","2.4MB","行测","国网、中烟、铁路局等笔试真题"],["国企面试半结构化真题解析","DOC","1.6MB","面试","国企常见面试形式与答题要点"],["央国企公基与时政手册","PDF","2.2MB","公基","国企考编常识与时政热点"],["烟草系统笔试专项资料","PDF","1.9MB","行测","河南中烟招聘笔试题型精讲"],["电网招聘行测+专业对照表","XLS","0.7MB","公基","各省电力公司招聘要求一览"],["国企申论写作热点素材","PDF","1.2MB","申论","国企笔试申论热点素材库"]]
 };
 var VID_DATA = {
   guokao:[["行测数量关系高频题型精讲","12:36","行测"],["申论归纳概括满分作答思路","18:22","申论"],["结构化面试开场30秒怎么答","09:45","面试"],["公基宪法核心考点串讲","15:08","公基"],["资料分析速算实战演练","21:14","行测"],["河南热点在申论中的运用","16:40","河南特色题目"]],
@@ -416,14 +418,23 @@ var GUIDE_DATA = {
 
 /* 占位条目池（含派生详情） */
 var POOL = {mat:{}, vid:{}};
+/* 各分类视频开场音频（亿成老师克隆音色合成） */
+var CAT_INTRO_AUDIO = {
+  guokao:"https://www.ycgongkao.top/henan/audio/intro-guokao.mp3",
+  shengkao:"https://www.ycgongkao.top/henan/audio/intro-shengkao.mp3",
+  shiye:"https://www.ycgongkao.top/henan/audio/intro-shiye.mp3",
+  junwen:"https://www.ycgongkao.top/henan/audio/intro-junwen.mp3",
+  sanzhi:"https://www.ycgongkao.top/henan/audio/intro-sanzhi.mp3",
+  yangqi:"https://www.ycgongkao.top/henan/audio/intro-yangqi.mp3"
+};
 CATS.forEach(function(c, ci){
   var mats = MAT_DATA[c.id] || [];
   var vids = VID_DATA[c.id] || [];
   POOL.mat[c.id] = mats.map(function(m, i){
-    return {id:c.id+"-m"+(i+1), cat:c.id, catName:c.name, title:m[0], type:m[1], size:m[2], section:m[3], desc:m[4], file:m[5]||null, url:m[5]?("../files/"+encodeURIComponent(m[5])):null, date:"2026-12-17", demo:!m[5]};
+    return {id:c.id+"-m"+(i+1), cat:c.id, catName:c.name, title:m[0], type:m[1], size:m[2], section:m[3], desc:m[4], file:m[5]||null, url:m[6]||(m[5]?("../files/"+encodeURIComponent(m[5])):null), date:"2026-12-17", demo:!m[5]};
   });
   POOL.vid[c.id] = vids.map(function(v, i){
-    return {id:c.id+"-v"+(i+1), cat:c.id, catName:c.name, title:v[0], dur:v[1], section:v[2], desc:"视频精讲 · " + c.name + " · " + v[2], date:"2026-12-" + (16 - (i % 5)), demo:true, grad:GRADS[(ci + i) % GRADS.length]};
+    return {id:c.id+"-v"+(i+1), cat:c.id, catName:c.name, title:v[0], dur:v[1], section:v[2], desc:"视频精讲 · " + c.name + " · " + v[2], date:"2026-12-" + (16 - (i % 5)), demo:true, grad:GRADS[(ci + i) % GRADS.length], audio:CAT_INTRO_AUDIO[c.id]||null};
   });
 });
 /* 真实数据（接口返回后合并） */
@@ -471,6 +482,16 @@ function vidCard(v){
     '<div class="vbody"><div class="vt">' + esc(v.title) + '</div><div class="vm"><span class="tag g">' + esc(v.section || "") + '</span><span class="tag">' + esc(v.catName || "") + '</span></div></div>' +
   '</div>';
 }
+/* 开场音频播放（亿成老师音色） */
+var curAudio = null;
+function playIntro(r){
+  if(!r || !r.audio){ toast("视频整理中，敬请期待"); return; }
+  if(curAudio){ curAudio.pause(); curAudio = null; }
+  try{ curAudio = new Audio(r.audio); }catch(e){ toast("播放失败，请稍后再试"); return; }
+  curAudio.play().then(function(){
+    toast("🔊 播放开场音频：亿成老师 · " + (r.catName || ""));
+  }).catch(function(){ toast("播放失败，请稍后再试"); });
+}
 function bindCards(root, list){
   root.querySelectorAll(".mat-row,.vcard").forEach(function(el){
     el.addEventListener("click", function(e){
@@ -491,8 +512,7 @@ function bindCards(root, list){
     b.addEventListener("click", function(e){
       e.stopPropagation();
       var r = findItem(b.getAttribute("data-play"));
-      if(r && r.demo){ toast("示例视频 · 正式课程即将上线，敬请期待"); }
-      else if(r){ toast("开始播放：" + r.title); }
+      if(r){ playIntro(r); }
     });
   });
 }
@@ -561,11 +581,23 @@ function renderHome(){
   }).join("");
   view.innerHTML =
     '<div class="hero">' +
-      '<div><h1>河南专区 · 全品类备考一站式服务</h1><p>覆盖国考、省考、事业编、军队文职、三支一扶、央国企六大考试类型，资料下载 + 视频课程双线更新，河南本土考情针对性覆盖。</p></div>' +
+      '<div><h1>河南专区 · 专为河南同学准备</h1><p>河南省考自主命题、事业单位各地市口径不一、三支一扶政策河南独一份——这里只更新河南特有的内容：省情、本地考情、专属资料和视频讲解。全国通用的内容去主站看，河南特有的，看这里。</p></div>' +
       '<div class="hstats">' +
         '<div class="hstat"><b>6</b><span>考试类型</span></div>' +
         '<div class="hstat"><b>' + allMats().length + '</b><span>份资料</span></div>' +
         '<div class="hstat"><b>' + allVids().length + '</b><span>个视频</span></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="notice-card">' +
+      '<div class="nhead"><span class="nico">💡</span><span class="ntitle">温馨提示｜为什么单设河南专区？</span></div>' +
+      '<div class="nbody">' +
+        '<p>同学们好，我是亿成老师。</p>' +
+        '<p>先说句心里话：我是地地道道的河南孩子，虽然平时不常回河南，但从今天起，我想真心实意给大家当个备考规划师——备考上有任何问题，随时来问。</p>' +
+        '<p>为什么单独设一个河南专区？因为河南的考试，跟全国通版真不一样：河南省考自主命题，题量、难度、出题习惯都有自己的路数；河南事业单位各地市单独组织、口径不一，复习方向很容易跑偏；三支一扶从招募政策到待遇，河南都是独一份。所以这个专区是专为河南同学准备的：这里只更新河南特有的东西——省情、本地考情、专属资料和视频讲解。全国通用的内容去主站看，河南特有的，看这里。</p>' +
+        '<p>数学基础薄弱的同学，重点给你指条路：去<a href="/" style="color:var(--green);font-weight:600">「数量关系菜鸟专区」</a>和<a href="/" style="color:var(--green);font-weight:600">「资料分析菜鸟专区」</a>，像打游戏一样一关一关通。整个行测里，数量关系和资料分析是最好提分的两个板块，通关之后，提分是看得见的。里面出的不是原题，但讲的架构和套路，考场上一定会出现——按流程走完就行。</p>' +
+        '<p>最后：还没进微信群的同学抓紧进一下。粉丝群消息多，容易漏看；微信群里有更新，我会第一时间告诉大家。</p>' +
+        '<p>河南的同学们，考试加油，一次上岸！</p>' +
+        '<p class="nsign">——亿成老师</p>' +
       '</div>' +
     '</div>' +
     '<h2 class="sect">选择考试类型</h2>' +
@@ -773,11 +805,11 @@ function renderResource(rid){
     '<div style="margin-bottom:14px"><button class="backbtn" id="resBack">‹ 返回上一页</button></div>' +
     '<div class="detail-cols">' +
       '<div class="preview">' +
-        '<div class="pv" style="background:' + (r.grad || GRADS[0]) + '">' +
+        '<div class="pv">' +
           '<div class="big">' + (isVid ? (SECTION_ICONS[r.section] || "🎬") : "📄") + '</div>' +
           '<div class="pt">' + (isVid ? "视频课程 · 时长 " + esc(r.dur || "--:--") : esc(r.type || "资料") + " · " + esc(r.size || "")) + '</div>' +
         '</div>' +
-        '<div class="pbar"><span class="note">' + (r.demo ? "当前为示例占位内容，正式内容即将上线" : (r.url ? (isVid ? "视频课程整理中" : (/\.html?$/i.test(r.url) ? "资料已就绪，点击下方按钮在线阅读" : "资料已就绪，点击下方按钮下载")) : "内容加载中")) + '</span></div>' +
+        '<div class="pbar"><span class="note">' + (r.demo ? (isVid ? "亿成老师开场音频已就绪，点击下方按钮收听" : "当前为示例占位内容，正式内容即将上线") : (r.url ? (isVid ? "视频课程整理中" : (/\.html?$/i.test(r.url) ? "资料已就绪，点击下方按钮在线阅读" : "资料已就绪，点击下方按钮下载")) : "内容加载中")) + '</span></div>' +
       '</div>' +
       '<div class="dpanel">' +
         '<h1>' + esc(r.title) + '</h1>' +
@@ -789,7 +821,7 @@ function renderResource(rid){
           (r.dur ? '<span>视频时长：' + esc(r.dur) + '</span>' : '') +
         '</div>' +
         '<div class="dbtns">' +
-          (isVid ? '<button class="dlbtn" id="resPlay">▶ 立即播放</button>' : '<button class="dlbtn" id="resDl">' + (r.url && /\.html?$/i.test(r.url) ? "📖 在线阅读" : "⬇ 下载资料") + '</button>') +
+          (isVid ? '<button class="dlbtn" id="resPlay">▶ 收听开场音频</button>' : '<button class="dlbtn" id="resDl">' + (r.url && /\.html?$/i.test(r.url) ? "📖 在线阅读" : "⬇ 下载资料") + '</button>') +
         '</div>' +
       '</div>' +
     '</div>' +
@@ -804,8 +836,9 @@ function renderResource(rid){
   var act = document.getElementById(isVid ? "resPlay" : "resDl");
   if(act) act.addEventListener("click", function(){
     if(r.url && !isVid){ triggerDownload(r); return; }
-    if(r.demo) toast(isVid ? "示例视频 · 正式课程即将上线，敬请期待" : "示例数据 · 正式资料即将上线，敬请期待");
-    else toast(isVid ? "开始播放：" + r.title : "开始下载：" + r.title);
+    if(isVid){ playIntro(r); return; }
+    if(r.demo) toast("示例数据 · 正式资料即将上线，敬请期待");
+    else toast("开始下载：" + r.title);
   });
   view.querySelectorAll(".ritem").forEach(function(el){
     el.addEventListener("click", function(){ location.hash = "#/resource/" + el.getAttribute("data-id"); });
@@ -838,30 +871,6 @@ function renderGuide(gid){
   });
 }
 
-/* ================= 兑换页 ================= */
-function renderRedeem(){
-  setNav("");
-  var view = document.getElementById("view");
-  view.innerHTML =
-    '<div class="crumb"><a href="#/">河南专区</a><span class="sep">/</span><span>兑换中心</span></div>' +
-    '<div style="margin-bottom:14px"><button class="backbtn" id="rdBack">‹ 返回上一页</button></div>' +
-    '<div class="redeem-wrap"><div class="redeem-card">' +
-      '<div class="rico">🎁</div>' +
-      '<h1>兑换中心</h1>' +
-      '<div class="rsub">输入兑换码，开通对应资料或课程权益<br>兑换码由站长统一发放</div>' +
-      '<input id="redeemInput" type="text" placeholder="请输入兑换码" autocomplete="off">' +
-      '<button class="rbtn" id="redeemBtn">立即兑换</button>' +
-      '<div class="rnote">· 每个兑换码仅可使用一次<br>· 兑换成功后权益自动到账<br>· 如有疑问请联系站长</div>' +
-    '</div></div>';
-  document.getElementById("rdBack").addEventListener("click", function(){ location.hash = "#/"; });
-  document.getElementById("redeemBtn").addEventListener("click", function(){
-    var v = document.getElementById("redeemInput").value.trim();
-    if(!v){ toast("请先输入兑换码"); return; }
-    toast("兑换功能即将开放，敬请期待");
-    document.getElementById("redeemInput").value = "";
-  });
-}
-
 /* ================= 路由 ================= */
 function parseHash(){
   var h = location.hash.replace(/^#/, "");
@@ -870,7 +879,6 @@ function parseHash(){
   if((m = h.match(/^\/guide\/([A-Za-z0-9_-]+)$/))) return {v:"guide", id:m[1]};
   if((m = h.match(/^\/resource\/([A-Za-z0-9_-]+)$/))) return {v:"resource", id:m[1]};
   if((m = h.match(/^\/videos(?:\?s=(.+))?$/))) return {v:"videos", s:m[1] ? decodeURIComponent(m[1]) : null};
-  if(h === "/redeem") return {v:"redeem"};
   return {v:"home"};
 }
 function render(){
@@ -879,7 +887,6 @@ function render(){
   else if(r.v === "guide") renderGuide(r.id);
   else if(r.v === "resource") renderResource(r.id);
   else if(r.v === "videos") renderVideos(r.s);
-  else if(r.v === "redeem") renderRedeem();
   else renderHome();
   window.scrollTo(0, 0);
 }
