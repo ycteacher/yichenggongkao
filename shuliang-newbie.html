@@ -1497,7 +1497,17 @@
   function chapterDone(ch) {
     return ch.lessons.length > 0 && ch.lessons.every(function (l) { return PROG.lessons[l.id] && PROG.lessons[l.id].done; });
   }
+  function isOwnerAcc(){
+    try{
+      var a=JSON.parse(localStorage.getItem('yicheng-gk-account-v1')||'null');
+      if(a&&a.md5==='e7be8d95e5fe5a73a768b6f7a40bcc2d')return true;
+      var m=document.cookie.match(/(?:^|;\s*)ycgk\.acc\.v1=([^;]*)/);
+      if(m){try{var c=JSON.parse(decodeURIComponent(m[1]));if(c&&c.md5==='e7be8d95e5fe5a73a768b6f7a40bcc2d')return true;}catch(e){}}
+      return false;
+    }catch(e){return false;}
+  }
   function chapterOpen(ci) {
+    if (isOwnerAcc()) return true;
     var reals = realChapters();
     if (ci === 0) return true;
     return chapterDone(reals[ci - 1]);
