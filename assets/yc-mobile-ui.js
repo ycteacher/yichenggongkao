@@ -137,6 +137,30 @@
     { t: '速算特训', d: '草稿验算 + AI 圈错', ic: '⚡', fn: function () { proxyEntry('速算特训'); } }
   ];
 
+  /* ---------- 「我们是谁」横幅（12-18站长令：与PC端 buildWhoBar 同款，手机端独立实现） ---------- */
+  function buildWhoBar() {
+    var whoBar = el('section', 'yc-who-bar ycmb-who-bar');
+    whoBar.innerHTML = '<svg class="yc-who-ico" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false">' +
+    '<defs>' +
+    '<linearGradient id="ycBananaGm" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0" stop-color="#FFEF9E"/><stop offset=".5" stop-color="#FFD44D"/><stop offset="1" stop-color="#EFA22B"/>' +
+    '</linearGradient>' +
+    '<linearGradient id="ycBananaLeafm" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0" stop-color="#7ED99A"/><stop offset="1" stop-color="#3FA66B"/>' +
+    '</linearGradient>' +
+    '</defs>' +
+    '<path d="M20 9.2c2.8-3.4 7.6-4.6 11.2-2.7-1.1 3.7-4.8 6.3-9.1 6.1-1-.05-1.8-.5-2.1-1.4z" fill="url(#ycBananaLeafm)"/>' +
+    '<path d="M18.6 12.4c-2-.4-3.8 1.2-4 3.4C13.2 30.2 22.4 46.8 39.4 54.5c5.8 2.6 12.4 1.9 15.4-1.4 1.6-1.8.5-4.5-1.8-4.9-3.4-.6-8-1.4-12.8-3.8C28.4 38.9 21.8 27.8 21 15.8c-.2-1.8-1-3-2.4-3.4z" fill="url(#ycBananaGm)" stroke="#B07A1A" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M18.4 17.2c1.4 9.4 7.2 18.8 16 24.2" fill="none" stroke="#FFF6CF" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>' +
+    '<path d="M17.2 10.4c-1.4.4-2.3 1.6-2.3 3 0 .7.2 1.3.7 1.8l4.8-1c.2-1.7-1.2-3.4-3.2-3.8z" fill="#8A5A24"/>' +
+    '<path d="M52.6 49.8c1.5.4 3 .6 4.3.7" fill="none" stroke="#8A5A24" stroke-width="2.6" stroke-linecap="round"/>' +
+    '</svg>' +
+    '<div class="yc-who-l"><b>我们是谁｜10年公考老兵，陪你把基础分拿稳</b><span>20位平均教龄5年以上的真实实战老师，不讲套路只讲干货</span></div>' +
+    '<span class="yc-who-go">认识一下 ›</span>';
+    whoBar.addEventListener('click', function () { location.href = './team.html?v=5'; });
+    return whoBar;
+  }
+
   function buildHome() {
     if (home) return;
     home = el('div', ''); home.id = 'ycmb-home';
@@ -153,6 +177,9 @@
       refs.card.style.transform = 'scale(.98)';
       setTimeout(function () { refs.card.style.transform = ''; }, 220);
     });
+
+    /* 「我们是谁」横幅（12-18站长令：手机端应用主页顶部，与PC三处触发对齐，点击直达团队页） */
+    home.appendChild(buildWhoBar());
 
     /* 打卡大卡 */
     var card = el('div', 'ycmb-checkin-card');

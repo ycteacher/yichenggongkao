@@ -278,6 +278,13 @@
     color: #8A94A6;
   }
 
+  /* ---------- 「我们是谁」横幅（12-18站长令：手机端应用主页顶部；基础样式沿用 index.html 的 .yc-who-bar） ---------- */
+  #ycmb-home .yc-who-bar { margin: 0 0 var(--mb-gap); padding: 13px 14px; border-radius: var(--mb-radius); }
+  #ycmb-home .yc-who-bar b { font-size: 14px; }
+  #ycmb-home .yc-who-bar span { font-size: 12px; }
+  #ycmb-home .yc-who-bar .yc-who-go { padding: 7px 12px; font-size: 12px; }
+  #ycmb-home .yc-who-bar .yc-who-deco { display: none; }
+
   /* ---------- 宽卡（图推 / 错题本） ---------- */
   .ycmb-wide {
     margin-top: var(--mb-gap);
