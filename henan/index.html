@@ -132,6 +132,7 @@ function renderHome(){
 function loadCats(cb){
   if(catsCache) return cb(catsCache);
   api("categories", function(err, j){
+    if(err){ catsCache = null; cb([]); return; }
     catsCache = (j && j.data) || [];
     cb(catsCache);
   });
