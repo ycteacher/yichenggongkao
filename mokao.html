@@ -987,6 +987,20 @@
         .then(fin, fin);
     } else fin();
   }
+  /* 乐观锁写入：写入前重读最新池，版本不符（他人已写入）则合并重试，绝不整池覆盖 */
+  function poolWriteLocked(key, merge, cb, attempt){
+    attempt = attempt || 0;
+    poolRead(key, function(cur){
+      if (!cur || cur.v !== 1 || !cur.p) { cb(false); return; }
+      var dd = JSON.parse(JSON.stringify(cur)); /* 深拷贝，避免改到共享引用 */
+      merge(dd);
+      poolWrite(key, dd, function(ok){
+        if (ok) { cb(true); return; }
+        if (attempt < 3) { setTimeout(function(){ poolWriteLocked(key, merge, cb, attempt + 1); }, 800 + attempt * 1200); }
+        else cb(false);
+      });
+    });
+  }
   function showErr(msg){ fErr.textContent = msg; fErr.classList.add('show'); fGo.disabled = false; fGo.textContent = '立即报名'; }
 
   function makeCode(phone){
@@ -1027,14 +1041,11 @@
         showCampMsg();
         showGuide();
         try { localStorage.setItem('yc-mock-camp-ok', '1'); } catch(e) {}
-        /* 云端确认名单：读不到现有数据绝不写入（防整池覆盖），后台按报名码对出手机号 */
+        /* 云端确认名单：乐观锁写入，只合并本人确认，冲突自动重读合并重试，绝不整池覆盖 */
         try { if (window.YCTrack && YCTrack.track) YCTrack.track('mock_camp_ok', {code: rec.code}); } catch(e) {}
-        poolRead(CAMPOK, function(cur){
-          if (!cur || cur.v !== 1 || !cur.c) return;
-          var dd = cur;
+        poolWriteLocked(CAMPOK, function(dd){
           if (!dd.c[rec.code]) dd.c[rec.code] = Date.now();
-          poolWrite(CAMPOK, dd);
-        });
+        }, function(){}, 0);
       };
     }
     try { localStorage.setItem(LS_MINE, JSON.stringify(rec)); } catch(e) {}
@@ -1097,18 +1108,15 @@
           return;
         }
         rec.code = makeCode(phone);
-        poolRead(POOL, function(cur){
-          /* 读不到云端现有数据时绝不写入（防止整池覆盖丢报名），提示稍后再试 */
-          if (!cur || cur.v !== 1 || !cur.p) { showErr('网络繁忙，请稍后再试'); return; }
-          var dd = cur;
+        /* 乐观锁写入：只合并本人一条，写入前重读最新池，冲突自动重读合并重试，绝不整池覆盖他人 */
+        poolWriteLocked(POOL, function(dd){
           dd.p[phone] = rec;
-          poolWrite(POOL, dd, function(ok){
-            if (!ok) { showErr('网络繁忙，请稍后再试'); return; }
-            try { localStorage.setItem(LS_MINE, JSON.stringify(rec)); } catch(e) {}
-            /* 台账事件：即使云池再被覆盖，埋点池也有完整报名流水可对账 */
-            try { if (window.YCTrack && YCTrack.track) YCTrack.track('mock_signup', {code: rec.code, camp: rec.camp, dir: rec.dir, src: rec.src || ''}); } catch(e) {}
-            showDone(rec, false);
-          });
+        }, function(ok){
+          if (!ok) { showErr('网络繁忙，请稍后再试'); return; }
+          try { localStorage.setItem(LS_MINE, JSON.stringify(rec)); } catch(e) {}
+          /* 台账事件：即使云池再被覆盖，埋点池也有完整报名流水可对账 */
+          try { if (window.YCTrack && YCTrack.track) YCTrack.track('mock_signup', {code: rec.code, camp: rec.camp, dir: rec.dir, src: rec.src || ''}); } catch(e) {}
+          showDone(rec, false);
         });
       });
     });
