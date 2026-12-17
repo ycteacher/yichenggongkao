@@ -1,4 +1,4 @@
-/* yc-account.js v20: 密码登录上线——登录=手机号+密码；老账号首次用需先设密码（不设置无法登录，与免费使用权限相关）；新用户注册必设密码；忘记密码引导联系站长微信重置；短信验证码接口后端就绪待签名报备（v19: 退出登录补清本机积分（yicheng-gk-points-v1 / points-chk），未登录不显示积分数值（12-11 站长令）；v18: cloudPut online 线 GET 拼 URL 改表单 POST（无尾斜杠 /update）——共享池超 3.2 万字符后 GET 被服务器掐断，12-05 起注册台账与注册建档写入全失败、名册冻结（v17: 退出登录补清 Cookie 兜底副本（ycgk.acc.v1）与 yicheng-gk-user-v1 显示兜底——修复「退出后一刷新老账号原样回来、安卓换号切不过去」（v16 兜底恢复逻辑与退出清理未同步导致）；v16: Cookie 兜底——部分学生浏览器「每次关闭清空 localStorage」，账号与同步码丢失导致反复登录、积分清零、弹窗重弹。现写账号时同步写一份 Cookie 副本（180 天，不含明文手机号），localStorage 缺失时从 Cookie 恢复账号并接回同步码，走既有云端绑定自愈合并，学生无感
+/* yc-account.js v21: 密码登录上线——登录=手机号+密码；老账号首次用需先设密码（不设置无法登录，与免费使用权限相关）；新用户注册必设密码；忘记密码引导联系站长微信重置；短信验证码接口后端就绪待签名报备（v19: 退出登录补清本机积分（yicheng-gk-points-v1 / points-chk），未登录不显示积分数值（12-11 站长令）；v18: cloudPut online 线 GET 拼 URL 改表单 POST（无尾斜杠 /update）——共享池超 3.2 万字符后 GET 被服务器掐断，12-05 起注册台账与注册建档写入全失败、名册冻结（v17: 退出登录补清 Cookie 兜底副本（ycgk.acc.v1）与 yicheng-gk-user-v1 显示兜底——修复「退出后一刷新老账号原样回来、安卓换号切不过去」（v16 兜底恢复逻辑与退出清理未同步导致）；v16: Cookie 兜底——部分学生浏览器「每次关闭清空 localStorage」，账号与同步码丢失导致反复登录、积分清零、弹窗重弹。现写账号时同步写一份 Cookie 副本（180 天，不含明文手机号），localStorage 缺失时从 Cookie 恢复账号并接回同步码，走既有云端绑定自愈合并，学生无感
    v15: 注册修复+面板改进——①cloudGet 区分「键不存在」与「网络故障」（v14 误判空响应为故障，12-01 18:02 起新用户全部注册失败，本版修复）；②账号面板补「退出登录」入口（与同步面板同款逻辑，两处都有退出）；③登录/注册页签对调，登录在前、注册在后；④首访强制公告弹窗下架（用户明确要求）
    v14: 同步检修——①注册/登录查云端绑定时网络失败改为重试+明确报错（fail-closed，杜绝网络抖动窗口生成新学习码造成一号两码数据分家）；②启动自愈：本机同步码与云端绑定不一致时（历史裂号设备）自动改绑到绑定码并触发拉取合并，老数据接回
    v12: 注册/登录面板拆双页签——「注册（新用户）」与「登录（老账号）」独立入口，登录只填手机号即接回账号；登录模式填到未注册手机号时自动切回注册视图并预填手机号
@@ -142,6 +142,22 @@
   function cloudGet(key,cb){
     var urls=['https://textdb.online/'+key,'https://textdb.dev/api/data/'+key];
     var done=0,got=false,err=null,okCount=0;
+    /* v21 兜底：两条境外线都网络不通时，绑定台账查询改走国内直连（仅查绑定键，只正向命中） */
+    function fbBind(){
+      if(key.indexOf('ycgkS1-U-')!==0){cb(err||new Error('网络不通'),null);return;}
+      var ctl=(typeof AbortController==='function')?new AbortController():null;
+      var to=ctl?setTimeout(function(){ctl.abort()},8000):null;
+      fetch('https://api.ycgongkao.top/api/pub/bind/'+key.slice(9),{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){
+        if(to)clearTimeout(to);
+        if(r&&r.ok){
+          return r.json().then(function(j){
+            if(j&&j.ok&&typeof j.body==='string'&&j.body.length){cb(null,j.body);}
+            else{cb(new Error('备用线无记录'),null);}
+          });
+        }
+        cb(new Error('备用线无记录'),null);
+      }).catch(function(){ if(to)clearTimeout(to); cb(err||new Error('网络不通'),null); });
+    }
     urls.forEach(function(u){
       fetch(u,{cache:'no-store'}).then(function(r){
         return r.text().then(function(t){ return {ok:r.ok,t:t}; });
@@ -152,9 +168,9 @@
         }else if(!err){ err=new Error('线路异常'); }
         done++; if(done===urls.length&&!got){
           if(okCount>0)cb(null,''); /* 服务可达但键不存在=未注册，不是故障 */
-          else cb(err||new Error('网络不通'),null);
+          else fbBind();
         }
-      }).catch(function(e){err=e;done++;if(done===urls.length&&!got)cb(err,null)});
+      }).catch(function(e){err=e;done++;if(done===urls.length&&!got){ if(okCount>0)cb(null,''); else fbBind(); }});
     });
   }
   function cloudPut(key,val,cb){
