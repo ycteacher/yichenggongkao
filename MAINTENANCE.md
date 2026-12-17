@@ -54,3 +54,8 @@
 - 改 `assets/index-b34.js` 须同步：`src/inline/00-part.jsfrag` 的 `var V` 与 `src/template.html` 两处 `?v=`（当前 ttfix109）、分片 URL 戳（当前 tt50）、`tools/build.py` 的 `BANK_VER`、`sw.js` 的 CACHE 版本（当前 yc-static-v5）。
 - 运行时校验出口：全量加载后 `window.__ycDr.length` 应为 49737（合并后总题数），`window.__ycNc` 为 id 映射。
 - `sw.js` 对 index-b34.js / qbank-index.json / qbank-idmap.json 采用 stale-while-revalidate（命中缓存秒回，有网时后台更新）。
+
+## 2026-12-17 紧急备忘：登录备用线（v21）与 CSP 白名单
+- 前端 assets/yc-account.js v21：登录查号接入服务器备用线 https://api.ycgongkao.top/api/pub/bind/<md5>（仅绑定台账键，只读）+ 8 秒超时。境外 textdb 挂起不再卡死登录。
+- 域名侧（COS）index.html 的 CSP connect-src 白名单已加 https://api.ycgongkao.top——不加这条浏览器会拦截备用线请求（fetch 报 Failed to fetch）。
+- ⚠️ 域名侧完整版 index.html 以 COS 桶内文件为准（仓库根 index.html 是 github.io 跳转页，严禁同步到 COS，否则循环跳转）。后续重建域名侧首页时，CSP 必须保留 api.ycgongkao.top。
