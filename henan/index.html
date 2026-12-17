@@ -6,278 +6,730 @@
 <meta name="description" content="亿成公考河南专区：国考、省考、事业编、军队文职、三支一扶、央国企资料与视频">
 <title>河南专区 · 亿成公考</title>
 <style>
-:root{--green:#15803D;--green-dk:#11623233;--ink:#202020;--mut:#8A8378;--line:#ECE8DF;--bg:#F7F5F0;--card:#FFFFFF}
+:root{--green:#15803D;--green-dk:#0F5C2E;--green-lt:#E7F4EC;--ink:#202020;--mut:#8A8378;--line:#ECE8DF;--bg:#F7F5F0;--card:#FFFFFF;--shadow:0 2px 10px rgba(32,32,32,.06);--shadow-hv:0 8px 24px rgba(21,128,61,.16)}
 *{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
-.wrap{max-width:640px;margin:0 auto;padding:0 16px 40px}
-header{background:var(--green);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 14px}
-header .inner{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:10px}
-.backbtn{width:32px;height:32px;border:none;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.backbtn:active{background:rgba(255,255,255,.3)}
-header h1{font-size:18px;font-weight:600}
-header .sub{font-size:12px;opacity:.85;margin-top:2px}
-h2.sect{font-size:15px;font-weight:600;margin:20px 0 10px;display:flex;align-items:center;gap:8px}
-h2.sect::before{content:"";width:4px;height:14px;background:var(--green);border-radius:2px}
-.empty{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 16px;text-align:center;color:var(--mut);font-size:14px}
-.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-@media(max-width:420px){.cats{grid-template-columns:repeat(2,1fr)}}
-.cat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 8px;text-align:center;cursor:pointer;transition:transform .12s}
-.cat:active{transform:scale(.96)}
-.cat .ico{font-size:26px}
-.cat .nm{font-size:14px;font-weight:600;margin-top:8px}
-.cat .ct{font-size:11px;color:var(--mut);margin-top:3px}
-.tabs{display:flex;gap:8px;margin:16px 0 12px}
-.tab{flex:1;padding:9px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:14px;cursor:pointer;text-align:center}
-.tab.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
-.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch}
-.filters::-webkit-scrollbar{display:none}
-.chip{flex-shrink:0;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:13px;cursor:pointer}
-.chip.on{background:var(--green-dk);border-color:var(--green);color:var(--green);font-weight:600}
-.res{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer}
-.res:active{background:#FAFAF7}
-.res .t{font-size:15px;font-weight:600;line-height:1.4}
-.res .d{font-size:12px;color:var(--mut);margin-top:5px;line-height:1.5}
-.res .meta{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.tag{font-size:11px;padding:2px 8px;border-radius:6px;background:#F0EEE7;color:var(--mut)}
-.tag.g{background:var(--green-dk);color:var(--green)}
-.foot{margin-top:28px;text-align:center;font-size:12px;color:var(--mut)}
-.redeem-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 16px;margin-top:20px}
-.redeem-box input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;outline:none}
-.redeem-box input:focus{border-color:var(--green)}
-.redeem-box button{width:100%;margin-top:12px;padding:12px 0;border:none;border-radius:10px;background:var(--green);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
-.redeem-box button:active{opacity:.85}
-.redeem-note{margin-top:12px;font-size:13px;color:var(--mut);text-align:center}
-.placeholder{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:40px 16px;text-align:center;margin-top:20px}
-.placeholder .big{font-size:34px}
-.placeholder .txt{margin-top:10px;font-size:15px;color:var(--mut)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.container{max-width:1280px;margin:0 auto;padding:0 24px 64px}
+/* ===== 顶栏 ===== */
+.topbar{background:linear-gradient(135deg,#116232,#15803D 60%,#1B8F4B);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(17,98,50,.25)}
+.topbar-inner{max-width:1280px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;flex-shrink:0}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:18px}
+.brand small{font-weight:400;font-size:12px;opacity:.85;display:block;margin-top:1px}
+.topnav{display:flex;gap:4px;align-items:center}
+.topnav a{padding:7px 14px;border-radius:8px;font-size:14px;opacity:.9;transition:background .15s}
+.topnav a:hover{background:rgba(255,255,255,.16);opacity:1}
+.topnav a.on{background:rgba(255,255,255,.22);font-weight:600;opacity:1}
+.searchbox{flex:1;min-width:180px;max-width:360px;margin-left:auto;position:relative}
+.searchbox input{width:100%;padding:8px 14px 8px 36px;border:none;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;outline:none;transition:background .15s}
+.searchbox input::placeholder{color:rgba(255,255,255,.65)}
+.searchbox input:focus{background:rgba(255,255,255,.28)}
+.searchbox .sicon{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.8}
+.today-badge{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:999px;font-size:12.5px;white-space:nowrap}
+.today-badge .dot{width:7px;height:7px;border-radius:50%;background:#7CFC9B;box-shadow:0 0 0 0 rgba(124,252,155,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(124,252,155,.55)}70%{box-shadow:0 0 0 8px rgba(124,252,155,0)}100%{box-shadow:0 0 0 0 rgba(124,252,155,0)}}
+/* ===== 面包屑 ===== */
+.crumb{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut);padding:18px 0 4px;flex-wrap:wrap}
+.crumb a{color:var(--green);font-weight:500}
+.crumb a:hover{text-decoration:underline}
+.crumb .sep{opacity:.5}
+/* ===== 横幅 ===== */
+.hero{margin-top:14px;border-radius:18px;background:linear-gradient(120deg,#0F5C2E,#15803D 55%,#2FA35C);color:#fff;padding:34px 38px;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero::before{content:"";position:absolute;right:60px;bottom:-90px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero h1{font-size:26px;font-weight:700}
+.hero p{margin-top:8px;font-size:14px;opacity:.9;line-height:1.6;max-width:640px}
+.hero .hstats{display:flex;gap:26px;flex-shrink:0;position:relative;z-index:1}
+.hero .hstat{text-align:center}
+.hero .hstat b{font-size:22px;display:block}
+.hero .hstat span{font-size:12px;opacity:.85}
+/* ===== 区块标题 ===== */
+h2.sect{font-size:19px;font-weight:700;margin:30px 0 16px;display:flex;align-items:center;gap:10px}
+h2.sect::before{content:"";width:5px;height:18px;background:var(--green);border-radius:3px}
+h2.sect .more{margin-left:auto;font-size:13px;font-weight:400;color:var(--green);cursor:pointer}
+h2.sect .more:hover{text-decoration:underline}
+/* ===== 分类卡片 ===== */
+.grid-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 22px;cursor:pointer;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s,border-color .18s;display:flex;gap:16px;align-items:flex-start}
+.cat:hover{transform:translateY(-4px);box-shadow:var(--shadow-hv);border-color:#BFE3CD}
+.cat .cico{width:52px;height:52px;border-radius:13px;background:var(--green-lt);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.cat .cnm{font-size:17px;font-weight:700}
+.cat .cintro{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.55}
+.cat .cnums{margin-top:10px;display:flex;gap:14px;font-size:12.5px}
+.cat .cnums span{background:#F4F2EB;border-radius:6px;padding:3px 9px;color:#6B655A}
+.cat .cnums span b{color:var(--green)}
+.cat .go{margin-left:auto;align-self:center;color:#C9C3B6;font-size:20px;transition:color .15s,transform .15s}
+.cat:hover .go{color:var(--green);transform:translateX(3px)}
+/* ===== 首页两栏 ===== */
+.home-cols{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+.today-list{display:flex;flex-direction:column;gap:12px}
+.titem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center;transition:transform .15s,box-shadow .15s}
+.titem:hover{transform:translateY(-2px);box-shadow:var(--shadow-hv)}
+.titem .tico{width:42px;height:42px;border-radius:11px;background:var(--green-lt);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.titem .tt{font-size:15px;font-weight:600;line-height:1.4}
+.titem .td{font-size:12.5px;color:var(--mut);margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.side{display:flex;flex-direction:column;gap:20px}
+.sidecard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.sidecard:hover{transform:translateY(-3px);box-shadow:var(--shadow-hv)}
+.sidecard h3{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.sidecard p{font-size:13px;color:var(--mut);margin-top:8px;line-height:1.6}
+.sidecard .srows{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.sidecard .srow{display:flex;justify-content:space-between;font-size:13px;color:#5C574D;background:#F8F6F0;border-radius:8px;padding:8px 12px}
+.sidecard .srow b{color:var(--green)}
+.sidecard .slink{margin-top:12px;font-size:13px;color:var(--green);font-weight:600}
+/* ===== 分类页 ===== */
+.cat-hero{margin-top:14px;border-radius:18px;padding:30px 36px;color:#fff;display:flex;align-items:center;gap:20px;position:relative;overflow:hidden;background:linear-gradient(120deg,#0F5C2E,#15803D 60%,#2FA35C)}
+.cat-hero .cico{width:64px;height:64px;border-radius:16px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0}
+.cat-hero h1{font-size:24px;font-weight:700}
+.cat-hero p{font-size:13.5px;opacity:.9;margin-top:5px}
+.backbtn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:13.5px;color:#5C574D;cursor:pointer;box-shadow:var(--shadow);transition:all .15s}
+.backbtn:hover{border-color:var(--green);color:var(--green)}
+/* tabs */
+.tabs{display:flex;gap:10px;margin:22px 0 0;border-bottom:2px solid var(--line)}
+.tab{padding:11px 26px;font-size:15.5px;font-weight:600;color:var(--mut);cursor:pointer;border-radius:10px 10px 0 0;position:relative;transition:color .15s}
+.tab:hover{color:var(--green)}
+.tab.on{color:var(--green)}
+.tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--green);border-radius:2px}
+/* toolbar */
+.toolbar{display:flex;gap:12px;align-items:center;margin:18px 0;flex-wrap:wrap}
+.toolbar .tsearch{position:relative;flex:1;min-width:200px;max-width:340px}
+.toolbar .tsearch input{width:100%;padding:9px 14px 9px 36px;border:1px solid var(--line);border-radius:10px;font-size:14px;outline:none;background:var(--card)}
+.toolbar .tsearch input:focus{border-color:var(--green)}
+.toolbar .tsearch .sicon{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.6}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:13.5px;cursor:pointer;transition:all .15s}
+.chip:hover{border-color:var(--green);color:var(--green)}
+.chip.on{background:var(--green-lt);border-color:var(--green);color:var(--green);font-weight:600}
+.sortsel{margin-left:auto}
+.sortsel select{padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;color:#5C574D;background:var(--card);outline:none;cursor:pointer}
+.sortsel select:focus{border-color:var(--green)}
+/* 资料列表 */
+.mat-list{display:flex;flex-direction:column;gap:12px}
+.mat-row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:grid;grid-template-columns:44px 1fr 92px 110px 90px 110px;gap:14px;align-items:center;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.mat-row:hover{transform:translateY(-2px);box-shadow:var(--shadow-hv)}
+.mat-row .mico{width:44px;height:44px;border-radius:11px;background:var(--green-lt);display:flex;align-items:center;justify-content:center;font-size:20px}
+.mat-row .mt{font-size:15px;font-weight:600;line-height:1.4}
+.mat-row .md{font-size:12px;color:var(--mut);margin-top:3px}
+.mat-row .mcol{font-size:12.5px;color:var(--mut)}
+.mat-row .mmeta{display:none;margin-top:6px;gap:6px;flex-wrap:wrap}
+.mat-row .mcol b{display:block;color:#3E3A32;font-size:13px;font-weight:600;margin-bottom:2px}
+.tag{display:inline-block;font-size:11.5px;padding:3px 9px;border-radius:6px;background:#F0EEE7;color:var(--mut);white-space:nowrap}
+.tag.g{background:var(--green-lt);color:var(--green);font-weight:600}
+.dlbtn{padding:8px 0;border:none;border-radius:9px;background:var(--green);color:#fff;font-size:13.5px;font-weight:600;cursor:pointer;transition:opacity .15s;text-align:center}
+.dlbtn:hover{opacity:.88}
+.dlbtn.ghost{background:var(--green-lt);color:var(--green)}
+/* 视频网格 */
+.grid-vids{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+.vcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-hv)}
+.vcover{height:150px;position:relative;display:flex;align-items:center;justify-content:center}
+.vcover .vicon{font-size:44px;opacity:.9}
+.vcover .vdur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px}
+.vcover .vplay{position:absolute;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.9);border:none;color:var(--green);font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-left:4px;box-shadow:0 4px 14px rgba(0,0,0,.2);transition:transform .15s}
+.vcard:hover .vplay{transform:scale(1.1)}
+.vbody{padding:14px 16px 16px}
+.vbody .vt{font-size:14.5px;font-weight:600;line-height:1.45}
+.vbody .vm{margin-top:9px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.loadmore{display:block;margin:26px auto 0;padding:11px 46px;border:1px solid var(--green);border-radius:999px;background:var(--card);color:var(--green);font-size:14.5px;font-weight:600;cursor:pointer;transition:all .15s}
+.loadmore:hover{background:var(--green);color:#fff}
+/* ===== 详情页 ===== */
+.detail-cols{display:grid;grid-template-columns:1fr 380px;gap:24px;margin-top:18px;align-items:start}
+.preview{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.preview .pv{height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff}
+.preview .pv .big{font-size:72px}
+.preview .pv .pt{font-size:15px;opacity:.9}
+.preview .pbar{padding:14px 18px;display:flex;gap:10px;align-items:center}
+.preview .pbar .note{font-size:12.5px;color:var(--mut);flex:1}
+.dpanel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+.dpanel h1{font-size:20px;font-weight:700;line-height:1.5}
+.dpanel .dtags{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.dpanel .ddesc{margin-top:16px;font-size:14px;color:#5C574D;line-height:1.8}
+.dpanel .dmeta{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:7px}
+.dpanel .dbtns{margin-top:20px;display:flex;gap:12px}
+.dpanel .dbtns .dlbtn{flex:1;padding:12px 0;font-size:15px;border-radius:11px}
+.rel{margin-top:24px}
+.rel h3{font-size:16px;font-weight:700;margin-bottom:12px}
+.rel .ritem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px;cursor:pointer;display:flex;gap:12px;align-items:center;transition:transform .15s,box-shadow .15s}
+.rel .ritem:hover{transform:translateX(4px);box-shadow:var(--shadow-hv)}
+.rel .ritem .rt{font-size:13.5px;font-weight:600;flex:1}
+/* ===== 兑换页 ===== */
+.redeem-wrap{max-width:560px;margin:30px auto 0}
+.redeem-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:36px 34px;box-shadow:var(--shadow)}
+.redeem-card .rico{width:64px;height:64px;border-radius:16px;background:var(--green-lt);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto}
+.redeem-card h1{text-align:center;font-size:20px;margin-top:16px}
+.redeem-card .rsub{text-align:center;font-size:13.5px;color:var(--mut);margin-top:8px;line-height:1.6}
+.redeem-card input{width:100%;margin-top:22px;padding:13px 16px;border:1px solid var(--line);border-radius:11px;font-size:15px;outline:none;letter-spacing:1px}
+.redeem-card input:focus{border-color:var(--green)}
+.redeem-card .rbtn{width:100%;margin-top:16px;padding:13px 0;border:none;border-radius:11px;background:var(--green);color:#fff;font-size:15.5px;font-weight:600;cursor:pointer}
+.redeem-card .rbtn:hover{opacity:.9}
+.redeem-card .rnote{margin-top:16px;font-size:12.5px;color:var(--mut);text-align:center;line-height:1.7}
+/* ===== toast ===== */
+#toast{position:fixed;left:50%;bottom:44px;transform:translateX(-50%) translateY(20px);background:rgba(32,32,32,.88);color:#fff;padding:11px 22px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:99;max-width:86vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ===== footer ===== */
+.foot{border-top:1px solid var(--line);margin-top:40px;padding:26px 24px 40px;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.8}
+.foot a{color:var(--green)}
+/* ===== 响应式 ===== */
+@media(max-width:1023px){
+  .home-cols{grid-template-columns:1fr}
+  .grid-cats{grid-template-columns:repeat(2,1fr)}
+  .grid-vids{grid-template-columns:repeat(2,1fr)}
+  .detail-cols{grid-template-columns:1fr}
+  .hero{flex-direction:column;align-items:flex-start;padding:26px}
+  .hero .hstats{gap:18px}
+  .mat-row{grid-template-columns:44px 1fr 100px 100px;grid-template-areas:"ico t t t" "ico meta meta act"}
+  .mat-row .mico{grid-area:ico}
+  .mat-row .mmain{grid-area:t}
+  .mat-row .mcol{display:none}
+  .mat-row .mmeta{grid-area:meta;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .mat-row .mact{grid-area:act}
+}
+@media(max-width:767px){
+  .container{padding:0 14px 48px}
+  .topbar-inner{padding:10px 14px;gap:10px}
+  .topnav{order:3;width:100%;justify-content:flex-start;overflow-x:auto}
+  .searchbox{order:2;min-width:130px;max-width:none;flex:1}
+  .today-badge{order:1}
+  .grid-cats{grid-template-columns:repeat(2,1fr);gap:12px}
+  .cat{flex-direction:column;padding:18px 16px;gap:10px}
+  .cat .go{display:none}
+  .grid-vids{grid-template-columns:repeat(2,1fr);gap:12px}
+  .vcover{height:104px}
+  .vcover .vicon{font-size:32px}
+  .vbody{padding:11px 12px 13px}
+  .vbody .vt{font-size:13px}
+  .hero h1{font-size:21px}
+  .cat-hero{padding:22px 20px;flex-direction:column;align-items:flex-start;gap:12px}
+  .mat-row{grid-template-columns:40px 1fr;grid-template-areas:"ico t" "ico meta" "act act";padding:14px 16px}
+  .mat-row .mact{margin-top:4px}
+  .mat-row .mact .dlbtn{width:100%}
+  .tabs{overflow-x:auto}
+  .tab{padding:10px 18px;font-size:14.5px;white-space:nowrap}
+  .sortsel{margin-left:0;width:100%}
+  .sortsel select{width:100%}
+  .preview .pv{height:220px}
+  .redeem-card{padding:26px 20px}
+  .crumb{padding-top:14px}
+}
+@media(max-width:400px){.grid-cats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
-  <div class="inner">
-    <button class="backbtn" id="backBtn" style="display:none" aria-label="返回">←</button>
-    <div>
-      <h1 id="pageTitle">河南专区</h1>
-      <div class="sub" id="pageSub">考试资料与视频 · 持续更新</div>
-    </div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/"><span class="logo">🎓</span><span>亿成公考<small>河南专区</small></span></a>
+    <nav class="topnav" id="topnav">
+      <a href="#/" data-nav="home">首页</a>
+      <a href="#/videos" data-nav="videos">视频专区</a>
+      <a href="/" data-nav="main">返回主站</a>
+    </nav>
+    <div class="searchbox"><span class="sicon">🔍</span><input id="globalSearch" type="text" placeholder="搜索资料 / 视频…"></div>
+    <div class="today-badge"><span class="dot"></span><span id="todayLabel">今日更新</span></div>
   </div>
 </header>
-<div class="wrap" id="view"></div>
+<div class="container" id="view"></div>
+<footer class="foot">亿成公考 · 河南专区 —— 国考 · 省考 · 事业编 · 军队文职 · 三支一扶 · 央国企<br>资料与视频持续更新中，<a href="/">前往主站</a>刷题备考</footer>
+<div id="toast"></div>
 <script>
 (function(){
 "use strict";
+/* ================= 基础 ================= */
 var API_BASES = ["", "https://api.ycgongkao.top"];
 var apiBaseIdx = 0;
-var catsCache = null;
+var apiOk = false;
 
 function api(path, cb){
   var base = API_BASES[apiBaseIdx];
   fetch(base + "/api/henan/" + path, {cache:"no-store"}).then(function(r){
     if(!r.ok) throw new Error("http " + r.status);
     return r.json();
-  }).then(function(j){ cb(null, j); }).catch(function(){
+  }).then(function(j){ apiOk = true; cb(null, j); }).catch(function(){
     if(apiBaseIdx < API_BASES.length - 1){
       apiBaseIdx++;
       api(path, cb);
     } else { cb(new Error("unavailable"), null); }
   });
 }
-
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
 });}
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._tm);
+  t._tm = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
 
+/* ================= 静态兜底数据 ================= */
 var SECTIONS = ["行测","申论","面试","公基","河南特色题目"];
+var SECTION_ICONS = {"行测":"📐","申论":"✍️","面试":"🎤","公基":"📚","河南特色题目":"🦁"};
+var CATS = [
+  {id:"guokao", name:"国考", icon:"🏛", intro:"中央机关及其直属机构考录，行测申论全覆盖"},
+  {id:"shengkao", name:"省考", icon:"📜", intro:"河南省考笔试+面试，本土考情针对性备考"},
+  {id:"shiye", name:"事业编", icon:"🏢", intro:"河南事业单位联考·统考，公基职测同步推进"},
+  {id:"junwen", name:"军队文职", icon:"🎖", intro:"军队文职招考，公共科目+专业科目双线备考"},
+  {id:"sanzhi", name:"三支一扶", icon:"🌾", intro:"基层服务项目考试，支教支农支医帮扶全覆盖"},
+  {id:"yangqi", name:"央国企", icon:"🏭", intro:"国企央企校招笔试，行测+专业知识双轮驱动"}
+];
+var GRADS = ["linear-gradient(135deg,#166534,#22C55E)","linear-gradient(135deg,#0E7490,#22D3EE)","linear-gradient(135deg,#B45309,#F59E0B)","linear-gradient(135deg,#6D28D9,#A78BFA)","linear-gradient(135deg,#BE123C,#FB7185)","linear-gradient(135deg,#1E40AF,#60A5FA)"];
+
+var MAT_DATA = {
+  guokao:[["2027国考行测高频考点速记手册","PDF","2.4MB","行测","行测五大模块高频考点梳理，附速记口诀"],["国考申论范文精讲20篇（含河南热点）","PDF","3.1MB","申论","议论文写作框架+河南基层治理热点范文"],["国考结构化面试真题解析集","DOC","1.8MB","面试","近五年国考面试真题逐题解析，含答题思路"],["公基法律模块专项突破手册","PDF","2.9MB","公基","宪法民法行政法考点浓缩，配专项练习"],["行测数量关系秒题技巧汇编","PDF","1.5MB","行测","常用秒题公式与代入排除技巧，附例题精讲"],["国考历年进面分数线汇总表","XLS","0.6MB","公基","近三年各岗位进面分数线，可按地区筛选"]],
+  shengkao:[["2027河南省考行测预测卷（第一辑）","PDF","2.2MB","行测","对标河南卷难度，含答案与逐题解析"],["河南省考申论主题范文精选","PDF","2.7MB","申论","乡村振兴、基层治理等河南特色主题范文"],["河南省考面试历年真题解析","DOC","1.9MB","面试","河南结构化面试真题+考情分析"],["河南省情与公基常识手册","PDF","3.3MB","公基","河南省情、时政、公基高频常识一册通"],["资料分析速算技巧专项手册","PDF","1.6MB","行测","增长率、比重等核心考点速算方法"],["河南省考职位表分析报告","XLS","0.8MB","公基","各地市招录人数与竞争比汇总"]],
+  shiye:[["河南事业单位联考职测高频考点","PDF","2.5MB","行测","职测五大模块考点精讲，附练习题"],["事业单位公基6000题精选（河南版）","PDF","4.2MB","公基","法律、政治、经济、管理高频题精选"],["事业单位结构化面试一本通","DOC","2.1MB","面试","面试流程、题型与答题模板全解"],["河南事业编申论写作模板","PDF","1.4MB","申论","小申论写作框架与万能开头结尾"],["职测判断推理专项突破","PDF","1.9MB","行测","图形、定义、类比、逻辑四大题型精讲"],["河南各地市事业编招考日历","XLS","0.5MB","公基","全省联考与地市单招时间一览"]],
+  junwen:[["军队文职公共科目高频考点","PDF","2.6MB","公基","国防、法律、政治公共知识精编"],["军队文职行测专项练习册","PDF","2.3MB","行测","文职卷行测题型专项训练"],["文职面试真题与结构化解析","DOC","1.7MB","面试","文职面试真题+求职动机类答题思路"],["军队文职专业科目备考指南","PDF","2.8MB","公基","各专业科目考纲解读与复习建议"],["文职数量关系与资料分析精讲","PDF","1.6MB","行测","文职卷数资难度对标与技巧"],["军队文职体检政审流程说明","PDF","0.4MB","公基","报考全流程与注意事项说明"]],
+  sanzhi:[["三支一扶公基高频考点手册","PDF","2.0MB","公基","支农支医扶岗公共基础知识精编"],["三支一扶行测速解技巧","PDF","1.7MB","行测","题量分布与限时训练方案"],["河南三支一扶历年真题汇编","PDF","3.0MB","公基","近四年河南卷真题+答案解析"],["三支一扶面试真题与解析","DOC","1.3MB","面试","基层场景面试题逐题解析"],["支农支医专业知识要点","PDF","1.8MB","公基","农业政策与基层医疗常识要点"],["三支一扶申论小写作范文","PDF","1.1MB","申论","基层工作实务类写作范文"]],
+  yangqi:[["央国企校招行测真题精选","PDF","2.4MB","行测","国网、中烟、铁路局等笔试真题"],["国企面试半结构化真题解析","DOC","1.6MB","面试","国企常见面试形式与答题要点"],["央国企公基与时政手册","PDF","2.2MB","公基","国企考编常识与时政热点"],["烟草系统笔试专项资料","PDF","1.9MB","行测","河南中烟招聘笔试题型精讲"],["电网招聘行测+专业对照表","XLS","0.7MB","公基","各省电力公司招聘要求一览"],["国企申论写作热点素材","PDF","1.2MB","申论","国企笔试申论热点素材库"]]
+};
+var VID_DATA = {
+  guokao:[["行测数量关系高频题型精讲","12:36","行测"],["申论归纳概括满分作答思路","18:22","申论"],["结构化面试开场30秒怎么答","09:45","面试"],["公基宪法核心考点串讲","15:08","公基"],["资料分析速算实战演练","21:14","行测"],["河南热点在申论中的运用","16:40","河南特色题目"]],
+  shengkao:[["河南省考行测考情分析","13:25","行测"],["申论对策题作答框架","17:03","申论"],["河南面试真题现场示范","11:52","面试"],["省情常识速记：中原文化篇","10:18","河南特色题目"],["判断推理逻辑判断精讲","19:36","行测"],["公基河南省情专项","14:27","公基"]],
+  shiye:[["职测言语理解技巧课","14:44","行测"],["公基民法高频考点","16:52","公基"],["事业单位面试礼仪与表达","08:36","面试"],["联考申论小作文写法","15:29","申论"],["河南事业单位考情解读","09:58","河南特色题目"],["职测资料分析提速训练","20:05","行测"]],
+  junwen:[["文职公共科目备考规划","12:15","公基"],["文职行测题型全解","17:48","行测"],["文职面试求职动机题示范","10:26","面试"],["国防知识专项串讲","13:39","公基"],["文职数资难度分析","18:02","行测"],["文职申论写作要点","14:11","申论"]],
+  sanzhi:[["三支一扶公基考点串讲","15:33","公基"],["行测限时训练方法","11:08","行测"],["基层场景面试题精讲","09:47","面试"],["支农政策常识要点","12:54","公基"],["三支一扶写作范文带写","16:21","申论"],["河南三支一扶考情速览","08:12","河南特色题目"]],
+  yangqi:[["国企行测真题带练","13:57","行测"],["半结构化面试答题思路","10:44","面试"],["国企时政热点串讲","14:36","公基"],["烟草笔试题型分析","12:03","行测"],["国企申论素材积累","15:47","申论"],["央企招聘流程解读","07:58","河南特色题目"]]
+};
+
+/* 占位条目池（含派生详情） */
+var POOL = {mat:{}, vid:{}};
+CATS.forEach(function(c, ci){
+  var mats = MAT_DATA[c.id] || [];
+  var vids = VID_DATA[c.id] || [];
+  POOL.mat[c.id] = mats.map(function(m, i){
+    return {id:c.id+"-m"+(i+1), cat:c.id, catName:c.name, title:m[0], type:m[1], size:m[2], section:m[3], desc:m[4], date:"2026-12-" + (17 - (i % 6) - (ci % 2) < 10 ? "0"+(17-(i%6)-(ci%2)) : (17-(i%6)-(ci%2))), demo:true};
+  });
+  POOL.vid[c.id] = vids.map(function(v, i){
+    return {id:c.id+"-v"+(i+1), cat:c.id, catName:c.name, title:v[0], dur:v[1], section:v[2], desc:"视频精讲 · " + c.name + " · " + v[2], date:"2026-12-" + (16 - (i % 5)), demo:true, grad:GRADS[(ci + i) % GRADS.length]};
+  });
+});
+/* 真实数据（接口返回后合并） */
+var REAL = {mat:{}, vid:{}, cats:null, today:null};
+
+function catById(id){
+  if(REAL.cats){ for(var i=0;i<REAL.cats.length;i++){ if(String(REAL.cats[i].id)===String(id)) return {id:String(REAL.cats[i].id), name:REAL.cats[i].name, icon:CAT_ICONS[REAL.cats[i].name]||"📚", intro:"官方资料与视频课程"}; } }
+  for(var j=0;j<CATS.length;j++){ if(CATS[j].id===String(id)) return CATS[j]; }
+  return null;
+}
 var CAT_ICONS = {"国考":"🏛","省考":"📜","事业编":"🏢","军队文职":"🎖","三支一扶":"🌾","央国企":"🏭"};
-
-var view = document.getElementById("view");
-var pageTitle = document.getElementById("pageTitle");
-var pageSub = document.getElementById("pageSub");
-var backBtn = document.getElementById("backBtn");
-
-function setHeader(title, sub, showBack){
-  pageTitle.textContent = title;
-  pageSub.textContent = sub || "";
-  backBtn.style.display = showBack ? "flex" : "none";
+function allMats(){ var out=[]; CATS.forEach(function(c){ (REAL.mat[c.id]||[]).forEach(function(r){ out.push(r); }); (POOL.mat[c.id]||[]).forEach(function(r){ out.push(r); }); }); return out; }
+function allVids(){ var out=[]; CATS.forEach(function(c){ (REAL.vid[c.id]||[]).forEach(function(r){ out.push(r); }); (POOL.vid[c.id]||[]).forEach(function(r){ out.push(r); }); }); return out; }
+function catCounts(id){
+  return {m:(REAL.mat[id]?REAL.mat[id].length:0) + (POOL.mat[id]||[]).length, v:(REAL.vid[id]?REAL.vid[id].length:0) + (POOL.vid[id]||[]).length};
 }
-
-function emptyBox(text){ return '<div class="empty">' + esc(text) + "</div>"; }
-
-/* ---------- 首页 ---------- */
-function renderHome(){
-  setHeader("河南专区", "考试资料与视频 · 持续更新", false);
-  view.innerHTML = '<h2 class="sect">今日更新</h2><div id="todayBox">' + emptyBox("加载中…") + "</div>" +
-    '<h2 class="sect">选择考试类型</h2><div class="cats" id="catsBox">' + emptyBox("加载中…") + "</div>" +
-    '<div style="margin-top:20px"><div class="res" onclick="location.hash=\'#/videos\'"><div class="t">🎬 视频专区</div><div class="d">行测 · 申论 · 面试 · 公基 · 河南特色题目</div></div></div>' +
-    '<div class="foot">亿成公考 · 河南专区</div>';
-  api("updates/today", function(err, j){
-    var box = document.getElementById("todayBox");
-    if(!box) return;
-    var list = (j && j.data) || [];
-    if(err || !list.length){ box.innerHTML = emptyBox("今日暂无更新"); return; }
-    box.innerHTML = list.map(function(r){
-      return '<div class="res" onclick="location.hash=\'#/resource/' + esc(r.id) + '\'"><div class="t">' + esc(r.title) + '</div><div class="d">' + esc(r.description || "") + "</div></div>";
-    }).join("");
+function todayItems(){
+  var items = [];
+  CATS.forEach(function(c){
+    (POOL.mat[c.id]||[]).slice(0,2).forEach(function(r){ items.push(r); });
   });
-  loadCats(function(cats){
-    var box = document.getElementById("catsBox");
-    if(!box) return;
-    if(!cats.length){ box.innerHTML = emptyBox("暂无分类"); return; }
-    box.innerHTML = cats.map(function(c){
-      return '<div class="cat" onclick="location.hash=\'#/category/' + esc(c.id) + '\'"><div class="ico">' + (CAT_ICONS[c.name] || "📚") + '</div><div class="nm">' + esc(c.name) + '</div><div class="ct">资料 · 视频</div></div>';
-    }).join("");
-  });
+  items.sort(function(a,b){ return a.date < b.date ? 1 : -1; });
+  return items.slice(0,6);
 }
 
-function loadCats(cb){
-  if(catsCache) return cb(catsCache);
-  api("categories", function(err, j){
-    if(err){ catsCache = null; cb([]); return; }
-    catsCache = (j && j.data) || [];
-    cb(catsCache);
-  });
+/* ================= 通用组件 ================= */
+function matRow(r){
+  return '<div class="mat-row" data-id="' + esc(r.id) + '">' +
+    '<div class="mico">📄</div>' +
+    '<div class="mmain"><div class="mt">' + esc(r.title) + '</div><div class="md">' + esc(r.desc || "") + '</div>' +
+    '<div class="mmeta"><span class="tag g">' + esc(r.section || "") + '</span><span class="tag">' + esc(r.type || "资料") + '</span><span class="tag">' + esc(r.date || "") + '</span><span class="tag">' + esc(r.size || "") + '</span></div></div>' +
+    '<div class="mcol"><b>类型</b><span class="tag">' + esc(r.type || "资料") + '</span></div>' +
+    '<div class="mcol"><b>更新日期</b>' + esc(r.date || "—") + '</div>' +
+    '<div class="mcol"><b>文件大小</b>' + esc(r.size || "—") + '</div>' +
+    '<div class="mact"><button class="dlbtn" data-dl="' + esc(r.id) + '">下载</button></div>' +
+  '</div>';
 }
-
-/* ---------- 分类页 ---------- */
-function renderCategory(cid){
-  loadCats(function(cats){
-    var cat = null;
-    for(var i = 0; i < cats.length; i++) if(String(cats[i].id) === String(cid)) cat = cats[i];
-    if(!cat){ view.innerHTML = emptyBox("分类不存在"); return; }
-    setHeader(cat.name, "资料下载与视频课程", true);
-    view.innerHTML = '<div class="tabs"><div class="tab on" id="tabMat">资料下载专区</div><div class="tab" id="tabVid">视频专区</div></div>' +
-      '<div id="catBody">' + emptyBox("加载中…") + "</div>";
-    var cur = "mat";
-    function loadTab(){
-      document.getElementById("tabMat").className = "tab" + (cur === "mat" ? " on" : "");
-      document.getElementById("tabVid").className = "tab" + (cur === "vid" ? " on" : "");
-      var body = document.getElementById("catBody");
-      if(!body) return;
-      if(cur === "mat"){
-        body.innerHTML = emptyBox("加载中…");
-        api("resources?type=material&category_id=" + encodeURIComponent(cid), function(err, j){
-          if(!document.getElementById("catBody")) return;
-          var list = (j && j.data) || [];
-          body.innerHTML = (err || !list.length) ? emptyBox("暂无资料") : list.map(resCard).join("");
-        });
-      } else {
-        body.innerHTML = '<div class="filters" id="secFilters">' + SECTIONS.map(function(s, i){
-          return '<div class="chip' + (i === 0 ? " on" : "") + '" data-s="' + esc(s) + '">' + esc(s) + "</div>";
-        }).join("") + '</div><div id="vidList">' + emptyBox("加载中…") + "</div>";
-        var chips = body.querySelectorAll(".chip");
-        chips.forEach(function(ch){
-          ch.addEventListener("click", function(){
-            chips.forEach(function(x){ x.classList.remove("on"); });
-            ch.classList.add("on");
-            loadVids(ch.getAttribute("data-s"));
-          });
-        });
-        loadVids(SECTIONS[0]);
-      }
-      function loadVids(section){
-        var vl = document.getElementById("vidList");
-        if(!vl) return;
-        vl.innerHTML = emptyBox("加载中…");
-        api("resources?type=video&category_id=" + encodeURIComponent(cid) + "&section=" + encodeURIComponent(section), function(err, j){
-          if(!document.getElementById("vidList")) return;
-          var list = (j && j.data) || [];
-          vl.innerHTML = (err || !list.length) ? emptyBox("暂无视频") : list.map(resCard).join("");
-        });
-      }
-    }
-    document.getElementById("tabMat").addEventListener("click", function(){ cur = "mat"; loadTab(); });
-    document.getElementById("tabVid").addEventListener("click", function(){ cur = "vid"; loadTab(); });
-    loadTab();
-  });
+function vidCard(v){
+  return '<div class="vcard" data-id="' + esc(v.id) + '">' +
+    '<div class="vcover" style="background:' + (v.grad || GRADS[0]) + '">' +
+      '<span class="vicon">' + (SECTION_ICONS[v.section] || "🎬") + '</span>' +
+      '<span class="vdur">' + esc(v.dur || "--:--") + '</span>' +
+      '<button class="vplay" data-play="' + esc(v.id) + '">▶</button>' +
+    '</div>' +
+    '<div class="vbody"><div class="vt">' + esc(v.title) + '</div><div class="vm"><span class="tag g">' + esc(v.section || "") + '</span><span class="tag">' + esc(v.catName || "") + '</span></div></div>' +
+  '</div>';
 }
-
-function resCard(r){
-  var tags = "";
-  if(r.section) tags += '<span class="tag g">' + esc(r.section) + "</span>";
-  if(r.publish_date) tags += '<span class="tag">' + esc(String(r.publish_date).slice(0, 10)) + "</span>";
-  return '<div class="res" onclick="location.hash=\'#/resource/' + esc(r.id) + '\'"><div class="t">' + esc(r.title) + '</div>' +
-    (r.description ? '<div class="d">' + esc(r.description) + "</div>" : "") +
-    (tags ? '<div class="meta">' + tags + "</div>" : "") + "</div>";
-}
-
-/* ---------- 全局视频专区 ---------- */
-function renderVideos(){
-  setHeader("视频专区", "行测 · 申论 · 面试 · 公基 · 河南特色题目", true);
-  view.innerHTML = '<div class="filters" id="gFilters">' + SECTIONS.map(function(s, i){
-    return '<div class="chip' + (i === 0 ? " on" : "") + '" data-s="' + esc(s) + '">' + esc(s) + "</div>";
-  }).join("") + '</div><div id="gList">' + emptyBox("加载中…") + "</div>";
-  var chips = document.querySelectorAll("#gFilters .chip");
-  chips.forEach(function(ch){
-    ch.addEventListener("click", function(){
-      chips.forEach(function(x){ x.classList.remove("on"); });
-      ch.classList.add("on");
-      loadG(ch.getAttribute("data-s"));
+function bindCards(root, list){
+  root.querySelectorAll(".mat-row,.vcard").forEach(function(el){
+    el.addEventListener("click", function(e){
+      if(e.target.closest("button")) return;
+      location.hash = "#/resource/" + el.getAttribute("data-id");
     });
   });
-  loadG(SECTIONS[0]);
-  function loadG(section){
-    var gl = document.getElementById("gList");
-    if(!gl) return;
-    gl.innerHTML = emptyBox("加载中…");
-    api("resources?type=video&section=" + encodeURIComponent(section), function(err, j){
-      if(!document.getElementById("gList")) return;
-      var list = (j && j.data) || [];
-      gl.innerHTML = (err || !list.length) ? emptyBox("暂无视频") : list.map(resCard).join("");
+  root.querySelectorAll("[data-dl]").forEach(function(b){
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      var r = findItem(b.getAttribute("data-dl"));
+      if(r && r.demo){ toast("示例数据 · 正式资料即将上线，敬请期待"); }
+      else if(r){ toast("开始下载：" + r.title); }
+    });
+  });
+  root.querySelectorAll("[data-play]").forEach(function(b){
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      var r = findItem(b.getAttribute("data-play"));
+      if(r && r.demo){ toast("示例视频 · 正式课程即将上线，敬请期待"); }
+      else if(r){ toast("开始播放：" + r.title); }
+    });
+  });
+}
+function findItem(id){
+  var all = allMats().concat(allVids());
+  for(var i=0;i<all.length;i++){ if(String(all[i].id)===String(id)) return all[i]; }
+  return null;
+}
+function applyFilter(root, term){
+  var t = (term || "").trim().toLowerCase();
+  var rows = root.querySelectorAll(".mat-row,.vcard,.titem");
+  var n = 0;
+  rows.forEach(function(el){
+    var hit = !t || el.textContent.toLowerCase().indexOf(t) > -1;
+    el.style.display = hit ? "" : "none";
+    if(hit) n++;
+  });
+  return n;
+}
+
+/* ================= 顶栏状态 ================= */
+var topnav = document.getElementById("topnav");
+function setNav(key){
+  topnav.querySelectorAll("a").forEach(function(a){
+    a.classList.toggle("on", a.getAttribute("data-nav") === key);
+  });
+}
+var gSearch = document.getElementById("globalSearch");
+gSearch.addEventListener("input", function(){
+  var n = applyFilter(document.getElementById("view"), gSearch.value);
+  if(gSearch.value.trim() && n === 0){
+    /* 无结果不阻塞，仅无高亮 */
+  }
+});
+(function(){
+  var d = new Date();
+  var m = d.getMonth() + 1, day = d.getDate();
+  document.getElementById("todayLabel").textContent = "今日更新 · " + d.getFullYear() + "-" + (m < 10 ? "0" + m : m) + "-" + (day < 10 ? "0" + day : day);
+})();
+
+/* ================= 首页 ================= */
+function renderHome(){
+  setNav("home");
+  var view = document.getElementById("view");
+  var catsHtml = CATS.map(function(c){
+    var ct = catCounts(c.id);
+    return '<div class="cat" data-cat="' + esc(c.id) + '">' +
+      '<div class="cico">' + c.icon + '</div>' +
+      '<div><div class="cnm">' + esc(c.name) + '</div><div class="cintro">' + esc(c.intro) + '</div>' +
+      '<div class="cnums"><span>资料 <b>' + ct.m + '</b> 份</span><span>视频 <b>' + ct.v + '</b> 个</span></div></div>' +
+      '<div class="go">›</div>' +
+    '</div>';
+  }).join("");
+  var today = todayItems();
+  var todayHtml = today.map(function(r){
+    return '<div class="titem" data-id="' + esc(r.id) + '">' +
+      '<div class="tico">' + (r.dur ? "🎬" : "📄") + '</div>' +
+      '<div style="flex:1"><div class="tt">' + esc(r.title) + '</div>' +
+      '<div class="td"><span class="tag g">' + esc(r.section || "") + '</span><span class="tag">' + esc(r.catName || "") + '</span><span>' + esc(r.date) + ' 更新</span></div></div>' +
+      '<div class="go" style="color:#C9C3B6;font-size:20px">›</div>' +
+    '</div>';
+  }).join("");
+  var secRows = SECTIONS.map(function(s){
+    var n = allVids().filter(function(v){ return v.section === s; }).length;
+    return '<div class="srow"><span>' + (SECTION_ICONS[s] || "🎬") + ' ' + esc(s) + '</span><b>' + n + ' 个</b></div>';
+  }).join("");
+  view.innerHTML =
+    '<div class="hero">' +
+      '<div><h1>河南专区 · 全品类备考一站式服务</h1><p>覆盖国考、省考、事业编、军队文职、三支一扶、央国企六大考试类型，资料下载 + 视频课程双线更新，河南本土考情针对性覆盖。</p></div>' +
+      '<div class="hstats">' +
+        '<div class="hstat"><b>6</b><span>考试类型</span></div>' +
+        '<div class="hstat"><b>' + allMats().length + '</b><span>份资料</span></div>' +
+        '<div class="hstat"><b>' + allVids().length + '</b><span>个视频</span></div>' +
+      '</div>' +
+    '</div>' +
+    '<h2 class="sect">选择考试类型</h2>' +
+    '<div class="grid-cats" id="catsBox">' + catsHtml + '</div>' +
+    '<div class="home-cols" style="margin-top:6px">' +
+      '<div><h2 class="sect">今日更新<span class="more" id="todayMore">查看全部 ›</span></h2><div class="today-list" id="todayBox">' + todayHtml + '</div></div>' +
+      '<div class="side">' +
+        '<div class="sidecard" id="sideVids"><h3>🎬 视频专区</h3><p>行测 · 申论 · 面试 · 公基 · 河南特色题目，五大板块视频课程持续更新。</p><div class="srows">' + secRows + '</div><div class="slink">进入视频专区 ›</div></div>' +
+        '<div class="sidecard" id="sideHenan"><h3>🦁 河南特色题目 · 每日更新</h3><p>聚焦河南省情、中原文化与本土热点，每日更新特色题目讲解视频。</p><div class="slink">去看河南特色 ›</div></div>' +
+      '</div>' +
+    '</div>';
+  view.querySelectorAll(".cat").forEach(function(el){
+    el.addEventListener("click", function(){ location.hash = "#/category/" + el.getAttribute("data-cat"); });
+  });
+  view.querySelectorAll(".titem").forEach(function(el){
+    el.addEventListener("click", function(){ location.hash = "#/resource/" + el.getAttribute("data-id"); });
+  });
+  document.getElementById("todayMore").addEventListener("click", function(){ location.hash = "#/videos"; });
+  document.getElementById("sideVids").addEventListener("click", function(){ location.hash = "#/videos"; });
+  document.getElementById("sideHenan").addEventListener("click", function(){ location.hash = "#/videos?s=" + encodeURIComponent("河南特色题目"); });
+  bindCards(view, null);
+  applyFilter(view, gSearch.value);
+  /* 接口数据合并（有真实数据则补充，无则保持静态兜底） */
+  api("categories", function(err, j){
+    if(err || !j || !j.data || !j.data.length) return;
+    REAL.cats = j.data;
+    api("updates/today", function(e2, j2){
+      if(!e2 && j2 && j2.data && j2.data.length){ REAL.today = j2.data; }
+    });
+  });
+}
+
+/* ================= 分类页 ================= */
+function renderCategory(cid){
+  setNav("");
+  var cat = catById(cid);
+  var view = document.getElementById("view");
+  if(!cat){
+    view.innerHTML = '<div class="crumb"><a href="#/">河南专区</a><span class="sep">/</span><span>分类</span></div>' +
+      '<div class="empty" style="margin-top:20px">分类不存在，<a href="#/" style="color:var(--green)">返回首页</a></div>';
+    return;
+  }
+  var cur = "mat";
+  var curSection = SECTIONS[0];
+  var curSort = "date";
+  var curTerm = "";
+  view.innerHTML =
+    '<div class="crumb"><a href="#/">河南专区</a><span class="sep">/</span><span>' + esc(cat.name) + '</span></div>' +
+    '<div style="margin-bottom:14px"><button class="backbtn" id="catBack">‹ 返回上一页</button></div>' +
+    '<div class="cat-hero"><div class="cico">' + cat.icon + '</div><div><h1>' + esc(cat.name) + ' · 备考专区</h1><p>' + esc(cat.intro) + '，资料下载与视频课程双线更新</p></div></div>' +
+    '<div class="tabs"><div class="tab on" id="tabMat">📄 资料下载专区</div><div class="tab" id="tabVid">🎬 视频专区</div></div>' +
+    '<div class="toolbar">' +
+      '<div class="tsearch"><span class="sicon">🔍</span><input id="catSearch" type="text" placeholder="搜索本分类内容…"></div>' +
+      '<div class="chips" id="secChips"></div>' +
+      '<div class="sortsel"><select id="sortSel"><option value="date">按更新时间</option><option value="name">按名称</option></select></div>' +
+    '</div>' +
+    '<div id="catBody"></div>';
+  document.getElementById("catBack").addEventListener("click", function(){ location.hash = "#/"; });
+  document.getElementById("catSearch").addEventListener("input", function(){ curTerm = this.value; loadTab(); });
+  document.getElementById("sortSel").addEventListener("change", function(){ curSort = this.value; loadTab(); });
+  var tabM = document.getElementById("tabMat"), tabV = document.getElementById("tabVid");
+  tabM.addEventListener("click", function(){ cur = "mat"; loadTab(); });
+  tabV.addEventListener("click", function(){ cur = "vid"; loadTab(); });
+
+  function renderChips(){
+    var box = document.getElementById("secChips");
+    if(!box) return;
+    box.innerHTML = (cur === "vid" ? SECTIONS : ["全部"]).map(function(s){
+      return '<div class="chip' + (s === curSection || (cur === "mat" && s === "全部") ? " on" : "") + '" data-s="' + esc(s) + '">' + esc(s) + '</div>';
+    }).join("");
+    box.querySelectorAll(".chip").forEach(function(ch){
+      ch.addEventListener("click", function(){
+        curSection = ch.getAttribute("data-s");
+        box.querySelectorAll(".chip").forEach(function(x){ x.classList.remove("on"); });
+        ch.classList.add("on");
+        loadTab();
+      });
     });
   }
+  function sortList(list){
+    if(curSort === "name") return list.slice().sort(function(a,b){ return (a.title||"").localeCompare(b.title||"", "zh"); });
+    return list.slice().sort(function(a,b){ return (a.date||"") < (b.date||"") ? 1 : -1; });
+  }
+  function filterList(list){
+    var t = curTerm.trim().toLowerCase();
+    if(!t) return list;
+    return list.filter(function(r){ return (r.title||"").toLowerCase().indexOf(t) > -1 || (r.desc||"").toLowerCase().indexOf(t) > -1; });
+  }
+  function loadTab(){
+    if(!document.getElementById("catBody")) return;
+    tabM.className = "tab" + (cur === "mat" ? " on" : "");
+    tabV.className = "tab" + (cur === "vid" ? " on" : "");
+    renderChips();
+    var body = document.getElementById("catBody");
+    if(cur === "mat"){
+      var local = sortList(filterList((REAL.mat[cat.id] || []).concat(POOL.mat[cat.id] || [])));
+      body.innerHTML = '<div class="mat-list">' + local.map(matRow).join("") + '</div>';
+      bindCards(body, null);
+      api("resources?type=material&category_id=" + encodeURIComponent(cid), function(err, j){
+        if(err || !j || !j.data || !j.data.length) return;
+        REAL.mat[cat.id] = j.data;
+        if(cur !== "mat" || !document.getElementById("catBody")) return;
+        var merged = sortList(filterList(j.data.concat(POOL.mat[cat.id] || [])));
+        document.getElementById("catBody").innerHTML = '<div class="mat-list">' + merged.map(matRow).join("") + '</div>';
+        bindCards(document.getElementById("catBody"), null);
+      });
+    } else {
+      var sec = curSection === "全部" ? "" : curSection;
+      var localV = (REAL.vid[cat.id] || []).concat(POOL.vid[cat.id] || []).filter(function(v){ return !sec || v.section === sec; });
+      localV = sortList(filterList(localV));
+      body.innerHTML = localV.length ? '<div class="grid-vids">' + localV.map(vidCard).join("") + '</div>' : '<div class="empty">该板块视频整理中，先看看其他板块吧</div>';
+      bindCards(body, null);
+      api("resources?type=video&category_id=" + encodeURIComponent(cid) + (sec ? "&section=" + encodeURIComponent(sec) : ""), function(err, j){
+        if(err || !j || !j.data || !j.data.length) return;
+        REAL.vid[cat.id] = j.data;
+        if(cur !== "vid" || !document.getElementById("catBody")) return;
+        var merged = j.data.concat(POOL.vid[cat.id] || []).filter(function(v){ return !sec || v.section === sec; });
+        merged = sortList(filterList(merged));
+        document.getElementById("catBody").innerHTML = '<div class="grid-vids">' + merged.map(vidCard).join("") + '</div>';
+        bindCards(document.getElementById("catBody"), null);
+      });
+    }
+  }
+  loadTab();
 }
 
-/* ---------- 资源详情（占位） ---------- */
+/* ================= 全局视频专区 ================= */
+var vidPage = 1;
+var VID_PAGE_SIZE = 6;
+function renderVideos(presetSection){
+  setNav("videos");
+  var view = document.getElementById("view");
+  var curSection = presetSection || SECTIONS[0];
+  vidPage = 1;
+  view.innerHTML =
+    '<div class="crumb"><a href="#/">河南专区</a><span class="sep">/</span><span>视频专区</span></div>' +
+    '<div class="cat-hero"><div class="cico">🎬</div><div><h1>视频专区</h1><p>行测 · 申论 · 面试 · 公基 · 河南特色题目，五大板块视频课程</p></div></div>' +
+    '<div class="toolbar"><div class="chips" id="gChips"></div></div>' +
+    '<div id="gList"></div>' +
+    '<button class="loadmore" id="loadMoreBtn" style="display:none">加载更多</button>';
+  function renderChips(){
+    document.getElementById("gChips").innerHTML = SECTIONS.map(function(s){
+      return '<div class="chip' + (s === curSection ? " on" : "") + '" data-s="' + esc(s) + '">' + (SECTION_ICONS[s] || "🎬") + ' ' + esc(s) + '</div>';
+    }).join("");
+    document.querySelectorAll("#gChips .chip").forEach(function(ch){
+      ch.addEventListener("click", function(){
+        curSection = ch.getAttribute("data-s");
+        vidPage = 1;
+        document.querySelectorAll("#gChips .chip").forEach(function(x){ x.classList.remove("on"); });
+        ch.classList.add("on");
+        load();
+      });
+    });
+  }
+  function load(){
+    var all = allVids().filter(function(v){ return v.section === curSection; });
+    var show = all.slice(0, vidPage * VID_PAGE_SIZE);
+    var gl = document.getElementById("gList");
+    if(!gl) return;
+    gl.innerHTML = show.length ? '<div class="grid-vids">' + show.map(vidCard).join("") + '</div>' : '<div class="empty">该板块视频整理中，先看看其他板块吧</div>';
+    bindCards(gl, null);
+    var btn = document.getElementById("loadMoreBtn");
+    if(btn){
+      btn.style.display = show.length < all.length ? "block" : "none";
+      btn.onclick = function(){ vidPage++; load(); };
+    }
+    api("resources?type=video&section=" + encodeURIComponent(curSection), function(err, j){
+      if(err || !j || !j.data || !j.data.length) return;
+      var merged = j.data.concat(allVids().filter(function(v){ return v.section === curSection && v.demo; }));
+      var show2 = merged.slice(0, vidPage * VID_PAGE_SIZE);
+      if(!document.getElementById("gList")) return;
+      document.getElementById("gList").innerHTML = '<div class="grid-vids">' + show2.map(vidCard).join("") + '</div>';
+      bindCards(document.getElementById("gList"), null);
+      var btn2 = document.getElementById("loadMoreBtn");
+      if(btn2){
+        btn2.style.display = show2.length < merged.length ? "block" : "none";
+        btn2.onclick = function(){ vidPage++; load(); };
+      }
+    });
+  }
+  renderChips();
+  load();
+}
+
+/* ================= 资源详情 ================= */
 function renderResource(rid){
-  setHeader("资源详情", "", true);
-  view.innerHTML = '<div class="placeholder"><div class="big">📦</div><div class="txt">内容待补充</div></div>';
-  api("resource/" + encodeURIComponent(rid), function(err, j){
-    if(err || !j || !j.data) return;
-    var r = j.data;
-    setHeader(r.title || "资源详情", "", true);
+  setNav("");
+  var view = document.getElementById("view");
+  var r = findItem(rid);
+  if(!r){
+    view.innerHTML = '<div class="crumb"><a href="#/">河南专区</a><span class="sep">/</span><span>详情</span></div>' +
+      '<div class="empty" style="margin-top:20px">内容不存在或已下架，<a href="#/" style="color:var(--green)">返回首页</a></div>';
+    return;
+  }
+  var isVid = !!r.dur;
+  var rel = (isVid ? allVids() : allMats()).filter(function(x){ return x.id !== r.id && x.section === r.section; }).slice(0, 4);
+  if(!rel.length) rel = (isVid ? allVids() : allMats()).filter(function(x){ return x.id !== r.id; }).slice(0, 4);
+  view.innerHTML =
+    '<div class="crumb"><a href="#/">河南专区</a><span class="sep">/</span>' +
+    (r.cat ? '<a href="#/category/' + esc(r.cat) + '">' + esc(r.catName || "") + '</a><span class="sep">/</span>' : '') +
+    '<span>' + esc(r.title) + '</span></div>' +
+    '<div style="margin-bottom:14px"><button class="backbtn" id="resBack">‹ 返回上一页</button></div>' +
+    '<div class="detail-cols">' +
+      '<div class="preview">' +
+        '<div class="pv" style="background:' + (r.grad || GRADS[0]) + '">' +
+          '<div class="big">' + (isVid ? (SECTION_ICONS[r.section] || "🎬") : "📄") + '</div>' +
+          '<div class="pt">' + (isVid ? "视频课程 · 时长 " + esc(r.dur || "--:--") : esc(r.type || "资料") + " · " + esc(r.size || "")) + '</div>' +
+        '</div>' +
+        '<div class="pbar"><span class="note">' + (r.demo ? "当前为示例占位内容，正式内容即将上线" : "内容加载中") + '</span></div>' +
+      '</div>' +
+      '<div class="dpanel">' +
+        '<h1>' + esc(r.title) + '</h1>' +
+        '<div class="dtags"><span class="tag g">' + esc(r.section || "") + '</span><span class="tag">' + esc(r.catName || "") + '</span>' + (r.type ? '<span class="tag">' + esc(r.type) + '</span>' : '') + '</div>' +
+        '<div class="ddesc">' + esc(r.desc || "内容介绍整理中。") + (r.demo ? '<br><br>ⓘ 本条为示例占位数据，用于展示页面布局；正式资料与视频上线后将自动替换。' : '') + '</div>' +
+        '<div class="dmeta">' +
+          '<span>更新时间：' + esc(r.date || "—") + '</span>' +
+          (r.size ? '<span>文件大小：' + esc(r.size) + '</span>' : '') +
+          (r.dur ? '<span>视频时长：' + esc(r.dur) + '</span>' : '') +
+        '</div>' +
+        '<div class="dbtns">' +
+          (isVid ? '<button class="dlbtn" id="resPlay">▶ 立即播放</button>' : '<button class="dlbtn" id="resDl">⬇ 下载资料</button>') +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="rel"><h3>相关推荐</h3>' +
+      rel.map(function(x){
+        return '<div class="ritem" data-id="' + esc(x.id) + '"><span>' + (x.dur ? "🎬" : "📄") + '</span><span class="rt">' + esc(x.title) + '</span><span class="tag g">' + esc(x.section || "") + '</span></div>';
+      }).join("") +
+    '</div>';
+  document.getElementById("resBack").addEventListener("click", function(){
+    if(r.cat) location.hash = "#/category/" + r.cat; else location.hash = "#/";
+  });
+  var act = document.getElementById(isVid ? "resPlay" : "resDl");
+  if(act) act.addEventListener("click", function(){
+    if(r.demo) toast(isVid ? "示例视频 · 正式课程即将上线，敬请期待" : "示例数据 · 正式资料即将上线，敬请期待");
+    else toast(isVid ? "开始播放：" + r.title : "开始下载：" + r.title);
+  });
+  view.querySelectorAll(".ritem").forEach(function(el){
+    el.addEventListener("click", function(){ location.hash = "#/resource/" + el.getAttribute("data-id"); });
   });
 }
 
-/* ---------- 兑换（静态占位，不进公共导航） ---------- */
+/* ================= 兑换页 ================= */
 function renderRedeem(){
-  setHeader("兑换中心", "输入兑换码开通对应权益", true);
-  view.innerHTML = '<div class="redeem-box"><input id="redeemInput" type="text" placeholder="请输入兑换码" autocomplete="off">' +
-    '<button id="redeemBtn">立即兑换</button><div class="redeem-note">兑换功能后续开放</div></div>';
+  setNav("");
+  var view = document.getElementById("view");
+  view.innerHTML =
+    '<div class="crumb"><a href="#/">河南专区</a><span class="sep">/</span><span>兑换中心</span></div>' +
+    '<div style="margin-bottom:14px"><button class="backbtn" id="rdBack">‹ 返回上一页</button></div>' +
+    '<div class="redeem-wrap"><div class="redeem-card">' +
+      '<div class="rico">🎁</div>' +
+      '<h1>兑换中心</h1>' +
+      '<div class="rsub">输入兑换码，开通对应资料或课程权益<br>兑换码由站长统一发放</div>' +
+      '<input id="redeemInput" type="text" placeholder="请输入兑换码" autocomplete="off">' +
+      '<button class="rbtn" id="redeemBtn">立即兑换</button>' +
+      '<div class="rnote">· 每个兑换码仅可使用一次<br>· 兑换成功后权益自动到账<br>· 如有疑问请联系站长</div>' +
+    '</div></div>';
+  document.getElementById("rdBack").addEventListener("click", function(){ location.hash = "#/"; });
   document.getElementById("redeemBtn").addEventListener("click", function(){
-    var inp = document.getElementById("redeemInput");
-    if(inp) inp.value = "";
+    var v = document.getElementById("redeemInput").value.trim();
+    if(!v){ toast("请先输入兑换码"); return; }
+    toast("兑换功能即将开放，敬请期待");
+    document.getElementById("redeemInput").value = "";
   });
 }
 
-/* ---------- 路由 ---------- */
+/* ================= 路由 ================= */
 function parseHash(){
   var h = location.hash.replace(/^#/, "");
   var m;
   if((m = h.match(/^\/category\/([A-Za-z0-9_-]+)$/))) return {v:"category", id:m[1]};
   if((m = h.match(/^\/resource\/([A-Za-z0-9_-]+)$/))) return {v:"resource", id:m[1]};
-  if(h === "/videos") return {v:"videos"};
+  if((m = h.match(/^\/videos(?:\?s=(.+))?$/))) return {v:"videos", s:m[1] ? decodeURIComponent(m[1]) : null};
   if(h === "/redeem") return {v:"redeem"};
   return {v:"home"};
 }
-
 function render(){
   var r = parseHash();
   if(r.v === "category") renderCategory(r.id);
   else if(r.v === "resource") renderResource(r.id);
-  else if(r.v === "videos") renderVideos();
+  else if(r.v === "videos") renderVideos(r.s);
   else if(r.v === "redeem") renderRedeem();
   else renderHome();
   window.scrollTo(0, 0);
 }
-
-backBtn.addEventListener("click", function(){
-  var r = parseHash();
-  if(r.v === "resource" || r.v === "videos") location.hash = "#/";
-  else if(r.v === "redeem") location.hash = "#/";
-  else if(r.v === "category") location.hash = "#/";
-  else history.length > 1 ? history.back() : (location.hash = "#/");
-});
-
 window.addEventListener("hashchange", render);
 render();
 })();
