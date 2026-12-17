@@ -12,7 +12,7 @@
   window.YCGK_ZILIAO_NEWBIE.version = 'v1';
   window.YCGK_ZILIAO_NEWBIE.progressKey = 'ycgk-newbie-ziliao-progress-v1';
 
-  var DATA_URL = './site_data_json/newbie-ziliao/ziliao-newbie-v1.json?v=2';
+  var DATA_URL = './site_data_json/newbie-ziliao/ziliao-newbie-v1.json?v=3';
   var SCRIPTS_URL = './site_data_json/newbie-ziliao/ziliao-newbie-scripts-v1.json';
   var K_PROG = 'ycgk-newbie-ziliao-progress-v1';
   var K_POINTS = 'yicheng-gk-points-v1';
@@ -22,6 +22,15 @@
   var PASS_POINTS = 5;
   var WATCH_RATIO = 0.8;
   var SEGS = [['识别它', 0, 30], ['最笨第一步', 30, 95], ['变体长什么样', 95, 120]];
+  /* 分段优先读课程数据的 segs 字段（[名, 起, 止]×3），无则回退默认值 */
+  function applySegs(lesson) {
+    var sg = lesson && lesson.segs;
+    if (Array.isArray(sg) && sg.length === 3 && sg.every(function (s) { return Array.isArray(s) && s.length === 3 && typeof s[1] === 'number' && typeof s[2] === 'number'; })) {
+      SEGS = sg.map(function (s) { return [String(s[0]), s[1], s[2]]; });
+    } else {
+      SEGS = [['识别它', 0, 30], ['最笨第一步', 30, 95], ['变体长什么样', 95, 120]];
+    }
+  }
 
   /* ===== 小工具 ===== */
   function $(id) { return document.getElementById(id); }
@@ -502,6 +511,7 @@
   /* ===== 进入某节 ===== */
   function openLesson(ch, chIdx, lesson) {
     S.ch = ch; S.chIdx = chIdx; S.lesson = lesson;
+    applySegs(lesson);
     S.itemIdx = 0; S.done = false; S.cur = 0; S.clipEnd = 0; S.playing = false;
     clearInterval(S.timer);
     var rec = lessonRec(lesson.id) || {};
