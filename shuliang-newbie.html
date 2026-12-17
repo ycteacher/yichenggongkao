@@ -1458,9 +1458,9 @@
   var K_STUDY = 'yicheng-gk-study-v1';
   var K_WSRC = 'yicheng-gk-wrong-src-v1';
   var PASS_POINTS = 5;
-  var SIM_DUR = 125;            /* 占位视频名义时长（秒），与三段 0-30/30-95/95-125 对齐 */
+  var SIM_DUR = 104.9;          /* hcbe-1 v3 实际时长（秒），与三段 0-20.8/20.8-71/71-104.9 对齐 */
   var WATCH_RATIO = 0.8;        /* 峰值进度≥80% 记看过 */
-  var SEGS = [['识别它', 0, 30], ['最笨第一步', 30, 95], ['变体长什么样', 95, 125]];
+  var SEGS = [['识别它', 0, 20.8], ['最笨第一步', 20.8, 71], ['变体长什么样', 71, 104.9]];
 
   /* 层标签映射（数据文件一字不改，展示层定义）：保底=通用工具，延伸=高频重点，瞭望=进阶视野 */
   var TIER_MAP = { hcbe: '保底', gongcheng: '延伸', lirun: '延伸', xingcheng: '瞭望', rongchi: '瞭望', jihe: '瞭望', pailie: '瞭望' };
