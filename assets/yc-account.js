@@ -1,4 +1,4 @@
-/* yc-account.js v21: 密码登录上线——登录=手机号+密码；老账号首次用需先设密码（不设置无法登录，与免费使用权限相关）；新用户注册必设密码；忘记密码引导联系站长微信重置；短信验证码接口后端就绪待签名报备（v19: 退出登录补清本机积分（yicheng-gk-points-v1 / points-chk），未登录不显示积分数值（12-11 站长令）；v18: cloudPut online 线 GET 拼 URL 改表单 POST（无尾斜杠 /update）——共享池超 3.2 万字符后 GET 被服务器掐断，12-05 起注册台账与注册建档写入全失败、名册冻结（v17: 退出登录补清 Cookie 兜底副本（ycgk.acc.v1）与 yicheng-gk-user-v1 显示兜底——修复「退出后一刷新老账号原样回来、安卓换号切不过去」（v16 兜底恢复逻辑与退出清理未同步导致）；v16: Cookie 兜底——部分学生浏览器「每次关闭清空 localStorage」，账号与同步码丢失导致反复登录、积分清零、弹窗重弹。现写账号时同步写一份 Cookie 副本（180 天，不含明文手机号），localStorage 缺失时从 Cookie 恢复账号并接回同步码，走既有云端绑定自愈合并，学生无感
+/* yc-account.js v22: 存量账号昵称补设——已注册无昵称的账号打开时弹一次补设（可暂缓24小时），后台学生档案不再出现「未设置昵称」的注册学生（12-17）；历史v21: 密码登录上线——登录=手机号+密码；老账号首次用需先设密码（不设置无法登录，与免费使用权限相关）；新用户注册必设密码；忘记密码引导联系站长微信重置；短信验证码接口后端就绪待签名报备（v19: 退出登录补清本机积分（yicheng-gk-points-v1 / points-chk），未登录不显示积分数值（12-11 站长令）；v18: cloudPut online 线 GET 拼 URL 改表单 POST（无尾斜杠 /update）——共享池超 3.2 万字符后 GET 被服务器掐断，12-05 起注册台账与注册建档写入全失败、名册冻结（v17: 退出登录补清 Cookie 兜底副本（ycgk.acc.v1）与 yicheng-gk-user-v1 显示兜底——修复「退出后一刷新老账号原样回来、安卓换号切不过去」（v16 兜底恢复逻辑与退出清理未同步导致）；v16: Cookie 兜底——部分学生浏览器「每次关闭清空 localStorage」，账号与同步码丢失导致反复登录、积分清零、弹窗重弹。现写账号时同步写一份 Cookie 副本（180 天，不含明文手机号），localStorage 缺失时从 Cookie 恢复账号并接回同步码，走既有云端绑定自愈合并，学生无感
    v15: 注册修复+面板改进——①cloudGet 区分「键不存在」与「网络故障」（v14 误判空响应为故障，12-01 18:02 起新用户全部注册失败，本版修复）；②账号面板补「退出登录」入口（与同步面板同款逻辑，两处都有退出）；③登录/注册页签对调，登录在前、注册在后；④首访强制公告弹窗下架（用户明确要求）
    v14: 同步检修——①注册/登录查云端绑定时网络失败改为重试+明确报错（fail-closed，杜绝网络抖动窗口生成新学习码造成一号两码数据分家）；②启动自愈：本机同步码与云端绑定不一致时（历史裂号设备）自动改绑到绑定码并触发拉取合并，老数据接回
    v12: 注册/登录面板拆双页签——「注册（新用户）」与「登录（老账号）」独立入口，登录只填手机号即接回账号；登录模式填到未注册手机号时自动切回注册视图并预填手机号
@@ -673,6 +673,35 @@
     });
   }
 
+  /* ---------- v22 强制补设昵称：存量老账号（强制昵称规则上线前注册）没有昵称的，
+     打开应用时弹一次补设（与老师送分匹配用）；可暂缓 24 小时，第二天再提醒 ---------- */
+  function showForceNick(){
+    mountUi();
+    var acc=getAcc(); if(!acc)return;
+    card.innerHTML='<h3>设置你的昵称</h3>'+
+      '<div class="yc-acc-tip">你的账号还没有昵称。<b>昵称会显示在老师的数据后台，老师送积分、认人都要靠它</b>，花 5 秒设置一下（2-20 字）。</div>'+
+      '<input id="ycNickIn" maxlength="20" placeholder="昵称（必填，2-20 字）" autocomplete="off">'+
+      '<button class="yc-acc-btn main" id="ycNickOk">保存</button>'+
+      '<button class="yc-acc-btn ghost" id="ycNickLater">暂不设置（明天再提醒我）</button>'+
+      '<div id="yc-acc-err"></div>';
+    ov.classList.add('on');
+    forceLock=true;
+    try{ lss('ycgk.nickask.v1',String(Date.now())); }catch(e){}
+    try{ $('ycNickIn').focus(); }catch(e){}
+    $('ycNickOk').addEventListener('click',function(){
+      var err=$('yc-acc-err');
+      var n=sanitizeNick($('ycNickIn').value);
+      if(!n||n.length<2){ if(err)err.textContent='请填写昵称（至少 2 个字符）'; return; }
+      var acc2=getAcc(); acc2.nick=n||''; saveAcc(acc2);
+      var b=$('ycNickOk'); if(b){ b.disabled=true; b.textContent='保存中…'; }
+      userMutate(acc2.md5.slice(0,16),function(rec){ rec.n=n||''; },function(){
+        forceLock=false; ov.classList.remove('on');
+        toast('昵称已设置为「'+n+'」');
+      });
+    });
+    $('ycNickLater').addEventListener('click',function(){ forceLock=false; closePanel(); });
+  }
+
   /* ---------- 我的消息（回看最近 20 条） ---------- */
   function showMsgs(){
     mountUi();
@@ -962,6 +991,18 @@
           fetchIP(function(ip){
             regPut(acc.md5.slice(0,16),acc.prov||'',{},'',{pt:acc.ph,ip:ip},function(ok){ if(ok)lss('ycgk-bk2','1'); });
           });
+        }
+      }catch(ex){}
+      /* v22：存量账号昵称补设——已注册但没昵称的，打开时弹一次（可暂缓 24 小时） */
+      try{
+        if(acc.code&&!acc.nick){
+          var nkT=+(ls('ycgk.nickask.v1')||0);
+          if(!nkT||Date.now()-nkT>86400000){
+            setTimeout(function(){
+              var a2=getAcc();
+              if(a2&&a2.code&&!a2.nick)showForceNick();
+            },6000);
+          }
         }
       }catch(ex){}
     }
