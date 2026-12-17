@@ -163,9 +163,12 @@
     el.appendChild(qrCard(scene, '刷题神器内测交流群', '内测交流群 · 最新版本公告第一时间同步', 64));
   }
 
-  /* ---------- 首页底部小卡（常驻，fixed 于底部导航上方） ---------- */
+  /* ---------- 首页底部小卡（常驻，fixed 于底部导航上方） ----------
+     站长令 2026-12-18：左下角进群悬浮小卡下线——本函数直接返回，不再创建悬浮卡；
+     页内嵌卡（个人中心/错题本/结果页等）不受影响 */
   var homeCard = null;
   function ensureHomeCard(){
+    return; /* 2026-12-18 站长令：悬浮小卡下线 */
     if (sessMuted()) { removeHomeCard(); return; } /* 本次使用内静音：悬浮窗暂时不显示 */
     if (homeCard && homeCard.parentNode) return;
     removeHomeCard();
