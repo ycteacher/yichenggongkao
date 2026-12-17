@@ -64,9 +64,9 @@
   function isOwnerAcc(){
     try{
       var a=JSON.parse(localStorage.getItem('yicheng-gk-account-v1')||'null');
-      if(a&&a.md5==='e7be8d95e5fe5a73a768b6f7a40bcc2d')return true;
+      if(a&&(a.ph==='18521094888'||a.ph==='19128852034'||a.md5==='e7be8d95e5fe5a73a768b6f7a40bcc2d'))return true;
       var m=document.cookie.match(/(?:^|;\s*)ycgk\.acc\.v1=([^;]*)/);
-      if(m){try{var c=JSON.parse(decodeURIComponent(m[1]));if(c&&c.md5==='e7be8d95e5fe5a73a768b6f7a40bcc2d')return true;}catch(e){}}
+      if(m){try{var c=JSON.parse(decodeURIComponent(m[1]));if(c&&(c.ph==='18521094888'||c.ph==='19128852034'||c.md5==='e7be8d95e5fe5a73a768b6f7a40bcc2d'))return true;}catch(e){}}
       return false;
     }catch(e){return false;}
   }
