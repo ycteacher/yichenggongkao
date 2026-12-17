@@ -283,6 +283,11 @@
   #ycmb-home .yc-who-bar b { font-size: 14px; }
   #ycmb-home .yc-who-bar span { font-size: 12px; }
   #ycmb-home .yc-who-bar .yc-who-go { padding: 7px 12px; font-size: 12px; margin-left: auto; margin-right: auto; }
+  /* ≤640px：文字占满整行时按钮换行独占一行并水平居中（12-18站长令：认识一下红色居中） */
+  @media (max-width:640px){
+    #ycmb-home .yc-who-bar { flex-wrap: wrap; row-gap: 8px; }
+    #ycmb-home .yc-who-bar .yc-who-go { margin: 0 auto; }
+  }
   #ycmb-home .yc-who-bar .yc-who-deco { display: none; }
 
   /* ---------- 宽卡（图推 / 错题本） ---------- */
