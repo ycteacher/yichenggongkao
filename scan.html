@@ -359,8 +359,11 @@ textarea#ocrText{width:100%;min-height:120px;border:1.5px solid #E8ECF2;border-r
     } else {
       content = prompt;
     }
+    /* 12-18 修复：key 为占位符 relay 时不发 Authorization——中转 CORS 预检只放行 Content-Type，带鉴权头必挂 */
+    var hdrs = { 'Content-Type': 'application/json' };
+    if (aiEp.key && aiEp.key !== 'relay') hdrs['Authorization'] = 'Bearer ' + aiEp.key;
     fetch(aiEp.url, { method:'POST',
-        headers:{'Content-Type':'application/json','Authorization':'Bearer ' + aiEp.key},
+        headers: hdrs,
         body: JSON.stringify({ model: aiEp.model, temperature: 0.3, stream: false,
           messages: [{ role:'user', content: content }] }) })
       .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error((d && d.error && d.error.message) || ('HTTP ' + r.status)); return d; }); })

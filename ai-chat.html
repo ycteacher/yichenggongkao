@@ -161,7 +161,8 @@ function send(){
       else { fin = true; pend.className = 'msg err'; pend.textContent = netErrMsg(e) + '，再发一次就行'; hist.pop(); done(); }
     }
     var headers = { 'Content-Type': 'application/json' };
-    if (ch.key) headers['Authorization'] = 'Bearer ' + ch.key;
+    /* 12-18 修复：key 为占位符 relay 时不发 Authorization——中转 CORS 预检只放行 Content-Type，带鉴权头必挂（curl 直测无预检所以误判正常） */
+    if (ch.key && ch.key !== 'relay') headers['Authorization'] = 'Bearer ' + ch.key;
     if (useStream) {
       /* DeepSeek 流式：首字快，边出边显 */
       fetch(ch.url, { method: 'POST',
