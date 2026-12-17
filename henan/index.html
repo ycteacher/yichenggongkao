@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="亿成公考河南专区：国考、省考、事业编、军队文职、三支一扶、央国企资料与视频">
+<title>河南专区 · 亿成公考</title>
+<style>
+:root{--green:#15803D;--green-dk:#11623233;--ink:#202020;--mut:#8A8378;--line:#ECE8DF;--bg:#F7F5F0;--card:#FFFFFF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 40px}
+header{background:var(--green);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 14px}
+header .inner{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.backbtn{width:32px;height:32px;border:none;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.backbtn:active{background:rgba(255,255,255,.3)}
+header h1{font-size:18px;font-weight:600}
+header .sub{font-size:12px;opacity:.85;margin-top:2px}
+h2.sect{font-size:15px;font-weight:600;margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+h2.sect::before{content:"";width:4px;height:14px;background:var(--green);border-radius:2px}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 16px;text-align:center;color:var(--mut);font-size:14px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:420px){.cats{grid-template-columns:repeat(2,1fr)}}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 8px;text-align:center;cursor:pointer;transition:transform .12s}
+.cat:active{transform:scale(.96)}
+.cat .ico{font-size:26px}
+.cat .nm{font-size:14px;font-weight:600;margin-top:8px}
+.cat .ct{font-size:11px;color:var(--mut);margin-top:3px}
+.tabs{display:flex;gap:8px;margin:16px 0 12px}
+.tab{flex:1;padding:9px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:14px;cursor:pointer;text-align:center}
+.tab.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:13px;cursor:pointer}
+.chip.on{background:var(--green-dk);border-color:var(--green);color:var(--green);font-weight:600}
+.res{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer}
+.res:active{background:#FAFAF7}
+.res .t{font-size:15px;font-weight:600;line-height:1.4}
+.res .d{font-size:12px;color:var(--mut);margin-top:5px;line-height:1.5}
+.res .meta{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tag{font-size:11px;padding:2px 8px;border-radius:6px;background:#F0EEE7;color:var(--mut)}
+.tag.g{background:var(--green-dk);color:var(--green)}
+.foot{margin-top:28px;text-align:center;font-size:12px;color:var(--mut)}
+.redeem-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 16px;margin-top:20px}
+.redeem-box input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;outline:none}
+.redeem-box input:focus{border-color:var(--green)}
+.redeem-box button{width:100%;margin-top:12px;padding:12px 0;border:none;border-radius:10px;background:var(--green);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.redeem-box button:active{opacity:.85}
+.redeem-note{margin-top:12px;font-size:13px;color:var(--mut);text-align:center}
+.placeholder{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:40px 16px;text-align:center;margin-top:20px}
+.placeholder .big{font-size:34px}
+.placeholder .txt{margin-top:10px;font-size:15px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <button class="backbtn" id="backBtn" style="display:none" aria-label="返回">←</button>
+    <div>
+      <h1 id="pageTitle">河南专区</h1>
+      <div class="sub" id="pageSub">考试资料与视频 · 持续更新</div>
+    </div>
+  </div>
+</header>
+<div class="wrap" id="view"></div>
+<script>
+(function(){
+"use strict";
+var API_BASES = ["", "https://api.ycgongkao.top"];
+var apiBaseIdx = 0;
+var catsCache = null;
+
+function api(path, cb){
+  var base = API_BASES[apiBaseIdx];
+  fetch(base + "/api/henan/" + path, {cache:"no-store"}).then(function(r){
+    if(!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  }).then(function(j){ cb(null, j); }).catch(function(){
+    if(apiBaseIdx < API_BASES.length - 1){
+      apiBaseIdx++;
+      api(path, cb);
+    } else { cb(new Error("unavailable"), null); }
+  });
+}
+
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+});}
+
+var SECTIONS = ["行测","申论","面试","公基","河南特色题目"];
+var CAT_ICONS = {"国考":"🏛","省考":"📜","事业编":"🏢","军队文职":"🎖","三支一扶":"🌾","央国企":"🏭"};
+
+var view = document.getElementById("view");
+var pageTitle = document.getElementById("pageTitle");
+var pageSub = document.getElementById("pageSub");
+var backBtn = document.getElementById("backBtn");
+
+function setHeader(title, sub, showBack){
+  pageTitle.textContent = title;
+  pageSub.textContent = sub || "";
+  backBtn.style.display = showBack ? "flex" : "none";
+}
+
+function emptyBox(text){ return '<div class="empty">' + esc(text) + "</div>"; }
+
+/* ---------- 首页 ---------- */
+function renderHome(){
+  setHeader("河南专区", "考试资料与视频 · 持续更新", false);
+  view.innerHTML = '<h2 class="sect">今日更新</h2><div id="todayBox">' + emptyBox("加载中…") + "</div>" +
+    '<h2 class="sect">选择考试类型</h2><div class="cats" id="catsBox">' + emptyBox("加载中…") + "</div>" +
+    '<div style="margin-top:20px"><div class="res" onclick="location.hash=\'#/videos\'"><div class="t">🎬 视频专区</div><div class="d">行测 · 申论 · 面试 · 公基 · 河南特色题目</div></div></div>' +
+    '<div class="foot">亿成公考 · 河南专区</div>';
+  api("updates/today", function(err, j){
+    var box = document.getElementById("todayBox");
+    if(!box) return;
+    var list = (j && j.data) || [];
+    if(err || !list.length){ box.innerHTML = emptyBox("今日暂无更新"); return; }
+    box.innerHTML = list.map(function(r){
+      return '<div class="res" onclick="location.hash=\'#/resource/' + esc(r.id) + '\'"><div class="t">' + esc(r.title) + '</div><div class="d">' + esc(r.description || "") + "</div></div>";
+    }).join("");
+  });
+  loadCats(function(cats){
+    var box = document.getElementById("catsBox");
+    if(!box) return;
+    if(!cats.length){ box.innerHTML = emptyBox("暂无分类"); return; }
+    box.innerHTML = cats.map(function(c){
+      return '<div class="cat" onclick="location.hash=\'#/category/' + esc(c.id) + '\'"><div class="ico">' + (CAT_ICONS[c.name] || "📚") + '</div><div class="nm">' + esc(c.name) + '</div><div class="ct">资料 · 视频</div></div>';
+    }).join("");
+  });
+}
+
+function loadCats(cb){
+  if(catsCache) return cb(catsCache);
+  api("categories", function(err, j){
+    catsCache = (j && j.data) || [];
+    cb(catsCache);
+  });
+}
+
+/* ---------- 分类页 ---------- */
+function renderCategory(cid){
+  loadCats(function(cats){
+    var cat = null;
+    for(var i = 0; i < cats.length; i++) if(String(cats[i].id) === String(cid)) cat = cats[i];
+    if(!cat){ view.innerHTML = emptyBox("分类不存在"); return; }
+    setHeader(cat.name, "资料下载与视频课程", true);
+    view.innerHTML = '<div class="tabs"><div class="tab on" id="tabMat">资料下载专区</div><div class="tab" id="tabVid">视频专区</div></div>' +
+      '<div id="catBody">' + emptyBox("加载中…") + "</div>";
+    var cur = "mat";
+    function loadTab(){
+      document.getElementById("tabMat").className = "tab" + (cur === "mat" ? " on" : "");
+      document.getElementById("tabVid").className = "tab" + (cur === "vid" ? " on" : "");
+      var body = document.getElementById("catBody");
+      if(!body) return;
+      if(cur === "mat"){
+        body.innerHTML = emptyBox("加载中…");
+        api("resources?type=material&category_id=" + encodeURIComponent(cid), function(err, j){
+          if(!document.getElementById("catBody")) return;
+          var list = (j && j.data) || [];
+          body.innerHTML = (err || !list.length) ? emptyBox("暂无资料") : list.map(resCard).join("");
+        });
+      } else {
+        body.innerHTML = '<div class="filters" id="secFilters">' + SECTIONS.map(function(s, i){
+          return '<div class="chip' + (i === 0 ? " on" : "") + '" data-s="' + esc(s) + '">' + esc(s) + "</div>";
+        }).join("") + '</div><div id="vidList">' + emptyBox("加载中…") + "</div>";
+        var chips = body.querySelectorAll(".chip");
+        chips.forEach(function(ch){
+          ch.addEventListener("click", function(){
+            chips.forEach(function(x){ x.classList.remove("on"); });
+            ch.classList.add("on");
+            loadVids(ch.getAttribute("data-s"));
+          });
+        });
+        loadVids(SECTIONS[0]);
+      }
+      function loadVids(section){
+        var vl = document.getElementById("vidList");
+        if(!vl) return;
+        vl.innerHTML = emptyBox("加载中…");
+        api("resources?type=video&category_id=" + encodeURIComponent(cid) + "&section=" + encodeURIComponent(section), function(err, j){
+          if(!document.getElementById("vidList")) return;
+          var list = (j && j.data) || [];
+          vl.innerHTML = (err || !list.length) ? emptyBox("暂无视频") : list.map(resCard).join("");
+        });
+      }
+    }
+    document.getElementById("tabMat").addEventListener("click", function(){ cur = "mat"; loadTab(); });
+    document.getElementById("tabVid").addEventListener("click", function(){ cur = "vid"; loadTab(); });
+    loadTab();
+  });
+}
+
+function resCard(r){
+  var tags = "";
+  if(r.section) tags += '<span class="tag g">' + esc(r.section) + "</span>";
+  if(r.publish_date) tags += '<span class="tag">' + esc(String(r.publish_date).slice(0, 10)) + "</span>";
+  return '<div class="res" onclick="location.hash=\'#/resource/' + esc(r.id) + '\'"><div class="t">' + esc(r.title) + '</div>' +
+    (r.description ? '<div class="d">' + esc(r.description) + "</div>" : "") +
+    (tags ? '<div class="meta">' + tags + "</div>" : "") + "</div>";
+}
+
+/* ---------- 全局视频专区 ---------- */
+function renderVideos(){
+  setHeader("视频专区", "行测 · 申论 · 面试 · 公基 · 河南特色题目", true);
+  view.innerHTML = '<div class="filters" id="gFilters">' + SECTIONS.map(function(s, i){
+    return '<div class="chip' + (i === 0 ? " on" : "") + '" data-s="' + esc(s) + '">' + esc(s) + "</div>";
+  }).join("") + '</div><div id="gList">' + emptyBox("加载中…") + "</div>";
+  var chips = document.querySelectorAll("#gFilters .chip");
+  chips.forEach(function(ch){
+    ch.addEventListener("click", function(){
+      chips.forEach(function(x){ x.classList.remove("on"); });
+      ch.classList.add("on");
+      loadG(ch.getAttribute("data-s"));
+    });
+  });
+  loadG(SECTIONS[0]);
+  function loadG(section){
+    var gl = document.getElementById("gList");
+    if(!gl) return;
+    gl.innerHTML = emptyBox("加载中…");
+    api("resources?type=video&section=" + encodeURIComponent(section), function(err, j){
+      if(!document.getElementById("gList")) return;
+      var list = (j && j.data) || [];
+      gl.innerHTML = (err || !list.length) ? emptyBox("暂无视频") : list.map(resCard).join("");
+    });
+  }
+}
+
+/* ---------- 资源详情（占位） ---------- */
+function renderResource(rid){
+  setHeader("资源详情", "", true);
+  view.innerHTML = '<div class="placeholder"><div class="big">📦</div><div class="txt">内容待补充</div></div>';
+  api("resource/" + encodeURIComponent(rid), function(err, j){
+    if(err || !j || !j.data) return;
+    var r = j.data;
+    setHeader(r.title || "资源详情", "", true);
+  });
+}
+
+/* ---------- 兑换（静态占位，不进公共导航） ---------- */
+function renderRedeem(){
+  setHeader("兑换中心", "输入兑换码开通对应权益", true);
+  view.innerHTML = '<div class="redeem-box"><input id="redeemInput" type="text" placeholder="请输入兑换码" autocomplete="off">' +
+    '<button id="redeemBtn">立即兑换</button><div class="redeem-note">兑换功能后续开放</div></div>';
+  document.getElementById("redeemBtn").addEventListener("click", function(){
+    var inp = document.getElementById("redeemInput");
+    if(inp) inp.value = "";
+  });
+}
+
+/* ---------- 路由 ---------- */
+function parseHash(){
+  var h = location.hash.replace(/^#/, "");
+  var m;
+  if((m = h.match(/^\/category\/([A-Za-z0-9_-]+)$/))) return {v:"category", id:m[1]};
+  if((m = h.match(/^\/resource\/([A-Za-z0-9_-]+)$/))) return {v:"resource", id:m[1]};
+  if(h === "/videos") return {v:"videos"};
+  if(h === "/redeem") return {v:"redeem"};
+  return {v:"home"};
+}
+
+function render(){
+  var r = parseHash();
+  if(r.v === "category") renderCategory(r.id);
+  else if(r.v === "resource") renderResource(r.id);
+  else if(r.v === "videos") renderVideos();
+  else if(r.v === "redeem") renderRedeem();
+  else renderHome();
+  window.scrollTo(0, 0);
+}
+
+backBtn.addEventListener("click", function(){
+  var r = parseHash();
+  if(r.v === "resource" || r.v === "videos") location.hash = "#/";
+  else if(r.v === "redeem") location.hash = "#/";
+  else if(r.v === "category") location.hash = "#/";
+  else history.length > 1 ? history.back() : (location.hash = "#/");
+});
+
+window.addEventListener("hashchange", render);
+render();
+})();
+</script>
+</body>
+</html>
