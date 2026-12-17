@@ -1,4 +1,4 @@
-/* yc-account.js v19: 退出登录补清本机积分（yicheng-gk-points-v1 / points-chk），未登录不显示积分数值（12-11 站长令）；v18: cloudPut online 线 GET 拼 URL 改表单 POST（无尾斜杠 /update）——共享池超 3.2 万字符后 GET 被服务器掐断，12-05 起注册台账与注册建档写入全失败、名册冻结（v17: 退出登录补清 Cookie 兜底副本（ycgk.acc.v1）与 yicheng-gk-user-v1 显示兜底——修复「退出后一刷新老账号原样回来、安卓换号切不过去」（v16 兜底恢复逻辑与退出清理未同步导致）；v16: Cookie 兜底——部分学生浏览器「每次关闭清空 localStorage」，账号与同步码丢失导致反复登录、积分清零、弹窗重弹。现写账号时同步写一份 Cookie 副本（180 天，不含明文手机号），localStorage 缺失时从 Cookie 恢复账号并接回同步码，走既有云端绑定自愈合并，学生无感
+/* yc-account.js v20: 密码登录上线——登录=手机号+密码；老账号首次用需先设密码（不设置无法登录，与免费使用权限相关）；新用户注册必设密码；忘记密码引导联系站长微信重置；短信验证码接口后端就绪待签名报备（v19: 退出登录补清本机积分（yicheng-gk-points-v1 / points-chk），未登录不显示积分数值（12-11 站长令）；v18: cloudPut online 线 GET 拼 URL 改表单 POST（无尾斜杠 /update）——共享池超 3.2 万字符后 GET 被服务器掐断，12-05 起注册台账与注册建档写入全失败、名册冻结（v17: 退出登录补清 Cookie 兜底副本（ycgk.acc.v1）与 yicheng-gk-user-v1 显示兜底——修复「退出后一刷新老账号原样回来、安卓换号切不过去」（v16 兜底恢复逻辑与退出清理未同步导致）；v16: Cookie 兜底——部分学生浏览器「每次关闭清空 localStorage」，账号与同步码丢失导致反复登录、积分清零、弹窗重弹。现写账号时同步写一份 Cookie 副本（180 天，不含明文手机号），localStorage 缺失时从 Cookie 恢复账号并接回同步码，走既有云端绑定自愈合并，学生无感
    v15: 注册修复+面板改进——①cloudGet 区分「键不存在」与「网络故障」（v14 误判空响应为故障，12-01 18:02 起新用户全部注册失败，本版修复）；②账号面板补「退出登录」入口（与同步面板同款逻辑，两处都有退出）；③登录/注册页签对调，登录在前、注册在后；④首访强制公告弹窗下架（用户明确要求）
    v14: 同步检修——①注册/登录查云端绑定时网络失败改为重试+明确报错（fail-closed，杜绝网络抖动窗口生成新学习码造成一号两码数据分家）；②启动自愈：本机同步码与云端绑定不一致时（历史裂号设备）自动改绑到绑定码并触发拉取合并，老数据接回
    v12: 注册/登录面板拆双页签——「注册（新用户）」与「登录（老账号）」独立入口，登录只填手机号即接回账号；登录模式填到未注册手机号时自动切回注册视图并预填手机号
@@ -471,7 +471,7 @@
   /* ---------- 注册 / 登录主流程 ---------- */
   var regBusy=false;
   var regViewSwitch=null; /* 登录模式发现未注册手机号时，切回注册视图并预填手机号（openPanel 内赋值） */
-  function doRegister(phone,btn,err,nick,loginMode){
+  function doRegister(phone,btn,err,nick,loginMode,pw){
     if(regBusy)return; regBusy=true;
     var done=function(){ regBusy=false; if(btn)btn.disabled=false; };
     if(btn){btn.disabled=true;btn.textContent='提交中…';}
@@ -543,6 +543,9 @@
             regPut(key16,prov,landSrc(),ct,{pt:phone,ip:ip},function(){});
           });
         });
+        /* 写入密码（必填，注册面板已校验）；失败不阻断注册，登录时会再引导。
+           v20 修复：登录接回路径会立即 reload，异步请求会被打断——接回时改为等密码写入完成（4 秒超时兜底）再刷新 */
+        if(pw&&!adopted){ authApi('/api/auth/set',{phone:phone,pw:pw},function(){}); }
         /* 用户信息池：注册即建档（昵称/省份/学习码/尾号/计数），失败不阻断 */
         userMutate(key16,function(rec){
           /* 登录接回：保留云端已有昵称，仅在本记录没昵称时才用本次输入补；新注册：写入本次昵称 */
@@ -560,9 +563,14 @@
         if(adopted){ track('login_ok',{k:key16}); } else { track('register_ok',{k:key16,p:prov,nc:1}); }
         done();
         if(adopted){
-          /* 换设备/重复提交同一手机号：按登录处理，接回原数据交给同步层拉取 */
-          try{ sessionStorage.setItem('yc-acc-welcome','已登录：'+tail+'（该手机号已注册，已自动接回账号）'); }catch(e){}
-          location.reload();
+          /* 换设备/重复提交同一手机号：按登录处理，接回原数据交给同步层拉取；
+             若本次带了密码（注册页补填/修改），等写入完成再刷新，避免请求被 unload 打断 */
+          var goReload=function(){
+            try{ sessionStorage.setItem('yc-acc-welcome','已登录：'+tail+'（该手机号已注册，已自动接回账号）'); }catch(e){}
+            location.reload();
+          };
+          if(pw){ authApi('/api/auth/set',{phone:phone,pw:pw},function(){ goReload(); }); setTimeout(goReload,4000); }
+          else goReload();
         }else{
           closePanel();
           toast('注册成功！手机号就是你的同步码和登录码，换设备登录同一手机号即可同步；基础功能一直免费');
@@ -604,12 +612,14 @@
     if(document.body&&!ov.parentNode){
       document.body.appendChild(ov);
       document.body.appendChild(toastEl);
-      ov.addEventListener('click',function(e){ if(e.target===ov)closePanel(); });
+      ov.addEventListener('click',function(e){ if(e.target===ov&&!forceLock)closePanel(); });
     }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountUi);else mountUi();
   function toast(t){ toastEl.textContent=t; toastEl.style.display='block'; setTimeout(function(){toastEl.style.display='none'},4200); }
-  function closePanel(){ ov.classList.remove('on'); }
+  function closePanel(){ forceLock=false; ov.classList.remove('on'); }
+  /* v20 强制锁：强制设密码弹窗打开期间，点遮罩不允许关闭（不设置密码无法登录） */
+  var forceLock=false;
 
   /* ---------- 公告强推（v15 已下架：用户明确要求移除首访强制弹窗，注册引导走顶栏入口） ---------- */
   function showAnnounce(){
@@ -671,6 +681,59 @@
     });
   }
 
+  /* ---------- 密码模块 v20：后端接口封装 + 强制设密码弹窗 + 忘记密码引导 ---------- */
+  function authApi(path,data,cb){
+    try{
+      fetch('https://api.ycgongkao.top'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+        .then(function(r){return r.json().then(function(j){cb(null,j)},function(){cb(new Error('bad json'))})})
+        .catch(function(e){cb(e)});
+    }catch(e){ cb(e); }
+  }
+  /* 强制设密码弹窗：老账号首次用密码登录必经；不设置无法登录（与免费使用权限相关） */
+  function showForceSetPw(phone,errEl){
+    mountUi();
+    card.innerHTML='<h3>设置登录密码</h3>'+
+      '<div class="yc-acc-tip">你的账号 <b>手机尾号 '+esc(phone.slice(-4))+'</b> 还没设置过密码。'+
+      '<b>设置密码与之后免费使用的权限有关，必须设置后才能登录使用。</b>密码用于以后登录，请牢记。</div>'+
+      '<input id="ycFpw1" type="password" placeholder="* 设置密码（6-32位）" autocomplete="new-password">'+
+      '<input id="ycFpw2" type="password" placeholder="* 再次输入密码确认" autocomplete="new-password">'+
+      '<button class="yc-acc-btn main" id="ycFpwOk">设置并登录</button>'+
+      '<button class="yc-acc-btn ghost" id="ycFpwForgot">想不起来有没有设过？点这里</button>'+
+      '<div id="yc-acc-err"></div>';
+    ov.classList.add('on');
+    forceLock=true;
+    $('ycFpw1').focus();
+    $('ycFpwOk').addEventListener('click',function(){
+      var err=$('yc-acc-err');
+      var p1=$('ycFpw1').value, p2=$('ycFpw2').value;
+      if(p1.length<6||p1.length>32){if(err)err.textContent='密码需 6-32 位';return}
+      if(p1!==p2){if(err)err.textContent='两次密码不一致，请重新确认';return}
+      var btn=$('ycFpwOk'); if(btn){btn.disabled=true;btn.textContent='设置中…';}
+      authApi('/api/auth/set',{phone:phone,pw:p1},function(e,r){
+        if(e||(r&&r.error)){ if(btn){btn.disabled=false;btn.textContent='设置并登录';} if(err)err.textContent=(r&&r.error)||'网络不稳定，请稍后再试'; return; }
+        /* 设置成功：接回账号 */
+        doRegister(phone,btn,err,'',true);
+      });
+    });
+    $('ycFpw2').addEventListener('keydown',function(e){ if(e.key==='Enter')$('ycFpwOk').click(); });
+    $('ycFpwForgot').addEventListener('click',function(){ showForgotPw(); });
+    if(errEl)errEl.textContent='';
+  }
+  /* 忘记密码引导：联系站长微信重置（二维码占位，待站长提供后替换图片地址） */
+  function showForgotPw(){
+    mountUi();
+    card.innerHTML='<h3>忘记密码</h3>'+
+      '<div class="yc-acc-tip">别着急，账号数据都在。用微信扫描下方二维码联系站长，说明你的注册手机号，站长核实后帮你重置密码。</div>'+
+      '<div id="ycWxQr" style="width:180px;height:180px;margin:10px auto;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:#94a3b8;line-height:1.6;background:#fff">'+
+      '<img src="https://www.ycgongkao.top/wx-qr.png" alt="站长微信二维码" style="width:100%;height:100%;object-fit:contain;display:block" onerror="this.remove();var p=document.getElementById(\'ycWxQr\');if(p){p.innerHTML=\'站长微信二维码<br>（即将放上）\';p.style.border=\'2px dashed #cbd5e1\';}">'+
+      '</div>'+
+      '<div class="yc-acc-tip" style="text-align:center">重置后用新密码登录，进度积分都在</div>'+
+      '<button class="yc-acc-btn main" id="ycFpwBack">返回登录</button>';
+    ov.classList.add('on');
+    forceLock=false;
+    $('ycFpwBack').addEventListener('click',function(){ openPanel('login'); });
+  }
+
   /* ---------- 登录 / 注册面板 ---------- */
   function openPanel(mode){
     mountUi();
@@ -708,10 +771,11 @@
           '<button type="button" id="ycTabReg" style="flex:1;padding:9px 0;border-radius:999px;border:1.5px solid #e2e8f0;background:#fff;color:#475569;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit">注册（新用户）</button>'+
         '</div>'+
         '<div id="ycLoginView">'+
-          '<div class="yc-acc-tip">输入你注册过的手机号，点「登录」即接回原账号：刷题进度、错题、积分全部自动同步回来，<b>昵称不用再填</b>。换手机、换平板也是同一个手机号。</div>'+
+          '<div class="yc-acc-tip">输入注册过的手机号和密码登录，刷题进度、错题、积分全部自动同步回来。<b>还没设置过密码？输手机号点「登录」，会带你一步设置（不设置无法登录，密码与之后免费使用的权限有关）。</b></div>'+
           '<input id="ycLogPh1" placeholder="* 输入注册过的 11 位手机号（必填）" inputmode="numeric" maxlength="11" autocomplete="off">'+
-          '<input id="ycLogPh2" placeholder="* 再次输入手机号确认（必填）" inputmode="numeric" maxlength="11" autocomplete="off">'+
+          '<input id="ycLogPw" type="password" placeholder="* 输入密码（还没设置过？直接点登录）" autocomplete="current-password">'+
           '<button class="yc-acc-btn main" id="ycAccLogin">登录</button>'+
+          '<div style="text-align:right;margin-top:2px"><a href="javascript:void(0)" id="ycForgotLink" style="font-size:12.5px;color:#4f46e5;text-decoration:none">忘记密码？</a></div>'+
         '</div>'+
         '<div id="ycRegView" style="display:none">'+
           '<div class="yc-acc-tip">注册只为留一个识别码，我们不读取你的任何信息；手机号就是你唯一的识别码，注册后三端通用、进度自动同步，全部免费。</div>'+
@@ -720,6 +784,8 @@
           '<input id="ycAccPh1" placeholder="* 输入 11 位手机号（必填）" inputmode="numeric" maxlength="11" autocomplete="off">'+
           '<input id="ycAccPh2" placeholder="* 再次输入手机号确认（必填）" inputmode="numeric" maxlength="11" autocomplete="off">'+
           '<input id="ycAccNick" placeholder="* 昵称（必填，2-20字，与老师送分匹配用）" maxlength="20" autocomplete="off">'+
+          '<input id="ycAccPw" type="password" placeholder="* 设置密码（必填，6-32位，用于以后登录）" autocomplete="new-password">'+
+          '<input id="ycAccPw2" type="password" placeholder="* 再次输入密码确认（必填）" autocomplete="new-password">'+
           '<button class="yc-acc-btn main" id="ycAccOk">注册</button>'+
         '</div>'+
         '<div id="yc-acc-err"></div>'+
@@ -743,22 +809,55 @@
         var p1=($('ycAccPh1')&&$('ycAccPh1').value||'').replace(/\s/g,'');
         var p2=($('ycAccPh2')&&$('ycAccPh2').value||'').replace(/\s/g,'');
         var nk=sanitizeNick($('ycAccNick')&&$('ycAccNick').value||'');
+        var pw=($('ycAccPw')&&$('ycAccPw').value||'');
+        var pw2=($('ycAccPw2')&&$('ycAccPw2').value||'');
         if(!/^1\d{10}$/.test(p1)){if(err)err.textContent='请输入 11 位、以 1 开头的手机号';return}
         if(p1!==p2){if(err)err.textContent='两次输入不一致，请重新确认';return}
+        if(pw.length<6||pw.length>32){if(err)err.textContent='密码需 6-32 位（新用户注册必须设置密码，用于以后登录）';return}
+        if(pw!==pw2){if(err)err.textContent='两次密码不一致，请重新确认';return}
         /* 昵称校验移入 doRegister：查完云端绑定后，仅新注册强制，老账号登录免填 */
-        doRegister(p1,$('ycAccOk'),err,nk,false);
+        doRegister(p1,$('ycAccOk'),err,nk,false,pw);
       });
-      $('ycAccPh2') && $('ycAccPh2').addEventListener('keydown',function(e){ if(e.key==='Enter')$('ycAccOk').click(); });
+      $('ycAccPw2') && $('ycAccPw2').addEventListener('keydown',function(e){ if(e.key==='Enter')$('ycAccOk').click(); });
       $('ycAccLogin') && $('ycAccLogin').addEventListener('click',function(){
         var err=$('yc-acc-err');
         var p1=($('ycLogPh1')&&$('ycLogPh1').value||'').replace(/\s/g,'');
-        var p2=($('ycLogPh2')&&$('ycLogPh2').value||'').replace(/\s/g,'');
+        var pw=($('ycLogPw')&&$('ycLogPw').value||'');
         if(!/^1\d{10}$/.test(p1)){if(err)err.textContent='请输入 11 位、以 1 开头的手机号';return}
-        if(p1!==p2){if(err)err.textContent='两次输入不一致，请重新确认';return}
-        /* 登录：只认手机号；没注册过的手机号由 doRegister 自动切回注册视图 */
-        doRegister(p1,$('ycAccLogin'),err,'',true);
+        var btn=$('ycAccLogin'); if(btn){btn.disabled=true;btn.textContent='验证中…';}
+        var fin=function(){ if(btn){btn.disabled=false;btn.textContent='登录';} };
+        /* 先查云端绑定：未注册手机号切回注册视图；已注册再查密码状态 */
+        cloudGet(BIND_PRE+md5(p1),function(be,bt){
+          if(be){ fin(); if(err)err.textContent='网络不稳定，暂时连不上账号服务，请稍后再试'; return; }
+          var b=null; try{ b=bt?JSON.parse(bt):null; }catch(ex){}
+          if(!b||!b.c){
+            /* 未注册：切回注册视图（沿用原逻辑） */
+            fin();
+            if(err)err.textContent='该手机号还没注册过，已为你切到「注册」：补一个昵称和密码就完成';
+            regViewSwitch(p1);
+            return;
+          }
+          authApi('/api/auth/status',{phone:p1},function(e,st){
+            if(e){ fin(); if(err)err.textContent='网络不稳定，暂时连不上账号服务，请稍后再试'; return; }
+            if(st&&st.hasPw===false){
+              /* 老账号未设密码：进入强制设置流程（与免费使用权限相关，必须设置） */
+              fin();
+              showForceSetPw(p1,err);
+              return;
+            }
+          if(!pw){ fin(); if(err)err.textContent='请输入密码（忘记密码点下方「忘记密码」联系站长重置）'; return; }
+          authApi('/api/auth/verify',{phone:p1,pw:pw},function(e2,vr){
+            if(e2){ fin(); if(err)err.textContent='网络不稳定，暂时连不上账号服务，请稍后再试'; return; }
+            if(vr&&vr.ok){ doRegister(p1,btn,err,'',true); return; }
+            fin();
+            if(vr&&vr.noPw){ showForceSetPw(p1,err); return; }
+            if(err)err.textContent='密码不对。想不起来就点「忘记密码」联系站长重置';
+          });
+          });
+        });
       });
-      $('ycLogPh2') && $('ycLogPh2').addEventListener('keydown',function(e){ if(e.key==='Enter')$('ycAccLogin').click(); });
+      $('ycLogPw') && $('ycLogPw').addEventListener('keydown',function(e){ if(e.key==='Enter')$('ycAccLogin').click(); });
+      $('ycForgotLink') && $('ycForgotLink').addEventListener('click',function(){ showForgotPw(); });
       /* v15：登录页签在前，默认聚焦登录手机号框 */
       setTimeout(function(){ try{ $('ycLogPh1').focus(); }catch(e){} },200);
     }
@@ -851,7 +950,8 @@
       }catch(ex){}
     }
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+  /* 1216 手机端卡顿修复：账号云端同步延后4秒启动，避开首屏抢带宽（自线上v19合入，12-17） */
+  setTimeout(function(){ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot(); },4000);
 
   window.ycOpenAccount=openPanel;
   /* 供 index.html 实时心跳 / videos.html 调用的用户池计数入口 */
