@@ -346,7 +346,9 @@ var MAT_DATA = {
     ["事业编综应分类精讲与范文","HTML","9KB","申论","综应分类精讲与范文","事业编综应分类精讲与范文.html"],
     ["事业编综合应用能力分类要点","HTML","5KB","申论","综应分类要点","事业编综合应用能力分类要点.html"],
     ["事业编AE五类考点速查","HTML","5KB","公基","A-E类考点速查","事业编AE五类考点速查.html"],
-    ["综合应用能力A类命题规律与作答方法","HTML","6KB","申论","综应A类命题规律","综合应用能力A类命题规律与作答方法.html"]
+    ["综合应用能力A类命题规律与作答方法","HTML","6KB","申论","综应A类命题规律","综合应用能力A类命题规律与作答方法.html"],
+    ["A类职测专项题集·第1辑50题","HTML","24KB","行测","联考A类职测专项50题","A类职测专项题集·第1辑50题.html"],
+    ["事业单位A类职测高频考点精讲","HTML","12KB","行测","A类职测高频考点精讲","A类职测高频考点精讲.html"]
   ],
   junwen:[
     ["军队文职高频考点手册（亿成老师精编）","PDF","0.5MB","公基","国防法规+军队时政+专业科目分大类要点，15页","junwen-wenzhi.pdf","https://www.ycgongkao.top/henan/docs/junwen-wenzhi.pdf"],
@@ -380,7 +382,18 @@ var MAT_DATA = {
     ["三支一扶考前冲刺手册","HTML","8KB","公基","考前冲刺手册","三支一扶考前冲刺手册.html"],
     ["三支一扶写作素材与范文框架","HTML","5KB","申论","写作素材与范文框架","三支一扶写作素材与范文框架.html"]
   ],
-  yangqi:[["央国企招聘高频考点手册（亿成老师精编）","PDF","0.5MB","公基","EPI题型+重点企业笔试特点+面试技巧，15页","yangqi-guoqi.pdf","https://www.ycgongkao.top/henan/docs/yangqi-guoqi.pdf"],["央国企校招行测真题精选","PDF","2.4MB","行测","国网、中烟、铁路局等笔试真题"],["国企面试半结构化真题解析","DOC","1.6MB","面试","国企常见面试形式与答题要点"],["央国企公基与时政手册","PDF","2.2MB","公基","国企考编常识与时政热点"],["烟草系统笔试专项资料","PDF","1.9MB","行测","河南中烟招聘笔试题型精讲"],["电网招聘行测+专业对照表","XLS","0.7MB","公基","各省电力公司招聘要求一览"],["国企申论写作热点素材","PDF","1.2MB","申论","国企笔试申论热点素材库"]]
+  yangqi:[
+    ["央国企招聘高频考点手册（亿成老师精编）","PDF","0.5MB","公基","EPI题型+重点企业笔试特点+面试技巧，15页","yangqi-guoqi.pdf","https://www.ycgongkao.top/henan/docs/yangqi-guoqi.pdf"],
+    ["央国企招考总览","HTML","8KB","公基","央国企校招流程+考试类型+报考节奏总览","央国企招考总览.html"],
+    ["央国企行测与公考行测差异对照","HTML","4KB","行测","EPI与公考行测题型差异速查","央国企行测与公考行测差异对照.html"],
+    ["央国企行测专项题集40题","HTML","20KB","行测","央国企EPI专项40题","央国企行测专项题集40题.html"],
+    ["央国企面试要点","HTML","4KB","面试","半结构化面试要点与答题框架","央国企面试要点.html"],
+    ["中国烟草备考指南","HTML","4KB","行测","河南中烟等烟草系统笔试备考","中国烟草备考指南.html"],
+    ["国家电网备考指南","HTML","4KB","行测","国网笔试综合能力+专业类别备考","国家电网备考指南.html"],
+    ["三桶油备考指南","HTML","12KB","行测","中石油/石化/海油笔试备考指南","三桶油备考指南.html"],
+    ["运营商与铁路能源备考指南","HTML","8KB","行测","运营商/铁路/能源国企笔试备考","运营商与铁路能源备考指南.html"],
+    ["教师编央国企核心考点速记","HTML","80KB","公基","教师编+央国企核心考点速记","教师编央国企核心考点速记.html"]
+  ],
 };
 var VID_DATA = {
   guokao:[["行测数量关系高频题型精讲","12:36","行测"],["申论归纳概括满分作答思路","18:22","申论"],["结构化面试开场30秒怎么答","09:45","面试"],["公基宪法核心考点串讲","15:08","公基"],["资料分析速算实战演练","21:14","行测"],["河南热点在申论中的运用","16:40","河南特色题目"]],
@@ -434,7 +447,7 @@ CATS.forEach(function(c, ci){
   var mats = MAT_DATA[c.id] || [];
   var vids = VID_DATA[c.id] || [];
   POOL.mat[c.id] = mats.map(function(m, i){
-    return {id:c.id+"-m"+(i+1), cat:c.id, catName:c.name, title:m[0], type:m[1], size:m[2], section:m[3], desc:m[4], file:m[5]||null, url:m[6]||(m[5]?("../files/"+encodeURIComponent(m[5])):null), date:"2026-12-17", demo:!m[5]};
+    return {id:c.id+"-m"+(i+1), cat:c.id, catName:c.name, title:m[0], type:m[1], size:m[2], section:m[3], desc:m[4], file:m[5]||null, url:m[6]||(m[5]?("../files/"+encodeURIComponent(m[5])):null), date:"2026-12-18", demo:!m[5]};
   });
   POOL.vid[c.id] = vids.map(function(v, i){
     return {id:c.id+"-v"+(i+1), cat:c.id, catName:c.name, title:v[0], dur:v[1], section:v[2], desc:"视频精讲 · " + c.name + " · " + v[2], date:"2026-12-" + (16 - (i % 5)), demo:true, grad:GRADS[(ci + i) % GRADS.length], audio:CAT_INTRO_AUDIO[c.id]||null};
