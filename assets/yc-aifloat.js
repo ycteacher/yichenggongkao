@@ -12,13 +12,16 @@
   window.__YC_AIFLOAT__ = true;
 
   /* ---------- 配置 ---------- */
-  var DS = { url: 'https://api.deepseek.com/chat/completions', key: 'sk-d2fafd70e9704cd3833113d70dc2690b', model: 'deepseek-chat' };
+  var DS = { url: 'https://api.ycgongkao.top/api/ai/chat?via=deepseek', key: '', model: 'deepseek-chat' };  /* 12-15站长令：走服务器中转，前端零密钥 */
   var FB = { url: 'https://text.pollinations.ai/openai', key: '', model: 'openai' };
-  var DAILY_CAP = 1500;            /* DeepSeek 每日调用上限（熔断线），超出自动走免费通道 */
+  /* 12-18 站长令：通道稳定性重构——免费通道优先、失败自动重试并切换、DeepSeek 每日20条配额（ycgk.ai.ds.quota）、一键报错自动诊断纠错 */
+  var DS_DAILY_CAP = 20;           /* DeepSeek 每日调用上限（12-18站长令：20条/天），超出自动走免费通道 */
   var LS_POS = 'ycgk-aifloat-pos-v1';
-  var LS_USE = 'ycgk-aifloat-usage-v1';
+  var LS_USE = 'ycgk.ai.ds.quota'; /* 12-18站长令：DeepSeek 每日配额计数键 */
   var LS_HIST = 'ycgk-aifloat-hist-v1';
   var LS_OFF = 'ycgk-aifloat-off-v1';   /* 12-13：用户可永久关闭浮球（省钱），AI答疑页可重新打开 */
+  var LS_ERRLOG = 'ycgk.ai.err.log';    /* 12-18：一键报错日志（最近20条，含通道/环节/原因） */
+  var CHAIN_SEQ = ['free', 'free', 'ds', 'ds'];  /* 通道链：免费通道重试1次→DeepSeek重试1次；DS配额用尽自动跳过 */
 
   /* SYS（2026-12-12站长令调教升级：公考知识库+全站功能跳转+放开闲聊天气） */
   var SYS = '【核心身份设定】\n' +
@@ -84,7 +87,7 @@
     el.appendChild(b);
   }
 
-  /* ---------- 每日用量 ---------- */
+  /* ---------- 每日用量（12-18：仅统计 DeepSeek 通道，配额20条/天） ---------- */
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function usage() {
     try { var u = JSON.parse(localStorage.getItem(LS_USE) || '{}'); if (u.date === today()) return u.count || 0; } catch (e) {}
@@ -95,7 +98,18 @@
     try { localStorage.setItem(LS_USE, JSON.stringify({ date: today(), count: c })); } catch (e) {}
     return c;
   }
-  function dsAllowed() { return usage() < DAILY_CAP; }
+  function dsAllowed() { return usage() < DS_DAILY_CAP; }
+
+  /* ---------- 一键报错（12-18站长令）：记录通道/环节/原因，自动纠错重发 ---------- */
+  var lastErr = null;
+  function logErr(e) {
+    try {
+      var arr = JSON.parse(localStorage.getItem(LS_ERRLOG) || '[]');
+      arr.push({ t: new Date().toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }), channel: e.channel, stage: e.stage, msg: String(e.msg || '').slice(0, 120) });
+      localStorage.setItem(LS_ERRLOG, JSON.stringify(arr.slice(-20)));
+    } catch (er) {}
+  }
+  function errSummary(e) { return e.channel + '通道 · ' + e.stage + (e.msg && e.msg !== 'timeout' && e.msg !== 'empty' ? '（' + String(e.msg).slice(0, 40) + '）' : ''); }
 
   /* ---------- DOM ---------- */
   var orb, panel, log, inp, btn, hist = [];
@@ -234,33 +248,69 @@
     hist.push({ role: 'user', content: q });
     var pend = bubble('think', '萌萌在想…');
     var msgs = [{ role: 'system', content: SYS }].concat(hist.slice(-12));
-    /* 12-13 站长令：DeepSeek 欠费烧穿——Pollinations 免费通道提为第一通道，DeepSeek 降为兜底 */
-    var useDs = false;
-    ask(msgs, pend, useDs, 0);
+    /* 12-18 站长令：通道链自动切换——免费通道(重试1次)→DeepSeek(重试1次)，配额用尽自动跳过 */
+    runChain(msgs, pend, CHAIN_SEQ, 0);
   }
 
-  function ask(msgs, pend, useDs, depth) {
-    if (depth > 2) { pend.className = 'yc-af-m yc-af-ai'; pend.textContent = '网络有点抽风，再发一次就行～'; finish(); return; }
-    var ch = useDs ? DS : FB;
+  function runChain(msgs, pend, seq, idx) {
+    if (idx >= seq.length) { giveUp(pend); return; }
+    var use = seq[idx];
+    if (use === 'ds' && !dsAllowed()) { runChain(msgs, pend, seq, idx + 1); return; }
+    ask(msgs, pend, use, seq, idx);
+  }
+
+  function giveUp(pend) {
+    pend.className = 'yc-af-m yc-af-ai';
+    pend.textContent = '萌萌这会儿网络不太好，所有通道都试过了。点下面的「一键报错」，我马上自动诊断并换通道重发。';
+    var eb = document.createElement('button');
+    eb.className = 'yc-af-jump'; eb.type = 'button'; eb.textContent = '⚠ 一键报错';
+    eb.addEventListener('click', function () {
+      var e = lastErr || { channel: '未知', stage: '未知环节', msg: 'no-record' };
+      logErr(e);
+      eb.disabled = true; eb.textContent = '诊断中…';
+      /* 自动纠错：把失败通道排到链尾，优先换另一条通道重发上一条提问 */
+      var alt = (e.channel === 'DeepSeek') ? ['free', 'free', 'ds', 'ds'] : (dsAllowed() ? ['ds', 'ds', 'free', 'free'] : ['free', 'free']);
+      var q = lastQ || '你好';
+      hist.push({ role: 'user', content: q });
+      var pend2 = bubble('think', '已定位：' + errSummary(e) + '。已自动换通道重发…');
+      var msgs2 = [{ role: 'system', content: SYS }].concat(hist.slice(-12));
+      runChain(msgs2, pend2, alt, 0);
+    });
+    pend.appendChild(eb);
+    btn.disabled = false; btn.textContent = '发送';
+  }
+  var lastQ = '';
+
+  function ask(msgs, pend, use, seq, idx) {
+    var ch = use === 'ds' ? DS : FB;
+    var chName = use === 'ds' ? 'DeepSeek' : '免费';
+    if (use === 'ds') lastQ = msgs[msgs.length - 1].content; else if (!lastQ || hist[hist.length - 1] && hist[hist.length - 1].role === 'user') lastQ = msgs[msgs.length - 1].content;
     btn.disabled = true; btn.textContent = '…';
     var fin = false;
-    var timer = setTimeout(function () { fail(new Error('timeout')); }, useDs ? 30000 : 45000);
+    var timer = setTimeout(function () { fail({ channel: chName, stage: '超时', msg: 'timeout' }); }, use === 'ds' ? 30000 : 45000);
     function done() { fin = true; clearTimeout(timer); btn.disabled = false; btn.textContent = '发送'; saveHist(); }
     function fail(e) {
       if (fin) return;
-      clearTimeout(timer);
-      if (useDs) { pend.textContent = '高速通道没响应，换免费通道…'; ask(msgs, pend, false, depth + 1); }
-      else { pend.className = 'yc-af-m yc-af-ai'; pend.textContent = '这条通道也没响应，稍后再试一次吧～'; finish(); }
+      fin = true; clearTimeout(timer);
+      lastErr = e; lastQ = msgs[msgs.length - 1].content;
+      var next = idx + 1;
+      if (next < seq.length) {
+        pend.className = 'yc-af-m yc-af-think';
+        pend.textContent = chName + '通道' + e.stage + '，自动切换重试…';
+        runChain(msgs, pend, seq, next);
+      } else {
+        giveUp(pend);
+      }
     }
     function finish() { done(); }
     var headers = { 'Content-Type': 'application/json' };
     if (ch.key) headers['Authorization'] = 'Bearer ' + ch.key;
 
-    if (useDs) {
+    if (use === 'ds') {
       /* DeepSeek 流式：首字快，边出边显 */
       fetch(ch.url, { method: 'POST', headers: headers, body: JSON.stringify({ model: ch.model, temperature: 0.3, stream: true, messages: msgs }) })
         .then(function (r) {
-          if (!r.ok || !r.body) throw new Error('HTTP ' + r.status);
+          if (!r.ok || !r.body) throw { channel: chName, stage: 'HTTP ' + r.status, msg: 'http' + r.status };
           var reader = r.body.getReader(), dec = new TextDecoder(), buf = '', full = '';
           pend.className = 'yc-af-m yc-af-ai'; pend.textContent = '';
           function pump() {
@@ -274,7 +324,7 @@
                   hist.push({ role: 'assistant', content: jf.t });
                   bumpUsage(); done();
                 }
-                else fail(new Error('empty'));
+                else fail({ channel: chName, stage: '返回为空', msg: 'empty' });
                 return;
               }
               buf += dec.decode(seg.value, { stream: true });
@@ -293,12 +343,12 @@
               return pump();
             });
           }
-          pump().catch(function (e) { fail(e); });
+          pump().catch(function (e) { fail({ channel: chName, stage: '流中断', msg: String(e) }); });
         })
-        .catch(function (e) { if (!fin) fail(e); });
+        .catch(function (e) { if (!fin) fail({ channel: chName, stage: '连接失败', msg: (e && (e.message || e.reason)) || String(e) }); });
     } else {
       fetch(ch.url, { method: 'POST', headers: headers, body: JSON.stringify({ model: ch.model, temperature: 0.3, stream: false, messages: msgs }) })
-        .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error((d && d.error && d.error.message) || ('HTTP ' + r.status)); return d; }); })
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw { channel: chName, stage: 'HTTP ' + r.status, msg: (d && d.error && d.error.message) || ('http' + r.status) }; return d; }); })
         .then(function (d) {
           if (fin) return;
           var t = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
@@ -308,9 +358,9 @@
             jn.js.forEach(function (n) { appendJumpBtn(pend, n); });
             hist.push({ role: 'assistant', content: jn.t }); done();
           }
-          else fail(new Error('接口未返回内容'));
+          else fail({ channel: chName, stage: '返回为空', msg: 'empty' });
         })
-        .catch(function (e) { if (!fin) fail(e); });
+        .catch(function (e) { if (!fin) fail(e && e.channel ? e : { channel: chName, stage: '连接失败', msg: (e && (e.message || e.reason)) || String(e) }); });
     }
   }
 
