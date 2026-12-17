@@ -53,20 +53,6 @@
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  function photoWall() {
-    var h = '<div class="yc-ti-wall">';
-    TEAM.forEach(function (m) {
-      h += '<div class="yc-ti-card">' +
-        '<div class="yc-ti-ava"><img src="' + esc(m.p) + '" alt="' + esc(m.n) + '形象照" loading="lazy"></div>' +
-        '<div class="yc-ti-nm">' + esc(m.n) + '</div>' +
-        '<div class="yc-ti-tt">' + esc(m.t) + '</div>' +
-        '<div class="yc-ti-ed">' + esc(m.u) + ' · ' + esc(m.m2) + '</div>' +
-        '<div class="yc-ti-tags">' + m.tags.map(function (t) { return '<i>' + esc(t) + '</i>'; }).join('') + '</div>' +
-        '</div>';
-    });
-    return h + '</div>';
-  }
-
   function teamChips() {
     return '<div class="yc-ti-chips">' +
       '<i>10年一线公考教学经验</i><i>全国多地团队·教研支持</i><i>专注基础薄弱考生的提分路径</i>' +
@@ -77,7 +63,6 @@
   }
   function introHTML() {
     return '<div class="yc-ti">' +
-      '<div class="yc-ti-photocol"><div class="yc-ti-wallhead">团队照片墙 · 20位老师（13男7女）</div>' + photoWall() + '</div>' +
       '<div class="yc-ti-story">' + STORY + teamChips() + guideLine() + '</div>' +
       '</div>';
   }
@@ -89,35 +74,14 @@
     '.yc-ti-sec{margin-bottom:14px}' +
     '.yc-ti-sec b{display:block;font-size:15px;margin-bottom:6px}' +
     '.yc-ti-sec p{margin:0 0 8px;font-size:14px;color:#333}' +
-    '.yc-ti-wallhead{font-size:13px;color:#767676;margin:16px 0 10px;border-top:1px dashed #d9d9d9;padding-top:12px}' +
     '.yc-ti{display:flex;flex-direction:column;gap:14px}' +
-    '.yc-ti-photocol{order:1}' +
     '.yc-ti-story{order:2}' +
     '.yc-ti-chips{margin:4px 0 2px}' +
     '.yc-ti-chips i{display:inline-block;font-style:normal;font-size:12px;color:#4a5b8a;background:#eef1f8;border:1px solid #dde3f0;border-radius:999px;padding:3px 10px;margin:2px 4px 2px 0}' +
     '.yc-ti-guide{font-size:13px;color:#767676;border-top:1px dashed #d9d9d9;padding-top:10px;margin-top:10px}' +
-    '.yc-ti-wall{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}' +
-    /* 平板竖屏（<1100px 且竖屏）：保持单列，照片在上文字在下（默认即此布局） */
-    '.yc-ti-card{border:1px solid #d9d9d9;border-radius:10px;padding:12px 8px;text-align:center;background:#fff}' +
-    '.yc-ti-ava{width:88px;height:88px;margin:0 auto 8px;border-radius:12px;background:#f0f0f0;border:1px solid #d9d9d9;overflow:hidden}' +
-    '.yc-ti-ava img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}' +
-    '.yc-ti-nm{font-size:14px;font-weight:700}' +
-    '.yc-ti-tt{font-size:12px;color:#555;margin-top:2px}' +
-    '.yc-ti-ed{font-size:11px;color:#999;margin-top:1px}' +
-    '.yc-ti-tags{margin-top:6px}' +
-    '.yc-ti-tags i{display:inline-block;font-style:normal;font-size:10px;color:#666;border:1px solid #e0e0e0;border-radius:999px;padding:0 6px;margin:1px 2px 0}' +
-    '@media (min-width:768px){.yc-ti-wall{grid-template-columns:repeat(3,1fr)}}' +
-    /* 平板横屏：左右分栏（左照片/右文字） */
-    '@media (min-width:768px) and (orientation:landscape){' +
-      '.yc-ti{flex-direction:row;gap:20px;align-items:flex-start}' +
-      '.yc-ti-photocol{order:1;flex:0 0 46%}' +
-      '.yc-ti-story{order:2;flex:1}' +
-    '}' +
-    /* PC ≥1100px：居中宽卡，左照片墙（3列）/右文字，与平板明显区分 */
+    /* PC ≥1100px：居中宽卡，文字独占 */
     '@media (min-width:1100px){' +
-      '.yc-ti{max-width:1080px;margin:0 auto;flex-direction:row;gap:28px}' +
-      '.yc-ti-photocol{flex:0 0 52%}' +
-      '.yc-ti-wall{grid-template-columns:repeat(3,1fr);gap:12px}' +
+      '.yc-ti{max-width:1080px;margin:0 auto;flex-direction:column;gap:14px}' +
       '.yc-ti-title{font-size:22px}' +
     '}';
 
