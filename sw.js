@@ -56,7 +56,8 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v454→v455：刷题页全面左右分屏+资料分析入口统一+真题公式剥离数据修复+申论批改遮挡修复（2026-12-18 站长令）——①index.html：单题模式带材料/图表的题（ziliao全部、其他模块带fig或材料型题干）复用.yc-zl-split左右分屏（PC≥1024px左材料右题目，<1024px上下堆叠）；②行测题库进资料分析默认整题模式（PC模块卡与hash入口，未选难度档时），手机/平板React刷题页注入「整题模式」按钮进SPA整题分屏（body.yc-zl-mspa受限样式副本，退出还原）；③qk-ziliao/shuliang/yanyu/changshi等分片：真题公式剥离数据修复，OCR回填空洞数字并按站内模板重排，题目ID/答案/选项零改动；④qbank-index tt184→tt185；⑤shenlun.html：申论批改结果遮挡修复——交卷批阅/AI深度批阅出结果后给.sl-practice加sl-reviewed类解除左右栏吸顶（position:static），结果面板通栏完整可见可滚动，手机/平板<1024px单栏不受影响 */
 /* v455→v456：首页上下对齐整改（2026-12-18 站长令）——①落地页首屏渐变底改纯白，与下半页功能区统一无色差；②首屏内容收进与下方快捷入口同一 1200px 栏宽（padding max(24px,calc(50% - 600px))）；③首屏四张入口卡移出左栏占满整行，与下方四列网格左右边线对齐；④功能区去掉 border-top 分隔线；⑤落地页 body 白底；⑥「我们是谁」横幅落地页收进 1200px 栏宽居中，与上下内容对齐；仅 index.html/sw.js，题目数据零改动 */
 /* v456→v457：河南本土特色题上线（2026-12-18 站长令）——①henan/index.html 页首第一位新增「河南本土特色题」入口卡（真实题量336道：言语117/资料93/常识71/数量55，2016-2026，注明只收考过的原题、事业编真题暂缺补充中），点击跳主站 #/qbank?henan=1；②新增 assets/yc-henan.js v1：河南真题模式组件（exam 含「河南」过滤+年份快筛+来源标签+横幅，样式自注入）；③index.html：#/qbank?henan=1 进入河南真题模式（横幅+模块卡河南题量+空池如实提示），startQuiz/startQuizWhole 加河南过滤且不回退全量池，beginQuiz 保留 henan/year 参数，题卡与解析页展示来源标签；仅动 index.html/sw.js/henan/index.html/新文件，题目数据零改动 */
-var CACHE = 'yc-static-v457';
+/* v457→v458：河南视频区接真视频+行测题库整题模式收口（2026-12-18 站长令）——①henan/index.html 视频区接入主站真视频36支（数量关系18+资料分析18，OSS主源+COS备源双源自动切换）：国考16/省考33/事业编19个位次，点卡弹层<video>原生播放有画面有声音，详情页内嵌播放器；无真视频分类（军队文职/三支一扶/央国企）如实标「音频讲解」并加整理中提示条，不再虚构视频时长；开场音频保留作引导；②index.html：行测题库 ziliao 一律整题模式+难度档过滤（组内<3题剔除、全空不降级），河南点卡直接出题（mix四模块混合），材料面板与逐题宽图不压扁+点击放大；③qk-ziliao-05/qk-shuliang-14/qk-shuliang-15：3道题公式空洞数字写回正文（ks4-10204451、ks4-5692295、ks4-2374846，逐题核验答案吻合），题目ID/答案/选项零改动 */
+var CACHE = 'yc-static-v458';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
