@@ -153,6 +153,7 @@
   var state = {
     tab: 'shl',
     cat: '全部',
+    region: '全部',
     cur: null,        // 当前题目
     draft: '',
     review: null,     // 交卷批阅结果
@@ -366,6 +367,7 @@
   function render(){
     if(state.cur){ renderPractice(); return; }
     var bs = banks().filter(function(q){ return state.cat === '全部' || q.category === state.cat; });
+    if (state.region !== '全部') bs = bs.filter(function(q){ return (q.exam || '') === state.region; });
     var cats = ['全部'].concat(banks().map(function(q){return q.category;}).filter(function(c,i,a){return a.indexOf(c)===i;}));
     var done = bs.filter(function(q){ return (state.history[state.tab + ':' + q.id]||[]).length > 0; }).length;
     var html = '';
@@ -400,7 +402,13 @@
       html += '<p style="margin:2px 0 0;font-size:12px;color:#6B6558;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(slLastQ.title) + '</p></div>';
       html += '<button id="slResume" class="chip on" style="flex-shrink:0;">回去写</button></div>';
     }
+    var regions = ['全部'].concat(banks().map(function(q){return q.exam || '';}).filter(function(c,i,a){return c && a.indexOf(c)===i;}));
     html += '<div class="sl-chips" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;">';
+    regions.forEach(function(r){
+      html += '<button class="chip' + (state.region===r?' on':'') + '" data-region="' + esc(r) + '">' + esc(r) + '</button>';
+    });
+    html += '</div>';
+    html += '<div class="sl-chips" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">';
     cats.forEach(function(c){
       html += '<button class="chip' + (state.cat===c?' on':'') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
     });
@@ -433,6 +441,9 @@
     };
     app.querySelectorAll('[data-cat]').forEach(function(b){
       b.onclick = function(){ state.cat = b.getAttribute('data-cat'); render(); };
+    });
+    app.querySelectorAll('[data-region]').forEach(function(b){
+      b.onclick = function(){ state.region = b.getAttribute('data-region'); render(); };
     });
     app.querySelectorAll('[data-q]').forEach(function(card){
       card.onclick = function(){
