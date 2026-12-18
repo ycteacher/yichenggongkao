@@ -6706,8 +6706,10 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '@font-face{font-family:"YcBrush";src:url("./assets/fonts/MaShanZheng-sub.ttf") format("truetype");font-display:swap}',
     /* 落地页通栏：100vw 铺满，中央一个 slogan（2026-12-11 全量照搬BALA施工令） */
     /* 照抄BALA首页Hero：左右分栏，左文字右吉祥物，整体左对齐 */
-    /* 12-18站长令：首屏换纯白与下半页统一，整块收进与下方快捷入口完全相同的 1200px 栏宽（1248=1200+左右内边距），左右边线分毫不差 */
-    '.yc-landing .yc-hero{max-width:1248px;margin:0 auto;background:#FFFFFF;border:none;border-radius:0;text-align:left;padding:40px 24px 34px;margin-top:0;min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;align-content:center;flex-wrap:wrap;box-sizing:border-box;box-shadow:none;gap:0 5vw}',
+    /* 12-18站长令：首屏换纯白与下半页统一——通栏白底 + 内部 1248(=1200+左右留白) 定宽容器，
+       与下方功能区 .yc-landing-features-in 完全同构，左右边线分毫不差 */
+    '.yc-landing .yc-hero{width:100vw;margin-left:calc(50% - 50vw);background:#FFFFFF;border:none;border-radius:0;text-align:left;padding:40px 0 34px;margin-top:0;min-height:calc(100vh - 60px);box-sizing:border-box;box-shadow:none;display:flex;justify-content:center}',
+    '.yc-landing .yc-hero-in{max-width:1248px;width:100%;margin:0 auto;padding:0 24px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;align-content:center;flex-wrap:wrap;gap:0 5vw}',
     '.yc-landing .yc-hero-l{max-width:800px;margin:0;flex:1 1 760px}',
     '.yc-landing .yc-hero .yc-hero-title{margin:0 0 16px;line-height:1.12}',
     '.yc-landing .yc-hero .yc-hero-name{display:block;font-size:clamp(48px,6vw,84px);font-weight:400;font-family:"YcBrush","Ma Shan Zheng","STKaiti","KaiTi",serif;color:#1C1812;-webkit-text-fill-color:currentColor;letter-spacing:5px}',
@@ -6735,7 +6737,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-hero-mini .mini-tx b{display:block;font-size:17px;font-weight:800;color:#1F2937;line-height:1.3}',
     '.yc-hero-mini button{margin:0}',
     '@media(max-width:900px){.yc-hero-mini{grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%}}',
-    '@media(max-width:900px){.yc-landing .yc-hero{flex-direction:column;justify-content:flex-start;padding:48px 24px;gap:28px}.yc-landing .yc-hero-l{flex:1 1 auto;text-align:center;margin:0 auto}.yc-landing .yc-hero .yc-hero-ctas{justify-content:center}.yc-landing .yc-hero-glow{max-width:70vw;max-height:70vw;width:300px;height:300px}}',
+    '@media(max-width:900px){.yc-landing .yc-hero{padding:48px 0 34px}.yc-landing .yc-hero-in{flex-direction:column;justify-content:flex-start;gap:28px}.yc-landing .yc-hero-l{flex:1 1 auto;text-align:center;margin:0 auto}.yc-landing .yc-hero .yc-hero-ctas{justify-content:center}.yc-landing .yc-hero-glow{max-width:70vw;max-height:70vw;width:300px;height:300px}}',
     /* 落地页下方功能区（项目总监接手 2026-12-11：cardsBelow>0，照BALA首页全量功能入口） */
     /* 12-18站长令：上下统一纯白，去掉分隔线色差接缝 */
     '.yc-landing-features{width:100vw;margin-left:calc(50% - 50vw);background:#FFFFFF;padding:44px 24px 56px;border-top:none}',
@@ -7850,6 +7852,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var hero = el('section', 'yc-card yc-hero');
     /* 照抄BALA首页Hero：左文字（大标题拉宽）+右吉祥物logo带光晕，左对齐 */
     hero.innerHTML =
+      /* 12-18站长令：套上与下方功能区同构的 1200px 定宽内层，上下左右边线分毫不差 */
+      '<div class="yc-hero-in">' +
       '<div class="yc-hero-l">' +
         '<h1 class="yc-hero-title"><span class="yc-hero-name">亿成公考</span><span class="yc-hero-motto">千锤百炼，亿战成功<span class="yc-hero-seal"><i style="grid-column:2;grid-row:1">亿</i><i style="grid-column:2;grid-row:2">战</i><i style="grid-column:1;grid-row:1">成</i><i style="grid-column:1;grid-row:2">功</i></span></span></h1>' +
         '<p class="yc-hero-tagline">全真题备考，踏实走好上岸路 · 深耕真题，只为公考上岸。</p>' +
@@ -7866,6 +7870,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
           '<button type="button" data-u="#/special"><i class="mini-ic" style="background:#F3EAD3;color:#8F6E2C">🎯</i><span class="mini-tx"><b>行测/职测专项练习</b></span></button>' +
           '<button type="button" data-u="#/shenlun"><i class="mini-ic" style="background:#E8E4DC;color:#1C1812">📄</i><span class="mini-tx"><b>申论题库</b></span></button>' +
           '<button type="button" data-u="#/mokao"><i class="mini-ic" style="background:#E3EBE4;color:#2E4B3F">🏆</i><span class="mini-tx"><b>模考大赛</b></span></button>' +
+      '</div>' +
       '</div>';
     hero.querySelector('#ycStartLearn').addEventListener('click', function () {
       enterApp(); render(); try { window.scrollTo(0, 0); } catch (e) {}
