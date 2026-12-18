@@ -1,5 +1,6 @@
 /* ============================================================
-   亿成公考 · 手机端/平板 UI 重构 v4（yc-mobile-ui.js）
+   亿成公考 · 手机端/平板 UI 重构 v5（yc-mobile-ui.js）
+v5：合并3D入口——原「图形3D强化练习」卡改为「图推3D练习」直达 tuiliu-3d.html，全站只留一个3D入口（12-18站长令）
 v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：手机/平板同步上新）
    v3：AI面试官入口卡提到「开始刷题」正下方首位并高亮（12-11 站长令：放显眼位置）
    v2：新增「AI面试官」宽卡入口（interview.html）
@@ -236,15 +237,11 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     tt.type = 'button';
     tt.addEventListener('click', function () { proxyEntry('图形推理'); });
     home.appendChild(tt);
-    var tt3d = el('button', 'ycmb-wide', '<span class="ic">🧊</span><span class="tx"><span class="nm">图形3D强化练习</span><span class="ct">折纸盒 · 三视图 · 截面 · 立体拼合</span></span><span class="ar">›</span>');
+    /* 图推3D练习（12-18站长令：合并原「图形3D强化练习」入口，全站只留这一个3D入口，直达五模式练习台+AI拆题） */
+    var tt3d = el('button', 'ycmb-wide', '<span class="ic">🧊</span><span class="tx"><span class="nm">图推3D练习</span><span class="ct">折叠·拼合·切割·三视图·真题演练+AI拆题</span></span><span class="ar">›</span>');
     tt3d.type = 'button';
-    tt3d.addEventListener('click', function () { proxyEntry('图形3D强化练习'); });
+    tt3d.addEventListener('click', function () { location.href = './tuiliu-3d.html'; });
     home.appendChild(tt3d);
-    /* 图推3D练习（12-18站长令：手机/平板同步上新，直达五模式练习台+AI拆题） */
-    var tt3dNew = el('button', 'ycmb-wide', '<span class="ic">🧊</span><span class="tx"><span class="nm">图推3D练习</span><span class="ct">折叠·拼合·切割·三视图·真题演练+AI拆题</span></span><span class="ar">›</span>');
-    tt3dNew.type = 'button';
-    tt3dNew.addEventListener('click', function () { location.href = './tuiliu-3d.html'; });
-    home.appendChild(tt3dNew);
     var wr = el('button', 'ycmb-wide', '<span class="ic">📕</span><span class="tx"><span class="nm">错题本</span><span class="ct">未掌握错题优先重练</span></span>');
     wr.type = 'button';
     refs.badge = el('span', 'ycmb-badge zero', '0');
