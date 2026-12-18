@@ -1,5 +1,6 @@
 /* ============================================================
-   亿成公考 · 手机端/平板 UI 重构 v3（yc-mobile-ui.js）
+   亿成公考 · 手机端/平板 UI 重构 v4（yc-mobile-ui.js）
+v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：手机/平板同步上新）
    v3：AI面试官入口卡提到「开始刷题」正下方首位并高亮（12-11 站长令：放显眼位置）
    v2：新增「AI面试官」宽卡入口（interview.html）
    作用域：仅 ≤1023px 生效；PC（≥1024px）直接退出，零影响。
@@ -239,6 +240,11 @@
     tt3d.type = 'button';
     tt3d.addEventListener('click', function () { proxyEntry('图形3D强化练习'); });
     home.appendChild(tt3d);
+    /* 图推3D练习（12-18站长令：手机/平板同步上新，直达五模式练习台+AI拆题） */
+    var tt3dNew = el('button', 'ycmb-wide', '<span class="ic">🧊</span><span class="tx"><span class="nm">图推3D练习</span><span class="ct">折叠·拼合·切割·三视图·真题演练+AI拆题</span></span><span class="ar">›</span>');
+    tt3dNew.type = 'button';
+    tt3dNew.addEventListener('click', function () { location.href = './tuiliu-3d.html'; });
+    home.appendChild(tt3dNew);
     var wr = el('button', 'ycmb-wide', '<span class="ic">📕</span><span class="tx"><span class="nm">错题本</span><span class="ct">未掌握错题优先重练</span></span>');
     wr.type = 'button';
     refs.badge = el('span', 'ycmb-badge zero', '0');
