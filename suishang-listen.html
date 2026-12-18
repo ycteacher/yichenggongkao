@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>随身听 · 亿成公考</title>
+<style>
+  :root { --red:#b91c1c; --deep:#7f1d1d; --ink:#1F2937; --gray:#6b7280; --bg:#f4f6f9; --green:#15803D; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); }
+  .hero { background:linear-gradient(135deg,#0F5C2E,#15803D); color:#fff; padding:26px 20px; text-align:center; }
+  .hero h1 { font-size:22px; margin-bottom:5px; letter-spacing:1px; }
+  .hero p { font-size:13px; opacity:.92; }
+  .wrap { max-width:760px; margin:0 auto; padding:16px 14px 44px; }
+  .datebar { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .datebar .d { font-size:15px; font-weight:700; }
+  .datebar .u { font-size:12px; color:var(--gray); }
+  .cat-tabs { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+  .cat-tabs button { border:1px solid #e5e7eb; background:#fff; border-radius:999px; padding:8px 16px; font-size:14px; cursor:pointer; color:var(--ink); }
+  .cat-tabs button.on { background:var(--green); color:#fff; border-color:var(--green); font-weight:600; }
+  .cat-tabs .cnt { font-size:11px; opacity:.6; margin-left:2px; }
+  .player { background:#fff; border-radius:14px; padding:18px; box-shadow:0 2px 10px rgba(0,0,0,.06); margin-bottom:16px; }
+  .player .now { font-size:13px; color:var(--green); font-weight:600; margin-bottom:6px; }
+  .player .ttl { font-size:17px; font-weight:700; margin-bottom:12px; line-height:1.5; }
+  .player audio { width:100%; }
+  .player .ops { display:flex; gap:10px; margin-top:12px; }
+  .player .ops button { flex:1; padding:10px 0; border-radius:10px; border:none; font-size:14px; cursor:pointer; font-weight:600; }
+  .player .ops .prev { background:#f3f4f6; color:var(--ink); }
+  .player .ops .next { background:#f3f4f6; color:var(--ink); }
+  .player .ops .dl { background:var(--green); color:#fff; }
+  .list .item { background:#fff; border-radius:12px; padding:13px 16px; margin-bottom:9px; display:flex; align-items:center; gap:12px; box-shadow:0 1px 3px rgba(0,0,0,.05); cursor:pointer; transition:background .15s; }
+  .list .item:hover { background:#f0f7f1; }
+  .list .item.on { border:2px solid var(--green); }
+  .list .item .no { width:26px; height:26px; border-radius:50%; background:var(--bg); color:var(--gray); font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .list .item.on .no { background:var(--green); color:#fff; }
+  .list .item .info { flex:1; min-width:0; }
+  .list .item .t { font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .list .item .s { font-size:11px; color:var(--gray); margin-top:2px; }
+  .list .item .dur { font-size:11px; color:var(--gray); flex-shrink:0; }
+  .loading { text-align:center; color:var(--gray); padding:30px; font-size:14px; }
+  footer { text-align:center; color:#9ca3af; font-size:12px; padding:18px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>🎧 随身听 · 随心听</h1>
+  <p>通勤路上听时政 · 常识 · 高频成语 &nbsp;|&nbsp; 亿成公考 · 每日更新 · 免费开放</p>
+</div>
+<div class="wrap">
+  <div class="datebar"><span class="d" id="dateTxt">—</span><span class="u" id="upd">—</span></div>
+  <div class="cat-tabs" id="tabs"></div>
+  <div class="player">
+    <div class="now" id="now"></div>
+    <div class="ttl" id="ttl">选择一条开始收听</div>
+    <audio id="ap" controls preload="auto"></audio>
+    <div class="ops">
+      <button class="prev" onclick="step(-1)">‹ 上一条</button>
+      <button class="next" onclick="step(1)">下一条 ›</button>
+      <button class="dl" id="dlBtn" onclick="dlCur()">⬇ 下载本条</button>
+    </div>
+  </div>
+  <div class="list" id="list"><div class="loading">正在加载今日内容…</div></div>
+</div>
+<footer>内容整理自人民日报要闻·新闻联播快讯·公开备考素材 · 亿成公考 · 通勤碎片时间学时政</footer>
+<script>
+const CATS = { shizheng:{name:"今日时政",icon:"📰"}, changshi:{name:"常识考点",icon:"🧠"}, chengyu:{name:"高频成语",icon:"📖"} };
+let manifest = null, cat = "shizheng", cur = -1, filtered = [];
+
+function d(s){ const dt = new Date(s.slice(0,4)+"-"+s.slice(4,6)+"-"+s.slice(6,8)); return (dt.getMonth()+1)+"月"+dt.getDate()+"日"; }
+
+async function load() {
+  const today = new Date();
+  for (let back = 0; back < 14; back++) {
+    const dt = new Date(today.getTime() - back*86400000);
+    const key = dt.toISOString().slice(0,10).replaceAll("-","");
+    try {
+      const r = await fetch(`_ss_listen/manifest_${key}.json`);
+      if (r.ok) { manifest = await r.json(); break; }
+    } catch(e) {}
+  }
+  if (!manifest) { document.getElementById('list').innerHTML = '<div class="loading">今日内容暂未就绪，请稍后再来</div>'; return; }
+  document.getElementById('dateTxt').textContent = "📅 " + d(manifest.date);
+  document.getElementById('upd').textContent = "更新于 " + manifest.updated.replace("T"," ").slice(5,16);
+  renderTabs(); renderList();
+}
+
+function renderTabs() {
+  const counts = {};
+  manifest.items.forEach(i => counts[i.cat] = (counts[i.cat]||0)+1);
+  let h = "";
+  for (const k in CATS) h += `<button class="${cat===k?'on':''}" onclick="setCat('${k}')">${CATS[k].icon} ${CATS[k].name}<span class="cnt">${counts[k]||0}</span></button>`;
+  document.getElementById("tabs").innerHTML = h;
+}
+
+function renderList() {
+  filtered = manifest.items.filter(i => i.cat === cat);
+  document.getElementById("list").innerHTML = filtered.map((it,i) => `
+    <div class="item ${cur===i?'on':''}" onclick="play(i)">
+      <div class="no">${i+1}</div>
+      <div class="info"><div class="t">${esc(it.title)}</div><div class="s">${it.src}</div></div>
+      <div class="dur">${it.text.length>70?'约1分钟':'约30秒'}</div>
+    </div>`).join("");
+}
+
+function setCat(c) { cat = c; cur = -1; document.getElementById("ap").pause(); renderTabs(); renderList(); document.getElementById("now").textContent=""; document.getElementById("ttl").textContent="选择一条开始收听"; }
+
+function play(i) {
+  cur = i;
+  const it = filtered[i];
+  const ap = document.getElementById("ap");
+  ap.src = it.audio;
+  document.getElementById("now").textContent = CATS[it.cat].icon + " " + CATS[it.cat].name;
+  document.getElementById("ttl").textContent = it.title;
+  renderList();
+  ap.play();
+  ap.onended = () => { if (cur < filtered.length-1) play(cur+1); };
+}
+
+function step(d) { if (filtered.length) { const n = Math.min(Math.max(cur+d,0), filtered.length-1); play(n); } }
+function dlCur() { if (cur>=0) { const it = filtered[cur]; const a = document.createElement('a'); a.href = it.audio; a.download = it.audio.split('/').pop(); a.click(); } }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+load();
+</script>
+</body>
+</html>
