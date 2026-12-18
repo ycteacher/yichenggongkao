@@ -24,11 +24,13 @@
   .chan .nm { font-size:15.5px; font-weight:800; margin-top:10px; letter-spacing:.3px; }
   .chan .sub { font-size:11px; opacity:.82; margin-top:3px; }
   .chan .cnt { position:absolute; top:14px; right:14px; font-size:11px; background:rgba(255,255,255,.2); border-radius:999px; padding:2px 9px; }
-  .c1 { background:linear-gradient(135deg,#b91c1c,#7f1d1d); }
+  .c1 { background:linear-gradient(135deg,#c0392b,#7f1d1d); }
   .c2 { background:linear-gradient(135deg,#0F5C2E,#15803D); }
   .c3 { background:linear-gradient(135deg,#1d4ed8,#1e3a8a); }
   .c4 { background:linear-gradient(135deg,#b45309,#92400e); }
   .c5 { background:linear-gradient(135deg,#6d28d9,#4c1d95); }
+  .c6 { background:linear-gradient(135deg,#9f1239,#881337); }
+  .c7 { background:linear-gradient(135deg,#0f766e,#134e4a); }
   /* 最新节目 */
   .wrap { max-width:860px; margin:0 auto; padding:6px 20px 120px; }
   .list .item { background:#fff; border:1px solid #eef0f3; border-radius:14px; padding:14px 16px; margin-top:10px; display:flex; align-items:center; gap:13px; cursor:pointer; box-shadow:0 1px 5px rgba(20,30,50,.04); transition:box-shadow .15s; }
@@ -65,7 +67,7 @@
 <div class="top"><a class="back" href="./index.html">‹ 返回</a></div>
 <div class="head">
   <h1>通勤必听</h1>
-  <p>通勤路上听时政 · 常识 · 高频成语，每日更新 · 免费开放</p>
+  <p>通勤路上听时政 · 常识 · 高频成语 · 申论范文 · 规范词，每日更新 · 免费开放</p>
 </div>
 <div class="secttl" id="chanTitle" style="display:none">电台频道</div>
 <div class="chans" id="chans"></div>
@@ -92,9 +94,11 @@
 <footer>内容整理自人民日报要闻 · 新闻联播快讯 · 公开备考素材 · 亿成公考 · 通勤碎片时间学时政</footer>
 <script>
 const CATS = {
-  shizheng:{name:"每日时政热点", icon:"📰", cls:"c1", sub:"人民日报 · 联播快讯"},
-  changshi:{name:"常识随听", icon:"🧠", cls:"c2", sub:"高频考点磨耳朵"},
-  chengyu:{name:"高频成语实词", icon:"📖", cls:"c3", sub:"言语理解积累"}
+  shizheng:{name:"每日时政热点", icon:"📰", cls:"c1", sub:"当天热点与公考考点"},
+  changshi:{name:"常识随听", icon:"🧠", cls:"c2", sub:"按小主题串联常识"},
+  chengyu:{name:"高频成语实词", icon:"📖", cls:"c3", sub:"常用语置与义辨析"},
+  fanwen:{name:"申论范文赏析", icon:"✍️", cls:"c6", sub:"立意 · 结构与论证"},
+  guifanci:{name:"申论规范词", icon:"🗂️", cls:"c7", sub:"规范用法与例句"}
 };
 let manifest = null, cat = null, cur = -1, filtered = [];
 
