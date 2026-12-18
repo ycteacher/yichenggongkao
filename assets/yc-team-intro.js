@@ -1,5 +1,6 @@
 /*
-  yc-team-intro.js v1（2026-12-14 施工令·模块一信任背书）
+  yc-team-intro.js v2（2026-12-18 站长令：文案重写通顺、删拆字解释、亿成老师板块配本人照片）
+  v1（2026-12-14 施工令·模块一信任背书）
   团队介绍单一内容源：进站必读页（mustread.html）展开区与菜鸟专区工作台浮层（shuliang-newbie.html）共用。
   - 纯展示，不卡任何做题进度，不放测试题。
   - 中性线框风格，自带样式，不依赖任何框架/CDN。
@@ -36,7 +37,10 @@
   var STORY =
     '<h3 class="yc-ti-title">我们是谁？为什么做这个网站？</h3>' +
     '<div class="yc-ti-sec"><b>亿成老师是谁</b>' +
-    '<p>他叫亿成——亿，亿万的亿；成，成功的成。大家常叫“成哥”，所以也叫亿成老师。亿成老师修了新闻学、心理学双学位，公考从业10年，团队遍布全国各地，一直想给全国考生做实事，河南只是侧重点之一。</p></div>' +
+    '<div class="yc-ti-founder">' +
+      '<img class="yc-ti-founder-img" src="assets/team/t01-v2.jpg" alt="亿成老师" loading="lazy">' +
+      '<div class="yc-ti-founder-txt"><p>他叫亿成，大家常叫“成哥”。新闻学、心理学双学位，公考从业10年，带出一支遍布全国的实战教师团队。做这个网站，就是想把这些年做教研的那股死磕劲儿，用在每一个想上岸的普通考生身上。</p></div>' +
+    '</div></div>' +
     '<div class="yc-ti-sec"><b>我们怎么教</b>' +
     '<p>不讲花里胡哨的“秒杀”，只教零基础能听懂、考场上敢下笔的“最笨第一步”。专门照顾数学基础差、离开学校久、33岁以上、看到数量关系就想跳过的同学。</p>' +
     '<p>做这个站不是为了营销套路，是想帮每个想上岸的同学稳稳拿到保底分。</p></div>' +
@@ -73,6 +77,10 @@
     '.yc-ti-title{font-size:19px;font-weight:800;margin:0 0 14px}' +
     '.yc-ti-sec{margin-bottom:14px}' +
     '.yc-ti-sec b{display:block;font-size:15px;margin-bottom:6px}' +
+    '.yc-ti-founder{display:flex;flex-direction:column;gap:10px;margin-bottom:8px}' +
+    '.yc-ti-founder-img{width:112px;height:112px;object-fit:cover;object-position:center top;border-radius:14px;border:1px solid #e2e6ee;background:#f4f6fa;align-self:center}' +
+    '.yc-ti-founder-txt p{margin:0}' +
+    '@media (min-width:640px){.yc-ti-founder{flex-direction:row;align-items:flex-start;gap:16px}.yc-ti-founder-img{width:128px;height:128px;flex:0 0 auto;align-self:flex-start}}' +
     '.yc-ti-sec p{margin:0 0 8px;font-size:14px;color:#333}' +
     '.yc-ti{display:flex;flex-direction:column;gap:14px}' +
     '.yc-ti-story{order:2}' +

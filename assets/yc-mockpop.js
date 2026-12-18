@@ -1,4 +1,9 @@
-/* yc-mockpop.js v7: 模考大赛活动弹窗（2026-12-20 周日 17:00 开考）
+/* yc-mockpop.js v8: 模考大赛活动弹窗（2026-12-20 周日 17:00 开考）
+   v8（2026-12-18 站长令「关一次就别再弹了」）：
+   ①× / 「先逛逛」/ 点遮罩关闭后，写 localStorage 永久标记（yc-mockpop-closed-v1），
+     之后永不自动弹；主动入口（模考页/侧边栏 YCMockPop.show()）不受影响；
+   ②主按钮「去报名」点击仅本次不再弹（sessionStorage），不写永久标记——
+     用户是去报名不是拒绝，若未报名成功返回后仍可看到入口提醒。
    v7（2026-12-18 站长令「一会儿弹一次，我自己都烦了」）：
    ①恢复会话频控：本次浏览（sessionStorage）自动弹只弹一次；
    ②× / 「先逛逛」/ 点遮罩关闭后，本次浏览不再自动弹（写 sessionStorage，
@@ -19,6 +24,7 @@
   if (window.__ycMockPop) return; window.__ycMockPop = 1;
   var SRC = 'yc-mock-src';
   var SESS = 'yc-mockpop-sess'; /* v7：本次浏览已关闭标记（sessionStorage，关标签页即失效） */
+  var CLOSED = 'yc-mockpop-closed-v1'; /* v8：永久关闭标记（localStorage，×/先逛逛/遮罩关闭一次后永不自动弹） */
   var START = new Date('2026-12-20T17:00:00+08:00').getTime();
   var END   = new Date('2026-12-20T19:00:00+08:00').getTime();
   /* 首届模考大赛获奖名单（与 mokao.html 公布口径一致，手机号脱敏） */
@@ -96,14 +102,15 @@
       if(!document.getElementById('yc-mockpop')){ clearInterval(iv); return; }
       tick();
     }, 1000);
-    /* v7：关闭即记会话标记，本次浏览不再自动弹（站长令 2026-12-18） */
-    function close(){
+    /* v8：×/先逛逛/遮罩=永久关闭（localStorage）；主按钮=仅本次（站长令 2026-12-18） */
+    function close(forever){
       var el=document.getElementById('yc-mockpop'); if(el) el.parentNode.removeChild(el); clearInterval(iv);
       try{ sessionStorage.setItem(SESS,'1'); }catch(e){}
+      if(forever){ try{ localStorage.setItem(CLOSED,'1'); }catch(e){} }
     }
-    ov.querySelector('#yc-mockpop-x').addEventListener('click', close);
-    ov.querySelector('#yc-mockpop-no').addEventListener('click', close);
-    ov.addEventListener('click', function(e){ if(e.target===ov) close(); });
+    ov.querySelector('#yc-mockpop-x').addEventListener('click', function(){ close(true); });
+    ov.querySelector('#yc-mockpop-no').addEventListener('click', function(){ close(true); });
+    ov.addEventListener('click', function(e){ if(e.target===ov) close(true); });
     ov.querySelector('#yc-mockpop-go').addEventListener('click', function(){
       track('mock_popup_click');
       lss(SRC, 'popup');
@@ -127,13 +134,14 @@
     var ov = document.getElementById('yc-mockpop');
     if (ov && !/mokao/.test(location.hash || '')) ov.remove();
   });
-  /* v7 自动弹：延迟2.5秒，本次浏览最多弹一次；关过（×/先逛逛/遮罩）本次不再弹；
-     仅已报名/答题中/考后跳过。主动入口 YCMockPop.show() 不受会话标记限制 */
+  /* v8 自动弹：延迟2.5秒；×/先逛逛/遮罩关闭一次后永久不再自动弹（localStorage）；
+     仅已报名/答题中/考后跳过。主动入口 YCMockPop.show() 不受关闭标记限制 */
   function autoShow(){
     try{
       if (phase()==='after') return;
       if (registered()) return;
       if (inExamView()) return;
+      try{ if (localStorage.getItem(CLOSED)==='1') return; }catch(e){}
       try{ if (sessionStorage.getItem(SESS)==='1') return; }catch(e){}
       if (document.getElementById('yc-mockpop')) return;
       show();
