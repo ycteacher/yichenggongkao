@@ -6706,8 +6706,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '@font-face{font-family:"YcBrush";src:url("./assets/fonts/MaShanZheng-sub.ttf") format("truetype");font-display:swap}',
     /* 落地页通栏：100vw 铺满，中央一个 slogan（2026-12-11 全量照搬BALA施工令） */
     /* 照抄BALA首页Hero：左右分栏，左文字右吉祥物，整体左对齐 */
-    /* 12-18站长令：首屏换纯白与下半页统一，内容收进同一 1200px 栏宽，上下左右边线对齐 */
-    '.yc-landing .yc-hero{width:100vw;margin-left:calc(50% - 50vw);background:#FFFFFF;border:none;border-radius:0;text-align:left;padding:40px max(24px,calc(50% - 600px)) 34px;margin-top:0;min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;align-content:center;flex-wrap:wrap;box-sizing:border-box;box-shadow:none;gap:0 5vw}',
+    /* 12-18站长令：首屏换纯白与下半页统一，整块收进与下方快捷入口完全相同的 1200px 栏宽（1248=1200+左右内边距），左右边线分毫不差 */
+    '.yc-landing .yc-hero{max-width:1248px;margin:0 auto;background:#FFFFFF;border:none;border-radius:0;text-align:left;padding:40px 24px 34px;margin-top:0;min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;align-content:center;flex-wrap:wrap;box-sizing:border-box;box-shadow:none;gap:0 5vw}',
     '.yc-landing .yc-hero-l{max-width:800px;margin:0;flex:1 1 760px}',
     '.yc-landing .yc-hero .yc-hero-title{margin:0 0 16px;line-height:1.12}',
     '.yc-landing .yc-hero .yc-hero-name{display:block;font-size:clamp(48px,6vw,84px);font-weight:400;font-family:"YcBrush","Ma Shan Zheng","STKaiti","KaiTi",serif;color:#1C1812;-webkit-text-fill-color:currentColor;letter-spacing:5px}',
