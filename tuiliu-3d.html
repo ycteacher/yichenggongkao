@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图推 3D 练习 · 亿成公考</title>
+<style>
+  :root{--red:#c8102e;--gold:#b8860b;--bg:#f6f4ef;--card:#fff;--line:#e8e2d5;--ink:#2b2b2b;--sub:#7a736a}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px}
+  .wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+  header{background:linear-gradient(135deg,#8e0e24,#c8102e 60%,#e25563);color:#fff;padding:24px 16px 40px;margin:0 0 -24px}
+  .head-inner{max-width:860px;margin:0 auto;text-align:center}
+  .logo{font-size:20px;font-weight:900;letter-spacing:2px}
+  .logo small{font-size:12px;font-weight:400;opacity:.8;margin-left:8px}
+  .head-title{font-size:23px;font-weight:800;margin-top:8px}
+  .head-sub{opacity:.85;font-size:13px;margin-top:5px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 1px 4px rgba(60,40,10,.05)}
+  .card+.card{margin-top:14px}
+  .card h2{font-size:16px;display:flex;align-items:center;gap:8px}
+  .card h2::before{content:"";width:4px;height:16px;background:var(--red);border-radius:2px}
+  .muted{color:var(--sub);font-size:13px}
+  .qbox{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .net{flex:0 0 auto}
+  .net svg{display:block;background:#fffdf6;border:1px solid var(--line);border-radius:8px}
+  .nettext{font-size:12px;color:var(--sub);text-align:center;margin-top:4px}
+  .right{flex:1;min-width:220px}
+  .stem{font-weight:700;font-size:15px;line-height:1.8;margin-bottom:10px}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:14px;font-weight:600;transition:.12s;background:#fffdf9}
+  .opt:hover{border-color:#d8a24a}
+  .opt.on{border-color:var(--red);background:#fdf0f2;color:var(--red)}
+  .opt.ok{border-color:#2e9e5b;background:#eef7f0;color:#1e7a45}
+  .opt.bad{border-color:#c8102e;background:#fdf0f2;color:var(--red)}
+  .explain{display:none;margin-top:12px;background:#f6f1e6;border-radius:10px;padding:12px;font-size:13.5px;line-height:1.9}
+  .explain.on{display:block}
+  .explain b{color:var(--red)}
+  .canvasbox{text-align:center;margin-top:6px}
+  canvas{cursor:grab;touch-action:none;background:radial-gradient(circle at 50% 38%,#fdfbf4,#efe9da);border-radius:12px;border:1px solid var(--line);max-width:100%}
+  canvas:active{cursor:grabbing}
+  .caphint{font-size:12px;color:var(--sub);margin-top:6px}
+  .btnrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .btn{background:linear-gradient(135deg,#e8b04b,#c8102e);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:14px;font-weight:800;cursor:pointer}
+  .btn:disabled{opacity:.5;cursor:wait}
+  .btn.ghost{background:#f4efe6;color:var(--ink)}
+  .progress{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .pdot{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:#efe9da;color:var(--sub);cursor:pointer;border:1.5px solid transparent}
+  .pdot.cur{border-color:var(--red);color:var(--red)}
+  .pdot.done{background:#e5f2e9;color:#1e7a45}
+  .pdot.wrong{background:#fbe4e7;color:var(--red)}
+  .scorebar{display:none;margin-top:14px;padding:12px;border-radius:10px;background:#f6f1e6;font-weight:700;text-align:center}
+  .scorebar.on{display:block}
+  .foot-note{text-align:center;color:#a89f92;font-size:12px;margin-top:26px;line-height:1.9}
+  a.lk{color:#8a6d1f}
+  @media(max-width:640px){.net svg{max-width:46vw}.stem{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="logo">亿成公考<small>ycgongkao.top</small></div>
+    <div class="head-title">图推 3D 练习</div>
+    <div class="head-sub">对照题图，动手旋转验证空间判断</div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="card">
+    <h2>练习进度</h2>
+    <div class="progress" id="dots"></div>
+    <div class="scorebar" id="scorebar"></div>
+  </div>
+  <div class="card">
+    <h2 id="qTitle">第 1 题 · 展开图折叠判断</h2>
+    <div class="qbox">
+      <div class="net" id="netBox"></div>
+      <div class="right">
+        <div class="stem" id="stem"></div>
+        <div class="opts" id="opts"></div>
+        <div class="explain" id="explain"></div>
+        <div class="btnrow">
+          <button class="btn" id="nextBtn" disabled>下一题</button>
+          <button class="btn ghost" id="resetBtn">重新开始</button>
+        </div>
+      </div>
+    </div>
+    <div class="canvasbox">
+      <canvas id="c3d" width="360" height="300"></canvas>
+      <div class="caphint">🖱️ 按住左右拖动旋转立方体 · 每一面都标着展开图对应格的图案，拖到不同角度逐一核对</div>
+    </div>
+  </div>
+  <div class="foot-note">拖动 3D 立方体对照展开图作答 · 技巧：先定「底面基准」格，再数对面<br>
+  <a class="lk" href="https://ycteacher.github.io/yichenggongkao/">← 返回站点首页</a> ·
+  <a class="lk" href="https://ycteacher.github.io/yichenggongkao/ai-review.html">AI 批改记录</a> ·
+  <a class="lk" href="https://ycteacher.github.io/yichenggongkao/shenlun-words.html">申论规范词</a></div>
+</div>
+<script>
+/* ============ 题库：展开图（6格图案）→ 3D折叠判断 ============ */
+var LABELS = { A:'A面', x:'叉', o:'圆', S:'单斜线', D:'双斜线', blank:'空白', b:'黑白三角', R:'黑白矩形', c:'折线', v:'尖角', t:'侧三角' };
+
+/* 立方体6面：后面/右面/前面/左面/顶面/底面（轴向 ±1） */
+var FACES = [
+  {n:[-1,1,1]},{n:[1,1,1]},{n:[1,-1,1]},{n:[-1,-1,1]},{n:[-1,1,-1]},{n:[-1,-1,-1]}
+];
+
+/* 12 道练习：net=展开图格子坐标，faces=每格图案，ask=题干，opts/ans/why 见下 */
+var QUESTIONS = [
+  { type:'对面',
+    net:[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],
+    faces:{'0,0':'A','1,0':'D','1,1':'S','2,1':'D','2,2':'c','3,2':'v'},
+    ask:'该展开图（阶梯型 2-2-2）折叠成正方体后，与「A面」相对的是？',
+    opts:['尖角','双斜线','折线','空白'], ans:0,
+    why:'A(0,0)格为折叠基准面；阶梯型对角折叠，与基准面相对的是对角线最远端格——[3,2]尖角。先定基准面，再沿折叠方向数对面。' },
+  { type:'上盖',
+    net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+    faces:{'1,0':'x','0,1':'o','1,1':'b','2,1':'blank','3,1':'blank','3,2':'t'},
+    ask:'按 1-4-1 型折叠，「上面」是哪个面？',
+    opts:['黑白三角','空白','叉','圆'], ans:2,
+    why:'1-4-1 型：上下两端的格互为「盖面」——[1,0]叉面为上盖，[3,2]侧三角为下盖，中间一行四格为侧面。' },
+  { type:'相邻',
+    net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+    faces:{'1,0':'x','0,1':'S','1,1':'R','2,1':'blank','3,1':'blank','3,2':'t'},
+    ask:'折叠后，「斜线」与哪个面相邻？',
+    opts:['黑白矩形','空白','侧三角','空白格'], ans:0,
+    why:'斜线[0,1]与同行右邻的黑白矩形[1,1]折叠后共棱相邻；空白格隔一格、侧三角在下盖位，均不共棱。' },
+  { type:'对面',
+    net:[[0,0],[1,0],[2,0],[3,0],[3,1],[3,2]],
+    faces:{'0,0':'A','1,0':'o','2,0':'S','3,0':'D','3,1':'c','3,2':'v'},
+    ask:'「一行四格+同侧竖列」型折叠后，与「A面」相对的是？',
+    opts:['空白','尖角','单斜线','折线'], ans:2,
+    why:'四格环带 A-o-S-D 环绕成筒：对面隔两格——A↔S、o↔D；竖列两格 c、v 互为上下盖。' },
+  { type:'对面',
+    net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+    faces:{'1,0':'o','0,1':'x','1,1':'S','2,1':'D','3,1':'blank','3,2':'c'},
+    ask:'折叠成立方体后，「圆」的「对面」是？',
+    opts:['空白','折线','叉','尖角'], ans:1,
+    why:'1-4-1 型上下盖互为对面：上盖[1,0]圆，下盖[3,2]折线，故圆的相对面是折线。' },
+  { type:'上面',
+    net:[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],
+    faces:{'0,0':'o','1,0':'x','1,1':'S','2,1':'D','2,2':'blank','3,2':'v'},
+    ask:'阶梯型 2-2-2 折叠后，哪个面在最上面？',
+    opts:['空白','尖角','圆','叉'], ans:1,
+    why:'阶梯型对角折叠：基准面[0,0]朝下，对角线另一端[3,2]朝上，故尖角在最上面。' },
+  { type:'相邻',
+    net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+    faces:{'1,0':'D','0,1':'A','1,1':'o','2,1':'S','3,1':'blank','3,2':'b'},
+    ask:'折叠后，「圆」所在面与哪个面相邻？',
+    opts:['空白','尖角','黑白三角','双斜线'], ans:3,
+    why:'圆[1,1]与上方的双斜线[1,0]、左边的A[0,1]、右边的单斜线[2,1]折叠后相邻成立；空白格[3,1]隔一格不相邻，尖角、侧三角在不同盖位。' },
+  { type:'对面',
+    net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+    faces:{'1,0':'b','0,1':'c','1,1':'x','2,1':'S','3,1':'D','3,2':'o'},
+    ask:'下列哪组是相对面？',
+    opts:['黑白三角-空白','折线-单斜线','叉-双斜线','圆-空白'], ans:2,
+    why:'1-4-1 型：上下盖（黑白三角[1,0]↔圆[3,2]）互为对面；行内隔两格也相对——折线[0,1]↔单斜线[2,1]、叉[1,1]↔双斜线[3,1]。' },
+  { type:'上面',
+    net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+    faces:{'1,0':'t','0,1':'S','1,1':'D','2,1':'A','3,1':'o','3,2':'blank'},
+    ask:'立体中「A面」朝下时，哪个面朝上？',
+    opts:['空白','圆','侧三角','单斜线'], ans:3,
+    why:'A[2,1]所在环带的位置对面是[0,1]单斜线格——A 朝下时，与它相对的单斜线面朝上。' },
+  { type:'对面',
+    net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+    faces:{'1,0':'blank','0,1':'v','1,1':'o','2,1':'S','3,1':'D','3,2':'A'},
+    ask:'「空白」面折叠后与哪个面相对？',
+    opts:['A面','圆','空白','双斜线'], ans:0,
+    why:'空白[1,0]为上盖，与其相对的正是对角最远端的[3,2]A面——相邻排除法验证：空白相邻格为[0,1][1,1][2,1][3,1]四个，唯一不相邻的就是[3,2]。' },
+  { type:'相邻',
+    net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+    faces:{'1,0':'o','0,1':'S','1,1':'blank','2,1':'D','3,1':'c','3,2':'v'},
+    ask:'与「空白」相邻的面中，有几个有图案？',
+    opts:['2个','3个','4个','1个'], ans:1,
+    why:'空白[1,1]相邻：上盖圆[1,0]、左侧单斜线[0,1]、右侧双斜线[2,1]，共 3 个相邻面且全部有图案；下方盖尖角不共棱。' },
+  { type:'后面',
+    net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+    faces:{'1,0':'D','0,1':'c','1,1':'v','2,1':'o','3,1':'A','3,2':'blank'},
+    ask:'折叠后与「尖角」相对的是？',
+    opts:['A面','空白','圆','折线'], ans:1,
+    why:'[1,1]尖角为折叠基准面，其「对面」是对角最远端[3,2]空白面。' }
+];
+
+/* ============ 展开图 SVG ============ */
+function patSVG(p){
+  var pats = {
+    A:'<text x="50" y="58" font-size="34" font-weight="900" text-anchor="middle" fill="#c8102e">A</text>',
+    x:'<path d="M28 30 L72 70 M28 70 L72 30" stroke="#444" stroke-width="6" stroke-linecap="round"/>',
+    o:'<circle cx="50" cy="50" r="24" fill="#444"/>',
+    S:'<path d="M26 62 L74 38" stroke="#444" stroke-width="7" stroke-linecap="round"/>',
+    D:'<path d="M26 54 L74 30 M26 62 L74 38" stroke="#444" stroke-width="6" stroke-linecap="round"/>',
+    blank:'',
+    b:'<polygon points="50,20 80,64 20,64" fill="#444"/><polygon points="50,20 50,64 20,64" fill="#fff"/>',
+    R:'<rect x="20" y="30" width="60" height="40" fill="#444"/><rect x="20" y="30" width="30" height="40" fill="#fff"/>',
+    c:'<path d="M28 44 Q50 22 72 44 Q50 62 28 44" fill="none" stroke="#444" stroke-width="6"/>',
+    v:'<path d="M26 66 Q50 16 74 66" fill="none" stroke="#444" stroke-width="6"/>',
+    t:'<polygon points="50,16 82,50 18,50" fill="#444"/>'
+  };
+  return pats[p] || '';
+}
+function drawNet(q){
+  var box = '';
+  q.net.forEach(function(c){
+    box += '<rect x="'+(c[0]*52)+'" y="'+(c[1]*52)+'" width="52" height="52" fill="#fff" stroke="#c9bfa8" stroke-width="2"/>';
+  });
+  q.net.forEach(function(c){
+    var p = q.faces[c[0]+','+c[1]] || 'blank';
+    box += '<g transform="translate('+(c[0]*52)+','+(c[1]*52)+')">' + patSVG(p) + '</g>';
+  });
+  document.getElementById('netBox').innerHTML =
+    '<svg width="260" height="156" viewBox="0 0 208 156">' + box + '</svg>' +
+    '<div class="nettext">展开图（6面正方体）</div>';
+}
+
+/* ============ 3D 立方体（可拖拽旋转） ============ */
+var cv = document.getElementById('c3d'), ctx = cv.getContext('2d');
+var rot = {x:-0.45, y:0.6}, dragging = false, lastX = 0, lastY = 0;
+var curQ = 0, answered = [], doneCount = 0, correct = 0;
+var cubeLabels = ['','','','','','']; /* 6面标签，由当前题展开图映射 */
+
+function project(p){
+  var cy = Math.cos(rot.x), sy = Math.sin(rot.x), cY = Math.cos(rot.y), sY = Math.sin(rot.y);
+  var x1 = p[0]*cY - p[2]*sY;
+  var z1 = p[0]*sY + p[2]*cY;
+  var y2 = p[1]*cy - z1*sy;
+  var z2 = p[1]*sy + z1*cy;
+  var d = 5.5, f = 120;
+  return { x: 180 + x1*f/d, y: 150 - y2*f/d, z: z2 };
+}
+function tangents(n){
+  /* 面法向 n，两个切向单位向量 */
+  var ax = Math.abs(n[0]), ay = Math.abs(n[1]), az = Math.abs(n[2]);
+  var t1 = ax >= ay && ax >= az ? [0,1,0] : (ay >= az ? [1,0,0] : [0,1,0]);
+  return [t1, [n[1]*t1[2]-n[2]*t1[1], n[2]*t1[0]-n[0]*t1[2], n[0]*t1[1]-n[1]*t1[0]]];
+}
+function mapFaces(q){
+  /* 展开图→立方体6面：net[0]=底面基准，最远格=顶面，中间四格按顺序填侧面（左前右后） */
+  var base = q.net[0];
+  var far = q.net.reduce(function(a,b){ return (Math.abs(b[0])+Math.abs(b[1]) > Math.abs(a[0])+Math.abs(a[1])) ? b : a; }, base);
+  var sides = q.net.slice(1).filter(function(c){ return c !== far; });
+  cubeLabels = ['','','','','',''];
+  cubeLabels[5] = LABELS[q.faces[base[0]+','+base[1]] || ''];
+  cubeLabels[4] = LABELS[q.faces[far[0]+','+far[1]] || ''];
+  /* 侧面顺序：sides[0]→左面,[1]→前面,[2]→右面,[3]→后面（FACES索引 3,2,0,1） */
+  var sideOrder = [3,2,0,1];
+  for (var i = 0; i < Math.min(sides.length, 4); i++){
+    cubeLabels[sideOrder[i]] = LABELS[q.faces[sides[i][0]+','+sides[i][1]] || ''];
+  }
+}
+function draw3D(){
+  ctx.clearRect(0,0,360,300);
+  var quads = FACES.map(function(f,i){
+    var t = tangents(f.n), c = project(f.n);
+    var quad = [
+      project([f.n[0]+t[0][0]*0.5+t[1][0]*0.5, f.n[1]+t[0][1]*0.5+t[1][1]*0.5, f.n[2]+t[0][2]*0.5+t[1][2]*0.5]),
+      project([f.n[0]-t[0][0]*0.5+t[1][0]*0.5, f.n[1]-t[0][1]*0.5+t[1][1]*0.5, f.n[2]-t[0][2]*0.5+t[1][2]*0.5]),
+      project([f.n[0]-t[0][0]*0.5-t[1][0]*0.5, f.n[1]-t[0][1]*0.5-t[1][1]*0.5, f.n[2]-t[0][2]*0.5-t[1][2]*0.5]),
+      project([f.n[0]+t[0][0]*0.5-t[1][0]*0.5, f.n[1]+t[0][1]*0.5-t[1][1]*0.5, f.n[2]+t[0][2]*0.5-t[1][2]*0.5])
+    ];
+    return { i:i, z:c.z, quad:quad, c:c };
+  }).sort(function(a,b){ return a.z - b.z; });
+  var shade = ['#e8e2d2','#f0eadb','#ffffff','#efe9da','#faf7f0','#e5dfce'];
+  quads.forEach(function(qq){
+    ctx.beginPath();
+    qq.quad.forEach(function(p,i){ if(i===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y); });
+    ctx.closePath(); ctx.fillStyle = shade[qq.i]; ctx.fill();
+    ctx.strokeStyle = '#b7ab90'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#3d3830'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(cubeLabels[qq.i], qq.c.x, qq.c.y + 5);
+  });
+}
+cv.addEventListener('pointerdown', function(e){ dragging = true; lastX = e.clientX; lastY = e.clientY; });
+window.addEventListener('pointerup', function(){ dragging = false; });
+cv.addEventListener('pointermove', function(e){
+  if (!dragging) return;
+  rot.y += (e.clientX - lastX) * 0.01;
+  rot.x += (e.clientY - lastY) * 0.01;
+  rot.x = Math.max(-1.4, Math.min(1.4, rot.x));
+  lastX = e.clientX; lastY = e.clientY; draw3D();
+});
+setInterval(function(){ if (!dragging){ rot.y += 0.004; draw3D(); } }, 40);
+
+/* ============ 题目流程 ============ */
+function renderQ(i){
+  curQ = i; var q = QUESTIONS[i];
+  document.getElementById('qTitle').textContent = '第 ' + (i+1) + ' 题 · ' + q.type;
+  document.getElementById('stem').textContent = q.ask;
+  drawNet(q); mapFaces(q); draw3D();
+  var box = document.getElementById('opts'); box.innerHTML = '';
+  q.opts.forEach(function(o, k){
+    var d = document.createElement('div'); d.className = 'opt'; d.textContent = o;
+    d.onclick = function(){ answer(k, d); };
+    box.appendChild(d);
+  });
+  var ex = document.getElementById('explain');
+  ex.classList.remove('on'); ex.innerHTML = '<b>解析：</b>' + q.why;
+  document.getElementById('nextBtn').disabled = (answered[i] == null);
+  renderDots();
+}
+function answer(k, el){
+  if (answered[curQ] != null) return;
+  var q = QUESTIONS[curQ], ok = (k === q.ans);
+  answered[curQ] = ok; doneCount++; if (ok) correct++;
+  document.querySelectorAll('#opts .opt').forEach(function(o, i){
+    o.classList.add('on');
+    if (i === q.ans) o.classList.add('ok'); else if (i === k) o.classList.add('bad');
+    o.onclick = null;
+  });
+  document.getElementById('explain').classList.add('on');
+  document.getElementById('nextBtn').disabled = false;
+  renderDots();
+}
+function renderDots(){
+  var box = document.getElementById('dots'); box.innerHTML = '';
+  QUESTIONS.forEach(function(_, i){
+    var d = document.createElement('div');
+    d.className = 'pdot' + (answered[i]==null?' cur':'') + (answered[i]===true?' done':answered[i]===false?' wrong':'');
+    d.textContent = i+1; d.onclick = function(){ renderQ(i); };
+    box.appendChild(d);
+  });
+  if (doneCount >= QUESTIONS.length){
+    document.getElementById('scorebar').classList.add('on');
+    document.getElementById('scorebar').textContent = '🎉 全部完成！正确 ' + correct + ' / ' + QUESTIONS.length + '（' + Math.round(correct/QUESTIONS.length*100) + '%）';
+  }
+}
+document.getElementById('nextBtn').onclick = function(){
+  if (curQ < QUESTIONS.length - 1) renderQ(curQ + 1);
+  else renderQ(0);
+};
+document.getElementById('resetBtn').onclick = function(){
+  answered = []; doneCount = 0; correct = 0;
+  document.getElementById('scorebar').classList.remove('on');
+  renderQ(0);
+};
+renderQ(0);
+</script>
+</body>
+</html>
