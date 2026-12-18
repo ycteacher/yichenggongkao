@@ -74,7 +74,8 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v463→v464：通勤必听升级——新增申论范文赏析/申论规范词两频道，全部音频开场语改为「欢迎各位局长来到通勤必听，我是亿成公考的行测文讲师李老师」并重合成。仅此，其他不动 */
 /* v462→v463：修复图推3D线上故障——COS补传assets/vendor/three.min.js（此前404致THREE未定义报「不支持3D渲染」）；tuiliu-3d.html占位模式按钮加「内容制作中」toast；3D库加载失败与WebGL不支持分开提示。仅此，其他不动 */
 /* v472→v473：三工具页电脑宽屏版（2026-12-18 深夜站长令：通勤必听/AI批改记录/知识默写变电脑网页版，上课投屏展示用，模仿巴拉公考桌面布局）——①三页统一加顶部导航条（品牌+首页/通勤必听/AI批改记录/知识默写/图推3D练习+返回首页）；②suishang-listen.html 改1280px宽幅：频道卡5列网格+节目双列卡+日期徽章，频道选中态高亮；③ai-review.html 改1280px宽屏左右双栏（左输入卡5fr/右批改记录7fr），Tab改红底实心选中；④zhishi-moxie.html 改1400px整屏：知识表改3组并排大表格（提示|答案×3列组，一屏看完），卡片区min-height撑满视口，默写卡同步加宽；⑤三页均保留手机端媒体查询适配；功能逻辑与localStorage键零改动 */
-var CACHE = 'yc-static-v473';
+/* v473→v474：网页版加宽+图推3D主界面传图入口（12-19凌晨站长令）——①suishang-listen/ai-review 1280→1560、zhishi-moxie 1400→1560、shenlun-words 960→1560（网格总览桌面4列，≤1280回3列）；②tuiliu-3d.html 顶栏模式区右侧新增「📷 上传题图」主界面按钮（电脑端可见），点击打开AI拆题面板并拉起选图，复用原有框选裁剪/AI请求/载入3D流程，逻辑零新增；功能与localStorage键零改动 */
+var CACHE = 'yc-static-v474';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
