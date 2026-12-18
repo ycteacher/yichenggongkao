@@ -34,6 +34,8 @@
   #c3d:active{cursor:grabbing}
   .stage-hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:#9aa3af;pointer-events:none}
   .webgl-err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--sub);font-size:14px;text-align:center;padding:20px}
+  .toast{position:fixed;left:50%;bottom:48px;transform:translateX(-50%);background:rgba(30,28,25,.92);color:#fff;font-size:13px;padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+  .toast.on{opacity:1}
   /* 控制条 */
   .ctrl{display:flex;align-items:center;gap:10px;padding:10px 14px 14px;flex-wrap:wrap}
   .ctrl .lab{font-size:12.5px;color:var(--sub);white-space:nowrap}
@@ -133,7 +135,8 @@
 <a class="lk" href="https://ycteacher.github.io/yichenggongkao/">← 返回站点首页</a> ·
 <a class="lk" href="https://ycteacher.github.io/yichenggongkao/ai-review.html">AI 批改记录</a> ·
 <a class="lk" href="https://ycteacher.github.io/yichenggongkao/shenlun-words.html">申论规范词</a></div>
-<script src="./assets/vendor/three.min.js"></script>
+<div class="toast" id="toast"></div>
+<script src="./assets/vendor/three.min.js" onerror="var e=document.getElementById('webglErr');e.textContent='3D 组件加载失败，请刷新重试';e.style.display='flex';"></script>
 <script>
 /* ============ 题库：展开图（6格图案）→ 3D折叠判断（原题库完整保留） ============ */
 var LABELS = { A:'A面', x:'叉', o:'圆', S:'单斜线', D:'双斜线', blank:'空白', b:'黑白三角', R:'黑白矩形', c:'折线', v:'尖角', t:'侧三角' };
@@ -285,7 +288,11 @@ function faceTexture(p){
 function init3D(){
   try{
     renderer = new THREE.WebGLRenderer({canvas:c3d, antialias:true, alpha:true});
-  }catch(e){ document.getElementById('webglErr').style.display='flex'; return; }
+  }catch(e){
+    var err = document.getElementById('webglErr');
+    err.textContent = (typeof THREE === 'undefined') ? '3D 组件加载失败，请刷新重试' : '当前浏览器不支持 3D 渲染，请更换浏览器或打开硬件加速';
+    err.style.display = 'flex'; return;
+  }
   if (!renderer.getContext()) { document.getElementById('webglErr').style.display='flex'; return; }
   has3D = true;
   scene = new THREE.Scene();
@@ -465,6 +472,17 @@ document.getElementById('resetBtn').onclick = function(){
   document.getElementById('scorebar').classList.remove('on');
   renderQ(0);
 };
+/* 占位模式按钮：轻提示，不再是无反馈死按钮 */
+var toastTimer = 0;
+function showToast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 1500);
+}
+document.querySelectorAll('.mode.off').forEach(function(b){
+  b.addEventListener('click', function(){ showToast('内容制作中，敬请期待'); });
+});
 init3D();
 renderQ(0);
 </script>
