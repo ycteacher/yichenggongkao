@@ -6706,7 +6706,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '@font-face{font-family:"YcBrush";src:url("./assets/fonts/MaShanZheng-sub.ttf") format("truetype");font-display:swap}',
     /* 落地页通栏：100vw 铺满，中央一个 slogan（2026-12-11 全量照搬BALA施工令） */
     /* 照抄BALA首页Hero：左右分栏，左文字右吉祥物，整体左对齐 */
-    '.yc-landing .yc-hero{width:100vw;margin-left:calc(50% - 50vw);background:linear-gradient(160deg,#F3F8F5 0%,#FBF7EE 55%,#F6F3FC 100%);border:none;border-radius:0;text-align:left;padding:40px 6vw 34px;margin-top:0;min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;box-sizing:border-box;box-shadow:none;gap:5vw}',
+    /* 12-18站长令：首屏换纯白与下半页统一，内容收进同一 1200px 栏宽，上下左右边线对齐 */
+    '.yc-landing .yc-hero{width:100vw;margin-left:calc(50% - 50vw);background:#FFFFFF;border:none;border-radius:0;text-align:left;padding:40px max(24px,calc(50% - 600px)) 34px;margin-top:0;min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;align-content:center;flex-wrap:wrap;box-sizing:border-box;box-shadow:none;gap:0 5vw}',
     '.yc-landing .yc-hero-l{max-width:800px;margin:0;flex:1 1 760px}',
     '.yc-landing .yc-hero .yc-hero-title{margin:0 0 16px;line-height:1.12}',
     '.yc-landing .yc-hero .yc-hero-name{display:block;font-size:clamp(48px,6vw,84px);font-weight:400;font-family:"YcBrush","Ma Shan Zheng","STKaiti","KaiTi",serif;color:#1C1812;-webkit-text-fill-color:currentColor;letter-spacing:5px}',
@@ -6727,7 +6728,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-landing .yc-hero .yc-hero-mascot{width:96%;height:96%;object-fit:contain;display:block;filter:none;border-radius:0!important;box-shadow:none!important;background:none!important}',
     '.yc-hero .yc-mascot-land{display:none}',
     /* 首屏彩色四卡（BALA式：开始学习下方，带颜色图标） */
-    '.yc-hero-mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px;max-width:760px}',
+    '.yc-hero-mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px;max-width:none;flex:0 0 100%}',
     '.yc-hero-mini button{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.88);border:1px solid rgba(28,24,18,.28);border-radius:8px;padding:20px 18px;cursor:pointer;text-align:left;font-family:inherit;transition:transform .18s,box-shadow .18s,border-color .18s;min-height:88px}',
     '.yc-hero-mini button:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(23,28,23,.12)}',
     '.yc-hero-mini .mini-ic{width:52px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:28px;flex:0 0 52px;font-style:normal}',
@@ -6736,8 +6737,12 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '@media(max-width:900px){.yc-hero-mini{grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%}}',
     '@media(max-width:900px){.yc-landing .yc-hero{flex-direction:column;justify-content:flex-start;padding:48px 24px;gap:28px}.yc-landing .yc-hero-l{flex:1 1 auto;text-align:center;margin:0 auto}.yc-landing .yc-hero .yc-hero-ctas{justify-content:center}.yc-landing .yc-hero-glow{max-width:70vw;max-height:70vw;width:300px;height:300px}}',
     /* 落地页下方功能区（项目总监接手 2026-12-11：cardsBelow>0，照BALA首页全量功能入口） */
-    '.yc-landing-features{width:100vw;margin-left:calc(50% - 50vw);background:#FFFFFF;padding:44px 24px 56px;border-top:1px solid #E8ECF2}',
+    /* 12-18站长令：上下统一纯白，去掉分隔线色差接缝 */
+    '.yc-landing-features{width:100vw;margin-left:calc(50% - 50vw);background:#FFFFFF;padding:44px 24px 56px;border-top:none}',
     '.yc-landing-features-in{max-width:1200px;margin:0 auto}',
+    /* 12-18站长令：落地页整页纯白；「我们是谁」横幅与上下内容同栏宽对齐 */
+    'body.yc-landing{background:#FFFFFF!important}',
+    '.yc-landing .yc-who-bar{max-width:1200px;margin-left:auto;margin-right:auto}',
     /* 页脚真题声明（2026-12-12站长令） */
     '.yc-landing-foot{max-width:1200px;margin:26px auto 0;padding:18px 10px 26px;border-top:1px solid #E8ECF2;text-align:center}',
     '.yc-landing-foot p{font-size:13px;color:#9CA3AF;letter-spacing:1px;margin:0}',
@@ -7400,6 +7405,88 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   ].join('\n');
   document.head.appendChild(el('style', '', css));
 
+  /* ===== 2026-12-18 站长令·入口统一：手机/平板（<1024px）整题模式 =====
+     React 刷题页注入「整题模式」按钮 → 点击进 SPA 整题分屏；退出还原 React。
+     刷题页样式在 <1024px 的受限副本（仅 body.yc-zl-mspa 生效），不动原媒体查询。 */
+  (function () {
+    var mspaCss = [
+      'body.yc-zl-mspa .yc-spa-shell{display:block!important}',
+      'body.yc-zl-mspa #root{display:none!important}',
+      'body.yc-zl-mspa .yc-topbar,body.yc-zl-mspa .yc4-bar,body.yc-zl-mspa .yc-fab,body.yc-zl-mspa #yc-gqr-home{display:none!important}',
+      'body.yc-zl-mspa .yc-hd,body.yc-zl-mspa .yc-sb{display:none!important}',
+      'html body.yc-zl-mspa{padding-top:0!important}',
+      'body.yc-zl-mspa{background:#F5F7FA!important}',
+      'body.yc-zl-mspa .yc-mn{margin:0;padding:10px 10px 24px;min-height:100vh;box-sizing:border-box}',
+      'body.yc-zl-mspa .yc-mn-in{display:block;max-width:none;padding:0;grid-template-columns:none}',
+      /* 刷题页样式副本（<1024px） */
+      'body.yc-zl-mspa .yc-quiz{max-width:100%;margin:0}',
+      'body.yc-zl-mspa .yc-quiz-top{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E8ECF2;border-radius:12px;padding:10px 12px;margin-bottom:12px;flex-wrap:wrap;position:relative}',
+      'body.yc-zl-mspa .yc-quiz-top .yc-q-title{font-weight:800;color:#1F2937;font-size:14px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      'body.yc-zl-mspa .yc-quiz-top .yc-q-prog{font-size:12.5px;color:#6B7280;white-space:nowrap}',
+      'body.yc-zl-mspa .yc-quiz-top .yc-q-exit{border:1px solid #E8ECF2;background:#fff;border-radius:999px;padding:6px 14px;font-size:12.5px;color:#6B7280;cursor:pointer;font-family:inherit}',
+      'body.yc-zl-mspa .yc-qcard{background:#fff;border:1px solid #E8ECF2;border-radius:12px;padding:16px 14px}',
+      'body.yc-zl-mspa .yc-qcard .yc-q-prompt{font-size:15px;line-height:1.7;color:#1F2937;margin-bottom:16px;word-break:break-word}',
+      'body.yc-zl-mspa .yc-qcard .yc-q-prompt img{max-width:100%;height:auto}',
+      'body.yc-zl-mspa .yc-qcard .yc-q-fig{margin:-6px 0 14px;text-align:center}',
+      'body.yc-zl-mspa .yc-qcard .yc-q-fig img{max-width:100%;height:auto;border-radius:10px;display:inline-block}',
+      'body.yc-zl-mspa .yc-opt{display:block;width:100%;box-sizing:border-box;text-align:left;border:1.5px solid #E8ECF2;background:#fff;border-radius:12px;padding:12px 14px;font-size:14.5px;color:#1F2937;cursor:pointer;margin-bottom:10px;transition:border-color .15s,background .15s;font-family:inherit;line-height:1.6}',
+      'body.yc-zl-mspa .yc-opt.sel{border-color:#15803D;background:#EAF4EC}',
+      'body.yc-zl-mspa .yc-opt.right{border-color:#15803D;background:#EAF4EC;font-weight:700}',
+      'body.yc-zl-mspa .yc-opt.wrong{border-color:#DC2626;background:#FEF2F2}',
+      'body.yc-zl-mspa .yc-opt .yc-opt-key{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:6px;background:#F5F7FA;font-size:12.5px;font-weight:700;color:#6B7280;margin-right:8px}',
+      'body.yc-zl-mspa .yc-opt.right .yc-opt-key{background:#15803D;color:#fff}',
+      'body.yc-zl-mspa .yc-opt.wrong .yc-opt-key{background:#DC2626;color:#fff}',
+      'body.yc-zl-mspa .yc-expl{border-top:1px dashed #E8ECF2;margin-top:14px;padding-top:14px;font-size:13.5px;line-height:1.7;color:#4B5563}',
+      'body.yc-zl-mspa .yc-expl b{color:#15803D}',
+      'body.yc-zl-mspa .yc-quiz-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}',
+      'body.yc-zl-mspa .yc-btn{border:none;border-radius:999px;padding:11px 26px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit}',
+      'body.yc-zl-mspa .yc-btn.pri{background:#15803D;color:#fff}',
+      /* 整题分屏在手机端为上下结构（.yc-zl-split 全局样式已覆盖），这里只修高度 */
+      'body.yc-zl-mspa .yc-zl-split{height:auto;min-height:0}',
+      'body.yc-zl-mspa .yc-zl-mat{flex:0 0 auto;max-height:46vh}',
+      'body.yc-zl-mspa .yc-zl-split .yc-qcard{overflow:visible}',
+      /* 「整题模式」注入按钮 */
+      '#yc-zl-mspa-btn{position:fixed;right:14px;bottom:76px;z-index:2147483000;background:#15803D;color:#fff;border:none;border-radius:999px;padding:10px 18px;font-size:13.5px;font-weight:800;box-shadow:0 6px 18px rgba(21,128,61,.35);font-family:inherit;cursor:pointer}',
+      '#yc-zl-mspa-btn:active{transform:scale(.96)}'
+    ].join('\n');
+    document.head.appendChild(el('style', '', mspaCss));
+
+    var mspaBtn = null;
+    var mspaTick = false;
+    function mspaScan() {
+      if (mspaTick) return;
+      mspaTick = true;
+      requestAnimationFrame(function () {
+        mspaTick = false;
+        try {
+          var on = document.body.classList.contains('yc-zl-mspa');
+          var h1 = document.querySelector('#root .page-shell-compact h1');
+          var isZl = !!(h1 && h1.textContent.trim() === '资料分析');
+          if (isZl && !on && !mspaBtn && !document.getElementById('yc-zl-mspa-btn')) {
+            mspaBtn = document.createElement('button');
+            mspaBtn.type = 'button';
+            mspaBtn.id = 'yc-zl-mspa-btn';
+            mspaBtn.textContent = '整题模式';
+            mspaBtn.addEventListener('click', function () {
+              document.body.classList.add('yc-zl-mspa');
+              var target = '#/qbank?module=ziliao&whole=1';
+              if (location.hash === target) { if (typeof render === 'function') render(); }
+              else location.hash = target;
+            });
+            document.body.appendChild(mspaBtn);
+          } else if ((!isZl || on) && mspaBtn) {
+            mspaBtn.parentNode && mspaBtn.parentNode.removeChild(mspaBtn);
+            mspaBtn = null;
+          }
+        } catch (e) {}
+      });
+    }
+    if (window.MutationObserver) {
+      new MutationObserver(mspaScan).observe(document.body, { childList: true, subtree: true });
+      mspaScan();
+    }
+  })();
+
   /* ---------- 壳：Header / Sidebar / Main ---------- */
   var shell = el('div', 'yc-spa-shell');
   var hd = el('header', 'yc-hd');
@@ -7771,15 +7858,15 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
           '<button type="button" class="yc-cta2" data-u="./materials.html">资料合集</button>' +
           '<button type="button" class="yc-cta2" id="ycMustreadBtn">' + (lsGet('yicheng-gk-assess-report-v1') ? '📊 我的测评报告' : '进站必读') + '</button>' +
         '</div>' +
-        /* 首屏彩色四卡：从哪开始练（行测题库/专项练习/申论题库/模考大赛）上移到开始学习下方 */
-        '<div class="yc-hero-mini">' +
+      '</div>' +
+      '<div class="yc-hero-r"><div class="yc-hero-glow"><img class="yc-hero-mascot" src="' + (window.__YC_CDN || '') + '/assets/yc-mascot-chengcheng.png?v=1" data-fallback="./assets/yc-mascot-chengcheng.png?v=1" alt="吉祥物成成" onerror="this.onerror=null;this.src=this.dataset.fallback"></div></div>' +
+      /* 首屏彩色四卡：移出左栏占满整行，与下方快捷入口同宽对齐（12-18站长令：上下对齐） */
+      '<div class="yc-hero-mini">' +
           '<button type="button" data-u="#/qbank"><i class="mini-ic" style="background:#F7E7E1;color:#B3352A">📝</i><span class="mini-tx"><b>行测/职测题库</b></span></button>' +
           '<button type="button" data-u="#/special"><i class="mini-ic" style="background:#F3EAD3;color:#8F6E2C">🎯</i><span class="mini-tx"><b>行测/职测专项练习</b></span></button>' +
           '<button type="button" data-u="#/shenlun"><i class="mini-ic" style="background:#E8E4DC;color:#1C1812">📄</i><span class="mini-tx"><b>申论题库</b></span></button>' +
           '<button type="button" data-u="#/mokao"><i class="mini-ic" style="background:#E3EBE4;color:#2E4B3F">🏆</i><span class="mini-tx"><b>模考大赛</b></span></button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="yc-hero-r"><div class="yc-hero-glow"><img class="yc-hero-mascot" src="' + (window.__YC_CDN || '') + '/assets/yc-mascot-chengcheng.png?v=1" data-fallback="./assets/yc-mascot-chengcheng.png?v=1" alt="吉祥物成成" onerror="this.onerror=null;this.src=this.dataset.fallback"></div></div>';
+      '</div>';
     hero.querySelector('#ycStartLearn').addEventListener('click', function () {
       enterApp(); render(); try { window.scrollTo(0, 0); } catch (e) {}
       toast('已进入学习模式，左侧是全部功能入口');
@@ -8040,10 +8127,18 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     loadBankIndex().then(function (idx) {
       list.innerHTML = '';
       QBANK_MODS.forEach(function (k) {
-        list.appendChild(moduleCard(k, idx, s, function () { startQuiz(k, 10, null, tierFn(), tierLabel(k)); }));
+        list.appendChild(moduleCard(k, idx, s, function () {
+          /* 2026-12-18 站长令·入口统一：模块卡点资料分析也默认整题模式（未选难度档时） */
+          if (k === 'ziliao' && qbankTier === 0) startQuizWhole('ziliao', 1, '资料分析 · 整题');
+          else startQuiz(k, 10, null, tierFn(), tierLabel(k));
+        }));
       });
     });
-    if (q && q.module) startQuiz(q.module, 10, null, tierFn(), tierLabel(q.module));
+    if (q && q.module) {
+      /* 2026-12-18 站长令·入口统一：行测题库进资料分析也默认整题模式（未选难度档时）；whole=1 强制整题 */
+      if (q.module === 'ziliao' && (qbankTier === 0 || q.whole)) startQuizWhole('ziliao', 1, '资料分析 · 整题');
+      else startQuiz(q.module, 10, null, tierFn(), tierLabel(q.module));
+    }
   }
   /* ---------- 视图：图形3D强化练习（2026-12-11 站长令：3D空间题从图推中单列专项） ----------
      题源=图推题库(module=tuitui)按考点__sub过滤立体类：折纸盒/三视图/截面/立体拼合/空间重构等，
@@ -8670,6 +8765,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     top.querySelector('.yc-q-exit').addEventListener('click', function () {
       if (quiz && quiz.i > 0 && !confirm('确定退出本次练习吗？已答题目已自动记录。')) return;
       if (quiz && quiz._zlTimer) { clearInterval(quiz._zlTimer); quiz._zlTimer = null; }
+      /* 2026-12-18 站长令：手机整题模式退出时还原 React 界面 */
+      if (document.body.classList.contains('yc-zl-mspa')) document.body.classList.remove('yc-zl-mspa');
       quiz = null; render();
     });
     colMain.appendChild(top);
@@ -8695,9 +8792,23 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         quiz._zlTimer = setInterval(tick, 1000);
       }
     }
+    /* 2026-12-18 站长令：单题模式带材料/图表的题也走分屏——ziliao 全部、其他模块带 fig 或材料型题干 */
+    if (!wholeInfo) {
+      var spq0 = zlSplitPrompt(q.prompt);
+      var hasFig0 = !!(q.fig && String(q.fig).trim());
+      if (quiz.mod === 'ziliao') {
+        if (spq0) wholeInfo = { mat: spq0.mat, fig: hasFig0 ? q.fig : '', single: true };
+        else if (hasFig0) wholeInfo = { mat: '', fig: q.fig, single: true };
+      } else if (hasFig0 || spq0) {
+        wholeInfo = { mat: spq0 ? spq0.mat : '', fig: hasFig0 ? q.fig : '', single: true };
+      }
+    }
     var card = el('div', 'yc-qcard');
     var qPromptTxt = q.prompt;
-    if (wholeInfo) {
+    if (wholeInfo && wholeInfo.single) {
+      var spqS = zlSplitPrompt(q.prompt);
+      qPromptTxt = spqS ? spqS.q : q.prompt;
+    } else if (wholeInfo) {
       var spq = zlSplitPrompt(q.prompt);
       qPromptTxt = '【第' + wholeInfo.qNo + '题 / 共' + wholeInfo.qTotal + '题】' + (spq ? spq.q : q.prompt.replace(/^材料：[\s\S]*?\n问题：/, '').replace(/^【材料】[\s\S]*?【题干】/, ''));
     }
@@ -8736,10 +8847,11 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     if (wholeInfo) {
       var zlSplit = el('div', 'yc-zl-split');
       var zlMat = el('div', 'yc-zl-mat');
-      zlMat.appendChild(el('div', 'yc-zl-mat-hd', '📋 材料 · 本组 ' + wholeInfo.qTotal + ' 题'));
+      zlMat.appendChild(el('div', 'yc-zl-mat-hd', wholeInfo.single ? '📋 材料 · 图表' : '📋 材料 · 本组 ' + wholeInfo.qTotal + ' 题'));
       var zlMatBody = el('div', 'yc-zl-mat-body');
-      zlMatBody.appendChild(el('div', 'yc-q-prompt', wholeInfo.mat));
+      if (wholeInfo.mat) zlMatBody.appendChild(el('div', 'yc-q-prompt', wholeInfo.mat));
       if (wholeInfo.fig) zlMatBody.appendChild(el('div', 'yc-q-fig', wholeInfo.fig));
+      if (!wholeInfo.mat && !wholeInfo.fig) zlMatBody.appendChild(el('div', 'yc-q-prompt', '（本题无独立材料）'));
       zlMat.appendChild(zlMatBody);
       zlSplit.appendChild(zlMat);
       zlSplit.appendChild(card);
