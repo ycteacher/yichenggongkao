@@ -73,7 +73,8 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v460→v461：巴拉式申论新页+首页五卡+地区筛选（2026-12-19 站长令）——①新增3个申论独立页：shenlun-fanwen.html（申论范文：白底+分类chips+范文卡骨架+空态）、shenlun-jbg.html（申论基本功：6张能力维度卡01-06+要点chips+练习整理中占位）、shenlun-gongwen.html（申论公文：分类chips筛选+8张文种卡+格式要点chips）；②index.html 侧边栏申论区重构收窄+首页照巴拉公考改造：学习计划卡重构（读ycgk.studyplan.v2/plan-v1，标签+今日进度条+继续做题/查看完整计划，无计划引导空态）、新增做题数据卡（行测study+申论yc_essay_history合并4格）、模块正确率卡（6模块真实条形图，mid橙/low红）、最近练习卡（行测last+申论记录倒序5条）、上岸寄语卡（7条每日轮换，无虚构案例）；③主列放宽 .yc-mn-in 1400→1560px、落地页功能区1200→1248px；④shenlun.html 申论页新增地区筛选chips（全部/国考/省考/江苏/山东/浙江/事业单位/省考模拟/事业单位联考，按题exam字段过滤）；⑤OFFSHELL 预缓存新增3页；题目数据零改动 */
 /* v463→v464：通勤必听升级——新增申论范文赏析/申论规范词两频道，全部音频开场语改为「欢迎各位局长来到通勤必听，我是亿成公考的行测文讲师李老师」并重合成。仅此，其他不动 */
 /* v462→v463：修复图推3D线上故障——COS补传assets/vendor/three.min.js（此前404致THREE未定义报「不支持3D渲染」）；tuiliu-3d.html占位模式按钮加「内容制作中」toast；3D库加载失败与WebGL不支持分开提示。仅此，其他不动 */
-var CACHE = 'yc-static-v472';
+/* v472→v473：三工具页电脑宽屏版（2026-12-18 深夜站长令：通勤必听/AI批改记录/知识默写变电脑网页版，上课投屏展示用，模仿巴拉公考桌面布局）——①三页统一加顶部导航条（品牌+首页/通勤必听/AI批改记录/知识默写/图推3D练习+返回首页）；②suishang-listen.html 改1280px宽幅：频道卡5列网格+节目双列卡+日期徽章，频道选中态高亮；③ai-review.html 改1280px宽屏左右双栏（左输入卡5fr/右批改记录7fr），Tab改红底实心选中；④zhishi-moxie.html 改1400px整屏：知识表改3组并排大表格（提示|答案×3列组，一屏看完），卡片区min-height撑满视口，默写卡同步加宽；⑤三页均保留手机端媒体查询适配；功能逻辑与localStorage键零改动 */
+var CACHE = 'yc-static-v473';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
