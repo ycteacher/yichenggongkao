@@ -1153,7 +1153,7 @@ loadTpl(0);
   imgEl.onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){useImg(e.target.result);};r.readAsDataURL(f);};
   camEl.onchange=imgEl.onchange;
   document.addEventListener('paste',function(e){if(!panel.classList.contains('on'))return;var it=(e.clipboardData||{}).items||[];for(var i=0;i<it.length;i++){if(it[i].type.indexOf('image')===0){var f=it[i].getAsFile();var r=new FileReader();r.onload=function(ev){useImg(ev.target.result);};r.readAsDataURL(f);}}});
-  function sys(){return '你是公考图形推理立体图形名师，擅长六面体折叠、立体拼合、截面图、三视图。学生发来题目，请：1)判断题型；2)拆解空间关系（用相对面不相邻、相邻面时针法等口诀，讲清哪些面相对/相邻、折叠后方位）；3)给出答案与快速验证法。简体中文，条理清晰，不超过300字。\n如果这是六面体折叠（展开图折立方体）题，请在回答最后另起一行输出一行机器可读数据，格式严格为：【3D】{"net":[[列,行],…共6格],"faces":{"列,行":"符号"}}【/3D】。net给出展开图6个方格坐标（横为列、纵为行，从0起，6格必须连成一块合法展开图）；faces每格对应图案，符号只能用：x=叉、o=实心圆、S=单斜线、D=双斜线、c=叶片、v=弧线、t=实心三角、b=黑白三角、R=黑白矩形、A=字母A、blank=空白，照片里看不清的格填blank。不是折叠题就不要输出该数据。';}
+  function sys(){return '你是公考图形推理立体图形名师，擅长六面体折叠、立体拼合、截面图、三视图。学生发来题目，请：1)判断题型；2)拆解空间关系（用相对面不相邻、相邻面时针法等口诀，讲清哪些面相对/相邻、折叠后方位）；3)给出答案与快速验证法。简体中文，文字部分控制在200字内。\n【最重要】如果是六面体折叠（展开图折立方体）题，回答的最后必须另起一行输出机器数据，格式严格为：【3D】{"net":[[列,行],…共6格],"faces":{"列,行":"符号"}}【/3D】。net给出展开图6个方格坐标（横为列、纵为行，从0起，6格必须连成一块合法展开图）；faces每格对应图案，符号只能用：x=叉、o=实心圆、S=单斜线、D=双斜线、c=叶片、v=弧线、t=实心三角、b=黑白三角、R=黑白矩形、A=字母A、blank=空白，照片里看不清的格填blank。这行数据是学生看到3D折叠演示的唯一途径，绝对不能省略。不是折叠题就不要输出该数据。';}
   var last3D=null;
   var to3d=document.getElementById('aiTo3D');
   function load3D(close){
@@ -1180,7 +1180,14 @@ loadTpl(0);
     var desc=txt.value.trim();
     if(!imgData&&!desc){warn.style.display='block';warn.textContent='先传题图或写一句描述，AI 才有得拆';return;}
     warn.style.display='none';go.disabled=true;st.textContent='AI 拆解中…';show(' ');out.style.display='block';
-    var done=function(t){st.textContent='';go.disabled=false;show(t);};
+    var done=function(t){st.textContent='';go.disabled=false;show(t);ensure3d(t);};
+    /* 双保险：看图模型没输出3D数据时，让文字模型按拆解结论补一行，保证能变3D */
+    function ensure3d(t){
+      if(!imgData||last3D)return;
+      if(!/折叠|展开图|六面体/.test(t))return;
+      st.textContent='正在生成3D演示…';
+      fetch('https://api.ycgongkao.top/api/ai/chat?via=deepseek',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'deepseek-chat',temperature:0.2,messages:[{role:'system',content:'只输出一行机器数据，格式严格为：【3D】{"net":[[列,行],…共6格],"faces":{"列,行":"符号"}}【/3D】。net为展开图6格坐标（横为列、纵为行，从0起，6格连成一块合法展开图）；faces符号只能用：x、o、S、D、c、v、t、b、R、A、blank。不要输出任何其他文字。'},{role:'user',content:'根据以下拆解结论还原展开图数据：\n'+(txt.value.trim()?'学生描述：'+txt.value.trim()+'\n':'')+'拆解结论：'+t}]})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw 0;var c=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!c)throw 0;var m=c.match(/【3D】([\s\S]*?)【\/3D】/);if(!m)throw 0;var d=JSON.parse(m[1]);if(!d||!d.net||d.net.length!==6||!d.faces)throw 0;last3D=d;to3d.style.display='inline-block';load3D(false);st.textContent='';out.textContent=t+'\n\n🧊 3D演示已生成，关掉面板就能折起来看';});}).catch(function(){st.textContent='';});
+    }
     var fail=function(m){st.textContent='';go.disabled=false;warn.style.display='block';warn.textContent=m;};
     if(imgData){
       compressImg(imgData,function(small){
