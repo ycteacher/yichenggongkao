@@ -32,9 +32,9 @@ def main():
     for it in data["items"]:
         fname = f"{day}_{slug(it['title'])}.mp3"
         out = os.path.join(AUDIO, fname)
-        text = f"{it['title']}。{it['text']}"
+        text = f"各位局长，今天我们来学{it['title']}。{it['text']}"
         if not os.path.exists(out):
-            subprocess.run(["edge-tts", "--voice", VOICE, "--text", text, "--write-media", out],
+            subprocess.run([sys.executable, "-m", "edge_tts", "--voice", VOICE, "--text", text, "--write-media", out],
                           check=True, capture_output=True)
         manifest["items"].append({"id": it["id"], "cat": it["cat"], "title": it["title"],
                                  "text": it["text"], "src": it.get("src", ""),

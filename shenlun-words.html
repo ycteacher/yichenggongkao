@@ -5,171 +5,373 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>申论规范词 · 亿成公考</title>
 <style>
-  :root { --red:#b91c1c; --deep:#7f1d1d; --ink:#1F2937; --gray:#6b7280; --bg:#f4f6f9; --gold:#c9a24b; }
+  :root { --red:#b91c1c; --ink:#1F2937; --gray:#6b7280; --line:#e5e7eb; --bg:#fff; --soft:#f6f7f9; }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); }
-  .hero { background:linear-gradient(135deg,var(--red),var(--deep)); color:#fff; padding:30px 20px; text-align:center; }
-  .hero h1 { font-size:24px; margin-bottom:6px; letter-spacing:1px; }
-  .hero p { font-size:13px; opacity:.92; }
-  .wrap { max-width:920px; margin:0 auto; padding:18px 16px 40px; }
-  .stats { display:flex; gap:10px; margin:14px 0; flex-wrap:wrap; }
-  .stats .s { flex:1; min-width:100px; background:#fff; border-radius:10px; padding:10px 12px; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,.06); }
-  .stats .s b { display:block; font-size:20px; color:var(--red); }
-  .stats .s span { font-size:12px; color:var(--gray); }
-  .tools { display:flex; gap:8px; margin:12px 0; flex-wrap:wrap; align-items:center; }
-  .search { flex:1; min-width:180px; display:flex; background:#fff; border-radius:999px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.06); }
-  .search input { flex:1; border:none; outline:none; padding:10px 16px; font-size:14px; background:transparent; }
-  .search button { border:none; background:var(--red); color:#fff; padding:0 18px; font-size:14px; cursor:pointer; }
-  .btn { border:1px solid #e5e7eb; background:#fff; color:var(--ink); border-radius:999px; padding:7px 14px; font-size:13px; cursor:pointer; }
-  .btn.on { background:var(--red); color:#fff; border-color:var(--red); }
-  .cats { display:flex; gap:8px; overflow-x:auto; padding-bottom:8px; -webkit-overflow-scrolling:touch; }
-  .cats button { flex:0 0 auto; border:1px solid #e5e7eb; background:#fff; color:var(--ink); border-radius:999px; padding:7px 14px; font-size:13px; cursor:pointer; white-space:nowrap; }
-  .cats button.on { background:var(--red); color:#fff; border-color:var(--red); }
-  .cats .cnt { opacity:.55; font-size:11px; margin-left:3px; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; margin-top:14px; }
-  .card { background:#fff; border-radius:12px; padding:14px 16px; box-shadow:0 1px 3px rgba(0,0,0,.06); border-top:3px solid var(--gold); position:relative; transition:transform .15s; }
-  .card:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,.10); }
-  .card.known { border-top-color:#9ca3af; opacity:.72; }
-  .card .w { font-size:17px; font-weight:700; color:var(--deep); margin-bottom:8px; padding-right:30px; }
-  .card .pair { font-size:12px; line-height:1.7; margin-bottom:8px; }
-  .card .pair .bad { color:var(--gray); }
-  .card .pair .arrow { color:var(--red); font-weight:700; margin:0 4px; }
-  .card .pair .good { color:var(--ink); font-weight:600; }
-  .card .e { font-size:12px; color:var(--gray); line-height:1.7; border-top:1px dashed #eee; padding-top:8px; }
-  .card .tag { position:absolute; top:10px; right:12px; font-size:10px; background:#fef2f2; color:var(--red); border-radius:4px; padding:2px 7px; }
-  .card .ops { margin-top:10px; display:flex; gap:8px; }
-  .card .ops button { font-size:12px; border-radius:999px; padding:4px 12px; border:1px solid #e5e7eb; background:#fff; cursor:pointer; color:var(--ink); }
-  .card .ops .mastered { background:#f3f4f6; color:var(--gray); }
-  .card .ops .mastered.on { background:#ecfdf5; color:#059669; border-color:#a7f3d0; }
-  .pager { display:flex; justify-content:center; align-items:center; gap:10px; margin-top:20px; flex-wrap:wrap; }
-  .pager button { border:1px solid #e5e7eb; background:#fff; border-radius:8px; padding:7px 14px; cursor:pointer; font-size:13px; }
-  .pager button:disabled { opacity:.4; cursor:not-allowed; }
-  .pager .info { font-size:13px; color:var(--gray); }
-  .empty { text-align:center; color:var(--gray); padding:40px 0; font-size:14px; }
+  body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:#fff; color:var(--ink); }
+  .top { max-width:960px; margin:0 auto; padding:26px 20px 0; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .back { color:var(--gray); text-decoration:none; font-size:13.5px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:#fff; white-space:nowrap; }
+  .back:hover { color:var(--red); border-color:var(--red); }
+  .head { max-width:960px; margin:0 auto; padding:18px 20px 0; display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .head h1 { font-size:26px; font-weight:900; letter-spacing:.5px; }
+  .head h1 small { font-size:13px; font-weight:400; color:var(--gray); margin-left:10px; letter-spacing:0; }
+  .search { display:flex; align-items:center; border:1px solid var(--line); border-radius:12px; padding:9px 14px; width:300px; max-width:100%; background:#fff; }
+  .search:focus-within { border-color:var(--red); }
+  .search svg { flex-shrink:0; }
+  .search input { flex:1; border:none; outline:none; font-size:14px; margin-left:8px; background:transparent; min-width:0; }
+  .filters { max-width:960px; margin:0 auto; padding:16px 20px 0; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .catwrap { position:relative; }
+  .catwrap select { appearance:none; -webkit-appearance:none; border:none; background:transparent; font-size:14px; color:var(--red); font-weight:600; padding-right:18px; cursor:pointer; outline:none; }
+  .catwrap::after { content:"▾"; position:absolute; right:0; top:0; font-size:12px; color:var(--red); pointer-events:none; }
+  .tabs { display:flex; gap:22px; }
+  .tabs button { border:none; background:transparent; font-size:14.5px; color:var(--gray); cursor:pointer; padding:6px 2px; border-bottom:2.5px solid transparent; }
+  .tabs button.on { color:var(--red); font-weight:700; border-bottom-color:var(--red); }
+  .favbtn { margin-left:auto; border:none; background:transparent; font-size:14px; color:var(--gray); cursor:pointer; display:flex; align-items:center; gap:5px; padding:6px 2px; }
+  .favbtn.on { color:#d97706; font-weight:700; }
+  .stage { max-width:960px; margin:0 auto; padding:18px 20px 40px; }
+  .card { background:#fff; border:1px solid #eef0f3; border-radius:16px; box-shadow:0 2px 14px rgba(30,40,60,.06); padding:30px 34px 22px; min-height:380px; display:flex; flex-direction:column; }
+  .card .wrow { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .card .w { font-size:24px; font-weight:900; letter-spacing:.3px; }
+  .pill { font-size:12.5px; padding:3px 11px; border-radius:999px; background:#fef2f2; color:var(--red); font-weight:600; white-space:nowrap; }
+  .pill.tag { background:#fff7ed; color:#c2410c; }
+  .star { margin-left:auto; border:none; background:transparent; font-size:22px; cursor:pointer; color:#d1d5db; line-height:1; padding:2px 4px; }
+  .star.on { color:#f59e0b; }
+  .lastp { display:inline-block; margin-top:12px; font-size:12px; color:var(--gray); background:var(--soft); border-radius:8px; padding:4px 10px; align-self:flex-start; }
+  .card hr { border:none; border-top:1px solid #eef0f3; margin:18px 0; }
+  .sec { margin-bottom:18px; }
+  .sec .lab { display:flex; align-items:center; gap:7px; font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:9px; }
+  .sec .lab .ico { width:17px; text-align:center; }
+  .sec .box { background:var(--soft); border-radius:10px; padding:13px 16px; font-size:14.5px; line-height:1.8; color:#374151; }
+  .card .ops { margin-top:auto; padding-top:16px; display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+  .card .ops button { min-width:104px; padding:11px 26px; border-radius:999px; font-size:15px; font-weight:700; cursor:pointer; border:1.5px solid transparent; }
+  .ops .no { background:#f3f4f6; color:var(--ink); border-color:#f3f4f6; }
+  .ops .no:hover { background:#e5e7eb; }
+  .ops .mid { background:#fff; color:var(--red); border-color:#f3c1c1; }
+  .ops .mid:hover { border-color:var(--red); }
+  .ops .yes { background:var(--red); color:#fff; border-color:var(--red); }
+  .ops .yes:hover { background:#991b1b; }
+  .navrow { display:flex; align-items:center; justify-content:space-between; margin-top:14px; }
+  .navrow .arrow { border:1px solid var(--line); background:#fff; width:40px; height:40px; border-radius:50%; font-size:18px; cursor:pointer; color:var(--ink); }
+  .navrow .arrow:hover { border-color:var(--red); color:var(--red); }
+  .navrow .arrow:disabled { opacity:.3; cursor:not-allowed; }
+  .navrow .pos { font-size:13px; color:var(--gray); }
+  .empty { text-align:center; color:var(--gray); padding:70px 0; font-size:14.5px; }
+  /* 网格总览 */
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .gcard { position:relative; background:#fff; border:1px solid #eef0f3; border-radius:14px; padding:16px 14px 13px; cursor:pointer; box-shadow:0 1px 6px rgba(30,40,60,.04); transition:box-shadow .15s, transform .15s; display:flex; flex-direction:column; gap:8px; }
+  .gcard:hover { box-shadow:0 4px 16px rgba(30,40,60,.1); transform:translateY(-2px); }
+  .gcard .gw { font-size:15.5px; font-weight:800; line-height:1.4; padding-right:24px; word-break:break-all; }
+  .gcard .gstar { position:absolute; top:10px; right:10px; border:none; background:transparent; font-size:17px; color:#d1d5db; cursor:pointer; padding:2px; line-height:1; }
+  .gcard .gstar.on { color:#f59e0b; }
+  .gcard .gmeta { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .gcard .gcat { font-size:11.5px; color:var(--red); background:#fef2f2; border-radius:999px; padding:2px 9px; font-weight:600; white-space:nowrap; }
+  .gcard .gst { font-size:11.5px; border-radius:999px; padding:2px 9px; font-weight:600; white-space:nowrap; background:var(--soft); color:var(--gray); }
+  .gcard .gst.known { background:#ecfdf5; color:#059669; }
+  .gcard .gst.fuzzy { background:#fff7ed; color:#c2410c; }
+  .gcard .gst.unknown { background:#fef2f2; color:var(--red); }
+  .gpage { display:flex; align-items:center; justify-content:center; gap:16px; margin-top:20px; }
+  .gpage .arrow { border:1px solid var(--line); background:#fff; width:36px; height:36px; border-radius:50%; font-size:16px; cursor:pointer; color:var(--ink); }
+  .gpage .arrow:hover { border-color:var(--red); color:var(--red); }
+  .gpage .arrow:disabled { opacity:.3; cursor:not-allowed; }
+  .gpage .pos { font-size:13px; color:var(--gray); }
+  /* 完成态 */
+  .done { background:#fff; border:1px solid #eef0f3; border-radius:16px; box-shadow:0 2px 14px rgba(30,40,60,.06); padding:60px 30px; text-align:center; }
+  .done .ico { font-size:44px; }
+  .done h2 { font-size:21px; font-weight:900; margin-top:14px; }
+  .done p { font-size:13.5px; color:var(--gray); margin-top:8px; }
+  .done .dbtns { margin-top:26px; display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+  .done .dbtns button { min-width:120px; padding:11px 26px; border-radius:999px; font-size:15px; font-weight:700; cursor:pointer; border:1.5px solid transparent; }
+  .done .again { background:#fff; color:var(--red); border-color:#f3c1c1; }
+  .done .again:hover { border-color:var(--red); }
+  .done .toreview { background:var(--red); color:#fff; border-color:var(--red); }
+  .done .toreview:hover { background:#991b1b; }
   footer { text-align:center; color:#9ca3af; font-size:12px; padding:20px; }
   @media (max-width:640px) {
-    .hero h1 { font-size:20px; }
-    .cards { grid-template-columns:1fr; }
+    .top { padding-top:16px; }
+    .head { padding-top:14px; }
+    .head h1 { font-size:21px; }
+    .search { width:100%; order:3; }
+    .filters { gap:14px; }
+    .tabs { gap:14px; }
+    .card { padding:20px 18px 16px; min-height:340px; }
+    .card .w { font-size:20px; }
+    .card .ops button { min-width:88px; padding:10px 18px; font-size:14px; flex:1; }
+    .grid { grid-template-columns:repeat(2,1fr); gap:10px; }
   }
 </style>
 </head>
 <body>
-<div class="hero">
-  <h1>申论规范词速查</h1>
-  <p>十大领域 · 125 条规范表达 · 材料语言 → 规范表达对照 · 记熟即得分 &nbsp;|&nbsp; 亿成公考</p>
+<div class="top"><a class="back" href="./index.html">‹ 返回</a></div>
+<div class="head">
+  <h1>申论规范词<small id="total">共 — 词</small></h1>
+  <label class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="text" placeholder="搜索规范词或解释" autocomplete="off">
+  </label>
 </div>
-<div class="wrap">
-  <div class="stats">
-    <div class="s"><b id="stTotal">0</b><span>词条总数</span></div>
-    <div class="s"><b id="stKnown" style="color:#059669">0</b><span>已掌握</span></div>
-    <div class="s"><b id="stLeft">0</b><span>待复习</span></div>
-    <div class="s"><b id="stRate">0%</b><span>掌握率</span></div>
+<div class="filters">
+  <span class="catwrap"><select id="catSel"></select></span>
+  <div class="tabs" id="tabs">
+    <button data-s="todo">待学习</button>
+    <button data-s="review">待复习</button>
+    <button data-s="known">已掌握</button>
+    <button data-s="all" class="on">全部</button>
   </div>
-  <div class="tools">
-    <div class="search">
-      <input id="q" type="text" placeholder="输入规范词或解释关键词…">
-      <button onclick="doSearch()">搜索</button>
+  <button class="favbtn" id="favBtn">☆ 我的收藏</button>
+</div>
+<div class="stage">
+  <div class="card" id="card" style="display:none">
+    <div class="wrow">
+      <span class="w" id="w"></span>
+      <span class="pill" id="cat"></span>
+      <span class="pill tag" id="tag" style="display:none"></span>
+      <button class="star" id="star" title="收藏">☆</button>
     </div>
-    <button class="btn" id="reviewBtn" onclick="toggleReview()">复习模式：关</button>
+    <span class="lastp" id="lastp">上次：未学习</span>
+    <hr>
+    <div class="sec">
+      <div class="lab"><span class="ico">💡</span>词义解释</div>
+      <div class="box" id="e"></div>
+    </div>
+    <div class="sec">
+      <div class="lab"><span class="ico">📄</span>材料中的说法</div>
+      <div class="box" id="m"></div>
+    </div>
+    <div class="ops">
+      <button class="no" onclick="grade('unknown')">不认识</button>
+      <button class="mid" onclick="grade('fuzzy')">模糊</button>
+      <button class="yes" onclick="grade('known')">认识</button>
+    </div>
   </div>
-  <div class="cats" id="cats"></div>
-  <div class="cards" id="cards"></div>
-  <div class="pager">
-    <button id="prev" onclick="go(-1)">‹ 上一页</button>
-    <span class="info" id="pageInfo"></span>
-    <button id="next" onclick="go(1)">下一页 ›</button>
+  <div class="navrow" id="navrow" style="display:none">
+    <button class="arrow" id="prevB" onclick="step(-1)">‹</button>
+    <span class="pos" id="pos"></span>
+    <button class="arrow" id="nextB" onclick="step(1)">›</button>
   </div>
-  <div class="empty" id="empty" style="display:none">没有匹配的词条，换个关键词试试</div>
+  <div class="grid" id="grid" style="display:none"></div>
+  <div class="gpage" id="gpage" style="display:none">
+    <button class="arrow" id="gPrev" onclick="gStep(-1)">‹</button>
+    <span class="pos" id="gPos"></span>
+    <button class="arrow" id="gNext" onclick="gStep(1)">›</button>
+  </div>
+  <div class="done" id="done" style="display:none">
+    <div class="ico">🎉</div>
+    <h2>这一轮学习结束了</h2>
+    <p id="doneSub"></p>
+    <div class="dbtns">
+      <button class="again" onclick="learnAgain()">重新学习</button>
+      <button class="toreview" onclick="goReview()">进入待复习</button>
+    </div>
+  </div>
+  <div class="empty" id="empty" style="display:none">没有匹配的词条，换个条件试试</div>
 </div>
 <footer>规范词整理自公开备考资料（华图/粉笔/志公/山香），仅作学习检索 · 亿成公考 · 免费开放</footer>
 <script>
 const DATA_URL = "assets/data/shenlun-words.json";
 const CATS = {};
-const PAGE = 12;
-let cat = "all", q = "", page = 1, review = false, known = {};
+const STATUS_LABEL = { known:"认识", fuzzy:"模糊", unknown:"不认识" };
+const GRID_SIZE = 9;
+let words = [], deck = [], idx = 0, status = "all", favOnly = false, q = "", cat = "all";
+let states = {}, favs = {};
+let view = "grid";       // grid | card | done
+let gPage = 0;           // 网格当前页
 
 fetch(DATA_URL).then(r => r.json()).then(d => {
-  window.__W = d.words;
+  words = d.words;
   d.categories.forEach(c => CATS[c.id] = c.name);
-  loadKnown();
-  renderCats();
-  render();
-}).catch(() => { document.getElementById('cards').innerHTML = '<div class="empty">数据加载失败，请刷新重试</div>'; });
+  loadState();
+  buildCatSel();
+  buildDeck();
+}).catch(() => {
+  document.getElementById('empty').style.display = 'block';
+  document.getElementById('empty').textContent = '数据加载失败，请刷新重试';
+});
 
-function loadKnown() {
-  try { known = JSON.parse(localStorage.getItem("ycl_slw_known") || "{}"); } catch(e) { known = {}; }
+function loadState() {
+  try { states = JSON.parse(localStorage.getItem("ycl_slw_known") || "{}"); } catch(e) { states = {}; }
+  try { favs = JSON.parse(localStorage.getItem("ycl_slw_fav") || "{}"); } catch(e) { favs = {}; }
 }
-function saveKnown() { localStorage.setItem("ycl_slw_known", JSON.stringify(known)); }
-
-function renderCats() {
-  const box = document.getElementById("cats");
-  const counts = {};
-  DATA_WORDS().forEach(w => counts[w.c] = (counts[w.c] || 0) + 1);
-  let h = `<button class="${cat==='all'?'on':''}" onclick="setCat('all')">全部<span class="cnt">${DATA_WORDS().length}</span></button>`;
-  for (const id in CATS) h += `<button class="${cat===id?'on':''}" onclick="setCat('${id}')">${CATS[id]}<span class="cnt">${counts[id]||0}</span></button>`;
-  box.innerHTML = h;
+function saveState() {
+  localStorage.setItem("ycl_slw_known", JSON.stringify(states));
+  localStorage.setItem("ycl_slw_fav", JSON.stringify(favs));
 }
 
-function DATA_WORDS() { return window.__W || []; }
+function buildCatSel() {
+  const sel = document.getElementById("catSel");
+  let h = `<option value="all">全部分类</option>`;
+  for (const id in CATS) h += `<option value="${id}">${CATS[id]}</option>`;
+  sel.innerHTML = h;
+  sel.addEventListener("change", () => { cat = sel.value; buildDeck(); });
+}
 
-function filtered() {
-  let list = DATA_WORDS();
+function buildDeck(keepIdx) {
+  let list = words;
   if (cat !== "all") list = list.filter(w => w.c === cat);
-  if (review) list = list.filter(w => !known[w.w]);
+  if (favOnly) list = list.filter(w => favs[w.w]);
+  if (status === "todo") list = list.filter(w => !states[w.w]);
+  else if (status === "review") list = list.filter(w => states[w.w] === "unknown" || states[w.w] === "fuzzy");
+  else if (status === "known") list = list.filter(w => states[w.w] === "known");
   if (q) {
     const k = q.toLowerCase();
-    list = list.filter(w => (w.w + w.e + (w.m||"")).toLowerCase().includes(k));
+    list = list.filter(w => (w.w + w.e + (w.m || "")).toLowerCase().includes(k));
   }
-  return list;
+  deck = list;
+  if (!keepIdx) idx = 0;
+  if (idx >= deck.length) idx = Math.max(0, deck.length - 1);
+  gPage = 0;
+  document.getElementById("total").textContent = "共 " + words.length + " 词";
+  render();
+}
+
+function isGridView() {
+  return favOnly || status === "known" || status === "all";
 }
 
 function render() {
-  const list = filtered();
-  const pages = Math.max(1, Math.ceil(list.length / PAGE));
-  if (page > pages) page = pages;
-  const slice = list.slice((page-1)*PAGE, page*PAGE);
-  const box = document.getElementById("cards");
-  box.innerHTML = slice.map(w => {
-    const isK = !!known[w.w];
-    return `<div class="card ${isK?'known':''}">
-      <div class="w">${esc(w.w)}</div>
-      ${w.tag?`<div class="tag">${esc(w.tag)}</div>`:''}
-      <div class="pair"><span class="bad">材料：${esc(w.m||"—")}</span><span class="arrow">→</span><span class="good">${esc(w.w)}</span></div>
-      <div class="e">${esc(w.e)}</div>
-      <div class="ops">
-        <button class="mastered ${isK?'on':''}" onclick="toggleKnown('${attr(w.w)}')">${isK?'✓ 已掌握':'标记掌握'}</button>
-      </div>
-    </div>`;
-  }).join("");
-  document.getElementById("empty").style.display = list.length ? "none" : "block";
-  document.getElementById("prev").disabled = page <= 1;
-  document.getElementById("next").disabled = page >= pages;
-  document.getElementById("pageInfo").textContent = list.length ? `第 ${page} / ${pages} 页 · 共 ${list.length} 条` : "共 0 条";
-  const all = DATA_WORDS(), nk = Object.keys(known).filter(k => all.some(w => w.w === k)).length;
-  document.getElementById("stTotal").textContent = all.length;
-  document.getElementById("stKnown").textContent = nk;
-  document.getElementById("stLeft").textContent = all.length - nk;
-  document.getElementById("stRate").textContent = all.length ? Math.round(nk / all.length * 100) + "%" : "0%";
+  const card = document.getElementById("card"), nav = document.getElementById("navrow"), empty = document.getElementById("empty");
+  const grid = document.getElementById("grid"), gpage = document.getElementById("gpage"), done = document.getElementById("done");
+  card.style.display = "none"; nav.style.display = "none";
+  grid.style.display = "none"; gpage.style.display = "none"; done.style.display = "none";
+  if (!deck.length) {
+    empty.style.display = "block";
+    empty.textContent = q ? "没有匹配的词条，换个关键词试试" : "这个范围里暂时没有词条";
+    return;
+  }
+  empty.style.display = "none";
+  if (view === "done") { renderDone(); return; }
+  if (view === "grid" && isGridView()) { renderGrid(); return; }
+  renderCard();
 }
 
-function setCat(c) { cat = c; page = 1; renderCats(); render(); }
-function doSearch() { q = document.getElementById("q").value.trim(); page = 1; render(); }
-document.getElementById("q").addEventListener("keydown", e => { if (e.key === "Enter") doSearch(); });
-function go(d) { page += d; render(); }
-function toggleReview() {
-  review = !review;
-  const b = document.getElementById("reviewBtn");
-  b.classList.toggle("on", review);
-  b.textContent = review ? "复习模式：只看未掌握" : "复习模式：关";
-  page = 1; render();
+function renderCard() {
+  const card = document.getElementById("card"), nav = document.getElementById("navrow");
+  card.style.display = "flex"; nav.style.display = "flex";
+  const w = deck[idx];
+  document.getElementById("w").textContent = w.w;
+  document.getElementById("cat").textContent = CATS[w.c] || w.c;
+  const tag = document.getElementById("tag");
+  if (w.tag) { tag.style.display = "inline-block"; tag.textContent = w.tag; } else tag.style.display = "none";
+  const star = document.getElementById("star");
+  star.classList.toggle("on", !!favs[w.w]);
+  star.textContent = favs[w.w] ? "★" : "☆";
+  document.getElementById("lastp").textContent = "上次：" + (states[w.w] ? STATUS_LABEL[states[w.w]] : "未学习");
+  document.getElementById("e").textContent = w.e;
+  document.getElementById("m").textContent = w.m || "—";
+  document.getElementById("pos").textContent = (idx + 1) + " / " + deck.length;
+  document.getElementById("prevB").disabled = idx <= 0;
+  document.getElementById("nextB").disabled = idx >= deck.length - 1;
 }
-function toggleKnown(w) {
-  known[w] = !known[w];
-  if (!known[w]) delete known[w];
-  saveKnown(); render();
+
+function renderGrid() {
+  const grid = document.getElementById("grid"), gpage = document.getElementById("gpage");
+  grid.style.display = "grid"; gpage.style.display = "flex";
+  const pages = Math.ceil(deck.length / GRID_SIZE);
+  if (gPage >= pages) gPage = pages - 1;
+  if (gPage < 0) gPage = 0;
+  let h = "";
+  deck.slice(gPage * GRID_SIZE, gPage * GRID_SIZE + GRID_SIZE).forEach(w => {
+    const st = states[w.w];
+    const stCls = st ? st : "";
+    const stTxt = st ? STATUS_LABEL[st] : "未学习";
+    h += `<div class="gcard" onclick="openCard('${esc(w.w)}')">
+      <button class="gstar${favs[w.w] ? " on" : ""}" onclick="toggleFav(event,'${esc(w.w)}')">${favs[w.w] ? "★" : "☆"}</button>
+      <div class="gw">${escHtml(w.w)}</div>
+      <div class="gmeta"><span class="gcat">${escHtml(CATS[w.c] || w.c)}</span><span class="gst ${stCls}">${stTxt}</span></div>
+    </div>`;
+  });
+  grid.innerHTML = h;
+  document.getElementById("gPos").textContent = (gPage + 1) + " / " + pages;
+  document.getElementById("gPrev").disabled = gPage <= 0;
+  document.getElementById("gNext").disabled = gPage >= pages - 1;
 }
-function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-function attr(s) { return String(s).replace(/'/g, "\\'"); }
+
+function escHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function esc(s) { return escHtml(s).replace(/\\'/g,"'").replace(/'/g,"\\'").replace(/"/g,"&quot;"); }
+
+function openCard(word) {
+  const i = deck.findIndex(x => x.w === word);
+  if (i < 0) return;
+  idx = i;
+  view = "card";
+  render();
+}
+function toggleFav(ev, word) {
+  ev.stopPropagation();
+  if (favs[word]) delete favs[word]; else favs[word] = true;
+  saveState();
+  if (favOnly) buildDeck(true); else render();
+}
+function gStep(d) {
+  const pages = Math.ceil(deck.length / GRID_SIZE);
+  const n = gPage + d;
+  if (n >= 0 && n < pages) { gPage = n; render(); }
+}
+
+function grade(g) {
+  const w = deck[idx];
+  states[w.w] = g;
+  saveState();
+  if (idx < deck.length - 1) { idx++; render(); }
+  else {
+    // 本轮走完 → 完成态
+    view = "done";
+    render();
+  }
+}
+function renderDone() {
+  const done = document.getElementById("done");
+  done.style.display = "block";
+  const n = deck.length;
+  document.getElementById("doneSub").textContent = "本轮共过 " + n + " 个词，标记为「不认识 / 模糊」的会进入待复习";
+}
+function learnAgain() {
+  idx = 0;
+  view = "card";
+  render();
+}
+function goReview() {
+  status = "review";
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x.dataset.s === "review"));
+  view = "card";
+  buildDeck();
+}
+
+function step(d) {
+  const n = idx + d;
+  if (n >= 0 && n < deck.length) { idx = n; render(); }
+}
+document.getElementById("q").addEventListener("input", () => { q = document.getElementById("q").value.trim(); view = isGridView() ? "grid" : "card"; buildDeck(); });
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  status = b.dataset.s;
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  view = isGridView() ? "grid" : "card";
+  buildDeck();
+});
+document.getElementById("favBtn").addEventListener("click", () => {
+  favOnly = !favOnly;
+  document.getElementById("favBtn").classList.toggle("on", favOnly);
+  document.getElementById("favBtn").textContent = (favOnly ? "★" : "☆") + " 我的收藏";
+  view = isGridView() ? "grid" : "card";
+  buildDeck();
+});
+document.getElementById("star").addEventListener("click", () => {
+  const w = deck[idx];
+  if (favs[w.w]) delete favs[w.w]; else favs[w.w] = true;
+  saveState(); render();
+});
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  if (view === "card") {
+    if (e.key === "ArrowLeft") step(-1);
+    else if (e.key === "ArrowRight") step(1);
+    else if (e.key === "1") grade("unknown");
+    else if (e.key === "2") grade("fuzzy");
+    else if (e.key === "3") grade("known");
+  } else if (view === "grid" && isGridView()) {
+    if (e.key === "ArrowLeft") gStep(-1);
+    else if (e.key === "ArrowRight") gStep(1);
+  }
+});
 </script>
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=10" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=10';document.head.appendChild(s);"></script>
 </body>
