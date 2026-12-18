@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>申论规范词 · 亿成公考</title>
+<style>
+  :root { --red:#b91c1c; --deep:#7f1d1d; --ink:#1F2937; --gray:#6b7280; --bg:#f4f6f9; --gold:#c9a24b; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); }
+  .hero { background:linear-gradient(135deg,var(--red),var(--deep)); color:#fff; padding:30px 20px; text-align:center; }
+  .hero h1 { font-size:24px; margin-bottom:6px; letter-spacing:1px; }
+  .hero p { font-size:13px; opacity:.92; }
+  .wrap { max-width:920px; margin:0 auto; padding:18px 16px 40px; }
+  .stats { display:flex; gap:10px; margin:14px 0; flex-wrap:wrap; }
+  .stats .s { flex:1; min-width:100px; background:#fff; border-radius:10px; padding:10px 12px; text-align:center; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .stats .s b { display:block; font-size:20px; color:var(--red); }
+  .stats .s span { font-size:12px; color:var(--gray); }
+  .tools { display:flex; gap:8px; margin:12px 0; flex-wrap:wrap; align-items:center; }
+  .search { flex:1; min-width:180px; display:flex; background:#fff; border-radius:999px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .search input { flex:1; border:none; outline:none; padding:10px 16px; font-size:14px; background:transparent; }
+  .search button { border:none; background:var(--red); color:#fff; padding:0 18px; font-size:14px; cursor:pointer; }
+  .btn { border:1px solid #e5e7eb; background:#fff; color:var(--ink); border-radius:999px; padding:7px 14px; font-size:13px; cursor:pointer; }
+  .btn.on { background:var(--red); color:#fff; border-color:var(--red); }
+  .cats { display:flex; gap:8px; overflow-x:auto; padding-bottom:8px; -webkit-overflow-scrolling:touch; }
+  .cats button { flex:0 0 auto; border:1px solid #e5e7eb; background:#fff; color:var(--ink); border-radius:999px; padding:7px 14px; font-size:13px; cursor:pointer; white-space:nowrap; }
+  .cats button.on { background:var(--red); color:#fff; border-color:var(--red); }
+  .cats .cnt { opacity:.55; font-size:11px; margin-left:3px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; margin-top:14px; }
+  .card { background:#fff; border-radius:12px; padding:14px 16px; box-shadow:0 1px 3px rgba(0,0,0,.06); border-top:3px solid var(--gold); position:relative; transition:transform .15s; }
+  .card:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,.10); }
+  .card.known { border-top-color:#9ca3af; opacity:.72; }
+  .card .w { font-size:17px; font-weight:700; color:var(--deep); margin-bottom:8px; padding-right:30px; }
+  .card .pair { font-size:12px; line-height:1.7; margin-bottom:8px; }
+  .card .pair .bad { color:var(--gray); }
+  .card .pair .arrow { color:var(--red); font-weight:700; margin:0 4px; }
+  .card .pair .good { color:var(--ink); font-weight:600; }
+  .card .e { font-size:12px; color:var(--gray); line-height:1.7; border-top:1px dashed #eee; padding-top:8px; }
+  .card .tag { position:absolute; top:10px; right:12px; font-size:10px; background:#fef2f2; color:var(--red); border-radius:4px; padding:2px 7px; }
+  .card .ops { margin-top:10px; display:flex; gap:8px; }
+  .card .ops button { font-size:12px; border-radius:999px; padding:4px 12px; border:1px solid #e5e7eb; background:#fff; cursor:pointer; color:var(--ink); }
+  .card .ops .mastered { background:#f3f4f6; color:var(--gray); }
+  .card .ops .mastered.on { background:#ecfdf5; color:#059669; border-color:#a7f3d0; }
+  .pager { display:flex; justify-content:center; align-items:center; gap:10px; margin-top:20px; flex-wrap:wrap; }
+  .pager button { border:1px solid #e5e7eb; background:#fff; border-radius:8px; padding:7px 14px; cursor:pointer; font-size:13px; }
+  .pager button:disabled { opacity:.4; cursor:not-allowed; }
+  .pager .info { font-size:13px; color:var(--gray); }
+  .empty { text-align:center; color:var(--gray); padding:40px 0; font-size:14px; }
+  footer { text-align:center; color:#9ca3af; font-size:12px; padding:20px; }
+  @media (max-width:640px) {
+    .hero h1 { font-size:20px; }
+    .cards { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>申论规范词速查</h1>
+  <p>十大领域 · 125 条规范表达 · 材料语言 → 规范表达对照 · 记熟即得分 &nbsp;|&nbsp; 亿成公考</p>
+</div>
+<div class="wrap">
+  <div class="stats">
+    <div class="s"><b id="stTotal">0</b><span>词条总数</span></div>
+    <div class="s"><b id="stKnown" style="color:#059669">0</b><span>已掌握</span></div>
+    <div class="s"><b id="stLeft">0</b><span>待复习</span></div>
+    <div class="s"><b id="stRate">0%</b><span>掌握率</span></div>
+  </div>
+  <div class="tools">
+    <div class="search">
+      <input id="q" type="text" placeholder="输入规范词或解释关键词…">
+      <button onclick="doSearch()">搜索</button>
+    </div>
+    <button class="btn" id="reviewBtn" onclick="toggleReview()">复习模式：关</button>
+  </div>
+  <div class="cats" id="cats"></div>
+  <div class="cards" id="cards"></div>
+  <div class="pager">
+    <button id="prev" onclick="go(-1)">‹ 上一页</button>
+    <span class="info" id="pageInfo"></span>
+    <button id="next" onclick="go(1)">下一页 ›</button>
+  </div>
+  <div class="empty" id="empty" style="display:none">没有匹配的词条，换个关键词试试</div>
+</div>
+<footer>规范词整理自公开备考资料（华图/粉笔/志公/山香），仅作学习检索 · 亿成公考 · 免费开放</footer>
+<script>
+const DATA_URL = "assets/data/shenlun-words.json";
+const CATS = {};
+const PAGE = 12;
+let cat = "all", q = "", page = 1, review = false, known = {};
+
+fetch(DATA_URL).then(r => r.json()).then(d => {
+  window.__W = d.words;
+  d.categories.forEach(c => CATS[c.id] = c.name);
+  loadKnown();
+  renderCats();
+  render();
+}).catch(() => { document.getElementById('cards').innerHTML = '<div class="empty">数据加载失败，请刷新重试</div>'; });
+
+function loadKnown() {
+  try { known = JSON.parse(localStorage.getItem("ycl_slw_known") || "{}"); } catch(e) { known = {}; }
+}
+function saveKnown() { localStorage.setItem("ycl_slw_known", JSON.stringify(known)); }
+
+function renderCats() {
+  const box = document.getElementById("cats");
+  const counts = {};
+  DATA_WORDS().forEach(w => counts[w.c] = (counts[w.c] || 0) + 1);
+  let h = `<button class="${cat==='all'?'on':''}" onclick="setCat('all')">全部<span class="cnt">${DATA_WORDS().length}</span></button>`;
+  for (const id in CATS) h += `<button class="${cat===id?'on':''}" onclick="setCat('${id}')">${CATS[id]}<span class="cnt">${counts[id]||0}</span></button>`;
+  box.innerHTML = h;
+}
+
+function DATA_WORDS() { return window.__W || []; }
+
+function filtered() {
+  let list = DATA_WORDS();
+  if (cat !== "all") list = list.filter(w => w.c === cat);
+  if (review) list = list.filter(w => !known[w.w]);
+  if (q) {
+    const k = q.toLowerCase();
+    list = list.filter(w => (w.w + w.e + (w.m||"")).toLowerCase().includes(k));
+  }
+  return list;
+}
+
+function render() {
+  const list = filtered();
+  const pages = Math.max(1, Math.ceil(list.length / PAGE));
+  if (page > pages) page = pages;
+  const slice = list.slice((page-1)*PAGE, page*PAGE);
+  const box = document.getElementById("cards");
+  box.innerHTML = slice.map(w => {
+    const isK = !!known[w.w];
+    return `<div class="card ${isK?'known':''}">
+      <div class="w">${esc(w.w)}</div>
+      ${w.tag?`<div class="tag">${esc(w.tag)}</div>`:''}
+      <div class="pair"><span class="bad">材料：${esc(w.m||"—")}</span><span class="arrow">→</span><span class="good">${esc(w.w)}</span></div>
+      <div class="e">${esc(w.e)}</div>
+      <div class="ops">
+        <button class="mastered ${isK?'on':''}" onclick="toggleKnown('${attr(w.w)}')">${isK?'✓ 已掌握':'标记掌握'}</button>
+      </div>
+    </div>`;
+  }).join("");
+  document.getElementById("empty").style.display = list.length ? "none" : "block";
+  document.getElementById("prev").disabled = page <= 1;
+  document.getElementById("next").disabled = page >= pages;
+  document.getElementById("pageInfo").textContent = list.length ? `第 ${page} / ${pages} 页 · 共 ${list.length} 条` : "共 0 条";
+  const all = DATA_WORDS(), nk = Object.keys(known).filter(k => all.some(w => w.w === k)).length;
+  document.getElementById("stTotal").textContent = all.length;
+  document.getElementById("stKnown").textContent = nk;
+  document.getElementById("stLeft").textContent = all.length - nk;
+  document.getElementById("stRate").textContent = all.length ? Math.round(nk / all.length * 100) + "%" : "0%";
+}
+
+function setCat(c) { cat = c; page = 1; renderCats(); render(); }
+function doSearch() { q = document.getElementById("q").value.trim(); page = 1; render(); }
+document.getElementById("q").addEventListener("keydown", e => { if (e.key === "Enter") doSearch(); });
+function go(d) { page += d; render(); }
+function toggleReview() {
+  review = !review;
+  const b = document.getElementById("reviewBtn");
+  b.classList.toggle("on", review);
+  b.textContent = review ? "复习模式：只看未掌握" : "复习模式：关";
+  page = 1; render();
+}
+function toggleKnown(w) {
+  known[w] = !known[w];
+  if (!known[w]) delete known[w];
+  saveKnown(); render();
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function attr(s) { return String(s).replace(/'/g, "\\'"); }
+</script>
+</body>
+</html>
