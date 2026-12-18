@@ -8,9 +8,11 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#F5F7FA;color:#1F2937;line-height:1.7}
 .wrap{max-width:860px;margin:0 auto;padding:24px 16px 60px}
-header{background:linear-gradient(135deg,#1B8A4C 0%,#2FB56E 100%);color:#fff;border-radius:18px;padding:34px 28px;margin-bottom:22px}
+header{position:relative;background:linear-gradient(135deg,#1B8A4C 0%,#2FB56E 100%);color:#fff;border-radius:18px;padding:34px 28px;margin-bottom:22px}
 header h1{font-size:21px;font-weight:900;line-height:1.45}
 header p{margin-top:8px;font-size:14.5px;opacity:.92}
+.back{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:4px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;border:1px solid rgba(255,255,255,.45)}
+.back:hover{background:rgba(255,255,255,.3)}
 .card{background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:22px;margin-bottom:16px}
 .btn{display:inline-block;margin:4px 8px 4px 0;padding:10px 22px;border-radius:999px;background:#15803D;color:#fff;text-decoration:none;font-size:14.5px;font-weight:700}
 .btn.ghost{background:#fff;color:#15803D;border:1.5px solid #15803D}
@@ -38,6 +40,7 @@ footer a{color:#15803D;text-decoration:none}
 <body>
 <div class="wrap">
   <header>
+    <a class="back" href="./index.html">‹ 返回刷题</a>
     <h1>我们是谁｜20位实战老师，平均教龄5年以上</h1>
     <p>深耕公考教研10年，只教考场上敢下笔的真本事。</p>
   </header>

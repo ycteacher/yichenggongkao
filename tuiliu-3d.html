@@ -5,104 +5,139 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>图推 3D 练习 · 亿成公考</title>
 <style>
-  :root{--red:#c8102e;--gold:#b8860b;--bg:#f6f4ef;--card:#fff;--line:#e8e2d5;--ink:#2b2b2b;--sub:#7a736a}
+  :root{--red:#c8102e;--red-dark:#a00d24;--bg:#f5f6f8;--card:#fff;--line:#e5e7eb;--ink:#1f2937;--sub:#6b7280;--accent:#2563eb}
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px}
-  .wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
-  header{background:linear-gradient(135deg,#8e0e24,#c8102e 60%,#e25563);color:#fff;padding:24px 16px 40px;margin:0 0 -24px}
-  .head-inner{max-width:860px;margin:0 auto;text-align:center}
-  .logo{font-size:20px;font-weight:900;letter-spacing:2px}
-  .logo small{font-size:12px;font-weight:400;opacity:.8;margin-left:8px}
-  .head-title{font-size:23px;font-weight:800;margin-top:8px}
-  .head-sub{opacity:.85;font-size:13px;margin-top:5px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 1px 4px rgba(60,40,10,.05)}
+  /* 顶栏 */
+  .topbar{background:#fff;border-bottom:1px solid var(--line);padding:0 20px;height:52px;display:flex;align-items:center;gap:14px}
+  .brand{font-weight:900;font-size:16px;color:var(--red);letter-spacing:1px}
+  .brand small{font-weight:400;color:var(--sub);font-size:11px;margin-left:6px;letter-spacing:0}
+.back{color:var(--sub);text-decoration:none;font-size:13.5px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;white-space:nowrap}
+.back:hover{color:var(--red);border-color:var(--red)}
+  .modes{display:flex;gap:4px;margin-left:18px;background:#f3f4f6;border-radius:10px;padding:3px}
+  .mode{border:none;background:transparent;border-radius:8px;padding:7px 16px;font-size:13.5px;font-weight:700;color:var(--sub);cursor:pointer}
+  .mode.on{background:var(--red);color:#fff;box-shadow:0 1px 3px rgba(200,16,46,.3)}
+  .mode.off{cursor:not-allowed;opacity:.55}
+  /* 主区 */
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 20px 50px;display:flex;gap:16px;align-items:flex-start}
+  .stage-col{flex:1;min-width:0}
+  .side-col{flex:0 0 330px;max-width:330px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px rgba(30,40,60,.04)}
   .card+.card{margin-top:14px}
-  .card h2{font-size:16px;display:flex;align-items:center;gap:8px}
-  .card h2::before{content:"";width:4px;height:16px;background:var(--red);border-radius:2px}
-  .muted{color:var(--sub);font-size:13px}
-  .qbox{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
-  .net{flex:0 0 auto}
-  .net svg{display:block;background:#fffdf6;border:1px solid var(--line);border-radius:8px}
-  .nettext{font-size:12px;color:var(--sub);text-align:center;margin-top:4px}
-  .right{flex:1;min-width:220px}
-  .stem{font-weight:700;font-size:15px;line-height:1.8;margin-bottom:10px}
-  .opts{display:flex;flex-direction:column;gap:8px}
-  .opt{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:14px;font-weight:600;transition:.12s;background:#fffdf9}
+  .card-h{padding:13px 16px 0;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+  .card-h::before{content:"";width:4px;height:15px;background:var(--red);border-radius:2px}
+  .card-h .right-tip{margin-left:auto;font-size:12px;font-weight:400;color:var(--sub)}
+  /* 画布 */
+  .stage{position:relative;margin:12px;border-radius:10px;background:#fbfcfe;border:1px solid #eef0f4;
+    background-image:radial-gradient(circle,#dfe3ea 1px,transparent 1px);background-size:22px 22px;overflow:hidden}
+  #c3d{display:block;width:100%;cursor:grab;touch-action:none}
+  #c3d:active{cursor:grabbing}
+  .stage-hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:#9aa3af;pointer-events:none}
+  .webgl-err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--sub);font-size:14px;text-align:center;padding:20px}
+  /* 控制条 */
+  .ctrl{display:flex;align-items:center;gap:10px;padding:10px 14px 14px;flex-wrap:wrap}
+  .ctrl .lab{font-size:12.5px;color:var(--sub);white-space:nowrap}
+  .fold-slider{flex:1;min-width:120px;accent-color:var(--red);height:4px}
+  .cbtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer}
+  .cbtn:hover{border-color:#c9ced6;background:#f9fafb}
+  .playbtn{background:var(--red);color:#fff;border:none;border-radius:8px;padding:7px 16px;font-size:13px;font-weight:800;cursor:pointer}
+  .playbtn:hover{background:var(--red-dark)}
+  /* 右侧：展开图 */
+  .netbox{padding:12px 16px 14px;text-align:center}
+  .netbox svg{display:block;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:8px;max-width:100%}
+  .nettext{font-size:12px;color:var(--sub);margin-top:6px}
+  /* 题目 */
+  .stem{padding:4px 16px 0;font-weight:700;font-size:15px;line-height:1.8}
+  .opts{display:flex;flex-direction:column;gap:8px;padding:12px 16px 0}
+  .opt{border:1.5px solid var(--line);border-radius:10px;padding:10px 13px;cursor:pointer;font-size:14px;font-weight:600;transition:.12s;background:#fff}
   .opt:hover{border-color:#d8a24a}
   .opt.on{border-color:var(--red);background:#fdf0f2;color:var(--red)}
   .opt.ok{border-color:#2e9e5b;background:#eef7f0;color:#1e7a45}
-  .opt.bad{border-color:#c8102e;background:#fdf0f2;color:var(--red)}
-  .explain{display:none;margin-top:12px;background:#f6f1e6;border-radius:10px;padding:12px;font-size:13.5px;line-height:1.9}
+  .opt.bad{border-color:var(--red);background:#fdf0f2;color:var(--red)}
+  .explain{display:none;margin:12px 16px 0;background:#f6f1e6;border-radius:10px;padding:12px;font-size:13.5px;line-height:1.9}
   .explain.on{display:block}
   .explain b{color:var(--red)}
-  .canvasbox{text-align:center;margin-top:6px}
-  canvas{cursor:grab;touch-action:none;background:radial-gradient(circle at 50% 38%,#fdfbf4,#efe9da);border-radius:12px;border:1px solid var(--line);max-width:100%}
-  canvas:active{cursor:grabbing}
-  .caphint{font-size:12px;color:var(--sub);margin-top:6px}
-  .btnrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .btnrow{display:flex;gap:10px;padding:14px 16px 16px}
   .btn{background:linear-gradient(135deg,#e8b04b,#c8102e);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:14px;font-weight:800;cursor:pointer}
   .btn:disabled{opacity:.5;cursor:wait}
   .btn.ghost{background:#f4efe6;color:var(--ink)}
-  .progress{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  /* 进度 */
+  .progress{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px 4px}
   .pdot{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:#efe9da;color:var(--sub);cursor:pointer;border:1.5px solid transparent}
   .pdot.cur{border-color:var(--red);color:var(--red)}
   .pdot.done{background:#e5f2e9;color:#1e7a45}
   .pdot.wrong{background:#fbe4e7;color:var(--red)}
-  .scorebar{display:none;margin-top:14px;padding:12px;border-radius:10px;background:#f6f1e6;font-weight:700;text-align:center}
+  .scorebar{display:none;margin:10px 16px 14px;padding:12px;border-radius:10px;background:#f6f1e6;font-weight:700;text-align:center}
   .scorebar.on{display:block}
   .foot-note{text-align:center;color:#a89f92;font-size:12px;margin-top:26px;line-height:1.9}
   a.lk{color:#8a6d1f}
-  @media(max-width:640px){.net svg{max-width:46vw}.stem{font-size:14px}}
+  @media(max-width:860px){
+    .wrap{flex-direction:column}
+    .side-col{flex:1 1 auto;max-width:none;width:100%}
+    .modes{display:none}
+  }
 </style>
 </head>
 <body>
-<header>
-  <div class="head-inner">
-    <div class="logo">亿成公考<small>ycgongkao.top</small></div>
-    <div class="head-title">图推 3D 练习</div>
-    <div class="head-sub">对照题图，动手旋转验证空间判断</div>
+<div class="topbar">
+  <a class="back" href="index.html">‹ 返回</a>
+  <div class="brand">亿成公考<small>ycgongkao.top</small></div>
+  <div class="modes">
+    <button class="mode on">正方体折叠</button>
+    <button class="mode off" title="内容制作中">立体拼合</button>
+    <button class="mode off" title="内容制作中">立体切割</button>
+    <button class="mode off" title="内容制作中">三视图</button>
   </div>
-</header>
+</div>
 <div class="wrap">
-  <div class="card">
-    <h2>练习进度</h2>
-    <div class="progress" id="dots"></div>
-    <div class="scorebar" id="scorebar"></div>
-  </div>
-  <div class="card">
-    <h2 id="qTitle">第 1 题 · 展开图折叠判断</h2>
-    <div class="qbox">
-      <div class="net" id="netBox"></div>
-      <div class="right">
-        <div class="stem" id="stem"></div>
-        <div class="opts" id="opts"></div>
-        <div class="explain" id="explain"></div>
-        <div class="btnrow">
-          <button class="btn" id="nextBtn" disabled>下一题</button>
-          <button class="btn ghost" id="resetBtn">重新开始</button>
-        </div>
+  <div class="stage-col">
+    <div class="card">
+      <div class="card-h">图推 3D<span class="right-tip">对照展开图，动手旋转验证空间判断</span></div>
+      <div class="stage" id="stage">
+        <canvas id="c3d"></canvas>
+        <div class="stage-hint">按住拖动旋转 · 滚轮缩放</div>
+        <div class="webgl-err" id="webglErr">当前浏览器不支持 3D 渲染，请更换浏览器或打开硬件加速</div>
+      </div>
+      <div class="ctrl">
+        <span class="lab">展开</span>
+        <input type="range" class="fold-slider" id="foldSlider" min="0" max="100" value="100">
+        <span class="lab">合拢</span>
+        <button class="playbtn" id="playBtn">播放折叠</button>
+        <button class="cbtn" id="zoomOut">−</button>
+        <span class="lab" id="zoomLab">100%</span>
+        <button class="cbtn" id="zoomIn">＋</button>
+        <button class="cbtn" id="resetView">重置视角</button>
       </div>
     </div>
-    <div class="canvasbox">
-      <canvas id="c3d" width="360" height="300"></canvas>
-      <div class="caphint">🖱️ 按住左右拖动旋转立方体 · 每一面都标着展开图对应格的图案，拖到不同角度逐一核对</div>
+  </div>
+  <div class="side-col">
+    <div class="card">
+      <div class="card-h">练习进度</div>
+      <div class="progress" id="dots"></div>
+      <div class="scorebar" id="scorebar"></div>
+    </div>
+    <div class="card">
+      <div class="card-h" id="qTitle">第 1 题 · 展开图折叠判断</div>
+      <div class="netbox" id="netBox"></div>
+      <div class="stem" id="stem"></div>
+      <div class="opts" id="opts"></div>
+      <div class="explain" id="explain"></div>
+      <div class="btnrow">
+        <button class="btn" id="nextBtn" disabled>下一题</button>
+        <button class="btn ghost" id="resetBtn">重新开始</button>
+      </div>
     </div>
   </div>
-  <div class="foot-note">拖动 3D 立方体对照展开图作答 · 技巧：先定「底面基准」格，再数对面<br>
-  <a class="lk" href="https://ycteacher.github.io/yichenggongkao/">← 返回站点首页</a> ·
-  <a class="lk" href="https://ycteacher.github.io/yichenggongkao/ai-review.html">AI 批改记录</a> ·
-  <a class="lk" href="https://ycteacher.github.io/yichenggongkao/shenlun-words.html">申论规范词</a></div>
 </div>
+<div class="foot-note">拖动 3D 立方体对照展开图作答 · 技巧：先定「基准面」，再数对面<br>
+<a class="lk" href="https://ycteacher.github.io/yichenggongkao/">← 返回站点首页</a> ·
+<a class="lk" href="https://ycteacher.github.io/yichenggongkao/ai-review.html">AI 批改记录</a> ·
+<a class="lk" href="https://ycteacher.github.io/yichenggongkao/shenlun-words.html">申论规范词</a></div>
+<script src="./assets/vendor/three.min.js"></script>
 <script>
-/* ============ 题库：展开图（6格图案）→ 3D折叠判断 ============ */
+/* ============ 题库：展开图（6格图案）→ 3D折叠判断（原题库完整保留） ============ */
 var LABELS = { A:'A面', x:'叉', o:'圆', S:'单斜线', D:'双斜线', blank:'空白', b:'黑白三角', R:'黑白矩形', c:'折线', v:'尖角', t:'侧三角' };
 
-/* 立方体6面：后面/右面/前面/左面/顶面/底面（轴向 ±1） */
-var FACES = [
-  {n:[-1,1,1]},{n:[1,1,1]},{n:[1,-1,1]},{n:[-1,-1,1]},{n:[-1,1,-1]},{n:[-1,-1,-1]}
-];
-
-/* 12 道练习：net=展开图格子坐标，faces=每格图案，ask=题干，opts/ans/why 见下 */
 var QUESTIONS = [
   { type:'对面',
     net:[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],
@@ -178,10 +213,10 @@ var QUESTIONS = [
     why:'[1,1]尖角为折叠基准面，其「对面」是对角最远端[3,2]空白面。' }
 ];
 
-/* ============ 展开图 SVG ============ */
+/* ============ 展开图 SVG（按实际格子范围取景，不再裁切） ============ */
 function patSVG(p){
   var pats = {
-    A:'<text x="50" y="58" font-size="34" font-weight="900" text-anchor="middle" fill="#c8102e">A</text>',
+    A:'<text x="50" y="62" font-size="36" font-weight="900" text-anchor="middle" fill="#c8102e">A</text>',
     x:'<path d="M28 30 L72 70 M28 70 L72 30" stroke="#444" stroke-width="6" stroke-linecap="round"/>',
     o:'<circle cx="50" cy="50" r="24" fill="#444"/>',
     S:'<path d="M26 62 L74 38" stroke="#444" stroke-width="7" stroke-linecap="round"/>',
@@ -196,93 +231,194 @@ function patSVG(p){
   return pats[p] || '';
 }
 function drawNet(q){
+  var xs = q.net.map(function(c){return c[0];}), ys = q.net.map(function(c){return c[1];});
+  var minX = Math.min.apply(null,xs), maxX = Math.max.apply(null,xs);
+  var minY = Math.min.apply(null,ys), maxY = Math.max.apply(null,ys);
+  var cell = 52, pad = 6;
+  var w = (maxX-minX+1)*cell, h = (maxY-minY+1)*cell;
   var box = '';
   q.net.forEach(function(c){
-    box += '<rect x="'+(c[0]*52)+'" y="'+(c[1]*52)+'" width="52" height="52" fill="#fff" stroke="#c9bfa8" stroke-width="2"/>';
+    box += '<rect x="'+(c[0]*cell)+'" y="'+(c[1]*cell)+'" width="'+cell+'" height="'+cell+'" fill="#fff" stroke="#c9bfa8" stroke-width="2"/>';
   });
   q.net.forEach(function(c){
     var p = q.faces[c[0]+','+c[1]] || 'blank';
-    box += '<g transform="translate('+(c[0]*52)+','+(c[1]*52)+')">' + patSVG(p) + '</g>';
+    box += '<g transform="translate('+(c[0]*cell)+','+(c[1]*cell)+')">' + patSVG(p) + '</g>';
   });
+  var dispW = Math.min(w, 240);
   document.getElementById('netBox').innerHTML =
-    '<svg width="260" height="156" viewBox="0 0 208 156">' + box + '</svg>' +
+    '<svg width="'+dispW+'" height="'+Math.round(dispW*h/w)+'" viewBox="'+(minX*cell-pad)+' '+(minY*cell-pad)+' '+(w+pad*2)+' '+(h+pad*2)+'">' + box + '</svg>' +
     '<div class="nettext">展开图（6面正方体）</div>';
 }
 
-/* ============ 3D 立方体（可拖拽旋转） ============ */
-var cv = document.getElementById('c3d'), ctx = cv.getContext('2d');
-var rot = {x:-0.45, y:0.6}, dragging = false, lastX = 0, lastY = 0;
-var curQ = 0, answered = [], doneCount = 0, correct = 0;
-var cubeLabels = ['','','','','','']; /* 6面标签，由当前题展开图映射 */
+/* ============ Three.js 真 3D：铰链折叠立方体 ============ */
+var has3D = false, renderer, scene, camera, dragGroup, foldPivots = [], foldAxes = [], foldSigns = [];
+var foldT = 1, animReq = 0, curQ = 0, answered = [], doneCount = 0, correct = 0;
+var camDist = 5.2, camDistDef = 5.2;
+var stage = document.getElementById('stage'), c3d = document.getElementById('c3d');
 
-function project(p){
-  var cy = Math.cos(rot.x), sy = Math.sin(rot.x), cY = Math.cos(rot.y), sY = Math.sin(rot.y);
-  var x1 = p[0]*cY - p[2]*sY;
-  var z1 = p[0]*sY + p[2]*cY;
-  var y2 = p[1]*cy - z1*sy;
-  var z2 = p[1]*sy + z1*cy;
-  var d = 5.5, f = 120;
-  return { x: 180 + x1*f/d, y: 150 - y2*f/d, z: z2 };
+function faceTexture(p){
+  var cv = document.createElement('canvas'); cv.width = cv.height = 256;
+  var g = cv.getContext('2d');
+  g.fillStyle = '#fffdf6'; g.fillRect(0,0,256,256);
+  g.strokeStyle = '#c9bfa8'; g.lineWidth = 4; g.strokeRect(2,2,252,252);
+  g.strokeStyle = '#3d3830'; g.fillStyle = '#3d3830'; g.lineCap = 'round';
+  var s = 256/100; /* SVG 100 坐标 → 256 */
+  function line(x1,y1,x2,y2,w){ g.lineWidth = w*s; g.beginPath(); g.moveTo(x1*s,y1*s); g.lineTo(x2*s,y2*s); g.stroke(); }
+  switch(p){
+    case 'A': g.fillStyle = '#c8102e'; g.font = '900 '+ (120)+'px sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('A',128,136); break;
+    case 'x': line(28,30,72,70,6); line(28,70,72,30,6); break;
+    case 'o': g.beginPath(); g.arc(128,128,60,0,Math.PI*2); g.fill(); break;
+    case 'S': line(26,62,74,38,7); break;
+    case 'D': line(26,54,74,30,6); line(26,62,74,38,6); break;
+    case 'b': g.beginPath(); g.moveTo(50*s,20*s); g.lineTo(80*s,64*s); g.lineTo(20*s,64*s); g.closePath(); g.fill();
+              g.fillStyle='#fff'; g.beginPath(); g.moveTo(50*s,20*s); g.lineTo(50*s,64*s); g.lineTo(20*s,64*s); g.closePath(); g.fill(); break;
+    case 'R': g.fillRect(20*s,30*s,60*s,40*s); g.fillStyle='#fff'; g.fillRect(20*s,30*s,30*s,40*s); break;
+    case 'c': g.lineWidth=6*s; g.beginPath(); g.moveTo(28*s,44*s); g.quadraticCurveTo(50*s,22*s,72*s,44*s); g.quadraticCurveTo(50*s,62*s,28*s,44*s); g.stroke(); break;
+    case 'v': g.lineWidth=6*s; g.beginPath(); g.moveTo(26*s,66*s); g.quadraticCurveTo(50*s,16*s,74*s,66*s); g.stroke(); break;
+    case 't': g.beginPath(); g.moveTo(50*s,16*s); g.lineTo(82*s,50*s); g.lineTo(18*s,50*s); g.closePath(); g.fill(); break;
+  }
+  var tex = new THREE.CanvasTexture(cv);
+  tex.anisotropy = 4;
+  return tex;
 }
-function tangents(n){
-  /* 面法向 n，两个切向单位向量 */
-  var ax = Math.abs(n[0]), ay = Math.abs(n[1]), az = Math.abs(n[2]);
-  var t1 = ax >= ay && ax >= az ? [0,1,0] : (ay >= az ? [1,0,0] : [0,1,0]);
-  return [t1, [n[1]*t1[2]-n[2]*t1[1], n[2]*t1[0]-n[0]*t1[2], n[0]*t1[1]-n[1]*t1[0]]];
+
+function init3D(){
+  try{
+    renderer = new THREE.WebGLRenderer({canvas:c3d, antialias:true, alpha:true});
+  }catch(e){ document.getElementById('webglErr').style.display='flex'; return; }
+  if (!renderer.getContext()) { document.getElementById('webglErr').style.display='flex'; return; }
+  has3D = true;
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+  var dl = new THREE.DirectionalLight(0xffffff, 0.5); dl.position.set(3,5,6); scene.add(dl);
+  dragGroup = new THREE.Group(); scene.add(dragGroup);
+  sizeCanvas();
+  /* 拖拽旋转 */
+  var dragging = false, lx=0, ly=0;
+  c3d.addEventListener('pointerdown', function(e){ dragging=true; lx=e.clientX; ly=e.clientY; });
+  window.addEventListener('pointerup', function(){ dragging=false; });
+  window.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    dragGroup.rotation.y += (e.clientX-lx)*0.011;
+    dragGroup.rotation.x += (e.clientY-ly)*0.011;
+    dragGroup.rotation.x = Math.max(-1.5, Math.min(1.5, dragGroup.rotation.x));
+    lx=e.clientX; ly=e.clientY;
+  });
+  c3d.addEventListener('wheel', function(e){
+    e.preventDefault();
+    camDist = Math.max(3, Math.min(9, camDist + (e.deltaY>0?0.4:-0.4)));
+    updateZoomLab();
+  }, {passive:false});
+  requestAnimationFrame(loop);
 }
-function mapFaces(q){
-  /* 展开图→立方体6面：net[0]=底面基准，最远格=顶面，中间四格按顺序填侧面（左前右后） */
-  var base = q.net[0];
-  var far = q.net.reduce(function(a,b){ return (Math.abs(b[0])+Math.abs(b[1]) > Math.abs(a[0])+Math.abs(a[1])) ? b : a; }, base);
-  var sides = q.net.slice(1).filter(function(c){ return c !== far; });
-  cubeLabels = ['','','','','',''];
-  cubeLabels[5] = LABELS[q.faces[base[0]+','+base[1]] || ''];
-  cubeLabels[4] = LABELS[q.faces[far[0]+','+far[1]] || ''];
-  /* 侧面顺序：sides[0]→左面,[1]→前面,[2]→右面,[3]→后面（FACES索引 3,2,0,1） */
-  var sideOrder = [3,2,0,1];
-  for (var i = 0; i < Math.min(sides.length, 4); i++){
-    cubeLabels[sideOrder[i]] = LABELS[q.faces[sides[i][0]+','+sides[i][1]] || ''];
+function sizeCanvas(){
+  if(!has3D) return;
+  var w = stage.clientWidth - 2, h = Math.max(280, Math.min(460, Math.round(w*0.72)));
+  c3d.style.height = h+'px';
+  c3d.width = w*2; c3d.height = h*2; /* 高清 */
+  c3d.style.width = w+'px';
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+  renderer.setSize(w, h, false);
+  camera.aspect = w/h; camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', sizeCanvas);
+function updateZoomLab(){
+  document.getElementById('zoomLab').textContent = Math.round(camDistDef/camDist*100)+'%';
+}
+function applyFold(){
+  for(var i=0;i<foldPivots.length;i++){
+    foldPivots[i].setRotationFromAxisAngle(foldAxes[i], foldSigns[i]*Math.PI/2*foldT);
   }
 }
-function draw3D(){
-  ctx.clearRect(0,0,360,300);
-  var quads = FACES.map(function(f,i){
-    var t = tangents(f.n), c = project(f.n);
-    var quad = [
-      project([f.n[0]+t[0][0]*0.5+t[1][0]*0.5, f.n[1]+t[0][1]*0.5+t[1][1]*0.5, f.n[2]+t[0][2]*0.5+t[1][2]*0.5]),
-      project([f.n[0]-t[0][0]*0.5+t[1][0]*0.5, f.n[1]-t[0][1]*0.5+t[1][1]*0.5, f.n[2]-t[0][2]*0.5+t[1][2]*0.5]),
-      project([f.n[0]-t[0][0]*0.5-t[1][0]*0.5, f.n[1]-t[0][1]*0.5-t[1][1]*0.5, f.n[2]-t[0][2]*0.5-t[1][2]*0.5]),
-      project([f.n[0]+t[0][0]*0.5-t[1][0]*0.5, f.n[1]+t[0][1]*0.5-t[1][1]*0.5, f.n[2]+t[0][2]*0.5-t[1][2]*0.5])
-    ];
-    return { i:i, z:c.z, quad:quad, c:c };
-  }).sort(function(a,b){ return a.z - b.z; });
-  var shade = ['#e8e2d2','#f0eadb','#ffffff','#efe9da','#faf7f0','#e5dfce'];
-  quads.forEach(function(qq){
-    ctx.beginPath();
-    qq.quad.forEach(function(p,i){ if(i===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y); });
-    ctx.closePath(); ctx.fillStyle = shade[qq.i]; ctx.fill();
-    ctx.strokeStyle = '#b7ab90'; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.fillStyle = '#3d3830'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(cubeLabels[qq.i], qq.c.x, qq.c.y + 5);
-  });
+function loop(){
+  requestAnimationFrame(loop);
+  camera.position.set(camDist*0.62, camDist*0.52, camDist*0.78);
+  camera.lookAt(0,0,0);
+  renderer.render(scene, camera);
 }
-cv.addEventListener('pointerdown', function(e){ dragging = true; lastX = e.clientX; lastY = e.clientY; });
-window.addEventListener('pointerup', function(){ dragging = false; });
-cv.addEventListener('pointermove', function(e){
-  if (!dragging) return;
-  rot.y += (e.clientX - lastX) * 0.01;
-  rot.x += (e.clientY - lastY) * 0.01;
-  rot.x = Math.max(-1.4, Math.min(1.4, rot.x));
-  lastX = e.clientX; lastY = e.clientY; draw3D();
+
+/* 展开图格子 → 铰链折叠层级 */
+function buildCube(q){
+  /* 清空旧组 */
+  if(dragGroup){ while(dragGroup.children.length) dragGroup.remove(dragGroup.children[0]); }
+  foldPivots = []; foldAxes = []; foldSigns = [];
+  var key = function(c){ return c[0]+','+c[1]; };
+  var cellMap = {};
+  q.net.forEach(function(c){ cellMap[key(c)] = c; });
+  var root = new THREE.Group();
+  root.position.set(0,0,0.5); /* 折叠后立方体中心回到原点 */
+  dragGroup.add(root);
+  /* BFS 建折叠树：base=net[0] 朝向观察者(+Z)，子格向屏幕内折叠 */
+  var parentNode = {}; parentNode[key(q.net[0])] = {group:root, cell:q.net[0]};
+  var queue = [q.net[0]];
+  while(queue.length){
+    var cur = queue.shift();
+    var dirs = [[1,0,'y',1],[-1,0,'y',-1],[0,1,'x',1],[0,-1,'x',-1]];
+    for(var d=0; d<4; d++){
+      var dd = dirs[d];
+      var nk = (cur[0]+dd[0])+','+(cur[1]+dd[1]);
+      if(!cellMap[nk] || parentNode[nk]) continue;
+      var child = cellMap[nk];
+      /* 铰链组：挂在父面组上，位于公共边 */
+      var pivot = new THREE.Group();
+      pivot.position.set(dd[0]*0.5, -dd[1]*0.5, 0);
+      parentNode[key(cur)].group.add(pivot); /* 挂在父面组：继承父级折叠旋转 */
+      /* 面组：从铰链外移半格 */
+      var faceGroup = new THREE.Group();
+      faceGroup.position.set(dd[0]*0.5, -dd[1]*0.5, 0);
+      pivot.add(faceGroup);
+      var mat = new THREE.MeshLambertMaterial({map:faceTexture(q.faces[nk]||'blank'), side:THREE.FrontSide});
+      var mesh = new THREE.Mesh(new THREE.PlaneGeometry(1,1), mat);
+      faceGroup.add(mesh);
+      var edges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.PlaneGeometry(1,1)),
+        new THREE.LineBasicMaterial({color:0xb7ab90}));
+      faceGroup.add(edges);
+      foldPivots.push(pivot);
+      foldAxes.push(new THREE.Vector3(dd[2]==='x'?1:0, dd[2]==='y'?1:0, 0));
+      foldSigns.push(dd[3]);
+      parentNode[nk] = {group:faceGroup, cell:child};
+      queue.push(child);
+    }
+  }
+  applyFold();
+}
+
+/* 折叠动画 */
+function animateFold(target){
+  cancelAnimationFrame(animReq);
+  var from = foldT, diff = target - from, t0 = performance.now(), dur = Math.max(300, Math.abs(diff)*14);
+  function step(now){
+    var p = Math.min(1, (now-t0)/dur);
+    p = p<0.5 ? 4*p*p*p : 1-Math.pow(-2*p+2,3)/2; /* easeInOutCubic */
+    foldT = from + diff*p;
+    applyFold();
+    document.getElementById('foldSlider').value = Math.round(foldT*100);
+    if(p<1) animReq = requestAnimationFrame(step);
+  }
+  animReq = requestAnimationFrame(step);
+}
+document.getElementById('foldSlider').addEventListener('input', function(){
+  cancelAnimationFrame(animReq);
+  foldT = this.value/100; applyFold();
 });
-setInterval(function(){ if (!dragging){ rot.y += 0.004; draw3D(); } }, 40);
+document.getElementById('playBtn').addEventListener('click', function(){
+  animateFold(foldT > 0.5 ? 0 : 1);
+});
+document.getElementById('zoomIn').addEventListener('click', function(){ camDist = Math.max(3, camDist-0.5); updateZoomLab(); });
+document.getElementById('zoomOut').addEventListener('click', function(){ camDist = Math.min(9, camDist+0.5); updateZoomLab(); });
+document.getElementById('resetView').addEventListener('click', function(){
+  dragGroup.rotation.set(0,0,0); camDist = camDistDef; updateZoomLab();
+});
 
 /* ============ 题目流程 ============ */
 function renderQ(i){
   curQ = i; var q = QUESTIONS[i];
   document.getElementById('qTitle').textContent = '第 ' + (i+1) + ' 题 · ' + q.type;
   document.getElementById('stem').textContent = q.ask;
-  drawNet(q); mapFaces(q); draw3D();
+  drawNet(q);
+  if(has3D){ buildCube(q); foldT = 1; applyFold(); document.getElementById('foldSlider').value = 100; }
   var box = document.getElementById('opts'); box.innerHTML = '';
   q.opts.forEach(function(o, k){
     var d = document.createElement('div'); d.className = 'opt'; d.textContent = o;
@@ -329,6 +465,7 @@ document.getElementById('resetBtn').onclick = function(){
   document.getElementById('scorebar').classList.remove('on');
   renderQ(0);
 };
+init3D();
 renderQ(0);
 </script>
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=10" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=10';document.head.appendChild(s);"></script>

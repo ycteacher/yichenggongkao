@@ -58,7 +58,8 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v456→v457：河南本土特色题上线（2026-12-18 站长令）——①henan/index.html 页首第一位新增「河南本土特色题」入口卡（真实题量336道：言语117/资料93/常识71/数量55，2016-2026，注明只收考过的原题、事业编真题暂缺补充中），点击跳主站 #/qbank?henan=1；②新增 assets/yc-henan.js v1：河南真题模式组件（exam 含「河南」过滤+年份快筛+来源标签+横幅，样式自注入）；③index.html：#/qbank?henan=1 进入河南真题模式（横幅+模块卡河南题量+空池如实提示），startQuiz/startQuizWhole 加河南过滤且不回退全量池，beginQuiz 保留 henan/year 参数，题卡与解析页展示来源标签；仅动 index.html/sw.js/henan/index.html/新文件，题目数据零改动 */
 /* v457→v458：河南视频区接真视频+行测题库整题模式收口（2026-12-18 站长令）——①henan/index.html 视频区接入主站真视频36支（数量关系18+资料分析18，OSS主源+COS备源双源自动切换）：国考16/省考33/事业编19个位次，点卡弹层<video>原生播放有画面有声音，详情页内嵌播放器；无真视频分类（军队文职/三支一扶/央国企）如实标「音频讲解」并加整理中提示条，不再虚构视频时长；开场音频保留作引导；②index.html：行测题库 ziliao 一律整题模式+难度档过滤（组内<3题剔除、全空不降级），河南点卡直接出题（mix四模块混合），材料面板与逐题宽图不压扁+点击放大；③qk-ziliao-05/qk-shuliang-14/qk-shuliang-15：3道题公式空洞数字写回正文（ks4-10204451、ks4-5692295、ks4-2374846，逐题核验答案吻合），题目ID/答案/选项零改动 */
 /* v458→v459：四模块上架主站（2026-12-18 站长令）——①新增4个独立页：shenlun-words.html（申论规范词，125条数据 assets/data/shenlun-words.json）、suishang-listen.html（通勤必听，清单 _ss_listen/manifest_20261218.json，音频 assets/audio/ss/ 按需缓存不入预缓存）、ai-review.html（AI批改记录）、tuiliu-3d.html（图推3D练习）；②index.html 两处纯新增：侧边栏「学习工具」组成语积累后插4条 sbItem（u:直开独立页，不走路由），首页快捷入口卡「专项练习」区图形3D强化练习后插4张卡；③OFFSHELL 预缓存清单新增4页+规范词数据JSON；题目数据零改动，插入点避开顶栏同步提示与右下角浮窗改版区 */
-var CACHE = 'yc-static-v459';
+/* v459→v460：四模块照巴拉公考重做（2026-12-18 站长令）——①shenlun-words.html 补网格总览视图（全部/已掌握/收藏Tab每页9个网格卡带星标+状态chip，点击进单卡）+完成态「这一轮学习结束了」（重新学习/进入待复习）；②suishang-listen.html 重做为电台频道横排深色封面卡+最新节目列表+底部固定播放器；③ai-review.html 重做为白底左对齐标题+胶囊分段Tab+干净卡片（功能逻辑不变）；④tuiliu-3d.html 顶栏加返回按钮；⑤team.html header加返回按钮；⑥通勤必听38条音频重合成加开头语「各位局长，今天我们来学XXX」（build_daily.py 改text拼接，edge-tts经venv调用）；题目数据零改动 */
+var CACHE = 'yc-static-v460';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
