@@ -1059,6 +1059,15 @@ loadTpl(0);
 .ai-panel .warn{margin-top:8px;font-size:12px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:6px 8px}
 @media (max-width:640px){.ai-panel{right:12px;left:12px;width:auto;bottom:70px}.ai-fab{right:12px;bottom:112px}}
 @media (hover:hover) and (pointer:fine){.ai-cam{display:none!important}}
+/* 拍照框选裁剪 */
+.crop-mask{position:fixed;inset:0;background:rgba(15,23,42,.9);z-index:10001;display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px}
+.crop-mask.on{display:flex}
+.crop-stage{position:relative;max-width:94vw;max-height:64vh;touch-action:none;cursor:crosshair}
+.crop-stage img{max-width:94vw;max-height:64vh;display:block;border-radius:8px;pointer-events:none}
+.crop-box{position:absolute;border:2px solid #ef4444;background:rgba(239,68,68,.12);box-shadow:0 0 0 9999px rgba(15,23,42,.55);pointer-events:none}
+.crop-tip{color:#e2e8f0;font-size:13.5px;margin:0 0 10px;text-align:center;line-height:1.6}
+.crop-btns{display:flex;gap:10px;margin-top:12px}
+.crop-btns button{border:none;border-radius:999px;padding:10px 22px;font-size:14px;font-weight:600;cursor:pointer}
 </style>
 <button class="ai-fab" id="aiFab">🤖 AI 拆题</button>
 <div class="ai-panel" id="aiPanel">
@@ -1071,9 +1080,14 @@ loadTpl(0);
   <div class="tip" style="display:block;margin-top:8px;line-height:1.7">💡 小建议：电脑屏幕大，看展开图、转立体更清楚，学习建议用电脑；手机、平板也同步支持，拍照即可识图</div>
   <img class="prev" id="aiPrev" style="display:none">
   <textarea id="aiTxt" placeholder="例：1-4-1展开图，含一面是圆；问哪个面与圆面相对？选项A…"></textarea>
-  <div class="row"><button class="btn" id="aiGo">开拆</button><span class="tip" id="aiSt"></span></div>
+  <div class="row"><button class="btn" id="aiGo">开拆</button><button class="btn" id="aiTo3D" style="display:none;background:#0ea5e9;color:#fff">🧊 载入3D工作台</button><span class="tip" id="aiSt"></span></div>
   <div class="warn" id="aiWarn" style="display:none"></div>
   <div class="out" id="aiOut" style="display:none"></div>
+</div>
+<div class="crop-mask" id="cropMask">
+  <div class="crop-tip" id="cropTip">图上拖一个红框，框住要拆的那道题<br>（一张图连着几道题时，框住其中一道就行）</div>
+  <div class="crop-stage" id="cropStage"><img id="cropImg" alt="题图"><div class="crop-box" id="cropBox" style="display:none"></div></div>
+  <div class="crop-btns"><button id="cropAll" style="background:#e5e7eb;color:#374151">整张都用</button><button id="cropOk" style="background:#c0392b;color:#fff">就用这块 ›</button></div>
 </div>
 <script>
 (function(){
@@ -1083,11 +1097,63 @@ loadTpl(0);
   var warn=document.getElementById('aiWarn'),out=document.getElementById('aiOut');
   var imgData=null;
   fab.onclick=function(){panel.classList.toggle('on')};
-  imgEl.onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){imgData=e.target.result;prev.src=imgData;prev.style.display='block';};r.readAsDataURL(f);};
+  /* 拍照框选：选图后先框住要拆的题，再进预览 */
+  var cropMask=document.getElementById('cropMask'),cropStage=document.getElementById('cropStage'),
+      cropImg=document.getElementById('cropImg'),cropBox=document.getElementById('cropBox'),
+      cropSel=null,cropSrc=null,cropCb=null,drawing=false;
+  function openCrop(dataUrl,cb){
+    cropSrc=dataUrl;cropCb=cb;cropSel=null;cropBox.style.display='none';
+    cropImg.onload=function(){cropMask.classList.add('on');};
+    cropImg.src=dataUrl;
+    if(cropImg.complete&&cropImg.naturalWidth)cropMask.classList.add('on');
+  }
+  function cPt(e){var r=cropStage.getBoundingClientRect();var t=e.touches?e.touches[0]:e;
+    return {x:Math.min(Math.max(t.clientX-r.left,0),r.width),y:Math.min(Math.max(t.clientY-r.top,0),r.height)};}
+  function cDraw(){if(!cropSel){cropBox.style.display='none';return;}
+    var x=Math.min(cropSel.x1,cropSel.x2),y=Math.min(cropSel.y1,cropSel.y2),
+        w=Math.abs(cropSel.x2-cropSel.x1),h=Math.abs(cropSel.y2-cropSel.y1);
+    cropBox.style.display='block';cropBox.style.left=x+'px';cropBox.style.top=y+'px';
+    cropBox.style.width=w+'px';cropBox.style.height=h+'px';}
+  cropStage.addEventListener('pointerdown',function(e){drawing=true;try{cropStage.setPointerCapture(e.pointerId);}catch(_){}var p=cPt(e);cropSel={x1:p.x,y1:p.y,x2:p.x,y2:p.y};cDraw();e.preventDefault();});
+  cropStage.addEventListener('pointermove',function(e){if(!drawing)return;var p=cPt(e);cropSel.x2=p.x;cropSel.y2=p.y;cDraw();});
+  cropStage.addEventListener('pointerup',function(){drawing=false;});
+  document.getElementById('cropAll').onclick=function(){cropMask.classList.remove('on');cropCb(cropSrc);};
+  document.getElementById('cropOk').onclick=function(){
+    var imW=cropImg.naturalWidth,imH=cropImg.naturalHeight,rW=cropStage.clientWidth,rH=cropStage.clientHeight;
+    var sx,sy,sw,sh;
+    if(cropSel&&Math.abs(cropSel.x2-cropSel.x1)>10&&Math.abs(cropSel.y2-cropSel.y1)>10){
+      sx=Math.round(Math.min(cropSel.x1,cropSel.x2)/rW*imW);sy=Math.round(Math.min(cropSel.y1,cropSel.y2)/rH*imH);
+      sw=Math.round(Math.abs(cropSel.x2-cropSel.x1)/rW*imW);sh=Math.round(Math.abs(cropSel.y2-cropSel.y1)/rH*imH);
+    }else{sx=0;sy=0;sw=imW;sh=imH;}
+    var cv=document.createElement('canvas');cv.width=sw;cv.height=sh;
+    cv.getContext('2d').drawImage(cropImg,sx,sy,sw,sh,0,0,sw,sh);
+    cropMask.classList.remove('on');cropCb(cv.toDataURL('image/jpeg',0.92));
+  };
+  function useImg(dataUrl){openCrop(dataUrl,function(cropped){imgData=cropped;prev.src=cropped;prev.style.display='block';});}
+  imgEl.onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){useImg(e.target.result);};r.readAsDataURL(f);};
   camEl.onchange=imgEl.onchange;
-  document.addEventListener('paste',function(e){if(!panel.classList.contains('on'))return;var it=(e.clipboardData||{}).items||[];for(var i=0;i<it.length;i++){if(it[i].type.indexOf('image')===0){var f=it[i].getAsFile();var r=new FileReader();r.onload=function(ev){imgData=ev.target.result;prev.src=imgData;prev.style.display='block';};r.readAsDataURL(f);}}});
-  function sys(){return '你是公考图形推理立体图形名师，擅长六面体折叠、立体拼合、截面图、三视图。学生发来题目，请：1)判断题型；2)拆解空间关系（用相对面不相邻、相邻面时针法等口诀，讲清哪些面相对/相邻、折叠后方位）；3)给出答案与快速验证法。简体中文，条理清晰，不超过300字。';}
-  function show(t){out.style.display='block';out.textContent=t;}
+  document.addEventListener('paste',function(e){if(!panel.classList.contains('on'))return;var it=(e.clipboardData||{}).items||[];for(var i=0;i<it.length;i++){if(it[i].type.indexOf('image')===0){var f=it[i].getAsFile();var r=new FileReader();r.onload=function(ev){useImg(ev.target.result);};r.readAsDataURL(f);}}});
+  function sys(){return '你是公考图形推理立体图形名师，擅长六面体折叠、立体拼合、截面图、三视图。学生发来题目，请：1)判断题型；2)拆解空间关系（用相对面不相邻、相邻面时针法等口诀，讲清哪些面相对/相邻、折叠后方位）；3)给出答案与快速验证法。简体中文，条理清晰，不超过300字。\n如果这是六面体折叠（展开图折立方体）题，请在回答最后另起一行输出一行机器可读数据，格式严格为：【3D】{"net":[[列,行],…共6格],"faces":{"列,行":"符号"}}【/3D】。net给出展开图6个方格坐标（横为列、纵为行，从0起，6格必须连成一块合法展开图）；faces每格对应图案，符号只能用：x=叉、o=实心圆、S=单斜线、D=双斜线、c=叶片、v=弧线、t=实心三角、b=黑白三角、R=黑白矩形、A=字母A、blank=空白，照片里看不清的格填blank。不是折叠题就不要输出该数据。';}
+  var last3D=null;
+  var to3d=document.getElementById('aiTo3D');
+  to3d.onclick=function(){
+    if(!last3D)return;
+    var q={type:'拍照题',mode:'fold',net:last3D.net,faces:last3D.faces,ask:'拍照题（来自AI拆题）',opts:[],ans:-1,why:''};
+    setMode('fold');
+    document.querySelectorAll('#tplRow .tpl').forEach(function(b){b.classList.remove('on');});
+    drawDrillNet(q,'netBox','拍照题展开图（AI识别版）');
+    if(has3D){buildCube(q.net,q.faces);foldT=1;applyFold();document.getElementById('foldSlider').value=100;}
+    document.getElementById('guide').innerHTML='这是AI从你拍的照片里识别出来的展开图。拖动滑杆把它<b>折起来</b>，再拖拽旋转，对照AI的文字拆解核对<b>相对面、相邻面</b>。';
+    panel.classList.remove('on');
+    showToast('已载入3D工作台，拖动滑杆把它折起来');
+  };
+  function show(t){
+    var m3d=t.match(/【3D】([\s\S]*?)【\/3D】/);
+    last3D=null;
+    if(m3d){t=t.replace(m3d[0],'').trim();try{var j=JSON.parse(m3d[1]);if(j&&j.net&&j.net.length===6&&j.faces)last3D=j;}catch(e){}}
+    to3d.style.display=last3D?'inline-block':'none';
+    out.style.display='block';out.textContent=t;
+  }
   go.onclick=function(){
     var desc=txt.value.trim();
     if(!imgData&&!desc){warn.style.display='block';warn.textContent='先传题图或写一句描述，AI 才有得拆';return;}
