@@ -6,6 +6,8 @@
 /* v3: 用户来源归因——解析 ?from= 参数，首触写入 localStorage(yc-user-source)，
    全事件携带来源 key；新增 yc_source_visit(首次进入) 与 yc_source_installed(安装/standalone) 事件；
    来源映射集中在 SOURCE_MAP，新增来源只加映射不改逻辑。 */
+/* v10: 实时在线心跳——每30s向 api.ycgongkao.top 上报匿名会话（设备三分类+页面路径），
+   供站长后台实时在线/今日访问统计；失败静默，不影响主功能。 */
 /* v6: 修复上报卡死（2026-11-30）——读取改双源+超时8s+定时/可见性补发，详见 flush 注释。
    v7: 修复双镜像分叉丢事件（2026-12-01）——flush 读取改「两个镜像都等齐后合并事件池再写回」，
        此前 got 取最后到达的镜像（race 决定），读到旧镜像时写回会抹掉另一镜像上的新事件。 */
@@ -193,4 +195,38 @@
     window.addEventListener('pagehide',function(){ try{ if(queue().length)flush(); }catch(e){} });
   }catch(e){}
   try{track('open')}catch(e){}
+
+  /* v10: 实时在线心跳 */
+  try{
+    function hbDev(){
+      var w=0;
+      try{w=Math.min(screen.width||0,screen.height||0)}catch(e){}
+      var touch=false;
+      try{touch=('ontouchstart' in window)||((navigator.maxTouchPoints||0)>0)}catch(e){}
+      var ua=navigator.userAgent||'';
+      if(/iPad|Tablet|PlayBook|Silk/i.test(ua)||(touch&&w>=600&&w<=1024))return 'tablet';
+      if(/Mobi|Android|iPhone/i.test(ua)||(touch&&w>0&&w<600))return 'phone';
+      return 'pc';
+    }
+    function hbSid(){
+      try{
+        var k='ycgk.hb.sid.v1',v=ls(k);
+        if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);lss(k,v);}
+        return v;
+      }catch(e){return 'anon'+Math.random().toString(36).slice(2)+Date.now().toString(36)}
+    }
+    var HB_API='https://api.ycgongkao.top/api/pub/heartbeat';
+    var HB_SID=hbSid(),HB_DEV=hbDev();
+    function hbBeat(){
+      try{
+        var u=anchor();
+        fetch(HB_API,{method:'POST',headers:{'Content-Type':'text/plain'},keepalive:true,
+          body:JSON.stringify({sid:HB_SID,d:HB_DEV,u:u||'',p:(location.pathname||'').slice(0,80)})
+        }).catch(function(){});
+      }catch(e){}
+    }
+    hbBeat();
+    setInterval(function(){try{if(document.visibilityState!=='hidden')hbBeat()}catch(e){}},30000);
+    document.addEventListener('visibilitychange',function(){try{if(document.visibilityState==='visible')hbBeat()}catch(e){}});
+  }catch(e){}
 })();
