@@ -1070,12 +1070,19 @@ loadTpl(0);
     var done=function(t){st.textContent='';go.disabled=false;show(t);};
     var fail=function(m){st.textContent='';go.disabled=false;warn.style.display='block';warn.textContent=m;};
     if(imgData){
-      var b64=imgData.split(',')[1];
-      fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-4o-mini',messages:[{role:'system',content:sys()},{role:'user',content:[{type:'text',text:desc||'请拆解这道立体图形题的空间关系，给出答案与验证法。'},{type:'image_url',image_url:{url:'data:image/png;base64,'+b64}}]}]})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error&&j.error.message||r.status);var c=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!c)throw new Error('empty');done(c);});}).catch(function(){
+      compressImg(imgData,function(small){
+        fetch('https://api.ycgongkao.top/api/ai/vision',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'system',content:sys()},{role:'user',content:[{type:'text',text:desc||'请拆解这道立体图形题的空间关系，给出答案与验证法。'},{type:'image_url',image_url:{url:small}}]}]})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error&&j.error.message||r.status);var c=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!c)throw new Error('empty');done(c);});}).catch(function(){
         warn.style.display='block';warn.textContent='看图通道忙，已转文字拆题：请补一句布局描述（如：1-4-1结构，圆面在顶部…）再点开拆';
         if(desc){askDeep(desc+'\n（注：学生附了题图，但看图通道暂忙，请基于文字描述拆解）');}else{go.disabled=false;st.textContent='';}
+        });
       });
     }else{askDeep(desc);}
+    function compressImg(dataUrl,cb){
+      var im=new Image();
+      im.onload=function(){var max=1000,w=im.width,h=im.height;if(w>max||h>max){var k=max/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k);}var cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);cb(cv.toDataURL('image/jpeg',0.8));};
+      im.onerror=function(){cb(dataUrl);};
+      im.src=dataUrl;
+    }
     function askDeep(d){
       fetch('https://api.ycgongkao.top/api/ai/chat?via=deepseek',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'deepseek-chat',temperature:0.4,messages:[{role:'system',content:sys()},{role:'user',content:d}]})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(r.status);var c=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!c)throw new Error('empty');done(c);});}).catch(function(){fail('网络开小差了，再点一次开拆');});
     }
