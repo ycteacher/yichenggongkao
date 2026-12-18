@@ -3645,19 +3645,40 @@ document.addEventListener('click', function(e){
     addSyncCloseX();
     ov.classList.add("on");
   }
+  function chipHost(){
+    /* 手机首页接管态(#ycmb-home,z1200)盖住顶栏(z900)——此时芯片跟到其头部；其余按视口选壳 */
+    try{
+      if(document.body&&document.body.classList.contains("ycmb-home-on")){
+        var mh=document.querySelector("#ycmb-home .ycmb-header");
+        if(mh)return mh;
+      }
+    }catch(e){}
+    /* PC(≥1024px)用SPA壳头部，手机/平板用顶栏操作区——两壳互斥显示，按视口选可见的那个 */
+    if(window.matchMedia&&matchMedia("(min-width:1024px)").matches)return document.querySelector(".yc-hd .yc-hd-right");
+    return document.querySelector(".yc-topbar .yc-top-actions")||document.querySelector(".yc-hd .yc-hd-right");
+  }
   function addChip(){
-    var host=document.querySelector(".yc-tabbar")||document.body;
-    if(document.getElementById("ycChipAcc")){chip=document.getElementById("ycChipAcc");return true}
+    /* 2026-12-18 站长令：同步芯片从右下角漂浮改为顶部栏固定——PC 插入壳头部（主题切换左侧），手机/平板插入顶栏操作区，不再漂浮 */
+    var host=chipHost();
+    if(!host)return false; /* 顶栏尚未建好，boot() 的重试机制会再来 */
+    if(document.getElementById("ycChipAcc")){
+      chip=document.getElementById("ycChipAcc");
+      if(chip.parentElement!==host){ /* 视口/首页接管态切换后挪到当前可见壳 */
+        var anchor=host.className.indexOf("ycmb-header")>-1?host.querySelector(".ycmb-checkin-ico"):null;
+        host.insertBefore(chip,anchor||host.firstChild);
+      }
+      return true;
+    }
     chip=document.createElement("button");
     chip.id="ycChipAcc";chip.type="button";
-    chip.style.cssText="position:fixed;right:12px;bottom:130px;z-index:2147483000;display:flex;align-items:center;gap:6px;white-space:nowrap;background:#fff;border:1.5px solid #E5E1D8;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;color:#4D4D4D;box-shadow:0 4px 14px rgba(32,32,32,.10);cursor:pointer;font-family:inherit";
+    chip.style.cssText="display:flex;align-items:center;gap:6px;white-space:nowrap;background:#fff;border:1.5px solid #E5E1D8;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;color:#4D4D4D;cursor:pointer;font-family:inherit;flex-shrink:0";
     chip.addEventListener("click",function(){
       /* 12-12 施工令第4项：芯片点击即时反馈——失败态直接重试，同步中给提示，其余开面板 */
       if(chipState==="err"){retrySync();return}
       if(chipState==="busy"){toast("同步进行中，请稍候");return}
       openModal();
     });
-    document.body.appendChild(chip);
+    host.insertBefore(chip,host.firstChild); /* 主题切换/积分之前，对应站长截图红框位置 */
     setChip(myCode()?"":"off");
     /* 12-12 施工令第4项：每30秒刷新「已同步·N分钟前」相对时间（仅 ok 态重绘，不重置时间戳） */
     setInterval(function(){ if(chipState==="ok"&&chip&&myCode())setChip("ok"); },30000);
@@ -3694,6 +3715,8 @@ document.addEventListener('click', function(e){
     var tries=0;
     var t=setInterval(function(){if(addChip()||++tries>20)clearInterval(t)},300);
     hint();bootPull();
+    window.addEventListener("resize",function(){try{addChip()}catch(e){}}); /* 跨1024px旋转/缩放窗口时芯片跟到当前可见壳 */
+    if(window.MutationObserver)new MutationObserver(function(){try{addChip()}catch(e){}}).observe(document.body,{attributes:true,attributeFilter:["class"]}); /* 手机首页接管态开/关时芯片跟到可见头部 */
     setInterval(pullNow,90000);
     document.addEventListener("visibilitychange",function(){
       if(document.hidden&&myCode()){setChip("busy");push(function(e,r){if(e)setChip("err");else{setChip("ok");if(r&&r.conflictMerged)toast("发现其他设备更新，已同步最新数据")}})}  /* 豆包微调④ */
@@ -6585,7 +6608,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '@media (min-width:1024px){',
     /* 手机壳隐藏 + SPA 壳显示 */
     '.yc-spa-shell{display:block}',
-    '.yc-topbar,.yc4-bar,.yc-fab,#yc-gqr-home,.yc-sync-off{display:none!important}',
+    '.yc-topbar,.yc4-bar,.yc-fab,#yc-gqr-home{display:none!important}',
     'html body.yc-ui{padding-top:0!important}',
     'body #root{display:none!important}',
     'body{background:#F5F7FA!important}',
@@ -10434,6 +10457,6 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 @media (min-width:720px){#yc-icp{left:12px;bottom:10px}}
 </style>
 <div id="yc-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">豫ICP备2026065148号</a></div>
-<script src="./assets/yc-iv-entry.js?v=1" defer></script>
+<!-- 2026-12-18 站长令：右下角「AI面试官」浮窗下线（多此一举），面试功能保留导航「面试专区」入口 -->
 
 </body></html>
