@@ -368,7 +368,7 @@ function drawDrillNet(q, target, caption){
   var xs = q.net.map(function(c){return c[0];}), ys = q.net.map(function(c){return c[1];});
   var minX = Math.min.apply(null,xs), maxX = Math.max.apply(null,xs);
   var minY = Math.min.apply(null,ys), maxY = Math.max.apply(null,ys);
-  var cell = 52, pad = 6;
+  var cell = 64, pad = 8, k = cell/100;
   var w = (maxX-minX+1)*cell, h = (maxY-minY+1)*cell;
   var box = '';
   q.net.forEach(function(c, i){
@@ -376,10 +376,11 @@ function drawDrillNet(q, target, caption){
   });
   q.net.forEach(function(c, i){
     var p = q.faces[c[0]+','+c[1]] || 'blank';
-    box += '<g transform="translate('+(c[0]*cell)+','+(c[1]*cell)+')">' + patSVG(p) + '</g>';
-    box += '<text x="'+(c[0]*cell+7)+'" y="'+(c[1]*cell+17)+'" font-size="14" font-weight="900" fill="#c8102e" opacity=".85">'+String.fromCharCode(65+i)+'</text>';
+    box += '<g transform="translate('+(c[0]*cell)+','+(c[1]*cell)+') scale('+k+')">' + patSVG(p) + '</g>';
+    box += '<rect x="'+(c[0]*cell+4)+'" y="'+(c[1]*cell+4)+'" width="19" height="19" rx="5" fill="#fff" stroke="#c8102e" stroke-width="1.5"/>' +
+           '<text x="'+(c[0]*cell+13.5)+'" y="'+(c[1]*cell+18)+'" font-size="12.5" font-weight="900" text-anchor="middle" fill="#c8102e">'+String.fromCharCode(65+i)+'</text>';
   });
-  var dispW = Math.min(w, 240);
+  var dispW = Math.min(w, 300);
   document.getElementById(target || 'drillNet').innerHTML =
     '<svg width="'+dispW+'" height="'+Math.round(dispW*h/w)+'" viewBox="'+(minX*cell-pad)+' '+(minY*cell-pad)+' '+(w+pad*2)+' '+(h+pad*2)+'">' + box + '</svg>' +
     '<div class="nettext">' + (caption || '展开图（6面正方体）') + '</div>';
