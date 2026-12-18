@@ -10,7 +10,8 @@
   body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px}
   /* 顶栏 */
   .topbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .brand{font-weight:900;font-size:16px;color:var(--red);letter-spacing:1px}
+  .brand{font-weight:900;font-size:16px;color:var(--red);letter-spacing:1px;cursor:pointer;user-select:none}
+  .brand:hover{opacity:.75}
   .brand small{font-weight:400;color:var(--sub);font-size:11px;margin-left:6px;letter-spacing:0}
   .back{color:var(--sub);text-decoration:none;font-size:13.5px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;white-space:nowrap}
   .back:hover{color:var(--red);border-color:var(--red)}
@@ -138,7 +139,7 @@
 <body>
 <div class="topbar">
   <a class="back" href="index.html">‹ 返回</a>
-  <div class="brand">亿成公考<small>ycgongkao.top</small></div>
+  <div class="brand" onclick="location.href='index.html'" title="返回首页">亿成公考<small>ycgongkao.top</small></div>
   <div class="modes" id="modes">
     <button class="mode on" data-mode="fold">正方体折叠</button>
     <button class="mode" data-mode="assemble">立体拼合</button>
@@ -267,66 +268,66 @@ var curView = 0;
 
 /* ==================== 真题演练题库（原 12 题完整保留） ==================== */
 var FOLD_Q = [
-  { type:'对面', net:[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],
+  { type:'对面', mode:'fold', net:[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],
     faces:{'0,0':'A','1,0':'D','1,1':'S','2,1':'D','2,2':'c','3,2':'v'},
-    ask:'该展开图（阶梯型 2-2-2）折叠成正方体后，与「A面」相对的是？',
-    opts:['尖角','双斜线','折线','空白'], ans:0,
-    why:'A(0,0)格为折叠基准面；阶梯型对角折叠，与基准面相对的是对角线最远端格——[3,2]尖角。先定基准面，再沿折叠方向数对面。' },
-  { type:'上盖', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+    ask:'阶梯型展开图折叠后，与 A 面（字母A）相对的是？',
+    opts:['F面 · 弧线','B面 · 双斜线','E面 · 叶片','C面 · 单斜线'], ans:0,
+    why:'阶梯型（2-2-2）对角折叠：A 在阶梯一头，F（弧线）在对角线最远端，两者折叠后相对。口诀：先定基准面 A，再数对面。' },
+  { type:'上盖', mode:'fold', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
     faces:{'1,0':'x','0,1':'o','1,1':'b','2,1':'blank','3,1':'blank','3,2':'t'},
-    ask:'按 1-4-1 型折叠，「上面」是哪个面？',
-    opts:['黑白三角','空白','叉','圆'], ans:2,
-    why:'1-4-1 型：上下两端的格互为「盖面」——[1,0]叉面为上盖，[3,2]侧三角为下盖，中间一行四格为侧面。' },
-  { type:'相邻', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+    ask:'1-4-1 型折叠后，朝上的盖面是？',
+    opts:['A面 · 叉','B面 · 实心圆','C面 · 黑白三角','F面 · 实心三角'], ans:0,
+    why:'1-4-1 型：上下两端小格是一对盖面——上盖 A（叉）、下盖 F（实心三角），中间 B-C-D-E 四格围成侧面。' },
+  { type:'相邻', mode:'fold', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
     faces:{'1,0':'x','0,1':'S','1,1':'R','2,1':'blank','3,1':'blank','3,2':'t'},
-    ask:'折叠后，「斜线」与哪个面相邻？',
-    opts:['黑白矩形','空白','侧三角','空白格'], ans:0,
-    why:'斜线[0,1]与同行右邻的黑白矩形[1,1]折叠后共棱相邻；空白格隔一格、侧三角在下盖位，均不共棱。' },
-  { type:'对面', net:[[0,0],[1,0],[2,0],[3,0],[3,1],[3,2]],
+    ask:'折叠后，与 A 面（叉）相邻的是？',
+    opts:['C面 · 黑白矩形','D面 · 空白','F面 · 实心三角','E面 · 空白'], ans:0,
+    why:'A（叉）与同行右邻的 C（黑白矩形）共棱相邻；D、E 隔一格不相邻，F 在下盖位也不相邻。' },
+  { type:'对面', mode:'fold', net:[[0,0],[1,0],[2,0],[3,0],[3,1],[3,2]],
     faces:{'0,0':'A','1,0':'o','2,0':'S','3,0':'D','3,1':'c','3,2':'v'},
-    ask:'「一行四格+同侧竖列」型折叠后，与「A面」相对的是？',
-    opts:['空白','尖角','单斜线','折线'], ans:2,
-    why:'四格环带 A-o-S-D 环绕成筒：对面隔两格——A↔S、o↔D；竖列两格 c、v 互为上下盖。' },
-  { type:'对面', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+    ask:'「一行四格+同侧竖列」型折叠后，与 A 面相对的是？',
+    opts:['D面 · 双斜线','F面 · 弧线','C面 · 单斜线','B面 · 实心圆'], ans:2,
+    why:'四格环带 A-B-C-D 围成筒：隔两格相对——A↔C、B↔D；竖列 E、F 互为上下盖。' },
+  { type:'对面', mode:'fold', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
     faces:{'1,0':'o','0,1':'x','1,1':'S','2,1':'D','3,1':'blank','3,2':'c'},
-    ask:'折叠成立方体后，「圆」的「对面」是？',
-    opts:['空白','折线','叉','尖角'], ans:1,
-    why:'1-4-1 型上下盖互为对面：上盖[1,0]圆，下盖[3,2]折线，故圆的相对面是折线。' },
-  { type:'上面', net:[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],
+    ask:'折叠成立方体后，「实心圆」的对面是？',
+    opts:['E面 · 空白','F面 · 叶片','B面 · 叉','D面 · 双斜线'], ans:1,
+    why:'1-4-1 型上下盖互为对面：上盖 A（实心圆），下盖 F（叶片），故实心圆的对面是叶片。' },
+  { type:'上面', mode:'fold', net:[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],
     faces:{'0,0':'o','1,0':'x','1,1':'S','2,1':'D','2,2':'blank','3,2':'v'},
-    ask:'阶梯型 2-2-2 折叠后，哪个面在最上面？',
-    opts:['空白','尖角','圆','叉'], ans:1,
-    why:'阶梯型对角折叠：基准面[0,0]朝下，对角线另一端[3,2]朝上，故尖角在最上面。' },
-  { type:'相邻', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+    ask:'阶梯型折叠后，哪个面在最上面？',
+    opts:['E面 · 空白','F面 · 弧线','A面 · 实心圆','B面 · 叉'], ans:1,
+    why:'阶梯型对角折叠：A 在阶梯一头朝下，对角线另一端 F（弧线）朝上。' },
+  { type:'相邻', mode:'fold', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
     faces:{'1,0':'D','0,1':'A','1,1':'o','2,1':'S','3,1':'blank','3,2':'b'},
-    ask:'折叠后，「圆」所在面与哪个面相邻？',
-    opts:['空白','尖角','黑白三角','双斜线'], ans:3,
-    why:'圆[1,1]与上方的双斜线[1,0]、左边的A[0,1]、右边的单斜线[2,1]折叠后相邻成立；空白格[3,1]隔一格不相邻，尖角、侧三角在不同盖位。' },
-  { type:'对面', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+    ask:'折叠后，「实心圆」面与哪个面相邻？',
+    opts:['E面 · 空白','F面 · 黑白三角','B面 · 字母A','A面 · 双斜线'], ans:3,
+    why:'实心圆 C 与上方 A（双斜线）、左边 B（字母A）、右边 D（单斜线）共棱相邻；E 隔一格不相邻，F 在下盖位。' },
+  { type:'对面', mode:'fold', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
     faces:{'1,0':'b','0,1':'c','1,1':'x','2,1':'S','3,1':'D','3,2':'o'},
     ask:'下列哪组是相对面？',
-    opts:['黑白三角-空白','折线-单斜线','叉-双斜线','圆-空白'], ans:2,
-    why:'1-4-1 型：上下盖（黑白三角[1,0]↔圆[3,2]）互为对面；行内隔两格也相对——折线[0,1]↔单斜线[2,1]、叉[1,1]↔双斜线[3,1]。' },
-  { type:'上面', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+    opts:['A面·黑白三角 和 E面·空白','B面·叶片 和 D面·单斜线','C面·叉 和 E面·双斜线','F面·实心圆 和 E面·空白'], ans:2,
+    why:'1-4-1 型：上下盖 A（黑白三角）↔ F（实心圆）相对；行内隔两格也相对——B（叶片）↔ D（单斜线）、C（叉）↔ E（双斜线）。' },
+  { type:'上面', mode:'fold', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
     faces:{'1,0':'t','0,1':'S','1,1':'D','2,1':'A','3,1':'o','3,2':'blank'},
-    ask:'立体中「A面」朝下时，哪个面朝上？',
-    opts:['空白','圆','侧三角','单斜线'], ans:3,
-    why:'A[2,1]所在环带的位置对面是[0,1]单斜线格——A 朝下时，与它相对的单斜线面朝上。' },
-  { type:'对面', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+    ask:'立体中 D 面（字母A）朝下时，哪个面朝上？',
+    opts:['F面 · 空白','E面 · 实心圆','A面 · 实心三角','B面 · 单斜线'], ans:3,
+    why:'D（字母A）在环带中隔两格的对面是 B（单斜线）——D 朝下时，B 朝上。' },
+  { type:'对面', mode:'fold', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
     faces:{'1,0':'blank','0,1':'v','1,1':'o','2,1':'S','3,1':'D','3,2':'A'},
     ask:'「空白」面折叠后与哪个面相对？',
-    opts:['A面','圆','空白','双斜线'], ans:0,
-    why:'空白[1,0]为上盖，与其相对的正是对角最远端的[3,2]A面——相邻排除法验证：空白相邻格为[0,1][1,1][2,1][3,1]四个，唯一不相邻的就是[3,2]。' },
-  { type:'相邻', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+    opts:['F面 · 字母A','C面 · 实心圆','B面 · 弧线','E面 · 双斜线'], ans:0,
+    why:'空白 A 为上盖，与其相对的是下盖 F（字母A）。相邻排除法：A 的相邻格为 B、C、D、E 四个，唯一不相邻的就是 F。' },
+  { type:'相邻', mode:'fold', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
     faces:{'1,0':'o','0,1':'S','1,1':'blank','2,1':'D','3,1':'c','3,2':'v'},
-    ask:'与「空白」相邻的面中，有几个有图案？',
+    ask:'与「空白」面相邻的面中，有几个有图案？',
     opts:['2个','3个','4个','1个'], ans:1,
-    why:'空白[1,1]相邻：上盖圆[1,0]、左侧单斜线[0,1]、右侧双斜线[2,1]，共 3 个相邻面且全部有图案；下方盖尖角不共棱。' },
-  { type:'后面', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+    why:'空白 C 相邻：上盖 A（实心圆）、左侧 B（单斜线）、右侧 D（双斜线），共 3 个相邻面且全部有图案；下盖 F（弧线）不共棱。' },
+  { type:'后面', mode:'fold', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
     faces:{'1,0':'D','0,1':'c','1,1':'v','2,1':'o','3,1':'A','3,2':'blank'},
-    ask:'折叠后与「尖角」相对的是？',
-    opts:['A面','空白','圆','折线'], ans:1,
-    why:'[1,1]尖角为折叠基准面，其「对面」是对角最远端[3,2]空白面。' }
+    ask:'折叠后与「弧线」面相对的是？',
+    opts:['E面 · 字母A','F面 · 空白','D面 · 实心圆','A面 · 双斜线'], ans:1,
+    why:'C（弧线）为折叠基准面，其对面是对角最远端的 F（空白）。' }
 ];
 
 /* ==================== 展开图 SVG（字母标签版） ==================== */
@@ -370,12 +371,13 @@ function drawDrillNet(q, target, caption){
   var cell = 52, pad = 6;
   var w = (maxX-minX+1)*cell, h = (maxY-minY+1)*cell;
   var box = '';
-  q.net.forEach(function(c){
+  q.net.forEach(function(c, i){
     box += '<rect x="'+(c[0]*cell)+'" y="'+(c[1]*cell)+'" width="'+cell+'" height="'+cell+'" fill="#fff" stroke="#c9bfa8" stroke-width="2"/>';
   });
-  q.net.forEach(function(c){
+  q.net.forEach(function(c, i){
     var p = q.faces[c[0]+','+c[1]] || 'blank';
     box += '<g transform="translate('+(c[0]*cell)+','+(c[1]*cell)+')">' + patSVG(p) + '</g>';
+    box += '<text x="'+(c[0]*cell+7)+'" y="'+(c[1]*cell+17)+'" font-size="14" font-weight="900" fill="#c8102e" opacity=".85">'+String.fromCharCode(65+i)+'</text>';
   });
   var dispW = Math.min(w, 240);
   document.getElementById(target || 'drillNet').innerHTML =
@@ -894,6 +896,7 @@ function loadQ3(){
 function renderQ(i){
   curQ = i; var q = FOLD_Q[i];
   document.getElementById('qTitle').textContent = '第 ' + (i+1) + ' 题 · ' + q.type;
+  document.getElementById('studyBtn').textContent = '把这题带去' + (MODES[q.mode || 'fold'].title) + '研究 ›';
   document.getElementById('stem').textContent = q.ask;
   drawDrillNet(q);
   if(has3D){ buildCube(q.net, q.faces); foldT = 1; applyFold(); document.getElementById('foldSlider').value = 100; }
@@ -943,15 +946,19 @@ document.getElementById('resetBtn').onclick = function(){
   drillState = {answered:[], done:0, correct:0};
   renderQ(0);
 };
-/* 带题去研究：把当前真题的展开图带进折叠工作台，自己折一折找方法 */
+/* 带题去研究：按题型把当前真题带进对应工作台，自己动手找方法 */
 document.getElementById('studyBtn').onclick = function(){
-  var q = FOLD_Q[curQ];
-  setMode('fold');
-  document.querySelectorAll('#tplRow .tpl').forEach(function(b){ b.classList.remove('on'); });
-  drawDrillNet(q, 'netBox', '第 ' + (curQ+1) + ' 题真题展开图（图案版）');
-  if(has3D){ buildCube(q.net, q.faces); foldT = 1; applyFold(); document.getElementById('foldSlider').value = 100; }
-  document.getElementById('guide').innerHTML = '这是你刚才那道<b>第 ' + (curQ+1) + ' 题</b>的展开图。拖动滑杆把它<b>折起来</b>，再拖拽旋转，核对<b>相对面、相邻面</b>——自己找到答案后，回「真题演练」作答。';
-  showToast('第 ' + (curQ+1) + ' 题已带到折叠工作台，研究完回真题演练作答');
+  var q = FOLD_Q[curQ], m = q.mode || 'fold';
+  setMode(m);
+  if (m === 'fold'){
+    document.querySelectorAll('#tplRow .tpl').forEach(function(b){ b.classList.remove('on'); });
+    drawDrillNet(q, 'netBox', '第 ' + (curQ+1) + ' 题真题展开图（图案版）');
+    if(has3D){ buildCube(q.net, q.faces); foldT = 1; applyFold(); document.getElementById('foldSlider').value = 100; }
+    document.getElementById('guide').innerHTML = '这是你刚才那道<b>第 ' + (curQ+1) + ' 题</b>的展开图。拖动滑杆把它<b>折起来</b>，再拖拽旋转，核对<b>相对面、相邻面</b>——自己找到答案后，回「真题演练」作答。';
+  } else {
+    document.getElementById('guide').innerHTML = '这是<b>' + MODES[m].title + '</b>。先在这里把第 ' + (curQ+1) + ' 题用到的空间关系动手想清楚，再回「真题演练」作答。';
+  }
+  showToast('第 ' + (curQ+1) + ' 题已带到' + MODES[m].title + '，研究完回真题演练作答');
 };
 
 /* ==================== 模式切换 ==================== */
