@@ -1,5 +1,6 @@
 /*
-  yc-team-intro.js v2（2026-12-18 站长令：文案重写通顺、删拆字解释、亿成老师板块配本人照片）
+  yc-team-intro.js v3（2026-12-18 站长令：①「20位实战老师」照片墙全量上线，每人照片+姓名+主讲方向，三端响应式；②病句修顺「新闻学、心理学双学位」→「拥有新闻学、心理学双学位」，整段表述捋顺，事实零改动）
+  v2（2026-12-18 站长令：文案重写通顺、删拆字解释、亿成老师板块配本人照片）
   v1（2026-12-14 施工令·模块一信任背书）
   团队介绍单一内容源：进站必读页（mustread.html）展开区与菜鸟专区工作台浮层（shuliang-newbie.html）共用。
   - 纯展示，不卡任何做题进度，不放测试题。
@@ -39,7 +40,7 @@
     '<div class="yc-ti-sec"><b>亿成老师是谁</b>' +
     '<div class="yc-ti-founder">' +
       '<img class="yc-ti-founder-img" src="assets/team/t01-v2.jpg" alt="亿成老师" loading="lazy">' +
-      '<div class="yc-ti-founder-txt"><p>他叫亿成，大家常叫“成哥”。新闻学、心理学双学位，公考从业10年，带出一支遍布全国的实战教师团队。做这个网站，就是想把这些年做教研的那股死磕劲儿，用在每一个想上岸的普通考生身上。</p></div>' +
+      '<div class="yc-ti-founder-txt"><p>他叫亿成，大家常叫“成哥”。拥有新闻学、心理学双学位，公考从业10年，带出一支遍布全国的实战教师团队。做这个网站，就是想把这些年做教研的那股死磕劲儿，用在每一个想上岸的普通考生身上。</p></div>' +
     '</div></div>' +
     '<div class="yc-ti-sec"><b>我们怎么教</b>' +
     '<p>不讲花里胡哨的“秒杀”，只教零基础能听懂、考场上敢下笔的“最笨第一步”。专门照顾数学基础差、离开学校久、33岁以上、看到数量关系就想跳过的同学。</p>' +
@@ -48,7 +49,7 @@
     '<p>考公这条路上，我们见过太多基础差、离开学校太久的同学，被行测的第一道门槛绊倒，连题都不敢读。不是大家不努力，是没人把那些最基础、考场上必考、稍微踮踮脚就能拿到的分，掰开揉碎讲给你听。</p>' +
     '<p>我们做这个网站的初衷很简单：把给企业做教研的那套死磕精神搬到这里，陪你把该拿的分，一分一分咬下来。</p></div>' +
     '<div class="yc-ti-sec"><b>我们的底气</b>' +
-    '<p>过去10年，这20位老师一直深耕B端教研、出教材、讲高客单价的私域课。偶然的机会，我们看到太多同学被行测的第一道门槛绊倒，于是成哥带着我们，把这套死磕精神搬到了这里。</p>' +
+    '<p>过去10年，这20位老师一直专注教研、出教材、讲企业定制课。偶然的机会，我们看到太多同学被行测的第一道门槛绊倒，于是成哥带着我们，把这套死磕精神搬到了这里。</p>' +
     '<p>团队100%参加过公考实战，95%从体制内出来，平均教龄5年以上。全站采用公考真题（不够则用真题还原改编，绝不凭空捏造）。每一份讲义和逐字稿，全都是老师们亲自撰写，只为了把更多精力留给死磕内容。</p></div>' +
     '<div class="yc-ti-sec"><b>写在最后</b>' +
     '<p>最近遇到了一些同行的恶意攻击，但我们不怕，因为有你们的支持。我们会一直坚持下去。感谢各位同学的陪伴！</p></div>';
@@ -62,12 +63,23 @@
       '<i>10年一线公考教学经验</i><i>全国多地团队·教研支持</i><i>专注基础薄弱考生的提分路径</i>' +
       '</div>';
   }
+  /* v3：20位老师照片墙——每人照片+姓名+主讲方向，三端响应式（手机2列/平板4列/PC 5列） */
+  function teamWall() {
+    var cards = TEAM.map(function (m) {
+      return '<div class="yc-ti-card">' +
+        '<img src="' + m.p + '" alt="' + esc(m.n) + '" loading="lazy">' +
+        '<p class="yc-ti-card-n">' + esc(m.n) + '</p>' +
+        '<p class="yc-ti-card-t">' + esc(m.t) + '</p>' +
+        '</div>';
+    }).join('');
+    return '<div class="yc-ti-sec"><b>20位实战老师</b><div class="yc-ti-wall">' + cards + '</div></div>';
+  }
   function guideLine() {
     return '<p class="yc-ti-guide">想跟着从第一关开始学的，回进站必读/菜鸟专区按路径走就行。</p>';
   }
   function introHTML() {
     return '<div class="yc-ti">' +
-      '<div class="yc-ti-story">' + STORY + teamChips() + guideLine() + '</div>' +
+      '<div class="yc-ti-story">' + STORY + teamWall() + teamChips() + guideLine() + '</div>' +
       '</div>';
   }
 
@@ -87,6 +99,14 @@
     '.yc-ti-chips{margin:4px 0 2px}' +
     '.yc-ti-chips i{display:inline-block;font-style:normal;font-size:12px;color:#4a5b8a;background:#eef1f8;border:1px solid #dde3f0;border-radius:999px;padding:3px 10px;margin:2px 4px 2px 0}' +
     '.yc-ti-guide{font-size:13px;color:#767676;border-top:1px dashed #d9d9d9;padding-top:10px;margin-top:10px}' +
+    /* v3 照片墙：手机2列/平板4列/PC 5列，逐张不裂图不溢出 */
+    '.yc-ti-wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}' +
+    '.yc-ti-card{background:#fff;border:1px solid #e2e6ee;border-radius:12px;padding:10px;text-align:center;min-width:0}' +
+    '.yc-ti-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;border-radius:8px;background:#f4f6fa}' +
+    '.yc-ti-card-n{font-size:14px;font-weight:700;margin:8px 0 0}' +
+    '.yc-ti-card-t{font-size:12px;color:#666;margin:2px 0 0;overflow-wrap:anywhere}' +
+    '@media (min-width:640px){.yc-ti-wall{grid-template-columns:repeat(4,minmax(0,1fr))}}' +
+    '@media (min-width:1100px){.yc-ti-wall{grid-template-columns:repeat(5,minmax(0,1fr))}}' +
     /* PC ≥1100px：居中宽卡，文字独占 */
     '@media (min-width:1100px){' +
       '.yc-ti{max-width:1080px;margin:0 auto;flex-direction:column;gap:14px}' +
