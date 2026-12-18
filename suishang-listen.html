@@ -111,7 +111,7 @@ async function load() {
     const dt = new Date(today.getTime() - back*86400000);
     const key = dt.toISOString().slice(0,10).replaceAll("-","");
     try {
-      const r = await fetch(`_ss_listen/manifest_${key}.json`);
+      const r = await fetch(`_ss_listen/manifest_${key}.json?v=${key}`);
       if (r.ok) { manifest = await r.json(); break; }
     } catch(e) {}
   }
