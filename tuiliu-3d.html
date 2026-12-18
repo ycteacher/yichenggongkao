@@ -3,23 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>图推 3D 练习 · 亿成公考</title>
+<title>图推 3D 空间练习 · 亿成公考</title>
 <style>
-  :root{--red:#c8102e;--red-dark:#a00d24;--bg:#f5f6f8;--card:#fff;--line:#e5e7eb;--ink:#1f2937;--sub:#6b7280;--accent:#2563eb}
+  :root{--red:#c8102e;--red-dark:#a00d24;--bg:#f5f6f8;--card:#fff;--line:#e5e7eb;--ink:#1f2937;--sub:#6b7280}
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px}
   /* 顶栏 */
-  .topbar{background:#fff;border-bottom:1px solid var(--line);padding:0 20px;height:52px;display:flex;align-items:center;gap:14px}
+  .topbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .brand{font-weight:900;font-size:16px;color:var(--red);letter-spacing:1px}
   .brand small{font-weight:400;color:var(--sub);font-size:11px;margin-left:6px;letter-spacing:0}
-.back{color:var(--sub);text-decoration:none;font-size:13.5px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;white-space:nowrap}
-.back:hover{color:var(--red);border-color:var(--red)}
-  .modes{display:flex;gap:4px;margin-left:18px;background:#f3f4f6;border-radius:10px;padding:3px}
-  .mode{border:none;background:transparent;border-radius:8px;padding:7px 16px;font-size:13.5px;font-weight:700;color:var(--sub);cursor:pointer}
-  .mode.on{background:var(--red);color:#fff;box-shadow:0 1px 3px rgba(200,16,46,.3)}
-  .mode.off{cursor:not-allowed;opacity:.55}
+  .back{color:var(--sub);text-decoration:none;font-size:13.5px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;white-space:nowrap}
+  .back:hover{color:var(--red);border-color:var(--red)}
+  .modes{display:flex;gap:4px;margin:0 auto;background:#f3f4f6;border-radius:10px;padding:3px;flex-wrap:wrap;align-items:center;justify-content:center}
+  .mode{border:none;background:transparent;border-radius:8px;padding:7px 15px;font-size:13.5px;font-weight:700;color:var(--sub);cursor:pointer;white-space:nowrap}
+  .mode:hover{color:var(--ink)}
+  .mode.on{background:#2563eb;color:#fff;box-shadow:0 1px 3px rgba(37,99,235,.3)}
+  .mode.drill{border:1px dashed #d3b06a;color:#8a6d1f;background:#fffdf6}
+  .mode.drill.on{background:#e8b04b;color:#fff;border-color:transparent}
   /* 主区 */
-  .wrap{max-width:1180px;margin:0 auto;padding:18px 20px 50px;display:flex;gap:16px;align-items:flex-start}
+  .wrap{max-width:1180px;margin:0 auto;padding:16px 20px 50px;display:flex;gap:16px;align-items:flex-start}
   .stage-col{flex:1;min-width:0}
   .side-col{flex:0 0 330px;max-width:330px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px rgba(30,40,60,.04)}
@@ -27,28 +29,76 @@
   .card-h{padding:13px 16px 0;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
   .card-h::before{content:"";width:4px;height:15px;background:var(--red);border-radius:2px}
   .card-h .right-tip{margin-left:auto;font-size:12px;font-weight:400;color:var(--sub)}
-  /* 画布 */
+  /* 引导语 */
+  .guide{padding:10px 16px 2px;font-size:13px;color:var(--sub);line-height:1.8}
+  .guide b{color:var(--red)}
+  /* 画布 / 题图 */
   .stage{position:relative;margin:12px;border-radius:10px;background:#fbfcfe;border:1px solid #eef0f4;
     background-image:radial-gradient(circle,#dfe3ea 1px,transparent 1px);background-size:22px 22px;overflow:hidden}
   #c3d{display:block;width:100%;cursor:grab;touch-action:none}
   #c3d:active{cursor:grabbing}
   .stage-hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:#9aa3af;pointer-events:none}
   .webgl-err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--sub);font-size:14px;text-align:center;padding:20px}
+  .figbox{display:none;margin:12px;border-radius:10px;background:#fbfcfe;border:1px solid #eef0f4;padding:18px 12px;text-align:center;min-height:260px;align-items:center;justify-content:center;flex-direction:column}
+  .figbox.on{display:flex}
+  .figbox svg{max-width:100%;height:auto}
+  .figcap{font-size:12px;color:#9aa3af;margin-top:8px}
   .toast{position:fixed;left:50%;bottom:48px;transform:translateX(-50%);background:rgba(30,28,25,.92);color:#fff;font-size:13px;padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
   .toast.on{opacity:1}
   /* 控制条 */
   .ctrl{display:flex;align-items:center;gap:10px;padding:10px 14px 14px;flex-wrap:wrap}
   .ctrl .lab{font-size:12.5px;color:var(--sub);white-space:nowrap}
-  .fold-slider{flex:1;min-width:120px;accent-color:var(--red);height:4px}
+  .fold-slider{flex:1;min-width:110px;accent-color:var(--red);height:4px}
   .cbtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer}
   .cbtn:hover{border-color:#c9ced6;background:#f9fafb}
+  .cbtn.on{border-color:var(--red);color:var(--red);background:#fdf0f2}
   .playbtn{background:var(--red);color:#fff;border:none;border-radius:8px;padding:7px 16px;font-size:13px;font-weight:800;cursor:pointer}
   .playbtn:hover{background:var(--red-dark)}
-  /* 右侧：展开图 */
+  /* 模板选择 */
+  .tpl-row{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 2px}
+  .tpl{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 11px;font-size:12.5px;font-weight:700;color:var(--sub);cursor:pointer}
+  .tpl:hover{border-color:#d8a24a;color:var(--ink)}
+  .tpl.on{border-color:var(--red);color:var(--red);background:#fdf0f2}
+  /* 右侧：展开图 / 投影 */
   .netbox{padding:12px 16px 14px;text-align:center}
   .netbox svg{display:block;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:8px;max-width:100%}
   .nettext{font-size:12px;color:var(--sub);margin-top:6px}
-  /* 题目 */
+  .proj{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:12px 12px 14px}
+  .proj .pcell{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}
+  .proj .pcell .pt{font-size:11.5px;color:var(--sub);margin-bottom:4px;font-weight:700}
+  /* 组件按钮 */
+  .comp-btns{display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px 14px}
+  .comp{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:13.5px;font-weight:700;cursor:pointer}
+  .comp:hover{border-color:#d8a24a}
+  .comp.ok{border-color:#2e9e5b;background:#eef7f0;color:#1e7a45}
+  .comp.bad{border-color:var(--red);background:#fdf0f2;color:var(--red)}
+  /* 拼合部件卡 */
+  .parts{display:flex;flex-direction:column;gap:8px;padding:12px 16px 14px}
+  .part{border:1.5px solid var(--line);border-radius:10px;padding:10px 13px;cursor:pointer;display:flex;align-items:center;gap:10px;background:#fff;transition:.12s}
+  .part:hover{border-color:#2563eb}
+  .part .pthumb{width:38px;height:38px;border-radius:8px;flex:0 0 auto}
+  .part .pname{font-weight:800;font-size:14px}
+  .part .pcnt{font-size:12px;color:var(--sub);font-weight:400;margin-left:auto;white-space:nowrap}
+  .part.placed{border-color:#2e9e5b;background:#eef7f0}
+  .part.placed .pname{color:#1e7a45}
+  .part .pstate{font-size:11.5px;color:#9aa3af}
+  .part.placed .pstate{color:#1e7a45}
+  /* AI 助手气泡 */
+  .ai-bubble{display:none;position:fixed;right:16px;bottom:16px;max-width:300px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 16px rgba(30,40,60,.12);padding:12px 14px;font-size:13px;line-height:1.8;z-index:50}
+  .ai-bubble.on{display:block}
+  .ai-bubble b{color:#2563eb}
+  /* 画布角标 */
+  .stage-badge{position:absolute;left:12px;top:10px;font-size:11.5px;font-weight:700;color:#2563eb;background:#eef4ff;border:1px solid #d6e4ff;border-radius:999px;padding:3px 10px;z-index:5}
+  .stage-title{position:absolute;left:12px;top:38px;font-size:19px;font-weight:900;color:var(--ink);z-index:5}
+  /* 知识卡 */
+  .kcard{padding:10px 16px 14px;font-size:13px;line-height:1.9;color:var(--ink)}
+  .kcard b{color:var(--red)}
+  .krow{display:flex;gap:10px;align-items:center;margin-top:8px}
+  .krow svg{flex:0 0 auto}
+  /* 开关 */
+  .switchrow{display:flex;align-items:center;gap:8px;padding:0 16px 10px;font-size:13px;color:var(--ink)}
+  .switchrow input{width:16px;height:16px;accent-color:var(--red)}
+  /* 题目（真题演练） */
   .stem{padding:4px 16px 0;font-weight:700;font-size:15px;line-height:1.8}
   .opts{display:flex;flex-direction:column;gap:8px;padding:12px 16px 0}
   .opt{border:1.5px solid var(--line);border-radius:10px;padding:10px 13px;cursor:pointer;font-size:14px;font-weight:600;transition:.12s;background:#fff}
@@ -74,9 +124,11 @@
   .foot-note{text-align:center;color:#a89f92;font-size:12px;margin-top:26px;line-height:1.9}
   a.lk{color:#8a6d1f}
   @media(max-width:860px){
-    .wrap{flex-direction:column}
+    .wrap{flex-direction:column;padding:14px 12px 40px}
     .side-col{flex:1 1 auto;max-width:none;width:100%}
-    .modes{display:none}
+    .topbar{padding:8px 12px}
+    .modes{margin-left:0;width:100%}
+    .mode{padding:7px 11px;font-size:13px}
   }
 </style>
 </head>
@@ -84,23 +136,30 @@
 <div class="topbar">
   <a class="back" href="index.html">‹ 返回</a>
   <div class="brand">亿成公考<small>ycgongkao.top</small></div>
-  <div class="modes">
-    <button class="mode on">正方体折叠</button>
-    <button class="mode off" title="内容制作中">立体拼合</button>
-    <button class="mode off" title="内容制作中">立体切割</button>
-    <button class="mode off" title="内容制作中">三视图</button>
+  <div class="modes" id="modes">
+    <button class="mode on" data-mode="fold">正方体折叠</button>
+    <button class="mode" data-mode="assemble">立体拼合</button>
+    <button class="mode" data-mode="cut">立体切割</button>
+    <button class="mode" data-mode="view">三视图</button>
+    <button class="mode drill" data-mode="drill">真题演练</button>
   </div>
 </div>
 <div class="wrap">
   <div class="stage-col">
     <div class="card">
-      <div class="card-h">图推 3D<span class="right-tip">对照展开图，动手旋转验证空间判断</span></div>
+      <div class="card-h" id="stageTitle">正方体折叠工作台<span class="right-tip">对照展开图，动手验证空间判断</span></div>
+      <div class="guide" id="guide">先看右侧展开图，想象它折起来 → 拖动滑杆或点「播放折叠」验证 → 再拖拽旋转立方体，核对<b>相对面、相邻面</b>的判断。先定「基准面」，再数对面。</div>
+      <div class="tpl-row" id="tplRow"></div>
       <div class="stage" id="stage">
+        <div class="stage-badge" id="stageBadge" style="display:none">示例演示</div>
+        <div class="stage-title" id="stageBigTitle" style="display:none">补全正方体</div>
         <canvas id="c3d"></canvas>
-        <div class="stage-hint">按住拖动旋转 · 滚轮缩放</div>
+        <div class="stage-hint" id="stageHint">按住拖动旋转 · 滚轮缩放</div>
         <div class="webgl-err" id="webglErr">当前浏览器不支持 3D 渲染，请更换浏览器或打开硬件加速</div>
       </div>
-      <div class="ctrl">
+      <div class="figbox" id="figBox"></div>
+      <div class="switchrow" id="labelRow"><input type="checkbox" id="labelChk" checked><label for="labelChk">在立方体上显示面标签（A–F）</label></div>
+      <div class="ctrl" id="foldCtrl">
         <span class="lab">展开</span>
         <input type="range" class="fold-slider" id="foldSlider" min="0" max="100" value="100">
         <span class="lab">合拢</span>
@@ -110,17 +169,44 @@
         <button class="cbtn" id="zoomIn">＋</button>
         <button class="cbtn" id="resetView">重置视角</button>
       </div>
+      <div class="ctrl" id="cutCtrl" style="display:none">
+        <span class="lab">切面倾角</span>
+        <input type="range" class="fold-slider" id="cutTilt" min="0" max="90" value="0">
+        <span class="lab">旋转</span>
+        <input type="range" class="fold-slider" id="cutSpin" min="0" max="180" value="0" style="max-width:110px">
+        <span class="lab">位置</span>
+        <input type="range" class="fold-slider" id="cutOff" min="-70" max="70" value="0" style="max-width:110px">
+      </div>
+      <div class="comp-btns" id="compBtns" style="display:none" aria-hidden="true"></div>
     </div>
   </div>
   <div class="side-col">
-    <div class="card">
+    <div class="card" id="sideNet">
+      <div class="card-h">展开图</div>
+      <div class="netbox" id="netBox"></div>
+    </div>
+    <div class="card" id="sideProj" style="display:none">
+      <div class="card-h">三视图实时投影</div>
+      <div class="guide" style="padding-bottom:0">旋转立体对照三个方向，看投影怎么变：</div>
+      <div class="proj" id="projBox"></div>
+      <div id="q3Box" style="margin-top:14px;border-top:1px dashed var(--line);padding-top:10px"></div>
+    </div>
+    <div class="card" id="sideAsm" style="display:none">
+      <div class="card-h">拼合部件<span class="right-tip">全部免费 · 点击即放入</span></div>
+      <div class="parts" id="partBox"></div>
+    </div>
+    <div class="card" id="sideK" style="display:none">
+      <div class="card-h">经典截面速记</div>
+      <div class="kcard" id="kBox"></div>
+    </div>
+    <div class="card" id="sideDrill" style="display:none">
       <div class="card-h">练习进度</div>
       <div class="progress" id="dots"></div>
       <div class="scorebar" id="scorebar"></div>
     </div>
-    <div class="card">
-      <div class="card-h" id="qTitle">第 1 题 · 展开图折叠判断</div>
-      <div class="netbox" id="netBox"></div>
+    <div class="card" id="sideQ" style="display:none">
+      <div class="card-h" id="qTitle">第 1 题</div>
+      <div class="netbox" id="drillNet"></div>
       <div class="stem" id="stem"></div>
       <div class="opts" id="opts"></div>
       <div class="explain" id="explain"></div>
@@ -131,92 +217,132 @@
     </div>
   </div>
 </div>
-<div class="foot-note">拖动 3D 立方体对照展开图作答 · 技巧：先定「基准面」，再数对面<br>
+<div class="foot-note">对照题图，动手验证空间判断 · 技巧：先定「基准面」，再数对面<br>
 <a class="lk" href="https://ycteacher.github.io/yichenggongkao/">← 返回站点首页</a> ·
 <a class="lk" href="https://ycteacher.github.io/yichenggongkao/ai-review.html">AI 批改记录</a> ·
 <a class="lk" href="https://ycteacher.github.io/yichenggongkao/shenlun-words.html">申论规范词</a></div>
+<div class="ai-bubble" id="aiBubble">我可以帮你分析<b>部件形状、缺口和颜色标记</b>，先说说你的判断，我们再用旋转、拆解和拼合来验证。</div>
 <div class="toast" id="toast"></div>
 <script src="./assets/vendor/three.min.js" onerror="var e=document.getElementById('webglErr');e.textContent='3D 组件加载失败，请刷新重试';e.style.display='flex';"></script>
 <script>
-/* ============ 题库：展开图（6格图案）→ 3D折叠判断（原题库完整保留） ============ */
-var LABELS = { A:'A面', x:'叉', o:'圆', S:'单斜线', D:'双斜线', blank:'空白', b:'黑白三角', R:'黑白矩形', c:'折线', v:'尖角', t:'侧三角' };
+/* ==================== 模式总控 ==================== */
+var MODES = {
+  fold:    {title:'正方体折叠工作台', tip:'对照展开图，动手验证空间判断'},
+  assemble:{title:'立体拼合工作台', tip:'观察缺口，选组件试拼，放对自动补全'},
+  cut:     {title:'立体切割工作台', tip:'拖动滑杆转动切面，实时看截面形状'},
+  view:    {title:'三视图工作台', tip:'旋转立体，实时对照主视/俯视/左视'},
+  drill:   {title:'真题演练', tip:'12 道展开图真题，选答案看解析'}
+};
+var curMode = 'fold', curQ = 0;
+var drillState = {answered:[], done:0, correct:0};
 
-var QUESTIONS = [
-  { type:'对面',
-    net:[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],
+/* ==================== 11 种正方体展开图模板 ==================== */
+var TEMPLATES = [
+  {name:'1-4-1 ①', net:[[0,0],[0,1],[1,1],[2,1],[3,1],[0,2]]},
+  {name:'1-4-1 ②', net:[[0,0],[0,1],[1,1],[2,1],[3,1],[1,2]]},
+  {name:'1-4-1 ③', net:[[0,0],[0,1],[1,1],[2,1],[3,1],[2,2]]},
+  {name:'1-4-1 ④', net:[[0,0],[0,1],[1,1],[2,1],[3,1],[3,2]]},
+  {name:'1-4-1 ⑤', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[0,2]]},
+  {name:'1-4-1 ⑥', net:[[2,0],[0,1],[1,1],[2,1],[3,1],[3,2]]},
+  {name:'2-3-1 ①', net:[[1,0],[2,0],[0,1],[1,1],[2,1],[0,2]]},
+  {name:'2-3-1 ②', net:[[0,0],[1,0],[0,1],[1,1],[2,1],[2,2]]},
+  {name:'2-2-2',   net:[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]]},
+  {name:'3-3',     net:[[0,0],[1,0],[2,0],[1,1],[2,1],[3,1]]},
+  {name:'1-4-1 ⑦', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[2,0]]}
+];
+var curTpl = 0, labelsOn = true;
+
+/* ==================== 三视图示例组合体 ==================== */
+var VIEW_SAMPLES = [
+  {name:'L 形（4 块）', blocks:[[0,0,0],[1,0,0],[2,0,0],[0,0,1]]},
+  {name:'阶梯柱（4 块）', blocks:[[0,0,0],[1,0,0],[0,0,1],[0,0,2]]},
+  {name:'十字底座（5 块）', blocks:[[1,0,0],[0,1,0],[1,1,0],[2,1,0],[1,2,0]]},
+  {name:'双凸台（6 块）', blocks:[[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,1,1]]}
+];
+var curView = 0;
+
+/* ==================== 真题演练题库（原 12 题完整保留） ==================== */
+var FOLD_Q = [
+  { type:'对面', net:[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],
     faces:{'0,0':'A','1,0':'D','1,1':'S','2,1':'D','2,2':'c','3,2':'v'},
     ask:'该展开图（阶梯型 2-2-2）折叠成正方体后，与「A面」相对的是？',
     opts:['尖角','双斜线','折线','空白'], ans:0,
     why:'A(0,0)格为折叠基准面；阶梯型对角折叠，与基准面相对的是对角线最远端格——[3,2]尖角。先定基准面，再沿折叠方向数对面。' },
-  { type:'上盖',
-    net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+  { type:'上盖', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
     faces:{'1,0':'x','0,1':'o','1,1':'b','2,1':'blank','3,1':'blank','3,2':'t'},
     ask:'按 1-4-1 型折叠，「上面」是哪个面？',
     opts:['黑白三角','空白','叉','圆'], ans:2,
     why:'1-4-1 型：上下两端的格互为「盖面」——[1,0]叉面为上盖，[3,2]侧三角为下盖，中间一行四格为侧面。' },
-  { type:'相邻',
-    net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+  { type:'相邻', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
     faces:{'1,0':'x','0,1':'S','1,1':'R','2,1':'blank','3,1':'blank','3,2':'t'},
     ask:'折叠后，「斜线」与哪个面相邻？',
     opts:['黑白矩形','空白','侧三角','空白格'], ans:0,
     why:'斜线[0,1]与同行右邻的黑白矩形[1,1]折叠后共棱相邻；空白格隔一格、侧三角在下盖位，均不共棱。' },
-  { type:'对面',
-    net:[[0,0],[1,0],[2,0],[3,0],[3,1],[3,2]],
+  { type:'对面', net:[[0,0],[1,0],[2,0],[3,0],[3,1],[3,2]],
     faces:{'0,0':'A','1,0':'o','2,0':'S','3,0':'D','3,1':'c','3,2':'v'},
     ask:'「一行四格+同侧竖列」型折叠后，与「A面」相对的是？',
     opts:['空白','尖角','单斜线','折线'], ans:2,
     why:'四格环带 A-o-S-D 环绕成筒：对面隔两格——A↔S、o↔D；竖列两格 c、v 互为上下盖。' },
-  { type:'对面',
-    net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+  { type:'对面', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
     faces:{'1,0':'o','0,1':'x','1,1':'S','2,1':'D','3,1':'blank','3,2':'c'},
     ask:'折叠成立方体后，「圆」的「对面」是？',
     opts:['空白','折线','叉','尖角'], ans:1,
     why:'1-4-1 型上下盖互为对面：上盖[1,0]圆，下盖[3,2]折线，故圆的相对面是折线。' },
-  { type:'上面',
-    net:[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],
+  { type:'上面', net:[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],
     faces:{'0,0':'o','1,0':'x','1,1':'S','2,1':'D','2,2':'blank','3,2':'v'},
     ask:'阶梯型 2-2-2 折叠后，哪个面在最上面？',
     opts:['空白','尖角','圆','叉'], ans:1,
     why:'阶梯型对角折叠：基准面[0,0]朝下，对角线另一端[3,2]朝上，故尖角在最上面。' },
-  { type:'相邻',
-    net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+  { type:'相邻', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
     faces:{'1,0':'D','0,1':'A','1,1':'o','2,1':'S','3,1':'blank','3,2':'b'},
     ask:'折叠后，「圆」所在面与哪个面相邻？',
     opts:['空白','尖角','黑白三角','双斜线'], ans:3,
     why:'圆[1,1]与上方的双斜线[1,0]、左边的A[0,1]、右边的单斜线[2,1]折叠后相邻成立；空白格[3,1]隔一格不相邻，尖角、侧三角在不同盖位。' },
-  { type:'对面',
-    net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+  { type:'对面', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
     faces:{'1,0':'b','0,1':'c','1,1':'x','2,1':'S','3,1':'D','3,2':'o'},
     ask:'下列哪组是相对面？',
     opts:['黑白三角-空白','折线-单斜线','叉-双斜线','圆-空白'], ans:2,
     why:'1-4-1 型：上下盖（黑白三角[1,0]↔圆[3,2]）互为对面；行内隔两格也相对——折线[0,1]↔单斜线[2,1]、叉[1,1]↔双斜线[3,1]。' },
-  { type:'上面',
-    net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+  { type:'上面', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
     faces:{'1,0':'t','0,1':'S','1,1':'D','2,1':'A','3,1':'o','3,2':'blank'},
     ask:'立体中「A面」朝下时，哪个面朝上？',
     opts:['空白','圆','侧三角','单斜线'], ans:3,
     why:'A[2,1]所在环带的位置对面是[0,1]单斜线格——A 朝下时，与它相对的单斜线面朝上。' },
-  { type:'对面',
-    net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+  { type:'对面', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
     faces:{'1,0':'blank','0,1':'v','1,1':'o','2,1':'S','3,1':'D','3,2':'A'},
     ask:'「空白」面折叠后与哪个面相对？',
     opts:['A面','圆','空白','双斜线'], ans:0,
     why:'空白[1,0]为上盖，与其相对的正是对角最远端的[3,2]A面——相邻排除法验证：空白相邻格为[0,1][1,1][2,1][3,1]四个，唯一不相邻的就是[3,2]。' },
-  { type:'相邻',
-    net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+  { type:'相邻', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
     faces:{'1,0':'o','0,1':'S','1,1':'blank','2,1':'D','3,1':'c','3,2':'v'},
     ask:'与「空白」相邻的面中，有几个有图案？',
     opts:['2个','3个','4个','1个'], ans:1,
     why:'空白[1,1]相邻：上盖圆[1,0]、左侧单斜线[0,1]、右侧双斜线[2,1]，共 3 个相邻面且全部有图案；下方盖尖角不共棱。' },
-  { type:'后面',
-    net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
+  { type:'后面', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[3,2]],
     faces:{'1,0':'D','0,1':'c','1,1':'v','2,1':'o','3,1':'A','3,2':'blank'},
     ask:'折叠后与「尖角」相对的是？',
     opts:['A面','空白','圆','折线'], ans:1,
     why:'[1,1]尖角为折叠基准面，其「对面」是对角最远端[3,2]空白面。' }
 ];
 
-/* ============ 展开图 SVG（按实际格子范围取景，不再裁切） ============ */
+/* ==================== 展开图 SVG（字母标签版） ==================== */
+function drawTplNet(tpl){
+  var net = tpl.net, cell = 52, pad = 6;
+  var xs = net.map(function(c){return c[0];}), ys = net.map(function(c){return c[1];});
+  var minX = Math.min.apply(null,xs), maxX = Math.max.apply(null,xs);
+  var minY = Math.min.apply(null,ys), maxY = Math.max.apply(null,ys);
+  var w = (maxX-minX+1)*cell, h = (maxY-minY+1)*cell;
+  var box = '';
+  net.forEach(function(c, i){
+    box += '<rect x="'+(c[0]*cell)+'" y="'+(c[1]*cell)+'" width="'+cell+'" height="'+cell+'" fill="#fff" stroke="#c9bfa8" stroke-width="2"/>';
+    box += '<text x="'+(c[0]*cell+cell/2)+'" y="'+(c[1]*cell+cell/2+12)+'" font-size="30" font-weight="900" text-anchor="middle" fill="#c8102e">'+String.fromCharCode(65+i)+'</text>';
+  });
+  var dispW = Math.min(w, 240);
+  document.getElementById('netBox').innerHTML =
+    '<svg width="'+dispW+'" height="'+Math.round(dispW*h/w)+'" viewBox="'+(minX*cell-pad)+' '+(minY*cell-pad)+' '+(w+pad*2)+' '+(h+pad*2)+'">' + box + '</svg>' +
+    '<div class="nettext">展开图（'+tpl.name+' 型 · 6 面）</div>';
+}
+/* 真题演练展开图（图案版） */
 function patSVG(p){
   var pats = {
     A:'<text x="50" y="62" font-size="36" font-weight="900" text-anchor="middle" fill="#c8102e">A</text>',
@@ -233,7 +359,7 @@ function patSVG(p){
   };
   return pats[p] || '';
 }
-function drawNet(q){
+function drawDrillNet(q){
   var xs = q.net.map(function(c){return c[0];}), ys = q.net.map(function(c){return c[1];});
   var minX = Math.min.apply(null,xs), maxX = Math.max.apply(null,xs);
   var minY = Math.min.apply(null,ys), maxY = Math.max.apply(null,ys);
@@ -248,16 +374,18 @@ function drawNet(q){
     box += '<g transform="translate('+(c[0]*cell)+','+(c[1]*cell)+')">' + patSVG(p) + '</g>';
   });
   var dispW = Math.min(w, 240);
-  document.getElementById('netBox').innerHTML =
+  document.getElementById('drillNet').innerHTML =
     '<svg width="'+dispW+'" height="'+Math.round(dispW*h/w)+'" viewBox="'+(minX*cell-pad)+' '+(minY*cell-pad)+' '+(w+pad*2)+' '+(h+pad*2)+'">' + box + '</svg>' +
     '<div class="nettext">展开图（6面正方体）</div>';
 }
 
-/* ============ Three.js 真 3D：铰链折叠立方体 ============ */
-var has3D = false, renderer, scene, camera, dragGroup, foldPivots = [], foldAxes = [], foldSigns = [];
-var foldT = 1, animReq = 0, curQ = 0, answered = [], doneCount = 0, correct = 0;
+/* ==================== Three.js 核心 ==================== */
+var has3D = false, renderer, scene, camera, dragGroup;
+var foldPivots = [], foldAxes = [], foldSigns = [];
+var foldT = 1, animReq = 0;
 var camDist = 5.2, camDistDef = 5.2;
 var stage = document.getElementById('stage'), c3d = document.getElementById('c3d');
+var cutGroup = null, cutMeshGroup = null;
 
 function faceTexture(p){
   var cv = document.createElement('canvas'); cv.width = cv.height = 256;
@@ -265,10 +393,15 @@ function faceTexture(p){
   g.fillStyle = '#fffdf6'; g.fillRect(0,0,256,256);
   g.strokeStyle = '#c9bfa8'; g.lineWidth = 4; g.strokeRect(2,2,252,252);
   g.strokeStyle = '#3d3830'; g.fillStyle = '#3d3830'; g.lineCap = 'round';
-  var s = 256/100; /* SVG 100 坐标 → 256 */
+  var s = 256/100;
   function line(x1,y1,x2,y2,w){ g.lineWidth = w*s; g.beginPath(); g.moveTo(x1*s,y1*s); g.lineTo(x2*s,y2*s); g.stroke(); }
-  switch(p){
-    case 'A': g.fillStyle = '#c8102e'; g.font = '900 '+ (120)+'px sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('A',128,136); break;
+  if (/^L[A-F]$/.test(p)){ /* 字母标签面 */
+    if (labelsOn){
+      g.fillStyle = '#c8102e'; g.font = '900 130px sans-serif'; g.textAlign='center'; g.textBaseline='middle';
+      g.fillText(p[1], 128, 136);
+    }
+  } else switch(p){
+    case 'A': g.fillStyle = '#c8102e'; g.font = '900 120px sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('A',128,136); break;
     case 'x': line(28,30,72,70,6); line(28,70,72,30,6); break;
     case 'o': g.beginPath(); g.arc(128,128,60,0,Math.PI*2); g.fill(); break;
     case 'S': line(26,62,74,38,7); break;
@@ -301,7 +434,6 @@ function init3D(){
   var dl = new THREE.DirectionalLight(0xffffff, 0.5); dl.position.set(3,5,6); scene.add(dl);
   dragGroup = new THREE.Group(); scene.add(dragGroup);
   sizeCanvas();
-  /* 拖拽旋转 */
   var dragging = false, lx=0, ly=0;
   c3d.addEventListener('pointerdown', function(e){ dragging=true; lx=e.clientX; ly=e.clientY; });
   window.addEventListener('pointerup', function(){ dragging=false; });
@@ -323,7 +455,7 @@ function sizeCanvas(){
   if(!has3D) return;
   var w = stage.clientWidth - 2, h = Math.max(280, Math.min(460, Math.round(w*0.72)));
   c3d.style.height = h+'px';
-  c3d.width = w*2; c3d.height = h*2; /* 高清 */
+  c3d.width = w*2; c3d.height = h*2;
   c3d.style.width = w+'px';
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
   renderer.setSize(w, h, false);
@@ -333,32 +465,29 @@ window.addEventListener('resize', sizeCanvas);
 function updateZoomLab(){
   document.getElementById('zoomLab').textContent = Math.round(camDistDef/camDist*100)+'%';
 }
-function applyFold(){
-  for(var i=0;i<foldPivots.length;i++){
-    foldPivots[i].setRotationFromAxisAngle(foldAxes[i], foldSigns[i]*Math.PI/2*foldT);
-  }
-}
 function loop(){
   requestAnimationFrame(loop);
   camera.position.set(camDist*0.62, camDist*0.52, camDist*0.78);
   camera.lookAt(0,0,0);
   renderer.render(scene, camera);
 }
-
-/* 展开图格子 → 铰链折叠层级 */
-function buildCube(q){
-  /* 清空旧组 */
+function clearScene(){
   if(dragGroup){ while(dragGroup.children.length) dragGroup.remove(dragGroup.children[0]); }
   foldPivots = []; foldAxes = []; foldSigns = [];
+  cutGroup = null; cutMeshGroup = null;
+}
+
+/* ==================== 折叠工作台 ==================== */
+function buildCube(net, faces){
+  clearScene();
   var key = function(c){ return c[0]+','+c[1]; };
   var cellMap = {};
-  q.net.forEach(function(c){ cellMap[key(c)] = c; });
+  net.forEach(function(c){ cellMap[key(c)] = c; });
   var root = new THREE.Group();
-  root.position.set(0,0,0.5); /* 折叠后立方体中心回到原点 */
+  root.position.set(0,0,0.5);
   dragGroup.add(root);
-  /* BFS 建折叠树：base=net[0] 朝向观察者(+Z)，子格向屏幕内折叠 */
-  var parentNode = {}; parentNode[key(q.net[0])] = {group:root, cell:q.net[0]};
-  var queue = [q.net[0]];
+  var parentNode = {}; parentNode[key(net[0])] = {group:root, cell:net[0]};
+  var queue = [net[0]];
   while(queue.length){
     var cur = queue.shift();
     var dirs = [[1,0,'y',1],[-1,0,'y',-1],[0,1,'x',1],[0,-1,'x',-1]];
@@ -367,15 +496,13 @@ function buildCube(q){
       var nk = (cur[0]+dd[0])+','+(cur[1]+dd[1]);
       if(!cellMap[nk] || parentNode[nk]) continue;
       var child = cellMap[nk];
-      /* 铰链组：挂在父面组上，位于公共边 */
       var pivot = new THREE.Group();
       pivot.position.set(dd[0]*0.5, -dd[1]*0.5, 0);
-      parentNode[key(cur)].group.add(pivot); /* 挂在父面组：继承父级折叠旋转 */
-      /* 面组：从铰链外移半格 */
+      parentNode[key(cur)].group.add(pivot);
       var faceGroup = new THREE.Group();
       faceGroup.position.set(dd[0]*0.5, -dd[1]*0.5, 0);
       pivot.add(faceGroup);
-      var mat = new THREE.MeshLambertMaterial({map:faceTexture(q.faces[nk]||'blank'), side:THREE.FrontSide});
+      var mat = new THREE.MeshLambertMaterial({map:faceTexture(faces[nk]||'blank'), side:THREE.FrontSide});
       var mesh = new THREE.Mesh(new THREE.PlaneGeometry(1,1), mat);
       faceGroup.add(mesh);
       var edges = new THREE.LineSegments(
@@ -391,14 +518,17 @@ function buildCube(q){
   }
   applyFold();
 }
-
-/* 折叠动画 */
+function applyFold(){
+  for(var i=0;i<foldPivots.length;i++){
+    foldPivots[i].setRotationFromAxisAngle(foldAxes[i], foldSigns[i]*Math.PI/2*foldT);
+  }
+}
 function animateFold(target){
   cancelAnimationFrame(animReq);
   var from = foldT, diff = target - from, t0 = performance.now(), dur = Math.max(300, Math.abs(diff)*14);
   function step(now){
     var p = Math.min(1, (now-t0)/dur);
-    p = p<0.5 ? 4*p*p*p : 1-Math.pow(-2*p+2,3)/2; /* easeInOutCubic */
+    p = p<0.5 ? 4*p*p*p : 1-Math.pow(-2*p+2,3)/2;
     foldT = from + diff*p;
     applyFold();
     document.getElementById('foldSlider').value = Math.round(foldT*100);
@@ -418,14 +548,351 @@ document.getElementById('zoomOut').addEventListener('click', function(){ camDist
 document.getElementById('resetView').addEventListener('click', function(){
   dragGroup.rotation.set(0,0,0); camDist = camDistDef; updateZoomLab();
 });
+document.getElementById('labelChk').addEventListener('change', function(){
+  labelsOn = this.checked;
+  if (curMode === 'fold') loadTpl(curTpl);
+});
+function tplFaces(net){
+  var f = {};
+  net.forEach(function(c, i){ f[c[0]+','+c[1]] = 'L'+String.fromCharCode(65+i); });
+  return f;
+}
+function loadTpl(i){
+  curTpl = i;
+  document.querySelectorAll('#tplRow .tpl').forEach(function(b, k){
+    b.classList.toggle('on', k === i);
+  });
+  var tpl = TEMPLATES[i];
+  drawTplNet(tpl);
+  if(has3D){ buildCube(tpl.net, tplFaces(tpl.net)); foldT = 1; applyFold(); document.getElementById('foldSlider').value = 100; }
+}
+(function buildTplRow(){
+  var row = document.getElementById('tplRow');
+  TEMPLATES.forEach(function(t, i){
+    var b = document.createElement('button');
+    b.className = 'tpl'; b.textContent = t.name;
+    b.onclick = function(){ loadTpl(i); };
+    row.appendChild(b);
+  });
+})();
 
-/* ============ 题目流程 ============ */
+/* ==================== 立体拼合工作台（补全正方体演示） ==================== */
+var ASM_PARTS = [
+  {n:'底座', cnt:4, color:0x2563eb, blocks:[[0,0,0],[1,0,0],[0,1,0],[1,1,0]]},
+  {n:'L形上层', cnt:3, color:0x2e9e5b, blocks:[[0,0,1],[1,0,1],[0,1,1]]},
+  {n:'补角方块', cnt:1, color:0xf97316, blocks:[[1,1,1]]}
+];
+var asmPlaced = [false, false, false];
+function blockMesh(color, opacity){
+  var g = new THREE.BoxGeometry(0.96,0.96,0.96);
+  var m = new THREE.MeshLambertMaterial({color:color, transparent:opacity<1, opacity:opacity});
+  return new THREE.Mesh(g, m);
+}
+function buildAssemble(){
+  clearScene();
+  /* 完整 2×2×2 轮廓（虚线） */
+  var outline = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.BoxGeometry(2,2,2)),
+    new THREE.LineDashedMaterial({color:0xb7ab90, dashSize:0.08, gapSize:0.06}));
+  outline.computeLineDistances();
+  outline.position.set(0.5,0,0.5);
+  dragGroup.add(outline);
+  ASM_PARTS.forEach(function(part, pi){
+    var placed = asmPlaced[pi];
+    part.blocks.forEach(function(b){
+      var m = blockMesh(part.color, placed ? 1 : 0.28);
+      m.position.set(b[0]-0.5, b[2]-0.5, b[1]-0.5);
+      dragGroup.add(m);
+      var e = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(0.96,0.96,0.96)),
+        new THREE.LineBasicMaterial({color: placed ? 0x5b544a : 0x9aa3af}));
+      e.position.copy(m.position); dragGroup.add(e);
+    });
+  });
+  renderPartBtns();
+}
+function renderPartBtns(){
+  var box = document.getElementById('partBox'); box.innerHTML = '';
+  var colors = ['#2563eb','#2e9e5b','#f97316'];
+  ASM_PARTS.forEach(function(p, k){
+    var d = document.createElement('div');
+    d.className = 'part' + (asmPlaced[k] ? ' placed' : '');
+    d.innerHTML = '<div class="pthumb" style="background:'+colors[k]+';opacity:'+(asmPlaced[k]?1:0.35)+'"></div>'
+      + '<div><div class="pname">'+p.n+'</div><div class="pstate">'+(asmPlaced[k]?'✓ 已拼入':'点击放入缺口')+'</div></div>'
+      + '<div class="pcnt">'+p.cnt+' 块积木</div>';
+    d.onclick = function(){
+      if (asmPlaced[k]) return;
+      asmPlaced[k] = true;
+      buildAssemble();
+      if (asmPlaced.every(Boolean)) showToast('🎉 拼合完成！三块部件补全了整个正方体');
+      else showToast('✓ 「'+p.n+'」已拼入，还剩 ' + asmPlaced.filter(function(x){return !x;}).length + ' 块');
+    };
+    box.appendChild(d);
+  });
+}
+function loadAsm(){
+  asmPlaced = [false, false, false];
+  document.getElementById('figBox').classList.remove('on');
+  if(has3D) buildAssemble(); else renderPartBtns();
+}
+
+/* ==================== 立体切割工作台 ==================== */
+function buildCut(){
+  clearScene();
+  /* 立方体线框 + 半透明体 */
+  var box = new THREE.Mesh(new THREE.BoxGeometry(1.6,1.6,1.6),
+    new THREE.MeshLambertMaterial({color:0xd9d2c0, transparent:true, opacity:0.35}));
+  dragGroup.add(box);
+  var edges = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.BoxGeometry(1.6,1.6,1.6)),
+    new THREE.LineBasicMaterial({color:0x5b544a}));
+  dragGroup.add(edges);
+  cutGroup = new THREE.Group(); dragGroup.add(cutGroup);
+  cutMeshGroup = new THREE.Group(); dragGroup.add(cutMeshGroup);
+  updateCut();
+}
+function updateCut(){
+  if(!has3D || curMode !== 'cut' || !cutGroup) return;
+  while(cutGroup.children.length) cutGroup.remove(cutGroup.children[0]);
+  while(cutMeshGroup.children.length) cutMeshGroup.remove(cutMeshGroup.children[0]);
+  var tilt = document.getElementById('cutTilt').value * Math.PI/180;
+  var spin = document.getElementById('cutSpin').value * Math.PI/180;
+  var off = document.getElementById('cutOff').value / 100;
+  var n = new THREE.Vector3(
+    Math.sin(tilt)*Math.cos(spin),
+    Math.sin(tilt)*Math.sin(spin),
+    Math.cos(tilt));
+  var p0 = n.clone().multiplyScalar(off);
+  /* 立方体 8 顶点（边长1.6，中心原点） */
+  var h = 0.8;
+  var verts = [];
+  for(var i=0;i<8;i++) verts.push(new THREE.Vector3((i&1?h:-h),(i&2?h:-h),(i&4?h:-h)));
+  var edges = [[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];
+  var pts = [];
+  edges.forEach(function(e){
+    var a = verts[e[0]], b = verts[e[1]];
+    var da = n.dot(a.clone().sub(p0)), db = n.dot(b.clone().sub(p0));
+    if ((da>0) === (db>0)) return;
+    var t = da/(da-db);
+    pts.push(a.clone().lerp(b, t));
+  });
+  var shapeTxt = '切面未与立体相交，拖动「位置」滑杆试试';
+  if (pts.length >= 3){
+    /* 绕平面法线极角排序 */
+    var center = new THREE.Vector3();
+    pts.forEach(function(p){ center.add(p); }); center.multiplyScalar(1/pts.length);
+    var u = new THREE.Vector3(0,0,1).cross(n);
+    if (u.lengthSq() < 1e-6) u = new THREE.Vector3(1,0,0).cross(n);
+    u.normalize();
+    var v = n.clone().cross(u).normalize();
+    pts.sort(function(a,b){
+      var pa = Math.atan2(a.clone().sub(center).dot(v), a.clone().sub(center).dot(u));
+      var pb = Math.atan2(b.clone().sub(center).dot(v), b.clone().sub(center).dot(u));
+      return pa - pb;
+    });
+    /* 多边形渲染 */
+    var geo = new THREE.BufferGeometry().setFromPoints(pts);
+    cutGroup.add(new THREE.LineLoop(geo, new THREE.LineBasicMaterial({color:0xc8102e})));
+    var meshGeo = new THREE.BufferGeometry().setFromPoints(pts);
+    cutMeshGroup.add(new THREE.Mesh(meshGeo, new THREE.MeshBasicMaterial({color:0xc8102e, transparent:true, opacity:0.25, side:THREE.DoubleSide})));
+    shapeTxt = cutShapeName(pts);
+  }
+  document.getElementById('figBox').innerHTML =
+    '<div style="font-size:14px;font-weight:800">当前截面：'+shapeTxt+'</div>'
+    + '<div style="font-size:12.5px;color:var(--sub);margin-top:6px;line-height:1.8">拖动三个滑杆改变切面的角度和位置，观察截面边数和形状怎么变。试试：水平切（正方形）→ 斜着切过三条棱（三角形）→ 斜切六条棱（六边形）。</div>';
+}
+function dist(a,b){ return a.distanceTo(b); }
+function cutShapeName(pts){
+  var n = pts.length;
+  if (n === 3){
+    var l = [dist(pts[0],pts[1]), dist(pts[1],pts[2]), dist(pts[2],pts[0])].sort(function(a,b){return a-b;});
+    if (Math.abs(l[0]-l[2]) < 1e-4) return '正三角形';
+    if (Math.abs(l[0]*l[0]+l[1]*l[1]-l[2]*l[2]) < 1e-3) return '直角三角形';
+    return '三角形';
+  }
+  if (n === 4){
+    var ls = [dist(pts[0],pts[1]), dist(pts[1],pts[2]), dist(pts[2],pts[3]), dist(pts[3],pts[0])];
+    var d1 = dist(pts[0],pts[2]), d2 = dist(pts[1],pts[3]);
+    var eq = function(a,b){return Math.abs(a-b)<1e-4;};
+    var par = eq(ls[0],ls[2]) && eq(ls[1],ls[3]);
+    var rect = par && Math.abs(d1-d2) < 1e-4;
+    if (rect && eq(ls[0],ls[1])) return '正方形';
+    if (rect) return '矩形';
+    if (par) return '平行四边形';
+    return '四边形（梯形）';
+  }
+  return n + ' 边形';
+}
+['cutTilt','cutSpin','cutOff'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', updateCut);
+});
+
+/* ==================== 三视图工作台 ==================== */
+function gridSVG(cells, cols, rows, size){
+  size = size || 96;
+  var cs = size / Math.max(cols, rows);
+  var w = cols*cs, h = rows*cs;
+  var out = '';
+  for(var r=0;r<rows;r++) for(var c=0;c<cols;c++){
+    var filled = cells.some(function(cc){ return cc[0]===c && cc[1]===r; });
+    out += '<rect x="'+(c*cs)+'" y="'+(r*cs)+'" width="'+cs+'" height="'+cs+'" fill="'+(filled?'#c8102e':'#fff')+'" fill-opacity="'+(filled?0.85:1)+'" stroke="#9aa3af" stroke-width="1.5"/>';
+  }
+  return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+out+'</svg>';
+}
+function buildView(){
+  clearScene();
+  var blocks = VIEW_SAMPLES[curView].blocks;
+  blocks.forEach(function(b){
+    var m = blockMesh(0xd9d2c0, 1);
+    m.position.set(b[0]-0.5, -(b[2]-0.5), b[1]-0.5); /* z 朝上转成 y 朝上 */
+    dragGroup.add(m);
+    var e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(0.96,0.96,0.96)), new THREE.LineBasicMaterial({color:0x8a8068}));
+    e.position.copy(m.position); dragGroup.add(e);
+  });
+  renderProj();
+}
+function renderProj(){
+  var blocks = VIEW_SAMPLES[curView].blocks;
+  function proj(idx1, idx2){
+    var set = {};
+    blocks.forEach(function(b){ set[b[idx1]+','+b[idx2]] = true; });
+    return Object.keys(set).map(function(k){ return k.split(',').map(Number); });
+  }
+  function extent(cells){
+    var mx=0,my=0;
+    cells.forEach(function(c){ mx=Math.max(mx,c[0]); my=Math.max(my,c[1]); });
+    return [mx+1, my+1];
+  }
+  var front = proj(0,2), top = proj(0,1), left = proj(1,2);
+  function flipY(cells, hgt){ return cells.map(function(c){ return [c[0], hgt-1-c[1]]; }); }
+  var fE = extent(front), tE = extent(top), lE = extent(left);
+  document.getElementById('projBox').innerHTML =
+    '<div class="pcell"><div class="pt">主视图（前→后）</div>'+gridSVG(flipY(front,fE[1]), fE[0], fE[1])+'</div>'
+    + '<div class="pcell"><div class="pt">俯视图（上→下）</div>'+gridSVG(top, tE[0], tE[1])+'</div>'
+    + '<div class="pcell"><div class="pt">左视图（左→右）</div>'+gridSVG(flipY(left,lE[1]), lE[0], lE[1])+'</div>';
+}
+function loadView(i){
+  curView = i;
+  document.getElementById('figBox').innerHTML =
+    '<div style="font-size:14px;font-weight:800;margin-bottom:6px">示例 '+(i+1)+' · '+VIEW_SAMPLES[i].name+'</div>'
+    + '<div style="font-size:13px;color:var(--sub);line-height:1.9;max-width:420px">拖拽旋转立体，对照右侧三个投影：主视图看 x–z、俯视图看 x–y、左视图看 y–z。旋转时想一想：哪个方向的方块被「压扁」了？</div>';
+  if(has3D) buildView();
+}
+
+/* ==================== 两视图求第三视图 ==================== */
+var Q3_ITEMS = [
+  { name:'L 形组合体', blocks:[[0,0,0],[1,0,0],[2,0,0],[0,0,1]],
+    wrong:[[[0,0],[1,0],[2,0],[2,1]],[[0,0],[0,1],[1,1],[2,1]],[[0,0],[1,0],[1,1],[2,0]]] },
+  { name:'双凸台组合体', blocks:[[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,1,1]],
+    wrong:[[[0,0],[1,0],[0,1],[1,1]],[[0,0],[1,0],[1,1]],[[0,0],[1,0],[0,1],[1,1],[2,0]]] },
+  { name:'2027国考83题同构 · 2灰2圆面', blocks:[[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1]],
+    topColors:{'0,0':'#9aa3af','1,0':'c','0,1':'c','1,1':'#9aa3af'},
+    frontColors:{'0,1':'#9aa3af','1,1':'c'},
+    leftColors:{'0,1':'#9aa3af','1,1':'c'},
+    wrong:[[[0,0,'#9aa3af'],[1,0,'c'],[0,1,'#9aa3af'],[1,1,'c']],[[0,0,'c'],[1,0,'#9aa3af'],[0,1,'#9aa3af'],[1,1,'c']],[[0,0,'#9aa3af'],[1,0,'#9aa3af'],[0,1,'c'],[1,1,'c']]] }
+];
+var curQ3 = 0, q3Sel = -1, q3AnsCells = null, q3AnsPos = 0, q3Locked = false;
+function q3ProjC(blocks, i1, i2, colorMap){
+  var set = {};
+  blocks.forEach(function(b){
+    var k = b[i1]+','+b[i2];
+    if (!set[k]) set[k] = [b[i1], b[i2], (colorMap && colorMap[k]) || ''];
+  });
+  return Object.keys(set).map(function(k){ return set[k]; });
+}
+function q3Extent(cells){
+  var mx=0,my=0;
+  cells.forEach(function(c){ mx=Math.max(mx,c[0]); my=Math.max(my,c[1]); });
+  return [mx+1, my+1];
+}
+function gridSVGX(cells, cols, rows, size){
+  size = size || 84;
+  var cs = size / Math.max(cols, rows);
+  var w = cols*cs, h = rows*cs;
+  var out = '';
+  for(var r=0;r<rows;r++) for(var c=0;c<cols;c++){
+    var cell = null;
+    cells.forEach(function(cc){ if(cc[0]===c && cc[1]===r) cell = cc; });
+    var fill = '#fff', extra = '';
+    if (cell){
+      if (cell[2] === 'c'){
+        extra = '<circle cx="'+(c*cs+cs/2)+'" cy="'+(r*cs+cs/2)+'" r="'+(cs*0.3)+'" fill="none" stroke="#c8102e" stroke-width="2"/>';
+      } else if (cell[2]) { fill = cell[2]; }
+      else { fill = '#c8102e'; }
+    }
+    out += '<rect x="'+(c*cs)+'" y="'+(r*cs)+'" width="'+cs+'" height="'+cs+'" fill="'+fill+'" fill-opacity="'+(cell?0.9:1)+'" stroke="#9aa3af" stroke-width="1.5"/>' + extra;
+  }
+  return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+out+'</svg>';
+}
+function q3Key(cells){
+  return cells.map(function(c){ return c[0]+','+c[1]+','+(c[2]||''); }).sort().join('|');
+}
+function loadQ3(){
+  var item = Q3_ITEMS[curQ3];
+  q3Sel = -1; q3Locked = false;
+  q3AnsCells = q3ProjC(item.blocks, 0, 1, item.topColors);
+  q3AnsPos = [2,0,3,1][curQ3 % 4];
+  var opts = item.wrong.slice();
+  opts.splice(q3AnsPos, 0, q3AnsCells);
+  var front = q3ProjC(item.blocks, 0, 2, item.frontColors);
+  var left = q3ProjC(item.blocks, 1, 2, item.leftColors);
+  var fE = q3Extent(front), lE = q3Extent(left);
+  function flipY(cells, hgt){ return cells.map(function(c){ return [c[0], hgt-1-c[1], c[2]]; }); }
+  var html = '<div style="font-size:13.5px;font-weight:800;margin-bottom:8px">进阶 · 给两视图求第三视图 <span style="font-weight:400;color:var(--sub)">（'+(curQ3+1)+'/'+Q3_ITEMS.length+' · '+item.name+'）</span></div>'
+    + '<div style="display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap">'
+    + '<div>' + gridSVGX(flipY(front,fE[1]), fE[0], fE[1]) + '<div style="font-size:11.5px;color:var(--sub);text-align:center;margin-top:2px">主视图</div></div>'
+    + '<div>' + gridSVGX(flipY(left,lE[1]), lE[0], lE[1]) + '<div style="font-size:11.5px;color:var(--sub);text-align:center;margin-top:2px">左视图</div></div>'
+    + '</div>'
+    + '<div style="font-size:13px;font-weight:700;margin:8px 0 6px">该立体的俯视图是？<span style="font-weight:400;color:var(--sub);font-size:12px">（灰=灰色面，圆=带圆的面）</span></div>'
+    + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="q3Opts">'
+    + opts.map(function(o, k){
+        var e = q3Extent(o);
+        return '<div class="q3opt" data-k="'+k+'" style="border:1.5px solid var(--line);border-radius:8px;padding:6px;cursor:pointer;text-align:center">'
+          + '<span style="font-size:11px;color:var(--sub);display:block;text-align:left">' + ['A','B','C','D'][k] + '</span>'
+          + gridSVGX(o, e[0], e[1], 72) + '</div>';
+      }).join('')
+    + '</div>'
+    + '<div style="display:flex;gap:8px;margin-top:8px;align-items:center">'
+    + '<button id="q3Check" class="comp" style="border-color:#2563eb;color:#2563eb">验 证</button>'
+    + '<button id="q3Next" class="comp">换一题</button>'
+    + '</div>'
+    + '<div id="q3Fb" style="margin-top:8px;font-size:13px;line-height:1.8"></div>';
+  document.getElementById('q3Box').innerHTML = html;
+  document.querySelectorAll('#q3Opts .q3opt').forEach(function(el){
+    el.addEventListener('click', function(){
+      if (q3Locked) return;
+      q3Sel = Number(el.getAttribute('data-k'));
+      document.querySelectorAll('#q3Opts .q3opt').forEach(function(x){
+        x.style.borderColor = ''; x.style.background = '';
+      });
+      el.style.borderColor = '#2563eb'; el.style.background = '#eef4ff';
+    });
+  });
+  document.getElementById('q3Check').onclick = function(){
+    if (q3Locked) return;
+    if (q3Sel < 0){ showToast('先选一个选项，再点验证'); return; }
+    q3Locked = true;
+    var ok = q3Sel === q3AnsPos;
+    var fb = document.getElementById('q3Fb');
+    var tE = q3Extent(q3AnsCells);
+    fb.innerHTML = (ok ? '<span style="color:#1e7a45;font-weight:800">✓ 答对了！</span>' : '<span style="color:var(--red);font-weight:800">✗ 不对哦。</span>')
+      + '下面是引擎从<b>顶面正交投影</b>实时渲染的真实俯视图，对照一下：'
+      + '<div style="margin-top:6px">' + gridSVGX(q3AnsCells, tE[0], tE[1]) + '<div style="font-size:11.5px;color:var(--sub);text-align:center;margin-top:2px">真实俯视图（上→下）</div></div>';
+    document.getElementById('q3Check').disabled = true;
+  };
+  document.getElementById('q3Next').onclick = function(){
+    curQ3 = (curQ3 + 1) % Q3_ITEMS.length;
+    loadQ3();
+  };
+}
+
+/* ==================== 真题演练（原做题流程） ==================== */
 function renderQ(i){
-  curQ = i; var q = QUESTIONS[i];
+  curQ = i; var q = FOLD_Q[i];
   document.getElementById('qTitle').textContent = '第 ' + (i+1) + ' 题 · ' + q.type;
   document.getElementById('stem').textContent = q.ask;
-  drawNet(q);
-  if(has3D){ buildCube(q); foldT = 1; applyFold(); document.getElementById('foldSlider').value = 100; }
+  drawDrillNet(q);
+  if(has3D){ buildCube(q.net, q.faces); foldT = 1; applyFold(); document.getElementById('foldSlider').value = 100; }
   var box = document.getElementById('opts'); box.innerHTML = '';
   q.opts.forEach(function(o, k){
     var d = document.createElement('div'); d.className = 'opt'; d.textContent = o;
@@ -434,13 +901,13 @@ function renderQ(i){
   });
   var ex = document.getElementById('explain');
   ex.classList.remove('on'); ex.innerHTML = '<b>解析：</b>' + q.why;
-  document.getElementById('nextBtn').disabled = (answered[i] == null);
+  document.getElementById('nextBtn').disabled = (drillState.answered[i] == null);
   renderDots();
 }
 function answer(k, el){
-  if (answered[curQ] != null) return;
-  var q = QUESTIONS[curQ], ok = (k === q.ans);
-  answered[curQ] = ok; doneCount++; if (ok) correct++;
+  if (drillState.answered[curQ] != null) return;
+  var q = FOLD_Q[curQ], ok = (k === q.ans);
+  drillState.answered[curQ] = ok; drillState.done++; if (ok) drillState.correct++;
   document.querySelectorAll('#opts .opt').forEach(function(o, i){
     o.classList.add('on');
     if (i === q.ans) o.classList.add('ok'); else if (i === k) o.classList.add('bad');
@@ -452,39 +919,107 @@ function answer(k, el){
 }
 function renderDots(){
   var box = document.getElementById('dots'); box.innerHTML = '';
-  QUESTIONS.forEach(function(_, i){
+  FOLD_Q.forEach(function(_, i){
     var d = document.createElement('div');
-    d.className = 'pdot' + (answered[i]==null?' cur':'') + (answered[i]===true?' done':answered[i]===false?' wrong':'');
+    d.className = 'pdot' + (drillState.answered[i]==null?' cur':'') + (drillState.answered[i]===true?' done':drillState.answered[i]===false?' wrong':'');
     d.textContent = i+1; d.onclick = function(){ renderQ(i); };
     box.appendChild(d);
   });
-  if (doneCount >= QUESTIONS.length){
-    document.getElementById('scorebar').classList.add('on');
-    document.getElementById('scorebar').textContent = '🎉 全部完成！正确 ' + correct + ' / ' + QUESTIONS.length + '（' + Math.round(correct/QUESTIONS.length*100) + '%）';
-  }
+  var sb = document.getElementById('scorebar');
+  if (drillState.done >= FOLD_Q.length){
+    sb.classList.add('on');
+    sb.textContent = '🎉 全部完成！正确 ' + drillState.correct + ' / ' + FOLD_Q.length + '（' + Math.round(drillState.correct/FOLD_Q.length*100) + '%）';
+  } else sb.classList.remove('on');
 }
 document.getElementById('nextBtn').onclick = function(){
-  if (curQ < QUESTIONS.length - 1) renderQ(curQ + 1);
+  if (curQ < FOLD_Q.length - 1) renderQ(curQ + 1);
   else renderQ(0);
 };
 document.getElementById('resetBtn').onclick = function(){
-  answered = []; doneCount = 0; correct = 0;
-  document.getElementById('scorebar').classList.remove('on');
+  drillState = {answered:[], done:0, correct:0};
   renderQ(0);
 };
-/* 占位模式按钮：轻提示，不再是无反馈死按钮 */
+
+/* ==================== 模式切换 ==================== */
+function setMode(id){
+  curMode = id;
+  document.querySelectorAll('#modes .mode').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-mode') === id);
+  });
+  var info = MODES[id];
+  document.getElementById('stageTitle').innerHTML = info.title + '<span class="right-tip">'+info.tip+'</span>';
+  var isFold = (id === 'fold'), isDrill = (id === 'drill');
+  var isCut = (id === 'cut'), isView = (id === 'view'), isAsm = (id === 'assemble');
+  document.getElementById('tplRow').style.display = isFold ? '' : 'none';
+  document.getElementById('labelRow').style.display = isFold ? '' : 'none';
+  document.getElementById('foldCtrl').style.display = (isFold || isDrill) ? '' : 'none';
+  document.getElementById('cutCtrl').style.display = isCut ? '' : 'none';
+  document.getElementById('sideNet').style.display = (isFold || isDrill) ? '' : 'none';
+  document.getElementById('sideProj').style.display = isView ? '' : 'none';
+  document.getElementById('sideAsm').style.display = isAsm ? '' : 'none';
+  document.getElementById('sideK').style.display = isCut ? '' : 'none';
+  document.getElementById('sideDrill').style.display = isDrill ? '' : 'none';
+  document.getElementById('sideQ').style.display = isDrill ? '' : 'none';
+  document.getElementById('aiBubble').classList.toggle('on', isAsm);
+  document.getElementById('stageBadge').style.display = isAsm ? '' : 'none';
+  document.getElementById('stageBigTitle').style.display = isAsm ? '' : 'none';
+  document.getElementById('stageHint').textContent = isAsm ? '拆开观察部件的连接位置' : '按住拖动旋转 · 滚轮缩放';
+  document.getElementById('guide').innerHTML = {
+    fold:'先看右侧展开图，想象它折起来 → 拖动滑杆或点「播放折叠」验证 → 再拖拽旋转立方体，核对<b>相对面、相邻面</b>的判断。先定「基准面」，再数对面。',
+    assemble:'画布中央是拆成三块的 2×2×2 正方体（<b>蓝色底座 + 绿色 L 形上层 + 橙色补角方块</b>）。先观察各部件的连接位置，再从右侧「拼合部件」逐块点击放入——<b>全部免费，点对自动拼入</b>。也可以拖拽旋转，从不同角度确认。',
+    cut:'拖动三个滑杆改变切面的角度和位置，<b>实时观察截面形状</b>。试试：水平切出正方形 → 斜切过三条棱出三角形 → 斜切六条棱出六边形。',
+    view:'拖拽旋转立体，对照右侧<b>主视 / 俯视 / 左视</b>三个实时投影。想一想：从每个方向看，哪些方块被「压扁」重叠了？',
+    drill:'12 道展开图真题。先用上面的工作台想清楚，再选答案看解析——<b>工具用得越熟，题做得越快</b>。'
+  }[id];
+  if (isFold){ loadTpl(curTpl); }
+  else if (isAsm){ loadAsm(); }
+  else if (isCut){ buildCut(); }
+  else if (isView){ loadView(curView); loadQ3(); }
+  else if (isDrill){ clearScene(); renderQ(curQ); }
+}
+document.querySelectorAll('#modes .mode').forEach(function(b){
+  b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); });
+});
+
+/* ==================== 经典截面速记卡 ==================== */
+function kSVG(kind){
+  function cubeWire(){
+    return '<g fill="none" stroke="#5b544a" stroke-width="2" stroke-linejoin="round">'
+      +'<rect x="30" y="20" width="50" height="50"/>'
+      +'<path d="M30 20 L50 5 L100 5 L100 55 L80 70 M80 20 L100 5 M80 20 L80 70 M80 70 L100 55"/></g>';
+  }
+  if (kind==='cubeFace') return '<svg width="130" height="76" viewBox="0 0 130 76">'+cubeWire()+'<rect x="50" y="26" width="50" height="38" fill="rgba(200,16,46,.28)" stroke="#c8102e" stroke-width="1.5" stroke-dasharray="4 3"/></svg>';
+  if (kind==='cubeDiag') return '<svg width="130" height="76" viewBox="0 0 130 76">'+cubeWire()+'<polygon points="30,20 80,20 100,55 50,55" fill="rgba(200,16,46,.28)" stroke="#c8102e" stroke-width="1.5" stroke-dasharray="4 3"/></svg>';
+  if (kind==='cubeTri') return '<svg width="130" height="76" viewBox="0 0 130 76">'+cubeWire()+'<polygon points="55,20 40,14 30,45" fill="rgba(200,16,46,.28)" stroke="#c8102e" stroke-width="1.5" stroke-dasharray="4 3"/></svg>';
+  return '';
+}
+function loadKCard(){
+  document.getElementById('kBox').innerHTML =
+    '<div class="krow">'+kSVG('cubeFace')+'<span>正方体 · 平行于面切 → <b>正方形</b></span></div>'
+    + '<div class="krow">'+kSVG('cubeDiag')+'<span>正方体 · 过对角棱切 → <b>矩形</b>（1×√2）</span></div>'
+    + '<div class="krow">'+kSVG('cubeTri')+'<span>正方体 · 过三棱中点切 → <b>正三角形</b></span></div>'
+    + '<div style="margin-top:10px;line-height:2">'
+    + '<b>圆柱</b>：横切 → 圆；纵切过轴 → 矩形（2r×h）；斜切 → 椭圆<br>'
+    + '<b>圆锥</b>：平行底面切 → 圆；过顶点和底面直径切 → 等腰三角形<br>'
+    + '<b>球</b>：任意平面切 → 圆（过球心是大圆）</div>';
+}
+
+/* ==================== 轻提示 & 启动 ==================== */
 var toastTimer = 0;
 function showToast(msg){
   var t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('on');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 1500);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 1800);
 }
-document.querySelectorAll('.mode.off').forEach(function(b){
-  b.addEventListener('click', function(){ showToast('内容制作中，敬请期待'); });
-});
 init3D();
-renderQ(0);
+loadKCard();
+loadTpl(0);
+/* 支持 ?m= 链接直达对应模式 */
+(function(){
+  var m = new URLSearchParams(location.search).get('m');
+  if (m && MODES[m]) setMode(m);
+})();
 </script>
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=10" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=10';document.head.appendChild(s);"></script>
 </body>
