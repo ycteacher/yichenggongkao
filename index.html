@@ -411,7 +411,10 @@ html.review-open .page-shell [class*="F4F8F3"]::after {
 .yc-zl-split{ display:flex; flex-direction:column; gap:12px; height:calc(100vh - 210px); min-height:420px; }
 .yc-zl-mat{ display:flex; flex-direction:column; background:#FFFDF7; border:1px solid #E5E1D8; border-radius:12px; overflow:hidden; flex:0 0 42%; min-height:150px; }
 .yc-zl-mat-hd{ flex-shrink:0; padding:8px 14px; font-size:12.5px; font-weight:800; color:#8A6D3B; background:#F7F1E3; border-bottom:1px solid #E5E1D8; }
-.yc-zl-mat-body{ flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:12px 14px; }
+.yc-zl-mat-body{ flex:1; overflow-y:auto; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:12px 14px; }
+/* 站长令·重制作配套：材料内宽图（表格/图表）不再压扁——按原尺寸显示，面板内横向滚动，点击放大看全图 */
+.yc-zl-mat-body img{ max-width:none !important; height:auto; cursor:zoom-in; }
+.yc-zl-mat-body img.yc-narrow{ max-width:100% !important; cursor:default; }
 .yc-zl-split .yc-qcard{ flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; margin-bottom:0; }
 /* PC（≥1024px）：左右分屏——左材料右题目，比例固定、两端对齐、不可拖拽 */
 @media (min-width:1024px){
@@ -7096,8 +7099,10 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-qcard{background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:26px 28px}',
     '.yc-qcard .yc-q-prompt{font-size:16px;line-height:1.7;color:#1F2937;margin-bottom:20px;word-break:break-word}',
     '.yc-qcard .yc-q-prompt img{max-width:100%;height:auto}',
-    '.yc-qcard .yc-q-fig{margin:-8px 0 18px;text-align:center}',
-    '.yc-qcard .yc-q-fig img{max-width:100%;height:auto;border-radius:10px;display:inline-block}',
+    '.yc-qcard .yc-q-fig{margin:-8px 0 18px;text-align:center;overflow-x:auto;-webkit-overflow-scrolling:touch}',
+    '.yc-qcard .yc-q-fig img{max-width:100%;height:auto;border-radius:10px;display:inline-block;cursor:zoom-in}',
+    /* 站长令·重制作配套：逐题模式宽图同样不压扁——原尺寸+横向滚动+点击放大 */
+    '.yc-qcard .yc-q-fig img.yc-wide{max-width:none;cursor:zoom-in}',
     '.yc-mokao-embed{max-width:680px;margin:0 auto}',
     '.yc-mokao-embed iframe{width:100%;height:calc(100vh - 170px);min-height:560px;border:1px solid #E8ECF2;border-radius:14px;background:#fff;display:block}',
     /* 首页：模考横幅（浅灰底+左绿边条） */
@@ -8145,15 +8150,21 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
           else ov = { note: (window.YCXCZC && YCXCZC.get() === 'zc') ? '事业编真题暂缺，补充中' : '该模块河南真题暂缺，先刷其他模块' };
         }
         list.appendChild(moduleCard(k, idx, s, function () {
-          /* 2026-12-18 站长令·入口统一：模块卡点资料分析也默认整题模式（未选难度档时） */
-          if (k === 'ziliao' && qbankTier === 0) startQuizWhole('ziliao', 1, henanOn ? '河南真题 · 资料分析 · 整题' : '资料分析 · 整题');
+          /* 2026-12-18 站长令·入口统一v2：资料分析无论选没选难度档一律整题模式，难度档作为组内过滤条件传入，绝不静默降级逐题 */
+          if (k === 'ziliao') startQuizWhole('ziliao', 1, (henanOn ? '河南真题 · 资料分析' : '资料分析') + (qbankTier ? ' · ' + TIER_NAMES[qbankTier] : '') + ' · 整题', qbankTier || 0);
           else startQuiz(k, 10, null, tierFn(), henanOn ? ('河南真题 · ' + modName(k) + (qbankTier ? ' · ' + TIER_NAMES[qbankTier] : '')) : tierLabel(k));
         }, ov));
       });
     });
     if (q && q.module) {
-      /* 2026-12-18 站长令·入口统一：行测题库进资料分析也默认整题模式（未选难度档时）；whole=1 强制整题 */
-      if (q.module === 'ziliao' && (qbankTier === 0 || q.whole)) startQuizWhole('ziliao', 1, henanOn ? '河南真题 · 资料分析 · 整题' : '资料分析 · 整题');
+      /* 2026-12-18 站长令晚：河南专区入口卡 autostart=1 点卡直接出题，不落列表页；mix=四模块河南真题混合 */
+      if (q.autostart) {
+        if (q.module === 'mix') startQuizHenanMix(10);
+        else if (q.module === 'ziliao') startQuizWhole('ziliao', 1, '河南真题 · 资料分析' + (qbankTier ? ' · ' + TIER_NAMES[qbankTier] : '') + ' · 整题', qbankTier || 0);
+        else startQuiz(q.module, 10, null, tierFn(), '河南真题 · ' + modName(q.module) + (qbankTier ? ' · ' + TIER_NAMES[qbankTier] : ''));
+      }
+      /* 2026-12-18 站长令·入口统一v2：行测题库进资料分析一律整题模式（难度档作组内过滤），绝不静默降级逐题 */
+      else if (q.module === 'ziliao') startQuizWhole('ziliao', 1, (henanOn ? '河南真题 · 资料分析' : '资料分析') + (qbankTier ? ' · ' + TIER_NAMES[qbankTier] : '') + ' · 整题', qbankTier || 0);
       else startQuiz(q.module, 10, null, tierFn(), henanOn ? ('河南真题 · ' + modName(q.module) + (qbankTier ? ' · ' + TIER_NAMES[qbankTier] : '')) : tierLabel(q.module));
     }
   }
@@ -8662,8 +8673,24 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     if (m && m[1].trim().length >= 30) return { mat: m[1].trim(), q: m[2].trim() };
     return null;
   }
-  /* 2026-12-18 站长令·粉笔模式：整题模式入口——按材料组出题，先读材料找数据再逐题作答 */
-  function startQuizWhole(mod, groupCount, label) {
+  /* 2026-12-18 站长令晚：河南专区综合混合出题——四模块河南真题池混合抽题（逐题模式，题卡带来源标签） */
+  function startQuizHenanMix(count) {
+    if (guestOver()) { try { window.YCGuestCap.showLock('qz'); } catch (e) {} return; }
+    toast('题库加载中，稍等一下…');
+    var mods = ['yanyu', 'ziliao', 'changshi', 'shuliang'];
+    Promise.all(mods.map(function (m) { return loadModule(m); })).then(function () {
+      var pool = [];
+      mods.forEach(function (m) {
+        poolOf(m).forEach(function (q) {
+          if (dedupOk(q.id) && (!window.YCXCZC || YCXCZC.matchQ(q)) && (!window.YCHENAN || !YCHENAN.active() || YCHENAN.matchQ(q))) pool.push(q);
+        });
+      });
+      if (!pool.length) { toast('该年份河南真题暂缺，换个年份或模块试试'); return; }
+      beginQuiz('ziliao', shuffle(pool).slice(0, count || 10), '河南真题 · 综合混合', false);
+    }).catch(function () { toast('题库加载失败，请检查网络后重试'); });
+  }
+  /* 2026-12-18 站长令·粉笔模式：整题模式入口——按材料组出题，先读材料找数据再逐题作答；tierFilter=难度档(1/2/3,0=全部)作组内过滤，不足3题的组剔除，全空明确提示绝不静默降级逐题（入口统一v2） */
+  function startQuizWhole(mod, groupCount, label, tierFilter) {
     if (guestOver()) { try { window.YCGuestCap.showLock('qz'); } catch (e) {} return; }
     toast('题库加载中，稍等一下…');
     var loadGroups = window.YC_ZILIAO_GROUPS && window.YC_ZILIAO_GROUPS.length
@@ -8676,21 +8703,22 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
           document.head.appendChild(s);
         });
     Promise.all([loadModule(mod), loadGroups]).then(function () {
-      /* 2026-12-18 站长令：行测/职测分类过滤（整题模式同样生效）+ 河南真题过滤（henan 模式只出考过原题） */
+      /* 2026-12-18 站长令：行测/职测分类过滤（整题模式同样生效）+ 河南真题过滤（henan 模式只出考过原题）+ 难度档组内过滤（入口统一v2） */
       var pool = poolOf(mod).filter(function (q) { return dedupOk(q.id) && (!window.YCXCZC || YCXCZC.matchQ(q)) && (!window.YCHENAN || !YCHENAN.active() || YCHENAN.matchQ(q)); });
+      if (tierFilter) pool = pool.filter(function (q) { return tierOf(q && q.diff) === tierFilter; });
       var byId = {};
       pool.forEach(function (q) { byId[q.id] = q; });
       var groups = (window.YC_ZILIAO_GROUPS || [])
         .map(function (g) { return g.ids.map(function (id) { return byId[id]; }).filter(Boolean); })
         .filter(function (g) { return g.length >= 3; });
-      if (!groups.length) { toast('整题模式材料组加载失败，先用单题模式'); startQuiz(mod, 10); return; }
+      if (!groups.length) { toast(tierFilter ? (TIER_NAMES[tierFilter] + '档暂无整组材料，可切「全部」难度或先用单题模式') : '整题模式材料组加载失败，请刷新重试'); return; }
       var picked = [];
       var order = shuffle(groups.slice());
       for (var i = 0; i < order.length && picked.length < groupCount; i++) {
         var g = order[i];
         if (g.every(function (q) { return dedupOk(q.id); })) picked.push(g);
       }
-      if (!picked.length) { toast('整题模式暂无可练材料组，先用单题模式'); startQuiz(mod, 10); return; }
+      if (!picked.length) { toast('整题模式暂无可练材料组，请稍后再试'); return; }
       var flat = [];
       picked.forEach(function (g) { g.forEach(function (q) { flat.push(q); }); });
       beginQuiz(mod, flat, label || '资料分析 · 整题', true);
@@ -8730,8 +8758,11 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     setActive('');
     quiz.qT0 = Date.now(); /* 逐题计时起点：用于作答节奏与蒙题识别（2026-12-11站长令） */
     var q = quiz.list[quiz.i];
+    /* 入口统一v2：label 已含「整题」时不再重复追加后缀 */
+    var _ql = quiz.label || modName(quiz.mod);
+    var _qs = quiz.whole ? (_ql.indexOf('整题') > -1 ? '' : ' · 整题练习') : ' · 逐题练习';
     var top = el('div', 'yc-quiz-top',
-      '<span class="yc-q-title">' + esc(quiz.label || modName(quiz.mod)) + (quiz.whole ? ' · 整题练习' : ' · 逐题练习') + '</span>' +
+      '<span class="yc-q-title">' + esc(_ql) + _qs + '</span>' +
       (quiz.whole ? '<span class="yc-q-timer" id="ycZlTimer">00:00</span>' : '') +
       '<span class="yc-q-prog">' + (quiz.i + 1) + ' / ' + quiz.list.length + '</span>' +
       '<button type="button" class="yc-q-report" title="一键报错">⚠ 报错</button>' +
@@ -8841,7 +8872,22 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var henanSrc = (window.YCHENAN && YCHENAN.active() && YCHENAN.isHenanQ(q)) ? YCHENAN.srcHtml(q) : '';
     if (henanSrc) card.appendChild(el('div', '', henanSrc));
     card.appendChild(el('div', 'yc-q-prompt', qPromptTxt));
-    if (q.fig && !wholeInfo) card.appendChild(el('div', 'yc-q-fig', q.fig)); /* 整题模式图表随材料卡展示，题目区不重复 */
+    if (q.fig && !wholeInfo) {
+      var figWrap = el('div', 'yc-q-fig', q.fig); /* 整题模式图表随材料卡展示，题目区不重复 */
+      /* 站长令·重制作配套：宽图按原尺寸显示（横向滚动）+点击放大，窄图保持自适应 */
+      Array.prototype.forEach.call(figWrap.querySelectorAll('img'), function (im) {
+        var mark = function () { if (im.naturalWidth > 640) im.classList.add('yc-wide'); };
+        if (im.complete && im.naturalWidth) mark(); else im.addEventListener('load', mark);
+        im.addEventListener('click', function () {
+          var lb = document.createElement('div');
+          lb.style.cssText = 'position:fixed;inset:0;z-index:2147483646;background:rgba(20,20,24,.78);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:16px;box-sizing:border-box';
+          lb.innerHTML = '<img src="' + im.src + '" style="max-width:96vw;max-height:92vh;background:#fff;padding:8px;border-radius:8px;box-sizing:border-box" alt="题图放大">';
+          lb.addEventListener('click', function () { lb.remove(); });
+          document.body.appendChild(lb);
+        });
+      });
+      card.appendChild(figWrap);
+    }
     var key = ansKey(q);
     var multi = Array.isArray(q.answer);
     var opts = el('div');
@@ -8880,6 +8926,19 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       if (wholeInfo.mat) zlMatBody.appendChild(el('div', 'yc-q-prompt', wholeInfo.mat));
       if (wholeInfo.fig) zlMatBody.appendChild(el('div', 'yc-q-fig', wholeInfo.fig));
       if (!wholeInfo.mat && !wholeInfo.fig) zlMatBody.appendChild(el('div', 'yc-q-prompt', '（本题无独立材料）'));
+      /* 站长令·重制作配套：窄图（公式条等）保持自适应不放大，宽图点击放大看全图 */
+      Array.prototype.forEach.call(zlMatBody.querySelectorAll('img'), function (im) {
+        if (im.naturalWidth && im.naturalWidth <= 260) im.classList.add('yc-narrow');
+        else im.addEventListener('load', function () { if (im.naturalWidth && im.naturalWidth <= 260) im.classList.add('yc-narrow'); });
+        im.addEventListener('click', function () {
+          if (im.classList.contains('yc-narrow')) return;
+          var lb = document.createElement('div');
+          lb.style.cssText = 'position:fixed;inset:0;z-index:2147483646;background:rgba(20,20,24,.78);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:16px;box-sizing:border-box';
+          lb.innerHTML = '<img src="' + im.src + '" style="max-width:96vw;max-height:92vh;background:#fff;padding:8px;border-radius:8px;box-sizing:border-box" alt="材料大图">';
+          lb.addEventListener('click', function () { lb.remove(); });
+          document.body.appendChild(lb);
+        });
+      });
       zlMat.appendChild(zlMatBody);
       zlSplit.appendChild(zlMat);
       zlSplit.appendChild(card);

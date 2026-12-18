@@ -46,14 +46,19 @@ button{font-family:inherit}
 .hero .hstat{text-align:center}
 .hero .hstat b{font-size:22px;display:block}
 .hero .hstat span{font-size:12px;opacity:.85}
-/* ===== 河南本土特色题入口卡（2026-12-18 站长令：页首第一位，跳主站河南真题模式） ===== */
-.quiz-card{margin:14px 0 0;border-radius:18px;background:linear-gradient(120deg,#7C2D12,#B45309 55%,#D97706);color:#fff;padding:24px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s;border:none;width:100%;text-align:left;font-family:inherit}
-.quiz-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(180,83,9,.3)}
-.quiz-card h3{font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.quiz-card h3 .qbadge{font-size:12px;font-weight:400;background:rgba(255,255,255,.22);border-radius:999px;padding:2px 10px}
-.quiz-card p{margin-top:6px;font-size:13.5px;opacity:.92;line-height:1.6}
-.quiz-card .qgo{flex-shrink:0;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 22px;font-size:14px;font-weight:600;color:#fff;white-space:nowrap}
-@media(max-width:720px){.quiz-card{flex-direction:column;align-items:flex-start;padding:20px}.quiz-card .qgo{padding:8px 18px}}
+/* ===== 河南本土特色题入口卡（2026-12-18 站长令晚：白底深字高对比，三端看得清；就地模块/年份快选，点卡直接刷题不落列表页） ===== */
+.quiz-card{margin:14px 0 0;border-radius:18px;background:#fff;color:#1F2937;padding:24px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s;border:2px solid #15803D;width:100%;text-align:left;font-family:inherit}
+.quiz-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(21,128,61,.18)}
+.quiz-card h3{font-size:20px;font-weight:700;color:#14532D;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz-card h3 .qbadge{font-size:12px;font-weight:400;background:#E7F4EC;color:#15803D;border:1px solid #CBE7D6;border-radius:999px;padding:2px 10px}
+.quiz-card p{margin-top:6px;font-size:13.5px;color:#4B5563;line-height:1.6}
+.quiz-card .qgo{flex-shrink:0;background:#15803D;border:1px solid #15803D;border-radius:999px;padding:10px 22px;font-size:14px;font-weight:600;color:#fff;white-space:nowrap}
+.hnqc-row{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.hnqc-lab{font-size:12.5px;color:#6B7280;flex-shrink:0;font-weight:600}
+.hnqc-chips{display:flex;gap:6px;flex-wrap:wrap}
+.hnqc-chip{border:1px solid #D1D5DB;background:#F9FAFB;color:#374151;border-radius:999px;padding:4px 14px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.hnqc-chip.on{background:#15803D;color:#fff;border-color:#15803D;font-weight:600}
+@media(max-width:720px){.quiz-card{flex-direction:column;align-items:flex-start;padding:20px}.quiz-card .qgo{padding:8px 18px;width:100%;text-align:center}}
 /* ===== 区块标题 ===== */
 h2.sect{font-size:19px;font-weight:700;margin:30px 0 16px;display:flex;align-items:center;gap:10px}
 h2.sect::before{content:"";width:5px;height:18px;background:var(--green);border-radius:3px}
@@ -151,6 +156,15 @@ h2.sect .more:hover{text-decoration:underline}
 .vcover .vdur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px}
 .vcover .vplay{position:absolute;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.9);border:none;color:var(--green);font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-left:4px;box-shadow:0 4px 14px rgba(0,0,0,.2);transition:transform .15s}
 .vcard:hover .vplay{transform:scale(1.1)}
+/* 真视频播放浮层 */
+#vidOverlay{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:200;display:none;align-items:center;justify-content:center;padding:18px}
+#vidOverlay.on{display:flex}
+.vidbox{position:relative;width:min(920px,100%)}
+.vidclose{position:absolute;top:-40px;right:0;background:none;border:none;color:#fff;font-size:15px;cursor:pointer;padding:6px 10px}
+#vidOverlay video{width:100%;max-height:72vh;background:#000;border-radius:12px;display:block}
+.vidtitle{color:#fff;font-size:14px;margin-top:10px;text-align:center;opacity:.9}
+/* 无真视频分类的如实提示 */
+.vnote{background:var(--green-lt);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--green-dk);margin-bottom:14px}
 .vbody{padding:14px 16px 16px}
 .vbody .vt{font-size:14.5px;font-weight:600;line-height:1.45}
 .vbody .vm{margin-top:9px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -451,14 +465,61 @@ var CAT_INTRO_AUDIO = {
   sanzhi:"https://www.ycgongkao.top/henan/audio/intro-sanzhi.mp3",
   yangqi:"https://www.ycgongkao.top/henan/audio/intro-yangqi.mp3"
 };
+/* 主站真视频（与 videos.html 同源清单：数量关系＋资料分析，OSS 主源 + COS 备源，点开有画面有声音） */
+var REAL_VIDS = [
+  /* 数量关系 */
+  {t:"数量关系300题合集完整版", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/shuliang300-1.mp4"], cats:["guokao","shengkao"], d:"数量关系 300 题完整版合集精讲，配合配套讲义与刷题使用。"},
+  {t:"数量关系300题·第1集：工程问题", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/shuliang300-ep1.mp4"], cats:["guokao","shengkao"], d:"数量关系 300 题分集精讲第 1 集：工程问题。"},
+  {t:"数量关系300题·第2集：行程问题", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/shuliang300-ep2.mp4"], cats:["guokao","shengkao"], d:"数量关系 300 题分集精讲第 2 集：行程问题。"},
+  {t:"数量关系300题·第3集：经济利润", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/shuliang300-ep3.mp4"], cats:["guokao","shengkao"], d:"数量关系 300 题分集精讲第 3 集：经济利润。"},
+  {t:"数量关系300题·第4集：排列组合", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/shuliang300-ep4.mp4"], cats:["guokao","shengkao"], d:"数量关系 300 题分集精讲第 4 集：排列组合。"},
+  {t:"数量关系300题·第5集：几何问题", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/shuliang300-ep5.mp4"], cats:["guokao","shengkao"], d:"数量关系 300 题分集精讲第 5 集：几何问题。"},
+  {t:"数量关系300题·第6集：容斥原理", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/shuliang300-ep6.mp4"], cats:["guokao","shengkao"], d:"数量关系 300 题分集精讲第 6 集：容斥原理。"},
+  {t:"数量关系300题·第7集：计算问题", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/shuliang300-ep7.mp4"], cats:["guokao","shengkao"], d:"数量关系 300 题分集精讲第 7 集：计算问题。"},
+  {t:"数量关系300题·第8集：最值问题", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/shuliang300-ep8.mp4"], cats:["guokao","shengkao"], d:"数量关系 300 题分集精讲第 8 集：最值问题。"},
+  {t:"小题精讲·几何难题合集：面积体积立体一期讲透", u:["https://yicheng-video.oss-cn-beijing.aliyuncs.com/x01.mp4","https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/x01.mp4"], cats:["shengkao","shiye"], d:"几何不推导，设数硬算＋背五句口诀：尺度缩放、立体切割、圆柱圆锥、外接球、阴影面积一次讲透。"},
+  {t:"小题精讲·排列组合：复杂变形邪修快解", u:["https://yicheng-video.oss-cn-beijing.aliyuncs.com/x02.mp4","https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/x02.mp4"], cats:["shengkao","shiye"], d:"排列组合复杂变形的邪修快解，一个秒杀技＋例题精解＋易错提醒。"},
+  {t:"小题精讲·概率：正难则反", u:["https://yicheng-video.oss-cn-beijing.aliyuncs.com/x03.mp4","https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/x03.mp4"], cats:["shengkao","shiye"], d:"概率题正面硬算太麻烦时，正难则反一招破：先算对立面，再用 1 减。"},
+  {t:"小题精讲·行程问题：两题精讲", u:["https://yicheng-video.oss-cn-beijing.aliyuncs.com/x04.mp4","https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/x04.mp4"], cats:["shengkao","shiye"], d:"行程问题两道典型题精讲，每题一个秒杀技，配口诀总表。"},
+  {t:"小题精讲·利润问题：两题精讲", u:["https://yicheng-video.oss-cn-beijing.aliyuncs.com/x05.mp4","https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/x05.mp4"], cats:["shengkao","shiye"], d:"利润问题两道典型题精讲，每题一个秒杀技，配口诀总表。"},
+  {t:"小题精讲·和差倍比：两题精讲", u:["https://yicheng-video.oss-cn-beijing.aliyuncs.com/x06.mp4","https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/x06.mp4"], cats:["shengkao","shiye"], d:"和差倍比两道典型题精讲，每题一个秒杀技，配口诀总表。"},
+  {t:"小题精讲·容斥极值：两题精讲", u:["https://yicheng-video.oss-cn-beijing.aliyuncs.com/x07.mp4","https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/x07.mp4"], cats:["shengkao","shiye"], d:"容斥极值两道典型题精讲，每题一个秒杀技，配口诀总表。"},
+  {t:"小题精讲·十字交叉法：两题精讲", u:["https://yicheng-video.oss-cn-beijing.aliyuncs.com/x08.mp4","https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/x08.mp4"], cats:["shengkao","shiye"], d:"十字交叉法两道典型题精讲，每题一个秒杀技，配口诀总表。"},
+  {t:"小题精讲·十字交叉法：教学视频", u:["https://yicheng-video.oss-cn-beijing.aliyuncs.com/x09.mp4","https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/x09.mp4"], cats:["shengkao","shiye"], d:"十字交叉法系统教学版，从原理到例题一步步讲透。"},
+  /* 资料分析 */
+  {t:"资料分析·快速找数｜导学与第一讲", u:["https://yicheng-video.oss-cn-beijing.aliyuncs.com/ziliao-zhaoshu.mp4","https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/ziliao-zhaoshu.mp4"], cats:["guokao","shengkao","shiye"], d:"资料分析快速找数系列导学与第一讲，解决拿到材料不知道看什么的问题。"},
+  {t:"资料分析·快速找数｜第二讲：三种材料怎么读", u:["https://yicheng-video.oss-cn-beijing.aliyuncs.com/ziliao-zhaoshu-2.mp4","https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/ziliao-zhaoshu-2.mp4"], cats:["guokao","shengkao","shiye"], d:"文字型、表格型、图形型三种材料分别怎么读，一讲讲透。"},
+  {t:"资料分析·快速找数｜第三讲：真题实战", u:["https://yicheng-video.oss-cn-beijing.aliyuncs.com/ziliao-zhaoshu-3.mp4","https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/ziliao-zhaoshu-3.mp4"], cats:["guokao","shengkao","shiye"], d:"快速找数方法真题实战，边讲边练当堂见效。"},
+  {t:"小题精讲·基期比重：最难分式一招破", u:["https://yicheng-video.oss-cn-beijing.aliyuncs.com/x10.mp4","https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/x10.mp4"], cats:["guokao","shengkao","shiye"], d:"基期比重是资料分析最难的分式，一招破解放手就算。"},
+  {t:"小题精讲·平均数增长率：第二难一招破", u:["https://yicheng-video.oss-cn-beijing.aliyuncs.com/x11.mp4","https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/x11.mp4"], cats:["guokao","shengkao","shiye"], d:"平均数增长率第二难，公式推导＋秒杀口诀一次讲清。"},
+  {t:"小题精讲·间隔增长率：第三难一招破", u:["https://yicheng-video.oss-cn-beijing.aliyuncs.com/x12.mp4","https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/x12.mp4"], cats:["guokao","shengkao","shiye"], d:"间隔增长率第三难，记住一个公式就能秒。"},
+  {t:"小题精讲·错位加减法：邪修快解", u:["https://yicheng-video.oss-cn-beijing.aliyuncs.com/x13.mp4","https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/x13.mp4"], cats:["guokao","shengkao","shiye"], d:"错位加减法邪修快解，资料分析速算提分利器。"},
+  {t:"8省考试专区·资料分析 第19段", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/gdq-19.mp4"], cats:["shengkao"], d:"多省联考精讲资料分析段落，配套讲义与刷题。"},
+  {t:"8省考试专区·资料分析 第20段", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/gdq-20.mp4"], cats:["shengkao"], d:"多省联考精讲资料分析段落，配套讲义与刷题。"},
+  {t:"8省考试专区·资料分析 第21段", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/gdq-21.mp4"], cats:["shengkao"], d:"多省联考精讲资料分析段落，配套讲义与刷题。"},
+  {t:"8省考试专区·资料分析 第22段", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/gdq-22.mp4"], cats:["shengkao"], d:"多省联考精讲资料分析段落，配套讲义与刷题。"},
+  {t:"8省考试专区·资料分析 第23段", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/gdq-23.mp4"], cats:["shengkao"], d:"多省联考精讲资料分析段落，配套讲义与刷题。"},
+  {t:"8省考试专区·资料分析20母题（第06模块）", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/shq-06.mp4"], cats:["shengkao"], d:"资料分析 20 道母题逐题精讲，一通百通。"},
+  {t:"8省考试专区·第一套卷 资料分析模块", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/bjq-s1-06.mp4"], cats:["shengkao"], d:"第一套卷资料分析模块全卷精讲节选。"},
+  {t:"8省考试专区·第二套卷 资料分析模块", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/bjq-s2-06.mp4"], cats:["shengkao"], d:"第二套卷资料分析模块冲刺强化精讲。"},
+  {t:"联考A类卷·资料分析模块", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/js3s-a-m6.mp4"], cats:["shiye"], d:"A类卷资料分析模块精讲，配套讲义与刷题。"},
+  {t:"联考B类卷·资料分析模块", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/js3s-b-m6.mp4"], cats:["shiye"], d:"B类卷资料分析模块精讲，配套讲义与刷题。"},
+  {t:"联考C类卷·资料分析模块", u:["https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/media/js3s-c-m6.mp4"], cats:["shiye"], d:"C类卷资料分析模块精讲，配套讲义与刷题。"}
+];
 CATS.forEach(function(c, ci){
   var mats = MAT_DATA[c.id] || [];
   var vids = VID_DATA[c.id] || [];
   POOL.mat[c.id] = mats.map(function(m, i){
     return {id:c.id+"-m"+(i+1), cat:c.id, catName:c.name, title:m[0], type:m[1], size:m[2], section:m[3], desc:m[4], file:m[5]||null, url:m[6]||(m[5]?("../files/"+encodeURIComponent(m[5])):null), date:"2026-12-18", demo:!m[5]};
   });
+  /* 无真视频的条目如实标「音频讲解」，不再虚构视频时长 */
   POOL.vid[c.id] = vids.map(function(v, i){
-    return {id:c.id+"-v"+(i+1), cat:c.id, catName:c.name, title:v[0], dur:v[1], section:v[2], doc:v[3]||null, desc:(v[3]?"图文精讲 · ":"视频精讲 · ") + c.name + " · " + v[2], date:"2026-12-18", demo:!v[3], grad:GRADS[(ci + i) % GRADS.length], audio:CAT_INTRO_AUDIO[c.id]||null};
+    return {id:c.id+"-v"+(i+1), cat:c.id, catName:c.name, title:v[0], dur:(v[3] ? v[1] : "音频讲解"), section:v[2], doc:v[3]||null, desc:(v[3]?"图文精讲 · ":"音频讲解 · ") + c.name + " · " + v[2], date:"2026-12-18", demo:!v[3], grad:GRADS[(ci + i) % GRADS.length], audio:CAT_INTRO_AUDIO[c.id]||null};
+  });
+  /* 追加主站真视频（点开即播，有画面有声音） */
+  REAL_VIDS.forEach(function(rv, ri){
+    if(rv.cats.indexOf(c.id) < 0) return;
+    POOL.vid[c.id].push({id:c.id+"-rv"+(ri+1), cat:c.id, catName:c.name, title:rv.t, dur:"视频", section:"行测", mp4:rv.u, desc:rv.d, date:"2026-12-18", demo:false, grad:GRADS[(ci + ri) % GRADS.length], audio:null, real:true});
   });
 });
 /* 真实数据（接口返回后合并） */
@@ -500,11 +561,47 @@ function vidCard(v){
   return '<div class="vcard" data-id="' + esc(v.id) + '">' +
     '<div class="vcover" style="background:' + (v.grad || GRADS[0]) + '">' +
       '<span class="vicon">' + (SECTION_ICONS[v.section] || "🎬") + '</span>' +
-      '<span class="vdur">' + esc(v.dur || "--:--") + '</span>' +
+      '<span class="vdur">' + esc(v.mp4 ? "▶ 视频" : (v.dur || "音频讲解")) + '</span>' +
       '<button class="vplay" data-play="' + esc(v.id) + '">▶</button>' +
     '</div>' +
-    '<div class="vbody"><div class="vt">' + esc(v.title) + '</div><div class="vm"><span class="tag g">' + esc(v.section || "") + '</span><span class="tag">' + esc(v.catName || "") + '</span></div></div>' +
+    '<div class="vbody"><div class="vt">' + esc(v.title) + '</div><div class="vm"><span class="tag g">' + esc(v.section || "") + '</span><span class="tag">' + (v.mp4 ? "视频精讲" : "音频讲解") + '</span><span class="tag">' + esc(v.catName || "") + '</span></div></div>' +
   '</div>';
+}
+/* 真视频播放浮层（<video> 原生播放，有画面有声音；OSS 主源失败自动切 COS 备源） */
+function playVideo(r){
+  var ov = document.getElementById("vidOverlay");
+  if(!ov){
+    ov = document.createElement("div");
+    ov.id = "vidOverlay";
+    ov.innerHTML = '<div class="vidbox"><button class="vidclose" type="button" id="vidClose">✕ 关闭</button>' +
+      '<video id="vidPlayer" controls playsinline preload="metadata"></video>' +
+      '<div class="vidtitle" id="vidTitle"></div></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener("click", function(e){ if(e.target === ov) closeVideo(); });
+    document.getElementById("vidClose").addEventListener("click", closeVideo);
+  }
+  var v = document.getElementById("vidPlayer");
+  v.innerHTML = (r.mp4 || []).map(function(u){ return '<source src="' + esc(u) + '" type="video/mp4">'; }).join("");
+  document.getElementById("vidTitle").textContent = r.title + " · 亿成老师视频精讲";
+  ov.classList.add("on");
+  document.body.style.overflow = "hidden";
+  v.play().catch(function(){});
+}
+function closeVideo(){
+  var ov = document.getElementById("vidOverlay");
+  if(ov){
+    var v = document.getElementById("vidPlayer");
+    if(v){ v.pause(); v.innerHTML = ""; }
+    ov.classList.remove("on");
+    document.body.style.overflow = "";
+  }
+}
+/* 视频列表渲染：无真视频的分类如实提示「音频讲解/整理中」 */
+function vidListHtml(list){
+  if(!list.length) return '<div class="empty">该板块视频整理中，先看看其他板块吧</div>';
+  var hasReal = list.some(function(v){ return v.mp4; });
+  var note = hasReal ? "" : '<div class="vnote">📢 本分类视频课程整理中，以下为亿成老师音频讲解，点开即可收听；真视频上线后自动替换。</div>';
+  return note + '<div class="grid-vids">' + list.map(vidCard).join("") + '</div>';
 }
 /* 开场音频播放（亿成老师音色） */
 var curAudio = null;
@@ -537,6 +634,7 @@ function bindCards(root, list){
       e.stopPropagation();
       var r = findItem(b.getAttribute("data-play"));
       if(r && r.doc){ location.hash = "#/resource/" + r.id; return; }
+      if(r && r.mp4){ playVideo(r); return; }
       if(r){ playIntro(r); }
     });
   });
@@ -605,11 +703,27 @@ function renderHome(){
     return '<div class="srow"><span>' + (SECTION_ICONS[s] || "🎬") + ' ' + esc(s) + '</span><b>' + n + ' 个</b></div>';
   }).join("");
   view.innerHTML =
-    /* 河南本土特色题入口卡（2026-12-18 站长令：页首第一位，跳主站 #/qbank?henan=1 河南真题模式；题量为全库扫描真实原题数） */
+    /* 河南本土特色题入口卡（2026-12-18 站长令晚：白底高对比；就地模块/年份快选，点卡直接出题不落列表页；题量为全库扫描真实原题数） */
     '<button class="quiz-card" id="hnQuizCard" type="button">' +
       '<div><h3>🦁 河南本土特色题 <span class="qbadge">只收考过的原题</span></h3>' +
-      '<p>共 336 道河南考卷真题（2016-2026）：言语理解 117 · 资料分析 93 · 常识判断 71 · 数量关系 55。每道题标注来源试卷与年份，支持年份快筛；事业编（职测）真题暂缺，补充中。</p></div>' +
-      '<span class="qgo">去刷河南真题 ›</span>' +
+      '<p>共 336 道河南考卷真题（2016-2026）：言语理解 117 · 资料分析 93 · 常识判断 71 · 数量关系 55。每道题标注来源试卷与年份；事业编（职测）真题暂缺，补充中。</p>' +
+      '<div class="hnqc-row"><span class="hnqc-lab">模块</span><span class="hnqc-chips" id="hnModChips">' +
+        '<button type="button" class="hnqc-chip on" data-m="mix">综合混合</button>' +
+        '<button type="button" class="hnqc-chip" data-m="yanyu">言语理解</button>' +
+        '<button type="button" class="hnqc-chip" data-m="ziliao">资料分析</button>' +
+        '<button type="button" class="hnqc-chip" data-m="changshi">常识判断</button>' +
+        '<button type="button" class="hnqc-chip" data-m="shuliang">数量关系</button>' +
+      '</span></div>' +
+      '<div class="hnqc-row"><span class="hnqc-lab">年份</span><span class="hnqc-chips" id="hnYearChips">' +
+        '<button type="button" class="hnqc-chip on" data-y="">全部</button>' +
+        '<button type="button" class="hnqc-chip" data-y="2019">2019</button>' +
+        '<button type="button" class="hnqc-chip" data-y="2017">2017</button>' +
+        '<button type="button" class="hnqc-chip" data-y="2016">2016</button>' +
+        '<button type="button" class="hnqc-chip" data-y="2020">2020</button>' +
+        '<button type="button" class="hnqc-chip" data-y="2022">2022</button>' +
+        '<button type="button" class="hnqc-chip" data-y="2026">2026</button>' +
+      '</span></div></div>' +
+      '<span class="qgo">开始刷河南真题 ›</span>' +
     '</button>' +
     '<div class="hero">' +
       '<div><h1>河南专区 · 专为河南同学准备</h1><p>河南省考自主命题、事业单位各地市口径不一、三支一扶政策河南独一份——这里只更新河南特有的内容：省情、本地考情、专属资料和视频讲解。全国通用的内容去主站看，河南特有的，看这里。</p></div>' +
@@ -643,9 +757,26 @@ function renderHome(){
   view.querySelectorAll(".cat").forEach(function(el){
     el.addEventListener("click", function(){ location.hash = "#/category/" + el.getAttribute("data-cat"); });
   });
-  /* 河南本土特色题入口卡：跳主站河南真题模式（2026-12-18 站长令） */
+  /* 河南本土特色题入口卡：就地快选模块/年份，点卡直接出题不落列表页（2026-12-18 站长令晚） */
+  var hnMod = "mix", hnYear = "";
+  view.querySelectorAll("#hnModChips .hnqc-chip").forEach(function(el){
+    el.addEventListener("click", function(e){
+      e.stopPropagation();
+      hnMod = el.getAttribute("data-m");
+      view.querySelectorAll("#hnModChips .hnqc-chip").forEach(function(c){ c.classList.toggle("on", c === el); });
+    });
+  });
+  view.querySelectorAll("#hnYearChips .hnqc-chip").forEach(function(el){
+    el.addEventListener("click", function(e){
+      e.stopPropagation();
+      hnYear = el.getAttribute("data-y");
+      view.querySelectorAll("#hnYearChips .hnqc-chip").forEach(function(c){ c.classList.toggle("on", c === el); });
+    });
+  });
   var hnQuiz = document.getElementById("hnQuizCard");
-  if (hnQuiz) hnQuiz.addEventListener("click", function(){ location.href = "../index.html#/qbank?henan=1"; });
+  if (hnQuiz) hnQuiz.addEventListener("click", function(){
+    location.href = "../index.html#/qbank?henan=1" + (hnYear ? "&year=" + hnYear : "") + "&module=" + hnMod + "&autostart=1";
+  });
   view.querySelectorAll(".titem").forEach(function(el){
     el.addEventListener("click", function(){ location.hash = "#/resource/" + el.getAttribute("data-id"); });
   });
@@ -745,7 +876,7 @@ function renderCategory(cid){
       var sec = curSection === "全部" ? "" : curSection;
       var localV = (REAL.vid[cat.id] || []).concat(POOL.vid[cat.id] || []).filter(function(v){ return !sec || v.section === sec; });
       localV = sortList(filterList(localV));
-      body.innerHTML = localV.length ? '<div class="grid-vids">' + localV.map(vidCard).join("") + '</div>' : '<div class="empty">该板块视频整理中，先看看其他板块吧</div>';
+      body.innerHTML = vidListHtml(localV);
       bindCards(body, null);
       api("resources?type=video&category_id=" + encodeURIComponent(cid) + (sec ? "&section=" + encodeURIComponent(sec) : ""), function(err, j){
         if(err || !j || !j.data || !j.data.length) return;
@@ -753,7 +884,7 @@ function renderCategory(cid){
         if(cur !== "vid" || !document.getElementById("catBody")) return;
         var merged = j.data.concat(POOL.vid[cat.id] || []).filter(function(v){ return !sec || v.section === sec; });
         merged = sortList(filterList(merged));
-        document.getElementById("catBody").innerHTML = '<div class="grid-vids">' + merged.map(vidCard).join("") + '</div>';
+        document.getElementById("catBody").innerHTML = vidListHtml(merged);
         bindCards(document.getElementById("catBody"), null);
       });
     }
@@ -794,7 +925,7 @@ function renderVideos(presetSection){
     var show = all.slice(0, vidPage * VID_PAGE_SIZE);
     var gl = document.getElementById("gList");
     if(!gl) return;
-    gl.innerHTML = show.length ? '<div class="grid-vids">' + show.map(vidCard).join("") + '</div>' : '<div class="empty">该板块视频整理中，先看看其他板块吧</div>';
+    gl.innerHTML = vidListHtml(show);
     bindCards(gl, null);
     var btn = document.getElementById("loadMoreBtn");
     if(btn){
@@ -806,7 +937,7 @@ function renderVideos(presetSection){
       var merged = j.data.concat(allVids().filter(function(v){ return v.section === curSection && v.demo; }));
       var show2 = merged.slice(0, vidPage * VID_PAGE_SIZE);
       if(!document.getElementById("gList")) return;
-      document.getElementById("gList").innerHTML = '<div class="grid-vids">' + show2.map(vidCard).join("") + '</div>';
+      document.getElementById("gList").innerHTML = vidListHtml(show2);
       bindCards(document.getElementById("gList"), null);
       var btn2 = document.getElementById("loadMoreBtn");
       if(btn2){
@@ -830,6 +961,8 @@ function renderResource(rid){
     return;
   }
   var isVid = !!r.dur;
+  var isRealVid = isVid && !!r.mp4;
+  var isAudioVid = isVid && !r.mp4 && !r.doc;
   var rel = (isVid ? allVids() : allMats()).filter(function(x){ return x.id !== r.id && x.section === r.section; }).slice(0, 4);
   if(!rel.length) rel = (isVid ? allVids() : allMats()).filter(function(x){ return x.id !== r.id; }).slice(0, 4);
   view.innerHTML =
@@ -840,22 +973,26 @@ function renderResource(rid){
     '<div class="detail-cols">' +
       '<div class="preview">' +
         '<div class="pv">' +
-          '<div class="big">' + (isVid ? (SECTION_ICONS[r.section] || "🎬") : "📄") + '</div>' +
-          '<div class="pt">' + (isVid ? (/^图文课/.test(r.dur || "") ? "图文课程 · " + esc(String(r.dur).replace(/^图文课·?/, "")) : "视频课程 · 时长 " + esc(r.dur || "--:--")) : esc(r.type || "资料") + " · " + esc(r.size || "")) + '</div>' +
+          (isRealVid ?
+            '<video id="resVideo" controls playsinline preload="metadata" style="width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;display:block">' +
+              (r.mp4 || []).map(function(u){ return '<source src="' + esc(u) + '" type="video/mp4">'; }).join("") +
+            '</video>'
+          : '<div class="big">' + (isVid ? (SECTION_ICONS[r.section] || "🎬") : "📄") + '</div>') +
+          '<div class="pt">' + (isVid ? (isRealVid ? "视频课程 · 亿成老师精讲" : (/^图文课/.test(r.dur || "") ? "图文课程 · " + esc(String(r.dur).replace(/^图文课·?/, "")) : "音频讲解 · 视频整理中")) : esc(r.type || "资料") + " · " + esc(r.size || "")) + '</div>' +
         '</div>' +
-        '<div class="pbar"><span class="note">' + (r.doc ? "图文精讲已就绪，点击下方按钮在线学习" : (r.demo ? (isVid ? "亿成老师开场音频已就绪，点击下方按钮收听" : "当前为示例占位内容，正式内容即将上线") : (r.url ? (isVid ? "视频课程整理中" : (/\.html?$/i.test(r.url) ? "资料已就绪，点击下方按钮在线阅读" : "资料已就绪，点击下方按钮下载")) : "内容加载中"))) + '</span></div>' +
+        '<div class="pbar"><span class="note">' + (isRealVid ? "真视频已就绪，点击下方按钮播放，支持全屏与倍速" : (r.doc ? "图文精讲已就绪，点击下方按钮在线学习" : (isAudioVid ? "音频讲解已就绪，点击下方按钮收听；视频课程整理中，上线后自动替换" : (r.demo ? "当前为示例占位内容，正式内容即将上线" : (r.url ? (/\.html?$/i.test(r.url) ? "资料已就绪，点击下方按钮在线阅读" : "资料已就绪，点击下方按钮下载") : "内容加载中"))))) + '</span></div>' +
       '</div>' +
       '<div class="dpanel">' +
         '<h1>' + esc(r.title) + '</h1>' +
-        '<div class="dtags"><span class="tag g">' + esc(r.section || "") + '</span><span class="tag">' + esc(r.catName || "") + '</span>' + (r.type ? '<span class="tag">' + esc(r.type) + '</span>' : '') + '</div>' +
+        '<div class="dtags"><span class="tag g">' + esc(r.section || "") + '</span><span class="tag">' + esc(r.catName || "") + '</span>' + (r.type ? '<span class="tag">' + esc(r.type) + '</span>' : '') + (isVid ? '<span class="tag">' + (isRealVid ? "视频精讲" : (r.doc ? "图文课" : "音频讲解")) + '</span>' : '') + '</div>' +
         '<div class="ddesc">' + esc(r.desc || "内容介绍整理中。") + (r.demo ? '<br><br>ⓘ 本条为示例占位数据，用于展示页面布局；正式资料与视频上线后将自动替换。' : '') + '</div>' +
         '<div class="dmeta">' +
           '<span>更新时间：' + esc(r.date || "—") + '</span>' +
           (r.size ? '<span>文件大小：' + esc(r.size) + '</span>' : '') +
-          (r.dur ? '<span>' + (/^图文课/.test(r.dur) ? '课程形式：' : '视频时长：') + esc(r.dur) + '</span>' : '') +
+          (isRealVid ? '<span>课程形式：视频精讲</span>' : (r.dur ? '<span>' + (/^图文课/.test(r.dur) ? '课程形式：' : (isAudioVid ? '课程形式：音频讲解' : '视频时长：')) + (isAudioVid ? '' : esc(r.dur)) + '</span>' : '')) +
         '</div>' +
         '<div class="dbtns">' +
-          (isVid ? (r.doc ? '<button class="dlbtn" id="resPlay">📖 图文精讲·在线学习</button>' : '<button class="dlbtn" id="resPlay">▶ 收听开场音频</button>') : '<button class="dlbtn" id="resDl">' + (r.url && /\.html?$/i.test(r.url) ? "📖 在线阅读" : "⬇ 下载资料") + '</button>') +
+          (isVid ? (isRealVid ? '<button class="dlbtn" id="resPlay">▶ 播放视频</button>' : (r.doc ? '<button class="dlbtn" id="resPlay">📖 图文精讲·在线学习</button>' : '<button class="dlbtn" id="resPlay">▶ 收听音频讲解</button>')) : '<button class="dlbtn" id="resDl">' + (r.url && /\.html?$/i.test(r.url) ? "📖 在线阅读" : "⬇ 下载资料") + '</button>') +
         '</div>' +
       '</div>' +
     '</div>' +
@@ -870,6 +1007,7 @@ function renderResource(rid){
   var act = document.getElementById(isVid ? "resPlay" : "resDl");
   if(act) act.addEventListener("click", function(){
     if(r.url && !isVid){ triggerDownload(r); return; }
+    if(isRealVid){ var pv = document.getElementById("resVideo"); if(pv){ pv.play().catch(function(){}); } return; }
     if(isVid){ if(r.doc){ window.open("../" + r.doc, "_blank"); return; } playIntro(r); return; }
     if(r.demo) toast("示例数据 · 正式资料即将上线，敬请期待");
     else toast("开始下载：" + r.title);
