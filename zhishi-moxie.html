@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知识默写 · 亿成公考</title>
+<style>
+  :root { --red:#b91c1c; --ink:#1F2937; --gray:#6b7280; --line:#e5e7eb; --bg:#fff; --soft:#f6f7f9; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:#fff; color:var(--ink); }
+  .top { max-width:960px; margin:0 auto; padding:26px 20px 0; }
+  .back { color:var(--gray); text-decoration:none; font-size:13.5px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:#fff; white-space:nowrap; display:inline-block; }
+  .back:hover { color:var(--red); border-color:var(--red); }
+  .head { max-width:960px; margin:0 auto; padding:18px 20px 0; }
+  .head h1 { font-size:26px; font-weight:900; letter-spacing:.5px; }
+  .head h1 small { font-size:13px; font-weight:400; color:var(--gray); margin-left:10px; letter-spacing:0; }
+  .head .sub { font-size:13.5px; color:var(--gray); margin-top:8px; line-height:1.7; }
+  .layout { max-width:960px; margin:0 auto; padding:18px 20px 40px; display:grid; grid-template-columns:200px 1fr; gap:18px; align-items:start; }
+  /* 分类导航（桌面左列） */
+  .cats { display:flex; flex-direction:column; gap:8px; position:sticky; top:16px; }
+  .cat { border:1px solid var(--line); background:#fff; border-radius:12px; padding:11px 14px; text-align:left; cursor:pointer; font-size:14.5px; color:var(--ink); display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .cat:hover { border-color:#f3c1c1; }
+  .cat.on { border-color:var(--red); background:#fef2f2; color:var(--red); font-weight:700; }
+  .cat .cnt { font-size:11.5px; color:var(--gray); font-weight:400; white-space:nowrap; }
+  .cat.on .cnt { color:var(--red); }
+  .cat .acc { font-size:11px; color:#059669; font-weight:600; white-space:nowrap; }
+  /* 手机端分类横滑胶囊 */
+  .catbar { display:none; }
+  /* 内容区 */
+  .stage { min-width:0; }
+  .statline { display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--gray); margin-bottom:12px; }
+  .statline b { color:var(--ink); }
+  .statline .reset { border:none; background:transparent; color:var(--gray); font-size:12.5px; cursor:pointer; text-decoration:underline; padding:0; margin-left:auto; }
+  .statline .reset:hover { color:var(--red); }
+  /* 总览：先看知识 */
+  .know { background:#fff; border:1px solid #eef0f3; border-radius:16px; box-shadow:0 2px 14px rgba(30,40,60,.06); padding:24px 26px 20px; }
+  .know h2 { font-size:17px; font-weight:900; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .know h2 .last { font-size:12px; font-weight:400; color:var(--gray); }
+  .know .desc { font-size:13px; color:var(--gray); margin-top:6px; }
+  .ktab { width:100%; border-collapse:collapse; margin-top:16px; }
+  .ktab th { font-size:12.5px; color:var(--gray); font-weight:600; text-align:left; padding:7px 12px; background:var(--soft); }
+  .ktab th:first-child { border-radius:8px 0 0 8px; }
+  .ktab th:last-child { border-radius:0 8px 8px 0; }
+  .ktab td { font-size:14.5px; padding:9px 12px; border-bottom:1px solid #f1f2f4; font-weight:600; }
+  .ktab tr:last-child td { border-bottom:none; }
+  .ktab td.k { color:var(--red); }
+  .tip { margin-top:16px; background:#fffbeb; border:1px solid #fde68a; border-radius:12px; padding:12px 16px; font-size:13.5px; line-height:1.8; color:#92400e; }
+  .tip b { color:#b45309; }
+  .know .ops { margin-top:20px; display:flex; gap:12px; flex-wrap:wrap; }
+  .know .ops button { padding:11px 28px; border-radius:999px; font-size:15px; font-weight:700; cursor:pointer; border:1.5px solid transparent; }
+  .know .ops .start { background:var(--red); color:#fff; border-color:var(--red); }
+  .know .ops .start:hover { background:#991b1b; }
+  .know .ops .hide { background:#fff; color:var(--red); border-color:#f3c1c1; }
+  .know .ops .hide:hover { border-color:var(--red); }
+  /* 藏答案态：表格答案列变 ? */
+  .know.hidden-mode .ktab td.a { color:transparent; background:var(--soft); border-radius:6px; text-shadow:none; }
+  .know.hidden-mode .ktab td.a::after { content:'？'; color:var(--gray); text-shadow:none; }
+  /* 默写卡 */
+  .qcard { background:#fff; border:1px solid #eef0f3; border-radius:16px; box-shadow:0 2px 14px rgba(30,40,60,.06); padding:34px 30px 26px; text-align:center; }
+  .qcard .catpill { display:inline-block; font-size:12.5px; padding:3px 12px; border-radius:999px; background:#fef2f2; color:var(--red); font-weight:600; }
+  .qcard .prompt { font-size:26px; font-weight:900; letter-spacing:.5px; margin-top:20px; line-height:1.5; word-break:break-all; }
+  .qcard .hint { font-size:13px; color:var(--gray); margin-top:10px; }
+  .ansrow { margin-top:26px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+  .ansrow input { width:240px; max-width:100%; border:1.5px solid var(--line); border-radius:12px; padding:12px 16px; font-size:17px; text-align:center; outline:none; font-weight:700; }
+  .ansrow input:focus { border-color:var(--red); }
+  .ansrow input:disabled { background:var(--soft); color:var(--gray); }
+  .ansrow button { padding:12px 30px; border-radius:999px; font-size:15px; font-weight:700; cursor:pointer; border:1.5px solid transparent; }
+  .ansrow .submit { background:var(--red); color:#fff; border-color:var(--red); }
+  .ansrow .submit:hover { background:#991b1b; }
+  .ansrow .submit:disabled { opacity:.5; cursor:not-allowed; }
+  .ansrow .next { background:#fff; color:var(--red); border-color:#f3c1c1; }
+  .ansrow .next:hover { border-color:var(--red); }
+  .fb { margin-top:20px; border-radius:12px; padding:14px 18px; font-size:14.5px; line-height:1.7; display:none; text-align:left; }
+  .fb.ok { display:block; background:#ecfdf5; color:#065f46; }
+  .fb.no { display:block; background:#fef2f2; color:#991b1b; }
+  .fb b { font-size:16px; }
+  .skiprow { margin-top:16px; }
+  .skiprow button { border:none; background:transparent; color:var(--gray); font-size:13px; cursor:pointer; text-decoration:underline; }
+  .skiprow button:hover { color:var(--red); }
+  .empty { text-align:center; color:var(--gray); padding:70px 0; font-size:14.5px; }
+  footer { text-align:center; color:#9ca3af; font-size:12px; padding:20px; }
+  @media (max-width:768px) {
+    .top { padding-top:16px; }
+    .head { padding-top:14px; }
+    .head h1 { font-size:21px; }
+    .layout { grid-template-columns:1fr; padding:14px 16px 32px; }
+    .cats { display:none; }
+    .catbar { display:flex; gap:8px; overflow-x:auto; padding:2px 0 8px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+    .catbar::-webkit-scrollbar { display:none; }
+    .catbar .chip { flex-shrink:0; border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 16px; font-size:13.5px; cursor:pointer; color:var(--ink); white-space:nowrap; }
+    .catbar .chip.on { border-color:var(--red); background:#fef2f2; color:var(--red); font-weight:700; }
+    .know { padding:18px 16px 16px; }
+    .ktab th, .ktab td { padding:8px 8px; font-size:13px; }
+    .qcard { padding:24px 18px 20px; }
+    .qcard .prompt { font-size:21px; }
+    .ansrow input { flex:1; min-width:0; width:auto; }
+  }
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="./index.html">‹ 返回</a></div>
+<div class="head">
+  <h1>知识默写<small id="total">— 类 · — 条</small></h1>
+  <div class="sub">先看知识，再把答案藏起来。看懂之后主动回忆一次，隔天重练，记得更牢。</div>
+</div>
+<div class="layout">
+  <div class="cats" id="cats"></div>
+  <div class="catbar" id="catbar"></div>
+  <div class="stage" id="stage"><div class="empty">加载中…</div></div>
+</div>
+<footer>亿成公考 · 知识默写</footer>
+<script>
+/* ===== 知识条目（真实常考内容，不凑数） ===== */
+var CATS = [
+  { id:'bhh', name:'百分数互化', desc:'常用百分数与分数互换，速算基本功', tip:'记住 1/2～1/12 的分母，其余靠倍数推：3/8 = 12.5%×3 = 37.5%，5/6 = 16.7%×5 = 83.3%。遇到 14.3% 想 1/7，9.1% 想 1/11。',
+    items:[
+      { q:'10%',    a:'1/10' },
+      { q:'5%',     a:'1/20' },
+      { q:'20%',    a:'1/5' },
+      { q:'40%',    a:'2/5' },
+      { q:'60%',    a:'3/5' },
+      { q:'80%',    a:'4/5' },
+      { q:'25%',    a:'1/4' },
+      { q:'75%',    a:'3/4' },
+      { q:'50%',    a:'1/2' },
+      { q:'12.5%',  a:'1/8' },
+      { q:'37.5%',  a:'3/8' },
+      { q:'62.5%',  a:'5/8' },
+      { q:'87.5%',  a:'7/8' },
+      { q:'33.3%',  a:'1/3' },
+      { q:'66.7%',  a:'2/3' },
+      { q:'16.7%',  a:'1/6' },
+      { q:'83.3%',  a:'5/6' },
+      { q:'14.3%',  a:'1/7' },
+      { q:'11.1%',  a:'1/9' },
+      { q:'9.1%',   a:'1/11' },
+      { q:'8.3%',   a:'1/12' },
+      { q:'6.25%',  a:'1/16' },
+      { q:'4%',     a:'1/25' },
+      { q:'2%',     a:'1/50' },
+      { q:'1%',     a:'1/100' }
+    ] },
+  { id:'pf', name:'平方', desc:'11²–25² 常考段', tip:'尾数 5 的平方有规律：15² = 1×2 接 25 = 225，25² = 2×3 接 25 = 625。相邻平方差是奇数：17²−16² = 33。',
+    items:(function(){ var r=[]; for(var n=11;n<=25;n++) r.push({ q:n+'²', a:String(n*n) }); return r; })() },
+  { id:'lf', name:'立方', desc:'1³–20³', tip:'重点记 10³ = 1000 做锚点：9³ = 729，11³ = 1331，12³ = 1728。立方末尾数字：3³=27、7³=43 结尾。',
+    items:(function(){ var r=[]; for(var n=1;n<=20;n++) r.push({ q:n+'³', a:String(n*n*n) }); return r; })() },
+  { id:'dw', name:'单位换算', desc:'长度·面积·体积·质量·速度·时间', tip:'公顷与平方米差 1 万倍，公顷与亩差 15 倍；米/秒变千米/小时乘 3.6。面积进位是平方（×100），体积进位是立方（×1000）。',
+    items:[
+      { q:'1千米 = ? 米',        a:'1000' },
+      { q:'1米 = ? 分米',        a:'10' },
+      { q:'1米 = ? 厘米',        a:'100' },
+      { q:'1平方千米 = ? 公顷',   a:'100' },
+      { q:'1公顷 = ? 平方米',     a:'10000' },
+      { q:'1公顷 = ? 亩',        a:'15' },
+      { q:'1平方米 = ? 平方分米', a:'100' },
+      { q:'1立方米 = ? 升',      a:'1000' },
+      { q:'1升 = ? 毫升',        a:'1000' },
+      { q:'1吨 = ? 千克',        a:'1000' },
+      { q:'1千克 = ? 克',        a:'1000' },
+      { q:'1千克 = ? 斤',        a:'2' },
+      { q:'1米/秒 = ? 千米/小时', a:'3.6' },
+      { q:'1小时 = ? 分钟',      a:'60' },
+      { q:'1天 = ? 小时',        a:'24' },
+      { q:'1平年 = ? 天',        a:'365' },
+      { q:'1元 = ? 角',          a:'10' },
+      { q:'1角 = ? 分',          a:'10' }
+    ] },
+  { id:'gs', name:'资料分析公式', desc:'基期·增长量·比重·隔年增长', tip:'基期 = 现期÷(1+r)，增长量 = 现期×r÷(1+r)，两步同一个分母。隔年增长率别忘乘积项：r₁+r₂+r₁×r₂。',
+    items:[
+      { q:'基期量 = 现期量 ÷ ?',            a:'(1+r)', bare:'1+r' },
+      { q:'现期量 = 基期量 × ?',            a:'(1+r)', bare:'1+r' },
+      { q:'增长量 = 现期量 × r ÷ ?',        a:'(1+r)', bare:'1+r' },
+      { q:'增长量 = 现期量 − ?',            a:'基期量' },
+      { q:'增长率 = 增长量 ÷ ?',            a:'基期量' },
+      { q:'比重 = ? ÷ 整体',               a:'部分' },
+      { q:'平均数 = ? ÷ 份数',              a:'总量' },
+      { q:'隔年增长率 = r₁ + r₂ + ?',       a:'r₁×r₂', bare:'r1*r2' },
+      { q:'年均增长率：(1+r)ⁿ = ?',         a:'现期÷基期', bare:'现期/基期' },
+      { q:'增长量 = 现期量 × ?（含r的式子）', a:'r÷(1+r)', bare:'r/(1+r)' }
+    ] }
+];
+
+/* ===== 本地正确率统计（localStorage，按类累计） ===== */
+var SK = 'zhishi-moxie-stats-v1', LK = 'zhishi-moxie-last-v1';
+function loadStats(){ try { return JSON.parse(localStorage.getItem(SK)) || {}; } catch(e){ return {}; } }
+function saveStats(s){ try { localStorage.setItem(SK, JSON.stringify(s)); } catch(e){} }
+function loadLast(){ try { return JSON.parse(localStorage.getItem(LK)) || {}; } catch(e){ return {}; } }
+function accOf(st, cat){ var c = st[cat]; return c && c.a > 0 ? Math.round(c.c * 100 / c.a) : null; }
+
+/* ===== 出题队列：每类独立洗牌循环 ===== */
+var cur = 0, mode = 'know', queue = [], answered = 0, correct = 0, locked = false;
+function shuffle(arr){ var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function refill(cat){ queue = shuffle(CATS[cat].items); }
+function norm(v) {
+  var s = String(v || '').trim().toLowerCase()
+    .replace(/０/g,'0').replace(/１/g,'1').replace(/２/g,'2').replace(/３/g,'3').replace(/４/g,'4')
+    .replace(/５/g,'5').replace(/６/g,'6').replace(/７/g,'7').replace(/８/g,'8').replace(/９/g,'9')
+    .replace(/（/g,'(').replace(/）/g,')').replace(/×/g,'*').replace(/÷/g,'/').replace(/−|—|–/g,'-')
+    .replace(/₁/g,'1').replace(/₂/g,'2').replace(/³/g,'^3').replace(/²/g,'^2');
+  s = s.replace(/\s+/g, '');
+  return s;
+}
+function isRight(v, it) {
+  var s = norm(v), a = norm(it.a), b = it.bare ? norm(it.bare) : null;
+  var strip = function (x) { return x.replace(/\(|\)/g, ''); };
+  return s === a || s === strip(a) || (b && (s === b || s === strip(b)));
+}
+
+/* ===== 渲染 ===== */
+function renderCats() {
+  var st = loadStats(), box = document.getElementById('cats'), bar = document.getElementById('catbar');
+  var h = '', hb = '';
+  CATS.forEach(function (c, i) {
+    var acc = accOf(st, c.id);
+    h += '<button class="cat' + (cur === i ? ' on' : '') + '" data-i="' + i + '"><span>' + c.name + '</span>'
+      + '<span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px"><span class="cnt">' + c.items.length + '条</span>'
+      + (acc !== null ? '<span class="acc">正确率' + acc + '%</span>' : '') + '</span></button>';
+    hb += '<button class="chip' + (cur === i ? ' on' : '') + '" data-i="' + i + '">' + c.name + '</button>';
+  });
+  box.innerHTML = h; bar.innerHTML = hb;
+  var total = CATS.reduce(function (s, c) { return s + c.items.length; }, 0);
+  document.getElementById('total').textContent = CATS.length + ' 类 · ' + total + ' 条';
+  Array.prototype.forEach.call(document.querySelectorAll('.cat,.chip'), function (b) {
+    b.addEventListener('click', function () { pick(parseInt(b.getAttribute('data-i'))); });
+  });
+}
+function pick(i) {
+  cur = i; mode = 'know'; answered = 0; correct = 0;
+  renderCats(); renderKnow();
+  var s = document.getElementById('ycmb-home') || window;
+  window.scrollTo(0,0);
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function renderKnow() {
+  var c = CATS[cur], last = loadLast()[c.id];
+  var rows = c.items.map(function (it) {
+    return '<tr><td class="k">' + esc(it.q) + '</td><td class="a">' + esc(it.a) + '</td></tr>';
+  }).join('');
+  document.getElementById('stage').innerHTML =
+    '<div class="know" id="knowBox">' +
+    '<h2>' + c.name + '知识表<span class="last">' + (last ? '上次默写：' + last : '还没默写过，先过一遍再藏答案') + '</span></h2>' +
+    '<div class="desc">' + c.desc + ' · 共 ' + c.items.length + ' 条</div>' +
+    '<table class="ktab"><thead><tr><th style="width:45%">提示</th><th>答案</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<div class="tip"><b>记忆小贴士</b>　' + c.tip + '</div>' +
+    '<div class="ops"><button class="start" id="startQ">开始默写</button><button class="hide" id="hideAns">把答案藏起来</button></div></div>';
+  document.getElementById('startQ').addEventListener('click', startQuiz);
+  document.getElementById('hideAns').addEventListener('click', function () {
+    document.getElementById('knowBox').classList.toggle('hidden-mode');
+    this.textContent = this.textContent.indexOf('藏起来') > -1 ? '显示答案' : '把答案藏起来';
+  });
+}
+function startQuiz() {
+  mode = 'quiz'; answered = 0; correct = 0; refill(cur);
+  var last = loadLast(); last[CATS[cur].id] = new Date().toLocaleDateString('zh-CN', {month:'2-digit', day:'2-digit'});
+  try { localStorage.setItem(LK, JSON.stringify(last)); } catch(e){}
+  renderQ();
+}
+function renderQ() {
+  var c = CATS[cur], it = queue.shift();
+  if (!it) { refill(cur); it = queue.shift(); }
+  locked = false;
+  document.getElementById('stage').innerHTML =
+    '<div class="statline"><span>本轮答题 <b>' + answered + '</b></span><span>正确 <b>' + correct + '</b></span>' +
+    '<span>本轮正确率 <b>' + (answered ? Math.round(correct * 100 / answered) + '%' : '—') + '</b></span>' +
+    '<button class="reset" id="backKnow">返回知识表</button></div>' +
+    '<div class="qcard"><span class="catpill">' + c.name + ' · ' + c.desc + '</span>' +
+    '<div class="prompt">' + esc(it.q) + '</div>' +
+    '<div class="hint">凭记忆默写，输入答案后回车或点提交</div>' +
+    '<div class="ansrow"><input id="ans" type="text" inputmode="text" autocomplete="off" placeholder="答案">' +
+    '<button class="submit" id="sub">提交</button><button class="next" id="nx" style="display:none">下一题</button></div>' +
+    '<div class="fb" id="fb"></div>' +
+    '<div class="skiprow"><button id="skip">这题先跳过</button></div></div>';
+  var inp = document.getElementById('ans');
+  inp.focus();
+  document.getElementById('sub').addEventListener('click', submit);
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !locked) submit(); });
+  document.getElementById('nx').addEventListener('click', renderQ);
+  document.getElementById('skip').addEventListener('click', function () { if (!locked) renderQ(); });
+  document.getElementById('backKnow').addEventListener('click', function () { mode = 'know'; renderKnow(); });
+  function submit() {
+    if (locked) return;
+    var v = inp.value;
+    if (!v.trim()) return;
+    locked = true; answered++;
+    var ok = isRight(v, it);
+    if (ok) correct++;
+    var st = loadStats();
+    if (!st[c.id]) st[c.id] = { a: 0, c: 0 };
+    st[c.id].a++; if (ok) st[c.id].c++;
+    saveStats(st); renderCats();
+    var fb = document.getElementById('fb');
+    fb.className = 'fb ' + (ok ? 'ok' : 'no');
+    fb.innerHTML = ok ? '<b>✓ 答对了</b>　' + esc(it.q) + ' = ' + esc(it.a) : '<b>✗ 答错了</b>　正确答案：<b>' + esc(it.q) + ' = ' + esc(it.a) + '</b>';
+    inp.disabled = true;
+    document.getElementById('sub').style.display = 'none';
+    document.getElementById('nx').style.display = '';
+    document.getElementById('nx').focus();
+    var line = document.querySelector('.statline');
+    if (line) {
+      line.innerHTML = '<span>本轮答题 <b>' + answered + '</b></span><span>正确 <b>' + correct + '</b></span>' +
+        '<span>本轮正确率 <b>' + Math.round(correct * 100 / answered) + '%</b></span>' +
+        '<button class="reset" id="backKnow">返回知识表</button>';
+      document.getElementById('backKnow').addEventListener('click', function () { mode = 'know'; renderKnow(); });
+    }
+  }
+}
+renderCats();
+pick(0);
+</script>
+</body>
+</html>
