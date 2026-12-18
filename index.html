@@ -294,6 +294,7 @@
         <link href="./assets/material-icons.css?v=1" rel="stylesheet">
     <!-- 手机端/平板 UI 重构 v1：仅 ≤1023px 生效，PC 零影响（施工约束：独立文件，index.html 仅此两行） -->
     <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=5">
+    <link rel="stylesheet" href="./assets/yc-xczc.css?v=1"><!-- 行测/职测切换条样式 v1 -->
     <script src="./assets/yc-mobile-ui.js?v=5" defer></script>
     <script>
     /* base.js 走 COS（国内秒下），失败回退本站；顶层代码自带 DOM 就绪判断，异步执行安全 */
@@ -5824,6 +5825,7 @@ document.addEventListener('click', function(e){
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-invite.js?v=5" onerror="var s=document.createElement('script');s.src='./assets/yc-invite.js?v=5';document.head.appendChild(s);"></script>
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=9" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=9';document.head.appendChild(s);"></script>
 <script src="./assets/yc-guestcap.js?v=3" onerror="var s=document.createElement('script');s.src='https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-guestcap.js?v=3';document.head.appendChild(s);"></script>
+<script src="./assets/yc-xczc.js?v=1"></script><!-- 行测/职测切换 v1（2026-12-18 站长令）：两页顶部切换条+exam标签分类过滤+统计按分类分键，规则集中在该文件便于调整 -->
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-account.js?v=23" onerror="var s=document.createElement('script');s.src='./assets/yc-account.js?v=23';document.head.appendChild(s);"></script>
 <script>
 /* ---------- 全板块登录权限管控（v1） ----------
@@ -6369,8 +6371,11 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   /* ---------- study-v1 记账（老字段，双引擎互通；不写 streakDays，展示用打卡日期推算） ---------- */
   var K_STUDY = 'yicheng-gk-study-v1';
   var K_MASTERED = 'yicheng-gk-wrong-mastered-v1';
+  /* 2026-12-18 站长令：刷题记录/正确率/错题本按行测/职测分类分开统计——职测用带 :zc 后缀的独立键，行测沿用原键（老数据自然归行测） */
+  function studyKey() { return K_STUDY + (window.YCXCZC ? YCXCZC.studySuffix() : ''); }
+  function masteredKey() { return K_MASTERED + (window.YCXCZC ? YCXCZC.studySuffix() : ''); }
   function studyRead() {
-    var s = lsGet(K_STUDY) || {};
+    var s = lsGet(studyKey()) || {};
     if (s.todayDate !== today()) { s.todayAnswered = 0; s.todayCorrect = 0; s.todayDate = today(); }
     s.totalAnswered = s.totalAnswered || 0;
     s.totalCorrect = s.totalCorrect || 0;
@@ -6389,10 +6394,10 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     s.wrongQuestions.forEach(function (id) { set[id] = 1; });
     if (correct) delete set[qid]; else set[qid] = 1;
     s.wrongQuestions = Object.keys(set).slice(-200);
-    lsSet(K_STUDY, s);
+    lsSet(studyKey(), s);
   }
-  function masteredMap() { var m = lsGet(K_MASTERED); return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {}; }
-  function markMastered(qid) { var m = masteredMap(); m[qid] = 1; lsSet(K_MASTERED, m); }
+  function masteredMap() { var m = lsGet(masteredKey()); return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {}; }
+  function markMastered(qid) { var m = masteredMap(); m[qid] = 1; lsSet(masteredKey(), m); }
   function streakFromCheckin() {
     var ck = lsGet('yicheng-gk-checkin-v1');
     if (!Array.isArray(ck) || !ck.length) return 0;
@@ -7454,8 +7459,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     sb.appendChild(b);
   }
   sbGroup('题库练习');
-  sbItem({ r: 'special', ic: '🎯', t: '专项练习' });
-  sbItem({ r: 'qbank', ic: '✏️', t: '行测题库' });
+  sbItem({ r: 'special', ic: '🎯', t: '行测/职测专项练习' });
+  sbItem({ r: 'qbank', ic: '✏️', t: '行测/职测题库' });
   sbItem({ r: 'wrong', ic: '📕', t: '错题集' });
   sbItem({ r: 'fav', ic: '⭐', t: '收藏' });
   sbItem({ r: 'notes', ic: '📝', t: '题目笔记' });
@@ -7690,6 +7695,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         try { toast('已退出「' + lq + '」，已答题已记录'); } catch (e) {}
       }
     }
+    var prevRoute = currentRoute; /* 行测/职测切换：记录前一路由，仅路由切换时同步分类，页内重渲染不重置 */
     currentRoute = p.r;
     applyLandingState(p.r);
     setActive(p.r);
@@ -7700,7 +7706,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     /* 12-12质检根治v3：quiz 激活时直接渲染答题视图（此前分支缺失——beginQuiz 后渲染的是题库模块列表而非答题页，站长实测「进不去/跳到题库刷题」真因） */
     if (quiz && p.r !== 'mokao') { renderQuiz(); refreshHeader(); return; }
     if (p.r === 'home') viewHome();
-    else if (p.r === 'qbank') viewQbank(p.q);
+    else if (p.r === 'qbank') { if (prevRoute !== 'qbank' && window.YCXCZC) YCXCZC.set('xc'); viewQbank(p.q); }
     else if (p.r === 'special') viewSpecial();
     else if (p.r === 'wrong') viewWrong();
     else if (p.r === 'mokao') viewMokao();
@@ -7718,7 +7724,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     else if (p.r === 'plan') viewPlan();
     else if (p.r === 'ai-chat') viewAiChat();
     else if (p.r === 'shenlun') viewEmbed('./shenlun.html', '申论题库', '给定材料 + 作答方格，写完提交AI批改参考');
-    else if (p.r === 'zhice') { window.__ycT = '职测学习'; window.__ycS = '行政职业能力测验 · 事业编方向真题，与行测同源题库'; viewQbank(); }
+    else if (p.r === 'zhice') { if (prevRoute !== 'zhice' && window.YCXCZC) YCXCZC.set('zc'); viewQbank(); }
     else if (p.r === 'zongying') viewEmbed('./zongying.html', '综应题库', '综合应用能力 · 事业编A-E类主观题训练');
     else if (p.r === 'shenlun-special') viewEmbed('./shenlun.html', '申论专项', '按题型分类专项作答：归纳概括/综合分析/提出对策/应用文/大作文');
     else if (p.r === 'graph3d') viewGraph3D();
@@ -7767,8 +7773,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         '</div>' +
         /* 首屏彩色四卡：从哪开始练（行测题库/专项练习/申论题库/模考大赛）上移到开始学习下方 */
         '<div class="yc-hero-mini">' +
-          '<button type="button" data-u="#/qbank"><i class="mini-ic" style="background:#F7E7E1;color:#B3352A">📝</i><span class="mini-tx"><b>行测题库</b></span></button>' +
-          '<button type="button" data-u="#/special"><i class="mini-ic" style="background:#F3EAD3;color:#8F6E2C">🎯</i><span class="mini-tx"><b>专项练习</b></span></button>' +
+          '<button type="button" data-u="#/qbank"><i class="mini-ic" style="background:#F7E7E1;color:#B3352A">📝</i><span class="mini-tx"><b>行测/职测题库</b></span></button>' +
+          '<button type="button" data-u="#/special"><i class="mini-ic" style="background:#F3EAD3;color:#8F6E2C">🎯</i><span class="mini-tx"><b>行测/职测专项练习</b></span></button>' +
           '<button type="button" data-u="#/shenlun"><i class="mini-ic" style="background:#E8E4DC;color:#1C1812">📄</i><span class="mini-tx"><b>申论题库</b></span></button>' +
           '<button type="button" data-u="#/mokao"><i class="mini-ic" style="background:#E3EBE4;color:#2E4B3F">🏆</i><span class="mini-tx"><b>模考大赛</b></span></button>' +
         '</div>' +
@@ -7797,8 +7803,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     /* 落地页下方全量功能入口（项目总监接手 2026-12-11）：照BALA首页，功能只增不减 */
     var feat = el('section', 'yc-landing-features');
     var core4 = [
-      { ic: '📝', t: '行测题库', s: '常识·言语·判断·数量·资料·政治 六科真题', u: '#/qbank' },
-      { ic: '🎯', t: '专项练习', s: '按模块+题量组卷，弱项优先', u: '#/special' },
+      { ic: '📝', t: '行测/职测题库', s: '常识·言语·判断·数量·资料·政治 六科真题', u: '#/qbank' },
+      { ic: '🎯', t: '行测/职测专项练习', s: '按模块+题量组卷，弱项优先', u: '#/special' },
       { ic: '📄', t: '申论题库', s: '给定材料 + 作答方格', u: '#/shenlun' },
       { ic: '🏆', t: '模考大赛', s: '全真模拟，练考试节奏', u: '#/mokao' }
     ];
@@ -8003,10 +8009,12 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     return b;
   }
   function viewQbank(q) {
-    colMain.appendChild(el('h1', 'yc-page-h', window.__ycT || '题库刷题'));
+    colMain.appendChild(el('h1', 'yc-page-h', '行测/职测题库'));
     colMain.appendChild(el('p', 'yc-page-s', window.__ycS || '55,000+ 真题任你刷 · 每组 10 题 · 自动记录进度与错题'));
-    /* 难度三档选择（2026-12-14站长令「做题的时候要有难度选项」：题库页全模块生效，0=全部；空档由startQuiz兜底提示并按全部出题；PC/平板/手机同页同步） */
-    var qbankTier = 0;
+    /* 2026-12-18 站长令：行测/职测切换条（两页统一，点击高亮并重渲染，过滤与统计随分类走） */
+    if (window.YCXCZC) colMain.appendChild(YCXCZC.bar(function () { render(); }));
+    /* 难度三档选择（2026-12-14站长令「做题的时候要有难度选项」：题库页全模块生效，0=全部；空档由startQuiz兜底提示并按全部出题；PC/平板/手机同页同步）；档位按分类各自记忆 */
+    var qbankTier = (window.YCXCZC && (+YCXCZC.pref('tier') || 0)) || 0;
     var tierBar = el('div', 'yc-spx-seg yc-spx-tierseg yc-qb-tier');
     var tierBtns = [];
     [0, 1, 2, 3].forEach(function (t, i) {
@@ -8014,6 +8022,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       b.type = 'button'; b.dataset.t = t; b.title = t === 0 ? '全部难度' : (t === 1 ? '基础档' : (t === 2 ? '进阶档' : '挑战档'));
       b.addEventListener('click', function () {
         qbankTier = t;
+        if (window.YCXCZC) YCXCZC.pref('tier', t);
         for (var j = 0; j < tierBtns.length; j++) tierBtns[j].classList.toggle('on', +tierBtns[j].dataset.t === qbankTier);
       });
       tierBtns.push(b); tierBar.appendChild(b);
@@ -8135,7 +8144,12 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   function viewSpecial() {
     /* 竞品BALA行式版（2026-12-11亿成老师令：照抄竞品清爽页面）：每行=模块+题量+自定义+开始练习 */
     var head = el('div', 'yc-spx-head');
-    head.appendChild(el('h1', 'yc-page-h', '专项练习'));
+    head.appendChild(el('h1', 'yc-page-h', '行测/职测专项练习'));
+    if (window.YCXCZC) { /* 2026-12-18 站长令：行测/职测切换条（与题库页同一套逻辑） */
+      var xczcBar = YCXCZC.bar(function () { render(); });
+      xczcBar.style.cssText = 'margin:6px 0 0;';
+      head.appendChild(xczcBar);
+    }
     var smartBtn = el('button', 'yc-spx-smart', '智能组卷 ›');
     smartBtn.type = 'button';
     smartBtn.addEventListener('click', function () {
@@ -8180,7 +8194,11 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         row.appendChild(el('span', 'yc-spx-prog', a + '/' + total + ' 题'));
 
         var ctrl = el('div', 'yc-spx-ctrl');
-        var selCount = m.units[0], selTier = 0, inp, segBtns = [], tierBtns = [];
+        /* 题量/难度档按行测/职测分类各自记忆上次选择（2026-12-18 站长令：配比适配当前分类） */
+        var prefCnt = window.YCXCZC ? +YCXCZC.pref('sp_count_' + m.k) : 0;
+        var selCount = m.units.indexOf(prefCnt) > -1 ? prefCnt : m.units[0];
+        var selTier = (window.YCXCZC && (+YCXCZC.pref('sp_tier_' + m.k) || 0)) || 0;
+        var inp, segBtns = [], tierBtns = [];
         function sync() {
           for (var i = 0; i < segBtns.length; i++) segBtns[i].classList.toggle('on', +segBtns[i].dataset.n === selCount);
           if (inp) inp.value = selCount;
@@ -8193,7 +8211,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         [0, 1, 2, 3].forEach(function (t, i) {
           var b = el('button', i === 0 ? 'on' : '', t === 0 ? '全部' : TIER_NAMES[t]);
           b.type = 'button'; b.dataset.t = t; b.title = t === 0 ? '全部难度' : (t === 1 ? '基础档' : (t === 2 ? '进阶档' : '挑战档'));
-          b.addEventListener('click', function () { selTier = t; syncTier(); });
+          b.addEventListener('click', function () { selTier = t; if (window.YCXCZC) YCXCZC.pref('sp_tier_' + m.k, t); syncTier(); });
           tierBtns.push(b); tierSeg.appendChild(b);
         });
         ctrl.appendChild(tierSeg);
@@ -8201,7 +8219,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         m.units.forEach(function (n, i) {
           var b = el('button', i === 0 ? 'on' : '', m.group ? (n + '组') : (n + ' 题'));
           b.type = 'button'; b.dataset.n = n;
-          b.addEventListener('click', function () { selCount = n; sync(); });
+          b.addEventListener('click', function () { selCount = n; if (window.YCXCZC) YCXCZC.pref('sp_count_' + m.k, n); sync(); });
           segBtns.push(b); seg.appendChild(b);
         });
         ctrl.appendChild(seg);
@@ -8507,11 +8525,12 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     if (fixedList) { beginQuiz(mod, fixedList, label); return; }
     toast('题库加载中，稍等一下…');
     loadModule(mod).then(function () {
-      var pool = poolOf(mod).filter(function (q) { return dedupOk(q.id); });
+      /* 2026-12-18 站长令：行测/职测分类过滤（两页统一走 YCXCZC.matchQ，通用题两边都出） */
+      var pool = poolOf(mod).filter(function (q) { return dedupOk(q.id) && (!window.YCXCZC || YCXCZC.matchQ(q)); });
       if (filterFn) pool = pool.filter(filterFn); /* 专项过滤（如图形3D强化练习只取立体类考点） */
-      if (filterFn && !pool.length) { toast('该难度档暂无可练题目，先按全部出题'); pool = poolOf(mod).filter(function (q) { return dedupOk(q.id); }); }
-      else if (!filterFn && pool.length < 5) pool = poolOf(mod);
-      if (!pool.length) { toast('这个模块题库加载失败，请稍后再试'); return; }
+      if (filterFn && !pool.length) { toast('该难度档暂无可练题目，先按全部出题'); pool = poolOf(mod).filter(function (q) { return dedupOk(q.id) && (!window.YCXCZC || YCXCZC.matchQ(q)); }); }
+      else if (!filterFn && pool.length < 5) pool = poolOf(mod).filter(function (q) { return dedupOk(q.id) && (!window.YCXCZC || YCXCZC.matchQ(q)); });
+      if (!pool.length) { toast('当前分类下该模块暂无可练题目，可切换行测/职测再试'); return; }
       beginQuiz(mod, shuffle(pool).slice(0, count || 10), label);
     }).catch(function(){ toast('题库加载失败，请检查网络后重试'); }); /* 1216 手机端卡顿修复：加载超时不再静默挂起 */
   }
@@ -8538,7 +8557,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
           document.head.appendChild(s);
         });
     Promise.all([loadModule(mod), loadGroups]).then(function () {
-      var pool = poolOf(mod).filter(function (q) { return dedupOk(q.id); });
+      /* 2026-12-18 站长令：行测/职测分类过滤（整题模式同样生效） */
+      var pool = poolOf(mod).filter(function (q) { return dedupOk(q.id) && (!window.YCXCZC || YCXCZC.matchQ(q)); });
       var byId = {};
       pool.forEach(function (q) { byId[q.id] = q; });
       var groups = (window.YC_ZILIAO_GROUPS || [])
@@ -8908,7 +8928,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         item.querySelector('[data-a="rm"]').addEventListener('click', function () {
           var st2 = studyRead();
           var idx = (st2.wrongQuestions || []).indexOf(q.id);
-          if (idx > -1) { st2.wrongQuestions.splice(idx, 1); lsSet(K_STUDY, st2); }
+          if (idx > -1) { st2.wrongQuestions.splice(idx, 1); lsSet(studyKey(), st2); }
           removeItem(x, item);
           toast('已从错题集移出');
         });
