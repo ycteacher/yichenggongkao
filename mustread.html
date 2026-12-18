@@ -21,9 +21,15 @@ header p{margin-top:8px;font-size:14.5px;opacity:.92}
 footer{text-align:center;font-size:12.5px;color:#9CA3AF;margin-top:24px}
 footer a{color:#15803D;text-decoration:none}
 /* ===== 信任背书模块（2026-12-14 施工令·模块一）：纯展示，不卡进度 ===== */
-.ti-banner{display:block;width:100%;border:0;border-radius:12px;background:#22252A;color:#fff;
-  padding:15px 18px;font-size:15px;font-weight:700;text-align:left;cursor:pointer;margin-bottom:14px;line-height:1.5}
-.ti-banner small{display:block;font-weight:400;font-size:12.5px;opacity:.75;margin-top:3px}
+.ti-banner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;border:0;border-radius:12px;
+  background:linear-gradient(115deg,#F2FDF5 0%,#DDF6E5 52%,#C8EED6 100%);border:1px solid #AFE3BE;color:#123A22;
+  padding:14px 18px;font-size:15px;font-weight:700;text-align:left;cursor:pointer;margin-bottom:14px;line-height:1.5}
+.ti-banner .ti-banana{flex:0 0 auto;filter:drop-shadow(0 3px 5px rgba(150,100,20,.28))}
+.ti-banner .ti-banner-l{min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left}
+.ti-banner b{display:block;font-size:15px;font-weight:900;letter-spacing:.3px;overflow-wrap:anywhere;white-space:normal}
+.ti-banner small{display:block;font-weight:600;font-size:12.5px;color:#1C6B3C}
+.ti-banner .ti-banner-go{flex:0 0 auto;align-self:center;display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;background:#C0392B;color:#fff;font-size:13.5px;font-weight:800;letter-spacing:.5px;box-shadow:0 4px 12px rgba(192,57,43,.30)}
+@media (max-width:640px){.ti-banner{grid-template-columns:auto minmax(0,1fr)}.ti-banner .ti-banner-go{grid-column:1/-1;width:100%;justify-content:center;margin-top:2px}}
 .ti-panel{overflow:hidden;max-height:0;opacity:0;transition:max-height .45s ease,opacity .35s ease}
 .ti-panel.open{max-height:6000px;opacity:1}
 .ti-math{border:1px dashed #C8A96A;background:#FDF9F0;border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:14px}
@@ -39,14 +45,32 @@ footer a{color:#15803D;text-decoration:none}
   padding:13px 0;font-size:15.5px;font-weight:800;cursor:pointer;margin-top:6px}
 .sv-tip{font-size:12.5px;color:#9CA3AF;margin-top:8px;text-align:center}
 </style>
-<script src="./assets/yc-team-intro.js?v=3"></script>
+<script src="./assets/yc-team-intro.js?v=4"></script>
 </head>
 <body>
 <div class="wrap">
-  <button class="ti-banner" id="tiBanner" type="button" aria-expanded="false">
-    我们是谁｜10年公考老兵，陪你把基础分拿稳
-    <small>点开看成哥和团队的真实介绍</small>
-  </button>
+  <div class="ti-banner" id="tiBanner" role="button" tabindex="0" aria-expanded="false">
+    <svg class="ti-banana" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="tiBananaG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#FFEF9E"/><stop offset=".5" stop-color="#FFD44D"/><stop offset="1" stop-color="#EFA22B"/>
+        </linearGradient>
+        <linearGradient id="tiBananaLeaf" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#7ED99A"/><stop offset="1" stop-color="#3FA66B"/>
+        </linearGradient>
+      </defs>
+      <path d="M20 9.2c2.8-3.4 7.6-4.6 11.2-2.7-1.1 3.7-4.8 6.3-9.1 6.1-1-.05-1.8-.5-2.1-1.4z" fill="url(#tiBananaLeaf)"/>
+      <path d="M18.6 12.4c-2-.4-3.8 1.2-4 3.4C13.2 30.2 22.4 46.8 39.4 54.5c5.8 2.6 12.4 1.9 15.4-1.4 1.6-1.8.5-4.5-1.8-4.9-3.4-.6-8-1.4-12.8-3.8C28.4 38.9 21.8 27.8 21 15.8c-.2-1.8-1-3-2.4-3.4z" fill="url(#tiBananaG)" stroke="#B07A1A" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M18.4 17.2c1.4 9.4 7.2 18.8 16 24.2" fill="none" stroke="#FFF6CF" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>
+      <path d="M17.2 10.4c-1.4.4-2.3 1.6-2.3 3 0 .7.2 1.3.7 1.8l4.8-1c.2-1.7-1.2-3.4-3.2-3.8z" fill="#8A5A24"/>
+      <path d="M52.6 49.8c1.5.4 3 .6 4.3.7" fill="none" stroke="#8A5A24" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <span class="ti-banner-l">
+      <b>我们是谁｜20位实战老师，平均教龄5年以上</b>
+      <small>深耕公考教研10年，只教考场上敢下笔的真本事</small>
+    </span>
+    <span class="ti-banner-go">认识一下 ›</span>
+  </div>
   <div class="ti-panel" id="tiPanel"><div id="tiBody"></div></div>
 
   <div class="ti-math">数学底子薄、看见数量关系就头大？别硬扛——<a href="./shuliang-newbie.html">去「材料专区」</a>跟着关卡一步步磨，必拿的分先咬住。</div>
@@ -110,6 +134,9 @@ footer a{color:#15803D;text-decoration:none}
   if (window.YCTeamIntro) window.YCTeamIntro.render(document.getElementById('tiBody'));
   panel.classList.add('open'); /* 默认展开：进页直接看到团队介绍 */
   banner.setAttribute('aria-expanded', 'true');
+  banner.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); banner.click(); }
+  });
   banner.addEventListener('click', function () {
     var open = panel.classList.toggle('open');
     banner.setAttribute('aria-expanded', open ? 'true' : 'false');
