@@ -55,7 +55,8 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v453→v454：申论答题页左右分屏+20位老师照片墙（2026-12-18 站长令）——①shenlun.html：PC(≥1024px)作答页改左右分屏，左栏材料+要求（45%，独立滚动吸顶）、右栏稿纸作答（55%，写满在自己格内往下滚），两栏互不推挤不遮挡，批改结果通栏在下；手机/平板<1024px保持单栏文档流不变；②assets/yc-team-intro.js v3：新增「20位实战老师」照片墙（20张照片全量展示，每人照片+姓名+主讲方向，手机2列/平板4列/PC 5列，team.html与mustread.html引用版本抬至v=7），病句修顺「新闻学、心理学双学位」→「拥有新闻学、心理学双学位」，「深耕B端教研、讲高客单价的私域课」捋顺为「专注教研、讲企业定制课」，事实零改动；题目数据零改动 */
 /* v454→v455：刷题页全面左右分屏+资料分析入口统一+真题公式剥离数据修复+申论批改遮挡修复（2026-12-18 站长令）——①index.html：单题模式带材料/图表的题（ziliao全部、其他模块带fig或材料型题干）复用.yc-zl-split左右分屏（PC≥1024px左材料右题目，<1024px上下堆叠）；②行测题库进资料分析默认整题模式（PC模块卡与hash入口，未选难度档时），手机/平板React刷题页注入「整题模式」按钮进SPA整题分屏（body.yc-zl-mspa受限样式副本，退出还原）；③qk-ziliao/shuliang/yanyu/changshi等分片：真题公式剥离数据修复，OCR回填空洞数字并按站内模板重排，题目ID/答案/选项零改动；④qbank-index tt184→tt185；⑤shenlun.html：申论批改结果遮挡修复——交卷批阅/AI深度批阅出结果后给.sl-practice加sl-reviewed类解除左右栏吸顶（position:static），结果面板通栏完整可见可滚动，手机/平板<1024px单栏不受影响 */
 /* v455→v456：首页上下对齐整改（2026-12-18 站长令）——①落地页首屏渐变底改纯白，与下半页功能区统一无色差；②首屏内容收进与下方快捷入口同一 1200px 栏宽（padding max(24px,calc(50% - 600px))）；③首屏四张入口卡移出左栏占满整行，与下方四列网格左右边线对齐；④功能区去掉 border-top 分隔线；⑤落地页 body 白底；⑥「我们是谁」横幅落地页收进 1200px 栏宽居中，与上下内容对齐；仅 index.html/sw.js，题目数据零改动 */
-var CACHE = 'yc-static-v456';
+/* v456→v457：河南本土特色题上线（2026-12-18 站长令）——①henan/index.html 页首第一位新增「河南本土特色题」入口卡（真实题量336道：言语117/资料93/常识71/数量55，2016-2026，注明只收考过的原题、事业编真题暂缺补充中），点击跳主站 #/qbank?henan=1；②新增 assets/yc-henan.js v1：河南真题模式组件（exam 含「河南」过滤+年份快筛+来源标签+横幅，样式自注入）；③index.html：#/qbank?henan=1 进入河南真题模式（横幅+模块卡河南题量+空池如实提示），startQuiz/startQuizWhole 加河南过滤且不回退全量池，beginQuiz 保留 henan/year 参数，题卡与解析页展示来源标签；仅动 index.html/sw.js/henan/index.html/新文件，题目数据零改动 */
+var CACHE = 'yc-static-v457';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
@@ -81,7 +82,7 @@ self.addEventListener('message', function (e) {
 
 /* P1-3 离线壳：install 预缓存最小离线资源（首页HTML＋base.js＋样式＋图标，约0.5MB），
    断网首开也能渲染出页面与失败提示，不再白屏；逐项容错，任一失败不阻塞安装。 */
-var OFFSHELL = ['./index.html', './base.js', './assets/index-C2M5URtc.css', './assets/ycicon-192-a.png', './assets/yc-track.js', './assets/yc-account.js', './assets/yc-xczc.js', './assets/yc-xczc.css', './offline.html'];
+var OFFSHELL = ['./index.html', './base.js', './assets/index-C2M5URtc.css', './assets/ycicon-192-a.png', './assets/yc-track.js', './assets/yc-account.js', './assets/yc-xczc.js', './assets/yc-xczc.css', './assets/yc-henan.js', './offline.html'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(self.skipWaiting()); /* 12-12质检：跳过等待立即接管，用户刷新即可用新版 */

@@ -5826,6 +5826,7 @@ document.addEventListener('click', function(e){
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=9" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=9';document.head.appendChild(s);"></script>
 <script src="./assets/yc-guestcap.js?v=3" onerror="var s=document.createElement('script');s.src='https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-guestcap.js?v=3';document.head.appendChild(s);"></script>
 <script src="./assets/yc-xczc.js?v=1"></script><!-- 行测/职测切换 v1（2026-12-18 站长令）：两页顶部切换条+exam标签分类过滤+统计按分类分键，规则集中在该文件便于调整 -->
+<script src="./assets/yc-henan.js?v=1"></script><!-- 河南本土特色题 v1（2026-12-18 站长令）：#/qbank?henan=1 河南真题模式，只收 exam 含「河南」的考过原题336道，题卡/解析带来源标签，支持年份快筛；事业编真题暂缺如实标注 -->
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-account.js?v=23" onerror="var s=document.createElement('script');s.src='./assets/yc-account.js?v=23';document.head.appendChild(s);"></script>
 <script>
 /* ---------- 全板块登录权限管控（v1） ----------
@@ -7794,6 +7795,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     try { window.scrollTo(0, 0); } catch (e) {}
     /* 12-12质检根治v3：quiz 激活时直接渲染答题视图（此前分支缺失——beginQuiz 后渲染的是题库模块列表而非答题页，站长实测「进不去/跳到题库刷题」真因） */
     if (quiz && p.r !== 'mokao') { renderQuiz(); refreshHeader(); return; }
+    /* 河南本土特色题（2026-12-18 站长令）：#/qbank?henan=1 进入河南真题模式，离开 qbank 路由即退出；答题中（上方 renderQuiz 早退）保留现场不重置 */
+    window.__ycHenan = (p.r === 'qbank' && p.q && p.q.henan) ? { year: (p.q && p.q.year) || '' } : null;
     if (p.r === 'home') viewHome();
     else if (p.r === 'qbank') { if (prevRoute !== 'qbank' && window.YCXCZC) YCXCZC.set('xc'); viewQbank(p.q); }
     else if (p.r === 'special') viewSpecial();
@@ -8085,19 +8088,19 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   }
 
   /* ---------- 视图：题库刷题 / 专项练习 ---------- */
-  function moduleCard(k, idx, s, onClick) {
+  function moduleCard(k, idx, s, onClick, ov) {
     var meta = null;
     for (var i = 0; i < MODS.length; i++) if (MODS[i].k === k) meta = MODS[i];
-    var total = (idx && idx.modules && idx.modules[k] && idx.modules[k].count) || 0;
+    var total = (ov && ov.total != null) ? ov.total : ((idx && idx.modules && idx.modules[k] && idx.modules[k].count) || 0);
     var mp = s.moduleProgress[k] || {};
     var a = mp.answered || 0, c = mp.correct || 0;
     var acc = a ? Math.round(c / a * 100) : 0;
     var b = el('button', 'yc-ml-item',
       '<b>' + meta.ic + ' ' + meta.n + '</b>' +
-      '<div class="yc-ml-meta">题库 ' + total + ' 题 · 已刷 ' + a + (a ? ' · 正确率 ' + acc + '%' : '') + '</div>' +
-      '<div class="yc-ml-go">开始刷题 ›</div>');
+      '<div class="yc-ml-meta">' + ((ov && ov.metaText) ? esc(ov.metaText) : ('题库 ' + total + ' 题 · 已刷 ' + a + (a ? ' · 正确率 ' + acc + '%' : ''))) + '</div>' +
+      '<div class="yc-ml-go">' + ((ov && ov.go) ? esc(ov.go) : '开始刷题 ›') + '</div>');
     b.type = 'button';
-    b.addEventListener('click', onClick);
+    b.addEventListener('click', (ov && ov.note && !ov.go) ? function () { toast(ov.note); } : onClick);
     return b;
   }
   function viewQbank(q) {
@@ -8105,6 +8108,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     colMain.appendChild(el('p', 'yc-page-s', window.__ycS || '55,000+ 真题任你刷 · 每组 10 题 · 自动记录进度与错题'));
     /* 2026-12-18 站长令：行测/职测切换条（两页统一，点击高亮并重渲染，过滤与统计随分类走） */
     if (window.YCXCZC) colMain.appendChild(YCXCZC.bar(function () { render(); }));
+    /* 河南本土特色题（2026-12-18 站长令）：henan 模式横幅——真实题量+年份快筛+退出专区；模块卡只透河南真题数，空池如实标注 */
+    var henanOn = window.YCHENAN && YCHENAN.active();
+    if (henanOn) colMain.appendChild(YCHENAN.banner());
     /* 难度三档选择（2026-12-14站长令「做题的时候要有难度选项」：题库页全模块生效，0=全部；空档由startQuiz兜底提示并按全部出题；PC/平板/手机同页同步）；档位按分类各自记忆 */
     var qbankTier = (window.YCXCZC && (+YCXCZC.pref('tier') || 0)) || 0;
     var tierBar = el('div', 'yc-spx-seg yc-spx-tierseg yc-qb-tier');
@@ -8132,17 +8138,23 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     loadBankIndex().then(function (idx) {
       list.innerHTML = '';
       QBANK_MODS.forEach(function (k) {
+        var ov = null;
+        if (henanOn) {
+          var hn = (window.YCHENAN && YCHENAN.STATS.modules[k]) || 0;
+          if (hn > 0) ov = { total: hn, metaText: '河南真题 ' + hn + ' 道', go: '开始刷题 ›' };
+          else ov = { note: (window.YCXCZC && YCXCZC.get() === 'zc') ? '事业编真题暂缺，补充中' : '该模块河南真题暂缺，先刷其他模块' };
+        }
         list.appendChild(moduleCard(k, idx, s, function () {
           /* 2026-12-18 站长令·入口统一：模块卡点资料分析也默认整题模式（未选难度档时） */
-          if (k === 'ziliao' && qbankTier === 0) startQuizWhole('ziliao', 1, '资料分析 · 整题');
-          else startQuiz(k, 10, null, tierFn(), tierLabel(k));
-        }));
+          if (k === 'ziliao' && qbankTier === 0) startQuizWhole('ziliao', 1, henanOn ? '河南真题 · 资料分析 · 整题' : '资料分析 · 整题');
+          else startQuiz(k, 10, null, tierFn(), henanOn ? ('河南真题 · ' + modName(k) + (qbankTier ? ' · ' + TIER_NAMES[qbankTier] : '')) : tierLabel(k));
+        }, ov));
       });
     });
     if (q && q.module) {
       /* 2026-12-18 站长令·入口统一：行测题库进资料分析也默认整题模式（未选难度档时）；whole=1 强制整题 */
-      if (q.module === 'ziliao' && (qbankTier === 0 || q.whole)) startQuizWhole('ziliao', 1, '资料分析 · 整题');
-      else startQuiz(q.module, 10, null, tierFn(), tierLabel(q.module));
+      if (q.module === 'ziliao' && (qbankTier === 0 || q.whole)) startQuizWhole('ziliao', 1, henanOn ? '河南真题 · 资料分析 · 整题' : '资料分析 · 整题');
+      else startQuiz(q.module, 10, null, tierFn(), henanOn ? ('河南真题 · ' + modName(q.module) + (qbankTier ? ' · ' + TIER_NAMES[qbankTier] : '')) : tierLabel(q.module));
     }
   }
   /* ---------- 视图：图形3D强化练习（2026-12-11 站长令：3D空间题从图推中单列专项） ----------
@@ -8625,12 +8637,19 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     if (fixedList) { beginQuiz(mod, fixedList, label); return; }
     toast('题库加载中，稍等一下…');
     loadModule(mod).then(function () {
-      /* 2026-12-18 站长令：行测/职测分类过滤（两页统一走 YCXCZC.matchQ，通用题两边都出） */
-      var pool = poolOf(mod).filter(function (q) { return dedupOk(q.id) && (!window.YCXCZC || YCXCZC.matchQ(q)); });
-      if (filterFn) pool = pool.filter(filterFn); /* 专项过滤（如图形3D强化练习只取立体类考点） */
-      if (filterFn && !pool.length) { toast('该难度档暂无可练题目，先按全部出题'); pool = poolOf(mod).filter(function (q) { return dedupOk(q.id) && (!window.YCXCZC || YCXCZC.matchQ(q)); }); }
-      else if (!filterFn && pool.length < 5) pool = poolOf(mod).filter(function (q) { return dedupOk(q.id) && (!window.YCXCZC || YCXCZC.matchQ(q)); });
-      if (!pool.length) { toast('当前分类下该模块暂无可练题目，可切换行测/职测再试'); return; }
+      /* 2026-12-18 站长令：行测/职测分类过滤（两页统一走 YCXCZC.matchQ，通用题两边都出）+ 河南真题过滤（henan 模式只出 exam 含「河南」的考过原题） */
+      var henanOn = window.YCHENAN && YCHENAN.active();
+      function basePool() { return poolOf(mod).filter(function (q) { return dedupOk(q.id) && (!window.YCXCZC || YCXCZC.matchQ(q)) && (!henanOn || YCHENAN.matchQ(q)); }); }
+      var pool = basePool();
+      if (filterFn) pool = pool.filter(filterFn);
+      if (henanOn) {
+        /* 河南专区：只出河南真题，不回退全量池；空池如实提示（职测分类下=事业编真题暂缺） */
+        if (!pool.length) { toast((window.YCXCZC && YCXCZC.get() === 'zc') ? '事业编河南真题暂缺，补充中' : (YCHENAN.year() ? '该年份此模块暂无河南真题，换个年份或模块试试' : '该模块河南真题暂缺，先刷其他模块')); return; }
+      } else {
+        if (filterFn && !pool.length) { toast('该难度档暂无可练题目，先按全部出题'); pool = basePool(); }
+        else if (!filterFn && pool.length < 5) pool = basePool();
+        if (!pool.length) { toast('当前分类下该模块暂无可练题目，可切换行测/职测再试'); return; }
+      }
       beginQuiz(mod, shuffle(pool).slice(0, count || 10), label);
     }).catch(function(){ toast('题库加载失败，请检查网络后重试'); }); /* 1216 手机端卡顿修复：加载超时不再静默挂起 */
   }
@@ -8657,8 +8676,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
           document.head.appendChild(s);
         });
     Promise.all([loadModule(mod), loadGroups]).then(function () {
-      /* 2026-12-18 站长令：行测/职测分类过滤（整题模式同样生效） */
-      var pool = poolOf(mod).filter(function (q) { return dedupOk(q.id) && (!window.YCXCZC || YCXCZC.matchQ(q)); });
+      /* 2026-12-18 站长令：行测/职测分类过滤（整题模式同样生效）+ 河南真题过滤（henan 模式只出考过原题） */
+      var pool = poolOf(mod).filter(function (q) { return dedupOk(q.id) && (!window.YCXCZC || YCXCZC.matchQ(q)) && (!window.YCHENAN || !YCHENAN.active() || YCHENAN.matchQ(q)); });
       var byId = {};
       pool.forEach(function (q) { byId[q.id] = q; });
       var groups = (window.YC_ZILIAO_GROUPS || [])
@@ -8699,7 +8718,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       });
       quiz.wholeBounds.sort(function (a, b) { return a.start - b.start; });
     }
-    if (parseHash().r !== 'qbank') location.hash = '#/qbank';
+    /* 河南模式（2026-12-18 站长令）：保留 henan/year 参数，答题中刷新/返回仍在河南真题模式内 */
+    if (parseHash().r !== 'qbank') location.hash = (window.YCHENAN && YCHENAN.active()) ? ('#/qbank?henan=1' + (YCHENAN.year() ? '&year=' + encodeURIComponent(YCHENAN.year()) : '')) : '#/qbank';
     render();
   }
   function renderQuiz() {
@@ -8817,6 +8837,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       var spq = zlSplitPrompt(q.prompt);
       qPromptTxt = '【第' + wholeInfo.qNo + '题 / 共' + wholeInfo.qTotal + '题】' + (spq ? spq.q : q.prompt.replace(/^材料：[\s\S]*?\n问题：/, '').replace(/^【材料】[\s\S]*?【题干】/, ''));
     }
+    /* 河南真题来源标签（2026-12-18 站长令）：henan 模式下题卡顶部展示 exam 原文（含「网友回忆版」照实显示） */
+    var henanSrc = (window.YCHENAN && YCHENAN.active() && YCHENAN.isHenanQ(q)) ? YCHENAN.srcHtml(q) : '';
+    if (henanSrc) card.appendChild(el('div', '', henanSrc));
     card.appendChild(el('div', 'yc-q-prompt', qPromptTxt));
     if (q.fig && !wholeInfo) card.appendChild(el('div', 'yc-q-fig', q.fig)); /* 整题模式图表随材料卡展示，题目区不重复 */
     var key = ansKey(q);
@@ -8881,7 +8904,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       });
       var expl = el('div', 'yc-expl',
         (right ? '<b>✓ 答对了</b>' : '<b style="color:#DC2626">✗ 答错了，正确答案 ' + key.split(',').map(function (x) { return 'ABCD'[+x]; }).join('') + '</b>') +
-        (q.explanation ? '<br>' + q.explanation : ''));
+        (q.explanation ? '<br>' + q.explanation : '') +
+        (henanSrc ? '<br>' + henanSrc : '')); /* 河南真题解析页同样标注来源（2026-12-18 站长令） */
       card.appendChild(expl);
       var foot = el('div', 'yc-quiz-foot');
       if (quiz.i < quiz.list.length - 1) {

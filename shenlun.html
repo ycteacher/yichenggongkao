@@ -104,6 +104,8 @@
     .sl-practice .sl-ans{grid-column:2;grid-row:2/4;margin-top:0!important;position:sticky;top:74px;max-height:calc(100vh - 190px);overflow-y:auto;}
     .sl-practice textarea.ans{min-height:calc(100vh - 400px);}
     .sl-practice #reviewBox,.sl-practice #aiBox,.sl-practice .sl-hist{grid-column:1/-1;}
+    /* 批改结果出现后解除两栏吸顶：结果面板在文档流下方完整可见，不被钉住的两栏盖住 */
+    .sl-practice.sl-reviewed .sl-mat,.sl-practice.sl-reviewed .sl-ans{position:static!important;max-height:none!important;overflow:visible!important;}
     .sl-practice .material-para{font-size:15px;line-height:2;}
     /* —— 弹窗加宽 —— */
     .modal{max-width:960px!important;}
@@ -647,6 +649,7 @@
     html += '<p style="margin:12px 0 0;font-size:12px;color:#7C3AED;">✦ 想看逐句精细点评？点上方「AI 深度批阅」。</p>';
     html += '</div>';
     box.innerHTML = html;
+    var pr = box.closest('.sl-practice'); if(pr) pr.classList.add('sl-reviewed');
   }
 
   // ===== 深度批阅：网页端直接出结果（内置引擎 + 可选在线大模型）=====
@@ -717,6 +720,7 @@
     html += '<button id="aiCfgBtn" class="btn-ghost">⚙ 设置在线AI（可选）</button>';
     html += '</div></div>';
     box.innerHTML = html;
+    var pr = box.closest('.sl-practice'); if(pr) pr.classList.add('sl-reviewed');
     document.getElementById('aiCopy').onclick = function(){
       var done = function(){ this.textContent='已复制 ✓'; }.bind(this);
       if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(ai.text).then(done).catch(function(){ fallbackCopy(ai.text); done(); }); }
