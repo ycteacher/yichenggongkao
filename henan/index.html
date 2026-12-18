@@ -46,6 +46,14 @@ button{font-family:inherit}
 .hero .hstat{text-align:center}
 .hero .hstat b{font-size:22px;display:block}
 .hero .hstat span{font-size:12px;opacity:.85}
+/* ===== 河南本土特色题入口卡（2026-12-18 站长令：页首第一位，跳主站河南真题模式） ===== */
+.quiz-card{margin:14px 0 0;border-radius:18px;background:linear-gradient(120deg,#7C2D12,#B45309 55%,#D97706);color:#fff;padding:24px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s;border:none;width:100%;text-align:left;font-family:inherit}
+.quiz-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(180,83,9,.3)}
+.quiz-card h3{font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz-card h3 .qbadge{font-size:12px;font-weight:400;background:rgba(255,255,255,.22);border-radius:999px;padding:2px 10px}
+.quiz-card p{margin-top:6px;font-size:13.5px;opacity:.92;line-height:1.6}
+.quiz-card .qgo{flex-shrink:0;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 22px;font-size:14px;font-weight:600;color:#fff;white-space:nowrap}
+@media(max-width:720px){.quiz-card{flex-direction:column;align-items:flex-start;padding:20px}.quiz-card .qgo{padding:8px 18px}}
 /* ===== 区块标题 ===== */
 h2.sect{font-size:19px;font-weight:700;margin:30px 0 16px;display:flex;align-items:center;gap:10px}
 h2.sect::before{content:"";width:5px;height:18px;background:var(--green);border-radius:3px}
@@ -597,6 +605,12 @@ function renderHome(){
     return '<div class="srow"><span>' + (SECTION_ICONS[s] || "🎬") + ' ' + esc(s) + '</span><b>' + n + ' 个</b></div>';
   }).join("");
   view.innerHTML =
+    /* 河南本土特色题入口卡（2026-12-18 站长令：页首第一位，跳主站 #/qbank?henan=1 河南真题模式；题量为全库扫描真实原题数） */
+    '<button class="quiz-card" id="hnQuizCard" type="button">' +
+      '<div><h3>🦁 河南本土特色题 <span class="qbadge">只收考过的原题</span></h3>' +
+      '<p>共 336 道河南考卷真题（2016-2026）：言语理解 117 · 资料分析 93 · 常识判断 71 · 数量关系 55。每道题标注来源试卷与年份，支持年份快筛；事业编（职测）真题暂缺，补充中。</p></div>' +
+      '<span class="qgo">去刷河南真题 ›</span>' +
+    '</button>' +
     '<div class="hero">' +
       '<div><h1>河南专区 · 专为河南同学准备</h1><p>河南省考自主命题、事业单位各地市口径不一、三支一扶政策河南独一份——这里只更新河南特有的内容：省情、本地考情、专属资料和视频讲解。全国通用的内容去主站看，河南特有的，看这里。</p></div>' +
       '<div class="hstats">' +
@@ -629,6 +643,9 @@ function renderHome(){
   view.querySelectorAll(".cat").forEach(function(el){
     el.addEventListener("click", function(){ location.hash = "#/category/" + el.getAttribute("data-cat"); });
   });
+  /* 河南本土特色题入口卡：跳主站河南真题模式（2026-12-18 站长令） */
+  var hnQuiz = document.getElementById("hnQuizCard");
+  if (hnQuiz) hnQuiz.addEventListener("click", function(){ location.href = "../index.html#/qbank?henan=1"; });
   view.querySelectorAll(".titem").forEach(function(el){
     el.addEventListener("click", function(){ location.hash = "#/resource/" + el.getAttribute("data-id"); });
   });
