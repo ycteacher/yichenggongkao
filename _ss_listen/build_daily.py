@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""随身听·随心听 每日音频产线
+"""通勤必听 每日音频产线
 用法: python build_daily.py [YYYYMMDD]
 - 读取同目录 items_YYYYMMDD.json（人工/搜索整理的当日条目）
 - 逐条 edge-tts 合成 mp3 -> ../assets/audio/ss/
