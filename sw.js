@@ -1,3 +1,4 @@
+/* v464→v465：图推3D练习台五模式上线（2026-12-18 站长令）——tuiliu-3d.html 重做：立体拼合（巴拉复刻+去付费墙全免费）、正方体折叠（11模板+折叠动画）、立体切割（截面实时计算）、三视图（含给两视图求第三视图，2027国考83题同构）、真题演练12题；3D初始化失败降级显示部件卡；题目数据零改动 */
 /* v448→v449：申论综应第10批各100道上线（2026-12-18）——新增assets/shl-bank-10.js（申论100道shl-901~1000）与assets/zy-bank-10.js（综应100道zy-901~1000），shenlun.html/zongying.html接入分片引用并concat；质量门qc_check新分片dup_title全零（撞题2道已换新场景：上门对峙处置/以噪制噪处置），zy-917~918同案例共材料near_dup设计内保留；在库申论897、综应854；题目数据仅新增零改动存量 */
 /* v452→v453：资料分析「粉笔模式」整题改版（2026-12-18 站长令）——①新增 assets/qk-ziliao-groups.js 材料组映射（445组/2049题，构建脚本聚合生成，题目数据零改动）；②index.html：专项练习资料分析行加整题/单题切换（默认整题），startQuizWhole 按材料组出题，renderQuiz 整题模式分屏（PC左右·材料44%独立滚动/手机上下·材料42%独立滚动），顶部计时器+题号进度，材料滚动不压题；③计时器随交卷/退出/路由切换清理 */
 /* v446→v447：banana横幅三处改版收尾（2026-12-18 凌晨4点站长语音令）——①修复 v446 遗留作用域bug：buildWhoBar 原声明在 if(appEntered()) 块内，主脚本为严格模式，落地页与进站必读两处调用会 ReferenceError，现提升至 SPA 外层作用域（index.html）；②手机/平板端补齐三处触发：yc-mobile-ui.js buildHome 顶部注入同款横幅（yc-mobile-ui.js v4→v5、yc-mobile-ui.css v2→v3），进站必读与落地页两处由 colMain 渲染天然覆盖移动端；③「认识一下」改红色#C0392B居中、文案重写、删「河南娃」字样（assets/yc-team-intro.js、team.html）；④修复 CACHE 常量历史污染：v443→v444 起版本注释被误拼入缓存名字符串（长达1.2万字符且大量重复），现恢复为注释并置干净缓存名 yc-static-v447；题目数据零改动 */
@@ -62,7 +63,7 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v460→v461：巴拉式申论新页+首页五卡+地区筛选（2026-12-19 站长令）——①新增3个申论独立页：shenlun-fanwen.html（申论范文：白底+分类chips+范文卡骨架+空态）、shenlun-jbg.html（申论基本功：6张能力维度卡01-06+要点chips+练习整理中占位）、shenlun-gongwen.html（申论公文：分类chips筛选+8张文种卡+格式要点chips）；②index.html 侧边栏申论区重构收窄+首页照巴拉公考改造：学习计划卡重构（读ycgk.studyplan.v2/plan-v1，标签+今日进度条+继续做题/查看完整计划，无计划引导空态）、新增做题数据卡（行测study+申论yc_essay_history合并4格）、模块正确率卡（6模块真实条形图，mid橙/low红）、最近练习卡（行测last+申论记录倒序5条）、上岸寄语卡（7条每日轮换，无虚构案例）；③主列放宽 .yc-mn-in 1400→1560px、落地页功能区1200→1248px；④shenlun.html 申论页新增地区筛选chips（全部/国考/省考/江苏/山东/浙江/事业单位/省考模拟/事业单位联考，按题exam字段过滤）；⑤OFFSHELL 预缓存新增3页；题目数据零改动 */
 /* v463→v464：通勤必听升级——新增申论范文赏析/申论规范词两频道，全部音频开场语改为「欢迎各位局长来到通勤必听，我是亿成公考的行测文讲师李老师」并重合成。仅此，其他不动 */
 /* v462→v463：修复图推3D线上故障——COS补传assets/vendor/three.min.js（此前404致THREE未定义报「不支持3D渲染」）；tuiliu-3d.html占位模式按钮加「内容制作中」toast；3D库加载失败与WebGL不支持分开提示。仅此，其他不动 */
-var CACHE = 'yc-static-v464';
+var CACHE = 'yc-static-v465';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
