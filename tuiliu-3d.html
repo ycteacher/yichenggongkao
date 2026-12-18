@@ -21,9 +21,9 @@
   .mode.drill{border:1px dashed #d3b06a;color:#8a6d1f;background:#fffdf6}
   .mode.drill.on{background:#e8b04b;color:#fff;border-color:transparent}
   /* 主区 */
-  .wrap{max-width:1180px;margin:0 auto;padding:16px 20px 50px;display:flex;gap:16px;align-items:flex-start}
+  .wrap{max-width:1560px;margin:0 auto;padding:16px 22px 50px;display:flex;gap:18px;align-items:flex-start}
   .stage-col{flex:1;min-width:0}
-  .side-col{flex:0 0 330px;max-width:330px}
+  .side-col{flex:0 0 352px;max-width:352px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px rgba(30,40,60,.04)}
   .card+.card{margin-top:14px}
   .card-h{padding:13px 16px 0;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
@@ -109,6 +109,9 @@
   .explain{display:none;margin:12px 16px 0;background:#f6f1e6;border-radius:10px;padding:12px;font-size:13.5px;line-height:1.9}
   .explain.on{display:block}
   .explain b{color:var(--red)}
+  .study-hint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px 0;font-size:12.5px;color:var(--sub)}
+  .study-hint .cbtn{font-size:12px;padding:5px 10px}
+  .study-tip{font-size:11.5px;color:#a89f92}
   .btnrow{display:flex;gap:10px;padding:14px 16px 16px}
   .btn{background:linear-gradient(135deg,#e8b04b,#c8102e);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:14px;font-weight:800;cursor:pointer}
   .btn:disabled{opacity:.5;cursor:wait}
@@ -210,6 +213,7 @@
       <div class="stem" id="stem"></div>
       <div class="opts" id="opts"></div>
       <div class="explain" id="explain"></div>
+      <div class="study-hint">卡住了？<button class="cbtn" id="studyBtn">把这题带去折叠工作台研究 ›</button><span class="study-tip">研究完回来作答，方法自己找的才记得牢</span></div>
       <div class="btnrow">
         <button class="btn" id="nextBtn" disabled>下一题</button>
         <button class="btn ghost" id="resetBtn">重新开始</button>
@@ -359,7 +363,7 @@ function patSVG(p){
   };
   return pats[p] || '';
 }
-function drawDrillNet(q){
+function drawDrillNet(q, target, caption){
   var xs = q.net.map(function(c){return c[0];}), ys = q.net.map(function(c){return c[1];});
   var minX = Math.min.apply(null,xs), maxX = Math.max.apply(null,xs);
   var minY = Math.min.apply(null,ys), maxY = Math.max.apply(null,ys);
@@ -374,9 +378,9 @@ function drawDrillNet(q){
     box += '<g transform="translate('+(c[0]*cell)+','+(c[1]*cell)+')">' + patSVG(p) + '</g>';
   });
   var dispW = Math.min(w, 240);
-  document.getElementById('drillNet').innerHTML =
+  document.getElementById(target || 'drillNet').innerHTML =
     '<svg width="'+dispW+'" height="'+Math.round(dispW*h/w)+'" viewBox="'+(minX*cell-pad)+' '+(minY*cell-pad)+' '+(w+pad*2)+' '+(h+pad*2)+'">' + box + '</svg>' +
-    '<div class="nettext">展开图（6面正方体）</div>';
+    '<div class="nettext">' + (caption || '展开图（6面正方体）') + '</div>';
 }
 
 /* ==================== Three.js 核心 ==================== */
@@ -453,7 +457,7 @@ function init3D(){
 }
 function sizeCanvas(){
   if(!has3D) return;
-  var w = stage.clientWidth - 2, h = Math.max(280, Math.min(460, Math.round(w*0.72)));
+  var w = stage.clientWidth - 2, h = Math.max(300, Math.min(540, Math.round(w*0.72)));
   c3d.style.height = h+'px';
   c3d.width = w*2; c3d.height = h*2;
   c3d.style.width = w+'px';
@@ -939,6 +943,16 @@ document.getElementById('resetBtn').onclick = function(){
   drillState = {answered:[], done:0, correct:0};
   renderQ(0);
 };
+/* 带题去研究：把当前真题的展开图带进折叠工作台，自己折一折找方法 */
+document.getElementById('studyBtn').onclick = function(){
+  var q = FOLD_Q[curQ];
+  setMode('fold');
+  document.querySelectorAll('#tplRow .tpl').forEach(function(b){ b.classList.remove('on'); });
+  drawDrillNet(q, 'netBox', '第 ' + (curQ+1) + ' 题真题展开图（图案版）');
+  if(has3D){ buildCube(q.net, q.faces); foldT = 1; applyFold(); document.getElementById('foldSlider').value = 100; }
+  document.getElementById('guide').innerHTML = '这是你刚才那道<b>第 ' + (curQ+1) + ' 题</b>的展开图。拖动滑杆把它<b>折起来</b>，再拖拽旋转，核对<b>相对面、相邻面</b>——自己找到答案后，回「真题演练」作答。';
+  showToast('第 ' + (curQ+1) + ' 题已带到折叠工作台，研究完回真题演练作答');
+};
 
 /* ==================== 模式切换 ==================== */
 function setMode(id){
@@ -969,7 +983,7 @@ function setMode(id){
     assemble:'画布中央是拆成三块的 2×2×2 正方体（<b>蓝色底座 + 绿色 L 形上层 + 橙色补角方块</b>）。先观察各部件的连接位置，再从右侧「拼合部件」逐块点击放入——<b>全部免费，点对自动拼入</b>。也可以拖拽旋转，从不同角度确认。',
     cut:'拖动三个滑杆改变切面的角度和位置，<b>实时观察截面形状</b>。试试：水平切出正方形 → 斜切过三条棱出三角形 → 斜切六条棱出六边形。',
     view:'拖拽旋转立体，对照右侧<b>主视 / 俯视 / 左视</b>三个实时投影。想一想：从每个方向看，哪些方块被「压扁」重叠了？',
-    drill:'12 道展开图真题。先用上面的工作台想清楚，再选答案看解析——<b>工具用得越熟，题做得越快</b>。'
+    drill:'12 道展开图真题。卡住了就点「带题去研究」，回上面的工作台把这题折一折、转一转——<b>方法自己找出来的才记得牢</b>。'
   }[id];
   if (isFold){ loadTpl(curTpl); }
   else if (isAsm){ loadAsm(); }
@@ -1037,14 +1051,17 @@ loadTpl(0);
 .ai-panel .out{margin-top:10px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;padding:10px;font-size:13px;white-space:pre-wrap;word-break:break-word;max-height:34vh;overflow:auto}
 .ai-panel .warn{margin-top:8px;font-size:12px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:6px 8px}
 @media (max-width:640px){.ai-panel{right:12px;left:12px;width:auto;bottom:70px}.ai-fab{right:12px;bottom:112px}}
+@media (hover:hover) and (pointer:fine){.ai-cam{display:none!important}}
 </style>
 <button class="ai-fab" id="aiFab">🤖 AI 拆题</button>
 <div class="ai-panel" id="aiPanel">
   <h4>AI 拆题 · 空间关系拆给你看</h4>
   <div class="row" style="margin-top:0">
     <label class="btn" style="background:#f3f4f6;color:#374151;font-weight:500;font-size:13px">📷 传题图<input type="file" id="aiImg" accept="image/*" style="display:none"></label>
+    <label class="btn ai-cam" style="background:#f3f4f6;color:#374151;font-weight:500;font-size:13px">📸 拍照识图<input type="file" id="aiCam" accept="image/*" capture="environment" style="display:none"></label>
     <span class="tip">拍题、截图都行；再配一句话描述更准</span>
   </div>
+  <div class="tip" style="display:block;margin-top:8px;line-height:1.7">💡 小建议：电脑屏幕大，看展开图、转立体更清楚，学习建议用电脑；手机、平板也同步支持，拍照即可识图</div>
   <img class="prev" id="aiPrev" style="display:none">
   <textarea id="aiTxt" placeholder="例：1-4-1展开图，含一面是圆；问哪个面与圆面相对？选项A…"></textarea>
   <div class="row"><button class="btn" id="aiGo">开拆</button><span class="tip" id="aiSt"></span></div>
@@ -1054,12 +1071,13 @@ loadTpl(0);
 <script>
 (function(){
   var fab=document.getElementById('aiFab'),panel=document.getElementById('aiPanel');
-  var imgEl=document.getElementById('aiImg'),prev=document.getElementById('aiPrev');
+  var imgEl=document.getElementById('aiImg'),camEl=document.getElementById('aiCam'),prev=document.getElementById('aiPrev');
   var txt=document.getElementById('aiTxt'),go=document.getElementById('aiGo'),st=document.getElementById('aiSt');
   var warn=document.getElementById('aiWarn'),out=document.getElementById('aiOut');
   var imgData=null;
   fab.onclick=function(){panel.classList.toggle('on')};
   imgEl.onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){imgData=e.target.result;prev.src=imgData;prev.style.display='block';};r.readAsDataURL(f);};
+  camEl.onchange=imgEl.onchange;
   document.addEventListener('paste',function(e){if(!panel.classList.contains('on'))return;var it=(e.clipboardData||{}).items||[];for(var i=0;i<it.length;i++){if(it[i].type.indexOf('image')===0){var f=it[i].getAsFile();var r=new FileReader();r.onload=function(ev){imgData=ev.target.result;prev.src=imgData;prev.style.display='block';};r.readAsDataURL(f);}}});
   function sys(){return '你是公考图形推理立体图形名师，擅长六面体折叠、立体拼合、截面图、三视图。学生发来题目，请：1)判断题型；2)拆解空间关系（用相对面不相邻、相邻面时针法等口诀，讲清哪些面相对/相邻、折叠后方位）；3)给出答案与快速验证法。简体中文，条理清晰，不超过300字。';}
   function show(t){out.style.display='block';out.textContent=t;}
