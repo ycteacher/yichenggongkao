@@ -57,7 +57,8 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v455→v456：首页上下对齐整改（2026-12-18 站长令）——①落地页首屏渐变底改纯白，与下半页功能区统一无色差；②首屏内容收进与下方快捷入口同一 1200px 栏宽（padding max(24px,calc(50% - 600px))）；③首屏四张入口卡移出左栏占满整行，与下方四列网格左右边线对齐；④功能区去掉 border-top 分隔线；⑤落地页 body 白底；⑥「我们是谁」横幅落地页收进 1200px 栏宽居中，与上下内容对齐；仅 index.html/sw.js，题目数据零改动 */
 /* v456→v457：河南本土特色题上线（2026-12-18 站长令）——①henan/index.html 页首第一位新增「河南本土特色题」入口卡（真实题量336道：言语117/资料93/常识71/数量55，2016-2026，注明只收考过的原题、事业编真题暂缺补充中），点击跳主站 #/qbank?henan=1；②新增 assets/yc-henan.js v1：河南真题模式组件（exam 含「河南」过滤+年份快筛+来源标签+横幅，样式自注入）；③index.html：#/qbank?henan=1 进入河南真题模式（横幅+模块卡河南题量+空池如实提示），startQuiz/startQuizWhole 加河南过滤且不回退全量池，beginQuiz 保留 henan/year 参数，题卡与解析页展示来源标签；仅动 index.html/sw.js/henan/index.html/新文件，题目数据零改动 */
 /* v457→v458：河南视频区接真视频+行测题库整题模式收口（2026-12-18 站长令）——①henan/index.html 视频区接入主站真视频36支（数量关系18+资料分析18，OSS主源+COS备源双源自动切换）：国考16/省考33/事业编19个位次，点卡弹层<video>原生播放有画面有声音，详情页内嵌播放器；无真视频分类（军队文职/三支一扶/央国企）如实标「音频讲解」并加整理中提示条，不再虚构视频时长；开场音频保留作引导；②index.html：行测题库 ziliao 一律整题模式+难度档过滤（组内<3题剔除、全空不降级），河南点卡直接出题（mix四模块混合），材料面板与逐题宽图不压扁+点击放大；③qk-ziliao-05/qk-shuliang-14/qk-shuliang-15：3道题公式空洞数字写回正文（ks4-10204451、ks4-5692295、ks4-2374846，逐题核验答案吻合），题目ID/答案/选项零改动 */
-var CACHE = 'yc-static-v458';
+/* v458→v459：四模块上架主站（2026-12-18 站长令）——①新增4个独立页：shenlun-words.html（申论规范词，125条数据 assets/data/shenlun-words.json）、suishang-listen.html（通勤必听，清单 _ss_listen/manifest_20261218.json，音频 assets/audio/ss/ 按需缓存不入预缓存）、ai-review.html（AI批改记录）、tuiliu-3d.html（图推3D练习）；②index.html 两处纯新增：侧边栏「学习工具」组成语积累后插4条 sbItem（u:直开独立页，不走路由），首页快捷入口卡「专项练习」区图形3D强化练习后插4张卡；③OFFSHELL 预缓存清单新增4页+规范词数据JSON；题目数据零改动，插入点避开顶栏同步提示与右下角浮窗改版区 */
+var CACHE = 'yc-static-v459';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
@@ -83,7 +84,7 @@ self.addEventListener('message', function (e) {
 
 /* P1-3 离线壳：install 预缓存最小离线资源（首页HTML＋base.js＋样式＋图标，约0.5MB），
    断网首开也能渲染出页面与失败提示，不再白屏；逐项容错，任一失败不阻塞安装。 */
-var OFFSHELL = ['./index.html', './base.js', './assets/index-C2M5URtc.css', './assets/ycicon-192-a.png', './assets/yc-track.js', './assets/yc-account.js', './assets/yc-xczc.js', './assets/yc-xczc.css', './assets/yc-henan.js', './offline.html'];
+var OFFSHELL = ['./index.html', './base.js', './assets/index-C2M5URtc.css', './assets/ycicon-192-a.png', './assets/yc-track.js', './assets/yc-account.js', './assets/yc-xczc.js', './assets/yc-xczc.css', './assets/yc-henan.js', './offline.html', './shenlun-words.html', './suishang-listen.html', './ai-review.html', './tuiliu-3d.html', './assets/data/shenlun-words.json'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(self.skipWaiting()); /* 12-12质检：跳过等待立即接管，用户刷新即可用新版 */
