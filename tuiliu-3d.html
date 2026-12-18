@@ -1022,5 +1022,65 @@ loadTpl(0);
 })();
 </script>
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=10" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=10';document.head.appendChild(s);"></script>
+
+<style>
+.ai-fab{position:fixed;right:16px;bottom:120px;z-index:60;background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(37,99,235,.35);cursor:pointer}
+.ai-panel{display:none;position:fixed;right:16px;bottom:76px;z-index:70;width:min(430px,calc(100vw - 32px));max-height:72vh;background:#fff;border:1px solid var(--line,#e5e7eb);border-radius:16px;box-shadow:0 12px 40px rgba(30,40,60,.22);padding:14px;overflow:auto;font-size:14px;line-height:1.7}
+.ai-panel.on{display:block}
+.ai-panel h4{margin:0 0 8px;font-size:15px;color:#1f2937}
+.ai-panel textarea{width:100%;box-sizing:border-box;border:1px solid #e5e7eb;border-radius:10px;padding:8px 10px;font-size:13px;min-height:64px;resize:vertical;font-family:inherit}
+.ai-panel .row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.ai-panel .btn{background:#2563eb;color:#fff;border:none;border-radius:10px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer}
+.ai-panel .btn:disabled{background:#9ca3af;cursor:not-allowed}
+.ai-panel .tip{font-size:12px;color:#6b7280}
+.ai-panel .prev{max-width:100%;max-height:140px;border-radius:10px;border:1px solid #e5e7eb;margin-top:8px}
+.ai-panel .out{margin-top:10px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;padding:10px;font-size:13px;white-space:pre-wrap;word-break:break-word;max-height:34vh;overflow:auto}
+.ai-panel .warn{margin-top:8px;font-size:12px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:6px 8px}
+@media (max-width:640px){.ai-panel{right:12px;left:12px;width:auto;bottom:70px}.ai-fab{right:12px;bottom:112px}}
+</style>
+<button class="ai-fab" id="aiFab">🤖 AI 拆题</button>
+<div class="ai-panel" id="aiPanel">
+  <h4>AI 拆题 · 空间关系拆给你看</h4>
+  <div class="row" style="margin-top:0">
+    <label class="btn" style="background:#f3f4f6;color:#374151;font-weight:500;font-size:13px">📷 传题图<input type="file" id="aiImg" accept="image/*" style="display:none"></label>
+    <span class="tip">拍题、截图都行；再配一句话描述更准</span>
+  </div>
+  <img class="prev" id="aiPrev" style="display:none">
+  <textarea id="aiTxt" placeholder="例：1-4-1展开图，含一面是圆；问哪个面与圆面相对？选项A…"></textarea>
+  <div class="row"><button class="btn" id="aiGo">开拆</button><span class="tip" id="aiSt"></span></div>
+  <div class="warn" id="aiWarn" style="display:none"></div>
+  <div class="out" id="aiOut" style="display:none"></div>
+</div>
+<script>
+(function(){
+  var fab=document.getElementById('aiFab'),panel=document.getElementById('aiPanel');
+  var imgEl=document.getElementById('aiImg'),prev=document.getElementById('aiPrev');
+  var txt=document.getElementById('aiTxt'),go=document.getElementById('aiGo'),st=document.getElementById('aiSt');
+  var warn=document.getElementById('aiWarn'),out=document.getElementById('aiOut');
+  var imgData=null;
+  fab.onclick=function(){panel.classList.toggle('on')};
+  imgEl.onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){imgData=e.target.result;prev.src=imgData;prev.style.display='block';};r.readAsDataURL(f);};
+  document.addEventListener('paste',function(e){if(!panel.classList.contains('on'))return;var it=(e.clipboardData||{}).items||[];for(var i=0;i<it.length;i++){if(it[i].type.indexOf('image')===0){var f=it[i].getAsFile();var r=new FileReader();r.onload=function(ev){imgData=ev.target.result;prev.src=imgData;prev.style.display='block';};r.readAsDataURL(f);}}});
+  function sys(){return '你是公考图形推理立体图形名师，擅长六面体折叠、立体拼合、截面图、三视图。学生发来题目，请：1)判断题型；2)拆解空间关系（用相对面不相邻、相邻面时针法等口诀，讲清哪些面相对/相邻、折叠后方位）；3)给出答案与快速验证法。简体中文，条理清晰，不超过300字。';}
+  function show(t){out.style.display='block';out.textContent=t;}
+  go.onclick=function(){
+    var desc=txt.value.trim();
+    if(!imgData&&!desc){warn.style.display='block';warn.textContent='先传题图或写一句描述，AI 才有得拆';return;}
+    warn.style.display='none';go.disabled=true;st.textContent='AI 拆解中…';show(' ');out.style.display='block';
+    var done=function(t){st.textContent='';go.disabled=false;show(t);};
+    var fail=function(m){st.textContent='';go.disabled=false;warn.style.display='block';warn.textContent=m;};
+    if(imgData){
+      var b64=imgData.split(',')[1];
+      fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-4o-mini',messages:[{role:'system',content:sys()},{role:'user',content:[{type:'text',text:desc||'请拆解这道立体图形题的空间关系，给出答案与验证法。'},{type:'image_url',image_url:{url:'data:image/png;base64,'+b64}}]}]})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error&&j.error.message||r.status);var c=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!c)throw new Error('empty');done(c);});}).catch(function(){
+        warn.style.display='block';warn.textContent='看图通道忙，已转文字拆题：请补一句布局描述（如：1-4-1结构，圆面在顶部…）再点开拆';
+        if(desc){askDeep(desc+'\n（注：学生附了题图，但看图通道暂忙，请基于文字描述拆解）');}else{go.disabled=false;st.textContent='';}
+      });
+    }else{askDeep(desc);}
+    function askDeep(d){
+      fetch('https://api.ycgongkao.top/api/ai/chat?via=deepseek',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'deepseek-chat',temperature:0.4,messages:[{role:'system',content:sys()},{role:'user',content:d}]})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(r.status);var c=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!c)throw new Error('empty');done(c);});}).catch(function(){fail('网络开小差了，再点一次开拆');});
+    }
+  };
+})();
+</script>
 </body>
 </html>
