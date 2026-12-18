@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>申论基本功 · 亿成公考</title>
+<style>
+  :root { --red:#b91c1c; --ink:#1F2937; --gray:#6b7280; --line:#e5e7eb; --bg:#fff; --soft:#f6f7f9; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); }
+  .top { max-width:900px; margin:0 auto; padding:26px 20px 0; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .back { color:var(--gray); text-decoration:none; font-size:13.5px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:#fff; white-space:nowrap; }
+  .back:hover { color:var(--red); border-color:var(--red); }
+  .head { max-width:900px; margin:0 auto; padding:16px 20px 0; }
+  .head h1 { font-size:26px; font-weight:900; letter-spacing:.5px; }
+  .head p { font-size:13px; color:var(--gray); margin-top:6px; }
+  .wrap { max-width:900px; margin:0 auto; padding:22px 20px 60px; }
+  .grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:14px; }
+  .jb-card { background:#fff; border:1px solid #eef0f3; border-radius:16px; padding:20px 20px 18px; box-shadow:0 2px 10px rgba(30,40,60,.05); transition:box-shadow .15s, transform .15s; display:flex; flex-direction:column; }
+  .jb-card:hover { box-shadow:0 5px 18px rgba(30,40,60,.1); transform:translateY(-2px); }
+  .jb-card .no { font-size:12px; font-weight:800; color:var(--red); letter-spacing:1px; }
+  .jb-card .t { font-size:17px; font-weight:800; margin-top:8px; line-height:1.4; }
+  .jb-card .d { font-size:13px; color:var(--gray); line-height:1.75; margin-top:8px; flex:1; }
+  .jb-card .pts { margin-top:12px; display:flex; flex-wrap:wrap; gap:6px; }
+  .jb-card .pts span { font-size:11.5px; color:var(--gray); background:var(--soft); border-radius:999px; padding:3px 10px; }
+  .jb-card .go { margin-top:14px; display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid var(--line); border-radius:999px; padding:8px 0; font-size:13px; color:#9ca3af; background:var(--soft); cursor:default; }
+  .jb-card .go.ready { border-color:var(--red); color:var(--red); background:#fff; font-weight:700; cursor:pointer; text-decoration:none; }
+  .jb-card .go.ready:hover { background:var(--red); color:#fff; }
+  .note { margin-top:18px; background:var(--soft); border-radius:14px; padding:14px 18px; font-size:12.5px; color:var(--gray); line-height:1.8; }
+  .note b { color:var(--ink); }
+  footer { text-align:center; color:#9ca3af; font-size:12px; padding:20px; }
+  @media (max-width:640px) {
+    .head h1 { font-size:21px; }
+    .grid { grid-template-columns:1fr; }
+    .jb-card { padding:17px 16px 15px; }
+  }
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="./index.html">‹ 返回</a></div>
+<div class="head">
+  <h1>申论基本功</h1>
+  <p>按能力维度逐项打磨：读得懂、拎得出、写得对，每一项都有专项练习</p>
+</div>
+<div class="wrap">
+  <div class="grid" id="grid">
+    <div class="jb-card">
+      <div class="no">基本功 · 01</div>
+      <div class="t">阅读概括</div>
+      <div class="d">从长材料里快速找点、合并同类、按规范表述写答案，是所有小题的地基。</div>
+      <div class="pts"><span>找点</span><span>归纳</span><span>规范表述</span></div>
+      <div class="go">练习整理中</div>
+    </div>
+    <div class="jb-card">
+      <div class="no">基本功 · 02</div>
+      <div class="t">综合分析</div>
+      <div class="d">词句理解、现象评析、比较辨析：先破题定逻辑，再分层作答不跑偏。</div>
+      <div class="pts"><span>词句理解</span><span>评析</span><span>作答逻辑</span></div>
+      <div class="go">练习整理中</div>
+    </div>
+    <div class="jb-card">
+      <div class="no">基本功 · 03</div>
+      <div class="t">提出对策</div>
+      <div class="d">从问题反推对策，讲究针对性、可行性和条理性，杜绝空话套话。</div>
+      <div class="pts"><span>问题转化</span><span>可行性</span><span>条理</span></div>
+      <div class="go">练习整理中</div>
+    </div>
+    <div class="jb-card">
+      <div class="no">基本功 · 04</div>
+      <div class="t">应用文写作</div>
+      <div class="d">通知、报告、倡议书等文种的格式与行文规范，格式分一分都不能丢。</div>
+      <div class="pts"><span>格式规范</span><span>行文语气</span><span>身份意识</span></div>
+      <div class="go">练习整理中</div>
+    </div>
+    <div class="jb-card">
+      <div class="no">基本功 · 05</div>
+      <div class="t">大作文</div>
+      <div class="d">立意、结构、论证、语言四步走：从审题到成文，写出阅卷人想看的文章。</div>
+      <div class="pts"><span>立意</span><span>结构</span><span>论证</span></div>
+      <div class="go">练习整理中</div>
+    </div>
+    <div class="jb-card">
+      <div class="no">基本功 · 06</div>
+      <div class="t">素材积累</div>
+      <div class="d">政策热词、规范表达、典型案例的日常积累，让答案有话可说、说得内行。</div>
+      <div class="pts"><span>政策热词</span><span>案例</span><span>表达</span></div>
+      <div class="go">练习整理中</div>
+    </div>
+  </div>
+  <div class="note"><b>说明：</b>每个能力维度的专项练习题由命题专家组按「国考 · 各省省考」真题整理，整理完成后对应卡片即可点击进入练习。</div>
+</div>
+<footer>申论基本功 · 亿成公考 · 免费开放</footer>
+<script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=10" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=10';document.head.appendChild(s);"></script>
+</body>
+</html>

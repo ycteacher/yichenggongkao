@@ -6694,13 +6694,13 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     'html[data-theme="eye"] .yc-acct-menu{background:#F4FAF3;border-color:#cfe4cd}',
     'html[data-theme="eye"] .yc-acct-menu button.yc-am-it:hover{background:#E4F0E2}',
     /* 侧栏 */
-    '.yc-sb{position:fixed;top:60px;left:0;bottom:0;width:220px;background:#fff;border-right:1px solid #E8ECF2;padding:16px 10px;overflow-y:auto;z-index:1100}',
-    '.yc-sb .yc-sb-item{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;border:none;background:none;padding:12px 16px;border-radius:10px;font-size:15px;color:#4B5563;cursor:pointer;margin-bottom:4px;transition:background .15s,color .15s;font-family:inherit;text-align:left;position:relative}',
+    '.yc-sb{position:fixed;top:60px;left:0;bottom:0;width:220px;background:#fff;border-right:1px solid #E8ECF2;padding:14px 8px;overflow-y:auto;z-index:1100}',
+    '.yc-sb .yc-sb-item{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;border:none;background:none;padding:10px 12px;border-radius:10px;font-size:14px;color:#4B5563;cursor:pointer;margin-bottom:3px;transition:background .15s,color .15s;font-family:inherit;text-align:left;position:relative}',
     '.yc-sb .yc-sb-item:hover{background:#F5F7FA;color:#1F2937}',
     '.yc-sb .yc-sb-item.on{background:#EAF4EC;color:#15803D;font-weight:700}',
     '.yc-sb .yc-sb-item.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:2px;background:#15803D}',
     '.yc-sb .yc-sb-item .yc-sb-ic{font-size:18px;width:22px;text-align:center}',
-    '.yc-sb .yc-sb-group{font-size:11.5px;font-weight:700;color:#9CA3AF;letter-spacing:2px;margin:14px 16px 4px}',
+    '.yc-sb .yc-sb-group{font-size:11px;font-weight:700;color:#9CA3AF;letter-spacing:2px;margin:12px 12px 4px}',
     '.yc-sb .yc-sb-group:first-child{margin-top:4px}',
     '/* 落地页模式：未点「开始学习」前不显示侧边栏（BALA式落地） */',
     '.yc-landing .yc-sb{display:none!important}',
@@ -6745,7 +6745,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     /* 落地页下方功能区（项目总监接手 2026-12-11：cardsBelow>0，照BALA首页全量功能入口） */
     /* 12-18站长令：上下统一纯白，去掉分隔线色差接缝 */
     '.yc-landing-features{width:100vw;margin-left:calc(50% - 50vw);background:#FFFFFF;padding:44px 24px 56px;border-top:none}',
-    '.yc-landing-features-in{max-width:1200px;margin:0 auto}',
+    '.yc-landing-features-in{max-width:1248px;margin:0 auto}',
     /* 12-18站长令：落地页整页纯白；「我们是谁」横幅与上下内容同栏宽对齐 */
     'body.yc-landing{background:#FFFFFF!important}',
     '.yc-landing .yc-who-bar{max-width:1200px;margin-left:auto;margin-right:auto}',
@@ -6782,7 +6782,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-hd .yc-slogan{font-size:13px;color:#6B7280;letter-spacing:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto}',
     /* 主区 */
     '.yc-mn{margin:60px 0 0 220px;padding:24px;min-height:calc(100vh - 60px);box-sizing:border-box}',
-    '.yc-mn-in{display:grid;grid-template-columns:1fr 0 0;gap:20px;max-width:1400px;padding:0 16px}',
+    /* 12-19站长令：网页端主列放宽（与侧边栏收窄协调），大屏不显窄条 */
+    '.yc-mn-in{display:grid;grid-template-columns:1fr 0 0;gap:20px;max-width:1560px;padding:0 16px}',
     '.yc-mn-in.has-side{grid-template-columns:minmax(0,1fr) 300px}',
     '.yc-col{min-width:0}',
     '.yc-col-side{min-width:260px}',
@@ -7158,6 +7159,51 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-ck7-claim:hover:not(:disabled){opacity:.9}',
     '.yc-ck7-claim:disabled{background:#E8ECF2;color:#9CA3AF;cursor:default}',
     '.yc-ck7-s{font-size:12.5px;color:#9CA3AF}',
+    /* 首页：学习计划卡（完整学习计划·真实数据摘要+引导空态） */
+    '.yc-pl-tags{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}',
+    '.yc-pl-tag{background:#F0FDF4;color:#15803D;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700}',
+    '.yc-pl-btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}',
+    '.yc-pl-btns .yc-plan-go.ghost{border-color:#E8ECF2;color:#374151}',
+    '.yc-pl-btns .yc-plan-go.ghost:hover{border-color:#BFE0C8;color:#15803D}',
+    '.yc-pl-empty{background:#F5F7FA;border-radius:12px;padding:18px;text-align:center}',
+    '.yc-pl-empty b{display:block;font-size:14.5px;color:#1F2937}',
+    '.yc-pl-empty span{display:block;font-size:12.5px;color:#6B7280;line-height:1.7;margin-top:6px}',
+    /* 首页：做题数据区（行测+申论合并） */
+    '.yc-bd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}',
+    '.yc-bd-item{background:#F8FAFC;border:1px solid #E8ECF2;border-radius:12px;padding:14px 12px;text-align:center}',
+    '.yc-bd-item b{display:block;font-size:22px;font-weight:800;color:#1F2937;line-height:1.2}',
+    '.yc-bd-item span{display:block;font-size:12px;color:#9CA3AF;margin-top:4px}',
+    '@media(max-width:640px){.yc-bd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}',
+    /* 首页：模块正确率条 */
+    '.yc-acc-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}',
+    '.yc-acc-row .n{flex:0 0 72px;font-size:13px;color:#374151;font-weight:700}',
+    '.yc-acc-row .track{flex:1;height:8px;border-radius:999px;background:#E8ECF2;overflow:hidden}',
+    '.yc-acc-row .track i{display:block;height:100%;border-radius:999px;background:#15803D;transition:width .3s}',
+    '.yc-acc-row .track i.mid{background:#D97706}',
+    '.yc-acc-row .track i.low{background:#DC2626}',
+    '.yc-acc-row .v{flex:0 0 108px;font-size:12.5px;color:#6B7280;text-align:right}',
+    /* 首页：最近练习 */
+    '.yc-rc-item{display:flex;align-items:center;gap:12px;background:#F8FAFC;border:1px solid #E8ECF2;border-radius:12px;padding:12px 16px;margin-bottom:8px}',
+    '.yc-rc-item .ic{font-size:20px;flex:0 0 auto}',
+    '.yc-rc-item .tx{flex:1;min-width:0}',
+    '.yc-rc-item .tx b{display:block;font-size:13.5px;color:#1F2937;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.yc-rc-item .tx span{display:block;font-size:12px;color:#9CA3AF;margin-top:2px}',
+    '.yc-rc-item .sc{flex:0 0 auto;font-size:13px;font-weight:800;color:#15803D}',
+    /* 首页：上岸寄语 */
+    '.yc-motto-card{background:linear-gradient(135deg,#F0FDF4,#F8FAFC);border:1px solid #E8ECF2;border-left:4px solid #15803D;border-radius:14px;padding:22px 24px;text-align:center}',
+    '.yc-motto-card .q{font-size:16.5px;font-weight:800;color:#1F2937;line-height:1.7;letter-spacing:.5px}',
+    '.yc-motto-card .s{font-size:12px;color:#9CA3AF;margin-top:8px}',
+    'html[data-theme="dark"] .yc-pl-tag{background:#1a2b1e;color:#7CC28E}',
+    'html[data-theme="dark"] .yc-pl-empty{background:#22262c}',
+    'html[data-theme="dark"] .yc-pl-empty b{color:#E8EAED}',
+    'html[data-theme="dark"] .yc-bd-item{background:#22262c;border-color:#2a2d33}',
+    'html[data-theme="dark"] .yc-bd-item b{color:#E8EAED}',
+    'html[data-theme="dark"] .yc-acc-row .track{background:#2a2d33}',
+    'html[data-theme="dark"] .yc-acc-row .n{color:#C9CBD1}',
+    'html[data-theme="dark"] .yc-rc-item{background:#22262c;border-color:#2a2d33}',
+    'html[data-theme="dark"] .yc-rc-item .tx b{color:#E8EAED}',
+    'html[data-theme="dark"] .yc-motto-card{background:#22262c;border-color:#2a2d33}',
+    'html[data-theme="dark"] .yc-motto-card .q{color:#E8EAED}',
     /* 首页：核心入口 4 大卡 */
     '.yc-core4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}',
     '.yc-core{background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;cursor:pointer;font-family:inherit;text-align:left;transition:border-color .15s,box-shadow .15s}',
@@ -7567,7 +7613,6 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   sbItem({ r: 'knowledge', ic: '🧩', t: '知识拆解' });
   sbItem({ r: 'graph3d', ic: '🧊', t: '图形3D强化练习' });
   sbItem({ r: 'idiom', ic: '📚', t: '成语积累' });
-  sbItem({ u: './shenlun-words.html', ic: '📖', t: '申论规范词' });
   sbItem({ u: './suishang-listen.html', ic: '🎧', t: '通勤必听' });
   sbItem({ u: './ai-review.html', ic: '🖖', t: 'AI批改记录' });
   sbItem({ u: './tuiliu-3d.html', ic: '🧊', t: '图推3D练习' });
@@ -7576,6 +7621,11 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   sbItem({ r: 'ai-chat', ic: '🤖', t: 'AI聊天' });
   sbItem({ u: './interview.html', ic: '🎤', t: '面试专区' });
   sbGroup('申论');
+  sbGroup('学习工具');
+  sbItem({ u: './shenlun-words.html', ic: '📖', t: '申论规范词' });
+  sbItem({ u: './shenlun-fanwen.html', ic: '📜', t: '申论范文' });
+  sbItem({ u: './shenlun-jbg.html', ic: '🖋️', t: '申论基本功' });
+  sbItem({ u: './shenlun-gongwen.html', ic: '📋', t: '申论公文格式' });
   sbItem({ r: 'shenlun', ic: '📄', t: '申论题库' });
   sbItem({ r: 'shenlun-special', ic: '✍️', t: '申论专项' });
   sbGroup('数据');
@@ -8034,16 +8084,40 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       b.addEventListener('click', function () { location.hash = b.dataset.g; });
     });
 
-    /* ③ 今日计划卡：今日目标 + 进度 + 直达按钮 */
-    var goal = 20, done = s.todayAnswered || 0;
+    /* ③ 学习计划卡（完整学习计划·含打卡摘要）：真实数据入口卡，无计划显示引导空态 */
+    var planInfo = null;
+    try { planInfo = JSON.parse(localStorage.getItem('ycgk.studyplan.v2') || 'null'); } catch (e) { planInfo = null; }
+    var planCfg = lsGet('yicheng-gk-plan-v1') || {};
+    var goal = (planCfg && planCfg.daily) || (planInfo && planInfo.daily) || 20;
+    var done = s.todayAnswered || 0;
     var pct = Math.min(100, Math.round(done / goal * 100));
+    var dlx = daysLeft();
     var plan = el('section', 'yc-card');
-    plan.innerHTML =
-      '<div class="yc-card-h"><span class="yc-card-t">🎯 今日计划</span><span class="yc-plan-pct">' + pct + '%</span></div>' +
-      '<div class="yc-plan-bar"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="yc-plan-s">今日目标 ' + goal + ' 题 · 已做 <b>' + done + '</b> 题' + (done >= goal ? ' · 达标！保持手感' : ' · 还差 ' + (goal - done) + ' 题') + '</div>' +
-      '<button type="button" class="yc-plan-go">继续做题 ›</button>';
-    plan.querySelector('.yc-plan-go').addEventListener('click', function () { startQuiz(rt.mod, 10); });
+    if (planInfo || (planCfg && planCfg.daily)) {
+      var ptags = '';
+      if (planInfo) {
+        if (planInfo.exam) ptags += '<span class="yc-pl-tag">🎯 ' + esc(planInfo.exam) + '</span>';
+        if (planInfo.prov) ptags += '<span class="yc-pl-tag">📍 ' + esc(planInfo.prov) + '</span>';
+        if (planInfo.weak && planInfo.weak.length) ptags += '<span class="yc-pl-tag">📌 弱项 ' + esc(planInfo.weak.join('·')) + '</span>';
+      }
+      if (dlx !== null && dlx > 0) ptags += '<span class="yc-pl-tag">📅 距考试 ' + dlx + ' 天</span>';
+      plan.innerHTML =
+        '<div class="yc-card-h"><span class="yc-card-t">📋 学习计划</span><span class="yc-ck7-streak">🔥 连续打卡 ' + streakFromCheckin() + ' 天</span></div>' +
+        (ptags ? '<div class="yc-pl-tags">' + ptags + '</div>' : '') +
+        '<div class="yc-plan-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="yc-plan-s">今日目标 ' + goal + ' 题 · 已做 <b>' + done + '</b> 题' + (done >= goal ? ' · 达标！保持手感' : ' · 还差 ' + Math.max(0, goal - done) + ' 题') + '</div>' +
+        '<div class="yc-pl-btns"><button type="button" class="yc-plan-go">继续做题 ›</button><button type="button" class="yc-plan-go ghost" data-g="#/plan">查看完整计划 ›</button></div>';
+      plan.querySelector('.yc-plan-go:not(.ghost)').addEventListener('click', function () { startQuiz(rt.mod, 10); });
+      var pg2 = plan.querySelector('[data-g]');
+      if (pg2) pg2.addEventListener('click', function () { location.hash = '#/plan'; });
+    } else {
+      plan.innerHTML =
+        '<div class="yc-card-h"><span class="yc-card-t">📋 学习计划</span><span class="yc-ck7-streak">🔥 连续打卡 ' + streakFromCheckin() + ' 天</span></div>' +
+        '<div class="yc-pl-empty"><b>还没有学习计划</b><span>定一个方向和每日目标，系统按弱项优先帮你排每天练什么；<br>每天打开应用自动打卡，坚持刷题不断档。</span></div>' +
+        '<div class="yc-pl-btns"><button type="button" class="yc-plan-go" data-g="#/plan">去制定计划 ›</button></div>';
+      var pg3 = plan.querySelector('[data-g]');
+      if (pg3) pg3.addEventListener('click', function () { location.hash = '#/plan'; });
+    }
     colMain.appendChild(plan);
 
     /* ③ 学习打卡卡：本周 7 天日历 + 连续天数 */
@@ -8096,6 +8170,103 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       core.appendChild(b);
     });
     colMain.appendChild(core);
+
+    /* ⑤ 做题数据区：行测+申论合并一块，全部真实作答记录，无数据显示体面空态 */
+    var essays = {};
+    try { essays = JSON.parse(localStorage.getItem('yc_essay_history') || '{}') || {}; } catch (e) { essays = {}; }
+    var slCnt = 0, slTotal = 0, slFull = 0;
+    for (var ek in essays) {
+      if (!Object.prototype.hasOwnProperty.call(essays, ek) || !Array.isArray(essays[ek])) continue;
+      essays[ek].forEach(function (h) { slCnt++; slTotal += (h.total || 0); slFull += (h.full || 0); });
+    }
+    var xA = s.totalAnswered || 0, xC = s.totalCorrect || 0;
+    var xRate = xA ? Math.round(xC / xA * 100) : null;
+    var slRate = slFull ? Math.round(slTotal / slFull * 100) : null;
+    var dataCard = el('section', 'yc-card');
+    if (xA || slCnt) {
+      dataCard.innerHTML =
+        '<div class="yc-card-h"><span class="yc-card-t">📊 做题数据</span><button type="button" class="yc-card-more" data-g="#/report">学习报告 ›</button></div>' +
+        '<div class="yc-bd-grid">' +
+          '<div class="yc-bd-item"><b>' + xA + '</b><span>行测已刷（题）</span></div>' +
+          '<div class="yc-bd-item"><b>' + (xRate === null ? '—' : xRate + '%') + '</b><span>行测正确率</span></div>' +
+          '<div class="yc-bd-item"><b>' + slCnt + '</b><span>申论已练（道）</span></div>' +
+          '<div class="yc-bd-item"><b>' + (slRate === null ? '—' : slRate + '%') + '</b><span>申论得分率</span></div>' +
+        '</div>';
+    } else {
+      dataCard.innerHTML =
+        '<div class="yc-card-h"><span class="yc-card-t">📊 做题数据</span></div>' +
+        '<div class="yc-pl-empty"><b>还没有作答记录</b><span>行测刷题、申论作答都会自动记到这里，<br>先去挑一个模块开始，数据会实时长出来。</span></div>';
+    }
+    var dcG = dataCard.querySelector('[data-g]');
+    if (dcG) dcG.addEventListener('click', function () { location.hash = '#/report'; });
+    colMain.appendChild(dataCard);
+
+    /* ⑥ 模块正确率：真实作答记录逐模块统计，未开刷显示引导空态 */
+    var ACC_ORDER = [['changshi', '常识判断'], ['yanyu', '言语理解'], ['panduan', '判断推理'], ['shuliang', '数量关系'], ['ziliao', '资料分析'], ['tuitui', '图推']];
+    var accAny = false, accRows = '';
+    ACC_ORDER.forEach(function (m) {
+      var mp = s.moduleProgress[m[0]] || {};
+      var a = mp.answered || 0, c = mp.correct || 0;
+      if (a) accAny = true;
+      var r = a ? Math.round(c / a * 100) : null;
+      var cls = r === null ? '' : (r >= 70 ? '' : (r >= 50 ? 'mid' : 'low'));
+      accRows += '<div class="yc-acc-row"><span class="n">' + m[1] + '</span>' +
+        '<div class="track"><i class="' + cls + '" style="width:' + (r === null ? 0 : r) + '%"></i></div>' +
+        '<span class="v">' + (r === null ? '未开始' : r + '% · ' + a + ' 题') + '</span></div>';
+    });
+    var accCard = el('section', 'yc-card');
+    if (accAny) {
+      accCard.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">🎯 模块正确率</span><button type="button" class="yc-card-more" data-g="#/special">弱项加练 ›</button></div>' + accRows;
+    } else {
+      accCard.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">🎯 模块正确率</span></div>' +
+        '<div class="yc-pl-empty"><b>各模块正确率还没长出来</b><span>每刷一题都会自动统计，做满一组就能看到第一个正确率条。</span></div>';
+    }
+    var acG = accCard.querySelector('[data-g]');
+    if (acG) acG.addEventListener('click', function () { location.hash = '#/special'; });
+    colMain.appendChild(accCard);
+
+    /* ⑦ 最近练习：行测上次练到 + 申论真实作答记录（时间倒序，最多 5 条） */
+    var recent = [];
+    var lastRec = lsGet('yicheng-gk-last-v1');
+    if (lastRec && lastRec.t === 'module' && lastRec.k && lastRec.n) {
+      recent.push({ ic: '✏️', t: '行测 · ' + lastRec.n, s: '上次练到，接着刷保持手感', sc: '' });
+    }
+    var slRecent = [];
+    for (var sk in essays) {
+      if (!Object.prototype.hasOwnProperty.call(essays, sk) || !Array.isArray(essays[sk])) continue;
+      essays[sk].forEach(function (h) { slRecent.push({ at: h.at || '', total: h.total || 0, full: h.full || 0, qid: sk }); });
+    }
+    slRecent.sort(function (a, b) { return a.at < b.at ? 1 : (a.at > b.at ? -1 : 0); });
+    slRecent.slice(0, 5).forEach(function (h) {
+      recent.push({ ic: '📝', t: '申论 · ' + h.qid, s: h.at + ' 作答', sc: h.full ? (h.total + '/' + h.full + ' 分') : '' });
+    });
+    var rcCard = el('section', 'yc-card');
+    if (recent.length) {
+      var rcHtml = '<div class="yc-card-h"><span class="yc-card-t">🕘 最近练习</span></div>';
+      recent.slice(0, 6).forEach(function (r) {
+        rcHtml += '<div class="yc-rc-item"><span class="ic">' + r.ic + '</span><div class="tx"><b>' + esc(r.t) + '</b><span>' + esc(r.s) + '</span></div>' + (r.sc ? '<span class="sc">' + esc(r.sc) + '</span>' : '') + '</div>';
+      });
+      rcCard.innerHTML = rcHtml;
+    } else {
+      rcCard.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">🕘 最近练习</span></div>' +
+        '<div class="yc-pl-empty"><b>还没有练习记录</b><span>完成练习后会显示在这里，方便回看最近的作答和得分。</span></div>';
+    }
+    colMain.appendChild(rcCard);
+
+    /* ⑧ 上岸寄语：通用励志寄语每日轮换（静态文案，站长可随时替换文案数组） */
+    var MOTTO_QUOTES = [
+      '你正在走的路，每一步都算数。',
+      '上岸的人不是天赋异禀，只是把别人犹豫的时间用来刷题。',
+      '正确率是刷出来的，手感是坚持出来的。',
+      '今天多刷一组题，考场上就少一分慌。',
+      '慢慢来，比较快；每天进步一点点，日积月累就是大进步。',
+      '别怕题目难，你刷过的每一道题都在替你挡住考场上的一道。',
+      '把今天的题做完，就是离上岸最近的一步。'
+    ];
+    var mottoIdx = Math.floor(Date.now() / 864e5) % MOTTO_QUOTES.length;
+    var motto = el('section', 'yc-motto-card');
+    motto.innerHTML = '<div class="q">「' + esc(MOTTO_QUOTES[mottoIdx]) + '」</div><div class="s">亿成公考 · 上岸寄语</div>';
+    colMain.appendChild(motto);
     } /* end if(appEntered()) 应用首页内容仅进入后渲染 */
 
   }

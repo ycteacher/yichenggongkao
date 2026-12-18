@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>申论公文格式 · 亿成公考</title>
+<style>
+  :root { --red:#b91c1c; --ink:#1F2937; --gray:#6b7280; --line:#e5e7eb; --bg:#fff; --soft:#f6f7f9; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); }
+  .top { max-width:900px; margin:0 auto; padding:26px 20px 0; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .back { color:var(--gray); text-decoration:none; font-size:13.5px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:#fff; white-space:nowrap; }
+  .back:hover { color:var(--red); border-color:var(--red); }
+  .head { max-width:900px; margin:0 auto; padding:16px 20px 0; }
+  .head h1 { font-size:26px; font-weight:900; letter-spacing:.5px; }
+  .head p { font-size:13px; color:var(--gray); margin-top:6px; }
+  .wrap { max-width:900px; margin:0 auto; padding:22px 20px 60px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chips button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 16px; font-size:13.5px; cursor:pointer; color:var(--gray); }
+  .chips button.on { background:var(--red); color:#fff; border-color:var(--red); font-weight:700; }
+  .gw-card { position:relative; background:#fff; border:1px solid #eef0f3; border-radius:16px; padding:18px 20px 16px; margin-top:14px; box-shadow:0 2px 10px rgba(30,40,60,.05); transition:box-shadow .15s; }
+  .gw-card:hover { box-shadow:0 5px 18px rgba(30,40,60,.1); }
+  .gw-card::before { content:""; position:absolute; left:0; top:14px; bottom:14px; width:4px; border-radius:0 4px 4px 0; background:var(--red); }
+  .gw-card .row { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .gw-card .t { font-size:17px; font-weight:800; }
+  .gw-card .tag { font-size:11.5px; color:var(--red); background:#fef2f2; border-radius:999px; padding:2px 10px; }
+  .gw-card .scene { margin-top:9px; font-size:13px; color:var(--gray); line-height:1.75; }
+  .gw-card .fmt { margin-top:11px; display:flex; flex-wrap:wrap; gap:6px; }
+  .gw-card .fmt span { font-size:11.5px; color:var(--gray); background:var(--soft); border-radius:999px; padding:3px 10px; }
+  .gw-card .more { margin-top:13px; font-size:12.5px; color:#9ca3af; }
+  .empty { text-align:center; padding:64px 20px; display:none; }
+  .empty .ico { font-size:40px; }
+  .empty h2 { font-size:17px; font-weight:800; margin-top:12px; }
+  .empty p { font-size:13.5px; color:var(--gray); margin-top:8px; line-height:1.8; }
+  footer { text-align:center; color:#9ca3af; font-size:12px; padding:20px; }
+  @media (max-width:640px) {
+    .head h1 { font-size:21px; }
+    .gw-card { padding:15px 16px 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="./index.html">‹ 返回</a></div>
+<div class="head">
+  <h1>申论公文格式</h1>
+  <p>常考文种逐一讲透：适用场景、格式要点、行文规范，格式分稳稳拿住</p>
+</div>
+<div class="wrap">
+  <div class="chips" id="chips">
+    <button class="on" data-cat="all">全部</button>
+    <button data-cat="行政">行政类</button>
+    <button data-cat="宣传">宣传类</button>
+    <button data-cat="事务">事务类</button>
+  </div>
+  <div id="list">
+    <div class="gw-card" data-cat="行政">
+      <div class="row"><span class="t">通知</span><span class="tag">行政类</span></div>
+      <div class="scene">适用于传达上级要求、布置工作、告知事项，是考试中出现频率最高的文种之一。</div>
+      <div class="fmt"><span>标题</span><span>主送机关</span><span>正文</span><span>落款</span><span>日期</span></div>
+      <div class="more">格式详解与范文整理中</div>
+    </div>
+    <div class="gw-card" data-cat="行政">
+      <div class="row"><span class="t">报告</span><span class="tag">行政类</span></div>
+      <div class="scene">适用于向上级汇报工作、反映情况、答复询问，重在客观陈述、条理清晰。</div>
+      <div class="fmt"><span>标题</span><span>主送机关</span><span>正文</span><span>落款</span><span>日期</span></div>
+      <div class="more">格式详解与范文整理中</div>
+    </div>
+    <div class="gw-card" data-cat="宣传">
+      <div class="row"><span class="t">倡议书</span><span class="tag">宣传类</span></div>
+      <div class="scene">面向公众发起号召、倡导行动，讲究感染力与号召力，落款通常为单位名义。</div>
+      <div class="fmt"><span>标题</span><span>称呼</span><span>正文</span><span>倡议内容</span><span>落款</span></div>
+      <div class="more">格式详解与范文整理中</div>
+    </div>
+    <div class="gw-card" data-cat="宣传">
+      <div class="row"><span class="t">公开信</span><span class="tag">宣传类</span></div>
+      <div class="scene">面向特定群体或全社会公开说明情况、表达态度，语气亲切、立场鲜明。</div>
+      <div class="fmt"><span>标题</span><span>称呼</span><span>正文</span><span>落款</span><span>日期</span></div>
+      <div class="more">格式详解与范文整理中</div>
+    </div>
+    <div class="gw-card" data-cat="宣传">
+      <div class="row"><span class="t">宣传稿</span><span class="tag">宣传类</span></div>
+      <div class="scene">围绕主题面向大众宣传推广，常见于经验介绍、典型宣传，重表达与感染力。</div>
+      <div class="fmt"><span>标题</span><span>称呼</span><span>正文</span><span>落款</span></div>
+      <div class="more">格式详解与范文整理中</div>
+    </div>
+    <div class="gw-card" data-cat="事务">
+      <div class="row"><span class="t">讲话稿</span><span class="tag">事务类</span></div>
+      <div class="scene">在会议、活动等场合的发言底稿，需有称呼、开场、主体、结尾的完整结构。</div>
+      <div class="fmt"><span>标题</span><span>称呼</span><span>开场</span><span>主体</span><span>结尾</span></div>
+      <div class="more">格式详解与范文整理中</div>
+    </div>
+    <div class="gw-card" data-cat="事务">
+      <div class="row"><span class="t">总结</span><span class="tag">事务类</span></div>
+      <div class="scene">对阶段性工作做回顾梳理，讲究成绩、问题、经验、打算四段式结构。</div>
+      <div class="fmt"><span>标题</span><span>正文</span><span>落款</span><span>日期</span></div>
+      <div class="more">格式详解与范文整理中</div>
+    </div>
+    <div class="gw-card" data-cat="事务">
+      <div class="row"><span class="t">方案</span><span class="tag">事务类</span></div>
+      <div class="scene">为完成某项工作制定的行动安排，讲究目标明确、步骤清晰、责任到人。</div>
+      <div class="fmt"><span>标题</span><span>目标</span><span>步骤</span><span>保障措施</span></div>
+      <div class="more">格式详解与范文整理中</div>
+    </div>
+  </div>
+  <div class="empty" id="empty">
+    <div class="ico">🗂️</div>
+    <h2>该分类整理中</h2>
+    <p>这一类的文种格式详解正在整理，完成后即刻上架。</p>
+  </div>
+</div>
+<footer>公文格式整理自公开备考资料，仅作学习参考 · 亿成公考 · 免费开放</footer>
+<script>
+(function(){
+  var chips=document.getElementById('chips'), cards=[].slice.call(document.querySelectorAll('.gw-card')), empty=document.getElementById('empty');
+  chips.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b)return;
+    [].forEach.call(chips.querySelectorAll('button'),function(x){x.classList.remove('on');});
+    b.classList.add('on');
+    var cat=b.dataset.cat, shown=0;
+    cards.forEach(function(c){ var ok=(cat==='all'||c.dataset.cat===cat); c.style.display=ok?'':'none'; if(ok)shown++; });
+    empty.style.display=shown?'none':'block';
+  });
+})();
+</script>
+<script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=10" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=10';document.head.appendChild(s);"></script>
+</body>
+</html>
