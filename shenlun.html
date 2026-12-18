@@ -93,16 +93,18 @@
     .sl-list .sl-stats p{font-size:30px!important;}
     .sl-list .sl-chips{display:flex;flex-wrap:wrap;gap:12px;}
     .sl-list .sl-chips .chip{font-size:14px;padding:9px 22px;}
-    /* —— 作答页：单栏文档流（12-17站长令：不要分栏不要浮动，标题→材料→要求→稿纸→批改从上到下，稿纸不够自动下延） —— */
-    .sl-practice{display:grid!important;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;}
+    /* —— 作答页：左右分屏（12-18站长令：左材料右稿纸。左栏材料+要求独立滚动，右栏稿纸写满在自己格内往下滚，两栏互不推挤、任何滚动状态都不压住题目和材料；手机/平板<1024px仍为单栏文档流） —— */
+    .sl-practice{display:grid!important;grid-template-columns:45fr 55fr;gap:20px;align-items:start;}
     .sl-practice .sl-head{grid-column:1/-1;padding:4px 2px 2px;}
     .sl-practice .sl-head h1{font-size:30px!important;}
-    .sl-practice .sl-mat{margin-top:0!important;}
-    .sl-practice .sl-req{margin-top:0!important;}
-    .sl-practice .sl-ans{margin-top:0!important;}
+    /* 左栏：给定材料卡，独立滚动（吸顶，滚批改结果时材料仍可见） */
+    .sl-practice .sl-mat{grid-column:1;grid-row:2;margin-top:0!important;position:sticky;top:74px;max-height:calc(100vh - 190px);overflow-y:auto;}
+    .sl-practice .sl-req{grid-column:1;grid-row:3;margin-top:0!important;}
+    /* 右栏：稿纸作答卡，独立滚动（吸顶，与左栏等高对齐） */
+    .sl-practice .sl-ans{grid-column:2;grid-row:2/4;margin-top:0!important;position:sticky;top:74px;max-height:calc(100vh - 190px);overflow-y:auto;}
+    .sl-practice textarea.ans{min-height:calc(100vh - 400px);}
     .sl-practice #reviewBox,.sl-practice #aiBox,.sl-practice .sl-hist{grid-column:1/-1;}
     .sl-practice .material-para{font-size:15px;line-height:2;}
-    .sl-practice textarea.ans{min-height:calc(100vh - 320px);}
     /* —— 弹窗加宽 —— */
     .modal{max-width:960px!important;}
     .modal pre.prompt,.modal .prompt{font-size:14px;}
