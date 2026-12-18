@@ -439,8 +439,12 @@ body.yc-ui { padding-top: 60px !important; }
   .page-shell { margin-left: auto !important; margin-right: auto !important; }
 }
 @media (min-width: 1024px) {
-  .page-shell { max-width: 1240px !important; }
-  .yc-topbar { padding-left: max(14px, calc((100% - 1000px) / 2)) !important; padding-right: max(14px, calc((100% - 1000px) / 2)) !important; }
+  .page-shell { max-width: 1560px !important; }
+  /* 大屏：右上操作统一收进一个胶囊组，次要项不再各带边框抢视觉 */
+  .yc-top-actions { background: rgba(255,255,255,.85); border: 1px solid var(--yc-line); border-radius: 999px; padding: 3px 6px; gap: 2px; box-shadow: 0 1px 6px rgba(0,0,0,.05); }
+  .yc-top-actions .yc-theme-btn, .yc-top-actions .yc-chip { border: none; background: transparent; padding: 5px 10px; }
+  html[data-theme="dark"] .yc-top-actions { background: #2a2d33; border-color: #3a3d43; }
+  .yc-topbar { padding-left: max(14px, calc((100% - 1560px) / 2)) !important; padding-right: max(14px, calc((100% - 1560px) / 2)) !important; }
   .yc-grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)) !important; }
 }
 .yc-brand { display: flex; align-items: center; gap: 9px; flex: 0 0 auto; }
@@ -851,8 +855,8 @@ html[data-theme="eye"] .yc-theme-btn{ background:#F3FAF3; border-color:#b2d4b6; 
   .mx-auto.max-w-3xl{ max-width:760px; }
 }
 @media (min-width:1024px){
-  .page-shell,.page-shell-compact{ max-width:1240px; }
-  .mx-auto.max-w-3xl{ max-width:1000px; }
+  .page-shell,.page-shell-compact{ max-width:1560px; }
+  .mx-auto.max-w-3xl{ max-width:1200px; }
   /* 电脑端基础字号再抬一档，阅读更舒展 */
   body{ font-size:16.5px; }
 }
@@ -6712,9 +6716,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     /* 照抄BALA首页Hero：左右分栏，左文字右吉祥物，整体左对齐 */
     /* 12-18站长令：首屏换纯白与下半页统一——通栏白底 + 内部 1248(=1200+左右留白) 定宽容器，
        与下方功能区 .yc-landing-features-in 完全同构，左右边线分毫不差 */
-    '.yc-landing .yc-hero{width:100vw;margin-left:calc(50% - 50vw);background:#FFFFFF;border:none;border-radius:0;text-align:left;padding:40px 0 34px;margin-top:0;min-height:calc(100vh - 60px);box-sizing:border-box;box-shadow:none;display:flex;justify-content:center}',
-    '.yc-landing .yc-hero-in{max-width:1248px;width:100%;margin:0 auto;padding:0 24px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;align-content:center;flex-wrap:wrap;gap:0 5vw}',
-    '.yc-landing .yc-hero-l{max-width:800px;margin:0;flex:1 1 760px}',
+    '.yc-landing .yc-hero{width:100vw;margin-left:calc(50% - 50vw);background:linear-gradient(180deg,#FBF4E6 0%,#FDF9F0 46%,#FFFFFF 100%);border:none;border-radius:0;text-align:left;padding:40px 0 34px;margin-top:0;min-height:calc(100vh - 60px);box-sizing:border-box;box-shadow:none;display:flex;justify-content:center;align-items:center;flex-direction:column}',
+    '.yc-landing .yc-hero-in{max-width:1560px;width:100%;margin:0 auto;padding:0 24px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;align-content:center;flex-wrap:wrap;gap:0 4vw}',
+    '.yc-landing .yc-hero-l{max-width:880px;margin:0;flex:1 1 800px}',
     '.yc-landing .yc-hero .yc-hero-title{margin:0 0 16px;line-height:1.12}',
     '.yc-landing .yc-hero .yc-hero-name{display:block;font-size:clamp(48px,6vw,84px);font-weight:400;font-family:"YcBrush","Ma Shan Zheng","STKaiti","KaiTi",serif;color:#1C1812;-webkit-text-fill-color:currentColor;letter-spacing:5px}',
     '.yc-landing .yc-hero .yc-hero-motto{display:block;white-space:nowrap;font-size:clamp(38px,4.4vw,62px);font-weight:400;font-family:"YcBrush","Ma Shan Zheng","STKaiti","KaiTi",serif;color:#B3352A;letter-spacing:5px}',
@@ -6729,8 +6733,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-landing .yc-hero .yc-cta2:hover{background:#F3EAD3;border-color:#B8923E;color:#8F6E2C}',
     '.yc-landing .yc-hero-ctas{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin-top:20px}',
     /* 右栏：吉祥物 + 紫色柔光晕（BALA式） */
-    '.yc-landing .yc-hero-r{display:flex;align-items:center;justify-content:center;flex:0 1 480px}',
-    '.yc-landing .yc-hero-glow{position:relative;width:520px;height:520px;max-width:46vw;max-height:46vw;display:flex;align-items:center;justify-content:center;background:none}',
+    '.yc-landing .yc-hero-r{display:flex;align-items:center;justify-content:center;flex:0 1 560px}',
+    '.yc-landing .yc-hero-glow{position:relative;width:560px;height:560px;max-width:44vw;max-height:44vw;display:flex;align-items:center;justify-content:center;background:none}',
     '.yc-landing .yc-hero .yc-hero-mascot{width:96%;height:96%;object-fit:contain;display:block;filter:none;border-radius:0!important;box-shadow:none!important;background:none!important}',
     '.yc-hero .yc-mascot-land{display:none}',
     /* 首屏彩色四卡（BALA式：开始学习下方，带颜色图标） */
@@ -6744,37 +6748,37 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '@media(max-width:900px){.yc-landing .yc-hero{padding:48px 0 34px}.yc-landing .yc-hero-in{flex-direction:column;justify-content:flex-start;gap:28px}.yc-landing .yc-hero-l{flex:1 1 auto;text-align:center;margin:0 auto}.yc-landing .yc-hero .yc-hero-ctas{justify-content:center}.yc-landing .yc-hero-glow{max-width:70vw;max-height:70vw;width:300px;height:300px}}',
     /* 落地页下方功能区（项目总监接手 2026-12-11：cardsBelow>0，照BALA首页全量功能入口） */
     /* 12-18站长令：上下统一纯白，去掉分隔线色差接缝 */
-    '.yc-landing-features{width:100vw;margin-left:calc(50% - 50vw);background:#FFFFFF;padding:44px 24px 56px;border-top:none}',
-    '.yc-landing-features-in{max-width:1248px;margin:0 auto}',
+    '.yc-landing-features{width:100vw;margin-left:calc(50% - 50vw);background:#FFFFFF;padding:52px 24px 64px;border-top:none}',
+    '.yc-landing-features-in{max-width:1560px;margin:0 auto}',
     /* 12-18站长令：落地页整页纯白；「我们是谁」横幅与上下内容同栏宽对齐 */
     'body.yc-landing{background:#FFFFFF!important}',
-    '.yc-landing .yc-who-bar{max-width:1200px;margin-left:auto;margin-right:auto}',
+    '.yc-landing .yc-who-bar{max-width:1560px;margin-left:auto;margin-right:auto}',
     /* 页脚真题声明（2026-12-12站长令） */
-    '.yc-landing-foot{max-width:1200px;margin:26px auto 0;padding:18px 10px 26px;border-top:1px solid #E8ECF2;text-align:center}',
+    '.yc-landing-foot{max-width:1560px;margin:26px auto 0;padding:20px 10px 28px;border-top:1px solid #E8ECF2;text-align:center}',
     '.yc-landing-foot p{font-size:13px;color:#9CA3AF;letter-spacing:1px;margin:0}',
     '.yc-landing-foot b{color:#6B7280}',
     'html[data-theme="dark"] .yc-landing-foot{border-top-color:#2a2d33}',
     'html[data-theme="dark"] .yc-landing-foot p{color:#6B7280}',
     'html[data-theme="eye"] .yc-landing-foot{border-top-color:#B7D4B4}',
     '.yc-lf-h{text-align:center;margin-bottom:26px}',
-    '.yc-lf-h h2{font-size:26px;font-weight:900;color:#1F2A44;margin:0 0 8px}',
+    '.yc-lf-h h2{font-size:30px;font-weight:900;color:#1F2A44;margin:0 0 8px}',
     '.yc-lf-h p{font-size:14px;color:#6B7280;margin:0}',
-    '.yc-lf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}',
-    '.yc-lf-card{background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:20px 18px;text-align:left;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;font-family:inherit}',
+    '.yc-lf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}',
+    '.yc-lf-card{background:#fff;border:1px solid #E8ECF2;border-radius:16px;padding:26px 22px;text-align:left;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;font-family:inherit;box-shadow:0 1px 4px rgba(23,28,23,.04)}',
     '.yc-lf-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(23,28,23,.10);border-color:#BFE0C8}',
-    '.yc-lf-card .yc-lf-ic{font-size:30px;display:block;margin-bottom:10px}',
-    '.yc-lf-card b{font-size:16px;font-weight:800;color:#1F2A44;display:block;margin-bottom:4px}',
-    '.yc-lf-card span{font-size:12.5px;color:#9CA3AF;line-height:1.5;display:block}',
+    '.yc-lf-card .yc-lf-ic{font-size:36px;display:block;margin-bottom:12px}',
+    '.yc-lf-card b{font-size:17.5px;font-weight:800;color:#1F2A44;display:block;margin-bottom:5px}',
+    '.yc-lf-card span{font-size:13.5px;color:#9CA3AF;line-height:1.55;display:block}',
     /* 照抄BALA快捷入口：grid网格卡=大图标+标题+一句说明 */
-    '.yc-lf-sec{margin-top:30px}',
-    '.yc-lf-sec-t{font-size:15px;font-weight:800;color:#374151;margin:0 0 14px;padding-left:10px;border-left:3px solid #15803D}',
-    '.yc-lf-more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}',
+    '.yc-lf-sec{margin-top:44px}',
+    '.yc-lf-sec-t{font-size:17px;font-weight:800;color:#374151;margin:0 0 16px;padding-left:12px;border-left:4px solid #15803D}',
+    '.yc-lf-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}',
     '.yc-lf-chip{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #F0F2F5;border-radius:14px;padding:14px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s;font-family:inherit;text-align:left}',
     '.yc-lf-chip:hover{border-color:#BFE0C8;background:#F8FCF9;box-shadow:0 4px 12px rgba(21,128,61,.08);transform:translateY(-1px)}',
     '.yc-lf-chip .yc-lf-ic{font-size:30px;flex:0 0 30px;line-height:1}',
     '.yc-lf-chip .yc-lf-tx{min-width:0}',
-    '.yc-lf-chip b{display:block;font-size:14px;font-weight:800;color:#1F2937;line-height:1.3}',
-    '.yc-lf-chip small{display:block;font-size:11.5px;color:#9CA3AF;line-height:1.4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.yc-lf-chip b{display:block;font-size:15px;font-weight:800;color:#1F2937;line-height:1.3}',
+    '.yc-lf-chip small{display:block;font-size:12.5px;color:#9CA3AF;line-height:1.4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.yc-lf-quick-h{font-size:20px;font-weight:900;color:#1F2A44;margin:30px 0 4px;padding-left:10px;border-left:4px solid #15803D}',
     '@media(max-width:760px){.yc-lf-more{grid-template-columns:repeat(2,minmax(0,1fr))}}',
     '@media(max-width:760px){.yc-lf-grid{grid-template-columns:repeat(2,1fr)}.yc-landing-features{padding:32px 16px 40px}}',
@@ -7987,7 +7991,6 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       { ic: '📖', t: '申论规范词', s: '材料语言→规范表达，125条', u: './shenlun-words.html' },
       { ic: '🎧', t: '通勤必听', s: '每日时政音频，通勤必听', u: './suishang-listen.html' },
       { ic: '🖖', t: 'AI批改记录', s: '行测分析/申论批改/错题补练', u: './ai-review.html' },
-      { ic: '🧊', t: '图推3D练习', s: '折叠·拼合·切割·三视图·真题演练+AI拆题', u: './tuiliu-3d.html' },
       { ic: '✍️', t: '申论专项', s: '按题型话题单题训练', u: '#/shenlun-special' },
       { ic: '📋', t: '综应练习', s: '综合应用能力训练', u: './zongying.html' },
       { ic: '🎤', t: 'AI面试官', s: '结构化面试，开口陪练', u: './interview.html' },
