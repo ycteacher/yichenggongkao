@@ -8,13 +8,13 @@
   :root { --red:#b91c1c; --ink:#1F2937; --gray:#6b7280; --line:#e5e7eb; --bg:#fff; --soft:#f6f7f9; }
   * { margin:0; padding:0; box-sizing:border-box; }
   body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); }
-  .top { max-width:900px; margin:0 auto; padding:26px 20px 0; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .top { max-width:1560px; margin:0 auto; padding:26px 24px 0; display:flex; align-items:center; justify-content:space-between; gap:16px; }
   .back { color:var(--gray); text-decoration:none; font-size:13.5px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:#fff; white-space:nowrap; }
   .back:hover { color:var(--red); border-color:var(--red); }
-  .head { max-width:900px; margin:0 auto; padding:16px 20px 0; }
+  .head { max-width:1560px; margin:0 auto; padding:18px 24px 0; }
   .head h1 { font-size:26px; font-weight:900; letter-spacing:.5px; }
   .head p { font-size:13px; color:var(--gray); margin-top:6px; }
-  .wrap { max-width:900px; margin:0 auto; padding:22px 20px 60px; }
+  .wrap { max-width:1560px; margin:0 auto; padding:24px 24px 64px; }
   .grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:14px; }
   .jb-card { background:#fff; border:1px solid #eef0f3; border-radius:16px; padding:20px 20px 18px; box-shadow:0 2px 10px rgba(30,40,60,.05); transition:box-shadow .15s, transform .15s; display:flex; flex-direction:column; }
   .jb-card:hover { box-shadow:0 5px 18px rgba(30,40,60,.1); transform:translateY(-2px); }
@@ -33,6 +33,22 @@
     .head h1 { font-size:21px; }
     .grid { grid-template-columns:1fr; }
     .jb-card { padding:17px 16px 15px; }
+  }
+  /* 宽屏适配（12-19 施工令）：大屏三列铺满，字号层级同步放大 */
+  @media (min-width:1024px) {
+    .head h1 { font-size:32px; }
+    .head p { font-size:15px; }
+    .grid { grid-template-columns:repeat(3, 1fr); gap:20px; }
+    .jb-card { padding:28px 26px 24px; }
+    .jb-card .no { font-size:13px; }
+    .jb-card .t { font-size:20px; }
+    .jb-card .d { font-size:14.5px; }
+    .jb-card .pts span { font-size:12.5px; padding:4px 12px; }
+    .jb-card .go { font-size:14px; padding:10px 0; }
+    .note { font-size:13.5px; padding:18px 22px; }
+  }
+  @media (min-width:1280px) {
+    .grid { grid-template-columns:repeat(3, 1fr); }
   }
 </style>
 </head>
