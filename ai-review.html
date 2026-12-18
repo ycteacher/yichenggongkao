@@ -7,42 +7,52 @@
 <style>
   :root { --red:#b91c1c; --ink:#1F2937; --gray:#6b7280; --line:#e5e7eb; --bg:#fff; --soft:#f6f7f9; }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); font-size:15px; }
-  .top { max-width:860px; margin:0 auto; padding:26px 20px 0; display:flex; align-items:center; justify-content:space-between; gap:16px; }
-  .back { color:var(--gray); text-decoration:none; font-size:13.5px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:#fff; white-space:nowrap; }
-  .back:hover { color:var(--red); border-color:var(--red); }
-  .head { max-width:860px; margin:0 auto; padding:16px 20px 0; }
-  .head h1 { font-size:26px; font-weight:900; letter-spacing:.5px; }
-  .head p { font-size:13px; color:var(--gray); margin-top:6px; }
+  body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:var(--soft); color:var(--ink); font-size:15px; }
+  /* ===== 顶部导航（巴拉公考式桌面导航条） ===== */
+  .nav { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:60; }
+  .nav .in { max-width:1280px; margin:0 auto; padding:0 28px; height:58px; display:flex; align-items:center; gap:28px; }
+  .nav .brand { font-size:18px; font-weight:900; color:var(--ink); text-decoration:none; letter-spacing:.5px; display:flex; align-items:center; gap:8px; }
+  .nav .brand i { font-style:normal; }
+  .nav .links { display:flex; gap:4px; flex:1; }
+  .nav .links a { color:var(--gray); text-decoration:none; font-size:14px; padding:7px 14px; border-radius:8px; white-space:nowrap; }
+  .nav .links a:hover { color:var(--red); background:#fdf1f1; }
+  .nav .links a.on { color:var(--red); font-weight:700; background:#fbEBEB; }
+  .nav .back { color:var(--gray); text-decoration:none; font-size:13.5px; padding:6px 14px; border:1px solid var(--line); border-radius:999px; background:#fff; white-space:nowrap; }
+  .nav .back:hover { color:var(--red); border-color:var(--red); }
+  /* ===== 宽幅主体 ===== */
+  .hero { max-width:1280px; margin:0 auto; padding:30px 28px 0; }
+  .hero h1 { font-size:30px; font-weight:900; letter-spacing:.5px; }
+  .hero p { font-size:13.5px; color:var(--gray); margin-top:8px; }
   /* 胶囊分段 Tab */
-  .segwrap { max-width:860px; margin:18px auto 0; padding:0 20px; }
-  .seg { display:inline-flex; background:var(--soft); border-radius:999px; padding:4px; gap:2px; max-width:100%; overflow-x:auto; scrollbar-width:none; }
+  .segwrap { max-width:1280px; margin:20px auto 0; padding:0 28px; }
+  .seg { display:inline-flex; background:#fff; border:1px solid var(--line); border-radius:999px; padding:4px; gap:2px; max-width:100%; overflow-x:auto; scrollbar-width:none; }
   .seg::-webkit-scrollbar { display:none; }
-  .seg button { border:none; background:transparent; border-radius:999px; padding:9px 18px; font-size:14px; font-weight:600; color:var(--gray); cursor:pointer; white-space:nowrap; transition:.15s; }
-  .seg button.on { background:#fff; color:var(--red); box-shadow:0 2px 8px rgba(20,30,50,.12); }
-  .wrap { max-width:860px; margin:0 auto; padding:18px 20px 60px; }
-  .card { background:#fff; border:1px solid #eef0f3; border-radius:16px; padding:20px 22px; box-shadow:0 2px 12px rgba(30,40,60,.05); }
+  .seg button { border:none; background:transparent; border-radius:999px; padding:9px 20px; font-size:14px; font-weight:600; color:var(--gray); cursor:pointer; white-space:nowrap; transition:.15s; }
+  .seg button.on { background:var(--red); color:#fff; box-shadow:0 2px 8px rgba(185,28,28,.25); }
+  /* 双栏：左输入 右记录 */
+  .cols { max-width:1280px; margin:0 auto; padding:20px 28px 60px; display:grid; grid-template-columns:5fr 7fr; gap:20px; align-items:start; }
+  .card { background:#fff; border:1px solid #eef0f3; border-radius:16px; padding:24px 26px; box-shadow:0 2px 12px rgba(30,40,60,.05); }
   .card+.card { margin-top:16px; }
-  .card h2 { font-size:16.5px; font-weight:800; margin-bottom:6px; }
+  .card h2 { font-size:17px; font-weight:800; margin-bottom:6px; }
   .muted { color:var(--gray); font-size:13px; }
-  textarea { width:100%; min-height:110px; border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:14px; font-family:inherit; resize:vertical; background:var(--soft); margin-top:12px; }
+  textarea { width:100%; min-height:170px; border:1px solid var(--line); border-radius:12px; padding:13px 15px; font-size:14px; font-family:inherit; resize:vertical; background:var(--soft); margin-top:12px; line-height:1.8; }
   textarea:focus { outline:2px solid #f3c1c1; background:#fff; }
-  .quick { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
-  .quick span { font-size:12px; color:var(--gray); background:var(--soft); border:1px solid var(--line); border-radius:999px; padding:4px 11px; cursor:pointer; }
+  .quick { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .quick span { font-size:12px; color:var(--gray); background:var(--soft); border:1px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; line-height:1.6; }
   .quick span:hover { color:var(--red); border-color:var(--red); }
-  .btn { display:inline-block; background:var(--red); color:#fff; border:none; border-radius:999px; padding:11px 28px; font-size:15px; font-weight:700; cursor:pointer; }
+  .btn { display:inline-block; background:var(--red); color:#fff; border:none; border-radius:999px; padding:12px 32px; font-size:15px; font-weight:700; cursor:pointer; }
   .btn:hover { background:#991b1b; }
   .btn:disabled { opacity:.5; cursor:wait; }
-  .row { display:flex; gap:12px; margin-top:14px; align-items:center; flex-wrap:wrap; }
+  .row { display:flex; gap:12px; margin-top:16px; align-items:center; flex-wrap:wrap; }
   .empty { text-align:center; color:var(--gray); padding:44px 10px; font-size:14px; line-height:1.9; }
   .empty .ico { font-size:38px; display:block; margin-bottom:8px; }
   .empty b { color:var(--ink); font-size:15.5px; display:block; margin-bottom:4px; }
-  .rec { border:1px solid #eef0f3; border-radius:14px; padding:16px 18px; margin-bottom:12px; background:#fff; }
+  .rec { border:1px solid #eef0f3; border-radius:14px; padding:18px 20px; margin-bottom:12px; background:#fff; }
   .rec-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
-  .rec-title { font-weight:800; font-size:15px; }
+  .rec-title { font-weight:800; font-size:15.5px; }
   .rec-time { font-size:12px; color:var(--gray); }
   .score { display:flex; align-items:baseline; gap:6px; margin:10px 0 2px; font-size:13px; color:var(--gray); }
-  .score b { font-size:30px; color:var(--red); }
+  .score b { font-size:32px; color:var(--red); }
   .dims { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 10px; }
   .dim { background:var(--soft); border-radius:8px; padding:6px 10px; font-size:13px; font-weight:700; display:flex; align-items:center; gap:6px; }
   .dim i { width:44px; height:6px; background:#e5e7eb; border-radius:3px; overflow:hidden; display:inline-block; }
@@ -56,19 +66,37 @@
   .spin { display:inline-block; width:18px; height:18px; border:3px solid #e5e7eb; border-top-color:var(--red); border-radius:50%; animation:sp .8s linear infinite; vertical-align:-4px; margin-right:8px; }
   @keyframes sp { to { transform:rotate(360deg); } }
   .err { color:var(--red); font-size:13px; margin-top:8px; display:none; }
-  .foot-note { text-align:center; color:#9ca3af; font-size:12px; margin-top:26px; line-height:1.9; }
+  .foot-note { grid-column:1/-1; text-align:center; color:#9ca3af; font-size:12px; margin-top:10px; line-height:1.9; }
   a.lk { color:var(--gray); }
   a.lk:hover { color:var(--red); }
-  @media (max-width:640px) {
-    .head h1 { font-size:21px; }
+  @media (max-width:1024px) {
+    .cols { grid-template-columns:1fr; }
+  }
+  @media (max-width:760px) {
+    .nav .in { padding:0 16px; gap:14px; }
+    .nav .links { display:none; }
+    .hero { padding:20px 16px 0; }
+    .hero h1 { font-size:22px; }
+    .segwrap { padding:0 16px; }
     .seg button { padding:8px 13px; font-size:13px; }
+    .cols { padding:16px 16px 40px; }
     .card { padding:16px; }
   }
 </style>
 </head>
 <body>
-<div class="top"><a class="back" href="./index.html">‹ 返回</a></div>
-<div class="head">
+<nav class="nav"><div class="in">
+  <a class="brand" href="./index.html"><i>🎓</i>亿成公考</a>
+  <div class="links">
+    <a href="./index.html">首页</a>
+    <a href="./suishang-listen.html">通勤必听</a>
+    <a class="on" href="./ai-review.html">AI批改记录</a>
+    <a href="./zhishi-moxie.html">知识默写</a>
+    <a href="./tuiliu-3d.html">图推3D练习</a>
+  </div>
+  <a class="back" href="./index.html">‹ 返回首页</a>
+</div></nav>
+<div class="hero">
   <h1>AI 批改记录</h1>
   <p>AI 智能分析学习数据，提供个性化提升建议</p>
 </div>
@@ -79,28 +107,30 @@
     <button data-t="cuo">错题 AI 补练</button>
   </div>
 </div>
-<div class="wrap">
-  <!-- 新记录生成 -->
-  <div class="card" id="newCard">
-    <h2 id="newTitle">行测试卷 AI 智能分析</h2>
-    <p class="muted" id="newHint">完成试卷后，把答题情况发给我，AI 自动生成分析报告：总分、五大模块得分、薄弱点定位、提分建议。</p>
-    <textarea id="input" placeholder="例：行测模拟卷，120题60分钟，总分63分。言语理解 78% / 数量关系 55% / 判断推理 70% / 常识判断 60% / 资料分析 68%。错误集中在数量关系行程问题和资料分析增长率计算。"></textarea>
-    <div class="quick" id="quicks"></div>
-    <div class="row">
-      <button class="btn" id="runBtn">AI 智能分析</button>
-      <span class="muted" id="busyTxt" style="display:none">AI 正在生成报告…</span>
+<div class="cols">
+  <!-- 左栏：新记录生成 -->
+  <div>
+    <div class="card" id="newCard">
+      <h2 id="newTitle">行测试卷 AI 智能分析</h2>
+      <p class="muted" id="newHint">完成试卷后，把答题情况发给我，AI 自动生成分析报告：总分、五大模块得分、薄弱点定位、提分建议。</p>
+      <textarea id="input" placeholder="例：行测模拟卷，120题60分钟，总分63分。言语理解 78% / 数量关系 55% / 判断推理 70% / 常识判断 60% / 资料分析 68%。错误集中在数量关系行程问题和资料分析增长率计算。"></textarea>
+      <div class="quick" id="quicks"></div>
+      <div class="row">
+        <button class="btn" id="runBtn">AI 智能分析</button>
+        <span class="muted" id="busyTxt" style="display:none">AI 正在生成报告…</span>
+      </div>
+      <div class="loading" id="loading"><span class="spin"></span>AI 正在分析，稍候…</div>
+      <div class="err" id="err"></div>
     </div>
-    <div class="loading" id="loading"><span class="spin"></span>AI 正在分析，稍候…</div>
-    <div class="err" id="err"></div>
+    <div class="foot-note">AI 批改基于大语言模型辅助生成，仅供学习参考 · 记录保存在本机浏览器<br><a class="lk" href="./index.html">← 返回站点首页</a> · <a class="lk" href="./suishang-listen.html">通勤必听</a> · <a class="lk" href="./shenlun-words.html">申论规范词</a></div>
   </div>
-
-  <!-- 记录列表 -->
-  <div class="card">
-    <h2>批改记录</h2>
-    <div id="recList"></div>
+  <!-- 右栏：记录列表 -->
+  <div>
+    <div class="card">
+      <h2>批改记录</h2>
+      <div id="recList"></div>
+    </div>
   </div>
-
-  <div class="foot-note">AI 批改基于大语言模型辅助生成，仅供学习参考 · 记录保存在本机浏览器<br><a class="lk" href="./index.html">← 返回站点首页</a> · <a class="lk" href="./suishang-listen.html">通勤必听</a> · <a class="lk" href="./shenlun-words.html">申论规范词</a></div>
 </div>
 
 <script>
