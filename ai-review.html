@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 批改记录 · 亿成公考</title>
+<style>
+  :root{--red:#c8102e;--gold:#b8860b;--bg:#f6f4ef;--card:#fff;--line:#e8e2d5;--ink:#2b2b2b;--sub:#7a736a}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px}
+  .wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  header{background:linear-gradient(135deg,#8e0e24,#c8102e 60%,#e25563);color:#fff;padding:26px 16px 44px;margin:0 0 -26px}
+  .head-inner{max-width:860px;margin:0 auto;text-align:center}
+  .logo{font-size:22px;font-weight:900;letter-spacing:2px}
+  .logo small{font-size:12px;font-weight:400;opacity:.8;letter-spacing:0;margin-left:8px}
+  .head-title{font-size:26px;font-weight:800;margin-top:10px;letter-spacing:1px}
+  .head-sub{opacity:.85;font-size:13px;margin-top:6px}
+  .tabs{display:flex;gap:10px;margin:-18px 0 18px;flex-wrap:wrap}
+  .tab{flex:1;min-width:120px;text-align:center;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 8px;cursor:pointer;font-weight:700;font-size:15px;transition:.15s}
+  .tab:hover{border-color:#d8a24a}
+  .tab.on{background:linear-gradient(135deg,#8e0e24,#c8102e);color:#fff;border-color:transparent}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 1px 4px rgba(60,40,10,.05)}
+  .card+.card{margin-top:14px}
+  .card h2{font-size:16px;display:flex;align-items:center;gap:8px}
+  .card h2::before{content:"";width:4px;height:16px;background:var(--red);border-radius:2px}
+  .muted{color:var(--sub);font-size:13px}
+  textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;font-family:inherit;resize:vertical;background:#fdfbf7}
+  textarea:focus{outline:2px solid #e8b04b}
+  .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .quick span{font-size:12px;color:var(--sub);background:#f4efe6;border:1px dashed #d9cfba;border-radius:99px;padding:4px 10px;cursor:pointer}
+  .quick span:hover{color:var(--red);border-color:var(--red)}
+  .btn{display:inline-block;background:linear-gradient(135deg,#8e0e24,#c8102e);color:#fff;border:none;border-radius:10px;padding:11px 26px;font-size:15px;font-weight:800;cursor:pointer;letter-spacing:1px}
+  .btn:disabled{opacity:.5;cursor:wait}
+  .btn.ghost{background:#f4efe6;color:var(--ink)}
+  .row{display:flex;gap:10px;margin-top:12px;align-items:center;flex-wrap:wrap}
+  .empty{text-align:center;color:var(--sub);padding:26px 10px;font-size:14px;line-height:1.8}
+  .empty b{color:var(--gold);font-size:16px;display:block;margin-bottom:4px}
+  .rec{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#fffdf9}
+  .rec-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .rec-title{font-weight:800;font-size:15px}
+  .rec-time{font-size:12px;color:var(--sub)}
+  .score{display:flex;align-items:baseline;gap:6px;margin:8px 0}
+  .score b{font-size:30px;color:var(--red)}
+  .dims{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px}
+  .dim{background:#f6f1e6;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
+  .dim i{width:44px;height:6px;background:#efe7d6;border-radius:3px;overflow:hidden;display:inline-block}
+  .dim i::after{content:"";display:block;height:100%;background:linear-gradient(90deg,#e8b04b,var(--red));width:var(--w,60%)}
+  .rec-body{font-size:14px;line-height:1.9;color:#3d3830;white-space:pre-wrap}
+  .rec-body h4{margin:8px 0 2px;color:var(--red);font-size:14px}
+  .rec-actions{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+  .rec-actions button{font-size:12px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 12px;cursor:pointer;color:var(--sub)}
+  .rec-actions button:hover{color:var(--red);border-color:var(--red)}
+  .loading{display:none;text-align:center;padding:22px;color:var(--sub)}
+  .loading.on{display:block}
+  .spin{display:inline-block;width:18px;height:18px;border:3px solid #eadfc8;border-top-color:var(--red);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-4px;margin-right:8px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .err{color:var(--red);font-size:13px;margin-top:8px;display:none}
+  .foot-note{text-align:center;color:#a89f92;font-size:12px;margin-top:26px;line-height:1.9}
+  a.lk{color:#8a6d1f}
+  @media(max-width:640px){.tab{min-width:44%;font-size:13px;padding:10px 4px}.head-title{font-size:21px}}
+  @media(min-width:641px) and (max-width:1024px){.wrap{padding:20px 30px 60px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="logo">亿成公考<small>ycgongkao.top</small></div>
+    <div class="head-title">AI 批改记录</div>
+    <div class="head-sub">AI 智能分析学习数据，提供个性化提升建议</div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="tabs" id="tabs">
+    <div class="tab on" data-t="xingce">行测智能分析</div>
+    <div class="tab" data-t="shenlun">申论智能批改</div>
+    <div class="tab" data-t="cuo">错题 AI 补练</div>
+  </div>
+
+  <!-- 新记录生成 -->
+  <div class="card" id="newCard">
+    <h2 id="newTitle">行测试卷 AI 智能分析</h2>
+    <p class="muted" id="newHint">完成试卷后，把答题情况发给我，AI 自动生成分析报告：总分、五大模块得分、薄弱点定位、提分建议。</p>
+    <textarea id="input" placeholder="例：行测模拟卷，120题60分钟，总分63分。言语理解 78% / 数量关系 55% / 判断推理 70% / 常识判断 60% / 资料分析 68%。错误集中在数量关系行程问题和资料分析增长率计算。"></textarea>
+    <div class="quick" id="quicks"></div>
+    <div class="row">
+      <button class="btn" id="runBtn">AI 智能分析</button>
+      <span class="muted" id="busyTxt" style="display:none">AI 正在生成报告…</span>
+    </div>
+    <div class="loading" id="loading"><span class="spin"></span>AI 正在分析，稍候…</div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <!-- 记录列表 -->
+  <div class="card">
+    <h2>批改记录</h2>
+    <div id="recList"></div>
+  </div>
+
+  <div class="foot-note">AI 批改基于大语言模型辅助生成，仅供学习参考 · 记录保存在本机浏览器<br><a class="lk" href="https://ycteacher.github.io/yichenggongkao/">← 返回站点首页</a> · <a class="lk" href="https://ycteacher.github.io/yichenggongkao/suishang-listen.html">随身听</a> · <a class="lk" href="https://ycteacher.github.io/yichenggongkao/shenlun-words.html">申论规范词</a></div>
+</div>
+
+<script>
+var TI = {
+  xingce: {
+    title: '行测试卷 AI 智能分析',
+    hint: '完成试卷后，把答题情况发给我，AI 自动生成分析报告：总分、五大模块得分、薄弱点定位、提分建议。',
+    placeholder: '例：行测模拟卷，120题60分钟，总分63分。言语理解 78% / 数量关系 55% / 判断推理 70% / 常识判断 60% / 资料分析 68%。错误集中在数量关系行程问题和资料分析增长率计算。',
+    qs: ['模拟卷：言语78/数量55/判断70/常识60/资料68，总分63', '真题：第3次模考，总分71，数量关系蒙了8道', '专项：资料分析8分钟错6题，重点在增长率比较'],
+    sys: '你是资深公考行测教研专家，深谙国考省考行测命题规律与考生备考策略。用户会提供一份行测答题数据（总时长/总分/各模块正确率/错题分布）。请输出严格按以下格式的分析报告：\n【总分研判】一句话总评+分数区间定位（如可上70分/综合难/偏科型），60字内。\n【模块得分】五大模块（言语理解与表达/数量关系/判断推理/常识判断/资料分析）各一行，格式：模块名 得分% + 最耗时题型一句。\n【薄弱点定位】列出2-4个具体薄弱题型（要具体到题型，如"行程问题""增长率比较"），每个附一句原因分析。\n【提分建议】3条可执行建议，每条不超过40字，按性价比排序，注明预计提分效果。\n【训练路径】未来两周每天练什么，合计不超过100字。\n只输出报告正文，不要寒暄。'
+  },
+  shenlun: {
+    title: '申论作文 AI 智能批改',
+    hint: '提交一篇申论大作文（或作答），AI 按采分点逐项批改：立意、结构、论证、规范表达、文采，给出分维度评分和修改示范。',
+    placeholder: '把作文原文粘贴在这里（含题目和给定材料背景更佳），AI 会逐项打分并给出逐句修改建议。',
+    qs: ['大作文：给定"基层治理现代化"主题，写1000字议论文', '概括题：给定材料1-3，请概括基层减负的主要做法', '应用文：写一份关于老旧小区改造的调研报告提纲'],
+    sys: '你是申论阅卷组长level的资深申论教研专家，深谙国考申论阅卷评分细则。用户会粘贴一篇申论作答（含题目）。请输出严格按以下格式的批改报告：\n【综合评分】百分制总分 + 一句话总评。\n【分维度评分】立意/结构框架/论证方法/规范表达/卷面文采 五个维度各一档分值（每维20分）各一行，附一句点评。\n【亮点】1-3条值得保留的优点，具体到句子。\n【问题】按严重程度列出3-5个问题，每个附一句修改示范（before→after示例）。\n【规范词升级】挑3处可升级为规范表达的地方，给出规范表达替换。\n【提升方向】2条下一步训练建议。\n只输出报告正文，不要寒暄。'
+  },
+  cuo: {
+    title: '错题 AI 补练',
+    hint: '把做错的题（或错题编号/题型）发给 AI，AI 生成补练方案：错因归类、对应知识点、同类题补练清单。',
+    placeholder: '例：判断推理图推，错题编号 12/25/38，题型为立体重构，总是把展开图折错。',
+    qs: ['数量关系：行程问题错3道（相遇追及分不清）', '资料分析：两期比重比较错4道', '言语理解：逻辑填空错题集中在关联词'],
+    sys: '你是公考错题分析专家。用户会提供做错的题目信息（题型/错题分布/错误特征）。请输出严格按以下格式的补练方案：\n【错因归类】把错误分为2-4类（概念不清/方法不熟/审题失误/计算粗心），每类题数和占比。\n【知识点地图】列出涉及的知识点清单，标注掌握度（高/中/低）。\n【补练清单】生成5道补练习题清单（只出题不写答案），要求按难度递进、针对性强，标注每题考察点。\n【避坑口诀】编一条记忆口诀，帮助下次不再犯同类错误。\n只输出报告正文，不要寒暄。'
+  }
+};
+var cur = 'xingce', store = {};
+try { store = JSON.parse(localStorage.getItem('yc_ai_review') || '{}'); } catch(e){ store = {}; }
+var counts = { xingce: 0, shenlun: 0, cuo: 0 };
+
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function renderQuicks(){
+  var box = document.getElementById('quicks'); box.innerHTML = '';
+  TI[cur].qs.forEach(function(q){
+    var sp = document.createElement('span'); sp.textContent = q;
+    sp.onclick = function(){ document.getElementById('input').value = q; };
+    box.appendChild(sp);
+  });
+}
+
+function switchTab(t){
+  cur = t;
+  document.querySelectorAll('.tab').forEach(function(el){ el.classList.toggle('on', el.dataset.t === t); });
+  document.getElementById('newTitle').textContent = TI[t].title;
+  document.getElementById('newHint').textContent = TI[t].hint;
+  document.getElementById('input').placeholder = TI[t].placeholder;
+  renderQuicks(); renderRecs();
+}
+
+function renderRecs(){
+  var list = document.getElementById('recList'); list.innerHTML = '';
+  var arr = (store[cur] || []);
+  if (!arr.length){
+    list.innerHTML = '<div class="empty"><b>暂无批改记录</b>完成试卷后点击「AI 智能分析」<br>即可在此生成报告并留存</div>';
+    return;
+  }
+  arr.forEach(function(r, i){
+    var div = document.createElement('div'); div.className = 'rec';
+    var dims = '';
+    (r.dims || []).forEach(function(d){
+      dims += '<span class="dim">' + esc(d.n) + ' <i style="--w:' + (d.pct*100) + '%"></i></span>';
+    });
+    div.innerHTML =
+      '<div class="rec-top"><span class="rec-title">' + esc(r.title) + '</span>' +
+      '<span class="rec-time">' + esc(r.time) + ' · AI生成</span></div>' +
+      (r.score ? '<div class="score">综合评分 <b>' + esc(r.score) + '</b></div>' : '') +
+      '<div class="dims">' + (dims || '') + '</div>' +
+      '<div class="rec-body">' + esc(r.body) + '</div>' +
+      '<div class="rec-actions"><button data-act="del" data-i="' + i + '">删除记录</button>' +
+      '<button data-act="again" data-i="' + i + '">重新分析</button></div>';
+    list.appendChild(div);
+  });
+  list.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var i = +b.dataset.i;
+    if (b.dataset.act === 'del'){ store[cur].splice(i,1); localStorage.setItem('yc_ai_review', JSON.stringify(store)); renderRecs(); }
+    if (b.dataset.act === 'again'){ document.getElementById('input').value = store[cur][i].src || ''; window.scrollTo({top:0,behavior:'smooth'}); }
+  });
+}
+
+function parseReport(raw){
+  /* 把AI纯文本报告解析成结构化块：【x】标题 + 正文行 */
+  var blocks = [], curB = null;
+  raw.split('\n').forEach(function(ln){
+    var m = ln.match(/^【(.+?)】/) || ln.match(/^(\d+[\.\、]\s*\S+)/);
+    if (m){
+      if (curB) blocks.push(curB);
+      curB = { h: m[1] || m[2], t: ln.replace(/^【.*?】/, '').trim() };
+    } else if (curB){
+      curB.t += '\n' + ln;
+    }
+  });
+  if (curB) blocks.push(curB);
+  return blocks;
+}
+
+document.getElementById('tabs').addEventListener('click', function(e){
+  var t = e.target.closest('.tab'); if (t) switchTab(t.dataset.t);
+});
+
+document.getElementById('runBtn').addEventListener('click', function(){
+  var input = document.getElementById('input').value.trim();
+  if (input.length < 10){ showErr('请先填写答题情况或粘贴作答内容（至少10个字）'); return; }
+  var btn = this; btn.disabled = true;
+  document.getElementById('loading').classList.add('on');
+  document.getElementById('busyTxt').style.display = '';
+  showErr('');
+  var cfg = TI[cur];
+  var msgs = [{ role: 'system', content: cfg.sys }, { role: 'user', content: input }];
+  fetch('https://api.ycgongkao.top/api/ai/chat?via=deepseek', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model: 'deepseek-chat', temperature: 0.4, messages: msgs })
+  }).then(function(r){
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function(j){
+    var text = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
+    if (!text || text.length < 30) throw new Error('AI 返回为空，请重试');
+    /* 提取【总分】分数作为顶部大分 */
+    var scoreMatch = text.match(/【综合评分】[\s\S]{0,30}?(\d{2,3})\s*分/) || text.match(/(\d{2,3})\s*[分]?$/);
+    var dims = (text.match(/【分维度评分】[\s\S]*?(?=【|$)/) || [''])[0]
+      .split('\n').filter(function(l){ return /\%/.test(l) || /：\s*\d+/.test(l); })
+      .slice(0,5).map(function(l){
+        var m = l.match(/([^：\s]{2,8})[：:]\s*(\d+)/);
+        return m ? { n: m[1], pct: Math.min(parseInt(m[2])/20, 1) } : null;
+      }).filter(Boolean);
+    if (!dims.length) dims = [{ n: '综合', pct: 0.6 }];
+    store[cur] = store[cur] || [];
+    store[cur].unshift({
+      title: cfg.title.replace(' AI 智能分析','').replace(' AI 智能批改','').replace(' AI 补练','') + ' · ' + (input.slice(0,14)),
+      time: new Date().toLocaleString('zh-CN', {month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}),
+      score: scoreMatch ? scoreMatch[1] : '',
+      dims: dims, body: text, src: input
+    });
+    localStorage.setItem('yc_ai_review', JSON.stringify(store));
+    renderRecs();
+    document.getElementById('loading').classList.remove('on');
+    document.getElementById('busyTxt').style.display = 'none';
+    btn.disabled = false;
+    document.getElementById('input').value = '';
+    window.scrollTo({ top: document.getElementById('recList').offsetTop - 80, behavior: 'smooth' });
+  }).catch(function(err){
+    document.getElementById('loading').classList.remove('on');
+    document.getElementById('busyTxt').style.display = 'none';
+    btn.disabled = false;
+    showErr('AI 服务暂不可用（' + err.message + '），请稍后重试。');
+  });
+});
+
+function showErr(msg){ var e = document.getElementById('err'); e.style.display = msg ? 'block' : 'none'; e.textContent = msg; }
+
+switchTab('xingce');
+renderRecs();
+</script>
+</body>
+</html>
