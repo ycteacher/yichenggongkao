@@ -115,6 +115,31 @@
     /* 「申论考什么」温馨提示占满整行，不进题目三列网格 */
     .sl-list .sl-guide{grid-column:1/-1;}
   }
+  /* —— AI 深度批阅富文本渲染（逐句标红/红圈关键词/建议折叠卡）—— */
+  .ai-rich .ai-sec{margin:14px 0 6px;font-size:14px;font-weight:800;color:#7C3AED;display:flex;align-items:center;gap:6px;}
+  .ai-rich .ai-sec::before{content:'';width:4px;height:14px;border-radius:2px;background:#7C3AED;display:inline-block;}
+  .ai-rich p.ai-line{margin:6px 0;font-size:13px;line-height:2;color:#3B3730;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;}
+  .ai-rich .ai-kw{color:#c8102e;border:1.5px solid #c8102e;border-radius:999px;padding:0 7px;font-weight:700;font-size:12px;white-space:nowrap;display:inline-block;line-height:1.6;margin:0 2px;vertical-align:baseline;}
+  .ai-rich .sen-card{border:1px solid #E7E0D2;border-left:4px solid #B7AB90;border-radius:10px;padding:10px 12px;margin:8px 0;background:#FCFAF5;}
+  .ai-rich .sen-card .sen-q{font-size:13px;font-weight:700;color:#3B3730;line-height:1.9;word-break:break-word;overflow-wrap:anywhere;}
+  .ai-rich .sen-card .sen-cmt{font-size:12px;line-height:1.9;color:#6B6558;margin-top:4px;word-break:break-word;overflow-wrap:anywhere;}
+  .ai-rich .sen-card.sen-good{border-left-color:#1E8E3E;background:#F3FAF3;}
+  .ai-rich .sen-card.sen-good .sen-mark{color:#1E8E3E;font-weight:800;}
+  .ai-rich .sen-card.sen-warn{border-left-color:#E8A200;background:#FFFAF0;}
+  .ai-rich .sen-card.sen-warn .sen-mark{color:#B97D00;font-weight:800;}
+  .ai-rich .sen-card.sen-bad{border-left-color:#c8102e;background:#FFF5F4;}
+  .ai-rich .sen-card.sen-bad .sen-q{color:#8f0d22;}
+  .ai-rich .sen-card.sen-bad .sen-mark{color:#c8102e;font-weight:800;}
+  .ai-rich .sen-card.sen-flat{border-left-color:#B7AB90;}
+  .ai-rich .sen-card.sen-flat .sen-mark{color:#8A8378;font-weight:800;}
+  .ai-rich .adv-card{border:1px solid #E7E0D2;border-radius:12px;background:#FCFAF5;margin:10px 0;overflow:hidden;}
+  .ai-rich .adv-hd{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;cursor:pointer;user-select:none;}
+  .ai-rich .adv-hd .ai-sec{margin:0;}
+  .ai-rich .adv-toggle{font-size:12px;font-weight:700;color:#7C3AED;background:#F3EEFC;border:1px solid #DDD2F5;border-radius:999px;padding:3px 12px;transition:background .2s;}
+  .ai-rich .adv-toggle:hover{background:#EBE3F9;}
+  .ai-rich .adv-body{max-height:0;overflow:hidden;transition:max-height .45s ease, padding .45s ease;padding:0 14px;}
+  .ai-rich .adv-card.open .adv-body{max-height:1200px;padding:2px 14px 12px;}
+  .ai-rich .adv-card.open .adv-toggle{background:#F3EEFC;}
 </style>
 <style>
 @media (min-width:1024px){
@@ -717,6 +742,78 @@
     }catch(e){ if(!done){done=true;clearTimeout(timer);fail('调用失败');} }
   }
 
+  /* —— AI 批阅富文本渲染助手（逐句标红/红圈关键词/建议折叠卡）—— */
+  function aiKw(html){
+    /* 红圈关键词：点评与建议中的关键术语用红色圆角圈注（单趟替换，长短词按序优先） */
+    var KWS = ['未踩点','部分命中','未命中','采分点','规范词','口语化','偏短','冗余','跑题','超字数','扣分','书面语','分条作答','总括词','分条','命中','要点'];
+    return html.replace(new RegExp(KWS.join('|'),'g'), function(m){ return '<span class="ai-kw">'+m+'</span>'; });
+  }
+  function aiSecTitle(t){
+    return '<div class="ai-sec">' + esc(t) + '</div>';
+  }
+  function parseSenLine(line){
+    /* 形如 1. 「句子」✓/△/○/× 点评内容 */
+    var m = line.match(/^\d+\.\s*「(.+?)」\s*([✓△○×✗√])([\s\S]*)$/);
+    if(!m) return null;
+    return {q:m[1], mark:m[2], cmt:m[3].trim()};
+  }
+  function senCardClass(mark){
+    if(mark==='✓'||mark==='√') return 'sen-good';
+    if(mark==='△') return 'sen-warn';
+    if(mark==='×'||mark==='✗') return 'sen-bad';
+    return 'sen-flat';
+  }
+  function renderAiRich(text){
+    var lines = text.split('\n');
+    var html = '<div class="ai-rich">';
+    var inAdv = false, advBuf = [];
+    var flushAdv = function(){
+      if(!advBuf.length) return;
+      html += '<div class="adv-card" data-adv>'
+        + '<div class="adv-hd"><div class="ai-sec">优先改进建议</div><span class="adv-toggle">展开建议</span></div>'
+        + '<div class="adv-body">' + advBuf.join('') + '</div></div>';
+      advBuf = [];
+    };
+    for(var i=0;i<lines.length;i++){
+      var line = lines[i];
+      if(!line.trim()){ continue; }
+      var secM = line.match(/^【(.+?)】\s*(.*)$/);
+      var senM = parseSenLine(line);
+      if(secM){
+        flushAdv(); inAdv = false;
+        var secName = secM[1], rest = secM[2].trim();
+        if(secName.indexOf('优先改进')>=0 || secName.indexOf('改进')>=0 || secName.indexOf('提升方向')>=0){
+          inAdv = true;
+          if(rest) advBuf.push('<p class="ai-line">'+aiKw(esc(rest))+'</p>');
+          continue;
+        }
+        html += aiSecTitle('【'+secName+'】' + (rest?esc(rest):''));
+        continue;
+      }
+      if(inAdv){
+        /* 建议条目：编号行加粗，其余原样 */
+        var advM = line.match(/^(\d+\.|·|①|②|③|④|⑤|⑥)(.*)$/);
+        if(advM) advBuf.push('<p class="ai-line"><strong>'+esc(advM[1])+'</strong>'+aiKw(esc(advM[2]))+'</p>');
+        else advBuf.push('<p class="ai-line">'+aiKw(esc(line))+'</p>');
+        continue;
+      }
+      if(senM){
+        var cls = senCardClass(senM.mark);
+        html += '<div class="sen-card '+cls+'">'
+          + '<div class="sen-q"><span class="sen-mark">'+esc(senM.mark)+'</span> 「'+esc(senM.q)+'」</div>'
+          + '<div class="sen-cmt">'+aiKw(esc(senM.cmt))+'</div></div>';
+        continue;
+      }
+      /* 普通行：编号行加粗编号 */
+      var numM = line.match(/^(\d+\.)\s*(.*)$/);
+      if(numM) html += '<p class="ai-line"><strong>'+esc(numM[1])+'</strong> '+aiKw(esc(numM[2]))+'</p>';
+      else html += '<p class="ai-line">'+aiKw(esc(line))+'</p>';
+    }
+    flushAdv();
+    html += '</div>';
+    return html;
+  }
+
   function renderAiBox(ai){
     var box = document.getElementById('aiBox');
     if(!box) return;
@@ -726,12 +823,20 @@
     html += '<p style="margin:0;font-size:15px;font-weight:800;">✦ AI 深度批阅 · 逐句点评 <span class="tag" style="background:#7C3AED;color:#fff;">判分方式② AI 判分</span></p>';
     html += '<span class="ai-badge">' + esc(ai.src) + '</span></div>';
     html += '<p style="margin:6px 0 0;font-size:11px;color:#B9A98F;">' + esc(ai.at||'') + ' · ' + (online?'由在线大模型生成':'由内置阅卷引擎按考试采分点标准生成') + '</p>';
-    html += '<pre class="prompt" style="margin-top:12px;line-height:2;font-size:13px;">' + esc(ai.text) + '</pre>';
+    html += renderAiRich(ai.text);
     html += '<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">';
     html += '<button id="aiCopy" class="btn-primary" style="flex:1;">复制点评</button>';
     html += '<button id="aiCfgBtn" class="btn-ghost">⚙ 设置在线AI（可选）</button>';
     html += '</div></div>';
     box.innerHTML = html;
+    /* 建议折叠卡：点击标题或按钮展开/收起（S06） */
+    box.querySelectorAll('.adv-card').forEach(function(card){
+      var toggle = function(){ card.classList.toggle('open');
+        var t = card.querySelector('.adv-toggle');
+        if(t) t.textContent = card.classList.contains('open') ? '收起' : '展开建议';
+      };
+      card.querySelector('.adv-hd').onclick = toggle;
+    });
     var pr = box.closest('.sl-practice'); if(pr) pr.classList.add('sl-reviewed');
     document.getElementById('aiCopy').onclick = function(){
       var done = function(){ this.textContent='已复制 ✓'; }.bind(this);
