@@ -79,7 +79,8 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v473→v474：网页版加宽+图推3D主界面传图入口（12-19凌晨站长令）——①suishang-listen/ai-review 1280→1560、zhishi-moxie 1400→1560、shenlun-words 960→1560（网格总览桌面4列，≤1280回3列）；②tuiliu-3d.html 顶栏模式区右侧新增「📷 上传题图」主界面按钮（电脑端可见），点击打开AI拆题面板并拉起选图，复用原有框选裁剪/AI请求/载入3D流程，逻辑零新增；功能与localStorage键零改动 */
 /* v482→v483：河南专区本页刷题（2026-12-19 站长令）——henan/index.html：入口卡放宽留白、年份快选整行删除、「开始刷河南真题」改「开始刷题」大按钮且不再跳主站 #/qbank（本页覆盖层直接开刷：模块快选+Fisher-Yates真随机+点击判分+解析与来源+成绩页再来一轮）；新增 henan/hn-questions.json（336道河南真题，自题库分片原样抽取，题目数据零改动）；绿卡介绍精简去重。仅动 henan/index.html/henan/hn-questions.json/sw.js 版本号，主站 index.html 与题库分片零改动 */
 /* v483→v484：注册面板新增「专属邀请码」选填输入框（2026-12-19 站长令）——yc-account.js v23→v24，index.html 引用 v=23→v=24；选填不拦注册，本地账号 inv 与注册台账 iv 各存一份，登录接回不覆盖；题目数据零改动 */
-var CACHE = 'yc-static-v486';
+/* v486→v487：第二次模考（12·20 17:00）上线（2026-12-20 站长令）——①kaoshi.html 换第二次模考卷（130题：常识20/言语40/数量10/判断30/图推10/资料20，2024-2026真题为主，图推真题回填批次COS图，资料分析纯文字真题），开考时间 2026-12-20T17:00~19:00，标题改「第二次模考大赛（12·20）·国考标准卷」，顶部导航下新增实时倒计时条+「开始考试」大按钮（未到点提示「还没到开考时间，今天17:00准时开考，先去刷题热热身」，到点走原报名手机号进场逻辑）；②index.html 仅加一行引用 assets/yc-mockpush.js（全站高频弹窗：未报名且未点「我不想参加本次考试」者进站必弹+每3分钟可再弹，实时倒计时+立即报名跳mokao.html#baoming，yc-mock2-optout 永久关闭，已报名不弹）；③mokao.html 报名成功卡片加默认赠品文案「3天价值499元课程+备考资料包+老师专属一对一备考计划辅导」；④OFFSHELL 预缓存补 kaoshi.html/mokao.html/assets/yc-mockpush.js；题目数据零改动（整卷替换为第二次模考新卷） */
+var CACHE = 'yc-static-v487';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
@@ -105,7 +106,7 @@ self.addEventListener('message', function (e) {
 
 /* P1-3 离线壳：install 预缓存最小离线资源（首页HTML＋base.js＋样式＋图标，约0.5MB），
    断网首开也能渲染出页面与失败提示，不再白屏；逐项容错，任一失败不阻塞安装。 */
-var OFFSHELL = ['./index.html', './base.js', './assets/index-C2M5URtc.css', './assets/ycicon-192-a.png', './assets/yc-track.js', './assets/yc-account.js', './assets/yc-xczc.js', './assets/yc-xczc.css', './assets/yc-henan.js', './offline.html', './shenlun-words.html', './suishang-listen.html', './ai-review.html', './tuiliu-3d.html', './assets/data/shenlun-words.json', './shenlun-fanwen.html', './shenlun-jbg.html', './shenlun-gongwen.html', './zhishi-moxie.html'];
+var OFFSHELL = ['./index.html', './base.js', './assets/index-C2M5URtc.css', './assets/ycicon-192-a.png', './assets/yc-track.js', './assets/yc-account.js', './assets/yc-xczc.js', './assets/yc-xczc.css', './assets/yc-henan.js', './offline.html', './shenlun-words.html', './suishang-listen.html', './ai-review.html', './tuiliu-3d.html', './assets/data/shenlun-words.json', './shenlun-fanwen.html', './shenlun-jbg.html', './shenlun-gongwen.html', './zhishi-moxie.html', './kaoshi.html', './mokao.html', './assets/yc-mockpush.js'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(self.skipWaiting()); /* 12-12质检：跳过等待立即接管，用户刷新即可用新版 */
