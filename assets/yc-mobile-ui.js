@@ -151,6 +151,38 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     { t: '速算特训', d: '草稿验算 + AI 圈错', ic: '⚡', fn: function () { proxyEntry('速算特训'); } }
   ];
 
+  /* ---------- 模考大赛横条（12-20站长令：置顶+进入考场直达，与PC端 yc-mock-card 同款信息） ---------- */
+  function buildMockBar() {
+    var bar = el('div', 'ycmb-mock-bar');
+    bar.innerHTML = '<span class="ic">🏆</span>' +
+      '<div class="tx"><b>模考大赛·今天 17:00 开考 <span class="cd">…</span></b>' +
+      '<span class="sub">130题全真模考 · 19:00收卷 · 抽10名送1980元技巧课</span></div>' +
+      '<span class="btn-exam">进入考场 ›</span><span class="btn-sign">报名 ›</span>';
+    /* 报名截止倒计时（16:50），截止后报名按钮置灰 */
+    (function () {
+      var DEADLINE = new Date('2026-12-20T16:50:00+08:00').getTime();
+      var cd = bar.querySelector('.cd');
+      var sign = bar.querySelector('.btn-sign');
+      function tick() {
+        if (!bar.parentNode) return;
+        var left = DEADLINE - Date.now();
+        if (left <= 0) {
+          if (cd) cd.textContent = '报名已截止';
+          if (sign) { sign.textContent = '已截止'; sign.style.opacity = '.6'; sign.style.pointerEvents = 'none'; }
+          return;
+        }
+        var h = Math.floor(left / 3600000), m = Math.floor(left % 3600000 / 60000);
+        if (cd) cd.textContent = '距报名截止 ' + (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+      }
+      tick();
+      setInterval(tick, 30000);
+    })();
+    bar.querySelector('.btn-exam').addEventListener('click', function (e) { e.stopPropagation(); location.href = './kaoshi.html'; });
+    bar.querySelector('.btn-sign').addEventListener('click', function (e) { e.stopPropagation(); location.href = './mokao.html'; });
+    bar.addEventListener('click', function () { location.href = './mokao.html'; });
+    return bar;
+  }
+
   /* ---------- 「我们是谁」横幅（12-18站长令：与PC端 buildWhoBar 同款，手机端独立实现） ---------- */
   function buildWhoBar() {
     var whoBar = el('section', 'yc-who-bar ycmb-who-bar');
@@ -191,6 +223,9 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
       refs.card.style.transform = 'scale(.98)';
       setTimeout(function () { refs.card.style.transform = ''; }, 220);
     });
+
+    /* 模考大赛横条（12-20站长令：置顶第一位，含进入考场直达入口） */
+    home.appendChild(buildMockBar());
 
     /* 「我们是谁」横幅（12-18站长令：手机端应用主页顶部，与PC三处触发对齐，点击直达团队页） */
     home.appendChild(buildWhoBar());
