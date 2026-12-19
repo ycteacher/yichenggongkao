@@ -172,6 +172,10 @@ if('serviceWorker' in navigator){var __swr=false;navigator.serviceWorker.addEven
       </div>
       <div class="figbox" id="figBox"></div>
       <div class="switchrow" id="labelRow"><input type="checkbox" id="labelChk" checked><label for="labelChk">在立方体上显示面标签（A–F）</label></div>
+      <div class="switchrow" id="oppDemoRow" style="display:flex;align-items:center;gap:10px;margin-top:6px;">
+        <button class="cbtn" id="oppDemoBtn" style="min-width:120px;padding:6px 14px;font-weight:700;">对面规律演示</button>
+        <span id="oppDemoLab" style="font-size:13px;color:#8A8378;">点一下，看哪两个面是对面（隔一个面）</span>
+      </div>
       <div class="ctrl" id="foldCtrl">
         <span class="lab">展开</span>
         <input type="range" class="fold-slider" id="foldSlider" min="0" max="100" value="100">
@@ -265,6 +269,8 @@ var TEMPLATES = [
   {name:'1-4-1 ⑦', net:[[1,0],[0,1],[1,1],[2,1],[3,1],[2,0]]}
 ];
 var curTpl = 0, labelsOn = true;
+var cubeFaces = [];   /* G05：当前立方体各面 {label, group, mesh, hl} */
+var oppDemo = { on:false, timer:null, step:0, pairs:[] };   /* G05：对面规律演示状态 */
 
 /* ==================== 三视图示例组合体 ==================== */
 var VIEW_SAMPLES = [
@@ -451,20 +457,24 @@ function init3D(){
   dragGroup = new THREE.Group(); scene.add(dragGroup);
   sizeCanvas();
   var dragging = false, lx=0, ly=0;
-  c3d.addEventListener('pointerdown', function(e){ dragging=true; lx=e.clientX; ly=e.clientY; });
-  window.addEventListener('pointerup', function(){ dragging=false; });
+  window.tui3dState = { lastInteract: performance.now(), dragging:false };   /* G06 待机自转全局状态 */
+  function markInteract(){ window.tui3dState.lastInteract = performance.now(); }
+  c3d.addEventListener('pointerdown', function(e){ dragging=true; window.tui3dState.dragging=true; lx=e.clientX; ly=e.clientY; markInteract(); });
+  window.addEventListener('pointerup', function(){ dragging=false; window.tui3dState.dragging=false; markInteract(); });
   window.addEventListener('pointermove', function(e){
     if(!dragging) return;
     dragGroup.rotation.y += (e.clientX-lx)*0.011;
     dragGroup.rotation.x += (e.clientY-ly)*0.011;
     dragGroup.rotation.x = Math.max(-1.5, Math.min(1.5, dragGroup.rotation.x));
     lx=e.clientX; ly=e.clientY;
+    markInteract();
   });
   c3d.addEventListener('wheel', function(e){
     e.preventDefault();
     camDist = Math.max(3, Math.min(9, camDist + (e.deltaY>0?0.4:-0.4)));
-    updateZoomLab();
+    updateZoomLab(); markInteract();
   }, {passive:false});
+  window.tui3dMarkInteract = markInteract;   /* 供其他交互（点面/切模板）复位待机计时 */
   requestAnimationFrame(loop);
 }
 function sizeCanvas(){
@@ -483,6 +493,12 @@ function updateZoomLab(){
 }
 function loop(){
   requestAnimationFrame(loop);
+  /* G06 待机自转：5秒无操作且未在演示时缓慢自转，拖动/缩放立即停 */
+  var st = window.tui3dState;
+  if (st && performance.now() - st.lastInteract > 5000 && !st.dragging && !(typeof oppDemo !== 'undefined' && oppDemo.on)) {
+    dragGroup.rotation.y += 0.0035;
+    dragGroup.rotation.x = Math.max(-1.5, Math.min(1.5, dragGroup.rotation.x + Math.sin(performance.now()/4000)*0.0006));
+  }
   camera.position.set(camDist*0.62, camDist*0.52, camDist*0.78);
   camera.lookAt(0,0,0);
   renderer.render(scene, camera);
@@ -496,12 +512,15 @@ function clearScene(){
 /* ==================== 折叠工作台 ==================== */
 function buildCube(net, faces){
   clearScene();
+  if (typeof oppDemo !== 'undefined' && oppDemo.on) oppDemoStop('已切换图形，演示停止');   /* G05：换模板先停演示 */
+  cubeFaces = [];   /* G05：记录每个面的标签与组，供对面规律演示用 */
   var key = function(c){ return c[0]+','+c[1]; };
   var cellMap = {};
   net.forEach(function(c){ cellMap[key(c)] = c; });
   var root = new THREE.Group();
   root.position.set(0,0,0.5);
   dragGroup.add(root);
+  cubeFaces.push({label:faces[key(net[0])]||'', group:root, mesh:null, hl:null});   /* G05：基准面也参与对面配对 */
   var parentNode = {}; parentNode[key(net[0])] = {group:root, cell:net[0]};
   var queue = [net[0]];
   while(queue.length){
@@ -525,6 +544,7 @@ function buildCube(net, faces){
         new THREE.EdgesGeometry(new THREE.PlaneGeometry(1,1)),
         new THREE.LineBasicMaterial({color:0xb7ab90}));
       faceGroup.add(edges);
+      cubeFaces.push({label:faces[nk]||'', group:faceGroup, mesh:mesh, hl:null});
       foldPivots.push(pivot);
       foldAxes.push(new THREE.Vector3(dd[2]==='x'?1:0, dd[2]==='y'?1:0, 0));
       foldSigns.push(dd[3]);
@@ -567,6 +587,74 @@ document.getElementById('resetView').addEventListener('click', function(){
 document.getElementById('labelChk').addEventListener('change', function(){
   labelsOn = this.checked;
   if (curMode === 'fold') loadTpl(curTpl);
+});
+/* ==================== G05 对面规律演示 ==================== */
+function oppDemoClearHl(){
+  cubeFaces.forEach(function(f){
+    if(f.hl){ f.group.remove(f.hl); f.hl = null; }
+  });
+}
+function oppDemoStop(msg){
+  oppDemo.on = false;
+  if(oppDemo.timer){ clearInterval(oppDemo.timer); oppDemo.timer = null; }
+  oppDemoClearHl();
+  document.getElementById('oppDemoBtn').textContent = '对面规律演示';
+  document.getElementById('oppDemoLab').textContent = msg || '点一下，看哪两个面是对面（隔一个面）';
+  if (window.tui3dMarkInteract) window.tui3dMarkInteract();
+}
+function oppDemoStart(){
+  if(!has3D || curMode !== 'fold' || !cubeFaces.length){ return; }
+  /* 展开状态看不到对面关系，先折成立方体 */
+  if (foldT < 0.99){ animateFold(1); }
+  /* 按世界法向配对真实对面：法向相反的两个面是对面
+     折叠动画未完成时法向还不对，临时按折好状态(foldT=1)计算配对，再还原现场 */
+  var savedFoldT = foldT;
+  foldT = 1; applyFold();
+  scene.updateMatrixWorld(true);
+  var q = new THREE.Quaternion(), n = new THREE.Vector3();
+  var infos = cubeFaces.map(function(f){
+    f.group.getWorldQuaternion(q);
+    n.set(0,0,1).applyQuaternion(q);
+    return { label:f.label, nx:n.x, ny:n.y, nz:n.z };
+  });
+  var pairs = [];
+  for(var i=0;i<infos.length;i++){
+    for(var j=i+1;j<infos.length;j++){
+      var dot = infos[i].nx*infos[j].nx + infos[i].ny*infos[j].ny + infos[i].nz*infos[j].nz;
+      if(dot < -0.98) pairs.push([infos[i].label, infos[j].label]);
+    }
+  }
+  foldT = savedFoldT; applyFold();   /* 还原折叠现场，动画继续 */
+  if(!pairs.length){ document.getElementById('oppDemoLab').textContent='先把展开图折起来，再看对面规律'; return; }
+  oppDemo.on = true; oppDemo.pairs = pairs; oppDemo.step = 0;
+  document.getElementById('oppDemoBtn').textContent = '停止演示';
+  if (window.tui3dMarkInteract) window.tui3dMarkInteract();
+  var showPair = function(){
+    oppDemoClearHl();
+    if(oppDemo.step >= oppDemo.pairs.length){
+      /* 一轮结束，重来（演示中持续循环，点停止退出） */
+      oppDemo.step = 0;
+    }
+    var pr = oppDemo.pairs[oppDemo.step];
+    cubeFaces.forEach(function(f){
+      if(f.label === pr[0] || f.label === pr[1]){
+        var hl = new THREE.Mesh(
+          new THREE.PlaneGeometry(1,1),
+          new THREE.MeshBasicMaterial({color:0xc8102e, transparent:true, opacity:0.45, side:THREE.DoubleSide})
+        );
+        hl.position.z = 0.012;
+        f.group.add(hl); f.hl = hl;
+      }
+    });
+    document.getElementById('oppDemoLab').textContent = '对面组合：' + pr[0] + ' ↔ ' + pr[1] + '（隔一个面 / Z字形两端）';
+    oppDemo.step++;
+  };
+  showPair();
+  oppDemo.timer = setInterval(showPair, 1600);
+}
+document.getElementById('oppDemoBtn').addEventListener('click', function(){
+  if(oppDemo.on) oppDemoStop();
+  else oppDemoStart();
 });
 function tplFaces(net){
   var f = {};
@@ -983,6 +1071,8 @@ function setMode(id){
   var isCut = (id === 'cut'), isView = (id === 'view'), isAsm = (id === 'assemble');
   document.getElementById('tplRow').style.display = isFold ? '' : 'none';
   document.getElementById('labelRow').style.display = isFold ? '' : 'none';
+  document.getElementById('oppDemoRow').style.display = isFold ? 'flex' : 'none';
+  if (!isFold && typeof oppDemo !== 'undefined' && oppDemo.on) oppDemoStop('已切换模式，演示停止');
   document.getElementById('foldCtrl').style.display = (isFold || isDrill) ? '' : 'none';
   document.getElementById('cutCtrl').style.display = isCut ? '' : 'none';
   document.getElementById('sideNet').style.display = (isFold || isDrill) ? '' : 'none';
