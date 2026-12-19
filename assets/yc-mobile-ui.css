@@ -320,6 +320,32 @@
   .ycmb-wide.ycmb-hot .ct { color: rgba(255, 255, 255, .82); }
   .ycmb-wide.ycmb-hot .ar { color: rgba(255, 255, 255, .9); }
   .ycmb-wide.ycmb-hot .ic { font-size: 24px; }
+  /* 菜鸟专区双入口卡（12-19站长令：两专区合并一处，颜色区分一眼可感知） */
+  .ycmb-newbie {
+    margin-top: var(--mb-gap);
+    background: var(--mb-card);
+    border: 1px solid var(--mb-border);
+    border-radius: var(--mb-radius);
+    box-shadow: var(--mb-shadow);
+    padding: 12px 12px 12px;
+  }
+  .ycmb-nb-head { display: flex; align-items: baseline; gap: 8px; padding: 0 4px 10px; }
+  .ycmb-nb-head b { font-size: 15px; font-weight: 800; color: var(--mb-navy); }
+  .ycmb-nb-head span { font-size: 11px; color: #8A94A6; }
+  .ycmb-nb-row { display: flex; gap: 10px; }
+  .ycmb-nb-btn {
+    flex: 1 1 0; min-width: 0;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+    border: none; border-radius: 12px; padding: 12px 12px;
+    color: #fff; text-align: left; cursor: pointer;
+    transition: transform .2s ease;
+  }
+  .ycmb-nb-btn:active { transform: scale(.97); }
+  .ycmb-nb-btn .ic { font-size: 20px; }
+  .ycmb-nb-btn .nm { font-size: 14.5px; font-weight: 800; }
+  .ycmb-nb-btn .ct { font-size: 10.5px; opacity: .88; line-height: 1.4; }
+  .ycmb-nb-btn.sl { background: linear-gradient(135deg, #1E40AF, #3B82F6); box-shadow: 0 3px 10px rgba(59, 130, 246, .3); }
+  .ycmb-nb-btn.zl { background: linear-gradient(135deg, #2E8B62, #3e9b6e); box-shadow: 0 3px 10px rgba(62, 155, 110, .3); }
   .ycmb-badge {
     flex: none;
     min-width: 20px;
