@@ -1,4 +1,4 @@
-/* yc-account.js v23: 昵称补设先查云端——换设备/重登录后本地昵称为空时先从云端用户池接回，云端确实没有才弹补设弹窗，修复「每次登录都逼改名字」（12-18 站长令）；历史v22: 存量账号昵称补设——已注册无昵称的账号打开时弹一次补设（可暂缓24小时），后台学生档案不再出现「未设置昵称」的注册学生（12-17）；历史v21: 密码登录上线——登录=手机号+密码；老账号首次用需先设密码（不设置无法登录，与免费使用权限相关）；新用户注册必设密码；忘记密码引导联系站长微信重置；短信验证码接口后端就绪待签名报备（v19: 退出登录补清本机积分（yicheng-gk-points-v1 / points-chk），未登录不显示积分数值（12-11 站长令）；v18: cloudPut online 线 GET 拼 URL 改表单 POST（无尾斜杠 /update）——共享池超 3.2 万字符后 GET 被服务器掐断，12-05 起注册台账与注册建档写入全失败、名册冻结（v17: 退出登录补清 Cookie 兜底副本（ycgk.acc.v1）与 yicheng-gk-user-v1 显示兜底——修复「退出后一刷新老账号原样回来、安卓换号切不过去」（v16 兜底恢复逻辑与退出清理未同步导致）；v16: Cookie 兜底——部分学生浏览器「每次关闭清空 localStorage」，账号与同步码丢失导致反复登录、积分清零、弹窗重弹。现写账号时同步写一份 Cookie 副本（180 天，不含明文手机号），localStorage 缺失时从 Cookie 恢复账号并接回同步码，走既有云端绑定自愈合并，学生无感
+/* yc-account.js v24: 注册面板新增「专属邀请码」选填输入框（2026-12-19 站长令）——课上发码当钩子，写错不拦注册只做记录：本地账号 inv 字段与注册台账 iv 字段各存一份，登录接回不覆盖台账已有码；历史v23: 昵称补设先查云端——换设备/重登录后本地昵称为空时先从云端用户池接回，云端确实没有才弹补设弹窗，修复「每次登录都逼改名字」（12-18 站长令）；历史v22: 存量账号昵称补设——已注册无昵称的账号打开时弹一次补设（可暂缓24小时），后台学生档案不再出现「未设置昵称」的注册学生（12-17）；历史v21: 密码登录上线——登录=手机号+密码；老账号首次用需先设密码（不设置无法登录，与免费使用权限相关）；新用户注册必设密码；忘记密码引导联系站长微信重置；短信验证码接口后端就绪待签名报备（v19: 退出登录补清本机积分（yicheng-gk-points-v1 / points-chk），未登录不显示积分数值（12-11 站长令）；v18: cloudPut online 线 GET 拼 URL 改表单 POST（无尾斜杠 /update）——共享池超 3.2 万字符后 GET 被服务器掐断，12-05 起注册台账与注册建档写入全失败、名册冻结（v17: 退出登录补清 Cookie 兜底副本（ycgk.acc.v1）与 yicheng-gk-user-v1 显示兜底——修复「退出后一刷新老账号原样回来、安卓换号切不过去」（v16 兜底恢复逻辑与退出清理未同步导致）；v16: Cookie 兜底——部分学生浏览器「每次关闭清空 localStorage」，账号与同步码丢失导致反复登录、积分清零、弹窗重弹。现写账号时同步写一份 Cookie 副本（180 天，不含明文手机号），localStorage 缺失时从 Cookie 恢复账号并接回同步码，走既有云端绑定自愈合并，学生无感
    v15: 注册修复+面板改进——①cloudGet 区分「键不存在」与「网络故障」（v14 误判空响应为故障，12-01 18:02 起新用户全部注册失败，本版修复）；②账号面板补「退出登录」入口（与同步面板同款逻辑，两处都有退出）；③登录/注册页签对调，登录在前、注册在后；④首访强制公告弹窗下架（用户明确要求）
    v14: 同步检修——①注册/登录查云端绑定时网络失败改为重试+明确报错（fail-closed，杜绝网络抖动窗口生成新学习码造成一号两码数据分家）；②启动自愈：本机同步码与云端绑定不一致时（历史裂号设备）自动改绑到绑定码并触发拉取合并，老数据接回
    v12: 注册/登录面板拆双页签——「注册（新用户）」与「登录（老账号）」独立入口，登录只填手机号即接回账号；登录模式填到未注册手机号时自动切回注册视图并预填手机号
@@ -199,6 +199,8 @@
         var old=pool.r[key16]||{};
         var rec={t:old.t||Date.now(),p:prov||old.p||'',s:(src&&src.pv!==undefined)?src:(old.s||{}),e:e||old.e||''};
         if(extra){ if(extra.pt)rec.pt=extra.pt; if(extra.ip)rec.ip=extra.ip; }
+        /* 专属邀请码：新注册记录手填码；登录接回保留台账已有码，不覆盖 */
+        rec.iv=extra.iv||old.iv||'';
         pool.r[key16]=rec;
         cloudPut(REG_KEY,JSON.stringify(pool),function(){
           cloudGet(REG_KEY,function(e2,t2){
@@ -487,7 +489,7 @@
   /* ---------- 注册 / 登录主流程 ---------- */
   var regBusy=false;
   var regViewSwitch=null; /* 登录模式发现未注册手机号时，切回注册视图并预填手机号（openPanel 内赋值） */
-  function doRegister(phone,btn,err,nick,loginMode,pw){
+  function doRegister(phone,btn,err,nick,loginMode,pw,inviteIn){
     if(regBusy)return; regBusy=true;
     var done=function(){ regBusy=false; if(btn)btn.disabled=false; };
     if(btn){btn.disabled=true;btn.textContent='提交中…';}
@@ -546,7 +548,7 @@
           setSyncCode(code);
         }
         /* 本地留底：完整手机号只存学生本机（localStorage），不上传云端；云端仍只存哈希+尾号 */
-        var acc={v:2,md5:h,ph:phone,tail:tail,prov:prov,ts:bindTs||Date.now(),code:code,inv:invParam()||'',nick:nick||(prevAcc&&prevAcc.nick)||''};
+        var acc={v:2,md5:h,ph:phone,tail:tail,prov:prov,ts:bindTs||Date.now(),code:code,inv:(inviteIn&&String(inviteIn).slice(0,20))||invParam()||'',nick:nick||(prevAcc&&prevAcc.nick)||''};
         saveAcc(acc);
         /* 迁移记录：旧键清点挂载，不删不覆盖 */
         var n=0;
@@ -556,7 +558,7 @@
         cloudPut(BIND_PRE+h,JSON.stringify({c:code,ts:Date.now()}),function(){});
         bkEncrypt(phone,function(ct){
           fetchIP(function(ip){
-            regPut(key16,prov,landSrc(),ct,{pt:phone,ip:ip},function(){});
+            regPut(key16,prov,landSrc(),ct,{pt:phone,ip:ip,iv:(inviteIn||'')},function(){});
           });
         });
         /* 写入密码（必填，注册面板已校验）；失败不阻断注册，登录时会再引导。
@@ -831,6 +833,7 @@
           '<input id="ycAccNick" placeholder="* 昵称（必填，2-20字，与老师送分匹配用）" maxlength="20" autocomplete="off">'+
           '<input id="ycAccPw" type="password" placeholder="* 设置密码（必填，6-32位，用于以后登录）" autocomplete="new-password">'+
           '<input id="ycAccPw2" type="password" placeholder="* 再次输入密码确认（必填）" autocomplete="new-password">'+
+          '<input id="ycAccInvite" placeholder="专属邀请码（选填，课上老师发的同学填写）" maxlength="20" autocomplete="off">'+
           '<button class="yc-acc-btn main" id="ycAccOk">注册</button>'+
         '</div>'+
         '<div id="yc-acc-err"></div>'+
@@ -856,12 +859,14 @@
         var nk=sanitizeNick($('ycAccNick')&&$('ycAccNick').value||'');
         var pw=($('ycAccPw')&&$('ycAccPw').value||'');
         var pw2=($('ycAccPw2')&&$('ycAccPw2').value||'');
+        /* 专属邀请码（选填）：课上老师发的码，写错不拦注册，只做记录；字母数字归一化存大写 */
+        var ivIn=($('ycAccInvite')&&$('ycAccInvite').value||'').trim().toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,20);
         if(!/^1\d{10}$/.test(p1)){if(err)err.textContent='请输入 11 位、以 1 开头的手机号';return}
         if(p1!==p2){if(err)err.textContent='两次输入不一致，请重新确认';return}
         if(pw.length<6||pw.length>32){if(err)err.textContent='密码需 6-32 位（新用户注册必须设置密码，用于以后登录）';return}
         if(pw!==pw2){if(err)err.textContent='两次密码不一致，请重新确认';return}
         /* 昵称校验移入 doRegister：查完云端绑定后，仅新注册强制，老账号登录免填 */
-        doRegister(p1,$('ycAccOk'),err,nk,false,pw);
+        doRegister(p1,$('ycAccOk'),err,nk,false,pw,ivIn);
       });
       $('ycAccPw2') && $('ycAccPw2').addEventListener('keydown',function(e){ if(e.key==='Enter')$('ycAccOk').click(); });
       $('ycAccLogin') && $('ycAccLogin').addEventListener('click',function(){
