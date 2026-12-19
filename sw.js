@@ -79,7 +79,7 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v473→v474：网页版加宽+图推3D主界面传图入口（12-19凌晨站长令）——①suishang-listen/ai-review 1280→1560、zhishi-moxie 1400→1560、shenlun-words 960→1560（网格总览桌面4列，≤1280回3列）；②tuiliu-3d.html 顶栏模式区右侧新增「📷 上传题图」主界面按钮（电脑端可见），点击打开AI拆题面板并拉起选图，复用原有框选裁剪/AI请求/载入3D流程，逻辑零新增；功能与localStorage键零改动 */
 /* v482→v483：河南专区本页刷题（2026-12-19 站长令）——henan/index.html：入口卡放宽留白、年份快选整行删除、「开始刷河南真题」改「开始刷题」大按钮且不再跳主站 #/qbank（本页覆盖层直接开刷：模块快选+Fisher-Yates真随机+点击判分+解析与来源+成绩页再来一轮）；新增 henan/hn-questions.json（336道河南真题，自题库分片原样抽取，题目数据零改动）；绿卡介绍精简去重。仅动 henan/index.html/henan/hn-questions.json/sw.js 版本号，主站 index.html 与题库分片零改动 */
 /* v483→v484：注册面板新增「专属邀请码」选填输入框（2026-12-19 站长令）——yc-account.js v23→v24，index.html 引用 v=23→v=24；选填不拦注册，本地账号 inv 与注册台账 iv 各存一份，登录接回不覆盖；题目数据零改动 */
-var CACHE = 'yc-static-v484';
+var CACHE = 'yc-static-v485';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };

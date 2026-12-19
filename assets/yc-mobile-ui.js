@@ -213,6 +213,18 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     iv.addEventListener('click', function () { location.href = './interview.html'; });
     home.appendChild(iv);
 
+    /* 菜鸟专区双入口（12-19站长令：数量+资料两专区合并一处，颜色区分，一眼可感知）
+       蓝=数量关系（对应专区深蓝风），绿=资料分析（对应专区薄荷绿风） */
+    var nb = el('div', 'ycmb-newbie');
+    nb.innerHTML = '<div class="ycmb-nb-head"><b>菜鸟专区</b><span>零基础小白必进 · 一关一关拿分</span></div>' +
+      '<div class="ycmb-nb-row">' +
+      '<button type="button" class="ycmb-nb-btn sl"><span class="ic">🧮</span><span class="nm">数量关系</span><span class="ct">数学不好？优先来这里磨</span></button>' +
+      '<button type="button" class="ycmb-nb-btn zl"><span class="ic">📊</span><span class="nm">资料分析</span><span class="ct">找对、列对、算前两位</span></button>' +
+      '</div>';
+    nb.querySelector('.sl').addEventListener('click', function () { location.href = './shuliang-newbie.html'; });
+    nb.querySelector('.zl').addEventListener('click', function () { location.href = './ziliao-newbie.html'; });
+    home.appendChild(nb);
+
     /* 视频讲解专区（2026-12-12 站长令：手机版视频入口藏太深，放到首页显眼位） */
     var vd = el('button', 'ycmb-wide', '<span class="ic">🎬</span><span class="tx"><span class="nm">视频讲解专区</span><span class="ct">亿成老师精讲课 · 逐题配音讲解</span></span><span class="ar">›</span>');
     vd.type = 'button';
