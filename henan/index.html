@@ -55,19 +55,55 @@ button{font-family:inherit}
 .daoxue-banner .db-d{display:block;font-size:13px;opacity:.92;margin-top:3px;line-height:1.55}
 .daoxue-banner .db-go{flex-shrink:0;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:600;color:#fff;white-space:nowrap}
 @media(max-width:720px){.daoxue-banner{flex-wrap:wrap;padding:14px 16px;gap:10px}.daoxue-banner .db-go{order:3;margin-left:auto}}
-/* ===== 河南本土特色题入口卡（2026-12-18 站长令晚：白底深字高对比，三端看得清；就地模块/年份快选，点卡直接刷题不落列表页） ===== */
-.quiz-card{margin:14px 0 0;border-radius:18px;background:#fff;color:#1F2937;padding:24px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s;border:2px solid #15803D;width:100%;text-align:left;font-family:inherit}
+/* ===== 河南本土特色题入口卡（2026-12-19 站长令：放宽留白不挤；年份快选删除；点「开始刷题」本页直接开刷，不再跳主站） ===== */
+.quiz-card{margin:16px 0 0;border-radius:18px;background:#fff;color:#1F2937;padding:30px 36px;display:flex;align-items:center;justify-content:space-between;gap:28px;cursor:pointer;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s;border:2px solid #15803D;width:100%;text-align:left;font-family:inherit}
 .quiz-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(21,128,61,.18)}
 .quiz-card h3{font-size:20px;font-weight:700;color:#14532D;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .quiz-card h3 .qbadge{font-size:12px;font-weight:400;background:#E7F4EC;color:#15803D;border:1px solid #CBE7D6;border-radius:999px;padding:2px 10px}
-.quiz-card p{margin-top:6px;font-size:13.5px;color:#4B5563;line-height:1.6}
-.quiz-card .qgo{flex-shrink:0;background:#15803D;border:1px solid #15803D;border-radius:999px;padding:10px 22px;font-size:14px;font-weight:600;color:#fff;white-space:nowrap}
-.hnqc-row{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
-.hnqc-lab{font-size:12.5px;color:#6B7280;flex-shrink:0;font-weight:600}
-.hnqc-chips{display:flex;gap:6px;flex-wrap:wrap}
-.hnqc-chip{border:1px solid #D1D5DB;background:#F9FAFB;color:#374151;border-radius:999px;padding:4px 14px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.quiz-card p{margin-top:10px;font-size:14px;color:#4B5563;line-height:1.7}
+.quiz-card .qgo{flex-shrink:0;background:#15803D;border:1px solid #15803D;border-radius:999px;padding:14px 34px;font-size:16px;font-weight:700;color:#fff;white-space:nowrap;box-shadow:0 4px 14px rgba(21,128,61,.28)}
+.hnqc-row{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.hnqc-lab{font-size:13px;color:#6B7280;flex-shrink:0;font-weight:600}
+.hnqc-chips{display:flex;gap:8px;flex-wrap:wrap}
+.hnqc-chip{border:1px solid #D1D5DB;background:#F9FAFB;color:#374151;border-radius:999px;padding:6px 18px;font-size:13.5px;cursor:pointer;font-family:inherit;transition:all .15s}
+.hnqc-chip:hover{border-color:#15803D;color:#15803D}
 .hnqc-chip.on{background:#15803D;color:#fff;border-color:#15803D;font-weight:600}
-@media(max-width:720px){.quiz-card{flex-direction:column;align-items:flex-start;padding:20px}.quiz-card .qgo{padding:8px 18px;width:100%;text-align:center}}
+@media(max-width:720px){.quiz-card{flex-direction:column;align-items:flex-start;padding:22px 20px;gap:16px}.quiz-card .qgo{padding:13px 0;width:100%;text-align:center;font-size:16px}}
+/* ===== 本页刷题覆盖层（2026-12-19 站长令：河南专区页内直接开刷，不跳主站） ===== */
+.hnqz-mask{position:fixed;inset:0;background:#F7F5F0;z-index:200;display:flex;flex-direction:column}
+.hnqz-top{background:linear-gradient(135deg,#116232,#15803D 60%,#1B8F4B);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 2px 12px rgba(17,98,50,.25)}
+.hnqz-top .qx{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:7px 18px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.hnqz-top .qx:hover{background:rgba(255,255,255,.3)}
+.hnqz-prog{flex:1;min-width:140px;font-size:14.5px;font-weight:600}
+.hnqz-score{font-size:13.5px;opacity:.92}
+.hnqz-bar{height:5px;background:rgba(255,255,255,.22)}
+.hnqz-bar i{display:block;height:100%;background:#FFD66E;border-radius:0 3px 3px 0;transition:width .3s}
+.hnqz-body{flex:1;overflow-y:auto;padding:22px 20px 30px}
+.hnqz-card{max-width:760px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:26px 28px}
+.hnqz-card .hsrc{display:inline-block;font-size:12.5px;color:#15803D;background:#E7F4EC;border:1px solid #CBE7D6;border-radius:999px;padding:3px 12px;margin-bottom:12px}
+.hnqz-card .hprompt{font-size:16px;line-height:1.9;white-space:pre-line;color:#1F2937}
+.hnqz-opts{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.hnqz-opt{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;border:1.5px solid #E5E1D8;background:#FDFCFA;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.7;color:#1F2937;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s}
+.hnqz-opt:hover{border-color:#15803D}
+.hnqz-opt .ol{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#F0EDE5;color:#5C574D;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.hnqz-opt.ok{border-color:#15803D;background:#E7F4EC}
+.hnqz-opt.ok .ol{background:#15803D;color:#fff}
+.hnqz-opt.bad{border-color:#C2410C;background:#FDEEE7}
+.hnqz-opt.bad .ol{background:#C2410C;color:#fff}
+.hnqz-opt:disabled{cursor:default}
+.hnqz-exp{margin-top:18px;border-top:1px dashed #ECE8DF;padding-top:16px;font-size:14px;line-height:1.9;color:#3E3A32;white-space:pre-line}
+.hnqz-exp b.vt{color:#15803D}
+.hnqz-exp b.vf{color:#C2410C}
+.hnqz-foot{max-width:760px;margin:18px auto 0;display:flex;gap:12px}
+.hnqz-foot .nbtn{flex:1;background:#15803D;border:1px solid #15803D;border-radius:12px;padding:14px 0;font-size:16px;font-weight:700;color:#fff;cursor:pointer;font-family:inherit}
+.hnqz-foot .nbtn:hover{background:#0F5C2E}
+.hnqz-done{max-width:520px;margin:8vh auto 0;background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:40px 30px;text-align:center}
+.hnqz-done .bignum{font-size:44px;font-weight:800;color:#15803D}
+.hnqz-done .rate{font-size:15px;color:#4B5563;margin-top:8px}
+.hnqz-done .dbtns{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hnqz-done .dbtns button{border-radius:999px;padding:12px 30px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.hnqz-done .again{background:#15803D;border:1px solid #15803D;color:#fff}
+.hnqz-done .quit{background:#fff;border:1px solid #D1D5DB;color:#5C574D}
 /* ===== 区块标题 ===== */
 h2.sect{font-size:19px;font-weight:700;margin:30px 0 16px;display:flex;align-items:center;gap:10px}
 h2.sect::before{content:"";width:5px;height:18px;background:var(--green);border-radius:3px}
@@ -719,9 +755,9 @@ function renderHome(){
       '<span class="db-d">约22分钟讲清：河南考法跟别的省哪儿不一样、7大模块怎么学、方向怎么定。看完再刷题，不跑偏。</span></span>' +
       '<span class="db-go">立即观看 ›</span>' +
     '</button>' +
-    /* 河南本土特色题入口卡（2026-12-18 站长令晚：白底高对比；就地模块/年份快选，点卡直接出题不落列表页；题量为全库扫描真实原题数） */
-    '<button class="quiz-card" id="hnQuizCard" type="button">' +
-      '<div><h3>🦁 河南本土特色题 <span class="qbadge">只收考过的原题</span></h3>' +
+    /* 河南本土特色题入口卡（2026-12-19 站长令：放宽留白；年份快选删除；点「开始刷题」本页直接开刷不跳主站；外层改div避免button嵌套被解析截断；题量为全库扫描真实原题数） */
+    '<div class="quiz-card" id="hnQuizCard" role="button" tabindex="0">' +
+      '<div style="flex:1;min-width:0"><h3>🦁 河南本土特色题 <span class="qbadge">只收考过的原题</span></h3>' +
       '<p>共 336 道河南考卷真题（2016-2026）：言语理解 117 · 资料分析 93 · 常识判断 71 · 数量关系 55。每道题标注来源试卷与年份；事业编（职测）真题暂缺，补充中。</p>' +
       '<div class="hnqc-row"><span class="hnqc-lab">模块</span><span class="hnqc-chips" id="hnModChips">' +
         '<button type="button" class="hnqc-chip on" data-m="mix">综合混合</button>' +
@@ -729,20 +765,11 @@ function renderHome(){
         '<button type="button" class="hnqc-chip" data-m="ziliao">资料分析</button>' +
         '<button type="button" class="hnqc-chip" data-m="changshi">常识判断</button>' +
         '<button type="button" class="hnqc-chip" data-m="shuliang">数量关系</button>' +
-      '</span></div>' +
-      '<div class="hnqc-row"><span class="hnqc-lab">年份</span><span class="hnqc-chips" id="hnYearChips">' +
-        '<button type="button" class="hnqc-chip on" data-y="">全部</button>' +
-        '<button type="button" class="hnqc-chip" data-y="2019">2019</button>' +
-        '<button type="button" class="hnqc-chip" data-y="2017">2017</button>' +
-        '<button type="button" class="hnqc-chip" data-y="2016">2016</button>' +
-        '<button type="button" class="hnqc-chip" data-y="2020">2020</button>' +
-        '<button type="button" class="hnqc-chip" data-y="2022">2022</button>' +
-        '<button type="button" class="hnqc-chip" data-y="2026">2026</button>' +
       '</span></div></div>' +
-      '<span class="qgo">开始刷河南真题 ›</span>' +
-    '</button>' +
+      '<span class="qgo">开始刷题 ›</span>' +
+    '</div>' +
     '<div class="hero">' +
-      '<div><h1>河南专区 · 专为河南同学准备</h1><p>河南省考自主命题、事业单位各地市口径不一、三支一扶政策河南独一份——这里只更新河南特有的内容：省情、本地考情、专属资料和视频讲解。全国通用的内容去主站看，河南特有的，看这里。</p></div>' +
+      '<div><h1>河南专区 · 专为河南同学准备</h1><p>河南省考自主命题、事业单位各地市口径不一、三支一扶政策独一份——河南特有的看这里，全国通用的去主站。</p></div>' +
       '<div class="hstats">' +
         '<div class="hstat"><b>6</b><span>考试类型</span></div>' +
         '<div class="hstat"><b>' + allMats().length + '</b><span>份资料</span></div>' +
@@ -773,8 +800,8 @@ function renderHome(){
   view.querySelectorAll(".cat").forEach(function(el){
     el.addEventListener("click", function(){ location.hash = "#/category/" + el.getAttribute("data-cat"); });
   });
-  /* 河南本土特色题入口卡：就地快选模块/年份，点卡直接出题不落列表页（2026-12-18 站长令晚） */
-  var hnMod = "mix", hnYear = "";
+  /* 河南本土特色题入口卡：就地快选模块，点「开始刷题」本页直接开刷（2026-12-19 站长令，不再跳主站） */
+  var hnMod = "mix";
   view.querySelectorAll("#hnModChips .hnqc-chip").forEach(function(el){
     el.addEventListener("click", function(e){
       e.stopPropagation();
@@ -782,17 +809,8 @@ function renderHome(){
       view.querySelectorAll("#hnModChips .hnqc-chip").forEach(function(c){ c.classList.toggle("on", c === el); });
     });
   });
-  view.querySelectorAll("#hnYearChips .hnqc-chip").forEach(function(el){
-    el.addEventListener("click", function(e){
-      e.stopPropagation();
-      hnYear = el.getAttribute("data-y");
-      view.querySelectorAll("#hnYearChips .hnqc-chip").forEach(function(c){ c.classList.toggle("on", c === el); });
-    });
-  });
   var hnQuiz = document.getElementById("hnQuizCard");
-  if (hnQuiz) hnQuiz.addEventListener("click", function(){
-    location.href = "../index.html#/qbank?henan=1" + (hnYear ? "&year=" + hnYear : "") + "&module=" + hnMod + "&autostart=1";
-  });
+  if (hnQuiz) hnQuiz.addEventListener("click", function(){ hnQuizStart(hnMod); });
   /* 必看导学横幅：整卡跳转导学视频页（2026-12-19 站长令） */
   var db = document.getElementById("daoxueBanner");
   if (db) db.addEventListener("click", function(){ location.href = "daoxue.html"; });
@@ -812,6 +830,123 @@ function renderHome(){
       if(!e2 && j2 && j2.data && j2.data.length){ REAL.today = j2.data; }
     });
   });
+}
+
+/* ================= 本页刷题（2026-12-19 站长令：河南专区页内直接开刷，不跳主站） ================= */
+var HNQZ = { pool: null, list: [], idx: 0, right: 0, answered: false, mask: null };
+var HNQZ_MODNAME = { mix: "综合混合", yanyu: "言语理解", ziliao: "资料分析", changshi: "常识判断", shuliang: "数量关系" };
+function hnQuizShuffle(a){
+  for(var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function hnQuizLoad(cb){
+  if(HNQZ.pool) return cb();
+  fetch("./hn-questions.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function(r){ return r.json(); })
+    .then(function(j){ HNQZ.pool = j; cb(); })
+    .catch(function(){ alert("题库加载失败，请稍后重试"); });
+}
+function hnQuizStart(mod){
+  HNQZ.curMod = mod;
+  hnQuizLoad(function(){
+    var pool = HNQZ.pool.filter(function(q){ return mod === "mix" || q.module === mod; });
+    if(!pool.length){ alert("该模块暂无题目"); return; }
+    HNQZ.list = hnQuizShuffle(pool.slice());
+    HNQZ.idx = 0; HNQZ.right = 0; HNQZ.answered = false;
+    hnQuizRender();
+  });
+}
+function hnQuizRender(){
+  if(!HNQZ.mask){
+    var m = document.createElement("div");
+    m.className = "hnqz-mask";
+    m.innerHTML =
+      '<div class="hnqz-top">' +
+        '<button type="button" class="qx" id="hnqzQuit">退出</button>' +
+        '<span class="hnqz-prog" id="hnqzProg"></span>' +
+        '<span class="hnqz-score" id="hnqzScore"></span>' +
+      '</div>' +
+      '<div class="hnqz-bar"><i id="hnqzBar" style="width:0%"></i></div>' +
+      '<div class="hnqz-body" id="hnqzBody"></div>';
+    document.body.appendChild(m);
+    document.body.style.overflow = "hidden";
+    HNQZ.mask = m;
+    m.querySelector("#hnqzQuit").addEventListener("click", hnQuizQuit);
+  }
+  var body = HNQZ.mask.querySelector("#hnqzBody");
+  if(HNQZ.idx >= HNQZ.list.length){ hnQuizDone(); return; }
+  var q = HNQZ.list[HNQZ.idx];
+  var n = HNQZ.idx + 1, total = HNQZ.list.length;
+  HNQZ.mask.querySelector("#hnqzProg").textContent = "第 " + n + " / " + total + " 题 · " + (HNQZ_MODNAME[q.module] || q.module);
+  HNQZ.mask.querySelector("#hnqzScore").textContent = "答对 " + HNQZ.right;
+  HNQZ.mask.querySelector("#hnqzBar").style.width = Math.round(HNQZ.idx / total * 100) + "%";
+  HNQZ.answered = false;
+  var letters = ["A", "B", "C", "D"];
+  var html = '<div class="hnqz-card">' +
+    '<span class="hsrc">📄 来源：' + esc(q.exam || "河南考卷真题") + '</span>' +
+    '<div class="hprompt">' + esc(q.prompt || "") + '</div>' +
+    '<div class="hnqz-opts">' +
+      (q.options || []).map(function(opt, i){
+        return '<button type="button" class="hnqz-opt" data-i="' + i + '"><span class="ol">' + letters[i] + '</span><span>' + esc(opt) + '</span></button>';
+      }).join("") +
+    '</div>' +
+    '<div id="hnqzExpBox"></div>' +
+  '</div>' +
+  '<div class="hnqz-foot"><button type="button" class="nbtn" id="hnqzNext" style="display:none">下一题 ›</button></div>';
+  body.innerHTML = html;
+  body.scrollTop = 0;
+  var opts = body.querySelectorAll(".hnqz-opt");
+  opts.forEach(function(el){
+    el.addEventListener("click", function(){
+      if(HNQZ.answered) return;
+      HNQZ.answered = true;
+      var pick = parseInt(el.getAttribute("data-i"), 10);
+      var ok = pick === q.answer;
+      if(ok) HNQZ.right++;
+      opts.forEach(function(o){
+        o.disabled = true;
+        var oi = parseInt(o.getAttribute("data-i"), 10);
+        if(oi === q.answer) o.classList.add("ok");
+        else if(oi === pick) o.classList.add("bad");
+      });
+      var expBox = body.querySelector("#hnqzExpBox");
+      expBox.innerHTML = '<div class="hnqz-exp">' +
+        '<p><b class="' + (ok ? "vt" : "vf") + '">' + (ok ? "✓ 答对了" : "✗ 答错了，正确答案是 " + letters[q.answer]) + '</b></p>' +
+        (q.explanation ? '<p style="margin-top:8px">' + esc(q.explanation) + '</p>' : '') +
+      '</div>';
+      HNQZ.mask.querySelector("#hnqzScore").textContent = "答对 " + HNQZ.right;
+      var nxt = body.querySelector("#hnqzNext");
+      nxt.style.display = "block";
+      nxt.textContent = n >= total ? "查看成绩 ›" : "下一题 ›";
+      nxt.addEventListener("click", function(){ HNQZ.idx++; hnQuizRender(); });
+      nxt.focus();
+    });
+  });
+}
+function hnQuizDone(){
+  var total = HNQZ.list.length, rate = total ? Math.round(HNQZ.right / total * 100) : 0;
+  HNQZ.mask.querySelector("#hnqzBar").style.width = "100%";
+  HNQZ.mask.querySelector("#hnqzProg").textContent = "本轮刷完";
+  HNQZ.mask.querySelector("#hnqzScore").textContent = "";
+  HNQZ.mask.querySelector("#hnqzBody").innerHTML =
+    '<div class="hnqz-done">' +
+      '<div style="font-size:15px;color:#8A8378">本轮成绩</div>' +
+      '<div class="bignum">' + HNQZ.right + ' / ' + total + '</div>' +
+      '<div class="rate">正确率 ' + rate + '% · ' + (rate >= 80 ? "稳得很，保持这个状态！" : rate >= 60 ? "有底子，错题再过一遍就顺了" : "别灰心，刷完解析再来一轮，提分看得见") + '</div>' +
+      '<div class="dbtns">' +
+        '<button type="button" class="again" id="hnqzAgain">再来一轮</button>' +
+        '<button type="button" class="quit" id="hnqzQuit2">退出</button>' +
+      '</div>' +
+    '</div>';
+  HNQZ.mask.querySelector("#hnqzAgain").addEventListener("click", function(){ hnQuizStart(HNQZ.curMod || "mix"); });
+  HNQZ.mask.querySelector("#hnqzQuit2").addEventListener("click", hnQuizQuit);
+}
+function hnQuizQuit(){
+  if(HNQZ.mask){ HNQZ.mask.remove(); HNQZ.mask = null; }
+  document.body.style.overflow = "";
 }
 
 /* ================= 分类页 ================= */
