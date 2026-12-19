@@ -5117,7 +5117,9 @@ document.addEventListener('click', function(e){
       try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
       var correct=0,mods={};
       for(var i=0;i<qs.length;i++){
-        var m=qs[i].module||'other'; mods[m]=mods[m]||{c:0,t:0}; mods[m].t++;
+        var m=qs[i].module||'other';
+        if(m==='tuitui')m='panduan'; /* 2026-12-19站长令：图形推理考试归属/模考得分统计仍归判断推理大类 */
+        mods[m]=mods[m]||{c:0,t:0}; mods[m].t++;
         if(answers[i]===qs[i].answer){ correct++; mods[m].c++; }
       }
       var rate=Math.round(correct/qs.length*100);
@@ -7832,7 +7834,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     /* 离开常识学习卡时清理 Enter 监听，避免切页后误触 */
     if (window.__ycCmlKey) { try { document.removeEventListener('keydown', window.__ycCmlKey); } catch (e) {} window.__ycCmlKey = null; }
     var p = parseHash();
-    if (['home', 'qbank', 'special', 'wrong', 'mokao', 'calc', 'report', 'me', 'mustread', 'assess', 'fav', 'notes', 'common', 'news', 'knowledge', 'plan', 'ai-chat', 'shenlun', 'shenlun-special', 'graph3d', 'zhice', 'zongying', 'experience', 'rank', 'idiom', 'changelog', 'renwu', 'moxie', 'slwords', 'slfanwen', 'sljbg', 'slgw', 'listen', 'aireview', 'interview', 'tuiliu3d'].indexOf(p.r) < 0) p.r = 'home';
+    if (['home', 'qbank', 'special', 'wrong', 'mokao', 'calc', 'report', 'me', 'mustread', 'assess', 'fav', 'notes', 'common', 'news', 'knowledge', 'plan', 'ai-chat', 'shenlun', 'shenlun-special', 'graph3d', 'zhice', 'zongying', 'experience', 'rank', 'idiom', 'changelog', 'renwu', 'moxie', 'slwords', 'slfanwen', 'sljbg', 'slgw', 'listen', 'aireview', 'interview', 'tuiliu3d', 'tuitui'].indexOf(p.r) < 0) p.r = 'home';
     if (quiz) {
       if (p.r === 'mokao') { if (quiz._zlTimer) { clearInterval(quiz._zlTimer); quiz._zlTimer = null; } quiz = null; } /* 进入模考视图即结束逐题练习 */
       else if (quiz._internal) { quiz._internal = false; /* 程序内部跳转（beginQuiz），保留答题态 */ }
@@ -7888,6 +7890,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     else if (p.r === 'aireview') viewEmbed('./ai-review.html', 'AI批改记录', '批改与答疑记录集中回看');
     else if (p.r === 'interview') viewEmbed('./interview.html', '面试专区', '面试真题与素材积累');
     else if (p.r === 'tuiliu3d') viewEmbed('./tuiliu-3d.html', '图推3D练习', '对照题图，还原六面图案');
+    else if (p.r === 'tuitui') viewTuitui();
     else if (p.r === 'zhice') { if (prevRoute !== 'zhice' && window.YCXCZC) YCXCZC.set('zc'); viewQbank(); }
     else if (p.r === 'zongying') viewEmbed('./zongying.html', '综应题库', '综合应用能力 · 事业编A-E类主观题训练');
     else if (p.r === 'shenlun-special') viewEmbed('./shenlun.html', '申论专项', '按题型分类专项作答：归纳概括/综合分析/提出对策/应用文/大作文');
@@ -7996,13 +7999,13 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       { ic: '🧮', t: '数量关系 · 菜鸟专区', s: '数学不好？优先来这里磨！跟着路径走，保证必拿分！', u: './shuliang-newbie.html' },
       { ic: '📊', t: '资料分析 · 菜鸟专区', s: '零基础小白必进 · 找对、列对、算前两位', u: './ziliao-newbie.html' },
       { ic: '⚡', t: '速算训练', s: '限时刷题，提速提准', u: '#/calc' },
-      { ic: '🧊', t: '图推3D练习', s: '折叠·拼合·切割·三视图·真题演练+AI拆题', u: './tuiliu-3d.html' },
-      { ic: '📖', t: '申论规范词', s: '材料语言→规范表达，125条', u: './shenlun-words.html' },
-      { ic: '🎧', t: '通勤必听', s: '每日时政音频，通勤必听', u: './suishang-listen.html' },
-      { ic: '🖖', t: 'AI批改记录', s: '行测分析/申论批改/错题补练', u: './ai-review.html' },
+      { ic: '🧊', t: '图推3D练习', s: '折叠·拼合·切割·三视图·真题演练+AI拆题', u: '#/tuiliu3d' },
+      { ic: '📖', t: '申论规范词', s: '材料语言→规范表达，125条', u: '#/slwords' },
+      { ic: '🎧', t: '通勤必听', s: '每日时政音频，通勤必听', u: '#/listen' },
+      { ic: '🖖', t: 'AI批改记录', s: '行测分析/申论批改/错题补练', u: '#/aireview' },
       { ic: '✍️', t: '申论专项', s: '按题型话题单题训练', u: '#/shenlun-special' },
-      { ic: '📋', t: '综应练习', s: '综合应用能力训练', u: './zongying.html' },
-      { ic: '🎤', t: 'AI面试官', s: '结构化面试，开口陪练', u: './interview.html' },
+      { ic: '📋', t: '综应练习', s: '综合应用能力训练', u: '#/zongying' },
+      { ic: '🎤', t: 'AI面试官', s: '结构化面试，开口陪练', u: '#/interview' },
       { ic: '🌾', t: '河南专区', s: '河南考情资料与视频，持续更新', u: './henan/' }
     ]);
     var sec3 = lfSec('常识与工具', [
@@ -8455,6 +8458,333 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     });
     right.appendChild(go);
   }
+  /* ---------- 视图：图形推理专项闭环页（2026-12-19站长令：图推单拎一级模块，学→练→专项强化→限时自测） ----------
+     考试归属/模考统计仍归判断推理（见模考 finish 归并）；练习进度按 tuitui 独立记录。 */
+  var TT_RULES = [
+    { k: '位置类', ic: '🔄', kw: ['位置类'], pts: [
+      '元素组成相同时优先看位置：平移（上下、左右、顺逆时针）、旋转（常考 45°/60°/90°）、翻转（镜像，翻转后左右手性改变）。',
+      '小元素在网格或环上移动，注意步长和循环回归；多图形整体移动先定方向再数格数。',
+      '复合规律：平移＋旋转叠加时，先盯住一个元素验证轨迹，再用另一个元素确认。'
+    ] },
+    { k: '样式类', ic: '🎨', kw: ['样式类'], pts: [
+      '元素组成相似优先看样式：求同（保留相同线条）、求异（去同存异）、相加相减（叠加/剔除）。',
+      '定义叠加（黑白运算）：同位置颜色/元素叠加有固定规则，如 黑＋黑＝白；先列规则表，再逐位验证选项。',
+      '遍历：每行每列元素种类齐全，缺什么补什么；注意“相同元素只出现一次”的隐含约束。'
+    ] },
+    { k: '数量类', ic: '🔢', kw: ['数量类'], pts: [
+      '元素组成凌乱优先数数量：点、线（直线/曲线）、角（直角/锐角）、面（封闭区域）、素（部分数/元素种类）。',
+      '数量规律常考常数、等差、周期；数面、数线和一笔画是最高频考点。',
+      '一笔画判别：连通图奇点数为 0 或 2 才能一笔画；奇点数 ÷ 2 ＝ 最少笔画数（奇点：从该点引出奇数条线）。'
+    ] },
+    { k: '属性类', ic: '🪞', kw: ['属性类'], pts: [
+      '图形整体相似但方向形状有变化，先看属性：对称性（轴对称/中心对称，数对称轴条数与方向）、曲直性（纯直、纯曲、曲直结合）、封闭性（开放/封闭）。',
+      '轴对称常与图形结构结合：对称轴过交点、过线段、与原图重合的条数都是考点。',
+      '属性规律常与数量规律复合：先分组（对称/不对称），再在组内数数量。'
+    ] },
+    { k: '特殊规律', ic: '✨', kw: ['功能类', '特殊'], pts: [
+      '功能元素：小黑点、小箭头指示位置关系——指交点、指最长边、指直角、指锐角，看它“指”的对象是否一致。',
+      '图形拆分与拼合：局部旋转、移动后重新组合，先找“不变的部分”。',
+      '遇到没见过的怪题，回归基础：先判属性分组，再数数量，别往复杂里想。'
+    ] },
+    { k: '立体规律', ic: '🧊', kw: ['立体类'], pts: [
+      '折纸盒：相对面不相邻（同行或同列隔一个面、两端隔面）；相邻面用公共边、公共点定位，画时针法辅助判断。',
+      '三视图：正视图、俯视图、左视图的轮廓与内部线条，注意被遮挡的轮廓（实线/虚线）。',
+      '截面图：平面横切、斜切立体图形——正方体斜切可得矩形、三角形、梯形、六边形等，记住常见截面。',
+      '立体拼合：凹凸对应，先数小块数量排除，再拼形状验证。'
+    ] }
+  ];
+  function viewTuitui() {
+    /* 一次性样式（仅本页使用，前缀 yc-tt- 避免冲突） */
+    if (!document.getElementById('yc-tt-style')) {
+      var st = document.createElement('style');
+      st.id = 'yc-tt-style';
+      st.textContent = [
+        '.yc-tt-tabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 16px;padding-bottom:2px}',
+        '.yc-tt-tab{flex:none;border:1px solid #E8ECF2;background:#fff;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:700;color:#4B5563;cursor:pointer;font-family:inherit;white-space:nowrap}',
+        '.yc-tt-tab.on{background:#2563EB;border-color:#2563EB;color:#fff}',
+        '.yc-tt-card{background:#fff;border:1px solid #EEF1F5;border-radius:12px;padding:18px 20px;margin-bottom:14px}',
+        '.yc-tt-card h4{margin:0 0 10px;font-size:15.5px;color:#1F2937}',
+        '.yc-tt-card h4 small{font-size:12px;color:#9CA3AF;font-weight:400;margin-left:8px}',
+        '.yc-tt-pts{margin:0;padding-left:18px;color:#4B5563;font-size:13.5px;line-height:1.9}',
+        '.yc-tt-ex{border-top:1px dashed #E8ECF2;margin-top:12px;padding-top:12px}',
+        '.yc-tt-ex-q{font-size:13.5px;color:#374151;line-height:1.7;margin:6px 0}',
+        '.yc-tt-ex-btn{border:0;background:#EFF6FF;color:#2563EB;border-radius:8px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}',
+        '.yc-tt-ex-ans{background:#F5F9FF;border:1px solid #DBEAFE;border-radius:8px;padding:10px 13px;font-size:12.5px;color:#1D4ED8;line-height:1.8;margin-top:8px}',
+        '.yc-tt-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}',
+        '.yc-tt-chip{border:1px solid #E8ECF2;background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;color:#374151;cursor:pointer;font-family:inherit}',
+        '.yc-tt-chip.on{background:#2563EB;border-color:#2563EB;color:#fff;font-weight:700}',
+        '.yc-tt-timer{font-size:22px;font-weight:800;color:#1F2937;font-variant-numeric:tabular-nums}',
+        '.yc-tt-timer.warn{color:#DC2626}',
+        '.yc-tt-opt{border:1px solid #E8ECF2;background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-family:inherit;font-size:14px;color:#374151;text-align:left;display:flex;gap:10px;width:100%;box-sizing:border-box}',
+        '.yc-tt-opt.sel{border-color:#2563EB;background:#EFF6FF;color:#2563EB;font-weight:700}',
+        '.yc-tt-opt.ok{border-color:#16A34A;background:#F0FDF4;color:#15803D}',
+        '.yc-tt-opt.bad{border-color:#DC2626;background:#FEF2F2;color:#B91C1C}',
+        '.yc-tt-fig img{max-width:100%;height:auto}',
+        'html[data-theme="dark"] .yc-tt-card,html[data-theme="dark"] .yc-tt-opt{background:#1d2025;border-color:#2a2d33;color:#d1d5db}',
+        'html[data-theme="dark"] .yc-tt-tab{background:#26292f;border-color:#33363c;color:#d1d5db}',
+        'html[data-theme="dark"] .yc-tt-card h4,html[data-theme="dark"] .yc-tt-timer{color:#E8EAED}'
+      ].join('');
+      document.head.appendChild(st);
+    }
+    colMain.appendChild(el('h1', 'yc-page-h', '图形推理专项'));
+    colMain.appendChild(el('p', 'yc-page-s', '学规律 → 刷平面 → 练3D → 限时模考 · 考试归属判断推理，模考得分自动计入判断推理'));
+
+    var wrap = el('div');
+    colMain.appendChild(wrap);
+    var cur = 'xue';
+    var tabs = [
+      { k: 'xue', t: '📖 规律速记' },
+      { k: 'lian', t: '✏️ 平面专项' },
+      { k: '3d', t: '🧊 3D强化' },
+      { k: 'mock', t: '⏱ 限时模考' }
+    ];
+    var tabBar = el('div', 'yc-tt-tabs');
+    tabs.forEach(function (tb) {
+      var b = el('button', 'yc-tt-tab' + (tb.k === cur ? ' on' : ''), tb.t);
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        cur = tb.k;
+        Array.prototype.forEach.call(tabBar.children, function (x, i) { x.classList.toggle('on', tabs[i].k === cur); });
+        renderTab();
+      });
+      tabBar.appendChild(b);
+    });
+    wrap.appendChild(tabBar);
+    var body = el('div');
+    wrap.appendChild(body);
+
+    function loadTT() { return loadModule('tuitui').then(function () { return poolOf('tuitui').filter(function (q) { return dedupOk(q.id); }); }); }
+    function flatSub(q) { return (q.__sub || ''); }
+    function pickExamples(pool, kws, n) {
+      var hit = pool.filter(function (q) { return kws.some(function (w) { return flatSub(q).indexOf(w) === 0; }); });
+      return shuffle(hit).slice(0, n);
+    }
+    function exBlock(q, seq) {
+      var d = el('div', 'yc-tt-ex');
+      d.innerHTML = '<div class="yc-tt-ex-q"><b>例' + seq + '：</b>' + esc(q.prompt) + '</div>';
+      var fig = el('div', 'yc-tt-fig');
+      if (q.fig) fig.innerHTML = q.fig;
+      d.appendChild(fig);
+      var btn = el('button', 'yc-tt-ex-btn', '看答案与解析');
+      btn.type = 'button';
+      var ans = el('div', 'yc-tt-ex-ans');
+      ans.style.display = 'none';
+      var letters = ['A', 'B', 'C', 'D'];
+      ans.innerHTML = '✓ 正确答案：' + (letters[q.answer] || q.answer) + (q.explanation ? '<br>解析：' + esc(q.explanation) : '');
+      btn.addEventListener('click', function () {
+        var show = ans.style.display === 'none';
+        ans.style.display = show ? '' : 'none';
+        btn.textContent = show ? '收起解析' : '看答案与解析';
+      });
+      d.appendChild(btn);
+      d.appendChild(ans);
+      return d;
+    }
+    function renderTab() {
+      body.innerHTML = '';
+      if (cur === 'xue') {
+        body.appendChild(el('p', 'yc-page-s', '六大规律先过一遍，每个规律配示范例题；基础薄弱先来这里。'));
+        loadTT().then(function (pool) {
+          body.innerHTML = '';
+          body.appendChild(el('p', 'yc-page-s', '六大规律先过一遍，每个规律配示范例题；基础薄弱先来这里。'));
+          TT_RULES.forEach(function (r) {
+            var card = el('div', 'yc-tt-card');
+            var cnt = pool.filter(function (q) { return r.kw.some(function (w) { return flatSub(q).indexOf(w) === 0; }); }).length;
+            card.innerHTML = '<h4>' + r.ic + ' ' + r.k + '<small>题库内 ' + cnt + ' 道</small></h4>';
+            var ul = el('ul', 'yc-tt-pts');
+            r.pts.forEach(function (p) { var li = el('li', '', esc(p)); ul.appendChild(li); });
+            card.appendChild(ul);
+            pickExamples(pool, r.kw, 2).forEach(function (q, i) { card.appendChild(exBlock(q, i + 1)); });
+            body.appendChild(card);
+          });
+        }).catch(function () { toast('题库加载失败，请检查网络后重试'); });
+      } else if (cur === 'lian') {
+        body.appendChild(el('p', 'yc-page-s', '按规律分类定向刷平面题，想攻哪类刷哪类；立体题已归入 3D 强化。'));
+        var panel = el('div', 'yc-tt-card');
+        body.appendChild(panel);
+        var selCat = '', selTier = 0, selCount = 10;
+        var chipBox = el('div', 'yc-tt-chips');
+        var ctrl = el('div');
+        var goBtn = el('button', 'yc-sp-go', '开始练习');
+        goBtn.type = 'button';
+        ctrl.appendChild(goBtn);
+        function start() {
+          loadTT().then(function (pool) {
+            var flat = pool.filter(function (q) { return !ycIs3DQ(q); });
+            var cats = {};
+            flat.forEach(function (q) { var s = flatSub(q).split(',')[0] || '其他'; cats[s] = (cats[s] || 0) + 1; });
+            var keys = Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a]; });
+            chipBox.innerHTML = '';
+            function chip(label, val, cnt) {
+              var c = el('button', 'yc-tt-chip' + (selCat === val ? ' on' : ''), label + ' ' + cnt);
+              c.type = 'button';
+              c.addEventListener('click', function () { selCat = val; renderChips(keys, flat); });
+              chipBox.appendChild(c);
+            }
+            function renderChips(ks, fl) {
+              chipBox.innerHTML = '';
+              chip('全部平面题', '', fl.length);
+              ks.forEach(function (k) { chip(k, k, cats[k]); });
+            }
+            renderChips(keys, flat);
+            goBtn.onclick = function () {
+              var tf = selTier ? function (q) { return tierOf(q && q.diff) === selTier; } : null;
+              var label = '图形推理 · 平面专项' + (selCat ? ' · ' + selCat : '') + (selTier ? ' · ' + TIER_NAMES[selTier] : '');
+              startQuiz('tuitui', selCount, null, function (q) {
+                return !ycIs3DQ(q) && (!selCat || flatSub(q).indexOf(selCat) === 0) && (!tf || tf(q));
+              }, label);
+            };
+          }).catch(function () { toast('题库加载失败，请检查网络后重试'); });
+        }
+        var tierSeg = el('div', 'yc-spx-seg');
+        [0, 1, 2, 3].forEach(function (t, i) {
+          var b = el('button', i === 0 ? 'on' : '', t === 0 ? '全部' : TIER_NAMES[t]);
+          b.type = 'button';
+          b.addEventListener('click', function () { selTier = t; Array.prototype.forEach.call(tierSeg.children, function (x, j) { x.classList.toggle('on', [0, 1, 2, 3][j] === selTier); }); });
+          tierSeg.appendChild(b);
+        });
+        var cntSeg = el('div', 'yc-spx-seg');
+        [10, 20, 30].forEach(function (n, i) {
+          var b = el('button', i === 0 ? 'on' : '', n + ' 题');
+          b.type = 'button';
+          b.addEventListener('click', function () { selCount = n; Array.prototype.forEach.call(cntSeg.children, function (x, j) { x.classList.toggle('on', [10, 20, 30][j] === selCount); }); });
+          cntSeg.appendChild(b);
+        });
+        panel.appendChild(el('h4', '', '按规律选类'));
+        panel.appendChild(chipBox);
+        var row1 = el('div');
+        row1.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px';
+        row1.appendChild(el('span', 'yc-page-s', '难度'));
+        row1.appendChild(tierSeg);
+        row1.appendChild(el('span', 'yc-page-s', '题量'));
+        row1.appendChild(cntSeg);
+        panel.appendChild(row1);
+        panel.appendChild(goBtn);
+        start();
+      } else if (cur === '3d') {
+        body.appendChild(el('p', 'yc-page-s', '六面体折纸盒 · 三视图 · 截面图 · 立体拼合，专练空间题（原 3D 专项已迁入本页）。'));
+        var p3 = el('div', 'yc-tt-card');
+        body.appendChild(p3);
+        var d3 = 0, c3 = 10;
+        var tabs3 = el('div', 'yc-tt-chips');
+        var go3 = el('button', 'yc-sp-go', '开始练习');
+        go3.type = 'button';
+        loadTT().then(function (pool) {
+          var threed = pool.filter(ycIs3DQ);
+          var cnt2 = 0, cnt3 = 0;
+          threed.forEach(function (q) { if (q.diff === 2) cnt2++; else if ((q.diff | 0) >= 3) cnt3++; });
+          function t3(label, val, n) {
+            if (val !== 0 && !n) return;
+            var c = el('button', 'yc-tt-chip' + (d3 === val ? ' on' : ''), label + ' ' + n + '题');
+            c.type = 'button';
+            c.addEventListener('click', function () { d3 = val; Array.prototype.forEach.call(tabs3.children, function (x) { x.classList.remove('on'); }); c.classList.add('on'); });
+            tabs3.appendChild(c);
+          }
+          t3('全部3D题', 0, threed.length);
+          t3('渐入佳境', 2, cnt2);
+          t3('登峰造极', 3, cnt3);
+          p3.appendChild(el('h4', '', '🧊 3D 立体强化训练'));
+          p3.appendChild(tabs3);
+          var seg3 = el('div', 'yc-spx-seg');
+          [10, 20, 30].forEach(function (n, i) {
+            var b = el('button', i === 0 ? 'on' : '', n + ' 题');
+            b.type = 'button';
+            b.addEventListener('click', function () { c3 = n; Array.prototype.forEach.call(seg3.children, function (x, j) { x.classList.toggle('on', [10, 20, 30][j] === c3); }); });
+            seg3.appendChild(b);
+          });
+          p3.appendChild(seg3);
+          go3.onclick = function () {
+            startQuiz('tuitui', c3, null, function (q) { return ycIs3DQ(q) && (!d3 || (d3 === 2 ? q.diff === 2 : (q.diff | 0) >= 3)); }, '图形推理 · 3D强化训练');
+          };
+          p3.appendChild(go3);
+        }).catch(function () { toast('题库加载失败，请检查网络后重试'); });
+      } else if (cur === 'mock') {
+        body.appendChild(el('p', 'yc-page-s', '固定 10 题 · 限时 8 分钟，练考场节奏；交卷出正确率和用时，错题自动进错题本。'));
+        var pm = el('div', 'yc-tt-card');
+        pm.innerHTML = '<h4>⏱ 图推限时小模考</h4><p class="yc-tt-ex-q">题量 10 题（平面＋立体混合）· 倒计时 8 分钟 · 到点自动交卷</p>';
+        var goM = el('button', 'yc-sp-go', '开始模考');
+        goM.type = 'button';
+        pm.appendChild(goM);
+        body.appendChild(pm);
+        goM.addEventListener('click', function () { startTTMock(); });
+      }
+    }
+    /* 限时小模考：10题倒计时8分钟，独立轻量判分，作答记录走 recordAnswer（错题本/进度同步） */
+    function startTTMock() {
+      toast('题库加载中，稍等一下…');
+      loadTT().then(function (pool) {
+        var qs = shuffle(pool.slice()).slice(0, 10);
+        if (qs.length < 5) { toast('图推题库加载不足，请稍后再试'); return; }
+        var TOTAL = 480, left = TOTAL, iv = null, idx = 0, picks = new Array(qs.length), t0 = Date.now(), done = false;
+        body.innerHTML = '';
+        var card = el('div', 'yc-tt-card');
+        body.appendChild(card);
+        function finishMock(auto) {
+          if (done) return; done = true;
+          if (iv) clearInterval(iv);
+          var correct = 0, letters = ['A', 'B', 'C', 'D'];
+          qs.forEach(function (q, i) { if (picks[i] === q.answer) correct++; recordAnswer('tuitui', q.id, picks[i] === q.answer); });
+          var used = Math.round((Date.now() - t0) / 1000);
+          card.innerHTML = '<h4>模考结果' + (auto ? '（时间到，自动交卷）' : '') + '</h4>' +
+            '<p class="yc-tt-ex-q">正确率 <b>' + Math.round(correct / qs.length * 100) + '%</b>（' + correct + '/' + qs.length + '）· 用时 ' + Math.floor(used / 60) + ' 分 ' + (used % 60) + ' 秒</p>';
+          qs.forEach(function (q, i) {
+            var ok = picks[i] === q.answer;
+            var d = el('div', 'yc-tt-ex');
+            d.innerHTML = '<div class="yc-tt-ex-q"><b>' + (i + 1) + '. ' + (ok ? '✅' : '❌') + '</b> ' + esc(q.prompt) + '</div>' +
+              (q.fig ? '<div class="yc-tt-fig">' + q.fig + '</div>' : '') +
+              '<div class="yc-tt-ex-ans">✓ 正确答案：' + (letters[q.answer] || q.answer) + (picks[i] !== undefined && !ok ? ' · 你选的：' + (letters[picks[i]] || '') : (ok ? '' : ' · 未作答')) + (q.explanation ? '<br>解析：' + esc(q.explanation) : '') + '</div>';
+            card.appendChild(d);
+          });
+          var again = el('button', 'yc-sp-go', '再来一轮');
+          again.type = 'button';
+          again.style.marginTop = '10px';
+          again.addEventListener('click', function () { renderTab(); });
+          card.appendChild(again);
+          window.scrollTo(0, 0);
+        }
+        function fmt(s) { var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; }
+        function renderQ() {
+          var q = qs[idx];
+          card.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="yc-page-s">第 ' + (idx + 1) + ' / ' + qs.length + ' 题</span><span class="yc-tt-timer" id="ycTtTimer">' + fmt(left) + '</span></div>' +
+            '<div class="yc-tt-ex-q">' + esc(q.prompt) + '</div>' + (q.fig ? '<div class="yc-tt-fig">' + q.fig + '</div>' : '');
+          var letters = ['A', 'B', 'C', 'D'];
+          q.options.forEach(function (o, i) {
+            var b = el('button', 'yc-tt-opt' + (picks[idx] === i ? ' sel' : ''), '<span>' + letters[i] + '</span><span>' + esc(o) + '</span>');
+            b.type = 'button';
+            b.addEventListener('click', function () { picks[idx] = i; Array.prototype.forEach.call(card.querySelectorAll('.yc-tt-opt'), function (x, j) { x.classList.toggle('sel', j === i); }); });
+            card.appendChild(b);
+          });
+          var nav = el('div');
+          nav.style.cssText = 'display:flex;gap:10px;margin-top:12px';
+          if (idx > 0) {
+            var prev = el('button', 'yc-tt-ex-btn', '‹ 上一题');
+            prev.type = 'button';
+            prev.addEventListener('click', function () { idx--; renderQ(); });
+            nav.appendChild(prev);
+          }
+          if (idx < qs.length - 1) {
+            var next = el('button', 'yc-sp-go', '下一题 ›');
+            next.type = 'button';
+            next.addEventListener('click', function () { idx++; renderQ(); });
+          } else {
+            var next = el('button', 'yc-sp-go', '交卷');
+            next.type = 'button';
+            next.addEventListener('click', function () { finishMock(false); });
+          }
+          nav.appendChild(next);
+          card.appendChild(nav);
+        }
+        iv = setInterval(function () {
+          left--;
+          var t = document.getElementById('ycTtTimer');
+          if (t) { t.textContent = fmt(Math.max(0, left)); if (left <= 60) t.classList.add('warn'); }
+          if (left <= 0) finishMock(true);
+        }, 1000);
+        renderQ();
+      }).catch(function () { toast('题库加载失败，请检查网络后重试'); });
+    }
+    renderTab();
+  }
   function viewSpecial() {
     /* 竞品BALA行式版（2026-12-11亿成老师令：照抄竞品清爽页面）：每行=模块+题量+自定义+开始练习 */
     var head = el('div', 'yc-spx-head');
@@ -8490,7 +8820,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       { k: 'panduan', n: '判断推理', ic: '🧩', units: [10, 20, 30] },
       { k: 'changshi', n: '常识判断', ic: '🔵', units: [10, 20, 30] },
       { k: 'zhengzhi', n: '政治理论', ic: '🏛️', units: [10, 20, 30] },
-      { k: 'ziliao', n: '资料分析', ic: '📊', units: [1, 2, 3], group: true }
+      { k: 'ziliao', n: '资料分析', ic: '📊', units: [1, 2, 3], group: true },
+      /* 2026-12-19站长令：图形推理单拎一级模块（资料分析下方），点进独立闭环页；考试归属/模考统计仍归判断推理 */
+      { k: 'tuitui', n: '图形推理', ic: '🔷', link: '#/tuitui' }
     ];
     var list = el('div', 'yc-spx-list');
     colMain.appendChild(list);
@@ -8500,6 +8832,26 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       SP_MODS.forEach(function (m) {
         var total = (idx && idx.modules && idx.modules[m.k] && idx.modules[m.k].count) || 0;
         var a = (s.moduleProgress[m.k] || {}).answered || 0;
+
+        /* 2026-12-19站长令：图形推理独立子入口——整行点击进闭环页（学规律/刷平面/练3D/限时模考），不出题量选择器 */
+        if (m.link) {
+          var lrow = el('div', 'yc-spx-row');
+          lrow.style.cursor = 'pointer';
+          lrow.title = '规律速记 · 平面专项 · 3D强化 · 限时模考';
+          lrow.appendChild(el('span', 'yc-spx-arrow', '›'));
+          lrow.appendChild(el('span', 'yc-spx-ico', m.ic));
+          lrow.appendChild(el('span', 'yc-spx-name', m.n));
+          lrow.appendChild(el('span', 'yc-spx-prog', a + '/' + total + ' 题'));
+          var lctrl = el('div', 'yc-spx-ctrl');
+          var lgo = el('button', 'yc-spx-go', '进入专项 ›');
+          lgo.type = 'button';
+          lgo.addEventListener('click', function (e) { e.stopPropagation(); location.hash = m.link; });
+          lctrl.appendChild(lgo);
+          lrow.appendChild(lctrl);
+          lrow.addEventListener('click', function () { location.hash = m.link; });
+          list.appendChild(lrow);
+          return;
+        }
 
         var row = el('div', 'yc-spx-row');
         row.appendChild(el('span', 'yc-spx-arrow', '›'));
@@ -8578,12 +8930,12 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
           ctrl.insertBefore(zlSeg, tierSeg);
         }
 
-        /* 判断推理行附图形推理3D入口（站长令功能保留，做成小按钮不影响清爽） */
+        /* 判断推理行附图形推理专项引导（2026-12-19站长令：跳图形推理独立闭环页） */
         if (m.k === 'panduan') {
-          var ttBtn = el('button', 'yc-spx-smart', '图形推理 3D');
+          var ttBtn = el('button', 'yc-spx-smart', '图形推理专项 ›');
           ttBtn.type = 'button';
           ttBtn.style.padding = '7px 12px';
-          ttBtn.addEventListener('click', function (e) { e.stopPropagation(); location.hash = '#/graph3d'; });
+          ttBtn.addEventListener('click', function (e) { e.stopPropagation(); location.hash = '#/tuitui'; });
           ctrl.appendChild(ttBtn);
         }
         row.appendChild(ctrl);
@@ -9378,6 +9730,17 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
           card.appendChild(b);
           modBox.appendChild(card);
         });
+        /* 判断推理大类统一汇总卡（2026-12-19站长令：图推错题既可单独筛，也并入判断推理大类重做） */
+        if (byMod.panduan && byMod.tuitui) {
+          var both = byMod.panduan.concat(byMod.tuitui);
+          var mc = el('div', 'yc-wb-mod');
+          mc.dataset.m = 'panduan-all';
+          mc.innerHTML = '<div class="l"><span class="ic">🧩</span><div><b>判断推理（含图推）</b><small>错题 ' + both.length + ' 道</small></div></div>';
+          var mb = el('button', '', '开始刷题'); mb.type = 'button';
+          mb.addEventListener('click', function () { startQuiz('panduan', both.length, both.slice(), null, '判断推理·错题重做'); });
+          mc.appendChild(mb);
+          modBox.appendChild(mc);
+        }
         renderList();
         return;
       }
