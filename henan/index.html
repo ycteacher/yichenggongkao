@@ -46,6 +46,15 @@ button{font-family:inherit}
 .hero .hstat{text-align:center}
 .hero .hstat b{font-size:22px;display:block}
 .hero .hstat span{font-size:12px;opacity:.85}
+/* ===== 必看导学横幅（2026-12-19 站长令：河南学生学习前必看视频，置顶醒目，红橙渐变与绿色主题区分） ===== */
+.daoxue-banner{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:none;border-radius:16px;background:linear-gradient(120deg,#9A3412,#C2410C 55%,#EA580C);color:#fff;padding:16px 22px;margin:14px 0 0;cursor:pointer;box-shadow:0 4px 16px rgba(194,65,12,.28);position:relative;overflow:hidden;font-family:inherit}
+.daoxue-banner::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.1)}
+.daoxue-banner .db-ico{font-size:28px;flex-shrink:0}
+.daoxue-banner .db-body{flex:1;min-width:0}
+.daoxue-banner .db-t{display:block;font-size:16.5px;font-weight:700}
+.daoxue-banner .db-d{display:block;font-size:13px;opacity:.92;margin-top:3px;line-height:1.55}
+.daoxue-banner .db-go{flex-shrink:0;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:600;color:#fff;white-space:nowrap}
+@media(max-width:720px){.daoxue-banner{flex-wrap:wrap;padding:14px 16px;gap:10px}.daoxue-banner .db-go{order:3;margin-left:auto}}
 /* ===== 河南本土特色题入口卡（2026-12-18 站长令晚：白底深字高对比，三端看得清；就地模块/年份快选，点卡直接刷题不落列表页） ===== */
 .quiz-card{margin:14px 0 0;border-radius:18px;background:#fff;color:#1F2937;padding:24px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s;border:2px solid #15803D;width:100%;text-align:left;font-family:inherit}
 .quiz-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(21,128,61,.18)}
@@ -703,6 +712,13 @@ function renderHome(){
     return '<div class="srow"><span>' + (SECTION_ICONS[s] || "🎬") + ' ' + esc(s) + '</span><b>' + n + ' 个</b></div>';
   }).join("");
   view.innerHTML =
+    /* 必看导学横幅（2026-12-19 站长令：学生学习前必看视频，置顶第一屏） */
+    '<button class="daoxue-banner" id="daoxueBanner" type="button">' +
+      '<span class="db-ico">📢</span>' +
+      '<span class="db-body"><span class="db-t">河南考生必看｜学习前先看这条导学视频</span>' +
+      '<span class="db-d">约22分钟讲清：河南考法跟别的省哪儿不一样、7大模块怎么学、方向怎么定。看完再刷题，不跑偏。</span></span>' +
+      '<span class="db-go">立即观看 ›</span>' +
+    '</button>' +
     /* 河南本土特色题入口卡（2026-12-18 站长令晚：白底高对比；就地模块/年份快选，点卡直接出题不落列表页；题量为全库扫描真实原题数） */
     '<button class="quiz-card" id="hnQuizCard" type="button">' +
       '<div><h3>🦁 河南本土特色题 <span class="qbadge">只收考过的原题</span></h3>' +
@@ -777,6 +793,9 @@ function renderHome(){
   if (hnQuiz) hnQuiz.addEventListener("click", function(){
     location.href = "../index.html#/qbank?henan=1" + (hnYear ? "&year=" + hnYear : "") + "&module=" + hnMod + "&autostart=1";
   });
+  /* 必看导学横幅：整卡跳转导学视频页（2026-12-19 站长令） */
+  var db = document.getElementById("daoxueBanner");
+  if (db) db.addEventListener("click", function(){ location.href = "daoxue.html"; });
   view.querySelectorAll(".titem").forEach(function(el){
     el.addEventListener("click", function(){ location.hash = "#/resource/" + el.getAttribute("data-id"); });
   });
