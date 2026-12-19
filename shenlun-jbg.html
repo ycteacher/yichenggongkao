@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>申论基本功 · 亿成公考</title>
+<script src="./assets/yc-track.js?v=10"></script>
+<link rel="stylesheet" href="./assets/yc-pc-frame.css?v=1">
+<script>/* PC导航：内嵌iframe时不注入（外层SPA已有导航，避免重复导航条）；直接打开时加载 */if(window.self===window.top)document.write('<script src="./assets/yc-pc-frame.js?v=2" defer><\/script>');</script>
 <style>
   :root { --red:#b91c1c; --ink:#1F2937; --gray:#6b7280; --line:#e5e7eb; --bg:#fff; --soft:#f6f7f9; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -14,41 +17,58 @@
   .head { max-width:1560px; margin:0 auto; padding:18px 24px 0; }
   .head h1 { font-size:26px; font-weight:900; letter-spacing:.5px; }
   .head p { font-size:13px; color:var(--gray); margin-top:6px; }
-  .wrap { max-width:1560px; margin:0 auto; padding:24px 24px 64px; }
-  .grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:14px; }
-  .jb-card { background:#fff; border:1px solid #eef0f3; border-radius:16px; padding:20px 20px 18px; box-shadow:0 2px 10px rgba(30,40,60,.05); transition:box-shadow .15s, transform .15s; display:flex; flex-direction:column; }
+  .wrap { max-width:1560px; margin:0 auto; padding:18px 24px 64px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .search { flex:1; min-width:200px; max-width:420px; border:1.5px solid var(--line); border-radius:12px; padding:10px 14px; font-size:14px; font-family:inherit; background:#fff; outline:none; }
+  .search:focus { border-color:var(--red); }
+  .btn { border:1px solid var(--line); background:#fff; border-radius:999px; padding:9px 18px; font-size:13.5px; cursor:pointer; color:var(--ink); font-family:inherit; }
+  .btn:hover { border-color:var(--red); color:var(--red); }
+  .btn.pri { background:var(--red); color:#fff; border-color:var(--red); font-weight:700; }
+  .btn.pri:hover { opacity:.9; color:#fff; }
+  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:16px; }
+  .jb-card { background:#fff; border:1px solid #eef0f3; border-radius:16px; padding:20px 20px 18px; box-shadow:0 2px 10px rgba(30,40,60,.05); transition:box-shadow .15s, transform .15s; display:flex; flex-direction:column; cursor:pointer; text-align:left; font-family:inherit; }
   .jb-card:hover { box-shadow:0 5px 18px rgba(30,40,60,.1); transform:translateY(-2px); }
   .jb-card .no { font-size:12px; font-weight:800; color:var(--red); letter-spacing:1px; }
   .jb-card .t { font-size:17px; font-weight:800; margin-top:8px; line-height:1.4; }
   .jb-card .d { font-size:13px; color:var(--gray); line-height:1.75; margin-top:8px; flex:1; }
   .jb-card .pts { margin-top:12px; display:flex; flex-wrap:wrap; gap:6px; }
   .jb-card .pts span { font-size:11.5px; color:var(--gray); background:var(--soft); border-radius:999px; padding:3px 10px; }
-  .jb-card .go { margin-top:14px; display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid var(--line); border-radius:999px; padding:8px 0; font-size:13px; color:#9ca3af; background:var(--soft); cursor:default; }
-  .jb-card .go.ready { border-color:var(--red); color:var(--red); background:#fff; font-weight:700; cursor:pointer; text-decoration:none; }
-  .jb-card .go.ready:hover { background:var(--red); color:#fff; }
+  .jb-card .prog { margin-top:12px; font-size:12px; color:var(--red); font-weight:700; }
+  .panel { margin-top:16px; }
+  .panel-h { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .panel-h h2 { font-size:19px; font-weight:900; }
+  .panel-h .bk { font-size:13px; color:var(--gray); cursor:pointer; background:none; border:none; font-family:inherit; text-decoration:underline; }
+  .panel-h .bk:hover { color:var(--red); }
+  .ex-item { background:#fff; border:1px solid #eef0f3; border-left:4px solid var(--red); border-radius:14px; padding:18px 20px 16px; margin-top:12px; cursor:pointer; transition:box-shadow .15s; }
+  .ex-item:hover { box-shadow:0 5px 18px rgba(30,40,60,.1); }
+  .ex-item .t { font-size:15.5px; font-weight:800; line-height:1.55; }
+  .ex-item .m { margin-top:8px; font-size:12px; color:var(--gray); display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .ex-item .m .done { color:#16a34a; font-weight:700; }
+  .stem { background:var(--soft); border-radius:14px; padding:16px 18px; font-size:14px; line-height:2; margin-top:14px; white-space:pre-wrap; }
+  .ask { margin-top:12px; font-size:14px; font-weight:700; line-height:1.7; }
+  .ask::before { content:"【作答要求】"; color:var(--red); }
+  textarea.ans { width:100%; min-height:130px; margin-top:12px; border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; font-size:14px; line-height:1.9; font-family:inherit; resize:vertical; outline:none; background:#fff; }
+  textarea.ans:focus { border-color:var(--red); }
+  .ops { margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; }
+  .ref { margin-top:14px; border:1.5px dashed var(--red); border-radius:14px; padding:16px 18px; background:#fff7f7; }
+  .ref h3 { font-size:14px; color:var(--red); font-weight:800; }
+  .ref .body { margin-top:8px; font-size:13.5px; line-height:2; white-space:pre-wrap; }
+  .ref .tip { margin-top:10px; font-size:12.5px; color:var(--gray); line-height:1.9; }
+  .selfj { margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .selfj span.q { font-size:13px; color:var(--gray); }
+  .rec-item { background:#fff; border:1px solid #eef0f3; border-radius:14px; padding:14px 18px; margin-top:10px; font-size:13.5px; line-height:1.8; }
+  .rec-item .m { font-size:12px; color:var(--gray); margin-top:4px; }
+  .empty { text-align:center; padding:56px 20px; color:var(--gray); font-size:13.5px; line-height:1.9; }
   .note { margin-top:18px; background:var(--soft); border-radius:14px; padding:14px 18px; font-size:12.5px; color:var(--gray); line-height:1.8; }
   .note b { color:var(--ink); }
   footer { text-align:center; color:#9ca3af; font-size:12px; padding:20px; }
-  @media (max-width:640px) {
+  @media (max-width:900px) {
     .head h1 { font-size:21px; }
     .grid { grid-template-columns:1fr; }
     .jb-card { padding:17px 16px 15px; }
-  }
-  /* 宽屏适配（12-19 施工令）：大屏三列铺满，字号层级同步放大 */
-  @media (min-width:1024px) {
-    .head h1 { font-size:32px; }
-    .head p { font-size:15px; }
-    .grid { grid-template-columns:repeat(3, 1fr); gap:20px; }
-    .jb-card { padding:28px 26px 24px; }
-    .jb-card .no { font-size:13px; }
-    .jb-card .t { font-size:20px; }
-    .jb-card .d { font-size:14.5px; }
-    .jb-card .pts span { font-size:12.5px; padding:4px 12px; }
-    .jb-card .go { font-size:14px; padding:10px 0; }
-    .note { font-size:13.5px; padding:18px 22px; }
-  }
-  @media (min-width:1280px) {
-    .grid { grid-template-columns:repeat(3, 1fr); }
+    .wrap { padding:16px 14px 56px; }
+    .head { padding:14px 14px 0; }
+    .top { padding:16px 14px 0; }
   }
 </style>
 </head>
@@ -56,56 +76,163 @@
 <div class="top"><a class="back" href="./index.html">‹ 返回</a></div>
 <div class="head">
   <h1>申论基本功</h1>
-  <p>按能力维度逐项打磨：读得懂、拎得出、写得对，每一项都有专项练习</p>
+  <p>从有提示的练习，逐步走向独立作答：找点、归纳、压缩、规范表述、理解、对策、格式、论证、立意，九项逐一打磨</p>
 </div>
-<div class="wrap">
-  <div class="grid" id="grid">
-    <div class="jb-card">
-      <div class="no">基本功 · 01</div>
-      <div class="t">阅读概括</div>
-      <div class="d">从长材料里快速找点、合并同类、按规范表述写答案，是所有小题的地基。</div>
-      <div class="pts"><span>找点</span><span>归纳</span><span>规范表述</span></div>
-      <div class="go">练习整理中</div>
-    </div>
-    <div class="jb-card">
-      <div class="no">基本功 · 02</div>
-      <div class="t">综合分析</div>
-      <div class="d">词句理解、现象评析、比较辨析：先破题定逻辑，再分层作答不跑偏。</div>
-      <div class="pts"><span>词句理解</span><span>评析</span><span>作答逻辑</span></div>
-      <div class="go">练习整理中</div>
-    </div>
-    <div class="jb-card">
-      <div class="no">基本功 · 03</div>
-      <div class="t">提出对策</div>
-      <div class="d">从问题反推对策，讲究针对性、可行性和条理性，杜绝空话套话。</div>
-      <div class="pts"><span>问题转化</span><span>可行性</span><span>条理</span></div>
-      <div class="go">练习整理中</div>
-    </div>
-    <div class="jb-card">
-      <div class="no">基本功 · 04</div>
-      <div class="t">应用文写作</div>
-      <div class="d">通知、报告、倡议书等文种的格式与行文规范，格式分一分都不能丢。</div>
-      <div class="pts"><span>格式规范</span><span>行文语气</span><span>身份意识</span></div>
-      <div class="go">练习整理中</div>
-    </div>
-    <div class="jb-card">
-      <div class="no">基本功 · 05</div>
-      <div class="t">大作文</div>
-      <div class="d">立意、结构、论证、语言四步走：从审题到成文，写出阅卷人想看的文章。</div>
-      <div class="pts"><span>立意</span><span>结构</span><span>论证</span></div>
-      <div class="go">练习整理中</div>
-    </div>
-    <div class="jb-card">
-      <div class="no">基本功 · 06</div>
-      <div class="t">素材积累</div>
-      <div class="d">政策热词、规范表达、典型案例的日常积累，让答案有话可说、说得内行。</div>
-      <div class="pts"><span>政策热词</span><span>案例</span><span>表达</span></div>
-      <div class="go">练习整理中</div>
-    </div>
-  </div>
-  <div class="note"><b>说明：</b>每个能力维度的专项练习题由命题专家组按「国考 · 各省省考」真题整理，整理完成后对应卡片即可点击进入练习。</div>
-</div>
-<footer>申论基本功 · 亿成公考 · 免费开放</footer>
-<script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=10" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=10';document.head.appendChild(s);"></script>
+<div class="wrap" id="app"></div>
+<footer>申论基本功 · 亿成公考 · 免费开放 · 练习记录保存在本机浏览器</footer>
+<script>
+(function () {
+  'use strict';
+  /* ============ 训练内容（自研编写） ============ */
+  var MODULES = [
+    { id:'m1', no:'基本功 · 01', t:'找点圈画', d:'从材料片段里把要点一个不漏地找出来，是所有小题的地基。', pts:['找点','全覆盖'] , ex:[
+      { id:'m1e1', t:'农村电商的问题', stem:'材料：L县大力发展农村电商，但走访发现：快递只到乡镇，村民取件要跑十几里路；懂运营、会直播的年轻人少，多数网店靠村干部代管；本县农产品同质化严重，缺乏叫得响的品牌。\n要求：概括L县农村电商发展面临的主要问题。', ask:'不超过30字，分条作答。', ref:'①物流不畅，配送末端未进村；②人才短缺，运营力量薄弱；③产品同质化，品牌影响力弱。', tip:'找点按「主体+负面表现」切分：物流、人才、品牌，一条一个，不要合并成一句。' },
+      { id:'m1e2', t:'老旧小区改造的堵点', stem:'材料：某市推进老旧小区改造，居民反映：施工周期一拖再拖，围挡立了半年没动静；改造方案没征求居民意见，车位改好了绿化没了；后期无人管护，新装的路灯坏了没人修。\n要求：概括该市老旧小区改造存在的主要问题。', ask:'不超过35字，分条作答。', ref:'①施工推进缓慢，工期拖延；②改造方案缺乏居民参与，统筹不周；③后期管护缺位，长效机制缺失。', tip:'「前期—中期—后期」是工程类材料常用切法：方案、施工、管护各一条。' },
+      { id:'m1e3', t:'基层形式主义', stem:'材料：乡镇干部小李一天填了8张报表，内容大同小异；微信群几十个，回复「收到」成了主要工作；上级考核只看台账厚不厚，下村实绩反而没人问。\n要求：概括材料反映的基层形式主义表现。', ask:'不超过30字，分条作答。', ref:'①报表重复填报，加重负担；②政务APP和工作群泛滥，重留痕轻实绩；③考核重台账轻实绩。', tip:'表现要从「人做了什么」提炼成「哪类问题」：重复填报、过度留痕、考核错位。' }
+    ]},
+    { id:'m2', no:'基本功 · 02', t:'要点归纳', d:'把零散要点合并同类、按逻辑排好队，答案才像答案。', pts:['合并同类','逻辑排序'], ex:[
+      { id:'m2e1', t:'乡村发展举措归类', stem:'以下是某村振兴的零散做法：①修通村组公路；②引进农业企业建加工厂；③开办农民夜校教技术；④成立合作社统一销售；⑤评选文明家庭；⑥整治房前屋后卫生。\n要求：将上述做法归纳为三类并概括每类主题。', ask:'每类不超过12字。', ref:'①基础设施与人居环境：修公路、整治卫生；②产业发展与经营组织：引企业建厂、合作社统销；③素质提升与乡风文明：夜校培训、评选文明家庭。', tip:'归纳先找「维度」：硬件、产业、人。把每条做法塞进维度，再给维度起一个概括名。' },
+      { id:'m2e2', t:'夜经济成效归类', stem:'某市发展夜间经济的做法：延长地铁公交运营时间；举办夜市文化节；简化外摆摊位审批；增设夜间安保巡逻；发放消费券。\n要求：将这些做法按「政府服务」角度归纳为两类。', ask:'每类不超过15字。', ref:'①优化供给：举办夜市文化节、发放消费券；②强化保障：延长公共交通运营、简化审批、增设安保巡逻。', tip:'同一角度内部再分「给什么」和「保什么」：促消费的是供给，护安全畅通行的是保障。' },
+      { id:'m2e3', t:'垃圾分类做法归类', stem:'某社区推进垃圾分类：党员入户宣传；设置智能回收箱积分兑换；招募志愿者桶边督导；对不配合住户上门劝导；定期公示各楼分类成绩。\n要求：归纳该社区推进垃圾分类的主要方式。', ask:'不超过30字，分条作答。', ref:'①宣传引导：党员入户、志愿者督导、上门劝导；②激励约束：积分兑换、定期公示成绩。', tip:'方式类概括常用「手段二分法」：正向引导和反向约束，各归一摊。' }
+    ]},
+    { id:'m3', no:'基本功 · 03', t:'表达压缩', d:'把口语化的长话压成规范短句，一个字都不多余。', pts:['去口语化','提主干'], ex:[
+      { id:'m3e1', t:'人口外流表述', stem:'原话：「村里年轻人都不愿意待，都跑城里打工去了，村里就剩下老人和孩子，过年才热闹几天。」\n要求：压缩成一句规范表述。', ask:'不超过20字。', ref:'农村青壮年劳动力外流，村庄空心化、老龄化加剧。', tip:'先删场景描写（过年热闹），再换规范词：跑城里打工→劳动力外流；剩老人孩子→空心化老龄化。' },
+      { id:'m3e2', t:'办事难表述', stem:'原话：「办个证要跑四五个部门，每个部门都要一套材料，交了这个交那个，一件事俩月办不下来。」\n要求：压缩成一句规范表述。', ask:'不超过18字。', ref:'审批流程繁琐、材料重复提交，行政效能有待提升。', tip:'「跑多个部门、重复交材料」合并为流程繁琐，落脚到效能，不要照抄原话。' },
+      { id:'m3e3', t:'物流短板表述', stem:'原话：「网上买东西的人越来越多，可快递就是进不了村，大家得骑车到镇上取件，来回一个多小时。」\n要求：压缩成一句规范表述。', ask:'不超过16字。', ref:'农村物流体系不健全，配送「最后一公里」未打通。', tip:'「进不了村」就是最后一公里问题；骑车取件是表现，可舍。规范词优先于数字细节。' }
+    ]},
+    { id:'m4', no:'基本功 · 04', t:'规范表述', d:'口语、网络语换成申论卷面上的规范词，阅卷人一眼给分。', pts:['规范词','精准替换'], ex:[
+      { id:'m4e1', t:'表态不落实', stem:'口语表述：「有的干部会上说得天花乱坠，就是不见实际行动。」\n要求：换成一个规范表述。', ask:'不超过8字。', ref:'形式主义（重表态、轻落实）。', tip:'「说得多做得少」在申论里就是形式主义，也可写作「表态多调门高、行动少落实差」。' },
+      { id:'m4e2', t:'数据不通用', stem:'口语表述：「各部门各管各的系统，数据不互通，群众来办事得重复交材料。」\n要求：换成一个规范表述。', ask:'不超过10字。', ref:'存在数据壁垒（信息孤岛）。', tip:'「系统不互通」的规范说法是数据壁垒、信息孤岛，作答时可再补一句影响。' },
+      { id:'m4e3', t:'基层负担重', stem:'口语表述：「上头千条线，下面一根针，啥事最后都压到乡镇干部头上。」\n要求：换成一个规范表述。', ask:'不超过12字。', ref:'基层权责不对等，属地责任泛化。', tip:'「千条线一根针」形象但不宜上卷面，转译为权责不对等、责任下移。' }
+    ]},
+    { id:'m5', no:'基本功 · 05', t:'词句理解', d:'一句话背后有政策、有现象，拆开说清才算懂。', pts:['拆解','多角度'], ex:[
+      { id:'m5e1', t:'绣花功夫', stem:'材料：「城市治理要在细微处见功夫，用绣花功夫打磨城市每个角落。」\n要求：谈谈对「绣花功夫」的理解。', ask:'不超过40字。', ref:'指精细化治理：治理重心下沉到街巷楼院等细微处，标准从粗放转向精准，方式从突击转向常态长效。', tip:'理解题三步：本义（绣花的精细）→语境义（治理精细）→做法落点（下沉、精准、长效）。' },
+      { id:'m5e2', t:'数据跑路', stem:'材料：「让数据多跑路，让群众少跑腿。」\n要求：谈谈这句话的含义。', ask:'不超过35字。', ref:'指政务服务数字化：打通部门数据实现共享互通，办事线上化一次办结，减少群众跑动和重复提交材料。', tip:'前半句是手段（数据共享），后半句是目的（便民），答案要把手段和目的都说到。' },
+      { id:'m5e3', t:'造血式帮扶', stem:'材料：「帮扶不能光靠给钱给物，更要帮着把产业立起来。」\n要求：谈谈「造血式帮扶」优于「输血式帮扶」的原因。', ask:'不超过40字。', ref:'输血式帮扶只能解一时之困，易生依赖；造血式帮扶立足产业和技能，激发内生动力，实现稳定可持续增收。', tip:'比较题要「分着说」：先讲输血的局限，再讲造血的长效，最后落到内生动力。' }
+    ]},
+    { id:'m6', no:'基本功 · 06', t:'对策转化', d:'从问题反推对策，讲究针对性、可行性，不喊空口号。', pts:['问题反推','可操作'], ex:[
+      { id:'m6e1', t:'乡村教师流失', stem:'问题：某县乡村教师近三年流失近三成，年轻教师「考走快、留下难」，音体美教师尤为紧缺。\n要求：提出解决对策。', ask:'两条，每条不超过25字。', ref:'①提高乡村教师待遇：落实乡村工作补贴、职称评聘倾斜，改善住宿条件；②补充紧缺学科：定向培养「一专多能」教师，推行县管校聘、城乡教师轮岗交流。', tip:'对策=手段+目的。待遇留人、政策补人两条腿走路，别只写「加强重视」。' },
+      { id:'m6e2', t:'农产品滞销', stem:'问题：某乡水果丰收却滞销，收购价跌破成本；果农不会电商销售，冷库设施不足，只能眼看着烂在地里。\n要求：提出解决对策。', ask:'两条，每条不超过25字。', ref:'①补齐流通短板：建设产地冷库和分拣中心，对接商超电商平台签订订单；②提升销售能力：组织电商运营培训，培育本土主播，打造区域公用品牌。', tip:'问题拆两块（设施缺、能力弱），对策一一对应，针对性强才得分。' },
+      { id:'m6e3', t:'养老设施闲置', stem:'问题：某社区日间照料中心建成两年，设备齐全却门可罗雀，老人不知道、不愿来，运营方也缺经费。\n要求：提出解决对策。', ask:'两条，每条不超过25字。', ref:'①提高知晓率和吸引力：入户宣传、医养结合，增设助餐文娱等老人需要的服务；②健全运营机制：政府购买服务、引入社会资本，探索低偿+公益相结合的可持续运营模式。', tip:'「没人来」和「没钱转」是两个病根，对策分开开方，一条治一个。' }
+    ]},
+    { id:'m7', no:'基本功 · 07', t:'格式判断', d:'通知、倡议书、调研报告，格式分一分都不能丢。', pts:['文种要素','行文规范'], ex:[
+      { id:'m7e1', t:'通知的格式要素', stem:'场景：街道办事处要发文告知居民开展燃气安全检查。\n要求：列出「通知」这一文种应具备的格式要素。', ask:'列出5项要素。', ref:'①标题（发文机关+事由+文种）；②主送机关（称呼）；③正文（缘由、事项、要求）；④落款（发文机关署名）；⑤成文日期。', tip:'通知五件套：标题、主送、正文、落款、日期。标题里文种不能少，日期不能忘。' },
+      { id:'m7e2', t:'倡议书的对象与语气', stem:'场景：社区居委会拟向全体居民发一份垃圾分类倡议书。\n要求：写出倡议书在称呼和语气上的两个注意点。', ask:'两条，每条不超过15字。', ref:'①称呼面向全体居民，用泛称不点名；②语气平等恳切，以号召动员为主，不用命令口吻，结尾发出呼吁并落款。', tip:'倡议书是「我请你」不是「你必须」：对象用泛称，语气重号召，结尾要有呼吁。' },
+      { id:'m7e3', t:'调研报告的结构', stem:'场景：你随队调研某县营商环境，需撰写调研报告。\n要求：写出调研报告正文的主体结构。', ask:'三部分，每部分不超过12字。', ref:'①基本情况（调研背景、对象与方法）；②主要问题（成绩简述+问题剖析，附数据事例）；③对策建议（与问题一一对应，具体可操作）。', tip:'调研报告三段式：情况—问题—建议。问题与建议要一一对应，这是最常见的失分点。' }
+    ]},
+    { id:'m8', no:'基本功 · 08', t:'论证补写', d:'分论点立住了，还要会摆事实、讲道理把它撑起来。', pts:['例证','析理'], ex:[
+      { id:'m8e1', t:'补写例证段', stem:'分论点：「基层是政策落实的最后一公里，基层干部的担当决定政策温度。」\n要求：围绕该分论点补写一个事例论证片段。', ask:'80字左右。', ref:'示例：从脱贫攻坚到乡村振兴，无数驻村干部把办公桌搬到田埂上：有人为销路跑遍市场，有人为危房改造逐户走访。政策之所以带着温度落地，正是因为基层干部把「最后一公里」走成了「最实一公里」。', tip:'例证段公式：事例（谁做了什么）+分析（说明什么）+回扣分论点。只堆事例不扣题是通病。' },
+      { id:'m8e2', t:'补写分析句', stem:'分论点：「优化营商环境，关键在破除隐形壁垒。」已给事例：「某市推行『一网通办』后，企业开办时间由一周压缩到半天，新登记企业数同比增长三成。」\n要求：补写事例后的分析句。', ask:'40字左右。', ref:'示例：效率之变源于壁垒之破。隐形壁垒一旦拆除，制度性交易成本随之下降，市场活力便有了生长空间。', tip:'分析句要回答「事例为什么能证明分论点」：点出因果链条，再用一句话升华。' },
+      { id:'m8e3', t:'分论点排序', stem:'大作文主题：「基层治理现代化」。现有三个分论点：①以数字化赋能治理提效；②以精细化回应群众需求；③以法治化保障公平正义。\n要求：判断这个排序是否合理，并说明理由。', ask:'不超过40字。', ref:'合理。三者按「手段—对象—底线」递进：数字化是工具，精细化是落脚点，法治化是保障，层层深入逻辑自洽。', tip:'分论点排序看逻辑：或由浅入深，或由手段到目的。并列关系要对称，递进关系要有梯度。' }
+    ]},
+    { id:'m9', no:'基本功 · 09', t:'立意拟题', d:'审题偏一寸，作文偏一丈。先定立意，再拟标题。', pts:['审题','标题'], ex:[
+      { id:'m9e1', t:'工匠精神立意', stem:'材料大意：一位老钟表匠人四十年只做修表一件事，带出的徒弟个个成了行家；他说「快不来，好手艺都是慢出来的」。\n要求：确定立意并拟定一个标题。', ask:'立意一句话+标题一个。', ref:'立意：慢是匠心之基，专注方能致远——成事之道不在求快，而在沉潜深耕。标题示例：《慢工出细活 匠心自芬芳》。', tip:'立意抓核心句「快不来、慢出来」：谈快与慢、专注与浮躁的关系，标题最好对仗有观点。' },
+      { id:'m9e2', t:'基层减负立意', stem:'材料大意：某地清理冗余考核项目、精简报表后，干部下村时间明显增多，群众满意度上升。\n要求：确定立意并拟定一个标题。', ask:'立意一句话+标题一个。', ref:'立意：减负不是减担当，而是把干部从形式主义中解放出来，把精力还给实干。标题示例：《减的是负担 增的是担当》。', tip:'减负类材料的立意落点在「减与增」的辩证：减的是虚耗，增的是实干。' },
+      { id:'m9e3', t:'数字乡村立意', stem:'材料大意：某村直播卖货带火土特产，智慧农业让种地有了「科技范」，村民办事也实现了线上办。\n要求：确定立意并拟定一个标题。', ask:'立意一句话+标题一个。', ref:'立意：数字技术为乡村振兴插上翅膀，让产业兴、治理优、生活美。标题示例：《数字赋能 乡村生金》。', tip:'材料给了产业、治理、生活三个面，立意可以总提「数字赋能乡村」，标题带画面感更亮。' }
+    ]}
+  ];
+
+  /* ============ 记录存取 ============ */
+  var RK = 'ycgk.sljbg.records.v1';
+  function loadRec() { try { return JSON.parse(localStorage.getItem(RK) || '{}'); } catch (e) { return {}; } }
+  function saveRec(r) { try { localStorage.setItem(RK, JSON.stringify(r)); } catch (e) {} }
+  function fmt(ts) { var d = new Date(ts); function p(n){return (n<10?'0':'')+n;} return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); }
+  function findEx(id) {
+    for (var i = 0; i < MODULES.length; i++) for (var j = 0; j < MODULES[i].ex.length; j++) if (MODULES[i].ex[j].id === id) return { m: MODULES[i], e: MODULES[i].ex[j] };
+    return null;
+  }
+
+  /* ============ 渲染 ============ */
+  var app = document.getElementById('app');
+  var state = { view: 'home', mod: null, ex: null, q: '' };
+
+  function doneCount(m) { var r = loadRec(), n = 0; m.ex.forEach(function (e) { if (r[e.id]) n++; }); return n; }
+
+  function renderHome() {
+    var h = '<div class="bar">' +
+      '<input class="search" id="q" type="search" placeholder="搜索训练项，如：压缩 / 对策 / 立意" value="' + (state.q || '').replace(/"/g, '&quot;') + '">' +
+      '<button class="btn pri" id="rand">🎲 随机训练</button>' +
+      '<button class="btn" id="recs">🗒️ 我的记录</button></div><div class="grid">';
+    MODULES.forEach(function (m, i) {
+      if (state.q && (m.t + m.d + m.pts.join('')).indexOf(state.q) < 0 && !m.ex.some(function (e) { return (e.t + e.stem).indexOf(state.q) > -1; })) return;
+      h += '<button class="jb-card" data-m="' + m.id + '"><div class="no">' + m.no + '</div><div class="t">' + m.t + '</div><div class="d">' + m.d + '</div>' +
+        '<div class="pts">' + m.pts.map(function (p) { return '<span>' + p + '</span>'; }).join('') + '</div>' +
+        '<div class="prog">共 ' + m.ex.length + ' 题 · 已练 ' + doneCount(m) + ' 题 ›</div></button>';
+    });
+    h += '</div><div class="note"><b>说明：</b>练习由命题专家组按「国考 · 各省省考」真题思路自研编写。作答后对照参考答案自评，记录保存在本机，随时回看。</div>';
+    app.innerHTML = h;
+    app.querySelector('#q').addEventListener('input', function () { state.q = this.value.trim(); renderHome(); });
+    app.querySelector('#rand').addEventListener('click', function () {
+      var all = []; MODULES.forEach(function (m) { m.ex.forEach(function (e) { all.push({ m: m, e: e }); }); });
+      var pick = all[Math.floor(Math.random() * all.length)];
+      state.view = 'ex'; state.mod = pick.m; state.ex = pick.e; renderEx();
+    });
+    app.querySelector('#recs').addEventListener('click', function () { state.view = 'recs'; renderRecs(); });
+    Array.prototype.forEach.call(app.querySelectorAll('.jb-card'), function (c) {
+      c.addEventListener('click', function () { state.view = 'mod'; state.mod = MODULES.filter(function (m) { return m.id === c.dataset.m; })[0]; renderMod(); });
+    });
+  }
+
+  function renderMod() {
+    var m = state.mod;
+    var h = '<div class="panel"><div class="panel-h"><h2>' + m.no + ' · ' + m.t + '</h2><button class="bk" id="bk">‹ 返回全部</button></div>' +
+      '<p style="font-size:13px;color:var(--gray);margin-top:8px;line-height:1.8">' + m.d + '</p>';
+    m.ex.forEach(function (e) {
+      var r = loadRec()[e.id];
+      h += '<div class="ex-item" data-e="' + e.id + '"><div class="t">' + e.t + '</div><div class="m"><span>' + m.t + '</span>' + (r ? '<span class="done">✓ 已练 · ' + fmt(r.at) + (r.ok ? ' · 自评掌握' : ' · 待再练') + '</span>' : '<span>未练习</span>') + '</div></div>';
+    });
+    h += '</div>';
+    app.innerHTML = h;
+    app.querySelector('#bk').addEventListener('click', function () { state.view = 'home'; renderHome(); });
+    Array.prototype.forEach.call(app.querySelectorAll('.ex-item'), function (c) {
+      c.addEventListener('click', function () { state.ex = findEx(c.dataset.e).e; state.view = 'ex'; renderEx(); });
+    });
+  }
+
+  function renderEx() {
+    var f = findEx(state.ex.id); var m = f.m, e = f.e;
+    var r = loadRec()[e.id];
+    app.innerHTML = '<div class="panel"><div class="panel-h"><h2>' + m.t + ' · ' + e.t + '</h2><button class="bk" id="bk">‹ 返回' + m.t + '</button></div>' +
+      '<div class="stem">' + e.stem.replace(/\n/g, '<br>') + '</div>' +
+      '<div class="ask">' + e.ask + '</div>' +
+      '<textarea class="ans" id="ans" placeholder="在此作答…">' + (r && r.ans ? r.ans.replace(/</g, '&lt;') : '') + '</textarea>' +
+      '<div class="ops"><button class="btn pri" id="show">对照参考答案</button></div>' +
+      '<div class="ref" id="ref" style="display:none"><h3>参考答案</h3><div class="body">' + e.ref + '</div><div class="tip">💡 ' + e.tip + '</div>' +
+      '<div class="selfj"><span class="q">对照后自评：</span><button class="btn" id="ok">✓ 掌握了</button><button class="btn" id="again">↻ 再练一次</button></div></div></div>';
+    app.querySelector('#bk').addEventListener('click', function () { state.view = 'mod'; renderMod(); });
+    app.querySelector('#show').addEventListener('click', function () {
+      app.querySelector('#ref').style.display = '';
+      app.querySelector('#show').style.display = 'none';
+    });
+    function judge(ok) {
+      var rec = loadRec();
+      rec[e.id] = { at: Date.now(), ok: ok, ans: app.querySelector('#ans').value.slice(0, 500) };
+      saveRec(rec);
+      state.view = 'mod'; renderMod();
+    }
+    app.querySelector('#ok').addEventListener('click', function () { judge(true); });
+    app.querySelector('#again').addEventListener('click', function () { judge(false); });
+  }
+
+  function renderRecs() {
+    var r = loadRec(); var keys = Object.keys(r).sort(function (a, b) { return r[b].at - r[a].at; });
+    var h = '<div class="panel"><div class="panel-h"><h2>🗒️ 我的记录</h2><button class="bk" id="bk">‹ 返回全部</button></div>';
+    if (!keys.length) h += '<div class="empty">还没有练习记录。<br>去挑一个基本功开始练，作答后这里会留下痕迹。</div>';
+    keys.forEach(function (k) {
+      var f = findEx(k); if (!f) return;
+      h += '<div class="rec-item" data-e="' + k + '" style="cursor:pointer"><b>' + f.m.t + ' · ' + f.e.t + '</b>' +
+        '<div class="m">' + fmt(r[k].at) + ' · ' + (r[k].ok ? '自评掌握' : '待再练') + ' · 点击重练</div></div>';
+    });
+    h += '</div>';
+    app.innerHTML = h;
+    app.querySelector('#bk').addEventListener('click', function () { state.view = 'home'; renderHome(); });
+    Array.prototype.forEach.call(app.querySelectorAll('.rec-item'), function (c) {
+      c.addEventListener('click', function () { var f = findEx(c.dataset.e); state.mod = f.m; state.ex = f.e; state.view = 'ex'; renderEx(); });
+    });
+  }
+
+  if (state.view === 'home') renderHome();
+})();
+</script>
 </body>
 </html>
