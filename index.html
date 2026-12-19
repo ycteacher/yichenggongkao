@@ -7052,6 +7052,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-mo-cd-t{font-size:13px;font-weight:700;letter-spacing:1px;opacity:.92}',
     '.yc-mo-cd-v{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px}',
     '.yc-mo-cd-v small{font-size:13px;font-weight:600;opacity:.85;margin-left:6px}',
+    '.yc-mo-cd-go{flex:none;background:#fff;color:#C8102E;border:none;border-radius:99px;padding:8px 20px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}',
     '.yc-mo-hero{display:block;background:#fff;border:1px solid #EEF1F5;border-radius:16px;padding:26px 28px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.03)}',
     '.yc-mo-hero img{width:100%;height:100%;object-fit:contain;max-height:220px;border-radius:12px;background:#FAFBFC}',
     '.yc-mo-kick{font-size:12.5px;color:#C8102E;font-weight:700;letter-spacing:2px;margin-bottom:10px}',
@@ -9015,6 +9016,16 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   function viewMokao() {
     colMain.appendChild(el('h1', 'yc-page-h', '模考大赛'));
     colMain.appendChild(el('p', 'yc-page-s', '第2次全真模考 · 12月20日（周日）17:00 开考 · 首届获奖名单已公布'));
+    /* 倒计时条（12-20站长令：置顶内容区第一元素+进入考场直达） */
+    var cdWrap = el('div', 'yc-mo-cd');
+    var cdT = el('span', 'yc-mo-cd-t', '距开考');
+    var cdV = el('span', 'yc-mo-cd-v', '');
+    cdWrap.appendChild(cdT); cdWrap.appendChild(cdV);
+    var examGo = el('button', 'yc-mo-cd-go', '进入考场 ›');
+    examGo.type = 'button';
+    examGo.addEventListener('click', function () { window.location.href = 'kaoshi.html'; });
+    cdWrap.appendChild(examGo);
+    colMain.appendChild(cdWrap);
     /* 奖品 */
     sec('奖品设置');
     var grid = el('div', 'yc-mo-grid');
@@ -9051,12 +9062,6 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       items.forEach(function (it) { var li = el('li', '', '<span class="k">' + it.k + '</span><span class="v">' + it.v + '</span>'); ul.appendChild(li); });
       colMain.appendChild(ul);
     }
-    /* 倒计时条 */
-    var cdWrap = el('div', 'yc-mo-cd');
-    var cdT = el('span', 'yc-mo-cd-t', '距开考');
-    var cdV = el('span', 'yc-mo-cd-v', '');
-    cdWrap.appendChild(cdT); cdWrap.appendChild(cdV);
-    colMain.appendChild(cdWrap);
     var OPEN_AT = new Date('2026-12-20T17:00:00').getTime();
     var END_AT = new Date('2026-12-20T19:00:00').getTime();
     function tickCd() {
