@@ -80,7 +80,8 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v482→v483：河南专区本页刷题（2026-12-19 站长令）——henan/index.html：入口卡放宽留白、年份快选整行删除、「开始刷河南真题」改「开始刷题」大按钮且不再跳主站 #/qbank（本页覆盖层直接开刷：模块快选+Fisher-Yates真随机+点击判分+解析与来源+成绩页再来一轮）；新增 henan/hn-questions.json（336道河南真题，自题库分片原样抽取，题目数据零改动）；绿卡介绍精简去重。仅动 henan/index.html/henan/hn-questions.json/sw.js 版本号，主站 index.html 与题库分片零改动 */
 /* v483→v484：注册面板新增「专属邀请码」选填输入框（2026-12-19 站长令）——yc-account.js v23→v24，index.html 引用 v=23→v=24；选填不拦注册，本地账号 inv 与注册台账 iv 各存一份，登录接回不覆盖；题目数据零改动 */
 /* v486→v487：第二次模考（12·20 17:00）上线（2026-12-20 站长令）——①kaoshi.html 换第二次模考卷（130题：常识20/言语40/数量10/判断30/图推10/资料20，2024-2026真题为主，图推真题回填批次COS图，资料分析纯文字真题），开考时间 2026-12-20T17:00~19:00，标题改「第二次模考大赛（12·20）·国考标准卷」，顶部导航下新增实时倒计时条+「开始考试」大按钮（未到点提示「还没到开考时间，今天17:00准时开考，先去刷题热热身」，到点走原报名手机号进场逻辑）；②index.html 仅加一行引用 assets/yc-mockpush.js（全站高频弹窗：未报名且未点「我不想参加本次考试」者进站必弹+每3分钟可再弹，实时倒计时+立即报名跳mokao.html#baoming，yc-mock2-optout 永久关闭，已报名不弹）；③mokao.html 报名成功卡片加默认赠品文案「3天价值499元课程+备考资料包+老师专属一对一备考计划辅导」；④OFFSHELL 预缓存补 kaoshi.html/mokao.html/assets/yc-mockpush.js；题目数据零改动（整卷替换为第二次模考新卷） */
-var CACHE = 'yc-static-v488';
+ /* v488→v489：右侧悬浮工具条上线（照巴拉公考样式，2026-12-20 站长令）——新增 assets/yc-floatbar.js（右下侧栏两按钮：放到桌面=下载桌面快捷方式ZIP弹窗、联系客服=微信二维码浮层 assets/img/kefu-qr.png 占位待站长换图）；42个主要页面挂载引用；小程序按钮按站长令整个去掉不做隐藏；仅页面尾部加一行引用+sw版本号，题目数据零改动 */
+var CACHE = 'yc-static-v489';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
