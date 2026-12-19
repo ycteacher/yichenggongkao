@@ -22,6 +22,18 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
   var lsGet = function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
   var lsSet = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
+  /* TEMP-LIVE-ZONE：管理员账号判定（18521094888 的 md5 前16位），供临时直播专区入口显隐用 */
+  function isAdminAccount() {
+    try {
+      var a = lsGet('yicheng-gk-account-v1');
+      if (a && a.md5 && String(a.md5).slice(0, 16) === 'e7be8d95e5fe5a73') return true;
+      var m = document.cookie.match(/(?:^|;\s*)ycgk\.acc\.v1=([^;]*)/);
+      if (m) { try { var c = JSON.parse(decodeURIComponent(m[1])); if (c && c.md5 && String(c.md5).slice(0, 16) === 'e7be8d95e5fe5a73') return true; } catch (e) {} }
+    } catch (e) {}
+    return false;
+  }
+
+
   /* ---------- 原入口查找（点击代理） ---------- */
   function norm(s) { return (s || '').replace(/\s+/g, ''); }
   function findEntry(txt) {
@@ -224,6 +236,15 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     nb.querySelector('.sl').addEventListener('click', function () { location.href = './shuliang-newbie.html'; });
     nb.querySelector('.zl').addEventListener('click', function () { location.href = './ziliao-newbie.html'; });
     home.appendChild(nb);
+
+    /* TEMP-LIVE-ZONE-BEGIN（临时直播刷题专区，仅管理员账号可见；用完整段删除即可撤下） */
+    if (isAdminAccount()) {
+      var lz = el('button', 'ycmb-wide ycmb-live', '<span class="ic">🔴</span><span class="tx"><span class="nm">直播刷题专场</span><span class="ct">国考标准卷 135题 · 直播投屏专用</span></span><span class="ar">›</span>');
+      lz.type = 'button';
+      lz.addEventListener('click', function () { location.href = './live-zone.html'; });
+      home.appendChild(lz);
+    }
+    /* TEMP-LIVE-ZONE-END */
 
     /* 视频讲解专区（2026-12-12 站长令：手机版视频入口藏太深，放到首页显眼位） */
     var vd = el('button', 'ycmb-wide', '<span class="ic">🎬</span><span class="tx"><span class="nm">视频讲解专区</span><span class="ct">亿成老师精讲课 · 逐题配音讲解</span></span><span class="ar">›</span>');

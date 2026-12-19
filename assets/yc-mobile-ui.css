@@ -710,3 +710,17 @@
   }
   html[data-theme="dark"] .yc4-m-close { background: rgba(29,32,37,.92) !important; border-color: #33363C !important; }
 }
+
+/* TEMP-LIVE-ZONE-BEGIN（临时直播刷题专区入口卡，仅管理员可见；撤专区时整段删除） */
+@media (max-width: 1023px) {
+  .ycmb-wide.ycmb-live {
+    background: linear-gradient(135deg, #0E7A4C, #12965E);
+    border: none;
+    box-shadow: 0 4px 14px rgba(14, 122, 76, .3);
+  }
+  .ycmb-wide.ycmb-live .nm { color: #fff; font-size: 16px; }
+  .ycmb-wide.ycmb-live .ct { color: rgba(255, 255, 255, .85); }
+  .ycmb-wide.ycmb-live .ar { color: rgba(255, 255, 255, .9); }
+  .ycmb-wide.ycmb-live .ic { font-size: 24px; }
+}
+/* TEMP-LIVE-ZONE-END */
