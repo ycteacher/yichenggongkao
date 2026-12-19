@@ -7,6 +7,7 @@
 
 /* v470→v471：真题演练字母化改版（12-18站长令）——12道展开图真题题干/选项/解析改为「字母+图案名」对照（x叉·o实心圆·S单斜线·D双斜线·c叶片·v弧线·t实心三角·b黑白三角·R黑白矩形·A字母A·blank空白），展开图每格加A-F红色字母角标；「带题去研究」按钮按题型动态显示目标工作台；顶栏「亿成公考」logo改为可点返回首页（保留返回键）。net/faces/ans数据零改动 */
 
+/* v477→v478：常识题库扩容第6批（2026-12-19 出题专家组日更）——新增常识分片 qk-changshi-11（经济常识 cs-jj-9208~9312 共105题、历史常识 cs-ls-9224~9333 共110题、地理常识 cs-dl-9217~9321 共105题，合计320题，module=changshi，官方通说口径）；qbank-index tt186→tt187（total 76230→76550、mergedTotal 76129→76449、changshi 16618→16938）；题目零改动 */
 /* v469→v470：合并3D入口（12-18站长令）——电脑侧边栏与落地页、手机/平板首页统一只留「图推3D练习」一个入口，直达 tuiliu-3d.html 新版五模式练习台；原「图形3D强化练习」路由保留但不再露出（yc-mobile-ui.js v4→v5）。题目数据零改动 */
 /* v468→v469：手机/平板首页新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：手机平板同步上新；yc-mobile-ui.js v3→v4）。题目数据零改动 */
 /* v467→v468：图推3D三处升级（2026-12-18 站长令）——①真题演练加「带题去研究」：卡住可把当前真题展开图带进折叠工作台自己折一折找方法，研究完回演练作答；②布局铺满：主区1180→1560px、侧栏330→352px、画布加高；③AI拆题手机/平板加「拍照识图」（capture调起相机，电脑端自动隐藏）+设备建议提示。题目数据零改动 */
@@ -75,7 +76,7 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v462→v463：修复图推3D线上故障——COS补传assets/vendor/three.min.js（此前404致THREE未定义报「不支持3D渲染」）；tuiliu-3d.html占位模式按钮加「内容制作中」toast；3D库加载失败与WebGL不支持分开提示。仅此，其他不动 */
 /* v472→v473：三工具页电脑宽屏版（2026-12-18 深夜站长令：通勤必听/AI批改记录/知识默写变电脑网页版，上课投屏展示用，模仿巴拉公考桌面布局）——①三页统一加顶部导航条（品牌+首页/通勤必听/AI批改记录/知识默写/图推3D练习+返回首页）；②suishang-listen.html 改1280px宽幅：频道卡5列网格+节目双列卡+日期徽章，频道选中态高亮；③ai-review.html 改1280px宽屏左右双栏（左输入卡5fr/右批改记录7fr），Tab改红底实心选中；④zhishi-moxie.html 改1400px整屏：知识表改3组并排大表格（提示|答案×3列组，一屏看完），卡片区min-height撑满视口，默写卡同步加宽；⑤三页均保留手机端媒体查询适配；功能逻辑与localStorage键零改动 */
 /* v473→v474：网页版加宽+图推3D主界面传图入口（12-19凌晨站长令）——①suishang-listen/ai-review 1280→1560、zhishi-moxie 1400→1560、shenlun-words 960→1560（网格总览桌面4列，≤1280回3列）；②tuiliu-3d.html 顶栏模式区右侧新增「📷 上传题图」主界面按钮（电脑端可见），点击打开AI拆题面板并拉起选图，复用原有框选裁剪/AI请求/载入3D流程，逻辑零新增；功能与localStorage键零改动 */
-var CACHE = 'yc-static-v477';
+var CACHE = 'yc-static-v478';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
