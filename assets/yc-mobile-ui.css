@@ -724,3 +724,21 @@
   .ycmb-wide.ycmb-live .ic { font-size: 24px; }
 }
 /* TEMP-LIVE-ZONE-END */
+
+/* ---------- 模考大赛横条（12-20站长令：置顶第一位+进入考场直达） ---------- */
+.ycmb-mock-bar {
+  display: flex; align-items: center; gap: 10px;
+  margin: 10px 12px 0; padding: 12px 14px; border-radius: 14px;
+  background: linear-gradient(135deg, #B91C1C, #DC2626 55%, #F59E0B);
+  color: #fff; box-shadow: 0 4px 14px rgba(185, 28, 28, .35); cursor: pointer;
+}
+.ycmb-mock-bar .ic { font-size: 24px; flex: none; }
+.ycmb-mock-bar .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ycmb-mock-bar .tx b { font-size: 14px; font-weight: 800; line-height: 1.3; }
+.ycmb-mock-bar .tx .cd { font-size: 10px; background: rgba(255, 255, 255, .28); border-radius: 99px; padding: 2px 7px; margin-left: 4px; font-weight: 700; }
+.ycmb-mock-bar .tx .sub { font-size: 11px; opacity: .96; line-height: 1.4; }
+.ycmb-mock-bar .btn-exam, .ycmb-mock-bar .btn-sign {
+  flex: none; font-size: 12px; font-weight: 800; border-radius: 99px; padding: 7px 12px; cursor: pointer;
+}
+.ycmb-mock-bar .btn-exam { background: #059669; color: #fff; }
+.ycmb-mock-bar .btn-sign { background: #fff; color: #B91C1C; }
