@@ -115,6 +115,15 @@ input[type=tel]:focus { outline:none; border-color:var(--main); }
     tick(); setInterval(tick, 1000);
     btn.addEventListener('click', function(){
       if (Date.now() < START_MS) {
+        /* 管理员开考前可进场看卷（预览模式）；普通学生维持原提示 */
+        if (isAdmin()) {
+          var g0 = document.getElementById('gate');
+          g0.classList.remove('hide');
+          try { g0.scrollIntoView({behavior:'smooth', block:'center'}); } catch(e) {}
+          var ph0 = document.getElementById('phone');
+          if (ph0 && !ph0.value) ph0.focus();
+          return;
+        }
         alert('还没到开考时间，今天 17:00 准时开考，先去刷题热热身');
         return;
       }
@@ -134,7 +143,7 @@ input[type=tel]:focus { outline:none; border-color:var(--main); }
     <input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="输入报名手机号进入考场">
     <div id="gateErr" class="err"></div>
     <button id="gateGo" class="btn">进入考场</button>
-    <p class="muted" style="margin-top:10px">未收到报名手机号？先在活动页报名，再回来进场。</p>
+    <p class="muted" style="margin-top:10px">未收到报名手机号？先在活动页报名，再回来进场。<br>管理员未报名进入为预览模式，成绩不计入排名评奖。</p>
   </div>
 
   <!-- 等待开考 -->
@@ -278,6 +287,19 @@ var MOD_RANGE = (function(){
 })();
 var phone = '', answers = [], cur = 0, switches = 0, startTs = 0, submitted = false, timerId = null, retake = false;
 
+/* ===== 管理员判定（照 live-zone.html 现成实现）：管理员不报名也可看卷（预览模式，成绩不计排名） ===== */
+var ADMIN_KEY16='e7be8d95e5fe5a73';
+function isAdmin(){
+  try{
+    var a=null;
+    try{a=JSON.parse(localStorage.getItem('yicheng-gk-account-v1')||'null')}catch(e){}
+    if(a&&a.md5&&String(a.md5).slice(0,16)===ADMIN_KEY16)return true;
+    var m=document.cookie.match(/(?:^|;\s*)ycgk\.acc\.v1=([^;]*)/);
+    if(m){try{var c=JSON.parse(decodeURIComponent(m[1]));if(c&&c.md5&&String(c.md5).slice(0,16)===ADMIN_KEY16)return true}catch(e){}}
+  }catch(e){}
+  return false;
+}
+
 /* ===== 进场 ===== */
 var gateGo = $('gateGo'), gateErr = $('gateErr');
 function gateMsg(m){ gateErr.textContent = m; }
@@ -286,6 +308,22 @@ gateGo.addEventListener('click', function(){
   if (!/^1\d{10}$/.test(ph)) { gateMsg('请输入正确的 11 位手机号'); return; }
   gateMsg(''); gateGo.disabled = true; gateGo.textContent = '核验中…';
   phone = ph;
+  /* 管理员通道：未报名也可看卷（预览模式，成绩写入 RETAKE_POOL 不进正式排名） */
+  if (isAdmin()) {
+    if (now() >= END) {
+      /* 落入下方现有补考逻辑，不处理 */
+    } else {
+      poolRead(SIGNUP_POOL, function(d){
+        if (d && d.v === 1 && d.p && d.p[ph]) { enter(); return; }
+        /* 管理员未报名：预览模式，复用 retake 通道 */
+        retake = true; submitted = false;
+        answers = new Array(N).fill(-1); cur = 0; switches = 0; startTs = now();
+        gateGo.disabled = false; gateGo.textContent = '进入考场';
+        startExam();
+      });
+      return;
+    }
+  }
   /* 考试已结束：进入补考模式（重做一遍，成绩不计入本次排名评奖） */
   if (now() >= END) {
     retake = true; submitted = false;

@@ -2090,12 +2090,12 @@ document.addEventListener('click', function(e){
     else anchor.parentNode.insertBefore(card, anchor);
   }
 
-  /* ---------- 模考大赛入口卡片（置于国考对答案上方，12月20日开考） ---------- */
+  /* ---------- 模考大赛入口卡片（12-20站长令：置顶内容区第一+进入考场直达入口） ---------- */
   function addMockCard(){
     if (document.getElementById("yc-mock-card")) return;
     var dui = document.getElementById("yc-dui-card");
     var anchor = null, mode = null;
-    if (dui && dui.parentNode) { anchor = dui; mode = "before"; }
+    if (dui && dui.parentNode) { anchor = dui.parentNode.firstChild; mode = "top"; }
     else {
       var scan = document.getElementById("yc-scan-card");
       if (scan && scan.parentNode) { anchor = scan; mode = "before"; }
@@ -2114,17 +2114,25 @@ document.addEventListener('click', function(e){
     card.style.cssText = "display:flex;align-items:center;gap:12px;padding:14px 16px;margin:10px 0;border-radius:16px;background:linear-gradient(135deg,#B91C1C,#DC2626 55%,#F59E0B);color:#fff;box-shadow:0 4px 14px rgba(185,28,28,.35);cursor:pointer";
     card.innerHTML =
       '<span style="font-size:26px">🏆</span>' +
-      '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">模考大赛·报名冲刺！ <span id="yc-mock-cd" style="font-size:10px;background:rgba(255,255,255,.28);border-radius:99px;padding:2px 7px;vertical-align:2px;margin-left:4px">计算中…</span></div>' +
+      '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800" id="yc-mock-title">模考大赛·报名冲刺！ <span id="yc-mock-cd" style="font-size:10px;background:rgba(255,255,255,.28);border-radius:99px;padding:2px 7px;vertical-align:2px;margin-left:4px">计算中…</span></div>' +
       '<div style="font-size:12px;opacity:.96;margin-top:3px">130题全真模考·12月20日（周日）17:00开考·抽10名送1980元技巧课<br>报名截止 <b style="background:rgba(255,255,255,.22);border-radius:6px;padding:1px 6px">20日16:50</b>，倒计时结束前报名有效</div></div>' +
-      '<span style="font-size:13px;font-weight:700;background:#fff;color:#B91C1C;border-radius:99px;padding:6px 14px">一键报名 ›</span>';
+      '<span id="yc-mock-exam-btn" style="font-size:13px;font-weight:700;background:#059669;color:#fff;border-radius:99px;padding:6px 14px;flex:none">进入考场 ›</span>' +
+      '<span id="yc-mock-reg-btn" style="font-size:13px;font-weight:700;background:#fff;color:#B91C1C;border-radius:99px;padding:6px 14px;flex:none">一键报名 ›</span>';
     /* 12-13 站长令：报名池0人催报——截止倒计时实时刷新，制造紧迫感促报名 */
     (function(){
       var DEADLINE = new Date('2026-12-20T16:50:00+08:00').getTime();
       var cd = document.getElementById('yc-mock-cd');
+      var title = document.getElementById('yc-mock-title');
+      var regBtn = document.getElementById('yc-mock-reg-btn');
       function tick(){
         if (!cd || !document.body.contains(cd)) return;
         var left = DEADLINE - Date.now();
-        if (left <= 0) { cd.textContent = '报名已截止'; return; }
+        if (left <= 0) {
+          cd.textContent = '报名已截止';
+          if (title) title.firstChild.textContent = '模考大赛·今天17:00开考 ';
+          if (regBtn) { regBtn.textContent = '报名已截止'; regBtn.style.opacity = '.6'; }
+          return;
+        }
         var h = Math.floor(left/3600000), m = Math.floor(left%3600000/60000);
         cd.textContent = '距报名截止 ' + (h<10?'0':'') + h + ':' + (m<10?'0':'') + m;
       }
@@ -2134,7 +2142,18 @@ document.addEventListener('click', function(e){
     card.addEventListener("click", function(){
       window.location.href = "mokao.html";
     });
-    if (mode === "before") anchor.parentNode.insertBefore(card, anchor);
+    var examBtn = document.getElementById("yc-mock-exam-btn");
+    if (examBtn) examBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      window.location.href = "kaoshi.html";
+    });
+    var regBtn2 = document.getElementById("yc-mock-reg-btn");
+    if (regBtn2) regBtn2.addEventListener("click", function(e){
+      e.stopPropagation();
+      window.location.href = "mokao.html";
+    });
+    if (mode === "top") anchor.parentNode.insertBefore(card, anchor);
+    else if (mode === "before") anchor.parentNode.insertBefore(card, anchor);
     else if (mode === "after") anchor.parentNode.insertBefore(card, anchor.nextSibling);
     else anchor.parentNode.insertBefore(card, anchor);
   }
