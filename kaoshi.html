@@ -9,7 +9,7 @@
 :root { --bg:#fdece4; --card:#fff; --main:#c8102e; --deep:#a40d24; --ink:#3a2420; --sub:#8a6f68; --line:#f0dcd2; --ok:#1d9e57; --warn:#e67e22; }
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 body { background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif; font-size:15px; line-height:1.6; padding-bottom:env(safe-area-inset-bottom); }
-.wrap { max-width:640px; margin:0 auto; padding:14px 14px 40px; }
+.wrap { max-width:640px; margin:0 auto; padding:14px 14px 130px; }
 .top { display:flex; align-items:center; justify-content:space-between; padding:10px 2px; }
 .top .brand { font-weight:700; font-size:15px; color:var(--deep); }
 .top a { font-size:13px; color:var(--sub); text-decoration:none; }
@@ -81,7 +81,7 @@ input[type=tel]:focus { outline:none; border-color:var(--main); }
 .rev .opt { margin-top:6px; font-size:14.5px; padding:9px 12px; }
 /* 平板/电脑自适应（12-20站长令：手机平板电脑全屏适配） */
 @media (min-width:768px) {
-  .wrap { max-width:960px; padding:20px 28px 48px; }
+  .wrap { max-width:960px; padding:20px 28px 140px; }
   body { font-size:17px; }
   .card { padding:24px 26px; }
   h1 { font-size:26px; }
@@ -205,6 +205,8 @@ input[type=tel]:focus { outline:none; border-color:var(--main); }
         <div class="mod"><b id="stSw">0</b><span>切屏记录</span></div>
         <div class="mod"><b id="stDone">0</b><span>已答题数</span></div>
       </div>
+      <p id="verifyNote" style="margin-top:12px;font-size:12.5px;line-height:1.8;color:#8a6a1f;background:#fff7ea;border:1px dashed #e0c060;border-radius:10px;padding:9px 12px">🛡️ 本场设防作弊核查：系统已记录切屏次数与逐题作答节奏，获奖名单将在成绩核实后统一公布。请诚信应考。</p>
+      <p id="rushNote" class="hide" style="margin-top:8px;font-size:12.5px;color:#c8102e;font-weight:700">⚠️ 检测到异常作答节奏，你的成绩已标记复核，核实无误后正常参与排名。</p>
       <div id="rankBox" style="margin-top:14px;background:#fff7ea;border:1.5px solid #e8d9b0;border-radius:12px;padding:12px 14px;text-align:left">
         <div style="font-size:13.5px;font-weight:700;color:#8a6a1f">📊 实时排名 <span style="font-weight:400;font-size:11.5px;color:#a09070">每分钟自动刷新</span></div>
         <div id="rankLine" style="margin-top:6px;font-size:13.5px;color:#5a4a2a;font-weight:700">排名统计中…</div>
@@ -302,6 +304,7 @@ var MOD_RANGE = (function(){
   return arr;
 })();
 var phone = '', answers = [], cur = 0, switches = 0, startTs = 0, submitted = false, timerId = null, retake = false;
+var qEnterTs = 0, qTimes = [];
 
 /* ===== 管理员判定（照 live-zone.html 现成实现）：管理员不报名也可看卷（预览模式，成绩不计排名） ===== */
 var ADMIN_KEY16='e7be8d95e5fe5a73';
@@ -448,6 +451,11 @@ function saveState(){
   try { localStorage.setItem(LS_KEY(phone), JSON.stringify({ a:answers, sw:switches, ts:startTs, cur:cur, done:submitted })); } catch(e) {}
 }
 function renderQ(){
+  /* 逐题节奏：记录上一题停留时长（秒），用于防作弊核查 */
+  try {
+    if (qEnterTs > 0) { var dq = Math.round((now() - qEnterTs) / 1000); if (dq >= 0 && dq < 7200) qTimes.push(dq); }
+  } catch(e) {}
+  qEnterTs = now();
   var q = PAPER[cur];
   $('pos').textContent = '第 ' + (cur+1) + ' / ' + N + ' 题';
   $('qTag').textContent = MOD_NAMES[q.m] || q.m;
@@ -519,6 +527,14 @@ function finishExam(auto){
     if (answers[i] === PAPER[i].a) { score++; modScore[PAPER[i].m]++; }
   }
   var rec = { t: now(), a: ansStr(), s: score, sw: switches, du: Math.min(Math.max(Math.round((now()-startTs)/1000),0), 7200) };
+  /* 防作弊核查数据：逐题节奏 + 异常标记（平均每题<8秒且已答≥30题 → 标记复核） */
+  try {
+    if (qEnterTs > 0) { var dq2 = Math.round((now() - qEnterTs) / 1000); if (dq2 >= 0 && dq2 < 7200) qTimes.push(dq2); }
+  } catch(e) {}
+  var avgQ = done > 0 ? rec.du / done : 0;
+  rec.avg = Math.round(avgQ * 10) / 10;
+  rec.qt = qTimes.join(',');
+  rec.rush = (done >= 30 && avgQ > 0 && avgQ < 8) ? 1 : 0;
   saveState();
   try { localStorage.setItem(LS_KEY(phone), JSON.stringify({ a:answers, astr:ansStr(), sw:switches, ts:startTs, cur:cur, done:true, score:score })); } catch(e) {}
   /* 成绩上云（merge 写入，读不到不覆盖）；补考成绩单独存池，不覆盖正式成绩 */
@@ -572,6 +588,7 @@ function enterResult(rec, auto, modScore, doneCnt){
   $('stTime').textContent = fmtDur(rec.du || 0);
   $('stSw').textContent = rec.sw || 0;
   $('stDone').textContent = done;
+  if ((rec.rush === 1) || (rec.sw || 0) >= 3) $('rushNote').classList.remove('hide');
   show('result');
   /* 解析：21:00 后开放 */
   if (now() >= END) { $('revBtn').classList.remove('hide'); $('revNote').style.display = 'none'; }
