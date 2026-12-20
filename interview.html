@@ -1684,7 +1684,7 @@ function sendToAI(text){
 }
 /* 12-11 四批令（采纳 DeepSeek 方案）：批改改流式输出——边收字边显示，连接15秒/整体60秒超时，最多3次，失败保留原作答一键重交 */
 function attempt(n, useStream){
-  if (useStream === undefined) useStream = false;   /* 12-12：非流式更稳，iOS流式getReader易转圈；评分JSON短，0.9秒即回 */
+  if (useStream === undefined) useStream = true;   /* 12-21紧急修复：非流式整包返回慢于CDN回源10秒超时必502（「批改连接失败」根因），改默认流式——首字2秒内到达即不触发回源超时；无getReader的设备自动回退非流式 */
   setState(n > 1 ? '面试官批改中（第' + n + '次尝试）…' : '面试官批改中…');
   var fin = false, gotAny = false, got = '', bubble = null;
   var connect = setTimeout(function(){ if (!fin && !gotAny) { fin = true; retry('批改连接超时'); } }, 12000);   /* 12-13：5s→12s，免费端点冷启动慢 */
