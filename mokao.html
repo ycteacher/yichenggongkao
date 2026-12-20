@@ -348,7 +348,7 @@
 <section>
   <h2>考试安排</h2>
   <ul class="meta-list">
-    <li><span class="k">第2场时间</span><span class="v"><time data-event-date datetime="2026-12-20">2026年12月20日</time>（周日）17:00–19:00，全网统一开考，到点自动收卷</span></li>
+    <li><span class="k">第2场时间</span><span class="v"><time data-event-date datetime="2026-12-20">2026年12月20日</time>（周日）17:00 开考；现已取消时间限制，随时进场，做完为止</span></li>
     <li><span class="k">卷型</span><span class="v">省考 + 事业编混合卷，130 题 / 120 分钟：言语理解 30 题、判断推理 30 题、数量关系 15 题、<strong>资料分析 20 题（4 篇大题 · 20 小题）</strong>、常识与公共基础知识 35 题</span></li>
     <li><span class="k">题目来源</span><span class="v">全部题目从<strong>近一年国考、省考、事业编及各类公职考试真题</strong>中甄选拼凑，不出模拟原创题；逐题标注来源与考点，考完对答案时来源一目了然</span></li>
     <li><span class="k">谁能参加</span><span class="v">备考国考、省考、事业编、军队文职、三支一扶、央国企的同学都可以参加，免费报名</span></li>
@@ -760,11 +760,11 @@
       go.textContent = '进入考场';
       st = 'during';
     } else {
-      cdT.textContent = '本场考试';
-      cdV.textContent = '已结束';
-      go.textContent = '已收卷';
-      go.disabled = true;
-      st = 'after';
+      cdT.textContent = '考试进行中';
+      cdV.textContent = '不限时 · 做完为止';
+      go.textContent = '进入考场';
+      go.disabled = false;
+      st = 'during';
     }
     return st;
   }
