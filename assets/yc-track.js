@@ -229,4 +229,75 @@
     setInterval(function(){try{if(document.visibilityState!=='hidden')hbBeat()}catch(e){}},30000);
     document.addEventListener('visibilitychange',function(){try{if(document.visibilityState==='visible')hbBeat()}catch(e){}});
   }catch(e){}
+
+  /* v11: 媒体观看时长统计——视频/音频播放心跳累计上报（河南专区视频、通勤必听音频、各页播放器）。
+     播放中每秒累计、每15秒上报增量；暂停/播完/离开页面补报；sendBeacon 兜底防丢。
+     videos.html 的 localPlayer 自带统计（ycgk-vid-v1），跳过避免重复计数。失败静默。 */
+  try{
+    (function(){
+      var MS_API='https://api.ycgongkao.top/api/pub/mediastat';
+      function msKey(el){
+        try{
+          var k=(el.dataset&&(el.dataset.ycMediaId||el.dataset.ycId))||el.id||'';
+          if(!k){var src=el.currentSrc||el.src||'';k='m'+(src?src.split('/').pop().replace(/\.[a-z0-9]+(\?.*)?$/i,'').slice(-40):'x');}
+          return (location.pathname.replace(/^\//,'').replace(/\.html?$/,'')||'p')+'|'+String(k).slice(0,100);
+        }catch(e){return 'unknown'}
+      }
+      function msTitle(el){
+        try{
+          if(el.dataset&&el.dataset.ycTitle)return el.dataset.ycTitle;
+          var sels=['#vidTitle','#ttl'];
+          for(var i=0;i<sels.length;i++){var q=document.querySelector(sels[i]);if(q&&q.textContent&&q.textContent.trim())return q.textContent.trim().slice(0,80);}
+        }catch(e){}
+        return '';
+      }
+      function msSend(el,ev,useBeacon){
+        try{
+          var a=el.__ycacc;if(!a)return;
+          var delta=a.sec-a.reported;if(delta<=0&&ev==='hb')return;
+          if(delta<0)delta=0;
+          var body={k:a.k,t:a.t,p:(location.pathname||'').slice(0,80),u:anchor(),s:Math.round(delta),ev:ev};
+          if(ev==='end')body.st=Math.round(a.sec);
+          a.reported=a.sec;
+          if(useBeacon&&navigator.sendBeacon){navigator.sendBeacon(MS_API,new Blob([JSON.stringify(body)],{type:'text/plain'}));return;}
+          fetch(MS_API,{method:'POST',headers:{'Content-Type':'text/plain'},keepalive:ev!=='hb',body:JSON.stringify(body)}).catch(function(){});
+        }catch(e){}
+      }
+      function msTick(el){
+        try{
+          var a=el.__ycacc;if(!a)return;
+          if(!el.paused&&!el.ended&&!document.hidden)a.sec+=1;
+          a.n=(a.n||0)+1;
+          if(a.n%15===0)msSend(el,'hb',false);
+        }catch(e){}
+      }
+      function msStart(el){
+        try{
+          if(el.id==='localPlayer')return;
+          if(!el.__ycacc)el.__ycacc={k:msKey(el),t:msTitle(el),sec:0,reported:0,n:0,started:false,timer:null};
+          var a=el.__ycacc;
+          if(!a.started){a.started=true;msSend(el,'start',false);}
+          if(!a.timer)a.timer=setInterval(function(){msTick(el)},1000);
+        }catch(e){}
+      }
+      function msStop(el,final){
+        try{
+          var a=el.__ycacc;if(!a)return;
+          if(a.timer){clearInterval(a.timer);a.timer=null;}
+          if(a.sec>0)msSend(el,final?'end':'hb',final);
+          a.sec=0;a.reported=0;
+        }catch(e){}
+      }
+      function isMedia(el){return el&&(el.tagName==='VIDEO'||el.tagName==='AUDIO')}
+      document.addEventListener('play',function(e){var el=e.target;if(isMedia(el))msStart(el)},true);
+      document.addEventListener('pause',function(e){var el=e.target;if(isMedia(el))msStop(el,false)},true);
+      document.addEventListener('ended',function(e){var el=e.target;if(isMedia(el))msStop(el,true)},true);
+      window.addEventListener('pagehide',function(){
+        try{
+          var els=document.querySelectorAll('video,audio');
+          for(var i=0;i<els.length;i++){var el=els[i];if(el.__ycacc&&el.__ycacc.sec>0)msSend(el,'end',true);}
+        }catch(e){}
+      },true);
+    })();
+  }catch(e){}
 })();

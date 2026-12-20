@@ -295,7 +295,7 @@
     <!-- 手机端/平板 UI 重构 v1：仅 ≤1023px 生效，PC 零影响（施工约束：独立文件，index.html 仅此两行） -->
     <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=8">
     <link rel="stylesheet" href="./assets/yc-xczc.css?v=1"><!-- 行测/职测切换条样式 v1 -->
-    <script src="./assets/yc-mobile-ui.js?v=8" defer></script>
+    <script src="./assets/yc-mobile-ui.js?v=10" defer></script>
     <script>
     /* base.js 走 COS（国内秒下），失败回退本站；顶层代码自带 DOM 就绪判断，异步执行安全 */
     (function(){
@@ -5893,7 +5893,7 @@ document.addEventListener('click', function(e){
 </script>
 
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-invite.js?v=5" onerror="var s=document.createElement('script');s.src='./assets/yc-invite.js?v=5';document.head.appendChild(s);"></script>
-<script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=10" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=10';document.head.appendChild(s);"></script>
+<script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=11" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=11';document.head.appendChild(s);"></script>
 <script src="./assets/yc-guestcap.js?v=3" onerror="var s=document.createElement('script');s.src='https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-guestcap.js?v=3';document.head.appendChild(s);"></script>
 <script src="./assets/yc-xczc.js?v=1"></script><!-- 行测/职测切换 v1（2026-12-18 站长令）：两页顶部切换条+exam标签分类过滤+统计按分类分键，规则集中在该文件便于调整 -->
 <script src="./assets/yc-henan.js?v=1"></script><!-- 河南本土特色题 v1（2026-12-18 站长令）：#/qbank?henan=1 河南真题模式，只收 exam 含「河南」的考过原题336道，题卡/解析带来源标签，支持年份快筛；事业编真题暂缺如实标注 -->

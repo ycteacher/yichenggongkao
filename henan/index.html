@@ -627,6 +627,8 @@ function playVideo(r){
   }
   var v = document.getElementById("vidPlayer");
   v.innerHTML = (r.mp4 || []).map(function(u){ return '<source src="' + esc(u) + '" type="video/mp4">'; }).join("");
+  v.dataset.ycMediaId = r.id || r.title || "";
+  v.dataset.ycTitle = r.title || "";
   document.getElementById("vidTitle").textContent = r.title + " · 亿成老师视频精讲";
   ov.classList.add("on");
   document.body.style.overflow = "hidden";
@@ -1158,6 +1160,7 @@ function renderResource(rid){
   document.getElementById("resBack").addEventListener("click", function(){
     if(r.cat) location.hash = "#/category/" + r.cat; else location.hash = "#/";
   });
+  if(isRealVid){ var rv = document.getElementById("resVideo"); if(rv){ rv.dataset.ycMediaId = r.id || r.title || ""; rv.dataset.ycTitle = r.title || ""; } }
   var act = document.getElementById(isVid ? "resPlay" : "resDl");
   if(act) act.addEventListener("click", function(){
     if(r.url && !isVid){ triggerDownload(r); return; }
@@ -1220,5 +1223,6 @@ window.addEventListener("hashchange", render);
 render();
 })();
 </script>
+<script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=11" onerror="var s=document.createElement('script');s.src='../assets/yc-track.js?v=11';document.head.appendChild(s);"></script>
 </body>
 </html>
