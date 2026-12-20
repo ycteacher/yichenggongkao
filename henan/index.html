@@ -65,9 +65,17 @@ button{font-family:inherit}
 .hnqc-row{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
 .hnqc-lab{font-size:13px;color:#6B7280;flex-shrink:0;font-weight:600}
 .hnqc-chips{display:flex;gap:8px;flex-wrap:wrap}
-.hnqc-chip{border:1px solid #D1D5DB;background:#F9FAFB;color:#374151;border-radius:999px;padding:6px 18px;font-size:13.5px;cursor:pointer;font-family:inherit;transition:all .15s}
+.hnqc-chip{border:1.5px solid #D1D5DB;background:#F9FAFB;color:#374151;border-radius:999px;padding:8px 22px;font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
 .hnqc-chip:hover{border-color:#15803D;color:#15803D}
-.hnqc-chip.on{background:#15803D;color:#fff;border-color:#15803D;font-weight:600}
+.hnqc-chip.on{background:#15803D;color:#fff;border-color:#15803D;font-weight:700;box-shadow:0 2px 8px rgba(21,128,61,.25)}
+/* ===== 河南特色专卷入口卡（2026-12-20 站长令：置于河南本土特色题与河南专区之间，宽屏整卷考试模式） ===== */
+.zj-card{margin:16px 0 0;border-radius:18px;background:linear-gradient(135deg,#FFF9EC,#FFF4DA);color:#1F2937;padding:30px 36px;display:flex;align-items:center;justify-content:space-between;gap:28px;cursor:pointer;box-shadow:0 6px 22px rgba(180,83,9,.16);transition:transform .18s,box-shadow .18s;border:2px solid #D97706;width:100%;text-align:left;font-family:inherit}
+.zj-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(180,83,9,.24)}
+.zj-card h3{font-size:21px;font-weight:800;color:#92400E;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.zj-card h3 .qbadge{font-size:12px;font-weight:700;background:#D97706;color:#fff;border-radius:999px;padding:3px 12px}
+.zj-card p{margin-top:10px;font-size:14px;color:#6B5327;line-height:1.7}
+.zj-card .zgo{flex-shrink:0;background:linear-gradient(135deg,#D97706,#B45309);border:none;border-radius:999px;padding:14px 34px;font-size:16px;font-weight:700;color:#fff;white-space:nowrap;box-shadow:0 4px 14px rgba(180,83,9,.32)}
+@media(max-width:720px){.zj-card{flex-direction:column;align-items:flex-start;padding:22px 20px;gap:16px}.zj-card .zgo{padding:13px 0;width:100%;text-align:center;font-size:16px}}
 @media(max-width:720px){.quiz-card{flex-direction:column;align-items:flex-start;padding:22px 20px;gap:16px}.quiz-card .qgo{padding:13px 0;width:100%;text-align:center;font-size:16px}}
 /* ===== 本页刷题覆盖层（2026-12-19 站长令：河南专区页内直接开刷，不跳主站） ===== */
 .hnqz-mask{position:fixed;inset:0;background:#F7F5F0;z-index:200;display:flex;flex-direction:column}
@@ -769,6 +777,13 @@ function renderHome(){
         '<button type="button" class="hnqc-chip" data-m="shuliang">数量关系</button>' +
       '</span></div></div>' +
       '<span class="qgo">开始刷题 ›</span>' +
+    '</div>' +
+    /* 河南特色专卷入口卡（2026-12-20 站长令：置于河南本土特色题与河南专区之间；宽屏整卷考试模式，左材料右题目整组作答，交卷后出分公布答案） */
+    '<div class="zj-card" id="hnZjCard" role="button" tabindex="0" onclick="location.href=\'zhuanjuan.html\'">' +
+      '<div style="flex:1;min-width:0"><h3>📄 河南特色题专卷 <span class="qbadge">新上线</span></h3>' +
+      '<p>120题整卷考试模式：全部为考过的河南原题（2016-2026），限时120分钟，右上角计时；资料分析等整组题左边材料、右边题目，整组作答；作答中不公布答案，交卷后出总分和各模块得分，可逐题回看解析。</p>' +
+      '</div>' +
+      '<span class="zgo">开始考试 ›</span>' +
     '</div>' +
     '<div class="hero">' +
       '<div><h1>河南专区 · 专为河南同学准备</h1><p>河南省考自主命题、事业单位各地市口径不一、三支一扶政策独一份——河南特有的看这里，全国通用的去主站。</p></div>' +
