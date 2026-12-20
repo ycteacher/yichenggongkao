@@ -42,7 +42,7 @@ button{font-family:inherit}
 .rail-sub{font-size:11.5px;color:var(--mut);margin-bottom:8px}
 .rail .sec-name{font-size:12px;font-weight:700;color:var(--mut);margin:10px 0 6px}
 .rail .pal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.rail .pal button{aspect-ratio:1;border:1.5px solid #D8D3C8;border-radius:9px;background:#FDFCFA;font-size:13.5px;cursor:pointer;color:#5C574D;font-weight:600;padding:0}
+.rail .pal button{height:36px;line-height:1;border:1.5px solid #D8D3C8;border-radius:9px;background:#FDFCFA;font-size:13.5px;cursor:pointer;color:#5C574D;font-weight:600;padding:0}
 .rail .pal button.pick{background:var(--green);border-color:var(--green);color:#fff}
 .rail .pal button.cur{outline:2.5px solid #D97706;outline-offset:1px}
 @media(max-width:1024px){.rail{display:none}}
@@ -93,7 +93,7 @@ button{font-family:inherit}
 .sheet h3{font-size:17px;margin-bottom:14px;color:var(--green-dk)}
 .sec-name{font-size:13px;font-weight:700;color:var(--mut);margin:12px 0 8px}
 .pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:8px}
-.pal button{aspect-ratio:1;border:1.5px solid #D8D3C8;border-radius:9px;background:#FDFCFA;font-size:13.5px;cursor:pointer;color:#5C574D;font-weight:600}
+.pal button{height:36px;line-height:1;border:1.5px solid #D8D3C8;border-radius:9px;background:#FDFCFA;font-size:13.5px;cursor:pointer;color:#5C574D;font-weight:600}
 .pal button.pick{background:var(--green);border-color:var(--green);color:#fff}
 .pal button.cur{outline:2.5px solid #D97706;outline-offset:1px}
 .sheet .cls{margin-top:18px;width:100%;background:var(--green);color:#fff;border:none;border-radius:12px;padding:12px 0;font-size:15px;font-weight:700;cursor:pointer}
@@ -226,7 +226,9 @@ function save(){
 function load(){
   try{
     var d = JSON.parse(localStorage.getItem(KEY)||'null');
-    if(d && d.a && d.a.length===TOTAL){answers=d.a;started=d.s;endAt=d.e;cur=d.c||0;submitted=!!d.sub;return true;}
+    if(d && d.a && d.a.length===TOTAL){answers=d.a;started=d.s;endAt=d.e;cur=d.c||0;submitted=!!d.sub;
+      answers.forEach(function(v,i){if(v!==null)flat[i].pick=v;});
+      return true;}
   }catch(e){}
   return false;
 }
@@ -297,7 +299,7 @@ function renderRail(){
   if(!el)return;
   var h='<div class="rail-head">▎答题卡</div><div class="rail-sub">点题号跳题 · 可返回改答案</div>',secNow='';
   flat.forEach(function(it,fi){
-    if(it.sec!==secNow){secNow=it.sec;h+='<div class="sec-name">'+esc(secNow)+'</div><div class="pal">';}
+    if(it.sec!==secNow){if(secNow!=='')h+='</div>';secNow=it.sec;h+='<div class="sec-name">'+esc(secNow)+'</div><div class="pal">';}
     h+='<button class="'+(it.pick!==null?'pick':'')+(fi===cur?' cur':'')+'" data-fi="'+fi+'">'+it.q.n+'</button>';
   });
   h+='</div>';
@@ -329,7 +331,7 @@ document.getElementById('startBtn').onclick=function(){
 document.getElementById('sheetBtn').onclick=function(){
   var h='',secNow='';
   flat.forEach(function(it,fi){
-    if(it.sec!==secNow){secNow=it.sec;h+='<div class="sec-name">'+esc(secNow)+'</div><div class="pal">';}
+    if(it.sec!==secNow){if(secNow!=='')h+='</div>';secNow=it.sec;h+='<div class="sec-name">'+esc(secNow)+'</div><div class="pal">';}
     h+='<button class="'+(it.pick!==null?'pick':'')+(fi===cur?' cur':'')+'" data-fi="'+fi+'">'+it.q.n+'</button>';
   });
   h+='</div>';
@@ -384,4 +386,15 @@ document.getElementById('retryBtn').onclick=function(){
 };
 </script>
 </body>
+
+<script>
+(function(){
+  try{
+    var d=JSON.parse(localStorage.getItem('yc-hn-zj-v2')||'null');
+    if(d&&d.a&&d.a.length===120&&!d.sub&&d.s&&(d.e-Date.now()>0)&&d.a.some(function(a){return a!==null})){
+      if(load()){startExam();}
+    }
+  }catch(e){}
+})();
+</script>
 </html>
