@@ -13,7 +13,7 @@
 
   /* ---------- 配置 ---------- */
   var DS = { url: 'https://api.ycgongkao.top/api/ai/chat?via=deepseek', key: '', model: 'deepseek-chat' };  /* 12-15站长令：走服务器中转，前端零密钥 */
-  var FB = { url: 'https://text.pollinations.ai/openai', key: '', model: 'openai' };
+  var FB = { url: 'https://api.ycgongkao.top/api/ai/grade', key: 'relay', model: 'glm-4-flash' };  /* 12-21紧急修复：Pollinations已失效，兜底改走服务器中转智谱（实测可用） */
   /* 12-18 站长令：通道稳定性重构——免费通道优先、失败自动重试并切换、DeepSeek 每日20条配额（ycgk.ai.ds.quota）、一键报错自动诊断纠错 */
   var DS_DAILY_CAP = 20;           /* DeepSeek 每日调用上限（12-18站长令：20条/天），超出自动走免费通道 */
   var LS_POS = 'ycgk-aifloat-pos-v1';

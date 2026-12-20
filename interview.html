@@ -792,8 +792,8 @@ function initEp(){
     .then(function(j){ if (j && j.url && /deepseek|tencentscf|ycgongkao/i.test(j.url)) { ep = j; return true; } throw new Error('bad endpoint config'); })
     .catch(function(){
       /* 双源都失败时用硬编码兜底（12-11 站长令：换可用通道） */
-      /* 双源都失败时用兜底通道（12-13 站长令：批改连环失败修复——COS配置的agnes端点已失效、旧DeepSeek密钥余额不足；改走Pollinations免费端点，实测可用，密钥空即可） */
-      ep = { url:'https://text.pollinations.ai/v1/chat/completions', key:'', model:'openai' };
+      /* 12-21紧急修复：Pollinations已失效（模型别名下线必报400），兜底改走服务器中转DeepSeek（实测可用） */
+      ep = { url:'https://api.ycgongkao.top/api/ai/chat', key:'relay', model:'deepseek-chat' };
       return true;
     });
 }
