@@ -84,7 +84,7 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
  /* v488→v489：右侧悬浮工具条上线（照巴拉公考样式，2026-12-20 站长令）——新增 assets/yc-floatbar.js（右下侧栏两按钮：放到桌面=下载桌面快捷方式ZIP弹窗、联系客服=微信二维码浮层 assets/img/kefu-qr.png 占位待站长换图）；42个主要页面挂载引用；小程序按钮按站长令整个去掉不做隐藏；仅页面尾部加一行引用+sw版本号，题目数据零改动 */
  /* v489→v490：录屏演示五功能补齐（2026-12-20）——①shenlun.html AI深度批阅改富文本渲染：逐句点评渲染为逐句卡片（✓绿/△橙/×红/○灰四档，问题句红底突出=S02逐句标红），点评与建议中关键术语（采分点/规范词/口语化/未踩点等）红色圆角圈注=S03红圈关键词，优先改进建议改默认收起折叠卡、点击带动画展开收起=S06建议卡片展开；②tuiliu-3d.html 折叠工作台新增「对面规律演示」按钮：按世界法向真实配对对面组合，依次红色高亮闪烁（1.6s/对循环），配文字提示，再点停止，切模板/切模式自动停=G05空间规律高亮；③tuiliu-3d.html 立方体待机自转：5秒无操作缓慢自转、拖动/缩放/演示即停=G06待机自转（kongjian.html 自有spin机制结构不同未动）；题目数据零改动 */
  /* v490→v491：模考横条置顶+进入考场入口+考场管理员通道（2026-12-20 站长令，17:00开考日）——①首页「模考大赛入口卡片」改为插到内容区第一个元素（原插在国考对答案上方）；②卡片右侧新增「进入考场 ›」绿色按钮直达 kaoshi.html 考场页（stopPropagation），原「一键报名 ›」保留；③报名截止（16:50）后倒计时显示「报名已截止」同时主标题改「模考大赛·今天17:00开考」、报名按钮降透明度，进入考场按钮保持可点；④kaoshi.html 加管理员通道：管理员开考前点「开始考试」直接弹进场卡不 alert，进场核验未报名走预览模式（复用 retake 通道，成绩写入 RETAKE_POOL 不进正式排名），普通未报名手机号仍被拦截，进场卡补预览说明；题目数据零改动 */
-var CACHE = 'yc-static-v494';
+var CACHE = 'yc-static-v496';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
