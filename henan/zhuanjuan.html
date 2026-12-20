@@ -79,12 +79,13 @@ button{font-family:inherit}
 .exp .vtag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px}
 .exp .vtag.ok{background:#E7F4EC;color:#15803D}
 .exp .vtag.no{background:#FDEEE7;color:#C2410C}
-/* ===== 底部导航 ===== */
-.foot{background:#fff;border-top:1px solid var(--line);padding:10px 18px;display:flex;align-items:center;gap:12px;z-index:30}
-.foot .nav{border:1.5px solid var(--green);color:var(--green);background:#fff;border-radius:999px;padding:10px 26px;font-size:15px;font-weight:700;cursor:pointer}
-.foot .nav:disabled{opacity:.35;cursor:default}
-.foot .nav.pri{background:var(--green);color:#fff}
-.foot .pos{margin:0 auto;font-size:13.5px;color:var(--mut);white-space:nowrap}
+/* ===== 题下导航 ===== */
+.qnav{display:flex;align-items:center;justify-content:center;gap:18px;margin:4px 0 36px}
+.qnav-btn{border:1.5px solid var(--green);color:var(--green);background:#fff;border-radius:999px;padding:12px 36px;font-size:16px;font-weight:700;cursor:pointer;transition:filter .15s}
+.qnav-btn:hover{filter:brightness(1.05)}
+.qnav-btn.pri{background:var(--green);color:#fff;box-shadow:0 4px 14px rgba(17,98,50,.25)}
+.qnav-btn:disabled{opacity:.3;cursor:default}
+.qnav .pos{font-size:13.5px;color:var(--mut);white-space:nowrap}
 /* ===== 答题卡 ===== */
 .mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
 .mask.on{display:flex}
@@ -164,6 +165,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="tname">河南特色题专卷<small>共120题 · 限时120分钟</small></div>
     <button class="tbtn" id="sheetBtn">答题卡</button>
+    <button class="tbtn" id="exitBtn">退出作答</button>
     <button class="tbtn gold" id="submitBtn">交卷</button>
   </div>
   <div class="body">
@@ -173,11 +175,6 @@ button{font-family:inherit}
       <div id="qBody"></div>
     </div>
     <div class="rail" id="navRail"></div>
-  </div>
-  <div class="foot">
-    <button class="nav" id="prevBtn">‹ 上一题</button>
-    <span class="pos" id="posInfo"></span>
-    <button class="nav pri" id="nextBtn">下一题 ›</button>
   </div>
 </div>
 
@@ -282,6 +279,7 @@ function render(){
     h+='<div class="exp"><span class="vtag '+(right?'ok':'no')+'">'+(right?'回答正确':'回答错误')+'</span>正确答案：'+ABCD[q.ans]+(it.pick!==null?'　你的选择：'+ABCD[it.pick]:'　未作答')+'<br>'+esc(q.exp)+'</div>';
   }
   h+='</div>';
+  h+='<div class="qnav"><button type="button" class="qnav-btn" id="prevBtn">‹ 上一题</button><span class="pos">第 '+(cur+1)+' 题 / 共 '+TOTAL+' 题</span><button type="button" class="qnav-btn pri" id="nextBtn">下一题 ›</button></div>';
   R.innerHTML=h;
   if(!review){
     R.querySelectorAll('.opt').forEach(function(b){
@@ -291,9 +289,6 @@ function render(){
       };
     });
   }
-  document.getElementById('posInfo').textContent='第 '+(cur+1)+' 题 / 共 '+TOTAL+' 题';
-  document.getElementById('prevBtn').disabled=cur===0;
-  document.getElementById('nextBtn').disabled=cur===TOTAL-1;
   R.scrollTop=0;L.scrollTop=0;
   renderRail();
 }
@@ -311,8 +306,19 @@ function renderRail(){
     b.onclick=function(){cur=+b.dataset.fi;save();render();};
   });
 }
-document.getElementById('prevBtn').onclick=function(){if(cur>0){cur--;save();render();}};
-document.getElementById('nextBtn').onclick=function(){if(cur<TOTAL-1){cur++;save();render();}};
+document.getElementById('qBody').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.id==='prevBtn'&&cur>0){cur--;save();render();}
+  else if(b.id==='nextBtn'&&cur<TOTAL-1){cur++;save();render();}
+});
+document.getElementById('exitBtn').onclick=function(){
+  if(confirm('返回封面？作答已保存，下次进来可以接着做。')){
+    if(timerId)clearInterval(timerId);
+    document.getElementById('exam').classList.remove('on');
+    document.getElementById('cover').style.display='block';
+    window.scrollTo(0,0);
+  }
+};
 document.getElementById('startBtn').onclick=function(){
   if(load() && !submitted && started && (endAt-Date.now()>0) && answers.some(function(a){return a!==null})){
     if(confirm('检测到上次未交卷的作答（已答 '+answers.filter(function(a){return a!==null}).length+' 题），接着做吗？\n「确定」继续作答，「取消」清空重来。')){startExam();return;}
