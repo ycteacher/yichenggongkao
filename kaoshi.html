@@ -79,6 +79,22 @@ input[type=tel]:focus { outline:none; border-color:var(--main); }
 .badge.no { background:#fde5e5; color:var(--main); }
 .badge.skip { background:#f2e8e2; color:var(--sub); }
 .rev .opt { margin-top:6px; font-size:14.5px; padding:9px 12px; }
+/* 平板/电脑自适应（12-20站长令：手机平板电脑全屏适配） */
+@media (min-width:768px) {
+  .wrap { max-width:960px; padding:20px 28px 48px; }
+  body { font-size:17px; }
+  .card { padding:24px 26px; }
+  h1 { font-size:26px; }
+  .qtext { font-size:18px; }
+  .opt { font-size:16.5px; padding:14px 18px; }
+  .exam-head .row, .exam-foot .row { max-width:960px; }
+  .cd-num { font-size:56px; }
+  .sheet { max-width:720px; margin:0 auto; border-radius:18px; margin-bottom:6vh; }
+  .mask { align-items:center; }
+  .grid { grid-template-columns:repeat(13,1fr); }
+  .mods { grid-template-columns:repeat(3,1fr); }
+  .score-big { font-size:64px; }
+}
 .rev .opt.right { border-color:var(--ok); background:#f0faf4; }
 .rev .opt.mine { border-color:var(--main); background:#fff5f1; }
 .expl { margin-top:10px; font-size:14px; color:#5a4a44; background:#fdf7f3; border-radius:8px; padding:10px 12px; white-space:pre-wrap; }
