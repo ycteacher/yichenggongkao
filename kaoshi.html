@@ -95,6 +95,16 @@ input[type=tel]:focus { outline:none; border-color:var(--main); }
   .mods { grid-template-columns:repeat(3,1fr); }
   .score-big { font-size:64px; }
 }
+/* 宽屏分屏布局（12-20站长令：左侧题目+右侧答题卡，顶部考场实况） */
+.exam-side { display:none; }
+@media (min-width:1024px) {
+  .wrap { max-width:1280px; }
+  .exam-body { display:flex; gap:22px; align-items:flex-start; max-width:1280px; margin:0 auto; padding:0 24px; }
+  .exam-main { flex:1; min-width:0; }
+  .exam-side { display:block; width:290px; flex:none; position:sticky; top:76px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 14px; box-shadow:0 2px 10px rgba(58,36,32,.07); max-height:calc(100vh - 100px); overflow:auto; }
+  .exam-side .grid { grid-template-columns:repeat(8,1fr); }
+  .exam-foot .row, .exam-head .row { max-width:100%; }
+}
 .rev .opt.right { border-color:var(--ok); background:#f0faf4; }
 .rev .opt.mine { border-color:var(--main); background:#fff5f1; }
 .expl { margin-top:10px; font-size:14px; color:#5a4a44; background:#fdf7f3; border-radius:8px; padding:10px 12px; white-space:pre-wrap; }
@@ -171,6 +181,9 @@ input[type=tel]:focus { outline:none; border-color:var(--main); }
 
   <!-- 考试中 -->
   <div id="exam" class="hide">
+    <div id="liveBar" style="display:none;max-width:1280px;margin:10px auto 0;padding:8px 16px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--sub);text-align:center">考场实况统计中…</div>
+    <div class="exam-body">
+      <div class="exam-main">
     <div class="exam-head">
       <div class="row">
         <span class="qno" id="pos">第 1 / 130 题</span>
@@ -191,6 +204,16 @@ input[type=tel]:focus { outline:none; border-color:var(--main); }
       <button class="fbtn" id="nextBtn">下一题</button>
       <button class="fbtn pri" id="submitBtn">交卷</button>
     </div></div>
+      </div>
+      <aside class="exam-side" id="examSide">
+        <div style="font-size:14px;font-weight:700;color:var(--deep);margin-bottom:8px">📋 答题卡</div>
+        <div id="sideGrid"></div>
+        <div style="margin-top:10px;font-size:12px;color:var(--sub);display:flex;gap:12px;flex-wrap:wrap">
+          <span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--main);margin-right:4px"></i>已答</span>
+          <span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#f7ede7;border:1px solid var(--line);margin-right:4px"></i>未答</span>
+        </div>
+      </aside>
+    </div>
   </div>
 
   <!-- 成绩 -->
@@ -421,6 +444,7 @@ function startExam(){
   document.addEventListener('visibilitychange', onVis);
   /* 进场报数：每人独立键（ycgk-mock-start-v1-手机号），无合并无覆盖，重复进场刷新时间 */
   try { poolWrite(START_POOL + '-' + phone, { v:1, t: now() }); } catch(e) {}
+  updateLiveBar();
 }
 function tick(){
   var dl = retake ? startTs + 7200000 : END;
@@ -456,6 +480,7 @@ function renderQ(){
     if (qEnterTs > 0) { var dq = Math.round((now() - qEnterTs) / 1000); if (dq >= 0 && dq < 7200) qTimes.push(dq); }
   } catch(e) {}
   qEnterTs = now();
+  updateSideGrid();
   var q = PAPER[cur];
   $('pos').textContent = '第 ' + (cur+1) + ' / ' + N + ' 题';
   $('qTag').textContent = MOD_NAMES[q.m] || q.m;
@@ -482,6 +507,37 @@ function renderQ(){
 $('prevBtn').addEventListener('click', function(){ if (cur > 0) { cur--; saveState(); renderQ(); } });
 $('nextBtn').addEventListener('click', function(){ if (cur < N-1) { cur++; saveState(); renderQ(); } });
 $('sheetBtn').addEventListener('click', openSheet);
+/* 宽屏侧栏答题卡：随作答实时刷新 */
+function updateSideGrid(){
+  var g = $('sideGrid'); if (!g) return;
+  g.innerHTML = '';
+  MOD_RANGE.forEach(function(r){
+    var lab = document.createElement('div');
+    lab.className = 'msec'; lab.textContent = MOD_NAMES[r[0]] + '（' + (r[1]+1) + '-' + r[2] + '）';
+    g.appendChild(lab);
+    var grid = document.createElement('div'); grid.className = 'grid';
+    for (var i = r[1]; i < r[2]; i++) {
+      (function(i){
+        var c = document.createElement('div');
+        c.className = 'cell' + (answers[i] >= 0 ? ' done' : '') + (i === cur ? ' cur' : '');
+        c.textContent = i+1;
+        c.addEventListener('click', function(){ cur = i; saveState(); renderQ(); });
+        grid.appendChild(c);
+      })(i);
+    }
+    g.appendChild(grid);
+  });
+}
+/* 考场实况：真实交卷人数（读成绩池统计，不造数） */
+function updateLiveBar(){
+  var bar = $('liveBar'); if (!bar) return;
+  bar.style.display = '';
+  poolRead(SCORE_POOL, function(d){
+    var n = (d && d.v === 1 && d.p) ? Object.keys(d.p).length : 0;
+    bar.textContent = '🛰️ 考场实况 · 已交卷 ' + n + ' 人 · 实时更新';
+  });
+}
+setInterval(updateLiveBar, 30000);
 $('sheetClose').addEventListener('click', function(){ hide('sheetMask'); });
 $('sheetMask').addEventListener('click', function(e){ if (e.target === this) hide('sheetMask'); });
 function openSheet(){
