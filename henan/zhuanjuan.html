@@ -357,6 +357,10 @@ function doSubmit(auto){
     bySec[it.sec][0]+=right?1:0;bySec[it.sec][1]++;
   });
   save();
+  try{
+    var rep={s:score,du:Math.min(LIMIT,Math.floor((Date.now()-started)/1000)),n:answers.filter(function(a){return a!==null}).length};
+    fetch('https://api.ycgongkao.top/api/henan/zj-submit',{method:'POST',body:JSON.stringify(rep),keepalive:true}).catch(function(){});
+  }catch(e){}
   document.getElementById('exam').classList.remove('on');
   document.getElementById('result').classList.add('on');
   document.getElementById('scoreBig').textContent=score+' / '+TOTAL;
