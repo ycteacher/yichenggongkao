@@ -190,9 +190,9 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(34,211,238,.07)}
       <span class="cd"><span class="lab">距27国考笔试</span><span class="num"><span id="cdDays">--</span><small>天 </small><span id="cdTime">--:--:--</span></span></span>
     </div>
     <div class="topright">
+      <button class="refresher on" data-rf="3000">3秒</button>
       <button class="refresher" data-rf="10000">10秒</button>
-      <button class="refresher on" data-rf="30000">30秒</button>
-      <button class="refresher" data-rf="60000">60秒</button>
+      <button class="refresher" data-rf="30000">30秒</button>
       <button class="abtn" id="manualBtn">手动刷新</button>
       <button class="abtn" id="specBtn">口径说明</button>
       <a class="abtn" style="text-decoration:none" href="#recon" id="reconBtn">对账入口</a>
@@ -1470,7 +1470,7 @@ setLayer('live');
   tb.click();
 })();
 refreshAll();
-setRefresh(30000);
+setRefresh(3000);
 })();
 </script>
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=11" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=11';document.head.appendChild(s);"></script>
