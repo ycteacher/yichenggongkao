@@ -1,6 +1,7 @@
 /* ============================================================
-   亿成公考 · PC 全域宽屏化导航 v6（2026-12-22）
-   - 仅 ≥1024px 渲染 60px PC 导航条；<1024px 零改动零回归
+   亿成公考 · PC 全域宽屏化导航 v7（2026-12-22）
+   - 仅 ≥1024px 渲染 60px PC 导航条 + 220px 常驻侧边栏；
+     <1024px 零改动零回归
    - 与 index.html PC SPA v5 同一套路由（hash 深链直达）
    - v3：①被 iframe 嵌套时不再重复注入导航（修复双导航条 bug）
          ②内嵌页同步主壳主题（ycgk.theme：护眼/深色全页真生效，
@@ -10,6 +11,11 @@
            hash 路由点击不再整页刷新，hashchange 自动高亮当前项；
            顶栏菜单样式由本文件注入（不加载 yc-pc-frame.css，避免
            宽屏样式层误伤 SPA 布局），全站导航条目永远一致
+   - v7（12-22站长令「所有功能页侧边栏都不能消失」）：
+         独立功能页 ≥1024px 渲染常驻左侧栏（SB_DATA 与 index.html
+         同源四组：题库练习/学习工具/申论/数据），hash 项跳
+         index.html#/路由，独立页项直达；当前页高亮；
+         index.html SPA 自带侧栏不重复注入；iframe 内不注入
    - 零外链依赖
    ============================================================ */
 (function () {
@@ -99,6 +105,72 @@
     if (e && e.key === 'ycgk.theme') location.reload();
   });
 
+  /* ---------- 常驻侧边栏（v7）：与 index.html SB_DATA 同源四组 ---------- */
+  /* r = index.html SPA hash 路由；u = 独立页地址。改侧栏条目请同步 index.html 的 SB_DATA */
+  var SB_DATA = [
+    { t: '题库练习', items: [
+      { r: 'special', ic: '🎯', t: '行测/职测专项练习' },
+      { r: 'qbank', ic: '✏️', t: '行测/职测题库' },
+      { r: 'wrong', ic: '📕', t: '错题集' },
+      { r: 'fav', ic: '⭐', t: '收藏' },
+      { r: 'notes', ic: '📝', t: '题目笔记' }
+    ] },
+    { t: '学习工具', items: [
+      { r: 'common', ic: '💡', t: '常识知识' },
+      { u: './zhishi-moxie.html', ic: '🧠', t: '知识默写' },
+      { r: 'news', ic: '📰', t: '今日时政' },
+      { r: 'calc', ic: '⚡', t: '速算训练' },
+      { r: 'assess', ic: '🎓', t: '水平测试' },
+      { r: 'knowledge', ic: '🧩', t: '知识拆解' },
+      { u: './tuiliu-3d.html', ic: '🧊', t: '图推3D练习' },
+      { r: 'idiom', ic: '📚', t: '成语积累' },
+      { u: './suishang-listen.html', ic: '🎧', t: '通勤必听' },
+      { u: './ai-review.html', ic: '🖖', t: 'AI批改记录' },
+      { u: './renwu.html', ic: '📖', t: '公考人物志' },
+      { r: 'plan', ic: '🗓️', t: '学习计划' },
+      { r: 'ai-chat', ic: '🤖', t: 'AI聊天' },
+      { u: './interview.html', ic: '🎤', t: '面试专区' }
+    ] },
+    { t: '申论', items: [
+      { u: './shenlun-words.html', ic: '📖', t: '申论规范词' },
+      { u: './shenlun-fanwen.html', ic: '📜', t: '申论范文' },
+      { u: './shenlun-jbg.html', ic: '🖋️', t: '申论基本功' },
+      { u: './shenlun-gongwen.html', ic: '📋', t: '申论公文格式' },
+      { r: 'shenlun', ic: '📄', t: '申论题库' },
+      { r: 'shenlun-special', ic: '✍️', t: '申论专项' }
+    ] },
+    { t: '数据', items: [
+      { r: 'report', ic: '📊', t: '学习报告' },
+      { r: 'rank', ic: '🏆', t: '我的段位' },
+      { u: './jifen.html', ic: '🪙', t: '积分商城' },
+      { r: 'me', ic: '👤', t: '个人中心' },
+      { r: 'experience', ic: '🎖️', t: '体验馆计划' }
+    ] }
+  ];
+
+  function buildSidebar() {
+    if (document.getElementById('yc-sb2')) return;
+    var page = (location.pathname.split('/').pop() || '').toLowerCase();
+    var sb = document.createElement('nav');
+    sb.id = 'yc-sb2';
+    var html = '';
+    for (var g = 0; g < SB_DATA.length; g++) {
+      html += '<div class="yc-sb2-g">' + SB_DATA[g].t + '</div>';
+      for (var i = 0; i < SB_DATA[g].items.length; i++) {
+        var it = SB_DATA[g].items[i];
+        var href = it.u || ('./index.html#/' + it.r);
+        var on = '';
+        if (it.u) {
+          var upage = it.u.split('/').pop().toLowerCase();
+          if (upage === page) on = ' on';
+        }
+        html += '<a class="yc-sb2-i' + on + '" href="' + href + '"><span class="ic">' + it.ic + '</span><span>' + it.t + '</span></a>';
+      }
+    }
+    sb.innerHTML = html;
+    document.body.insertBefore(sb, document.body.firstChild);
+  }
+
   function boot() {
     if (document.getElementById('yc-pcnav') || document.getElementById('yc-pcnav-menu')) return;
     if (window.matchMedia && !window.matchMedia('(min-width:1024px)').matches) return; /* 手机/平板零改动 */
@@ -110,6 +182,8 @@
     if (page === 'index.html') { bootIndex(); return; }
     document.body.classList.add('yc-pc-on');
     if (isMokao) document.body.classList.add('yc-pc-mokao');
+    /* v7：常驻侧边栏（index.html SPA 自带，不在此注入） */
+    buildSidebar();
     var html = '<div class="yc-pcnav-in"><a class="yc-logo" href="./index.html#/home">亿成公考</a>';
     for (var i = 0; i < NAV.length; i++) {
       var href = NAV[i][2] || ('./index.html' + NAV[i][1]);
@@ -158,21 +232,24 @@
     var frag = document.createDocumentFragment();
     for (var i = 0; i < NAV.length; i++) {
       var item = NAV[i];
+      /* 独立页用 button+location.href（与侧边栏一致）：
+         index.html 加载的 base.js 会拦截所有 <a> 点击（lingguang.navigate
+         在独立浏览器无效），锚点会点不动，故不用 <a> */
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'yc-nav-a';
+      b.textContent = item[0];
       if (item[2]) {
-        var a = document.createElement('a');
-        a.className = 'yc-nav-a';
-        a.href = item[2];
-        a.textContent = item[0];
-        frag.appendChild(a);
+        b.setAttribute('data-href', item[2]);
+        b.addEventListener('click', function () {
+          location.href = this.getAttribute('data-href');
+        });
+      } else if (item[1] === '#/home') {
+        b.setAttribute('data-chip', 'home');
       } else {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'yc-nav-a';
-        b.textContent = item[0];
-        if (item[1] === '#/home') b.setAttribute('data-chip', 'home');
-        else b.setAttribute('data-u', item[1]);
-        frag.appendChild(b);
+        b.setAttribute('data-u', item[1]);
       }
+      frag.appendChild(b);
     }
     return frag;
   }
