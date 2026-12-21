@@ -216,7 +216,7 @@ PAPER.sections.forEach(function(sec){
     groups.push({sec:sec.name, material:g.material, qs:idxs});
   });
 });
-var cur = 0, answers = flat.map(function(){return null;}), started = 0, endAt = 0, submitted = false, review = false;
+var cur = 0, answers = flat.map(function(){return null;}), started = 0, endAt = 0, submitted = false, review = false, timeUpNotified = false;
 var timerId = null;
 
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -250,7 +250,11 @@ function tick(){
   var c=document.getElementById('clock');
   c.textContent=fmt(left);
   c.classList.toggle('warn',left<=600);
-  if(left<=0 && !submitted){doSubmit(true);}
+  if(left<=0){
+    c.textContent='时间到 · 做完随时交卷';c.classList.add('warn');
+    if(!timeUpNotified && !submitted){timeUpNotified=true;alert('规定时间到了，不强制收卷——你继续做，做完随时交卷。');}
+    return;
+  }
 }
 function render(){
   var it=flat[cur],q=it.q,L=document.getElementById('leftPane'),R=document.getElementById('qBody');
@@ -265,7 +269,7 @@ function render(){
   var h='';
   h+='<div class="grp-head"><span class="gn">'+esc(it.sec)+' · 第'+q.n+'题</span>';
   h+='<span class="gsrc">'+esc(q.src)+'</span></div>';
-  h+='<div class="qcard"><div class="qh">第'+q.n+'题</div><div class="qp">'+esc(q.prompt)+'</div><div class="opts">';
+  h+='<div class="qcard" data-qid="hnzj-'+q.n+'"><div class="qh">第'+q.n+'题</div><div class="qp">'+esc(q.prompt)+'</div><div class="opts">';
   var ABCD=['A','B','C','D'];
   q.opts.forEach(function(o,oi){
     var cls='opt';
@@ -322,7 +326,7 @@ document.getElementById('exitBtn').onclick=function(){
   }
 };
 document.getElementById('startBtn').onclick=function(){
-  if(load() && !submitted && started && (endAt-Date.now()>0) && answers.some(function(a){return a!==null})){
+  if(load() && !submitted && started && answers.some(function(a){return a!==null})){
     if(confirm('检测到上次未交卷的作答（已答 '+answers.filter(function(a){return a!==null}).length+' 题），接着做吗？\n「确定」继续作答，「取消」清空重来。')){startExam();return;}
     answers=flat.map(function(){return null});started=0;cur=0;
   }
@@ -345,8 +349,8 @@ document.getElementById('sheetClose').onclick=function(){document.getElementById
 document.getElementById('submitBtn').onclick=function(){doSubmit(false);};
 function doSubmit(auto){
   var un=answers.filter(function(a){return a===null}).length;
-  var msg=auto?'时间到，系统自动交卷。':(un>0?'还有 '+un+' 题未作答，确定交卷吗？':'确定交卷吗？交卷后公布答案与解析。');
-  if(!auto && !confirm(msg))return;
+  var msg=un>0?'还有 '+un+' 题未作答，确定交卷吗？':'确定交卷吗？交卷后公布答案与解析。';
+  if(!confirm(msg))return;
   submitted=true;review=false;
   if(timerId)clearInterval(timerId);
   var score=0,bySec={};
@@ -401,4 +405,5 @@ document.getElementById('retryBtn').onclick=function(){
   }catch(e){}
 })();
 </script>
+<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-qrep.js?v=1" defer></script><!-- 一键报错 v1（2026-12-21 站长令） -->
 </html>

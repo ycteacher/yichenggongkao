@@ -9460,6 +9460,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       }
     }
     var card = el('div', 'yc-qcard');
+    try { card.setAttribute('data-yc-qid', q.id || ''); card.setAttribute('data-yc-mod', quiz.mod || ''); } catch (e) {} /* 一键报错定位用（2026-12-21 站长令） */
     var qPromptTxt = q.prompt;
     if (wholeInfo && wholeInfo.single) {
       var spqS = zlSplitPrompt(q.prompt);
@@ -11429,4 +11430,5 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 <!-- 2026-12-18 站长令：右下角「AI面试官」浮窗下线（多此一举），面试功能保留导航「面试专区」入口 -->
 
 <script defer src="./assets/yc-floatbar.js?v=1"></script><!-- 右侧悬浮工具条：放到桌面/联系客服 -->
+<script src="./assets/yc-qrep.js?v=1" defer></script><!-- 一键报错 v1（2026-12-21 站长令）：题目右上角报错直达站长，修复后弹窗回告 -->
 </body></html>
