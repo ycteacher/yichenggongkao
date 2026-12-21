@@ -96,10 +96,18 @@
   .cat-tabs{position:sticky;top:0;z-index:500;display:flex;gap:8px;overflow-x:auto;
     padding:10px 2px 8px;margin:0 -2px;background:rgba(247,244,239,.96);
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-overflow-scrolling:touch;}
-  .cat-tabs a{flex:none;background:#fff;border:1.5px solid #E2DCCE;color:#5A544A;
-    border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;text-decoration:none;}
-  .cat-tabs a:active{background:#F3EEFC;}
-  .cat-tabs .lb{flex:none;font-size:13px;font-weight:800;color:#3a3630;align-self:center;padding-left:2px;}
+  .cat-tabs .lb{flex:none;align-self:center;background:#3a3630;color:#FFE9A8;font-size:12px;font-weight:800;
+    border-radius:8px;padding:7px 10px;letter-spacing:1px;}
+  .cat-tabs a{flex:none;color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:800;
+    text-decoration:none;box-shadow:0 2px 6px rgba(58,54,48,.18);letter-spacing:.5px;}
+  .cat-tabs a:active{transform:scale(.95);}
+  .cat-tabs a.on{transform:scale(1.08);box-shadow:0 0 0 3px #3a3630,0 2px 6px rgba(58,54,48,.25);}
+  .cat-tabs a[href="#sec-gk"]{background:#D64545;}
+  .cat-tabs a[href="#sec-sk"]{background:#2F6FBF;}
+  .cat-tabs a[href="#sec-syb"]{background:#7C3AED;}
+  .cat-tabs a[href="#sec-jw"]{background:#1F7A5C;}
+  .cat-tabs a[href="#sec-sz"]{background:#C2711D;}
+  .cat-tabs a[href="#sec-ygq"]{background:#0F766E;}
   .bar{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
   .bar .cnt{font-size:13px;color:#5A544A;white-space:nowrap}
   .bar .cnt b{color:#7C3AED}
@@ -160,7 +168,7 @@
     .dlg{max-width:920px;padding:36px 40px;border-radius:22px}
     #matHookBar{left:32px;right:32px;max-width:none;border-radius:14px}
   }
-  html,body{overflow-x:hidden;}
+  html,body{overflow-x:hidden;overflow-x:clip;}
 </style>
 
 <script src="./assets/yc-pc-frame.js?v=2" defer></script>
@@ -190,7 +198,7 @@
   </div>
   <div class="bar">
     <span class="cnt">共 <b id="matTotal">0</b> 份资料</span>
-    <input id="matKw" type="search" placeholder="搜索资料名称">
+    <input id="matKw" type="search" placeholder="搜省份/考试/关键词，如：江苏、常识、押题">
   </div>
   <div class="sec-t" id="sec-gk">国考</div>
   <div class="sub-t">押题卷</div>
@@ -1449,6 +1457,23 @@
     a.addEventListener('click',function(){ setTimeout(expandByHash,0); });
   });
   window.addEventListener('hashchange',expandByHash);
+  /* 滚动高亮：滚到哪个分区，顶部对应的分区按钮就亮起放大 */
+  var tabMap={};
+  Array.prototype.forEach.call(document.querySelectorAll('.cat-tabs a'),function(a){
+    tabMap[a.getAttribute('href').slice(1)]=a;
+  });
+  var secEls=Array.prototype.slice.call(document.querySelectorAll('.sec-t'));
+  function spy(){
+    var top=window.scrollY||document.documentElement.scrollTop;
+    var cur=null;
+    secEls.forEach(function(s){
+      if(s.getBoundingClientRect().top<=80) cur=s.id;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.cat-tabs a'),function(a){ a.classList.remove('on'); });
+    if(cur&&tabMap[cur]) tabMap[cur].classList.add('on');
+  }
+  window.addEventListener('scroll',spy,{passive:true});
+  spy();
 })();
 </script>
 <script>
