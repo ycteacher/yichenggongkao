@@ -233,7 +233,7 @@ td b{color:var(--txt)}
     </div>
   </div>
   <div class="core4" id="core4">
-    <div class="core" style="--c:var(--green)"><div class="ic">🟢</div><div class="t">实时在线设备</div><div class="n" id="coreOnline">—</div><div class="x">近 10 分钟心跳</div></div>
+    <div class="core" style="--c:var(--green)"><div class="ic">🟢</div><div class="t">实时在线设备</div><div class="n" id="coreOnline">—</div><div class="x">近 5 分钟心跳</div></div>
     <div class="core" style="--c:var(--cyan)"><div class="ic">📱</div><div class="t">独立设备总数</div><div class="n" id="coreDevices">—</div><div class="x">设备指纹去重</div></div>
     <div class="core" style="--c:var(--violet)"><div class="ic">📲</div><div class="t">已装到桌面</div><div class="n" id="coreInstalled">—</div><div class="x" id="coreInstRate">安装率 —</div></div>
     <div class="core" style="--c:var(--amber)"><div class="ic">⚡</div><div class="t">24h 活跃峰值</div><div class="n" id="corePeak">—</div><div class="x" id="corePeakH">高峰时段 —</div></div>
@@ -284,7 +284,7 @@ td b{color:var(--txt)}
   <div class="grid g2" style="margin-top:14px">
     <div class="card">
       <h3>当前在线分设备 <span class="hint">实时</span></h3>
-      <div class="desc">此刻在线的同学用什么设备：手机 / 平板 / 电脑（近 10 分钟心跳）</div>
+      <div class="desc">此刻在线的同学用什么设备：手机 / 平板 / 电脑（近 5 分钟心跳）</div>
       <div id="wsOnlineDev"></div>
     </div>
     <div class="card">
@@ -1050,7 +1050,7 @@ function refreshFb(){
 var LIVE_URL='https://textdb.dev/api/data/ycgk-live-v1';
 var MAT_URL='https://textdb.dev/api/data/ycgk-mat-v1';
 var MAT_DATA=null;
-var LIVE_WINDOW=10*60*1000;
+var LIVE_WINDOW=5*60*1000;
 var LIVE_DATA=null;
 var LIVE_OK=false;
 function liveToday(){var n=new Date();return ''+n.getFullYear()+('0'+(n.getMonth()+1)).slice(-2)+('0'+n.getDate()).slice(-2)}
@@ -1193,13 +1193,13 @@ function renderLive(ok,data){
   }
   var rate=ok&&keys.length?(nInst/keys.length*100).toFixed(1).replace(/\.0$/,'')+'%':(ok?'0%':dash);
   var cards=[
-    {t:'当前在线',n:nOnline,c:'var(--green)',id:'liveOnlineN',x:'近 10 分钟心跳 · 每秒更新'},
+    {t:'当前在线',n:nOnline,c:'var(--green)',id:'liveOnlineN',x:'近 5 分钟心跳 · 每秒更新'},
     {t:'累计设备',n:ok?keys.length:dash,c:'var(--cyan)',x:'数据池去重设备数'},
     {t:'今日新增设备',n:ok?nNew:dash,c:'var(--amber)',x:'首次访问 '+today},
     {t:'回访设备',n:ok?nBack:dash,c:'var(--violet)',x:'最后访问 ≠ 首次'},
     {t:'已安装到本地',n:ok?nInst:dash,c:'var(--pink)',x:'安装率 '+rate},
-    {t:'实时在看视频',n:ok?nVid:dash,c:'var(--cyan)',x:'act=vid · 近 10 分钟心跳'},
-    {t:'实时在刷题',n:ok?nQuiz:dash,c:'var(--violet)',x:'act=quiz · 近 10 分钟心跳'},
+    {t:'实时在看视频',n:ok?nVid:dash,c:'var(--cyan)',x:'act=vid · 近 5 分钟心跳'},
+    {t:'实时在刷题',n:ok?nQuiz:dash,c:'var(--violet)',x:'act=quiz · 近 5 分钟心跳'},
     {t:'总用户',n:ok?(nReg+keys.length):dash,c:'var(--amber)',x:'注册 '+nReg+' + 设备 '+keys.length+' · 口径含重叠'},
     {t:'资料保存次数',n:MAT_DATA?(MAT_DATA.save||0):dash,c:'var(--green)',x:'累计下载资料 '+((MAT_DATA&&MAT_DATA.days&&MAT_DATA.days[liveToday()]&&MAT_DATA.days[liveToday()].save)||0)+' 次今日'},
     {t:'资料打开次数',n:MAT_DATA?(MAT_DATA.open||0):dash,c:'var(--amber)',x:'累计预览资料 '+((MAT_DATA&&MAT_DATA.days&&MAT_DATA.days[liveToday()]&&MAT_DATA.days[liveToday()].open)||0)+' 次今日'}
@@ -1250,7 +1250,7 @@ function loadLive(){
     })
     .catch(function(){LIVE_OK=false;LIVE_DATA=null;renderLive(false,null)});
 }
-renderLive(false,null);loadLive();setInterval(loadLive,10000);
+renderLive(false,null);loadLive();setInterval(loadLive,3000);
 
 /* ===== 网页版数据池（ycgk-webstat-v1）：历史累计访问/刷题/看视频 + 分设备在线 ===== */
 var WS_URL='https://textdb.dev/api/data/ycgk-webstat-v1';
