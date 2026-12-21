@@ -104,6 +104,28 @@
   .anti .ic { flex:none; }
   .anti b { color:#a40d24; }
 
+  /* ---------- 内测官礼遇 ---------- */
+  .vet {
+    background:linear-gradient(135deg,#2c241e 0%,#43362a 60%,#5a4632 100%);
+    border-radius:18px; padding:22px 18px; color:#f0e6d4; position:relative; overflow:hidden;
+  }
+  .vet::after {
+    content:'🎖️'; position:absolute; right:-6px; bottom:-14px; font-size:88px; opacity:.10;
+  }
+  .vet .ttl { font-size:18px; font-weight:900; letter-spacing:1px; color:#e8c987; display:flex; align-items:center; gap:8px; }
+  .vet .sub { font-size:13px; margin-top:8px; line-height:1.9; opacity:.92; }
+  .vet .perks { display:flex; gap:8px; margin-top:14px; }
+  .vet .perk {
+    flex:1; background:rgba(232,201,135,.12); border:1px solid rgba(232,201,135,.25);
+    border-radius:12px; padding:10px 6px; text-align:center; font-size:12px; font-weight:700; color:#e8c987;
+  }
+  .vet .perk small { display:block; font-weight:400; font-size:10.5px; color:#cbb896; margin-top:3px; }
+  .vet .badge {
+    display:inline-block; margin-top:14px; font-size:12px; font-weight:800; color:#2c241e;
+    background:linear-gradient(135deg,#e8c987,#d4a94f); border-radius:999px; padding:6px 16px;
+  }
+  .vet .badge.none { background:rgba(232,201,135,.14); color:#e8c987; border:1px dashed rgba(232,201,135,.4); }
+
   /* ---------- FAQ ---------- */
   details {
     background:#fff; border-radius:14px; border:1px solid #f3e9dd;
@@ -239,12 +261,26 @@
       </ul>
     </section>
 
+    <!-- 内测官礼遇 -->
+    <section>
+      <div class="vet">
+        <div class="ttl">🎖️ 内测官礼遇</div>
+        <div class="sub">深度内测官、元老内测官、体验官计划成员，<b>照常参与积分商城</b>：攒分、兑换、拉新全部同规则。兑换时订单会自动带上你的内测官身份，老师后台核对更顺畅、发放更快。</div>
+        <div class="perks">
+          <div class="perk">同规则攒分<small>刷题打卡照常计</small></div>
+          <div class="perk">身份随单走<small>兑换订单带内测官标记</small></div>
+          <div class="perk">优先核对<small>老师看到标记先处理</small></div>
+        </div>
+        <span class="badge none" id="vetBadge">打开亿成公考后自动识别内测官身份</span>
+      </div>
+    </section>
+
     <!-- 常见问题 -->
     <section>
       <div class="sec-hd"><span class="bar"></span><h2>常见问题</h2></div>
       <details><summary>积分有有效期吗？</summary><p>积分长期有效，持续刷题持续累计；商城正式上线后如有调整会提前公告。</p></details>
       <details><summary>兑换的东西什么时候发货？</summary><p>商城正式上线后，实物兑换一般在核对后 7 个工作日内发出，包邮到家。</p></details>
-      <details><summary>怎么兑换？</summary><p>攒够积分 → 点「兑换」→ 留收货信息（实物）或直接到账（课程权益）。</p></details>
+      <details><summary>怎么兑换？</summary><p>攒够积分 → 点「兑换」→ 确认并留收货信息（实物）或直接到账（课程权益），老师核对后安排。</p></details>
     </section>
 
     <div class="foot">亿成公考 · 备考神器</div>
@@ -293,6 +329,7 @@
         (function next(i){ if(i>=q.length) return; rdSubmitCloud(q[i],function(ok){ if(!ok) rdQueueLocal(q[i]); next(i+1); }); })(0);
       }
     }catch(e){}
+    showVetBadge();
   })();
   /* 兑换走站内账号：积分够 → 确认（实物填收货信息）→ 写入站长后台兑换订单与寄书管理 */
   function prodInfo(btn){
@@ -337,6 +374,20 @@
   function myTail(){ var a=getAcc(); return a?(a.tail4||a.phoneTail||a.tail||''):''; }
   function myNick(){ var a=getAcc(); return (a&&a.nick)||''; }
   function mySyncCode(){ try{ var s=JSON.parse(localStorage.getItem('yicheng-gk-sync-v1')||'null'); if(s&&s.code)return s.code; }catch(e){} return ''; }
+  /* 内测官身份：读站内准入记录（I码=内测官编号，其余=元老内测官） */
+  function myVet(){
+    try{
+      var r=JSON.parse(localStorage.getItem('yc-access-v1')||'null');
+      if(r&&r.type==='I'&&r.serial) return '内测官 NO.'+('0000'+r.serial).slice(-4);
+      if(r&&(r.code||r.serial)) return '元老内测官';
+    }catch(e){}
+    return '';
+  }
+  function showVetBadge(){
+    var el=document.getElementById('vetBadge'); if(!el) return;
+    var v=myVet();
+    if(v){ el.textContent='🎖️ 已识别：'+v+' · 商城礼遇已生效'; el.classList.remove('none'); }
+  }
   function myRedeems(){ try{ return JSON.parse(localStorage.getItem('yicheng-gk-redeems-v1')||'[]'); }catch(e){ return []; } }
   function deductPoints(cost,name){
     try{
@@ -380,7 +431,7 @@
     mask.addEventListener('click',function(ev){ if(ev.target===mask) mask.remove(); });
     box.querySelector('#rdNo').addEventListener('click',function(){ mask.remove(); });
     box.querySelector('#rdGo').addEventListener('click',function(){
-      var rec={ oid:'RD'+Date.now().toString(36).toUpperCase()+Math.floor(Math.random()*900+100), itemId:'mall-'+it.name, item:it.name, cost:it.cost, kind:it.kind, code:mySyncCode(), tail:myTail(), nick:myNick(), at:new Date().toLocaleString('zh-CN',{hour12:false}).slice(0,16), status:'submitted' };
+      var rec={ oid:'RD'+Date.now().toString(36).toUpperCase()+Math.floor(Math.random()*900+100), itemId:'mall-'+it.name, item:it.name, cost:it.cost, kind:it.kind, code:mySyncCode(), tail:myTail(), nick:myNick(), vet:myVet(), at:new Date().toLocaleString('zh-CN',{hour12:false}).slice(0,16), status:'submitted' };
       if(isGoods){
         var name=(box.querySelector('#rdName').value||'').trim();
         var ph=(box.querySelector('#rdPhone').value||'').trim();
