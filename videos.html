@@ -39,7 +39,8 @@
   .cat-card:active { transform:scale(.97); }
   .cat-card .ico { font-size:40px; line-height:1; }
   .cat-card .nm { font-size:16px; font-weight:700; margin-top:10px; }
-  .cat-card .ct { font-size:12px; color:#8A8378; margin-top:4px; }
+  .gdesc { font-size:12px; color:inherit; opacity:.75; margin-top:4px; line-height:1.4; }
+.cat-card .ct { font-size:12px; color:#8A8378; margin-top:4px; }
   .home-tip {
     background:#fff; border:1px solid #EDE9E0; border-radius:16px;
     padding:12px 14px; font-size:13px; color:#6B6558; line-height:1.7; margin-bottom:16px;
@@ -1472,7 +1473,7 @@ var VIDEOS = [
   { doc: "kejian/tuitui-gn/index.html", cat: "判断推理", title: "图形推理高难精讲 20题 3D交互课件：10平面+10立体，立体题可拖拽旋转看折叠", desc: "全新高难专题：平面10题（一笔画、对称轴旋转、黑白叠加、部分数、元素换算、交点数）+ 立体10题（六面体相对面/箭头法/公共边公共点、四面体）；立体题用 3D 立方体还原展开图与折叠过程，可拖拽旋转、播放折叠动画，选项为带图案的等距立方体；配可打印讲义与男声配音视频。", pic: "", kicker: "图形推理·高难精讲", big: "图形推理高难精讲 20题", sub: "10平面+10立体·3D演示" },
   { srcs: ["kejian/tuitui-gn/videos/图形推理-平面高难10题.mp4"], cat: "判断推理", title: "图形推理·平面高难10题 男声配音逐题精讲（10分53秒）", desc: "一笔画、对称轴旋转、黑白叠加、部分数、元素换算、交点数六类高难规律逐题拆解；出题拍提示先暂停自己看题，讲解时图形全程完整显示、靠高亮逐组标记；配可打印讲义。", pic: "", kicker: "图形推理·高难精讲", big: "平面高难10题 配音精讲", sub: "10题·10分53秒·配讲义", links: [{ name: "平面高难10题·可打印讲义", url: "kejian/tuitui-gn/handouts/01-平面高难10题.html" }] },
   { srcs: ["kejian/tuitui-gn/videos/图形推理-立体折叠10题.mp4"], cat: "判断推理", title: "图形推理·立体折叠10题 男声配音逐题精讲（15分23秒）", desc: "六面体相对面、箭头法、公共边公共点、四面体折叠逐题精讲；出题拍提示先暂停自己看题，讲解时立方体锁定等距视角、靠高亮标记相对面与正确选项；配可打印讲义与 3D 交互课件。", pic: "", kicker: "图形推理·高难精讲", big: "立体折叠10题 配音精讲", sub: "10题·15分23秒·配讲义", links: [{ name: "立体折叠10题·可打印讲义", url: "kejian/tuitui-gn/handouts/02-立体折叠10题.html" }] },
-  { doc: "kejian/panduan/index.html", cat: "判断推理", title: "判断推理技巧全解 全套10块：26道例题逐条解析（含40页合订讲义）", desc: "按题型分 10 块，每块 1 个讲解视频（内含同步字幕）+ 1 份配套讲义，识别标志 → 秒杀技巧 → 高频陷阱，一套一套套。", pic: "", kicker: "判断推理·技巧全解", big: "判断推理技巧全解 全套10块", sub: "26例题·44分钟·配40页合订讲义" },,
+  { doc: "kejian/panduan/index.html", cat: "判断推理", title: "判断推理技巧全解 全套10块：26道例题逐条解析（含40页合订讲义）", desc: "按题型分 10 块，每块 1 个讲解视频（内含同步字幕）+ 1 份配套讲义，识别标志 → 秒杀技巧 → 高频陷阱，一套一套套。", pic: "", kicker: "判断推理·技巧全解", big: "判断推理技巧全解 全套10块", sub: "26例题·44分钟·配40页合订讲义" },
   { doc: "kejian/panduan/index.html#b1", cat: "判断推理", title: "判断推理技巧全解 第1块：翻译推理（逻辑判断·5分01秒）", desc: "四个翻译公式（如果/只有/除非/且或）、逆否等价、德摩根律、串联链条；3 道例题练链条、德摩根、必要条件。", pic: "", kicker: "判断推理·技巧全解", big: "第1块 翻译推理", sub: "逻辑判断·5分01秒" },
   { doc: "kejian/panduan/index.html#b2", cat: "判断推理", title: "判断推理技巧全解 第2块：真假推理（含两真两假）（逻辑判断·5分19秒）", desc: "矛盾/反对/包容关系表、三步法；专攻「两真两假」名额分配法；3 道例题含一真、两真两假、下反对。", pic: "", kicker: "判断推理·技巧全解", big: "第2块 真假推理（含两真两假）", sub: "逻辑判断·5分19秒" },
   { doc: "kejian/panduan/index.html#b3", cat: "判断推理", title: "判断推理技巧全解 第3块：集合推理与三段论（逻辑判断·4分12秒）", desc: "四种句式翻译与换位规则、文氏图画圈法、串联规则、三段论速排；3 道例题练换位、串联、速排。", pic: "", kicker: "判断推理·技巧全解", big: "第3块 集合推理与三段论", sub: "逻辑判断·4分12秒" },
@@ -1485,7 +1486,7 @@ var VIDEOS = [
   { doc: "kejian/panduan/index.html#b10", cat: "判断推理", title: "判断推理技巧全解 第10块：速查总表·口诀·陷阱（总复习·3分49秒）", desc: "全题型速查大表、十块口诀合集、十大高频陷阱、考场做题顺序与时间分配；考前 5 分钟过一遍。", pic: "", kicker: "判断推理·技巧全解", big: "第10块 速查总表·口诀·陷阱", sub: "总复习·3分49秒" }
 ];
 
-var state = { view: "home", cat: null, idx: -1, sub: null };
+var state = { view: "home", cat: null, idx: -1, sub: null, grp: null, gmod: null, gtag: null, from: "module" };
 
 /* 调试日志（临时） */
 window.vlogArr = window.vlogArr || [];
@@ -2249,27 +2250,237 @@ function videosOf(cat){
   return out;
 }
 
+/* ===== 一级分区（12-22 站长拍板：5个一级入口，手机横滑chips） =====
+   新手先看=固定短课；模块精讲=按模块系统学；专项通关=成套系列课；
+   套卷讲解=整卷逐题讲；短课·碎片=3-8分钟一个考点。
+   视频本体零改动：cat/title/讲义/练习全部原样，只加一层分区视图。 */
+var GROUPS = [
+  { name:"新手先看", icon:"🚀", c1:"#065F46", c2:"#6EE7B7", desc:"第一次来先看这几条，几分钟上手" },
+  { name:"模块精讲", icon:"🎓", c1:"#16324F", c2:"#C9A227", desc:"按模块系统学：政治理论/常识/判断/数量/资料" },
+  { name:"专项通关", icon:"🧩", c1:"#4338CA", c2:"#818CF8", desc:"成套系列课，一关一关过" },
+  { name:"套卷讲解", icon:"🎯", c1:"#B45309", c2:"#F59E0B", desc:"整卷逐题讲：国考/省考/12月8省联考" },
+  { name:"短课·碎片", icon:"⚡", c1:"#B91C1C", c2:"#F87171", desc:"几分钟一个考点，通勤前就能看完" }
+];
+function grpOf(name){
+  for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].name === name) return GROUPS[i];
+  return { name:name, icon:"🎬", c1:"#374151", c2:"#6B7280", desc:"" };
+}
+function groupOf(v){
+  var t = String(v.title || "");
+  if (t.indexOf("快速找数") >= 0) return "新手先看";
+  if (t.indexOf("判断推理技巧全解 全套10块") >= 0) return "新手先看";
+  if (v.cat === "12月8省考试专区" || v.cat === "12月五大自主命题省考·精讲长课" || v.cat === "套卷精讲") return "套卷讲解";
+  if (v.cat === "12月五省市自主命题·高频题型全盘点" || v.cat === "高频题型混讲") return "短课·碎片";
+  if (v.cat === "政治理论" || v.cat === "常识") return "模块精讲";
+  if (v.cat === "言语理解") return "专项通关";
+  if (v.cat === "数量关系") return (t.indexOf("300题合集完整版") >= 0) ? "模块精讲" : "专项通关";
+  if (v.cat === "判断推理") return (t.indexOf("4小时05分完整版") >= 0) ? "模块精讲" : "专项通关";
+  if (v.cat === "资料分析") return "专项通关";
+  return "模块精讲";
+}
+function groupVideos(gname){
+  var out = [];
+  for (var i = 0; i < VIDEOS.length; i++) {
+    var v = VIDEOS[i];
+    if (!v || !(v.bvid || v.oss || v.srcs || v.doc)) continue;
+    if (groupOf(v) === gname) out.push(i);
+  }
+  if (gname === "新手先看") {
+    var order = ["快速找数｜导学与第一讲", "快速找数｜第二讲", "快速找数｜第三讲", "判断推理技巧全解 全套10块"];
+    function rank(i){
+      var t = String(VIDEOS[i].title || "");
+      for (var k = 0; k < order.length; k++) if (t.indexOf(order[k]) >= 0) return k;
+      return 99;
+    }
+    out.sort(function(a, b){ return rank(a) - rank(b); });
+  }
+  return out;
+}
+/* 时长解析：从 sub 文本估分钟数；解析不出返回 -1（筛选时始终保留显示） */
+function durMinOf(v){
+  var sub = String(v.sub || "");
+  if (!sub) return -1;
+  var h = sub.match(/(\d+)\s*小时/), m = sub.match(/(\d+)\s*分/), sec = sub.match(/(\d+)\s*秒/);
+  if (!h && !m && !sec) return -1;
+  return (h ? parseInt(h[1], 10) * 60 : 0) + (m ? parseInt(m[1], 10) : 0) + (sec ? parseInt(sec[1], 10) / 60 : 0);
+}
+function tipBarFor(cat){
+  if (cat === "判断推理") return '<div class="quiz-tip-bar">💡 学习方法：先花 30 分钟刷完本模块题 → 再回来看视频逐题解析；也可以边看视频边对照讲义动手做，正确率提升最快。</div>';
+  if (cat === "12月8省考试专区") return '<div class="quiz-tip-bar">🗺️ 12月6日笔试：四川、广东、上海、江苏、北京、山东、浙江、天津八省同日开考、各自独立命题。本专区已上架<b>广东卷全卷精讲25段</b>、<b>上海 · 六大模块</b>、<b>北京 · 两套全卷精讲12节</b>、<b>江苏难题30题逐题精讲</b>与<b>江苏 · A/B/C三类全真预测卷精讲21节</b>（主讲：亿成老师），其余四省制作中。上海资料包完整版同步提供下载入口（<a href="https://www.workbuddy.cn/space/d/lu121vRBniwALyDuZTLJ9z" target="_blank" rel="noopener" style="color:inherit;font-weight:700">源包入口</a>）。<a href="files/\' + encodeURIComponent(\'12月8省考试专区_分段视频加讲义.html\') + \'" target="_blank" rel="noopener" style="color:inherit;font-weight:700">📖 打开分段讲义页</a>。本课程只讲考点规律与方法，不押题、不保过。</div>';
+  return '';
+}
+
 function renderHome(){
-  state.sub = null;
+  state.sub = null; state.gmod = null; state.gtag = null;
   document.getElementById("pageTitle").textContent = "视频讲解";
-  document.getElementById("pageSub").textContent = "六大模块 · 点开就能学";
+  document.getElementById("pageSub").textContent = "五个分区 · 点开就能学";
   /* 首页也显示返回：点它回到刷题 App 主页 */
   document.getElementById("navBack").style.visibility = "visible";
   document.getElementById("navBack").setAttribute("data-mode", "exit");
-  var html = '<div class="home-tip">💡 点模块进去看视频；有<strong>配套试卷</strong>的视频，卡片右上角有绿色「卷」标，点开就能保存或打印。</div><div class="cat-grid">';
-  for (var i = 0; i < CATS.length; i++) {
-    var c = CATS[i];
-    var n = videosOf(c.name).length;
-    html += '<div class="cat-card" data-cat="' + esc(c.name) + '">' +
-      '<div class="ico">' + c.icon + '</div>' +
-      '<div class="nm">' + esc(c.name) + '</div>' +
-      '<div class="ct">' + (n ? n + ' 个视频' : '即将上线') + '</div></div>';
+  var html = '<div class="home-tip">💡 先看<strong>新手先看</strong>上手；有<strong>配套试卷</strong>的视频，卡片右上角有绿色「卷」标，点开就能保存或打印。</div><div class="cat-grid">';
+  for (var i = 0; i < GROUPS.length; i++) {
+    var g = GROUPS[i];
+    var n = groupVideos(g.name).length;
+    html += '<div class="cat-card" data-grp="' + esc(g.name) + '">' +
+      '<div class="ico">' + g.icon + '</div>' +
+      '<div class="nm">' + esc(g.name) + '</div>' +
+      '<div class="ct">' + (n ? n + ' 个视频' : '即将上线') + '</div>' +
+      '<div class="gdesc">' + esc(g.desc) + '</div></div>';
   }
   html += '</div>';
   document.getElementById("view").innerHTML = html;
   var cards = document.querySelectorAll(".cat-card");
   for (var j = 0; j < cards.length; j++) {
-    cards[j].addEventListener("click", function(){ state.view = "module"; state.cat = this.getAttribute("data-cat"); state.sub = null; render(); });
+    cards[j].addEventListener("click", function(){ state.view = "group"; state.grp = this.getAttribute("data-grp"); state.gmod = null; state.gtag = null; render(); });
+  }
+  window.scrollTo(0, 0);
+}
+
+/* ===== 一级分区页：组内按模块筛选 + 时长/讲义筛选 ===== */
+function renderGroup(){
+  var g = grpOf(state.grp);
+  var all = groupVideos(state.grp);
+  document.getElementById("pageTitle").textContent = g.name;
+  document.getElementById("pageSub").textContent = all.length + " 个视频 · " + g.desc;
+  document.getElementById("navBack").style.visibility = "visible";
+  document.getElementById("navBack").setAttribute("data-mode", "inner");
+  if (!all.length) {
+    document.getElementById("view").innerHTML = '<div class="empty"><div class="ico">' + g.icon + '</div>' +
+      '<p class="main">' + esc(g.name) + ' · 视频正在整理上传中</p>' +
+      '<p class="sub">上传好之后会第一时间出现在这里，<br>先去刷题模块练起来吧～</p></div>';
+    return;
+  }
+  var isStarter = (state.grp === "新手先看");
+  /* 模块筛选 chips（组内实际出现的模块，新手区不筛） */
+  var modMap = {}, modOrder = [];
+  for (var i = 0; i < CATS.length; i++) modOrder.push(CATS[i].name);
+  for (var k = 0; k < all.length; k++) { var cn = VIDEOS[all[k]].cat; if (modMap[cn] === undefined) { modMap[cn] = 0; } modMap[cn]++; }
+  var chip1 = '';
+  if (!isStarter) {
+    chip1 = '<div class="subf-bar"><span class="subf-chip' + (!state.gmod ? ' on' : '') + '" data-gmod="">全部 · ' + all.length + '</span>';
+    for (var m1 = 0; m1 < modOrder.length; m1++) {
+      var mn = modOrder[m1];
+      if (modMap[mn] === undefined) continue;
+      chip1 += '<span class="subf-chip' + (state.gmod === mn ? ' on' : '') + '" data-gmod="' + esc(mn) + '">' + esc(mn) + ' · ' + modMap[mn] + '</span>';
+    }
+    chip1 += '</div>';
+  }
+  /* 时长 + 讲义筛选 chips（新手区不筛） */
+  var tagDefs = [["短", "8分钟内"], ["中", "8-30分钟"], ["长", "30分钟+"], ["pdf", "有讲义"]];
+  var chip2 = '';
+  if (!isStarter) {
+    chip2 = '<div class="subf-bar">';
+    for (var t1 = 0; t1 < tagDefs.length; t1++) {
+      chip2 += '<span class="subf-chip' + (state.gtag === tagDefs[t1][0] ? ' on' : '') + '" data-gtag="' + tagDefs[t1][0] + '">' + tagDefs[t1][1] + '</span>';
+    }
+    chip2 += '</div>';
+  }
+  var tipBar = (!isStarter && state.gmod) ? tipBarFor(state.gmod) : '';
+  var shenlunNote = (state.grp === "模块精讲") ? '<div class="quiz-tip-bar">📝 申论模块视频制作中，上架后第一时间出现在这里；现在先跟行测五模块系统学。</div>' : '';
+  var starterNote = isStarter ? '<div class="quiz-tip-bar">🚀 按顺序看：先学会「找数」，再看判断推理怎么系统练。看完去<strong>专项通关</strong>跟全套课。</div>' : '';
+  var list = all;
+  if (!isStarter) {
+    if (state.gmod) list = list.filter(function(i2){ return VIDEOS[i2].cat === state.gmod; });
+    if (state.gtag) {
+      list = list.filter(function(i2){
+        var v = VIDEOS[i2];
+        if (state.gtag === "pdf") return !!(v.pdfs && v.pdfs.length);
+        var dmin = durMinOf(v);
+        if (state.gtag === "短") return dmin >= 0 && dmin < 8;
+        if (state.gtag === "中") return dmin >= 8 && dmin <= 30;
+        if (state.gtag === "长") return dmin > 30 || dmin < 0;
+        return true;
+      });
+    }
+  }
+  var html = starterNote + shenlunNote + chip1 + chip2 + tipBar
+    + '<div class="voice-note"><span class="ico">🔊</span><span>本系列视频文稿均由老师逐一撰写；为提升产出效率、更快更新更多内容，讲解采用电脑合成语音，感谢理解。</span></div>'
+    + '<div class="vgrid">';
+  for (var k2 = 0; k2 < list.length; k2++) {
+    var v = VIDEOS[list[k2]];
+    var cc = catOf(v.cat);
+    var hasPdf = (v.pdfs && v.pdfs.length) || v.pdf;
+    var num = String(k2 + 1).length < 2 ? "0" + (k2 + 1) : String(k2 + 1);
+    var vidKey = v.title || ("v" + list[k2]);
+    var coverInner =
+      '<div class="vc-shade"></div>' +
+      '<div class="vc-ring"></div>' +
+      '<div class="vc-body">' +
+        '<div class="vc-kicker"><span class="ico">' + cc.icon + '</span><span class="kt">' + esc(subOf(v) || v.kicker || cc.name) + '</span></div>' +
+        '<div class="vc-big">' + esc(v.big || v.title || "视频讲解") + '</div>' +
+        '<div class="vc-sub">' + esc(v.sub || "") + '</div>' +
+      '</div>' +
+      '<div class="vc-corner">' + (v.doc ? '<span class="vc-doc">📖</span>' : '<span class="vc-play"></span>') + '<span class="vc-num">' + num + '</span></div>';
+    html += '<div class="vcard" data-idx="' + list[k2] + '">' +
+      '<div class="vcover" style="background:linear-gradient(135deg,' + cc.c1 + ',' + cc.c2 + ');">' +
+        (v.pic ? '<img src="' + esc(v.pic) + '" alt="">' : '') +
+        coverInner +
+        (hasPdf ? '<span class="pdf-tag">配试卷</span>' : '') +
+      '</div>' +
+      '<div class="vt"><h3>' + esc(v.title || "视频讲解") + '</h3>' +
+        (v.quiz && hasPdf ? '<button type="button" class="quiz-btn" data-idx="' + list[k2] + '">📝 一键刷题 · ' + esc(v.quiz.label || "") + '</button>' : '') +
+        '<div class="vc-survey" data-vid="' + esc(vidKey) + '">' +
+          '<span class="vc-sq">合成语音：</span>' +
+          '<button type="button" class="vc-vote" data-vote="up">👍 接受</button>' +
+          '<button type="button" class="vc-vote down" data-vote="down">👎 更希望真人声</button>' +
+        '</div>' +
+      '</div></div>';
+  }
+  html += '</div>';
+  document.getElementById("view").innerHTML = html;
+  /* 语音反馈（与模块页同款） */
+  function voiceVotes(){ try{ return JSON.parse(localStorage.getItem("yc_voice_vote_v1")||"{}")||{}; }catch(e){ return {}; } }
+  (function(){
+    var votes = voiceVotes();
+    var surveys = document.querySelectorAll(".vc-survey");
+    for (var si = 0; si < surveys.length; si++) {
+      var rec = votes[surveys[si].getAttribute("data-vid")];
+      if (rec && rec.c) {
+        var btns = surveys[si].querySelectorAll(".vc-vote");
+        for (var bi = 0; bi < btns.length; bi++) {
+          if (btns[bi].getAttribute("data-vote") === rec.c) { btns[bi].classList.add("on"); btns[bi].textContent += " ✓"; }
+          else { btns[bi].style.display = "none"; }
+        }
+      }
+      surveys[si].addEventListener("click", function(ev){
+        var btn = ev.target.closest ? ev.target.closest(".vc-vote") : null;
+        if (!btn) return;
+        ev.stopPropagation();
+        var box = this, vid = box.getAttribute("data-vid"), c = btn.getAttribute("data-vote");
+        var vs = voiceVotes();
+        vs[vid] = { c: c, t: Date.now() };
+        try{ localStorage.setItem("yc_voice_vote_v1", JSON.stringify(vs)); }catch(e){}
+        var btns2 = box.querySelectorAll(".vc-vote");
+        for (var xi = 0; xi < btns2.length; xi++) {
+          if (btns2[xi] === btn) { btns2[xi].classList.add("on"); btns2[xi].textContent = btns2[xi].textContent.replace(" ✓","") + " ✓"; }
+          else { btns2[xi].style.display = "none"; }
+        }
+      });
+    }
+  })();
+  /* 筛选 chips */
+  var gmods = document.querySelectorAll(".subf-chip[data-gmod]");
+  for (var g1 = 0; g1 < gmods.length; g1++) {
+    gmods[g1].addEventListener("click", function(){ state.gmod = this.getAttribute("data-gmod") || null; renderGroup(); });
+  }
+  var gtags = document.querySelectorAll(".subf-chip[data-gtag]");
+  for (var g2 = 0; g2 < gtags.length; g2++) {
+    gtags[g2].addEventListener("click", function(){ state.gtag = (state.gtag === this.getAttribute("data-gtag")) ? null : this.getAttribute("data-gtag"); renderGroup(); });
+  }
+  var gcards = document.querySelectorAll(".vcard");
+  for (var j2 = 0; j2 < gcards.length; j2++) {
+    gcards[j2].addEventListener("click", function(){ state.from = "group"; state.view = "play"; state.idx = parseInt(this.getAttribute("data-idx"), 10); render(); });
+  }
+  var gqbtns = document.querySelectorAll(".quiz-btn");
+  for (var q1 = 0; q1 < gqbtns.length; q1++) {
+    gqbtns[q1].addEventListener("click", function(ev){
+      ev.stopPropagation();
+      state.from = "group";
+      state.view = "play";
+      state.idx = parseInt(this.getAttribute("data-idx"), 10);
+      state.pendingQuiz = state.idx;
+      render();
+    });
   }
   window.scrollTo(0, 0);
 }
@@ -2540,10 +2751,7 @@ function renderModule(){
     return;
   }
   /* 学习方法提示条：仅判断推理分组显示（视频+刷题配套学习路径） */
-  var tipBar = (state.cat === "判断推理") ?
-    '<div class="quiz-tip-bar">💡 学习方法：先花 30 分钟刷完本模块题 → 再回来看视频逐题解析；也可以边看视频边对照讲义动手做，正确率提升最快。</div>' :
-    (state.cat === "12月8省考试专区" ?
-    '<div class="quiz-tip-bar">🗺️ 12月6日笔试：四川、广东、上海、江苏、北京、山东、浙江、天津八省同日开考、各自独立命题。本专区已上架<b>广东卷全卷精讲25段</b>、<b>上海 · 六大模块</b>、<b>北京 · 两套全卷精讲12节</b>、<b>江苏难题30题逐题精讲</b>与<b>江苏 · A/B/C三类全真预测卷精讲21节</b>（主讲：亿成老师），其余四省制作中。上海资料包完整版同步提供下载入口（<a href="https://www.workbuddy.cn/space/d/lu121vRBniwALyDuZTLJ9z" target="_blank" rel="noopener" style="color:inherit;font-weight:700">源包入口</a>）。<a href="files/' + encodeURIComponent('12月8省考试专区_分段视频加讲义.html') + '" target="_blank" rel="noopener" style="color:inherit;font-weight:700">📖 打开分段讲义页</a>。本课程只讲考点规律与方法，不押题、不保过。</div>' : '');
+  var tipBar = tipBarFor(state.cat);
     var allList = list;
   if (state.sub && state.sub !== "全部") list = list.filter(function(i2){ return subOf(VIDEOS[i2]) === state.sub; });
     var subs = subListOf(state.cat);
@@ -2926,13 +3134,14 @@ function renderPlay(){
 function render(){
   YCEVAL.stopDwell();
   if (state.view === "home") renderHome();
+  else if (state.view === "group") renderGroup();
   else if (state.view === "module") renderModule();
   else renderPlay();
 }
 
 document.getElementById("navBack").addEventListener("click", function(){
-  if (state.view === "play") { state.view = "module"; render(); }
-  else if (state.view === "module") { state.view = "home"; render(); }
+  if (state.view === "play") { state.view = (state.from === "group") ? "group" : "module"; render(); }
+  else if (state.view === "module" || state.view === "group") { state.view = "home"; render(); }
   else { /* 首页：返回刷题 App 主页 */
     if (document.referrer && document.referrer.indexOf("index") > -1 && history.length > 1) history.back();
     else location.href = "index.html";
