@@ -88,7 +88,8 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v499→v500：河南特色题专卷改单题模式（2026-12-20晚站长令）——zhuanjuan.html 由整组作答改为一次一题：右侧新增1-120题号导航栏（宽屏常显、窄屏走答题卡弹层），点题号直达任意题；上一题/下一题逐题切换；有材料的题材料仍在题目左侧（手机在上方可收起）；作答中仍不公布答案，交卷后出分并可逐题回看解析；localStorage键升版v2避免旧断点错位；henan/index.html 专卷卡文案同步。题目数据零改动 */
 /* v498→v499：河南特色题专卷上线（2026-12-20 站长令）——henan/ 新增 zhuanjuan.html（120题整卷考试模式：全部考过的河南原题，限时120分钟右上角倒计时，资料分析整组左材料右题目，作答中不公布答案，交卷后出总分与各模块得分并可逐题回看解析，localStorage断点续做）；henan/index.html 新增「河南特色专卷」入口卡（置于河南本土特色题与河南专区之间）+河南本土特色题模块快选按钮加大加醒目。题目数据零改动 */
 /* v500→v501：河南专卷数据修复（2026-12-21 站长令）——zhuanjuan.html 资料分析4段材料补回19个数值与公式（CIER/粮食/进出口/气温，均经算术与统计公报交叉验证）、7组补材料图表、Q95补选项图、Q88题干补「7×7」；hn-questions.json 删除6道无材料残题（336→330）；henan/index.html 题量文案同步。专卷与题库文件均不在 SW 拦截/预缓存清单，仅按惯例升版本号 */
-var CACHE = 'yc-static-v501';
+/* v501→v502：图推取消分屏+全板块逐题答题卡+一键报错修复（2026-12-21 深夜站长令）——①index.html：图推专项逐题练习取消左右分屏，改大图居中、选项在图下方（对齐参考截图布局）；②全板块逐题练习（quiz.whole=false）右侧新增答题卡 yc-qnav：已答绿标即时刷新、当前题橙框，点题号返回已答题只读回看解析（picks/times/marks 改按题号索引记录，防跳题错位）；③assets/yc-qrep.js v2：类型标签默认选中首项修「提交报错按不动」，提交回告改弹窗内✅提示；index.html 引用 yc-qrep.js?v=2。题目数据零改动 */
+var CACHE = 'yc-static-v502';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };

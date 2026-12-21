@@ -120,10 +120,11 @@
       '<div class="act"><button type="button" class="x">取消</button><button type="button" class="ok">提交报错</button></div>' +
       '<div class="hint">报错直达站长，附截图定位更快；修好后进站会弹窗告诉你</div>';
     mask.appendChild(box);
-    var sel = -1, imgData = null;
+    var sel = 0, imgData = null; /* 2026-12-21站长令：默认选中「题目有问题」，杜绝未选类型时按钮无反应 */
     var fileInput = box.querySelector('input[type=file]');
     var prevWrap = box.querySelector('.imgprev'), prevImg = box.querySelector('.imgprev img');
-    Array.prototype.forEach.call(box.querySelectorAll('.cats button'), function (x) {
+    Array.prototype.forEach.call(box.querySelectorAll('.cats button'), function (x, xi) {
+      if (xi === 0) x.classList.add('on'); /* 默认选中第一项 */
       x.addEventListener('click', function () {
         sel = +x.getAttribute('data-i');
         Array.prototype.forEach.call(box.querySelectorAll('.cats button'), function (y) { y.classList.remove('on'); });
@@ -152,8 +153,9 @@
       var payload = { uid: uid(), qid: qid, mod: mod, cat: sel, note: note, page: location.hash.slice(0, 120), qp: qp, t: Date.now() };
       var sendIt = function () {
         fetch(API, { method: 'POST', body: JSON.stringify(payload), keepalive: true }).catch(function () {});
-        mask.remove();
-        alert('报错已提交，站长会尽快处理；修好后进站会弹窗告诉你。');
+        /* 2026-12-21站长令：成功回告改弹窗内提示，不再依赖 alert（浏览器拦截对话框时按钮会像死的一样） */
+        box.innerHTML = '<div style="padding:26px 8px;text-align:center"><div style="font-size:34px;line-height:1">✅</div><div style="font-size:15px;font-weight:800;color:#15803D;margin-top:10px">报错已提交</div><div style="font-size:12.5px;color:#8A8378;margin-top:6px;line-height:1.7">站长会尽快处理<br>修好后进站会弹窗告诉你</div></div>';
+        setTimeout(function () { mask.remove(); }, 2200);
       };
       if (imgData) payload.img = imgData;
       sendIt();

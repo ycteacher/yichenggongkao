@@ -6853,6 +6853,15 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     /* 12-19站长令：网页端主列放宽（与侧边栏收窄协调），大屏不显窄条 */
     '.yc-mn-in{display:grid;grid-template-columns:1fr 0 0;gap:20px;max-width:1560px;padding:0 16px}',
     '.yc-mn-in.has-side{grid-template-columns:minmax(0,1fr) 300px}',
+    /* 2026-12-21站长令：全板块逐题练习右侧答题卡（图推同时取消左右分屏，改上图下选项） */
+    '.yc-qnav{position:sticky;top:70px;background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:16px}',
+    '.yc-qnav h4{margin:0 0 10px;font-size:14.5px;color:#1F2937}',
+    '.yc-qnav-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}',
+    '.yc-qnav-grid button{height:34px;border-radius:8px;border:1px solid #E8ECF2;background:#fff;color:#6B7280;font-size:12.5px;cursor:pointer;font-family:inherit;padding:0}',
+    '.yc-qnav-grid button.done{background:#F0FDF4;border-color:#BBF7D0;color:#15803D;font-weight:700}',
+    '.yc-qnav-grid button.cur{border-color:#EA580C;box-shadow:0 0 0 2px #FED7AA;color:#EA580C;font-weight:800}',
+    '.yc-qnav-tip{font-size:11.5px;color:#9CA3AF;margin-top:10px;line-height:1.7}',
+    '@media(max-width:900px){.yc-mn-in.has-side{grid-template-columns:1fr}.yc-col-side{min-width:0;order:2}.yc-qnav{position:static}.yc-qnav-grid{grid-template-columns:repeat(8,1fr)}}',
     '.yc-col{min-width:0}',
     '.yc-col-side{min-width:260px}',
     /* 卡片 */
@@ -9350,6 +9359,27 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     if (parseHash().r !== 'qbank') location.hash = (window.YCHENAN && YCHENAN.active()) ? ('#/qbank?henan=1' + (YCHENAN.year() ? '&year=' + encodeURIComponent(YCHENAN.year()) : '')) : '#/qbank';
     render();
   }
+  /* 2026-12-21站长令：逐题练习右侧答题卡——已答绿色、当前橙框，点题号可返回已答题回看（回看不可改答案，防重复记账） */
+  function renderQuizNav() {
+    colSide.innerHTML = '';
+    var nav = el('div', 'yc-qnav');
+    var html = '<h4>📋 答题卡 <span style="font-weight:400;font-size:12px;color:#9CA3AF">' + (quiz.i + 1) + '/' + quiz.list.length + '</span></h4><div class="yc-qnav-grid">';
+    quiz.list.forEach(function (qq, k) {
+      var done = quiz.marks[k] === true || quiz.marks[k] === false;
+      var cur = k === quiz.i;
+      html += '<button type="button" data-k="' + k + '" class="' + (done ? 'done ' : '') + (cur ? 'cur' : '') + '">' + (k + 1) + '</button>';
+    });
+    html += '</div><div class="yc-qnav-tip">绿色=已作答 · 橙框=当前题<br>点题号可返回已答题回看解析，未答题继续作答</div>';
+    nav.innerHTML = html;
+    nav.querySelectorAll('button[data-k]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = +b.getAttribute('data-k');
+        if (k === quiz.i) return;
+        quiz.i = k; quiz.answered = false; renderQuiz();
+      });
+    });
+    colSide.appendChild(nav);
+  }
   function renderQuiz() {
     if (!quiz) return;
     mnIn.classList.remove('has-side');
@@ -9358,6 +9388,13 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     setActive('');
     quiz.qT0 = Date.now(); /* 逐题计时起点：用于作答节奏与蒙题识别（2026-12-11站长令） */
     var q = quiz.list[quiz.i];
+    /* 2026-12-21站长令：全板块逐题练习右侧答题卡，可点题号返回已答题回看；图推同时取消左右分屏 */
+    var ttNav = !quiz.whole;
+    if (ttNav) {
+      mnIn.classList.add('has-side');
+      colSide.style.display = '';
+      renderQuizNav();
+    }
     /* 入口统一v2：label 已含「整题」时不再重复追加后缀 */
     var _ql = quiz.label || modName(quiz.mod);
     var _qs = quiz.whole ? (_ql.indexOf('整题') > -1 ? '' : ' · 整题练习') : ' · 逐题练习';
@@ -9448,11 +9485,12 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         quiz._zlTimer = setInterval(tick, 1000);
       }
     }
-    /* 2026-12-18 站长令：单题模式带材料/图表的题也走分屏——ziliao 全部、其他模块带 fig 或材料型题干 */
+    /* 2026-12-18 站长令：单题模式带材料/图表的题也走分屏——ziliao 全部、其他模块带 fig 或材料型题干；图推除外（上图下选项，图不再被压） */
     if (!wholeInfo) {
       var spq0 = zlSplitPrompt(q.prompt);
       var hasFig0 = !!(q.fig && String(q.fig).trim());
-      if (quiz.mod === 'ziliao') {
+      if (quiz.mod === 'tuitui') { wholeInfo = null; /* 图推专用：大图居中，选项在图下方 */
+      } else if (quiz.mod === 'ziliao') {
         if (spq0) wholeInfo = { mat: spq0.mat, fig: hasFig0 ? q.fig : '', single: true };
         else if (hasFig0) wholeInfo = { mat: '', fig: q.fig, single: true };
       } else if (hasFig0 || spq0) {
@@ -9545,14 +9583,42 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       zlSplit.appendChild(card);
       colMain.appendChild(zlSplit);
     } else colMain.appendChild(card);
+    /* 2026-12-21站长令：答题卡跳回已答题——恢复作答状态与解析（只读回看，不重复记账） */
+    if (ttNav && (quiz.marks[quiz.i] === true || quiz.marks[quiz.i] === false)) {
+      quiz.answered = true;
+      var pk = (quiz.picks[quiz.i] || '').split(',').filter(function (x) { return x !== ''; }).map(Number);
+      var keyArrR = key.split(',');
+      card.querySelectorAll('.yc-opt').forEach(function (b, bi) {
+        b.disabled = true;
+        if (keyArrR.indexOf(String(bi)) > -1) b.classList.add('right');
+        else if (pk.indexOf(bi) > -1) b.classList.add('wrong');
+      });
+      var rightR = quiz.marks[quiz.i];
+      card.appendChild(el('div', 'yc-expl',
+        (rightR ? '<b>✓ 答对了</b>' : '<b style="color:#DC2626">✗ 答错了，正确答案 ' + key.split(',').map(function (x) { return 'ABCD'[+x]; }).join('') + '</b>') +
+        (q.explanation ? '<br>' + q.explanation : '') + '<br><span style="font-size:12px;color:#9CA3AF">回看模式：点右侧答题卡继续</span>'));
+      var footR = el('div', 'yc-quiz-foot');
+      if (quiz.i < quiz.list.length - 1) {
+        var nbR = el('button', 'yc-btn pri', '下一题');
+        nbR.type = 'button';
+        nbR.addEventListener('click', function () { quiz.i++; quiz.answered = false; renderQuiz(); });
+      } else {
+        var finR = el('button', 'yc-btn pri', '交卷看结果');
+        finR.type = 'button';
+        finR.addEventListener('click', renderResult);
+      }
+      footR.appendChild(nbR || finR);
+      card.appendChild(footR);
+    }
     function judge(picks) {
       quiz.answered = true;
-      quiz.picks.push(picks.join(','));
+      quiz.picks[quiz.i] = picks.join(','); /* 2026-12-21站长令：按题号记录（答题卡可跳题），不再顺序 push */
       var pickKey = picks.slice().sort().join(',');
       var right = pickKey === key;
       if (right) quiz.right++;
-      quiz.times.push(Math.max(1, Math.round((Date.now() - quiz.qT0) / 1000))); /* 本题作答秒数 */
-      quiz.marks.push(right); /* 本题对错，与 list 下标对齐 */
+      quiz.times[quiz.i] = Math.max(1, Math.round((Date.now() - quiz.qT0) / 1000)); /* 本题作答秒数 */
+      quiz.marks[quiz.i] = right; /* 本题对错，与 list 下标对齐 */
+      if (ttNav) renderQuizNav(); /* 答完立即刷新答题卡绿标（2026-12-21站长令） */
       recordAnswer(q.module || quiz.mod, q.id, right); /* 混合测评卷按题归属模块记账，单模块卷两者一致 */
       dedupMark(q.id);
       var keyArr = key.split(',');
@@ -11430,5 +11496,5 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 <!-- 2026-12-18 站长令：右下角「AI面试官」浮窗下线（多此一举），面试功能保留导航「面试专区」入口 -->
 
 <script defer src="./assets/yc-floatbar.js?v=1"></script><!-- 右侧悬浮工具条：放到桌面/联系客服 -->
-<script src="./assets/yc-qrep.js?v=1" defer></script><!-- 一键报错 v1（2026-12-21 站长令）：题目右上角报错直达站长，修复后弹窗回告 -->
+<script src="./assets/yc-qrep.js?v=2" defer></script><!-- 一键报错 v2（2026-12-21 站长令）：默认选中报错类型+成功回告弹窗内提示，修「提交按钮按不动」；题目右上角报错直达站长，修复后弹窗回告 -->
 </body></html>
