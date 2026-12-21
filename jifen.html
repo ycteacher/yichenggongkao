@@ -145,7 +145,7 @@
   }
 </style>
   <link rel="stylesheet" href="./assets/yc-pc-frame.css?v=1">
-<script src="./assets/yc-pc-frame.js?v=3" defer></script>
+<script src="./assets/yc-pc-frame.js?v=4" defer></script>
 </head>
 <body>
   <div class="hero">
@@ -285,13 +285,129 @@
     }else{
       el.textContent='登录亿成公考后，积分自动同步到这里';
     }
+    /* 补投：上次网络不稳没提交成功的兑换订单，这次进页自动重试 */
+    try{
+      var q=JSON.parse(localStorage.getItem('yicheng-gk-redeem-queue-v1')||'[]');
+      if(q.length){
+        localStorage.setItem('yicheng-gk-redeem-queue-v1','[]');
+        (function next(i){ if(i>=q.length) return; rdSubmitCloud(q[i],function(ok){ if(!ok) rdQueueLocal(q[i]); next(i+1); }); })(0);
+      }
+    }catch(e){}
   })();
-  /* 兑换走站内账号，无需重复登录 */
+  /* 兑换走站内账号：积分够 → 确认（实物填收货信息）→ 写入站长后台兑换订单与寄书管理 */
+  function prodInfo(btn){
+    var card=btn.closest('.prod'); if(!card) return null;
+    var nm=card.querySelector('.nm'), pr=card.querySelector('.price');
+    if(!nm||!pr) return null;
+    var sec=card.closest('section'), cat=sec?sec.querySelector('.cat-hd h3'):null;
+    var cost=parseInt((pr.textContent||'0').replace(/[^0-9]/g,''),10)||0;
+    return { name:nm.textContent.trim(), cost:cost, kind:(cat&&cat.textContent.indexOf('课程权益')>-1)?'service':'goods' };
+  }
+  function cloudGet(key,cb){
+    var done=0,got=false;
+    function fin(t){ done++; if(t&&!got){got=true;cb(null,t);} if(done===2&&!got)cb(new Error('网络不通'),null); }
+    ['https://textdb.dev/api/data/'+key,'https://textdb.online/'+key].forEach(function(u){
+      fetch(u,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){fin((t||'').trim()||null)}).catch(function(){fin(null)});
+    });
+  }
+  function cloudPut(key,arr,cb){
+    var body=JSON.stringify(arr), ok=false, done=0;
+    function fin(){ done++; if(done===2) cb(ok); }
+    fetch('https://textdb.dev/api/data/'+key,{method:'POST',headers:{'Content-Type':'text/plain'},body:body}).then(function(r){if(r.ok)ok=true;fin()},function(){fin()});
+    if(body.length<1500){ fetch('https://textdb.online/update/?key='+encodeURIComponent(key)+'&value='+encodeURIComponent(body)).then(function(){fin()},function(){fin()}); }
+    else fin();
+  }
+  function rdQueueLocal(rec){ try{ var q=JSON.parse(localStorage.getItem('yicheng-gk-redeem-queue-v1')||'[]'); q.push(rec); localStorage.setItem('yicheng-gk-redeem-queue-v1',JSON.stringify(q)); }catch(e){} }
+  function rdSubmitCloud(rec,cb){
+    cloudGet('ycgk-redeem-v1',function(e,t){
+      var arr=null; try{ arr=JSON.parse(t||'null'); }catch(e2){ arr=null; }
+      if(t&&!Array.isArray(arr)){ cb(false); return; } /* 云端异常不覆盖 */
+      arr=arr||[]; arr.push(rec);
+      cloudPut('ycgk-redeem-v1',arr,function(ok){ cb(ok); });
+    });
+  }
+  function addrSubmitCloud(rec,cb){
+    cloudGet('ycgk-addr-v1',function(e,t){
+      var arr=null; try{ arr=JSON.parse(t||'null'); }catch(e2){ arr=null; }
+      if(t&&!Array.isArray(arr)){ cb(false); return; }
+      arr=arr||[]; arr.push(rec);
+      cloudPut('ycgk-addr-v1',arr,function(ok){ cb(ok); });
+    });
+  }
+  function myTail(){ var a=getAcc(); return a?(a.tail4||a.phoneTail||a.tail||''):''; }
+  function myNick(){ var a=getAcc(); return (a&&a.nick)||''; }
+  function mySyncCode(){ try{ var s=JSON.parse(localStorage.getItem('yicheng-gk-sync-v1')||'null'); if(s&&s.code)return s.code; }catch(e){} return ''; }
+  function myRedeems(){ try{ return JSON.parse(localStorage.getItem('yicheng-gk-redeems-v1')||'[]'); }catch(e){ return []; } }
+  function deductPoints(cost,name){
+    try{
+      var p=JSON.parse(localStorage.getItem('yicheng-gk-points-v1')||'{"balance":0,"ledger":[]}');
+      p.balance=(p.balance||0)-cost;
+      p.ledger=p.ledger||[];
+      p.ledger.unshift({id:'yc-'+Date.now(),time:new Date().toLocaleString('zh-CN',{hour12:false}).slice(0,16),amount:-cost,reason:'积分兑换',detail:'兑换「'+name+'」'});
+      p.ledger=p.ledger.slice(0,30);
+      localStorage.setItem('yicheng-gk-points-v1',JSON.stringify(p));
+    }catch(e){}
+  }
   function redeem(btn){
-    var nm=(btn.closest('.prod')&&btn.closest('.prod').querySelector('.nm'));
-    nm=nm?nm.textContent.trim():'商品';
-    if(!getAcc()){ toast('登录亿成公考后即可兑换'); return; }
-    toast('「'+nm+'」兑换通道即将开放，先攒积分');
+    var it=prodInfo(btn); if(!it) return;
+    var acc=getAcc();
+    if(!acc){ toast('登录亿成公考后即可兑换'); return; }
+    var bal=0; try{ bal=(JSON.parse(localStorage.getItem('yicheng-gk-points-v1')||'{"balance":0}')).balance||0; }catch(e){}
+    if(myRedeems().some(function(x){return x.item===it.name;})){ toast('「'+it.name+'」每档限兑 1 次，你已兑换过'); return; }
+    if(bal<it.cost){ toast('积分还差 '+(it.cost-bal)+' 分，先去攒分'); return; }
+    openRedeemModal(it,bal);
+  }
+  function openRedeemModal(it,bal){
+    var old=document.getElementById('rdMask'); if(old) old.remove();
+    var isGoods=it.kind==='goods';
+    var mask=document.createElement('div'); mask.id='rdMask';
+    mask.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+    var box=document.createElement('div');
+    box.style.cssText='background:#fff;border-radius:16px;max-width:400px;width:100%;padding:22px 20px;max-height:86vh;overflow:auto;font-family:inherit';
+    box.innerHTML=
+      '<div style="font-size:17px;font-weight:800;margin-bottom:12px">确认兑换「'+it.name+'」</div>'+
+      '<div style="font-size:13px;color:#4b5563;line-height:1.9;margin-bottom:10px">消耗 <b>'+it.cost+' 分</b>，兑换后剩余 <b>'+(bal-it.cost)+' 分</b></div>'+
+      (isGoods?
+        '<input id="rdName" maxlength="20" placeholder="收货人姓名" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #e5e7eb;border-radius:10px;font-size:14px;margin-bottom:10px">'+
+        '<input id="rdPhone" maxlength="11" inputmode="numeric" placeholder="手机号" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #e5e7eb;border-radius:10px;font-size:14px;margin-bottom:10px">'+
+        '<textarea id="rdAddr" maxlength="120" rows="2" placeholder="收货地址（省市区＋详细地址）" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #e5e7eb;border-radius:10px;font-size:14px;resize:none"></textarea>'+
+        '<div id="rdErr" style="color:#dc2626;font-size:12px;min-height:18px;margin-bottom:6px"></div>'
+        :'<div style="font-size:12px;color:#6b7280;line-height:1.8;margin-bottom:10px">课程权益兑换后，老师会通过站内消息联系你安排，请留意通知。</div>')+
+      '<button id="rdGo" style="width:100%;padding:12px 0;border:0;border-radius:10px;background:#2f6f4f;color:#fff;font-size:15px;font-weight:700;cursor:pointer">确认兑换</button>'+
+      '<button id="rdNo" style="width:100%;padding:11px 0;border:0;border-radius:10px;background:#f3f4f6;color:#4b5563;font-size:14px;margin-top:8px;cursor:pointer">再想想</button>'+
+      '<div style="font-size:11px;color:#9ca3af;margin-top:10px;line-height:1.7">提交后老师会在后台核对积分记录与收货信息，核对无误即安排发货或落实；异常订单不予发货。</div>';
+    mask.appendChild(box); document.body.appendChild(mask);
+    mask.addEventListener('click',function(ev){ if(ev.target===mask) mask.remove(); });
+    box.querySelector('#rdNo').addEventListener('click',function(){ mask.remove(); });
+    box.querySelector('#rdGo').addEventListener('click',function(){
+      var rec={ oid:'RD'+Date.now().toString(36).toUpperCase()+Math.floor(Math.random()*900+100), itemId:'mall-'+it.name, item:it.name, cost:it.cost, kind:it.kind, code:mySyncCode(), tail:myTail(), nick:myNick(), at:new Date().toLocaleString('zh-CN',{hour12:false}).slice(0,16), status:'submitted' };
+      if(isGoods){
+        var name=(box.querySelector('#rdName').value||'').trim();
+        var ph=(box.querySelector('#rdPhone').value||'').trim();
+        var addr=(box.querySelector('#rdAddr').value||'').trim();
+        var err=box.querySelector('#rdErr');
+        if(!name){ err.textContent='请填写收货人姓名'; return; }
+        if(!/^1\d{10}$/.test(ph)){ err.textContent='请填写 11 位手机号'; return; }
+        if(addr.length<5){ err.textContent='请填写详细收货地址'; return; }
+        rec.addr={name:name,phone:ph,addr:addr};
+      }
+      var go=box.querySelector('#rdGo'); go.disabled=true; go.textContent='提交中…';
+      /* 积分流水快照随订单上报，老师后台可核对积分来源 */
+      try{ var p=JSON.parse(localStorage.getItem('yicheng-gk-points-v1')||'{"balance":0,"ledger":[]}'); rec.pts={bal:(p.balance||0)-it.cost,today:p.todayEarned||0,ledger:(p.ledger||[]).slice(0,30)}; }catch(e){}
+      deductPoints(it.cost,it.name);
+      try{ localStorage.setItem('yicheng-gk-redeems-v1',JSON.stringify(myRedeems().concat([rec]))); }catch(e){}
+      var done=function(){ mask.remove(); refreshPts(); toast('✅ 兑换成功，订单号 '+rec.oid+'，老师核对后尽快安排'); };
+      rdSubmitCloud(rec,function(ok){ if(!ok) rdQueueLocal(rec); });
+      if(isGoods){
+        addrSubmitCloud({mid:rec.oid,item:it.name,tail:myTail(),name:rec.addr.name,phone:rec.addr.phone,addr:rec.addr.addr,ts:Date.now()},function(){ done(); });
+      } else done();
+    });
+  }
+  function refreshPts(){
+    var el=document.getElementById('myPts'); if(!el) return;
+    var acc=getAcc(); if(!acc) return;
+    var b=null; try{ var p=JSON.parse(localStorage.getItem('yicheng-gk-points-v1')||'null'); if(p&&typeof p.balance==='number')b=p.balance; }catch(e){}
+    el.textContent=(b===null?0:b)+' 分 · 已同步站内账号';
   }
 </script>
 </body>
