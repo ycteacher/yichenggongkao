@@ -73,6 +73,7 @@
     width:58px; height:58px; border-radius:14px; background:#faf1ea;
     display:flex; align-items:center; justify-content:center; font-size:30px;
   }
+  .prod .pic img { width:100%; height:100%; object-fit:contain; background:#fff; border-radius:14px; }
   .prod .nm { font-size:14px; font-weight:800; color:#2c241e; margin-top:8px; }
   .prod .ref { font-size:11.5px; color:#a3968a; margin-top:1px; }
   .prod .price { font-size:17px; font-weight:900; color:#a40d24; margin-top:4px; }
@@ -198,8 +199,8 @@
     .cat-hd h3 { font-size:19px; }
   }
 </style>
-  <link rel="stylesheet" href="./assets/yc-pc-frame.css?v=1">
-<script src="./assets/yc-pc-frame.js?v=6" defer></script>
+  <link rel="stylesheet" href="./assets/yc-pc-frame.css?v=2">
+<script src="./assets/yc-pc-frame.js?v=7" defer></script>
 </head>
 <body>
   <div class="hero">
@@ -255,16 +256,16 @@
       <div class="cat-hd"><span class="ico">🏠</span><h3>家用消耗</h3></div>
       <div class="prod-grid">
         <div class="prod"><div class="pic">🧂</div><div class="nm">调味料组合</div><div class="ref">家常调料一份 · 约¥40</div><div class="price">1000<small> 分</small></div><button onclick="redeem(this)">兑 换</button></div>
-        <div class="prod"><div class="pic">🛢️</div><div class="nm">食用油</div><div class="ref">桶装 · 约¥60</div><div class="price">3000<small> 分</small></div><button onclick="redeem(this)">兑 换</button></div>
-        <div class="prod"><div class="pic">🌾</div><div class="nm">米面油家庭装</div><div class="ref">一套包邮 · 约¥150</div><div class="price">3800<small> 分</small></div><button onclick="redeem(this)">兑 换</button></div>
+        <div class="prod"><div class="pic"><img src="https://www.ycgongkao.top/assets/jifen/oil_c1.jpg" alt="食用油"></div><div class="nm">食用油</div><div class="ref">桶装 · 约¥60</div><div class="price">3000<small> 分</small></div><button onclick="redeem(this)">兑 换</button></div>
+        <div class="prod"><div class="pic"><img src="https://www.ycgongkao.top/assets/jifen/rice_2.jpg" alt="米面油家庭装"></div><div class="nm">米面油家庭装</div><div class="ref">一套包邮 · 约¥150</div><div class="price">3800<small> 分</small></div><button onclick="redeem(this)">兑 换</button></div>
       </div>
 
       <div class="cat-hd"><span class="ico">💡</span><h3>学习装备</h3></div>
       <div class="prod-grid">
-        <div class="prod"><div class="pic">💡</div><div class="nm">护眼台灯</div><div class="ref">学习照明 · 约¥99</div><div class="price">3000<small> 分</small></div><button onclick="redeem(this)">兑 换</button></div>
+        <div class="prod"><div class="pic"><img src="https://www.ycgongkao.top/assets/jifen/lamp_6.jpg" alt="护眼台灯"></div><div class="nm">护眼台灯</div><div class="ref">学习照明 · 约¥99</div><div class="price">3000<small> 分</small></div><button onclick="redeem(this)">兑 换</button></div>
         <div class="prod"><div class="pic">🖱️</div><div class="nm">品牌鼠标/键盘</div><div class="ref">大牌外设 · 约¥150</div><div class="price">4500<small> 分</small></div><button onclick="redeem(this)">兑 换</button></div>
         <div class="prod"><div class="pic">💨</div><div class="nm">加湿器</div><div class="ref">桌面/家用 · 约¥200</div><div class="price">6000<small> 分</small></div><button onclick="redeem(this)">兑 换</button></div>
-        <div class="prod"><div class="pic">🌬️</div><div class="nm">空气净化器</div><div class="ref">家用 · 约¥600</div><div class="price">18000<small> 分</small></div><button onclick="redeem(this)">兑 换</button></div>
+        <div class="prod"><div class="pic"><img src="https://www.ycgongkao.top/assets/jifen/air_16.jpg" alt="空气净化器"></div><div class="nm">空气净化器</div><div class="ref">家用 · 约¥600</div><div class="price">18000<small> 分</small></div><button onclick="redeem(this)">兑 换</button></div>
         <div class="prod"><div class="pic">📱</div><div class="nm">小米平板</div><div class="ref">约一年多认真刷题可兑 · 约¥2000</div><div class="price">50000<small> 分</small></div><button onclick="redeem(this)">兑 换</button></div>
       </div>
     </section>
