@@ -87,7 +87,8 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
  /* v490→v491：模考横条置顶+进入考场入口+考场管理员通道（2026-12-20 站长令，17:00开考日）——①首页「模考大赛入口卡片」改为插到内容区第一个元素（原插在国考对答案上方）；②卡片右侧新增「进入考场 ›」绿色按钮直达 kaoshi.html 考场页（stopPropagation），原「一键报名 ›」保留；③报名截止（16:50）后倒计时显示「报名已截止」同时主标题改「模考大赛·今天17:00开考」、报名按钮降透明度，进入考场按钮保持可点；④kaoshi.html 加管理员通道：管理员开考前点「开始考试」直接弹进场卡不 alert，进场核验未报名走预览模式（复用 retake 通道，成绩写入 RETAKE_POOL 不进正式排名），普通未报名手机号仍被拦截，进场卡补预览说明；题目数据零改动 */
 /* v499→v500：河南特色题专卷改单题模式（2026-12-20晚站长令）——zhuanjuan.html 由整组作答改为一次一题：右侧新增1-120题号导航栏（宽屏常显、窄屏走答题卡弹层），点题号直达任意题；上一题/下一题逐题切换；有材料的题材料仍在题目左侧（手机在上方可收起）；作答中仍不公布答案，交卷后出分并可逐题回看解析；localStorage键升版v2避免旧断点错位；henan/index.html 专卷卡文案同步。题目数据零改动 */
 /* v498→v499：河南特色题专卷上线（2026-12-20 站长令）——henan/ 新增 zhuanjuan.html（120题整卷考试模式：全部考过的河南原题，限时120分钟右上角倒计时，资料分析整组左材料右题目，作答中不公布答案，交卷后出总分与各模块得分并可逐题回看解析，localStorage断点续做）；henan/index.html 新增「河南特色专卷」入口卡（置于河南本土特色题与河南专区之间）+河南本土特色题模块快选按钮加大加醒目。题目数据零改动 */
-var CACHE = 'yc-static-v500';
+/* v500→v501：河南专卷数据修复（2026-12-21 站长令）——zhuanjuan.html 资料分析4段材料补回19个数值与公式（CIER/粮食/进出口/气温，均经算术与统计公报交叉验证）、7组补材料图表、Q95补选项图、Q88题干补「7×7」；hn-questions.json 删除6道无材料残题（336→330）；henan/index.html 题量文案同步。专卷与题库文件均不在 SW 拦截/预缓存清单，仅按惯例升版本号 */
+var CACHE = 'yc-static-v501';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
