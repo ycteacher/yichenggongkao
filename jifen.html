@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>积分商城 · 亿成公考</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html { background:#fffdf9; }
+  body {
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:#fffdf9; color:#3d332b; line-height:1.6; padding-bottom:40px;
+  }
+  .wrap { max-width:640px; margin:0 auto; padding:0 14px; }
+
+  /* ---------- 顶部横幅 ---------- */
+  .hero {
+    background:linear-gradient(135deg,#a40d24 0%,#c8203c 70%,#e04848 100%);
+    color:#fff; padding:30px 16px 58px; text-align:center;
+  }
+  .hero h1 { font-size:26px; font-weight:900; letter-spacing:2px; }
+  .hero .sub { font-size:14px; margin-top:6px; opacity:.92; }
+  .hero .vision {
+    display:inline-block; margin-top:10px; font-size:12px; padding:4px 14px;
+    background:rgba(255,255,255,.16); border-radius:999px;
+  }
+  .mypts {
+    max-width:600px; margin:-38px auto 0; background:#fff; border-radius:16px;
+    box-shadow:0 6px 24px rgba(122,50,30,.10); padding:16px 18px;
+    display:flex; align-items:center; gap:14px;
+  }
+  .mypts .coin { font-size:34px; }
+  .mypts .info { flex:1; min-width:0; }
+  .mypts .info .lab { font-size:12px; color:#9a8d80; }
+  .mypts .info .val { font-size:15px; font-weight:900; color:#a40d24; white-space:nowrap; }
+  .mypts .go {
+    flex:none; font-size:13px; font-weight:700; color:#fff; background:#a40d24;
+    border-radius:999px; padding:8px 18px; border:none; cursor:pointer;
+  }
+
+  /* ---------- 区块标题 ---------- */
+  section { margin-top:30px; }
+  .sec-hd { display:flex; align-items:baseline; gap:8px; margin-bottom:12px; }
+  .sec-hd .bar { width:5px; height:18px; background:#a40d24; border-radius:3px; flex:none; align-self:center; }
+  .sec-hd h2 { font-size:19px; font-weight:900; color:#2c241e; }
+  .sec-hd .tip { font-size:12px; color:#a3968a; }
+
+  /* ---------- 积分规则 ---------- */
+  .rule-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .rule {
+    background:#fff; border-radius:14px; padding:12px 12px 10px;
+    border:1px solid #f3e9dd;
+  }
+  .rule .act { font-size:14px; font-weight:700; color:#3d332b; }
+  .rule .pts { font-size:13px; font-weight:900; color:#a40d24; margin-top:2px; }
+  .rule .note { font-size:11.5px; color:#a3968a; margin-top:2px; }
+  .math-card {
+    margin-top:12px; background:#fdf3e7; border:1.5px dashed #e0b58a;
+    border-radius:14px; padding:13px 15px; font-size:13.5px; color:#7a4a1e;
+  }
+  .math-card b { color:#a40d24; }
+
+  /* ---------- 兑换专区 ---------- */
+  .cat-hd { display:flex; align-items:center; gap:8px; margin:20px 0 10px; }
+  .cat-hd .ico { font-size:20px; }
+  .cat-hd h3 { font-size:16.5px; font-weight:900; color:#2c241e; }
+  .prod-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .prod {
+    background:#fff; border-radius:16px; padding:14px 12px 12px; text-align:center;
+    border:1px solid #f3e9dd; display:flex; flex-direction:column; align-items:center;
+  }
+  .prod .pic {
+    width:58px; height:58px; border-radius:14px; background:#faf1ea;
+    display:flex; align-items:center; justify-content:center; font-size:30px;
+  }
+  .prod .nm { font-size:14px; font-weight:800; color:#2c241e; margin-top:8px; }
+  .prod .ref { font-size:11.5px; color:#a3968a; margin-top:1px; }
+  .prod .price { font-size:17px; font-weight:900; color:#a40d24; margin-top:4px; }
+  .prod .price small { font-size:11px; font-weight:700; }
+  .prod button {
+    margin-top:9px; width:100%; border:none; border-radius:999px; padding:8px 0;
+    font-size:13px; font-weight:800; color:#fff; background:#a40d24; cursor:pointer;
+  }
+  .prod button:active { opacity:.85; }
+
+  /* ---------- 拉新专区 ---------- */
+  .invite {
+    background:linear-gradient(135deg,#a40d24,#d33); border-radius:18px; color:#fff;
+    padding:22px 18px; text-align:center;
+  }
+  .invite .big { font-size:21px; font-weight:900; letter-spacing:1px; }
+  .invite .eq { font-size:14px; margin-top:8px; opacity:.94; }
+  .invite .ways { display:flex; gap:10px; margin-top:14px; }
+  .invite .way {
+    flex:1; background:rgba(255,255,255,.15); border-radius:12px; padding:10px 6px;
+    font-size:12.5px; font-weight:700;
+  }
+  .invite .way small { display:block; font-weight:400; opacity:.85; margin-top:2px; }
+
+  /* ---------- 防作弊 ---------- */
+  .anti { background:#fff; border-radius:16px; border:1px solid #f3e9dd; padding:16px; }
+  .anti li { list-style:none; display:flex; gap:10px; font-size:13.5px; margin-bottom:10px; }
+  .anti li:last-child { margin-bottom:0; }
+  .anti .ic { flex:none; }
+  .anti b { color:#a40d24; }
+
+  /* ---------- FAQ ---------- */
+  details {
+    background:#fff; border-radius:14px; border:1px solid #f3e9dd;
+    padding:13px 15px; margin-bottom:9px;
+  }
+  details summary { font-size:14.5px; font-weight:800; cursor:pointer; color:#2c241e; }
+  details p { font-size:13px; color:#6b5e52; margin-top:8px; }
+
+  .foot { text-align:center; font-size:12px; color:#b3a698; margin-top:34px; }
+
+  /* ---------- toast ---------- */
+  #toast {
+    position:fixed; left:50%; bottom:60px; transform:translateX(-50%) translateY(20px);
+    background:rgba(40,32,26,.92); color:#fff; font-size:13.5px; padding:10px 20px;
+    border-radius:999px; opacity:0; pointer-events:none; transition:all .25s; z-index:999;
+    white-space:nowrap;
+  }
+  #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+  /* ---------- 平板 ---------- */
+  @media (min-width:640px){
+    .wrap { max-width:760px; padding:0 20px; }
+    .rule-grid { grid-template-columns:repeat(3,1fr); }
+    .prod-grid { grid-template-columns:repeat(3,1fr); }
+    .hero h1 { font-size:30px; }
+    .mypts .info .val { font-size:20px; }
+  }
+  /* ---------- PC ---------- */
+  @media (min-width:1024px){
+    .wrap { max-width:1160px; padding:0 32px; }
+    .rule-grid { grid-template-columns:repeat(4,1fr); }
+    .prod-grid { grid-template-columns:repeat(5,1fr); gap:16px; }
+    .prod { padding:18px 14px 14px; }
+    .prod .pic { width:70px; height:70px; font-size:36px; }
+    .hero { padding-top:44px; padding-bottom:66px; }
+    .hero h1 { font-size:34px; }
+    .sec-hd h2 { font-size:22px; }
+    .cat-hd h3 { font-size:19px; }
+  }
+</style>
+  <link rel="stylesheet" href="./assets/yc-pc-frame.css?v=1">
+<script src="./assets/yc-pc-frame.js?v=3" defer></script>
+</head>
+<body>
+  <div class="hero">
+    <h1>积分商城</h1>
+    <div class="sub">刷题就能换，一分都是真功夫</div>
+    <div class="vision">课程持续更新中：刷题、看课、模考，一个站点全够用</div>
+  </div>
+
+  <div class="wrap">
+    <!-- 我的积分 -->
+    <div class="mypts">
+      <div class="coin">🪙</div>
+      <div class="info">
+        <div class="lab">我的积分</div>
+        <div class="val" id="myPts">登录后查看我的积分</div>
+      </div>
+      <button class="go" onclick="toast('登录后即可攒积分、换好礼')">去登录</button>
+    </div>
+
+    <!-- 积分怎么赚 -->
+    <section>
+      <div class="sec-hd"><span class="bar"></span><h2>积分怎么赚</h2><span class="tip">真实学习行为才计分</span></div>
+      <div class="rule-grid">
+        <div class="rule"><div class="act">刷题计分</div><div class="pts">答对 +2 / 答错 +1</div><div class="note">每日封顶 100 分</div></div>
+        <div class="rule"><div class="act">连续打卡</div><div class="pts">7天 +50 · 30天 +300</div><div class="note">中断重新累计</div></div>
+        <div class="rule"><div class="act">完成模考卷</div><div class="pts">+30 · 达标再 +20</div><div class="note">正确率 ≥60% 加发</div></div>
+        <div class="rule"><div class="act">消灭错题</div><div class="pts">每 10 道 +10</div><div class="note">错题重做答对即消灭</div></div>
+        <div class="rule"><div class="act">看课学习</div><div class="pts">每个 +5</div><div class="note">每日前 3 个计分</div></div>
+        <div class="rule"><div class="act">每日分享</div><div class="pts">+10</div><div class="note">每日首次分享计分</div></div>
+        <div class="rule"><div class="act">邀请拉新</div><div class="pts">+200 / 人</div><div class="note">新同学注册并完成首刷 20 题，每月上限 10 人</div></div>
+        <div class="rule"><div class="act">拉新要求</div><div class="pts">真实有效</div><div class="note">新设备 + 新手机号 + 完成首刷</div></div>
+      </div>
+      <div class="math-card">🧮 <b>算笔账：</b>每天认真刷 50 题 ≈ <b>100 分</b>，一个月 ≈ <b>3000 分</b>，两三个月就能换台灯、米面油；<b>拉 5 位同学 = 1000 分</b>，直接够换 38 元备考包。</div>
+    </section>
+
+    <!-- 兑换专区 -->
+    <section>
+      <div class="sec-hd"><span class="bar"></span><h2>兑换专区</h2><span class="tip">攒够了就来换</span></div>
+
+      <div class="cat-hd"><span class="ico">🎒</span><h3>备考资料</h3></div>
+      <div class="prod-grid">
+        <div class="prod"><div class="pic">🎒</div><div class="nm">38元备考包</div><div class="ref">橡皮尺子笔+错题本+答题卡 · 约¥38</div><div class="price">950<small> 分</small></div><button onclick="toast('商城即将上线，先攒积分')">兑 换</button></div>
+        <div class="prod"><div class="pic">📄</div><div class="nm">真题卷 15 份</div><div class="ref">刷题卷包邮到家 · 约¥35</div><div class="price">900<small> 分</small></div><button onclick="toast('商城即将上线，先攒积分')">兑 换</button></div>
+        <div class="prod"><div class="pic">📒</div><div class="nm">错题本</div><div class="ref">厚本活页 · 约¥12</div><div class="price">300<small> 分</small></div><button onclick="toast('商城即将上线，先攒积分')">兑 换</button></div>
+      </div>
+
+      <div class="cat-hd"><span class="ico">📚</span><h3>课程权益</h3></div>
+      <div class="prod-grid">
+        <div class="prod"><div class="pic">🤖</div><div class="nm">AI批改月卡</div><div class="ref">拍照批改不限次 · 30天</div><div class="price">600<small> 分</small></div><button onclick="toast('商城即将上线，先攒积分')">兑 换</button></div>
+        <div class="prod"><div class="pic">✍️</div><div class="nm">申论精批 1 次</div><div class="ref">老师逐句批注</div><div class="price">400<small> 分</small></div><button onclick="toast('商城即将上线，先攒积分')">兑 换</button></div>
+        <div class="prod"><div class="pic">🏆</div><div class="nm">模考优先席位</div><div class="ref">下一届模考优先安排</div><div class="price">500<small> 分</small></div><button onclick="toast('商城即将上线，先攒积分')">兑 换</button></div>
+      </div>
+
+      <div class="cat-hd"><span class="ico">🏠</span><h3>家用消耗</h3></div>
+      <div class="prod-grid">
+        <div class="prod"><div class="pic">🧂</div><div class="nm">调味料组合</div><div class="ref">家常调料一份 · 约¥40</div><div class="price">1000<small> 分</small></div><button onclick="toast('商城即将上线，先攒积分')">兑 换</button></div>
+        <div class="prod"><div class="pic">🛢️</div><div class="nm">食用油</div><div class="ref">桶装 · 约¥60</div><div class="price">3000<small> 分</small></div><button onclick="toast('商城即将上线，先攒积分')">兑 换</button></div>
+        <div class="prod"><div class="pic">🌾</div><div class="nm">米面油家庭装</div><div class="ref">一套包邮 · 约¥150</div><div class="price">3800<small> 分</small></div><button onclick="toast('商城即将上线，先攒积分')">兑 换</button></div>
+      </div>
+
+      <div class="cat-hd"><span class="ico">💡</span><h3>学习装备</h3></div>
+      <div class="prod-grid">
+        <div class="prod"><div class="pic">💡</div><div class="nm">护眼台灯</div><div class="ref">学习照明 · 约¥99</div><div class="price">3000<small> 分</small></div><button onclick="toast('商城即将上线，先攒积分')">兑 换</button></div>
+        <div class="prod"><div class="pic">🖱️</div><div class="nm">品牌鼠标/键盘</div><div class="ref">大牌外设 · 约¥150</div><div class="price">4500<small> 分</small></div><button onclick="toast('商城即将上线，先攒积分')">兑 换</button></div>
+        <div class="prod"><div class="pic">💨</div><div class="nm">加湿器</div><div class="ref">桌面/家用 · 约¥200</div><div class="price">6000<small> 分</small></div><button onclick="toast('商城即将上线，先攒积分')">兑 换</button></div>
+        <div class="prod"><div class="pic">🌬️</div><div class="nm">空气净化器</div><div class="ref">家用 · 约¥600</div><div class="price">18000<small> 分</small></div><button onclick="toast('商城即将上线，先攒积分')">兑 换</button></div>
+        <div class="prod"><div class="pic">📱</div><div class="nm">小米平板</div><div class="ref">约一年多认真刷题可兑 · 约¥2000</div><div class="price">50000<small> 分</small></div><button onclick="toast('商城即将上线，先攒积分')">兑 换</button></div>
+      </div>
+    </section>
+
+    <!-- 拉新专区 -->
+    <section>
+      <div class="sec-hd"><span class="bar"></span><h2>拉新专区</h2><span class="tip">呼朋唤友一起上岸</span></div>
+      <div class="invite">
+        <div class="big">拉 5 位同学 = 必得备考包</div>
+        <div class="eq">拉 1 人 +200 分，拉 5 人 = 1000 分 ≥ 备考包 950 分，稳稳到手</div>
+        <div class="ways">
+          <div class="way">🔗 专属邀请链接<small>即将上线</small></div>
+          <div class="way">💬 邀请口令<small>即将上线</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 防作弊说明 -->
+    <section>
+      <div class="sec-hd"><span class="bar"></span><h2>防作弊说明</h2><span class="tip">一分都是真功夫</span></div>
+      <ul class="anti">
+        <li><span class="ic">🛡️</span><span>积分由系统按<b>真实学习记录</b>发放，秒答、挂机不计分。</span></li>
+        <li><span class="ic">🔍</span><span>同设备多开账号、正确率异常的账号会<b>人工核查</b>。</span></li>
+        <li><span class="ic">🚫</span><span>查实作弊：积分清零，并取消兑换资格。</span></li>
+        <li><span class="ic">📦</span><span>兑换实物需留手机号和收货地址，发货前可能抽查核实。</span></li>
+      </ul>
+    </section>
+
+    <!-- 常见问题 -->
+    <section>
+      <div class="sec-hd"><span class="bar"></span><h2>常见问题</h2></div>
+      <details><summary>积分有有效期吗？</summary><p>积分长期有效，持续刷题持续累计；商城正式上线后如有调整会提前公告。</p></details>
+      <details><summary>兑换的东西什么时候发货？</summary><p>商城正式上线后，实物兑换一般在核对后 7 个工作日内发出，包邮到家。</p></details>
+      <details><summary>怎么兑换？</summary><p>攒够积分 → 点「兑换」→ 留收货信息（实物）或直接到账（课程权益）。</p></details>
+    </section>
+
+    <div class="foot">亿成公考 · 备考神器</div>
+  </div>
+
+  <div id="toast"></div>
+<script>
+  var toastTimer = null;
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+</script>
+</body>
+</html>
