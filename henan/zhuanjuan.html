@@ -210,6 +210,7 @@ button{font-family:inherit}
 </div>
 
 <!-- 答题卡 -->
+<div class="mask" id="pdfGateMask"><div class="pg-box" id="pdfGateBody"></div></div>
 <div class="mask" id="sheetMask">
   <div class="sheet">
     <h3>答题卡<span style="font-weight:400;font-size:13px;color:var(--mut)">（绿色=已作答）</span></h3>
@@ -520,7 +521,6 @@ document.getElementById('retryBtn').onclick=function(){
 document.getElementById('catBtn').onclick=function(){backToCatalog();};
 renderCatalog();
 </script>
-<div class="mask" id="pdfGateMask"><div class="pg-box" id="pdfGateBody"></div></div>
 </body>
 
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-qrep.js?v=1" defer></script><!-- 一键报错 v1（2026-12-21 站长令） -->
