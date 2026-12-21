@@ -183,6 +183,17 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     return bar;
   }
 
+  /* ---------- 积分商城横条（12-22站长令：手机端显眼入口，直达 jifen.html） ---------- */
+  function buildJifenBar() {
+    var bar = el('div', 'ycmb-jifen-bar');
+    bar.innerHTML = '<span class="ic">🪙</span>' +
+      '<div class="tx"><b>积分商城 · 刷题攒分，好礼免费换</b>' +
+      '<span class="sub">备考包 / 真题卷 / AI批改卡 / 实物好礼</span></div>' +
+      '<span class="go">去兑换 ›</span>';
+    bar.addEventListener('click', function () { location.href = './jifen.html'; });
+    return bar;
+  }
+
   /* ---------- 「我们是谁」横幅（12-18站长令：与PC端 buildWhoBar 同款，手机端独立实现） ---------- */
   function buildWhoBar() {
     var whoBar = el('section', 'yc-who-bar ycmb-who-bar');
@@ -229,6 +240,9 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
 
     /* 「我们是谁」横幅（12-18站长令：手机端应用主页顶部，与PC三处触发对齐，点击直达团队页） */
     home.appendChild(buildWhoBar());
+
+    /* 积分商城横条（12-22站长令：手机端此前无任何可见入口，置顶补显眼入口，直达 jifen.html） */
+    home.appendChild(buildJifenBar());
 
     /* 打卡大卡 */
     var card = el('div', 'ycmb-checkin-card');
@@ -516,6 +530,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
       { ic: '💡', t: '常识一条', e: '常识一条' }
     ]},
     { title: '工具与手册', items: [
+      { ic: '🪙', t: '积分商城', u: './jifen.html' },
       { ic: '⚡', t: '速算特训', e: '速算特训' },
       { ic: '📝', t: '我的笔记', e: '我的笔记' },
       { ic: '🔍', t: '母题拆解', e: '母题拆解手册' },
@@ -545,6 +560,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
         var b = el('button', 'ycmb-mg-item', '<span class="ic">' + it.ic + '</span><span>' + it.t + '</span>');
         b.type = 'button';
         b.addEventListener('click', function () {
+          if (it.u) { location.href = it.u; return; }
           if (it.tab) { leaveHome(); reactTab(it.tab); }
           else proxyEntry(it.e);
         });
