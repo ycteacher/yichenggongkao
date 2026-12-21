@@ -90,6 +90,8 @@ button{font-family:inherit}
 .hnqz-card{max-width:760px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:26px 28px}
 .hnqz-card .hsrc{display:inline-block;font-size:12.5px;color:#15803D;background:#E7F4EC;border:1px solid #CBE7D6;border-radius:999px;padding:3px 12px;margin-bottom:12px}
 .hnqz-card .hprompt{font-size:16px;line-height:1.9;white-space:pre-line;color:#1F2937}
+.hnqz-card .hfig{margin-top:10px}
+.hnqz-card .hfig img{max-width:100%;height:auto;display:block;margin:6px 0}
 .hnqz-opts{margin-top:20px;display:flex;flex-direction:column;gap:12px}
 .hnqz-opt{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;border:1.5px solid #E5E1D8;background:#FDFCFA;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.7;color:#1F2937;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s}
 .hnqz-opt:hover{border-color:#15803D}
@@ -905,6 +907,7 @@ function hnQuizRender(){
   var html = '<div class="hnqz-card">' +
     '<span class="hsrc">📄 来源：' + esc(q.exam || "河南考卷真题") + '</span>' +
     '<div class="hprompt">' + esc(q.prompt || "") + '</div>' +
+    (q.fig ? '<div class="hfig">' + q.fig + '</div>' : '') +
     '<div class="hnqz-opts">' +
       (q.options || []).map(function(opt, i){
         return '<button type="button" class="hnqz-opt" data-i="' + i + '"><span class="ol">' + letters[i] + '</span><span>' + esc(opt) + '</span></button>';
