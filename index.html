@@ -1712,7 +1712,8 @@ document.addEventListener('click', function(e){
       '<button class="yc-close" id="ycPtsClose">关闭</button>';
     document.getElementById("ycPtsClose").addEventListener("click", closeAll);
     var shopEntry=document.getElementById("ycShopEntry");
-    if(shopEntry) shopEntry.addEventListener("click", openShop);
+    /* 12-22站长令：老兑换商城下掉，兑换统一去新版积分商城 jifen.html */
+    if(shopEntry) shopEntry.addEventListener("click", function(){ location.href="./jifen.html"; });
     mask.classList.add("on"); modal.classList.add("on");
   }
   document.getElementById("ycChipPts").addEventListener("click", openPoints);
