@@ -247,6 +247,58 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     refs.ckBtn = card.querySelector('.ycmb-ck-btn');
     refs.ckBtn.addEventListener('click', doCheckin);
 
+    /* P0：今日动作卡 6 张 + 内测名额进度条（2026-12-22 站长拍板，与 PC 首页同源数据 yc-action-daily-v1 / textdb ycgk-reg-v1） */
+    if (window.YC_FLAGS && YC_FLAGS.homeActions) {
+      var actCard = el('div', 'ycmb-act-card');
+      var actHtml = '<div class="ycmb-act-h">⚡ 今日动作<span>做完一项亮一项</span></div><div class="ycmb-act-grid">';
+      [
+        { ic: '📝', t: '今日模考', u: './kaoshi.html?from=home_action', k: 'mock' },
+        { ic: '🦁', t: '河南要情', u: './henan/index.html?from=home_action', k: 'hn' },
+        { ic: '🎧', t: '今日通勤', u: './suishang-listen.html?from=home_action', k: 'listen' },
+        { ic: '🧠', t: '今日默写', u: './zhishi-moxie.html?from=home_action', k: 'moxie' },
+        { ic: '🎮', t: '菜鸟闯关', u: './shuliang-newbie.html?from=home_action', k: 'newbie' },
+        { ic: '🤖', t: 'AI批阅', u: './ai-review.html?from=home_action', k: 'ai' }
+      ].forEach(function (a) {
+        var done = a.k === 'hn' ? false : (typeof window.ycActDone === 'function' && ycActDone(a.k));
+        var st = a.k === 'hn' ? (done ? '已读' : '未读') : (done ? '✓ 已完成' : '未完成');
+        actHtml += '<button type="button" class="ycmb-act' + (done ? ' done' : '') + '" data-u="' + a.u + '" data-k="' + a.k + '">' +
+          '<span class="ic">' + a.ic + '</span><b>' + a.t + '</b><span class="st">' + st + '</span></button>';
+      });
+      actHtml += '</div>';
+      actCard.innerHTML = actHtml;
+      actCard.querySelectorAll('.ycmb-act').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (b.dataset.k === 'hn' && typeof window.ycAct === 'function') ycAct('hn');
+          location.href = b.dataset.u;
+        });
+      });
+      home.appendChild(actCard);
+    }
+    if (window.YC_FLAGS && YC_FLAGS.regProgress) {
+      try {
+        if (localStorage.getItem('yc-regbar-off-v1') !== todayKey()) {
+          var rb = el('div', 'ycmb-regbar');
+          rb.innerHTML = '<div class="t">🎁 内测名额<button type="button" class="x" aria-label="今天不再显示">✕</button></div>' +
+            '<div class="bar"><i style="width:0%"></i></div><div class="s">查询中…</div>';
+          home.appendChild(rb);
+          rb.querySelector('.x').addEventListener('click', function () {
+            try { localStorage.setItem('yc-regbar-off-v1', todayKey()); } catch (e) {}
+            rb.remove();
+          });
+          if (typeof window.ycRegCount === 'function') {
+            ycRegCount(function (n) {
+              var bar = rb.querySelector('.bar i'), s = rb.querySelector('.s');
+              if (!bar || !s) return;
+              if (n > 0) {
+                bar.style.width = Math.min(100, Math.round(n / 1000 * 1000) / 10) + '%';
+                s.innerHTML = '<b>' + n + '</b> / 1000 名已认领 · <b>当前注册永久免费</b>';
+              } else rb.remove(); /* 台账读不到：整块隐藏，不造数 */
+            });
+          } else rb.remove();
+        }
+      } catch (e) {}
+    }
+
     /* 开始刷题 */
     var start = el('button', 'ycmb-start', '开始刷题');
     start.type = 'button';

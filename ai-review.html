@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI 批改记录 · 亿成公考</title>
+<script src="../js/flags.js?v=1"></script><!-- P0 功能开关：aiReviewShare（须先于页面内联脚本） -->
+<script src="../assets/yc-action.js?v=1"></script><!-- P0：今日动作标记（AI批阅完成写 ycAct('ai')） -->
 <style>
   :root { --red:#b91c1c; --ink:#1F2937; --gray:#6b7280; --line:#e5e7eb; --bg:#fff; --soft:#f6f7f9; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -201,7 +203,9 @@ function renderRecs(){
       '<div class="dims">' + (dims || '') + '</div>' +
       '<div class="rec-body">' + esc(r.body) + '</div>' +
       '<div class="rec-actions"><button data-act="del" data-i="' + i + '">删除记录</button>' +
-      '<button data-act="again" data-i="' + i + '">重新分析</button></div>';
+      '<button data-act="again" data-i="' + i + '">重新分析</button>' +
+      (window.YC_FLAGS && YC_FLAGS.aiReviewShare ? '<button data-act="share" data-i="' + i + '">导出长图</button>' : '') +
+      (window.YC_FLAGS && YC_FLAGS.aiReviewShare ? '<button data-act="gopractice" data-i="' + i + '">去刷同考点</button>' : '') + '</div>';
     list.appendChild(div);
   });
 }
@@ -211,7 +215,84 @@ document.getElementById('recList').addEventListener('click', function(e){
   var i = +b.dataset.i;
   if (b.dataset.act === 'del'){ store[cur].splice(i,1); localStorage.setItem('yc_ai_review', JSON.stringify(store)); renderRecs(); }
   if (b.dataset.act === 'again'){ document.getElementById('input').value = store[cur][i].src || ''; window.scrollTo({top:0,behavior:'smooth'}); }
+  if (b.dataset.act === 'gopractice'){
+    /* P0：去刷同考点——行测/错题回主站专项，申论去申论作答页；带 from=ai_review 归因 */
+    if (cur === 'shenlun') location.href = './shenlun.html?from=ai_review';
+    else location.href = './index.html?from=ai_review#/special';
+  }
+  if (b.dataset.act === 'share'){ exportShareCard(store[cur][i]); }
 });
+
+/* P0：导出长图——canvas 手绘分享卡（品牌+标题+分数+维度条+报告摘要+水印），toBlob 后弹层长按保存（适配微信） */
+function exportShareCard(r){
+  if (!r) return;
+  var W = 720, pad = 44;
+  var cv = document.createElement('canvas');
+  var ctx = cv.getContext('2d');
+  var scale = 2; cv.width = W * scale; cv.height = 1000 * scale; ctx.scale(scale, scale);
+  /* 背景 */
+  ctx.fillStyle = '#FDF9F5'; ctx.fillRect(0, 0, W, 1000);
+  ctx.fillStyle = '#B91C1C'; ctx.fillRect(0, 0, W, 8);
+  var y = 64;
+  ctx.fillStyle = '#B91C1C'; ctx.font = '900 26px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('🎓 亿成公考 · AI 批改报告', pad, y);
+  y += 46;
+  ctx.fillStyle = '#1F2937'; ctx.font = '800 24px "PingFang SC","Microsoft YaHei",sans-serif';
+  var title = r.title || 'AI 批改报告';
+  wrapText(ctx, title, pad, y, W - pad * 2, 32, function(ny){ y = ny; });
+  y += 14;
+  if (r.score) {
+    ctx.fillStyle = '#6B7280'; ctx.font = '600 16px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText('综合评分', pad, y);
+    ctx.fillStyle = '#B91C1C'; ctx.font = '900 44px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText(r.score + ' 分', pad + 84, y + 6);
+    y += 52;
+  }
+  /* 维度条 */
+  (r.dims || []).slice(0, 5).forEach(function (d) {
+    ctx.fillStyle = '#6B7280'; ctx.font = '600 15px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillText(String(d.n || '').slice(0, 8), pad, y + 14);
+    ctx.fillStyle = '#EDEDEF'; ctx.fillRect(pad + 110, y, 420, 12);
+    ctx.fillStyle = '#B91C1C'; ctx.fillRect(pad + 110, y, Math.max(6, 420 * Math.min(1, d.pct || 0)), 12);
+    ctx.fillStyle = '#9CA3AF'; ctx.font = '600 13px sans-serif';
+    ctx.fillText(Math.round((d.pct || 0) * 100) + '%', pad + 540, y + 12);
+    y += 30;
+  });
+  y += 10;
+  /* 报告摘要（前 240 字，逐行换行） */
+  ctx.fillStyle = '#374151'; ctx.font = '400 15px "PingFang SC","Microsoft YaHei",sans-serif';
+  var summary = String(r.body || '').replace(/\s+/g, ' ').slice(0, 240);
+  wrapText(ctx, summary, pad, y, W - pad * 2, 24, function(ny){ y = ny; });
+  /* 水印 */
+  ctx.fillStyle = '#9CA3AF'; ctx.font = '600 14px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('亿成公考 · ycgongkao.top', pad, 966);
+  ctx.fillText(r.time || '', W - pad - 120, 966);
+  /* 弹层 */
+  cv.toBlob(function (blob) {
+    if (!blob) return;
+    var url = URL.createObjectURL(blob);
+    var veil = document.createElement('div');
+    veil.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box';
+    veil.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:92vw;max-height:86vh;overflow:auto;padding:14px;text-align:center">' +
+      '<img src="' + url + '" style="max-width:100%;max-height:64vh;border-radius:8px" alt="批改报告长图">' +
+      '<p style="font-size:14px;font-weight:700;color:#1F2937;margin:10px 0 2px">长按图片保存到相册</p>' +
+      '<p style="font-size:12px;color:#9CA3AF;margin:0 0 10px">微信内长按图片即可保存 / 转发</p>' +
+      '<button id="ycShareClose" style="border:1px solid #E5E7EB;background:#fff;border-radius:999px;padding:9px 30px;font-size:14px;cursor:pointer;color:#6B7280">关闭</button></div>';
+    document.body.appendChild(veil);
+    veil.querySelector('#ycShareClose').addEventListener('click', function(){ URL.revokeObjectURL(url); veil.remove(); });
+    veil.addEventListener('click', function(e){ if (e.target === veil) { URL.revokeObjectURL(url); veil.remove(); } });
+  }, 'image/png');
+}
+function wrapText(ctx, text, x, y, maxW, lh, next){
+  var line = '';
+  for (var i = 0; i < text.length; i++) {
+    var test = line + text[i];
+    if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, y); y += lh; line = text[i]; }
+    else line = test;
+  }
+  if (line) { ctx.fillText(line, x, y); y += lh; }
+  return next ? next(y) : y;
+}
 
 function parseReport(raw){
   /* 把AI纯文本报告解析成结构化块：【x】标题 + 正文行 */
@@ -275,6 +356,7 @@ document.getElementById('runBtn').addEventListener('click', function(){
       dims: dims, body: text, src: input
     });
     localStorage.setItem('yc_ai_review', JSON.stringify(store));
+    try { if (window.ycAct) ycAct('ai'); } catch(e){} /* P0：首页「今日动作·AI批阅」完成标记 */
     renderRecs();
     document.getElementById('loading').classList.remove('on');
     document.getElementById('busyTxt').style.display = 'none';

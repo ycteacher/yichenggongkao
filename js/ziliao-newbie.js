@@ -484,6 +484,7 @@
       PROG.lessons[S.lesson.id] = rec;
       saveProg();
       addPoints(PASS_POINTS, '材料专区通关', '「资料分析 · ' + S.ch.name + ' · ' + S.lesson.lessonTitle + '」通关 +' + PASS_POINTS);
+      try { if (window.ycAct) ycAct('newbie'); } catch(e){} /* P0：首页「今日动作·菜鸟闯关」完成标记 */
     }
     renderMap();
     var reals = realChapters();

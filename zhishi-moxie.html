@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>知识默写 · 亿成公考</title>
+<script src="../js/flags.js?v=1"></script><!-- P0 功能开关 -->
+<script src="../assets/yc-action.js?v=1"></script><!-- P0：答题写 ycAct('moxie')，首页今日动作卡亮起 -->
 <style>
   :root { --red:#b91c1c; --ink:#1F2937; --gray:#6b7280; --line:#e5e7eb; --bg:#fff; --soft:#f6f7f9; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -337,6 +339,7 @@ function renderQ() {
     if (!st[c.id]) st[c.id] = { a: 0, c: 0 };
     st[c.id].a++; if (ok) st[c.id].c++;
     saveStats(st); renderCats();
+    try { if (window.ycAct) ycAct('moxie'); } catch(e){} /* P0：首页「今日动作·今日默写」完成标记 */
     var fb = document.getElementById('fb');
     fb.className = 'fb ' + (ok ? 'ok' : 'no');
     fb.innerHTML = ok ? '<b>✓ 答对了</b>　' + esc(it.q) + ' = ' + esc(it.a) : '<b>✗ 答错了</b>　正确答案：<b>' + esc(it.q) + ' = ' + esc(it.a) + '</b>';

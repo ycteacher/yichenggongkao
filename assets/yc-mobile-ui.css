@@ -742,3 +742,27 @@
 }
 .ycmb-mock-bar .btn-exam { background: #059669; color: #fff; }
 .ycmb-mock-bar .btn-sign { background: #fff; color: #B91C1C; }
+
+/* ===== P0：今日动作卡 + 内测名额进度条（2026-12-22，与 PC 首页同源数据） ===== */
+.ycmb-act-card { background: #fff; border-radius: 16px; padding: 14px; margin: 0 14px 12px; box-shadow: 0 2px 10px rgba(20,30,50,.06); }
+.ycmb-act-h { font-size: 15px; font-weight: 800; color: #1F2937; display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.ycmb-act-h span { font-size: 11.5px; font-weight: 500; color: #9CA3AF; }
+.ycmb-act-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.ycmb-act { position: relative; background: #F7F9FB; border: 1px solid #EEF1F5; border-radius: 12px; padding: 10px 6px 9px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; font-family: inherit; min-height: 44px; }
+.ycmb-act .ic { font-size: 19px; }
+.ycmb-act b { font-size: 12.5px; color: #1F2937; }
+.ycmb-act .st { font-size: 10.5px; color: #9CA3AF; }
+.ycmb-act.done { background: #F0F9F1; border-color: #CDE8D2; }
+.ycmb-act.done .st { color: #15803D; font-weight: 700; }
+.ycmb-act .st::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #DC2626; margin-right: 4px; vertical-align: 1px; }
+.ycmb-act.done .st::before { background: #15803D; }
+.ycmb-regbar { background: #fff; border-radius: 16px; padding: 13px 14px; margin: 0 14px 12px; box-shadow: 0 2px 10px rgba(20,30,50,.06); }
+.ycmb-regbar .t { font-size: 13.5px; font-weight: 800; color: #1F2937; display: flex; align-items: center; }
+.ycmb-regbar .t .x { margin-left: auto; border: none; background: none; color: #9CA3AF; font-size: 14px; cursor: pointer; padding: 6px; min-width: 32px; min-height: 32px; }
+.ycmb-regbar .bar { height: 8px; background: #F1F3F6; border-radius: 4px; overflow: hidden; margin: 9px 0 6px; }
+.ycmb-regbar .bar i { display: block; height: 100%; background: linear-gradient(90deg,#15803D,#4ADE80); border-radius: 4px; transition: width .6s; }
+.ycmb-regbar .s { font-size: 12px; color: #6B7280; }
+.ycmb-regbar .s b { color: #15803D; }
+html[data-theme="dark"] .ycmb-act-card, html[data-theme="dark"] .ycmb-regbar { background: #22262c; }
+html[data-theme="dark"] .ycmb-act { background: #1b1e23; border-color: #2a2d33; }
+html[data-theme="dark"] .ycmb-act b, html[data-theme="dark"] .ycmb-regbar .t { color: #E8EAED; }

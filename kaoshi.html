@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>第二次模考大赛（12·20）· 考场</title>
 <meta name="robots" content="noindex">
+<script src="../js/flags.js?v=1"></script><!-- P0 功能开关 -->
+<script src="../assets/yc-action.js?v=1"></script><!-- P0：交卷写 ycAct('mock')，首页今日动作卡亮起 -->
 <style>
 :root { --bg:#fdece4; --card:#fff; --main:#c8102e; --deep:#a40d24; --ink:#3a2420; --sub:#8a6f68; --line:#f0dcd2; --ok:#1d9e57; --warn:#e67e22; }
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -609,6 +611,7 @@ function finishExam(auto){
   rec.rush = (done >= 30 && avgQ > 0 && avgQ < 8) ? 1 : 0;
   saveState();
   try { localStorage.setItem(LS_KEY(phone), JSON.stringify({ a:answers, astr:ansStr(), sw:switches, ts:startTs, cur:cur, done:true, score:score, du:rec.du })); } catch(e) {}
+  try { if (window.ycAct) ycAct('mock'); } catch(e) {} /* P0：首页「今日动作·今日模考」完成标记 */
   /* 成绩上云（merge 写入，读不到不覆盖）；补考成绩单独存池，不覆盖正式成绩 */
   (function(){
     var pool = retake ? RETAKE_POOL : SCORE_POOL;

@@ -303,6 +303,7 @@ h2.sect .more:hover{text-decoration:underline}
 }
 @media(max-width:400px){.grid-cats{grid-template-columns:1fr}}
 </style>
+<script src="../js/flags.js?v=1"></script><!-- P0 功能开关：每日省情入口 henanDaily -->
 </head>
 <body>
 <header class="topbar">
@@ -814,6 +815,7 @@ function renderHome(){
       '<div class="side">' +
         '<div class="sidecard" id="sideVids"><h3>🎬 视频专区</h3><p>行测 · 申论 · 面试 · 公基 · 河南特色题目，五大板块视频课程持续更新。</p><div class="srows">' + secRows + '</div><div class="slink">进入视频专区 ›</div></div>' +
         '<div class="sidecard" id="sideHenan"><h3>🦁 河南特色题目 · 每日更新</h3><p>聚焦河南省情、中原文化与本土热点，每日更新特色题目讲解视频。</p><div class="slink">去看河南特色 ›</div></div>' +
+        (window.YC_FLAGS && YC_FLAGS.henanDaily ? '<div class="sidecard" id="sideDaily"><h3>📰 每日省情 · 即将上线</h3><p>每天一条河南省情要点（地理·历史·政策·时政），正在加紧整理，上线后第一时间在这里更新，敬请期待。</p><div class="slink" style="opacity:.55;cursor:default">即将上线 · 敬请期待</div></div>' : '') +
       '</div>' +
     '</div>';
   view.querySelectorAll(".cat").forEach(function(el){

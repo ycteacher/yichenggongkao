@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>数量关系：材料专区 - 亿成公考</title>
 <meta name="description" content="零基础闯关式学数量关系：看视频、做随堂题、闯关解锁，一关一关拿分。">
+<script src="../js/flags.js?v=1"></script><!-- P0 功能开关 -->
+<script src="../assets/yc-action.js?v=1"></script><!-- P0：通关写 ycAct('newbie')，首页今日动作卡亮起 -->
 <!--
   菜鸟专区 v2：草图UI合体版（2026-12-14 站长令：草图方案直接上线，三端差异化适配照做）。
   - 视图：专区首页（Hero+路径缩略图+继续学习）→ 通关地图 → 学习页（v2三栏工作台）→ 我的。
@@ -2268,6 +2270,7 @@
       if (!PROG.chDoneDates[S.ch.id] && chapterDone(S.ch)) PROG.chDoneDates[S.ch.id] = today();
       saveProg();
       addPoints(PASS_POINTS, '材料专区通关', '「' + S.ch.name + ' · ' + S.lesson.lessonTitle + '」通关 +' + PASS_POINTS);
+      try { if (window.ycAct) ycAct('newbie'); } catch(e){} /* P0：首页「今日动作·菜鸟闯关」完成标记 */
     }
     renderBenchMap();
     /* 下一关定位：同章下一节 → 下一开放章第一节 */
