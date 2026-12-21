@@ -1,5 +1,5 @@
 /* ============================================================
-   亿成公考 · PC 全域宽屏化导航 v5（2026-12-22）
+   亿成公考 · PC 全域宽屏化导航 v6（2026-12-22）
    - 仅 ≥1024px 渲染 60px PC 导航条；<1024px 零改动零回归
    - 与 index.html PC SPA v5 同一套路由（hash 深链直达）
    - v3：①被 iframe 嵌套时不再重复注入导航（修复双导航条 bug）
@@ -124,54 +124,74 @@
   }
 
   /* ---------- index.html SPA：同一套导航并入站内顶栏 ---------- */
+  /* v6 修复：index.html SPA 顶栏实际是 .yc-hd .yc-nav（内联渲染的
+     主页/AI聊天等六项），旧版 bootIndex 找 .yc-topbar 永远落空导致
+     统一导航从未出现。现直接把 SPA 顶栏 .yc-nav 原地替换为统一 NAV：
+     hash 项沿用 SPA 既有 data-u/data-chip 委托点击（不整页刷新），
+     独立页（模考/积分商城）用原生 <a> 直达；hashchange 自动高亮。 */
   var INDEX_CSS = ''
-    + '.yc-topbar .yc-pcnav-menu{display:flex;align-items:center;gap:2px;flex:1 1 auto;min-width:0;margin:0 10px;overflow-x:auto;scrollbar-width:none}'
-    + '.yc-topbar .yc-pcnav-menu::-webkit-scrollbar{display:none}'
-    + '.yc-topbar .yc-pcnav-menu a.yc-nav-it{font-size:15px;color:#5b4a3f;padding:7px 12px;border-radius:9px;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}'
-    + '.yc-topbar .yc-pcnav-menu a.yc-nav-it:hover{background:#faf1ea;color:#a40d24}'
-    + '.yc-topbar .yc-pcnav-menu a.yc-nav-it.on{background:#a40d24;color:#fff;font-weight:700}'
-    + 'html[data-theme="dark"] .yc-topbar .yc-pcnav-menu a.yc-nav-it{color:#b8bec9}'
-    + 'html[data-theme="dark"] .yc-topbar .yc-pcnav-menu a.yc-nav-it:hover{background:#2a2d33;color:#e8b4ae}'
-    + 'html[data-theme="dark"] .yc-topbar .yc-pcnav-menu a.yc-nav-it.on{background:#a40d24;color:#fff}'
-    + 'html[data-theme="eye"] .yc-topbar .yc-pcnav-menu a.yc-nav-it{color:#41573f}'
-    + 'html[data-theme="eye"] .yc-topbar .yc-pcnav-menu a.yc-nav-it:hover{background:#e2efdd;color:#a40d24}';
+    + '.yc-hd .yc-nav a.yc-nav-a{text-decoration:none;display:inline-block}'
+    + '.yc-hd .yc-nav{overflow-x:auto;scrollbar-width:none}'
+    + '.yc-hd .yc-nav::-webkit-scrollbar{display:none}';
+
+  function normHash(h) {
+    return (h || '#/home').split('?')[0].toLowerCase() || '#/home';
+  }
 
   function setActiveIndex() {
     var menu = document.getElementById('yc-pcnav-menu');
     if (!menu) return;
-    var h = (location.hash || '#/home').toLowerCase();
-    var links = menu.querySelectorAll('a.yc-nav-it');
-    for (var i = 0; i < links.length; i++) {
-      var href = links[i].getAttribute('href') || '';
-      links[i].className = 'yc-nav-it' + (href === h ? ' on' : '');
+    var h = normHash(location.hash);
+    var items = menu.querySelectorAll('.yc-nav-a');
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var chip = it.getAttribute('data-chip');
+      var u = it.getAttribute('data-u');
+      var on = (chip === 'home')
+        ? (h === '#/home' || h === '#' || h === '')
+        : (!!u && normHash(u) === h);
+      it.classList.toggle('on', on);
     }
+  }
+
+  function buildIndexMenu() {
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < NAV.length; i++) {
+      var item = NAV[i];
+      if (item[2]) {
+        var a = document.createElement('a');
+        a.className = 'yc-nav-a';
+        a.href = item[2];
+        a.textContent = item[0];
+        frag.appendChild(a);
+      } else {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'yc-nav-a';
+        b.textContent = item[0];
+        if (item[1] === '#/home') b.setAttribute('data-chip', 'home');
+        else b.setAttribute('data-u', item[1]);
+        frag.appendChild(b);
+      }
+    }
+    return frag;
   }
 
   function bootIndex() {
     var tryInject = function () {
-      var bar = document.querySelector('.yc-topbar');
-      if (!bar || bar.querySelector('.yc-pcnav-menu')) return !!bar;
+      var nav = document.querySelector('.yc-hd .yc-nav') || document.querySelector('.yc-topbar');
+      if (!nav) return false;
+      if (nav.id === 'yc-pcnav-menu') return true;
+      if (nav.querySelector('.yc-pcnav-menu')) return true;
       if (!document.getElementById('yc-index-nav-css')) {
         var st = document.createElement('style');
         st.id = 'yc-index-nav-css';
         st.textContent = INDEX_CSS;
         document.head.appendChild(st);
       }
-      var menu = document.createElement('div');
-      menu.className = 'yc-pcnav-menu';
-      menu.id = 'yc-pcnav-menu';
-      for (var i = 0; i < NAV.length; i++) {
-        var a = document.createElement('a');
-        a.className = 'yc-nav-it';
-        a.textContent = NAV[i][0];
-        a.href = NAV[i][2] || NAV[i][1];
-        menu.appendChild(a);
-      }
-      var brand = bar.querySelector('.yc-brand');
-      var actions = bar.querySelector('.yc-top-actions');
-      if (brand && brand.nextSibling) bar.insertBefore(menu, brand.nextSibling);
-      else if (actions) bar.insertBefore(menu, actions);
-      else bar.appendChild(menu);
+      nav.id = 'yc-pcnav-menu';
+      nav.innerHTML = '';
+      nav.appendChild(buildIndexMenu());
       setActiveIndex();
       return true;
     };
