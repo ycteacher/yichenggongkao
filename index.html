@@ -7685,6 +7685,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   sbItem({ r: 'notes', ic: '📝', t: '题目笔记' });
   sbGroup('学习工具');
   sbItem({ r: 'common', ic: '💡', t: '常识知识' });
+  sbItem({ u: './zhishi-moxie.html', ic: '🧠', t: '知识默写' });
   sbItem({ r: 'news', ic: '📰', t: '今日时政' });
   sbItem({ r: 'calc', ic: '⚡', t: '速算训练' });
   sbItem({ r: 'assess', ic: '🎓', t: '水平测试' });
@@ -7694,7 +7695,6 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   sbItem({ u: './suishang-listen.html', ic: '🎧', t: '通勤必听' });
   sbItem({ u: './ai-review.html', ic: '🖖', t: 'AI批改记录' });
   sbItem({ u: './renwu.html', ic: '📖', t: '公考人物志' });
-  sbItem({ u: './zhishi-moxie.html', ic: '🧠', t: '知识默写' });
   sbItem({ r: 'plan', ic: '🗓️', t: '学习计划' });
   sbItem({ r: 'ai-chat', ic: '🤖', t: 'AI聊天' });
   sbItem({ u: './interview.html', ic: '🎤', t: '面试专区' });
@@ -8144,11 +8144,11 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var quick = el('div', 'yc-core4');
     [
       { ic: '🏆', t: '模考大赛', s: '12月20日 17:00 开考', u: '#/mokao' },
+      { ic: '🧠', t: '知识默写', s: '背了就忘？默写才记得牢', u: './zhishi-moxie.html' },
       { ic: '🎬', t: '视频课', s: '跨省精讲 · 逐题配音', u: './videos.html' },
       { ic: '📚', t: '资料合集', s: '讲义 · 课件 · 预测卷', u: './materials.html' },
       { ic: '📢', t: '考试通告', s: '最新招考公告', u: './notices.html' },
-      { ic: '📷', t: '拍题讲解', s: '拍照上传 AI 讲解', u: './scan.html' },
-      { ic: '📄', t: '申论题库', s: '给定材料 + 作答方格', u: '#/shenlun' }
+      { ic: '📷', t: '拍题讲解', s: '拍照上传 AI 讲解', u: './scan.html' }
     ].forEach(function (c) {
       var b = el('button', 'yc-core', '<span class="yc-core-ic">' + c.ic + '</span><b>' + c.t + '</b><span>' + c.s + '</span>');
       b.type = 'button';
