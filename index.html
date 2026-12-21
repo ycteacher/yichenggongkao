@@ -5894,6 +5894,8 @@ document.addEventListener('click', function(e){
 
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-invite.js?v=5" onerror="var s=document.createElement('script');s.src='./assets/yc-invite.js?v=5';document.head.appendChild(s);"></script>
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=11" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=11';document.head.appendChild(s);"></script>
+<script src="./js/flags.js?v=1"></script><!-- P0 功能开关：改 false 即整块下线，无需回滚代码 -->
+<script src="./assets/yc-action.js?v=1"></script><!-- 今日动作统一标记：各页完成动作写 ycAct(name)，首页/个人中心读状态渲染 -->
 <script src="./assets/yc-guestcap.js?v=3" onerror="var s=document.createElement('script');s.src='https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-guestcap.js?v=3';document.head.appendChild(s);"></script>
 <script src="./assets/yc-xczc.js?v=1"></script><!-- 行测/职测切换 v1（2026-12-18 站长令）：两页顶部切换条+exam标签分类过滤+统计按分类分键，规则集中在该文件便于调整 -->
 <script src="./assets/yc-henan.js?v=1"></script><!-- 河南本土特色题 v1（2026-12-18 站长令）：#/qbank?henan=1 河南真题模式，只收 exam 含「河南」的考过原题336道，题卡/解析带来源标签，支持年份快筛；事业编真题暂缺如实标注 -->
@@ -6063,7 +6065,6 @@ document.addEventListener('click', function(e){
 })();
 </script>
 <script src="./assets/yc-paper-link.js?v=3" defer></script><!-- 深链：?paper=<id> 直达套卷；?bank=<分片>&from=video 视频配套一键刷题（v3） -->
-<script src="./assets/yc-group-qr.js?v=12" defer></script><!-- 内测群二维码投放：数据源 assets/group_qr_config.json，改配置即全站换码；v12 左下角悬浮小卡下线（站长令 12-18），页内嵌卡保留；v11 小卡加×关闭钮 -->
 <script src="./assets/yc-notice.js?v=4" defer></script><!-- 通用强推通知栏：云端 ycgk-notice-v1 单一数据源，强推一次+两按钮反馈+点击统计，后台看板「通知反馈」卡展示 -->
 <script src="./assets/yc-ackpop.js?v=1" defer></script><!-- 站长晚安弹窗：云端 ycgk-msg-v1 中 form:'ack' 定向消息，弹卡片+「我知道啦」回执写 ycgk-msg-ack-v1，仅注册学员 -->
 <script src="./assets/yc-mockpush.js?v=1" defer></script><!-- 第二次模考（12·20 17:00）全站提醒弹窗：未报名且未关闭者进站必弹+每3分钟可再弹，已报名/永久关闭不弹 -->
@@ -7284,6 +7285,28 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     'html[data-theme="dark"] .yc-motto-card .q{color:#E8EAED}',
     /* 首页：核心入口 4 大卡 */
     '.yc-core4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}',
+    /* P0：今日动作卡 6 张 + 内测名额进度条 */
+    '.yc-act6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}',
+    '.yc-act{position:relative;background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:14px 12px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;cursor:pointer;font-family:inherit;text-align:left;transition:border-color .15s,box-shadow .15s;min-height:44px}',
+    '.yc-act:hover{border-color:#BFE0C8;box-shadow:0 4px 14px rgba(21,128,61,.08)}',
+    '.yc-act .ic{font-size:20px}',
+    '.yc-act b{font-size:13.5px;color:#1F2937}',
+    '.yc-act .st{font-size:11.5px;color:#9CA3AF}',
+    '.yc-act .st.done{color:#15803D;font-weight:700}',
+    '.yc-act .st.todo::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#DC2626;margin-right:5px;vertical-align:1px}',
+    '.yc-act .st.unread::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#F59E0B;margin-right:5px;vertical-align:1px}',
+    '.yc-regbar{background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:14px 16px}',
+    '.yc-regbar .t{font-size:13.5px;font-weight:700;color:#1F2937;display:flex;align-items:center;gap:8px}',
+    '.yc-regbar .t .x{margin-left:auto;border:none;background:none;color:#9CA3AF;font-size:15px;cursor:pointer;padding:4px 6px;min-width:28px;min-height:28px}',
+    '.yc-regbar .bar{height:8px;background:#F1F3F6;border-radius:4px;overflow:hidden;margin:10px 0 6px}',
+    '.yc-regbar .bar i{display:block;height:100%;background:linear-gradient(90deg,#15803D,#4ADE80);border-radius:4px;transition:width .6s}',
+    '.yc-regbar .s{font-size:12px;color:#6B7280}',
+    '.yc-regbar .s b{color:#15803D}',
+    'html[data-theme="dark"] .yc-act{background:#22262c;border-color:#2a2d33}',
+    'html[data-theme="dark"] .yc-act b{color:#E8EAED}',
+    'html[data-theme="dark"] .yc-regbar{background:#22262c;border-color:#2a2d33}',
+    'html[data-theme="dark"] .yc-regbar .t{color:#E8EAED}',
+    '@media(max-width:760px){.yc-act6{grid-template-columns:repeat(2,minmax(0,1fr))}}',
     '.yc-core{background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;cursor:pointer;font-family:inherit;text-align:left;transition:border-color .15s,box-shadow .15s}',
     '.yc-core:hover{border-color:#BFE0C8;box-shadow:0 4px 14px rgba(21,128,61,.08)}',
     '.yc-core .yc-core-ic{font-size:24px}',
@@ -8260,6 +8283,65 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       toast('打卡积分 +5 已到账，已连续打卡 ' + streakFromCheckin() + ' 天！');
     });
     colMain.appendChild(ckCard);
+
+    /* ③b P0：今日动作卡 6 张（真实完成状态，数据源 yc-action-daily-v1；点击带 from=home_action 归因） */
+    if (window.YC_FLAGS && YC_FLAGS.homeActions) {
+      var actWrap = el('div', 'yc-card');
+      actWrap.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">⚡ 今日动作</span><span class="yc-ck7-streak">做完一项亮一项</span></div>';
+      var actGrid = el('div', 'yc-act6');
+      [
+        { ic: '📝', t: '今日模考', u: './kaoshi.html?from=home_action', k: 'mock' },
+        { ic: '🦁', t: '今日河南要情', u: './henan/index.html?from=home_action', k: 'hn', unread: true },
+        { ic: '🎧', t: '今日通勤', u: './suishang-listen.html?from=home_action', k: 'listen' },
+        { ic: '🧠', t: '今日默写', u: './zhishi-moxie.html?from=home_action', k: 'moxie' },
+        { ic: '🎮', t: '菜鸟闯关', u: './shuliang-newbie.html?from=home_action', k: 'newbie' },
+        { ic: '🤖', t: 'AI批阅', u: './ai-review.html?from=home_action', k: 'ai' }
+      ].forEach(function (a) {
+        var done = a.k === 'hn' ? false : (typeof window.ycActDone === 'function' && ycActDone(a.k));
+        var stCls = a.k === 'hn' ? (done ? 'st done' : 'st unread') : (done ? 'st done' : 'st todo');
+        var stTxt = a.k === 'hn' ? (done ? '已读' : '未读') : (done ? '✓ 已完成' : '未完成');
+        var b = el('button', 'yc-act', '<span class="ic">' + a.ic + '</span><b>' + a.t + '</b><span class="' + stCls + '">' + stTxt + '</span>');
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          if (a.k === 'hn' && typeof window.ycAct === 'function') ycAct('hn'); /* 点开即记已读 */
+          location.href = a.u;
+        });
+        actGrid.appendChild(b);
+      });
+      actWrap.appendChild(actGrid);
+      colMain.appendChild(actWrap);
+    }
+
+    /* ③c P0：内测名额真实进度条（textdb 注册台账 ycgk-reg-v1，读不到整块隐藏；可关闭记 localStorage） */
+    if (window.YC_FLAGS && YC_FLAGS.regProgress) {
+      try {
+        if (localStorage.getItem('yc-regbar-off-v1') !== today()) {
+          var regBar = el('div', 'yc-regbar');
+          regBar.innerHTML = '<div class="t">🎁 内测名额<span class="x" title="今天不再显示">✕</span></div>' +
+            '<div class="bar"><i style="width:0%"></i></div>' +
+            '<div class="s">查询中…</div>';
+          colMain.appendChild(regBar);
+          regBar.querySelector('.x').addEventListener('click', function () {
+            try { localStorage.setItem('yc-regbar-off-v1', today()); } catch (e) {}
+            regBar.remove();
+          });
+          if (typeof window.ycRegCount === 'function') {
+            ycRegCount(function (n) {
+              var bar = regBar.querySelector('.bar i'), s = regBar.querySelector('.s');
+              if (!bar || !s) return;
+              if (n > 0) {
+                var pct = Math.min(100, Math.round(n / 1000 * 1000) / 10);
+                bar.style.width = Math.min(100, pct) + '%';
+                s.innerHTML = '<b>' + n + '</b> / 1000 名内测名额已认领 · <b>当前注册永久免费</b>';
+              } else {
+                regBar.remove(); /* 台账读不到：隐藏进度条并报备，不造数 */
+                try { if (typeof rd === 'function') rd('regbar_empty', { n: 0 }); } catch (e) {}
+              }
+            });
+          } else regBar.remove();
+        }
+      } catch (e) {}
+    }
 
     /* ④ 核心入口 4 大卡：题库 / 专项 / 申论 / 资料 */
     var core = el('div', 'yc-core4');

@@ -9,6 +9,8 @@
 (function () {
   'use strict';
   if (window.__ycFourTab) return;
+  /* 站长令 12-22：电脑版（宽屏）不注入底部四Tab栏，避免网页版下方悬挂「刷题/视频/错题/我的」 */
+  try { if (window.innerWidth >= 768) return; } catch (e) {}
   window.__ycFourTab = true;
 
   var doc = document, rootEl = doc.documentElement;
