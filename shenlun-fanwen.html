@@ -18,20 +18,46 @@
   .chips { display:flex; flex-wrap:wrap; gap:8px; }
   .chips button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 16px; font-size:13.5px; cursor:pointer; color:var(--gray); }
   .chips button.on { background:var(--red); color:#fff; border-color:var(--red); font-weight:700; }
+  .chips2 { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .chips2 button { border:1px solid #f1e3e3; background:#fdf7f7; border-radius:999px; padding:5px 13px; font-size:12.5px; cursor:pointer; color:#a17474; }
+  .chips2 button.on { background:#7f1d1d; color:#fff; border-color:#7f1d1d; font-weight:700; }
+  .tools { display:flex; gap:10px; align-items:center; margin-top:14px; flex-wrap:wrap; }
+  .tools input { flex:1; min-width:200px; max-width:420px; border:1px solid var(--line); border-radius:999px; padding:9px 18px; font-size:14px; outline:none; background:#fff; font-family:inherit; }
+  .tools input:focus { border-color:var(--red); }
+  .cnt { font-size:12.5px; color:var(--gray); }
   .fw-card { position:relative; background:#fff; border:1px solid #eef0f3; border-left:4px solid var(--red); border-radius:14px; padding:18px 20px 16px; margin-top:14px; box-shadow:0 2px 10px rgba(30,40,60,.05); cursor:pointer; transition:box-shadow .15s; }
   .fw-card:hover { box-shadow:0 5px 18px rgba(30,40,60,.1); }
   .fw-card .t { font-size:16px; font-weight:800; line-height:1.5; }
   .fw-card .meta { display:flex; gap:10px; flex-wrap:wrap; margin-top:9px; font-size:12px; color:var(--gray); align-items:center; }
   .fw-card .meta .pill { background:var(--soft); border-radius:999px; padding:2px 10px; }
   .fw-card .digest { margin-top:9px; font-size:13px; color:var(--gray); line-height:1.7; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .more { display:block; margin:22px auto 0; padding:11px 40px; border:1px solid var(--line); background:#fff; border-radius:999px; font-size:14px; color:var(--gray); cursor:pointer; font-family:inherit; }
+  .more:hover { color:var(--red); border-color:var(--red); }
   .empty { text-align:center; padding:64px 20px; }
   .empty .ico { font-size:40px; }
   .empty h2 { font-size:17px; font-weight:800; margin-top:12px; }
   .empty p { font-size:13.5px; color:var(--gray); margin-top:8px; line-height:1.8; }
   footer { text-align:center; color:#9ca3af; font-size:12px; padding:20px; }
+  /* ---------- 详情视图 ---------- */
+  #detail { display:none; max-width:860px; margin:0 auto; padding:10px 20px 80px; }
+  #detail .d-back { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 18px; font-size:13.5px; color:var(--gray); cursor:pointer; margin-bottom:18px; font-family:inherit; }
+  #detail .d-back:hover { color:var(--red); border-color:var(--red); }
+  #detail .d-src { font-size:12.5px; color:var(--gray); }
+  #detail .d-src .pill { background:var(--soft); border-radius:999px; padding:2px 10px; margin-right:8px; }
+  #detail h1.d-t { font-size:23px; font-weight:900; line-height:1.45; margin-top:10px; }
+  #detail .d-sec { margin-top:22px; }
+  #detail .d-sec h3 { font-size:14px; font-weight:800; color:var(--red); letter-spacing:1px; display:flex; align-items:center; gap:8px; }
+  #detail .d-sec h3::before { content:""; width:4px; height:14px; background:var(--red); border-radius:2px; }
+  #detail .d-stem { margin-top:10px; background:#fdf6f6; border:1px solid #f3e3e3; border-radius:12px; padding:14px 16px; font-size:13.5px; line-height:1.9; color:#4b3a3a; white-space:pre-wrap; }
+  #detail .d-essay { margin-top:10px; font-size:15.5px; line-height:2.05; color:#262d38; }
+  #detail .d-essay p { text-indent:2em; margin-bottom:6px; }
+  #detail .d-essay p.fw-title { text-indent:0; text-align:center; font-weight:900; font-size:18px; margin-bottom:14px; }
+  #detail .d-note { margin-top:10px; background:#f6f9f6; border:1px solid #e2ede2; border-radius:12px; padding:13px 16px; font-size:13.5px; line-height:1.9; color:#3d4d3d; }
   @media (max-width:640px) {
     .head h1 { font-size:21px; }
     .fw-card { padding:15px 16px 13px; }
+    #detail h1.d-t { font-size:19px; }
+    #detail .d-essay { font-size:15px; }
   }
   /* 宽屏适配（12-19 施工令）：范文列表双栏铺满，字号层级同步放大 */
   @media (min-width:1024px) {
@@ -44,29 +70,199 @@
     .fw-card .meta { font-size:13px; margin-top:11px; }
     .fw-card .digest { font-size:14px; margin-top:11px; -webkit-line-clamp:3; }
     .chips button { font-size:14.5px; padding:8px 18px; }
+    #detail { padding:16px 20px 90px; }
   }
 </style>
+<link rel="stylesheet" href="./assets/yc-pc-frame.css?v=2">
 </head>
 <body>
+<div id="listview">
 <div class="top"><a class="back" href="./index.html">‹ 返回</a></div>
 <div class="head">
   <h1>申论范文</h1>
-  <p>精讲范文逐篇拆解：立意、结构、论证、规范表达，照着学、跟着写</p>
+  <p>历年真题 · 原创精写范文：立意、结构、论证、规范表达，照着学、跟着写</p>
 </div>
 <div class="wrap">
   <div class="chips" id="chips">
-    <button class="on">全部</button>
+    <button class="on" data-cat="all">全部</button>
+    <button data-cat="国考">国考</button>
+    <button data-cat="省考">省考</button>
+    <button data-cat="选调生">选调生</button>
+    <button data-cat="公安招警">公安招警</button>
   </div>
-  <div id="list">
-    <div class="empty">
-      <div class="ico">📜</div>
-      <h2>范文内容整理中</h2>
-      <p>命题专家组正在按「国考 · 各省省考」逐篇整理精讲范文，<br>每篇都会标注主题、年份、来源试卷与逐段批注，整理完成后即刻上架。</p>
-    </div>
+  <div class="chips2" id="chips2" style="display:none"></div>
+  <div class="tools">
+    <input id="kw" type="search" placeholder="搜主题关键词，如：基层治理 / 乡村振兴 / 营商环境" />
+    <span class="cnt" id="cnt"></span>
   </div>
+  <div id="list"></div>
+  <button class="more" id="more" style="display:none">加载更多</button>
 </div>
-<footer>范文整理自公开备考资料，仅作学习参考 · 亿成公考 · 免费开放</footer>
+</div>
+
+<div id="detail">
+  <button class="d-back" id="dback">‹ 返回范文列表</button>
+  <div class="d-src"><span class="pill" id="dsrc"></span><span id="dwc"></span></div>
+  <h1 class="d-t" id="dtitle"></h1>
+  <div class="d-sec"><h3>真题题干</h3><div class="d-stem" id="dstem"></div></div>
+  <div class="d-sec"><h3>参考范文（亿成原创精写）</h3><div class="d-essay" id="dessay"></div></div>
+  <div class="d-sec"><h3>立意点拨</h3><div class="d-note" id="dlidian"></div></div>
+  <div class="d-sec"><h3>结构批注</h3><div class="d-note" id="dstruct"></div></div>
+</div>
+
+<footer>范文为亿成原创写作示范，题干均选自公开真题，仅供学习参考 · 亿成公考 · 免费开放</footer>
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=11" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=11';document.head.appendChild(s);"></script>
 <script defer src="./assets/yc-floatbar.js?v=1"></script><!-- 右侧悬浮工具条：放到桌面/联系客服 -->
+<script src="./assets/yc-pc-frame.js?v=7" defer></script>
+<script defer src="./assets/fanwen-data-1.js?v=1"></script>
+<script defer src="./assets/fanwen-data-2.js?v=1"></script>
+<script defer src="./assets/fanwen-data-3.js?v=1"></script>
+<script defer src="./assets/fanwen-data-4.js?v=1"></script>
+<script defer src="./assets/fanwen-data-5.js?v=1"></script>
+<script defer>
+(function () {
+  'use strict';
+  var PAGE = 30;
+  var state = { cat: 'all', region: 'all', kw: '', shown: PAGE };
+  var ALL = [];
+
+  function normCat(it) {
+    if (it.cat === '国考') return '国考';
+    if (it.cat === '选调生') return '选调生';
+    if (it.cat === '公安招警和公检法') return '公安招警';
+    return '省考';
+  }
+  function regionOf(it) { return it.cat; }
+
+  function init() {
+    var shards = window.YC_FW_SHARDS || [];
+    for (var i = 0; i < shards.length; i++) ALL = ALL.concat(shards[i]);
+    ALL.forEach(function (it) { it._cat = normCat(it); it._region = regionOf(it); });
+    buildRegionChips();
+    bind();
+    var m = location.hash.match(/fw=([\w-]+)/);
+    if (m) { var it = byId(m[1]); if (it) { openDetail(it, true); return; } }
+    render();
+  }
+  function byId(id) { for (var i = 0; i < ALL.length; i++) if (ALL[i].id === id) return ALL[i]; return null; }
+
+  function filtered() {
+    var kw = state.kw.trim().toLowerCase();
+    var out = [];
+    for (var i = 0; i < ALL.length; i++) {
+      var it = ALL[i];
+      if (state.cat !== 'all' && it._cat !== state.cat) continue;
+      if (state.cat === '省考' && state.region !== 'all' && it._region !== state.region) continue;
+      if (kw && (it.title + it.stem + (it.lidian || '')).toLowerCase().indexOf(kw) < 0) continue;
+      out.push(it);
+    }
+    return out;
+  }
+
+  function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  function render() {
+    var list = filtered();
+    document.getElementById('cnt').textContent = '共 ' + list.length + ' 篇';
+    var box = document.getElementById('list');
+    var n = Math.min(state.shown, list.length);
+    var html = '';
+    for (var i = 0; i < n; i++) {
+      var it = list[i];
+      html += '<div class="fw-card" data-id="' + esc(it.id) + '">'
+        + '<div class="t">' + esc(it.title) + '</div>'
+        + '<div class="meta"><span class="pill">' + esc(it.src) + '</span>'
+        + '<span class="pill">约' + it.essay.length + '字</span></div>'
+        + '<div class="digest">' + esc((it.lidian ? '立意：' + it.lidian + '　' : '') + it.essay.slice(0, 90) + '……') + '</div>'
+        + '</div>';
+    }
+    box.innerHTML = html;
+    if (!list.length) {
+      box.innerHTML = '<div class="empty"><div class="ico">🔍</div><h2>没有找到匹配的范文</h2><p>换个关键词试试，或清除筛选条件</p></div>';
+    }
+    document.getElementById('more').style.display = list.length > state.shown ? 'block' : 'none';
+  }
+
+  function buildRegionChips() {
+    var regions = [];
+    var seen = {};
+    for (var i = 0; i < ALL.length; i++) {
+      var r = ALL[i]._region;
+      if (!seen[r]) { seen[r] = 1; regions.push(r); }
+    }
+    regions.sort(function (a, b) { return a.localeCompare(b, 'zh'); });
+    var box = document.getElementById('chips2');
+    var html = '<button class="on" data-r="all">全部地区</button>';
+    for (var j = 0; j < regions.length; j++) html += '<button data-r="' + esc(regions[j]) + '">' + esc(regions[j]) + '</button>';
+    box.innerHTML = html;
+  }
+
+  function openDetail(it, silent) {
+    document.getElementById('listview').style.display = 'none';
+    document.getElementById('detail').style.display = 'block';
+    document.getElementById('dsrc').textContent = it.src;
+    document.getElementById('dwc').textContent = '约' + it.essay.length + '字';
+    document.getElementById('dtitle').textContent = it.title;
+    document.getElementById('dstem').textContent = it.stem;
+    var paras = it.essay.split(/\n+/).filter(function (s) { return s.trim(); });
+    var eh = '';
+    for (var i = 0; i < paras.length; i++) {
+      if (i === 0) eh += '<p class="fw-title">' + esc(paras[i]) + '</p>';
+      else eh += '<p>' + esc(paras[i]) + '</p>';
+    }
+    document.getElementById('dessay').innerHTML = eh;
+    document.getElementById('dlidian').textContent = it.lidian || '见范文内文';
+    document.getElementById('dstruct').textContent = it.struct || '见范文内文';
+    window.scrollTo(0, 0);
+    if (!silent) history.pushState(null, '', '#fw=' + it.id);
+  }
+  function closeDetail() {
+    document.getElementById('detail').style.display = 'none';
+    document.getElementById('listview').style.display = 'block';
+    try { history.pushState(null, '', location.pathname); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+
+  function bind() {
+    document.getElementById('chips').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var bs = this.querySelectorAll('button');
+      for (var i = 0; i < bs.length; i++) bs[i].classList.remove('on');
+      b.classList.add('on');
+      state.cat = b.dataset.cat; state.shown = PAGE;
+      document.getElementById('chips2').style.display = state.cat === '省考' ? 'flex' : 'none';
+      render();
+    });
+    document.getElementById('chips2').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var bs = this.querySelectorAll('button');
+      for (var i = 0; i < bs.length; i++) bs[i].classList.remove('on');
+      b.classList.add('on');
+      state.region = b.dataset.r; state.shown = PAGE;
+      render();
+    });
+    var kwT;
+    document.getElementById('kw').addEventListener('input', function () {
+      clearTimeout(kwT);
+      var v = this.value;
+      kwT = setTimeout(function () { state.kw = v; state.shown = PAGE; render(); }, 250);
+    });
+    document.getElementById('more').addEventListener('click', function () { state.shown += PAGE; render(); });
+    document.getElementById('list').addEventListener('click', function (e) {
+      var c = e.target.closest('.fw-card'); if (!c) return;
+      var it = byId(c.dataset.id); if (it) openDetail(it);
+    });
+    document.getElementById('dback').addEventListener('click', closeDetail);
+    window.addEventListener('popstate', function () {
+      var m = location.hash.match(/fw=([\w-]+)/);
+      if (m) { var it = byId(m[1]); if (it) { openDetail(it, true); return; } }
+      if (document.getElementById('detail').style.display === 'block') closeDetail();
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
 </body>
 </html>
