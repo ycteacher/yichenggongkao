@@ -16,6 +16,7 @@
     ['专项练习', './index.html#/special'],
     ['错题本', './index.html#/wrong'],
     ['模考大赛', './mokao.html'],
+    ['积分商城', './jifen.html'],
     ['速算训练', './index.html#/calc'],
     ['学习报告', './index.html#/report'],
     ['个人中心', './index.html#/me']
