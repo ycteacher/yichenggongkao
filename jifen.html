@@ -102,6 +102,15 @@
   .inv-code-row .code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:20px; font-weight:900; letter-spacing:3px; background:rgba(255,255,255,.2); border-radius:8px; padding:4px 12px; }
   .inv-code-row .copy { margin-left:auto; border:none; border-radius:999px; padding:7px 14px; font-size:12.5px; font-weight:800; background:#fff; color:#a40d24; cursor:pointer; }
   .stat-row { font-size:12.5px; margin-top:10px; opacity:.94; line-height:1.7; }
+  .stat-fine { font-size:10.5px; margin-top:8px; opacity:.72; line-height:1.6; }
+  .stat-fine b { color:#ffd88a; }
+
+  /* ---------- 底部小字规则 ---------- */
+  .fineprint {
+    margin-top:26px; padding:12px 14px; border-top:1px dashed #e8dccb;
+    font-size:10.5px; color:#b3a698; line-height:1.9;
+  }
+  .fineprint b { color:#8a7d70; }
   .my-inv .bar { height:8px; background:rgba(255,255,255,.25); border-radius:99px; margin-top:10px; overflow:hidden; }
   .my-inv .bar i { display:block; height:100%; background:linear-gradient(90deg,#ffd88a,#ffb84d); border-radius:99px; transition:width .4s; }
   .bar-lab { font-size:11px; margin-top:5px; opacity:.85; }
@@ -272,9 +281,10 @@
             <span class="code" id="invCode">登录后生成</span>
             <button class="copy" id="invCopyBtn">复制链接</button>
           </div>
-          <div class="stat-row" id="invStat">打开亿成公考后，这里实时显示你拉了多少人、得了多少分</div>
+          <div class="stat-row" id="invStat">打开亿成公考后，这里实时显示你带了多少同学注册、得了多少分</div>
           <div class="bar"><i id="invBar" style="width:0%"></i></div>
           <div class="bar-lab" id="invBarLab"></div>
+          <div class="stat-fine">战绩按注册数实时显示；<b>计分与进群资格按「有效邀请」审核认定</b>，标准见页面底部说明。</div>
         </div>
       </div>
 
@@ -287,19 +297,8 @@
           <li><b>无营销 · 无广告 · 全程免费</b>：群里只做一件事——帮你上岸。</li>
         </ul>
         <div class="vip-teachers" id="vipTeachers"></div>
-        <div class="vip-note">达标后老师会主动联系你进群；邀请以真实注册+首刷为准，刷单无效。</div>
+        <div class="vip-note">达标后老师会主动联系你进群；进群资格按「有效邀请」审核认定，刷单无效。</div>
       </div>
-    </section>
-
-    <!-- 防作弊说明 -->
-    <section>
-      <div class="sec-hd"><span class="bar"></span><h2>防作弊说明</h2><span class="tip">一分都是真功夫</span></div>
-      <ul class="anti">
-        <li><span class="ic">🛡️</span><span>积分由系统按<b>真实学习记录</b>发放，秒答、挂机不计分。</span></li>
-        <li><span class="ic">🔍</span><span>同设备多开账号、正确率异常的账号会<b>人工核查</b>。</span></li>
-        <li><span class="ic">🚫</span><span>查实作弊：积分清零，并取消兑换资格。</span></li>
-        <li><span class="ic">📦</span><span>兑换实物需留手机号和收货地址，发货前可能抽查核实。</span></li>
-      </ul>
     </section>
 
     <!-- 内测官礼遇 -->
@@ -323,6 +322,15 @@
       <details><summary>兑换的东西什么时候发货？</summary><p>商城正式上线后，实物兑换一般在核对后 7 个工作日内发出，包邮到家。</p></details>
       <details><summary>怎么兑换？</summary><p>攒够积分 → 点「兑换」→ 确认并留收货信息（实物）或直接到账（课程权益），老师核对后安排。</p></details>
     </section>
+
+    <!-- 规则与防刷小字说明 -->
+    <div class="fineprint">
+      <b>规则与防刷说明（认真读一读）</b><br>
+      · 有效邀请 = 新设备 + 新手机号注册，并完成首刷 20 题，且注册后<b>真实活跃使用</b>（持续刷题在线）。<br>
+      · 拿家人朋友的手机凑数、同设备多开账号、注册后不用的，都不算有效邀请：不计分、不算进群人数，查实刷单取消兑换资格。<br>
+      · 积分由系统按真实学习记录发放，秒答、挂机不计分；正确率异常的账号会人工核查，查实作弊积分清零。<br>
+      · 兑换实物需留手机号和收货地址，发货前可能抽查核实；最终解释权归亿成公考。
+    </div>
 
     <div class="foot">亿成公考 · 备考神器</div>
   </div>
