@@ -203,7 +203,7 @@
     document.getElementById('dsrc').textContent = it.src;
     document.getElementById('dwc').textContent = '约' + it.essay.length + '字';
     document.getElementById('dtitle').textContent = it.title;
-    document.getElementById('dstem').textContent = it.stem;
+    document.getElementById('dstem').textContent = String(it.stem || '').replace(/\[materialid\][^[\]]*\[\/materialid\]/g, '');
     var paras = it.essay.split(/\n+/).filter(function (s) { return s.trim(); });
     var eh = '';
     for (var i = 0; i < paras.length; i++) {
