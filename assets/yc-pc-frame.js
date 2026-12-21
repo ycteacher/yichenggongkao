@@ -1,5 +1,5 @@
 /* ============================================================
-   亿成公考 · PC 全域宽屏化导航 v7（2026-12-22）
+   亿成公考 · PC 全域宽屏化导航 v8（2026-12-22）
    - 仅 ≥1024px 渲染 60px PC 导航条 + 220px 常驻侧边栏；
      <1024px 零改动零回归
    - 与 index.html PC SPA v5 同一套路由（hash 深链直达）
@@ -16,6 +16,12 @@
          同源四组：题库练习/学习工具/申论/数据），hash 项跳
          index.html#/路由，独立页项直达；当前页高亮；
          index.html SPA 自带侧栏不重复注入；iframe 内不注入
+   - v8（12-22站长令「恢复之前的方式，多加一个积分商城就可以了，
+         不要自己创新」）：①NAV 删掉错题本/速算训练/学习报告三项
+         （侧栏 SB_DATA 不动，这三项仍可从侧栏进）；②index.html
+         SPA 顶栏不再整栏替换——恢复原始六项（主页/AI聊天/行测/
+         申论/职测/综应），bootIndex 只在末尾追加「积分商城」一个
+         按钮（button+location.href，base.js 拦截 <a> 点击）；
    - 零外链依赖
    ============================================================ */
 (function () {
@@ -26,11 +32,8 @@
     ['题库刷题', '#/qbank'],
     ['申论学习', '#/shenlun'],
     ['专项练习', '#/special'],
-    ['错题本', '#/wrong'],
     ['模考大赛', null, './mokao.html'],
     ['积分商城', null, './jifen.html'],
-    ['速算训练', '#/calc'],
-    ['学习报告', '#/report'],
     ['个人中心', '#/me']
   ];
 
@@ -197,89 +200,33 @@
     document.body.insertBefore(nav, document.body.firstChild);
   }
 
-  /* ---------- index.html SPA：同一套导航并入站内顶栏 ---------- */
-  /* v6 修复：index.html SPA 顶栏实际是 .yc-hd .yc-nav（内联渲染的
-     主页/AI聊天等六项），旧版 bootIndex 找 .yc-topbar 永远落空导致
-     统一导航从未出现。现直接把 SPA 顶栏 .yc-nav 原地替换为统一 NAV：
-     hash 项沿用 SPA 既有 data-u/data-chip 委托点击（不整页刷新），
-     独立页（模考/积分商城）用原生 <a> 直达；hashchange 自动高亮。 */
-  var INDEX_CSS = ''
-    + '.yc-hd .yc-nav a.yc-nav-a{text-decoration:none;display:inline-block}'
-    + '.yc-hd .yc-nav{overflow-x:auto;scrollbar-width:none}'
-    + '.yc-hd .yc-nav::-webkit-scrollbar{display:none}';
-
-  function normHash(h) {
-    return (h || '#/home').split('?')[0].toLowerCase() || '#/home';
-  }
-
-  function setActiveIndex() {
-    var menu = document.getElementById('yc-pcnav-menu');
-    if (!menu) return;
-    var h = normHash(location.hash);
-    var items = menu.querySelectorAll('.yc-nav-a');
-    for (var i = 0; i < items.length; i++) {
-      var it = items[i];
-      var chip = it.getAttribute('data-chip');
-      var u = it.getAttribute('data-u');
-      var on = (chip === 'home')
-        ? (h === '#/home' || h === '#' || h === '')
-        : (!!u && normHash(u) === h);
-      it.classList.toggle('on', on);
-    }
-  }
-
-  function buildIndexMenu() {
-    var frag = document.createDocumentFragment();
-    for (var i = 0; i < NAV.length; i++) {
-      var item = NAV[i];
-      /* 独立页用 button+location.href（与侧边栏一致）：
-         index.html 加载的 base.js 会拦截所有 <a> 点击（lingguang.navigate
-         在独立浏览器无效），锚点会点不动，故不用 <a> */
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'yc-nav-a';
-      b.textContent = item[0];
-      if (item[2]) {
-        b.setAttribute('data-href', item[2]);
-        b.addEventListener('click', function () {
-          location.href = this.getAttribute('data-href');
-        });
-      } else if (item[1] === '#/home') {
-        b.setAttribute('data-chip', 'home');
-      } else {
-        b.setAttribute('data-u', item[1]);
-      }
-      frag.appendChild(b);
-    }
-    return frag;
-  }
-
+  /* ---------- index.html SPA：顶栏恢复原始六项，仅追加积分商城 ---------- */
+  /* v8 站长令：不再整栏替换 SPA 顶栏（v6 的统一导航被站长否了）。
+     原始顶栏是 index.html 内联的六个 .yc-nav-a 按钮（主页/AI聊天/
+     行测/申论/职测/综应，data-chip/data-u 委托点击），一律不碰；
+     只在末尾追加「积分商城」一个按钮（button+location.href，
+     index.html 的 base.js 会拦截 <a> 点击，不能用 <a>）。 */
   function bootIndex() {
     var tryInject = function () {
       var nav = document.querySelector('.yc-hd .yc-nav') || document.querySelector('.yc-topbar');
       if (!nav) return false;
-      if (nav.id === 'yc-pcnav-menu') return true;
-      if (nav.querySelector('.yc-pcnav-menu')) return true;
-      if (!document.getElementById('yc-index-nav-css')) {
-        var st = document.createElement('style');
-        st.id = 'yc-index-nav-css';
-        st.textContent = INDEX_CSS;
-        document.head.appendChild(st);
-      }
-      nav.id = 'yc-pcnav-menu';
-      nav.innerHTML = '';
-      nav.appendChild(buildIndexMenu());
-      setActiveIndex();
+      if (nav.getAttribute('data-yc-jifen') === '1') return true;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'yc-nav-a';
+      b.textContent = '积分商城';
+      b.setAttribute('data-href', './jifen.html');
+      b.addEventListener('click', function () {
+        location.href = this.getAttribute('data-href');
+      });
+      nav.appendChild(b);
+      nav.setAttribute('data-yc-jifen', '1');
       return true;
     };
     if (tryInject()) return;
     var n = 0;
     var timer = setInterval(function () { if (tryInject() || ++n > 40) clearInterval(timer); }, 150);
   }
-
-  window.addEventListener('hashchange', function () {
-    if (document.getElementById('yc-pcnav-menu')) setActiveIndex();
-  });
 
   function start() {
     boot();
