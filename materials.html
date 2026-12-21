@@ -140,21 +140,22 @@
   .items-grid .item .s{font-size:12px;margin-top:3px;}
   .items-grid .ops,.items-grid .dl-row{flex:0 0 100%;flex-direction:row;flex-wrap:wrap;gap:6px;margin-top:10px;}
   .items-grid .op{flex:1 1 calc(50% - 3px);padding:11px 4px;font-size:13px;border-radius:9px;}
-  .t-hot{color:#DC2626 !important;}
+  .t-hot{color:inherit !important;}
   @media (min-width:640px){ .items-grid{grid-template-columns:repeat(2,1fr);gap:12px;} }
   @media (min-width:1024px){
     .wrap{max-width:1240px !important;padding:0 32px}
     .hero h1{font-size:27px}
     .hero p{font-size:14px}
     .sec-t{font-size:15.5px}
-    .items-grid{grid-template-columns:repeat(3,1fr)!important;gap:16px}
-    .items-grid .item{padding:16px 14px}
-    .items-grid .item .ic{margin:0}
-    .items-grid .item .tx{margin-left:14px}
-    .items-grid .item .t{font-size:14.5px;-webkit-line-clamp:2;}
-    .items-grid .item .s{font-size:12.5px}
-    .items-grid .ops,.items-grid .dl-row{flex-wrap:wrap;gap:6px}
-    .items-grid .op{flex:0 0 auto;padding:9px 14px;font-size:13px;white-space:nowrap}
+    .items-grid{grid-template-columns:repeat(3,1fr)!important;gap:14px}
+    .items-grid .item{padding:14px 16px;align-content:space-between}
+    .items-grid .item .ic{display:none}
+    .items-grid .item .tx{flex:1 0 100%;margin-left:0}
+    .items-grid .item .t{font-size:15px;-webkit-line-clamp:2;min-height:2.9em}
+    .items-grid .item .s{font-size:12.5px;margin-top:4px}
+    .items-grid .ops,.items-grid .dl-row{flex:0 0 100%;flex-wrap:wrap;gap:6px;margin-top:10px}
+    .items-grid .op{flex:0 0 auto;padding:7px 13px;font-size:12.5px;white-space:nowrap;background:#fff;color:#3F6B4C;border:1.5px solid #D8E4D4;box-shadow:none}
+    .items-grid .op:active{transform:scale(.97)}
     .mask{padding:40px}
     .dlg{max-width:920px;padding:36px 40px;border-radius:22px}
     #matHookBar{left:32px;right:32px;max-width:none;border-radius:14px}
@@ -399,427 +400,6 @@
       <a class="op op-open" href="https://ycteacher.github.io/yichenggongkao/files/27%E5%9B%BD%E8%80%83%E5%A4%87%E8%80%83%E7%9F%A5%E8%AF%86%E5%9C%B0%E5%9B%BE%C2%B7%E9%99%84%E9%A2%84%E6%B5%8B%E9%A2%98300%E9%81%93.pdf" data-file="files/27%E5%9B%BD%E8%80%83%E5%A4%87%E8%80%83%E7%9F%A5%E8%AF%86%E5%9C%B0%E5%9B%BE%C2%B7%E9%99%84%E9%A2%84%E6%B5%8B%E9%A2%98300%E9%81%93.pdf" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
     </div>
   </div>
-  <div class="tip" id="dlTip">
-    <b>怎么保存：</b>点绿色「保存」按钮即可下载。想先看一眼，点「打开」在新窗口预览。 iPhone/iPad 若点保存后打开预览，再点「分享 → 存储到文件」；微信里请点右上角「··· → 在浏览器中打开」后再保存；电脑直接下载到「下载」文件夹。<br>还是存不了？看 <a href="./install.html" style="color:#15803D;font-weight:700;text-decoration:underline;">图文安装指引 ›</a>
-  </div>
-
-  <a class="back-big" href="./index.html">‹ 返回亿成公考，继续刷题</a>
-</div>
-
-<!-- 下载引导弹窗：微信 / 苹果 环境点击「保存」时弹出 -->
-<div class="mask" id="dlMask" onclick="if(event.target===this)closeDlMask()">
-  <div class="dlg">
-    <button class="close" onclick="closeDlMask()" aria-label="关闭">×</button>
-    <h3 id="dlgTitle">怎么把资料存下来</h3>
-    <div class="lead" id="dlgLead"></div>
-    <div id="dlgSteps"></div>
-    <div class="url-box" id="dlgUrl"></div>
-    <button class="open-now" id="dlgBtn">复制资料链接</button>
-    <button class="copy-btn" id="dlgOpen" style="display:none;">直接打开资料</button>
-    <div class="ok-msg" id="dlgOk">✓ 已复制！打开手机浏览器，长按地址栏粘贴访问即可下载</div>
-    <div class="hint" id="dlgHint">存好后回到这里继续刷题即可</div>
-  </div>
-</div>
-
-<script>
-/* ===== 改版：九宫格卡片 + 分类折叠 + 重点标题标红（纯 DOM 重组，不改条目数据） ===== */
-(function(){
-  /* 重点标题标红：押题/冲刺/预测类资料一眼可见 */
-  var HOT=/押题|冲刺|预测/;
-  Array.prototype.forEach.call(document.querySelectorAll('.item .t'),function(t){
-    if(HOT.test(t.textContent||'')) t.classList.add('t-hot');
-  });
-  /* 分组包九宫格：以 sec-t / sub-t 为界，把连续的 .item 包进网格容器 */
-  var root=document.querySelector('.wrap');
-  var cur=null;
-  Array.prototype.slice.call(root.querySelectorAll('.sec-t, .sub-t, .item')).forEach(function(n){
-    if(n.classList.contains('item')){
-      if(!cur){ cur=document.createElement('div'); cur.className='items-grid'; root.insertBefore(cur,n); }
-      cur.appendChild(n);
-    } else cur=null;
-  });
-  /* 分区折叠：默认收起，仅第一个分区（押题卷）展开；点标题切换。
-     两阶段包裹：先按原始兄弟顺序给每个分区划界（到下一个 sec-t 为止，页脚 tip/back-big 不入折叠区），再统一包 sec-wrap */
-  var secs=Array.prototype.slice.call(document.querySelectorAll('.sec-t'));
-  var bounds=[];
-  for(var i=0;i<secs.length;i++){
-    var arr=[],n=secs[i].nextSibling;
-    while(n&&n!==secs[i+1]){
-      if(i===secs.length-1&&(n.classList&&(n.classList.contains('tip')||n.classList.contains('back-big')))) break;
-      arr.push(n); n=n.nextSibling;
-    }
-    bounds.push(arr);
-  }
-  for(var j=0;j<secs.length;j++){
-    (function(st){
-      var wrapEl=document.createElement('div'); wrapEl.className='sec-wrap';
-      st.parentNode.insertBefore(wrapEl,st);
-      var body=document.createElement('div'); body.className='sec-body';
-      wrapEl.appendChild(st);
-      for(var k=0;k<bounds[j].length;k++) body.appendChild(bounds[j][k]);
-      wrapEl.appendChild(body);
-      var arrow=document.createElement('span'); arrow.className='sec-arrow'; arrow.textContent='▾';
-      st.appendChild(arrow);
-      st.addEventListener('click',function(){ wrapEl.classList.toggle('collapsed'); });
-    })(secs[j]);
-  }
-  /* 顶部导航跳转时自动展开目标分区，避免锚点落到收起区看不到内容 */
-  function expandByHash(){
-    var el=document.getElementById(location.hash.slice(1));
-    if(el&&el.classList.contains('sec-t')){
-      var w=el.closest('.sec-wrap');
-      if(w) w.classList.remove('collapsed');
-    }
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('.cat-tabs a'),function(a){
-    a.addEventListener('click',function(){ setTimeout(expandByHash,0); });
-  });
-  window.addEventListener('hashchange',expandByHash);
-})();
-</script>
-<script>
-/* BALA式搜索：按名称过滤资料，隐藏空分组，实时计数 */
-(function(){
-  var items=Array.prototype.slice.call(document.querySelectorAll('.item'));
-  var inp=document.getElementById('matKw');
-  function count(){
-    var n=0;
-    items.forEach(function(it){ if(it.style.display!=='none') n++; });
-    document.getElementById('matTotal').textContent=n;
-  }
-  function apply(){
-    var k=((inp&&inp.value)||'').trim().toLowerCase();
-    items.forEach(function(it){ it.style.display=(!k||it.textContent.toLowerCase().indexOf(k)>=0)?'':'none'; });
-    /* 有匹配时展开全部折叠分区 */
-    if(k) Array.prototype.forEach.call(document.querySelectorAll('.sec-wrap'),function(w){ w.classList.remove('collapsed'); });
-    /* 隐藏空 sub-t：向后扫到下一个 sub-t/sec-t 为止 */
-    Array.prototype.forEach.call(document.querySelectorAll('.sub-t'),function(st){
-      var any=false,n=st.nextElementSibling;
-      while(n&&!n.classList.contains('sub-t')&&!n.classList.contains('sec-t')){
-        if(n.classList.contains('item')&&n.style.display!=='none') any=true;
-        n=n.nextElementSibling;
-      }
-      st.style.display=any?'':'none';
-    });
-    /* 隐藏空 sec-wrap 与 sec-t */
-    Array.prototype.forEach.call(document.querySelectorAll('.sec-wrap'),function(w){
-      var its=w.querySelectorAll('.item'),any=false;
-      Array.prototype.forEach.call(its,function(it){ if(it.style.display!=='none') any=true; });
-      w.style.display=any?'':'none';
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('.sec-t'),function(st2){
-      var any=false,n=st2.nextElementSibling;
-      while(n&&!n.classList.contains('sec-t')){
-        if(n.classList.contains('sec-wrap')&&n.style.display!=='none') any=true;
-        else if(n.classList.contains('item')&&n.style.display!=='none') any=true;
-        n=n.nextElementSibling;
-      }
-      st2.style.display=any?'':'none';
-    });
-    count();
-  }
-  if(inp) inp.addEventListener('input',apply);
-  count();
-})();
-</script>
-<script>
-(function(){
-  try{ new Image().src = "https://visitor-badge.laobi.icu/badge?page_id=ycgk.materials&r=" + Date.now(); }catch(e){}
-})();
-
-/* ===== 资料「保存/打开」次数统计 → textdb 池 ycgk-mat-v1（与设备池分离，互不覆盖） =====
-   契约: {save:N, open:N, days:{YYYYMMDD:{save:N,open:N}}, ts:ms}
-   节流: 同一文件同一动作 20 秒内只计一次，防止刷新/连点灌水 */
-var MAT_KEY='ycgk-mat-v1';
-function matPad(n){return ('0'+n).slice(-2)}
-function matDay(){var d=new Date();return ''+d.getFullYear()+matPad(d.getMonth()+1)+matPad(d.getDate())}
-function countMat(kind,file){
-  file=file||'_';
-  try{
-    var lk='ycgk.mat.cnt.'+kind+'.'+file,now=Date.now();
-    var last=parseInt(localStorage.getItem(lk)||'0',10)||0;
-    if(now-last<20000)return; // 20秒节流
-    localStorage.setItem(lk,String(now));
-  }catch(e){}
-  fetch('https://textdb.dev/api/data/'+MAT_KEY,{cache:'no-store'})
-    .then(function(r){return r.text()})
-    .then(function(t){
-      var p=null;
-      if(t&&t.charAt(0)==='{'){try{p=JSON.parse(t)}catch(e){p=null}}
-      /* fail-closed：云端有内容但解析异常时放弃本次计数（不整池覆盖），下次再计 */
-      if(t&&String(t).trim()&&!p)return;
-      if(!p)p={};
-      p.save=parseInt(p.save,10)||0; p.open=parseInt(p.open,10)||0;
-      if(!p.days||typeof p.days!=='object')p.days={};
-      var d=matDay();if(!p.days[d]||typeof p.days[d]!=='object')p.days[d]={save:0,open:0};
-      p[kind]=(p[kind]||0)+1; p.days[d][kind]=(p.days[d][kind]||0)+1;
-      /* 只保留最近30天 */
-      var ks=Object.keys(p.days).sort();if(ks.length>30){for(var i=0;i<ks.length-30;i++)delete p.days[ks[i]];}
-      p.ts=Date.now();
-      return fetch('https://textdb.dev/api/data/'+MAT_KEY,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)});
-    }).catch(function(){});
-}
-
-var UA = navigator.userAgent || '';
-var IS_WEIXIN = /MicroMessenger/i.test(UA);
-var IS_IOS = /iPhone|iPad|iPod/i.test(UA);
-var IS_ANDROID = /Android/i.test(UA);
-var supportDownload = 'download' in document.createElement('a');
-
-/* N5 修复：资料直链改为相对路径（取 data-file）。
-   此前 href 硬编码为 github.io 绝对地址，换到自有域名后页面与文件跨源，
-   download 属性会被浏览器忽略，点「保存」会整页跳转到 PDF 而不是下载。
-   改为相对路径后任何域名下都是同源，download 属性始终生效。 */
-(function(){
-  var links = document.querySelectorAll('a.op-save[data-file], a.op-open[data-file]');
-  for(var i=0;i<links.length;i++){
-    var a = links[i], h = a.getAttribute('href') || '';
-    if(h.indexOf('https://ycteacher.github.io/') === 0 || h.indexOf('https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/') === 0){
-      var f = a.getAttribute('data-file');
-      if(f) a.setAttribute('href', f);
-    }
-  }
-})();
-
-function closeDlMask(){ document.getElementById('dlMask').classList.remove('show'); }
-
-var curUrl = '';
-// 真正复制文本到剪贴板：优先 Clipboard API，失败回退 execCommand
-function copyText(text, cb){
-  var ok = false;
-  function fallback(){
-    try{
-      var ta=document.createElement('textarea');
-      ta.value=text; ta.style.position='fixed'; ta.style.left='-9999px'; ta.style.top='0';
-      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
-      ok = document.execCommand('copy');
-      document.body.removeChild(ta);
-    }catch(e){ ok=false; }
-    cb(ok);
-  }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(function(){ cb(true); }).catch(fallback);
-  } else { fallback(); }
-}
-
-function showGuide(kind, url){
-  curUrl = url;
-  var title=document.getElementById('dlgTitle'),
-      lead=document.getElementById('dlgLead'),
-      steps=document.getElementById('dlgSteps'),
-      urlBox=document.getElementById('dlgUrl'),
-      btn=document.getElementById('dlgBtn'),
-      openBtn=document.getElementById('dlgOpen'),
-      okMsg=document.getElementById('dlgOk'),
-      hint=document.getElementById('dlgHint');
-  okMsg.style.display='none';
-  urlBox.textContent = url;   // 长按也可以手动全选复制
-  openBtn.style.display='';
-  btn.textContent='① 复制资料链接';
-  openBtn.textContent='② 直接打开资料';
-
-  if(kind==='weixin'){
-    title.textContent='微信里存资料，按这 3 步';
-    lead.innerHTML='微信会拦住直接下载。复制链接后切到手机浏览器打开，就能正常保存（一次就好）。';
-    steps.innerHTML=
-      '<div class="row"><div class="n">1</div><div class="t">点绿色按钮<b>「复制资料链接」</b></div></div>'+
-      '<div class="row"><div class="n">2</div><div class="t">退出微信，打开<b>手机浏览器</b>（Safari / Chrome / QQ浏览器），长按地址栏<b>粘贴访问</b></div></div>'+
-      '<div class="row"><div class="n">3</div><div class="t">在浏览器页面点绿色<b>「保存」</b>即可下载</div></div>';
-    hint.innerHTML='也可以点右上角「··· → 在浏览器中打开」，再点保存。';
-  } else if(kind==='ios'){
-    title.textContent='苹果设备存资料，按这 3 步';
-    lead.innerHTML='iPhone 不给网页直接下载 PDF。复制链接到浏览器，或用下方按钮打开后存到「文件」。';
-    steps.innerHTML=
-      '<div class="row"><div class="n">1</div><div class="t">点<b>「复制资料链接」</b>，到 Safari 长按地址栏<b>粘贴访问</b></div></div>'+
-      '<div class="row"><div class="n">2</div><div class="t">资料打开后，点底部/左上<b>「分享」图标 →「存储到文件」</b></div></div>'+
-      '<div class="row"><div class="n">3</div><div class="t">选好位置（如「我的iPhone」）存下即可</div></div>';
-    hint.innerHTML='若点保存直接预览了资料，同样在预览页点「分享 → 存储到文件」。';
-  }
-  document.getElementById('dlMask').classList.add('show');
-}
-
-// 绑定复制按钮：真实复制，成功后给明确反馈
-document.getElementById('dlgBtn').addEventListener('click', function(){
-  copyText(curUrl, function(ok){
-    var okMsg=document.getElementById('dlgOk');
-    if(ok){ okMsg.style.display='block'; }
-    else {
-      // 复制失败：选中 URL 让用户手动长按复制
-      var box=document.getElementById('dlgUrl');
-      var r=document.createRange(); r.selectNodeContents(box);
-      var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-      okMsg.textContent='自动复制未成功，请长按下方绿色地址手动复制';
-      okMsg.style.display='block';
-    }
-  });
-});
-// 直接打开资料：新窗口打开直链
-document.getElementById('dlgOpen').addEventListener('click', function(){
-  window.open(curUrl, '_blank', 'noopener');
-});
-
-document.addEventListener('click', function(e){
-  var a = e.target.closest ? e.target.closest('a.op-save[data-file]') : null;
-  if(!a) return;
-  countMat('save', a.getAttribute('data-file')||a.href); // 统计保存次数
-  // 微信：download 完全失效，拦截弹引导（复制/跳转）
-  if(IS_WEIXIN){ e.preventDefault(); showGuide('weixin', a.href); return; }
-  // 苹果：download 属性常失效，拦截弹引导，不再让它悄悄打开预览
-  if(IS_IOS){ e.preventDefault(); showGuide('ios', a.href); return; }
-  // 安卓/电脑/其他：若不支持 download 属性，兜底直接打开
-  if(!supportDownload){ e.preventDefault(); window.open(a.href, '_blank'); }
-});
-
-/* ===== 资料预览层：手机/平板/PWA 点「打开」立即预览，不依赖 target=_blank（会被拦） ===== */
-(function(){
-  var CSS='.yc-pv-mask{position:fixed;inset:0;z-index:10000;background:#fff;display:none;flex-direction:column}'
-    +'.yc-pv-mask.on{display:flex}'
-    +'.yc-pv-bar{flex:none;display:flex;align-items:center;gap:7px;padding:9px 10px;background:#B91C1C;color:#fff;min-height:50px}'
-    +'.yc-pv-bar .t{flex:1;min-width:0;font-size:13.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
-    +'.yc-pv-bar button{flex:none;background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:8px;padding:8px 9px;font-size:12px;font-weight:700;white-space:nowrap}'
-    +'.yc-pv-frame{flex:1;width:100%;border:0;background:#fff;min-height:0}'
-    +'.yc-pv-tip{flex:none;padding:8px 12px;background:#fff7ed;color:#9a3412;font-size:12px;line-height:1.5;text-align:center;display:none}';
-  var s=document.createElement('style'); s.textContent=CSS; document.head.appendChild(s);
-  var mask=document.createElement('div'); mask.className='yc-pv-mask'; mask.id='ycPvMask';
-  mask.innerHTML='<div class="yc-pv-bar"><button id="ycPvBack">‹ 返回</button><div class="t" id="ycPvTitle">资料预览</div><button id="ycPvNew">新窗口</button><button id="ycPvCopy">复制链接</button></div>'+
-    '<iframe class="yc-pv-frame" id="ycPvFrame" src="" title="资料预览"></iframe>'+
-    '<div class="yc-pv-tip" id="ycPvTip">PDF 若显示不出来，点右上「新窗口」或「复制链接」用浏览器打开；苹果设备可在预览里点「分享 → 存储到文件」</div>';
-  document.body.appendChild(mask);
-  var cur='';
-  function closePv(){ mask.classList.remove('on'); document.getElementById('ycPvFrame').src=''; }
-  function openPv(url,title){
-    cur=url;
-    document.getElementById('ycPvTitle').textContent=title||'资料预览';
-    document.getElementById('ycPvFrame').src=url;
-    document.getElementById('ycPvTip').style.display=/\\.pdf(\\?|$)/i.test(url)||IS_WEIXIN||IS_IOS?'block':'none';
-    mask.classList.add('on');
-    if(typeof countMat==='function')countMat('open',url); // 统计打开次数
-    try{ new Image().src='https://visitor-badge.laobi.icu/badge?page_id=ycgk.pvopen&r='+Date.now(); }catch(e){}
-  }
-  document.getElementById('ycPvBack').addEventListener('click',closePv);
-  document.getElementById('ycPvNew').addEventListener('click',function(){ window.open(cur,'_blank','noopener'); });
-  document.getElementById('ycPvCopy').addEventListener('click',function(){
-    if(typeof copyText==='function'){ copyText(cur,function(ok){ alert(ok?'链接已复制，粘贴到浏览器打开即可':'请长按资料链接手动复制'); }); }
-    else { prompt('复制这个资料链接：',cur); }
-  });
-  document.addEventListener('click',function(e){
-    var a=e.target.closest ? e.target.closest('a.op-open[data-file]') : null;
-    if(!a) return;
-    e.preventDefault();
-    var row=a.parentElement||a;
-    var sv=row.querySelector ? row.querySelector('a.op-save[download]') : null;
-    var title=sv?sv.getAttribute('download'):(a.textContent||'资料预览').trim();
-    openPv(a.href,title);
-  },true);
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePv(); });
-})();
-</script>
-<div id="matHookBar" role="dialog" aria-label="刷题引导">
-  <button class="hb-x" id="mhBarX" aria-label="关闭">×</button>
-  <div class="hb-t">✓ 资料已保存</div>
-  <div class="hb-d">光看资料容易忘——去题库刷 10 道题检验一下：<b>答对每题 +1 积分</b>，攒积分能兑换 AI批改 / 一对一咨询 / 实物好礼</div>
-  <div class="hb-btns">
-    <a class="hb-quiz" href="./index.html" id="mhGoQuiz">马上去刷题 ›</a>
-    <a class="hb-inst" href="./install.html" id="mhGoInst">装到桌面</a>
-  </div>
-</div>
-<script src="./assets/yc-guestcap.js?v=2" defer></script><!-- 访客三档限制 v1（账号体系改造 v2）：领资料累计 3 份软锁 -->
-
-<script>
-/* ===== 领资料接住钩子 v1：保存后引导刷题（积分钩子）+ 安装引导 + 转化统计 =====
-   池 ycgk-mat-hook-v1 契约: {shown:N, goQuiz:N, goInstall:N, days:{YYYYMMDD:{shown:N,goQuiz:N,goInstall:N}}, ts:ms}
-   只统计不记人，与 ycgk-mat-v1 分池互不影响 */
-var HOOK_KEY='ycgk-mat-hook-v1';
-function hookPad(n){return ('0'+n).slice(-2)}
-function hookDay(){var d=new Date();return ''+d.getFullYear()+hookPad(d.getMonth()+1)+hookPad(d.getDate())}
-function hookStat(kind){
-  try{
-    var lk='ycgk.mat.hook.'+kind,now=Date.now();
-    var last=parseInt(localStorage.getItem(lk)||'0',10)||0;
-    if(now-last<20000)return; // 20秒节流，防连点灌水
-    localStorage.setItem(lk,String(now));
-  }catch(e){}
-  fetch('https://textdb.dev/api/data/'+HOOK_KEY,{cache:'no-store'})
-    .then(function(r){return r.text()})
-    .then(function(t){
-      var p=null;
-      if(t&&t.charAt(0)==='{'){try{p=JSON.parse(t)}catch(e){p=null}}
-      /* fail-closed：云端有内容但解析异常时放弃本次计数（不整池覆盖），下次再计 */
-      if(t&&String(t).trim()&&!p)return;
-      if(!p)p={};
-      ['shown','goQuiz','goInstall'].forEach(function(k){p[k]=parseInt(p[k],10)||0;});
-      if(!p.days||typeof p.days!=='object')p.days={};
-      var d=hookDay();if(!p.days[d]||typeof p.days[d]!=='object')p.days[d]={shown:0,goQuiz:0,goInstall:0};
-      p[kind]=(p[kind]||0)+1; p.days[d][kind]=(p.days[d][kind]||0)+1;
-      var ks=Object.keys(p.days).sort();if(ks.length>30){for(var i=0;i<ks.length-30;i++)delete p.days[ks[i]];}
-      p.ts=Date.now();
-      return fetch('https://textdb.dev/api/data/'+HOOK_KEY,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)});
-    }).catch(function(){});
-}
-function showHookBar(){
-  try{ if(sessionStorage.getItem('ycgk.mat.hook.shown')==='1')return; sessionStorage.setItem('ycgk.mat.hook.shown','1'); }catch(e){}
-  var bar=document.getElementById('matHookBar'); if(!bar)return;
-  bar.classList.add('show');
-  hookStat('shown');
-}
-function closeHookBar(){ var bar=document.getElementById('matHookBar'); if(bar)bar.classList.remove('show'); }
-/* 保存动作触发（含微信/苹果引导弹窗场景，弹窗关闭后提示条仍在） */
-/* 强下载：跨域 COS 直链的 download 属性会被浏览器忽略；fetch blob 转本地对象 URL 再触发下载，真正保存到本地 */
-function forceDownload(url, name){
-  fetch(url, {mode:'cors'}).then(function(r){
-    if(!r.ok)throw new Error('http '+r.status);
-    return r.blob();
-  }).then(function(blob){
-    var u=URL.createObjectURL(blob);
-    var b=document.createElement('a');
-    b.href=u; b.download=name||'资料';
-    document.body.appendChild(b); b.click(); document.body.removeChild(b);
-    setTimeout(function(){URL.revokeObjectURL(u)},4000);
-  }).catch(function(){
-    /* blob 失败兜底：直接新窗口打开，用户右键另存为 */
-    var w=window.open(url,'_blank');
-    if(!w){ var b=document.createElement('a'); b.href=url; b.target='_blank'; document.body.appendChild(b); b.click(); document.body.removeChild(b); }
-  });
-}
-document.addEventListener('click',function(e){
-  var a=e.target.closest?e.target.closest('a.op-save[data-file]'):null;
-  if(!a)return;
-  /* 访客领资料上限 v1（账号体系改造 v2）：未注册累计 3 份软锁；capture 阶段拦截，超限不放行下载 */
-  var blocked=false;
-  try{
-    if(window.YCGuestCap&&!window.YCGuestCap.isReg()){
-      if(window.YCGuestCap.over('mat')){ e.preventDefault(); e.stopPropagation(); window.YCGuestCap.showLock('mat'); return; }
-      window.YCGuestCap.add('mat',1);
-    }
-  }catch(err){}
-  /* 强制保存到本地：拦下默认跳转，走 fetch blob 下载 */
-  e.preventDefault(); e.stopPropagation();
-  try{
-    forceDownload(a.href, a.getAttribute('download')||(a.dataset&&a.dataset.file)||'资料');
-  }catch(err){ location.href=a.href; }
-  setTimeout(showHookBar,700); // 让下载先启动，再轻提示
-},true);
-/* 提示条按钮：点击计转化后放行默认跳转 */
-document.getElementById('mhGoQuiz').addEventListener('click',function(){ hookStat('goQuiz'); });
-document.getElementById('mhGoInst').addEventListener('click',function(){ hookStat('goInstall'); });
-document.getElementById('mhBarX').addEventListener('click',closeHookBar);
-/* 顶部横幅：关闭后永久记住；去刷题计转化 */
-(function(){
-  var bn=document.getElementById('matHookBanner'); if(!bn)return;
-  try{ if(localStorage.getItem('ycgk.matbanner.closed.v1')==='1'){ bn.style.display='none'; return; } }catch(e){}
-  document.getElementById('mhBannerX').addEventListener('click',function(){
-    bn.style.display='none';
-    try{ localStorage.setItem('ycgk.matbanner.closed.v1','1'); }catch(e){}
-  });
-  document.getElementById('mhBannerGo').addEventListener('click',function(){ hookStat('goQuiz'); });
-})();
-</script>
-<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-enhance.js?v=33" onerror="var s=document.createElement('script');s.src='./assets/yc-enhance.js?v=33';document.head.appendChild(s);"></script><!-- 全页面统一一键报错（P1-6 lite 模式） -->
-<script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=11" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=11';document.head.appendChild(s);"></script>
-<script defer src="./assets/yc-floatbar.js?v=1"></script><!-- 右侧悬浮工具条：放到桌面/联系客服 -->
-</body>
-</html>
-
 <div class="sec-t" id="sec-sk">省考</div>
   <div class="sub-t">冲刺卷（江苏/山东/浙江/北京）</div>
 <div class="item">
@@ -1783,3 +1363,441 @@ document.getElementById('mhBarX').addEventListener('click',closeHookBar);
       <a class="op op-open" href="./files/教师编央国企核心考点速记.html" target="_blank" rel="noopener" style="text-decoration:none;">打开</a>
     </div>
   </div>
+
+
+<!-- 下载引导弹窗：微信 / 苹果 环境点击「保存」时弹出 -->
+<div class="mask" id="dlMask" onclick="if(event.target===this)closeDlMask()">
+  <div class="dlg">
+    <button class="close" onclick="closeDlMask()" aria-label="关闭">×</button>
+    <h3 id="dlgTitle">怎么把资料存下来</h3>
+    <div class="lead" id="dlgLead"></div>
+    <div id="dlgSteps"></div>
+    <div class="url-box" id="dlgUrl"></div>
+    <button class="open-now" id="dlgBtn">复制资料链接</button>
+    <button class="copy-btn" id="dlgOpen" style="display:none;">直接打开资料</button>
+    <div class="ok-msg" id="dlgOk">✓ 已复制！打开手机浏览器，长按地址栏粘贴访问即可下载</div>
+    <div class="hint" id="dlgHint">存好后回到这里继续刷题即可</div>
+  </div>
+</div>
+
+<script>
+/* ===== 改版：九宫格卡片 + 分类折叠 + 重点标题标红（纯 DOM 重组，不改条目数据） ===== */
+(function(){
+  /* 重点标题标红：押题/冲刺/预测类资料一眼可见 */
+  var HOT=/押题|冲刺|预测/;
+  Array.prototype.forEach.call(document.querySelectorAll('.item .t'),function(t){
+    if(HOT.test(t.textContent||'')) t.classList.add('t-hot');
+  });
+  /* 分组包九宫格：以 sec-t / sub-t 为界，把连续的 .item 包进网格容器 */
+  var root=document.querySelector('.wrap');
+  var cur=null;
+  Array.prototype.slice.call(root.querySelectorAll('.sec-t, .sub-t, .item')).forEach(function(n){
+    if(n.classList.contains('item')){
+      if(!cur){ cur=document.createElement('div'); cur.className='items-grid'; root.insertBefore(cur,n); }
+      cur.appendChild(n);
+    } else cur=null;
+  });
+  /* 兜底：中间被其他元素打断的条目会漏包，这里把所有仍未进网格的孤儿按相邻关系补包，确保 0 孤儿 */
+  var run=[];
+  function flushRun(){
+    if(!run.length) return;
+    var g=document.createElement('div'); g.className='items-grid';
+    run[0].parentNode.insertBefore(g,run[0]);
+    run.forEach(function(it){ g.appendChild(it); });
+    run=[];
+  }
+  Array.prototype.slice.call(root.querySelectorAll('.item')).forEach(function(it){
+    if(it.parentNode&&it.parentNode.classList&&it.parentNode.classList.contains('items-grid')){ flushRun(); return; }
+    if(run.length&&run[run.length-1].nextElementSibling!==it) flushRun();
+    run.push(it);
+  });
+  flushRun();
+  /* 分区折叠：默认收起，仅第一个分区（押题卷）展开；点标题切换。
+     两阶段包裹：先按原始兄弟顺序给每个分区划界（到下一个 sec-t 为止，页脚 tip/back-big 不入折叠区），再统一包 sec-wrap */
+  var secs=Array.prototype.slice.call(document.querySelectorAll('.sec-t'));
+  var bounds=[];
+  for(var i=0;i<secs.length;i++){
+    var arr=[],n=secs[i].nextSibling;
+    while(n&&n!==secs[i+1]){
+      if(i===secs.length-1&&(n.classList&&(n.classList.contains('tip')||n.classList.contains('back-big')))) break;
+      arr.push(n); n=n.nextSibling;
+    }
+    bounds.push(arr);
+  }
+  for(var j=0;j<secs.length;j++){
+    (function(st){
+      var wrapEl=document.createElement('div'); wrapEl.className='sec-wrap';
+      st.parentNode.insertBefore(wrapEl,st);
+      var body=document.createElement('div'); body.className='sec-body';
+      wrapEl.appendChild(st);
+      for(var k=0;k<bounds[j].length;k++) body.appendChild(bounds[j][k]);
+      wrapEl.appendChild(body);
+      var arrow=document.createElement('span'); arrow.className='sec-arrow'; arrow.textContent='▾';
+      st.appendChild(arrow);
+      st.addEventListener('click',function(){ wrapEl.classList.toggle('collapsed'); });
+    })(secs[j]);
+  }
+  /* 顶部导航跳转时自动展开目标分区，避免锚点落到收起区看不到内容 */
+  function expandByHash(){
+    var el=document.getElementById(location.hash.slice(1));
+    if(el&&el.classList.contains('sec-t')){
+      var w=el.closest('.sec-wrap');
+      if(w) w.classList.remove('collapsed');
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.cat-tabs a'),function(a){
+    a.addEventListener('click',function(){ setTimeout(expandByHash,0); });
+  });
+  window.addEventListener('hashchange',expandByHash);
+})();
+</script>
+<script>
+/* BALA式搜索：按名称过滤资料，隐藏空分组，实时计数 */
+(function(){
+  var items=Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var inp=document.getElementById('matKw');
+  function count(){
+    var n=0;
+    items.forEach(function(it){ if(it.style.display!=='none') n++; });
+    document.getElementById('matTotal').textContent=n;
+  }
+  function apply(){
+    var k=((inp&&inp.value)||'').trim().toLowerCase();
+    items.forEach(function(it){ it.style.display=(!k||it.textContent.toLowerCase().indexOf(k)>=0)?'':'none'; });
+    /* 有匹配时展开全部折叠分区 */
+    if(k) Array.prototype.forEach.call(document.querySelectorAll('.sec-wrap'),function(w){ w.classList.remove('collapsed'); });
+    /* 隐藏空 sub-t：向后扫到下一个 sub-t/sec-t 为止 */
+    Array.prototype.forEach.call(document.querySelectorAll('.sub-t'),function(st){
+      var any=false,n=st.nextElementSibling;
+      while(n&&!n.classList.contains('sub-t')&&!n.classList.contains('sec-t')){
+        if(n.classList.contains('item')&&n.style.display!=='none') any=true;
+        n=n.nextElementSibling;
+      }
+      st.style.display=any?'':'none';
+    });
+    /* 隐藏空 sec-wrap 与 sec-t */
+    Array.prototype.forEach.call(document.querySelectorAll('.sec-wrap'),function(w){
+      var its=w.querySelectorAll('.item'),any=false;
+      Array.prototype.forEach.call(its,function(it){ if(it.style.display!=='none') any=true; });
+      w.style.display=any?'':'none';
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.sec-t'),function(st2){
+      var any=false,n=st2.nextElementSibling;
+      while(n&&!n.classList.contains('sec-t')){
+        if(n.classList.contains('sec-wrap')&&n.style.display!=='none') any=true;
+        else if(n.classList.contains('item')&&n.style.display!=='none') any=true;
+        n=n.nextElementSibling;
+      }
+      st2.style.display=any?'':'none';
+    });
+    count();
+  }
+  if(inp) inp.addEventListener('input',apply);
+  count();
+})();
+</script>
+<script>
+(function(){
+  try{ new Image().src = "https://visitor-badge.laobi.icu/badge?page_id=ycgk.materials&r=" + Date.now(); }catch(e){}
+})();
+
+/* ===== 资料「保存/打开」次数统计 → textdb 池 ycgk-mat-v1（与设备池分离，互不覆盖） =====
+   契约: {save:N, open:N, days:{YYYYMMDD:{save:N,open:N}}, ts:ms}
+   节流: 同一文件同一动作 20 秒内只计一次，防止刷新/连点灌水 */
+var MAT_KEY='ycgk-mat-v1';
+function matPad(n){return ('0'+n).slice(-2)}
+function matDay(){var d=new Date();return ''+d.getFullYear()+matPad(d.getMonth()+1)+matPad(d.getDate())}
+function countMat(kind,file){
+  file=file||'_';
+  try{
+    var lk='ycgk.mat.cnt.'+kind+'.'+file,now=Date.now();
+    var last=parseInt(localStorage.getItem(lk)||'0',10)||0;
+    if(now-last<20000)return; // 20秒节流
+    localStorage.setItem(lk,String(now));
+  }catch(e){}
+  fetch('https://textdb.dev/api/data/'+MAT_KEY,{cache:'no-store'})
+    .then(function(r){return r.text()})
+    .then(function(t){
+      var p=null;
+      if(t&&t.charAt(0)==='{'){try{p=JSON.parse(t)}catch(e){p=null}}
+      /* fail-closed：云端有内容但解析异常时放弃本次计数（不整池覆盖），下次再计 */
+      if(t&&String(t).trim()&&!p)return;
+      if(!p)p={};
+      p.save=parseInt(p.save,10)||0; p.open=parseInt(p.open,10)||0;
+      if(!p.days||typeof p.days!=='object')p.days={};
+      var d=matDay();if(!p.days[d]||typeof p.days[d]!=='object')p.days[d]={save:0,open:0};
+      p[kind]=(p[kind]||0)+1; p.days[d][kind]=(p.days[d][kind]||0)+1;
+      /* 只保留最近30天 */
+      var ks=Object.keys(p.days).sort();if(ks.length>30){for(var i=0;i<ks.length-30;i++)delete p.days[ks[i]];}
+      p.ts=Date.now();
+      return fetch('https://textdb.dev/api/data/'+MAT_KEY,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)});
+    }).catch(function(){});
+}
+
+var UA = navigator.userAgent || '';
+var IS_WEIXIN = /MicroMessenger/i.test(UA);
+var IS_IOS = /iPhone|iPad|iPod/i.test(UA);
+var IS_ANDROID = /Android/i.test(UA);
+var supportDownload = 'download' in document.createElement('a');
+
+/* N5 修复：资料直链改为相对路径（取 data-file）。
+   此前 href 硬编码为 github.io 绝对地址，换到自有域名后页面与文件跨源，
+   download 属性会被浏览器忽略，点「保存」会整页跳转到 PDF 而不是下载。
+   改为相对路径后任何域名下都是同源，download 属性始终生效。 */
+(function(){
+  var links = document.querySelectorAll('a.op-save[data-file], a.op-open[data-file]');
+  for(var i=0;i<links.length;i++){
+    var a = links[i], h = a.getAttribute('href') || '';
+    if(h.indexOf('https://ycteacher.github.io/') === 0 || h.indexOf('https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/') === 0){
+      var f = a.getAttribute('data-file');
+      if(f) a.setAttribute('href', f);
+    }
+  }
+})();
+
+function closeDlMask(){ document.getElementById('dlMask').classList.remove('show'); }
+
+var curUrl = '';
+// 真正复制文本到剪贴板：优先 Clipboard API，失败回退 execCommand
+function copyText(text, cb){
+  var ok = false;
+  function fallback(){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.left='-9999px'; ta.style.top='0';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    }catch(e){ ok=false; }
+    cb(ok);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ cb(true); }).catch(fallback);
+  } else { fallback(); }
+}
+
+function showGuide(kind, url){
+  curUrl = url;
+  var title=document.getElementById('dlgTitle'),
+      lead=document.getElementById('dlgLead'),
+      steps=document.getElementById('dlgSteps'),
+      urlBox=document.getElementById('dlgUrl'),
+      btn=document.getElementById('dlgBtn'),
+      openBtn=document.getElementById('dlgOpen'),
+      okMsg=document.getElementById('dlgOk'),
+      hint=document.getElementById('dlgHint');
+  okMsg.style.display='none';
+  urlBox.textContent = url;   // 长按也可以手动全选复制
+  openBtn.style.display='';
+  btn.textContent='① 复制资料链接';
+  openBtn.textContent='② 直接打开资料';
+
+  if(kind==='weixin'){
+    title.textContent='微信里存资料，按这 3 步';
+    lead.innerHTML='微信会拦住直接下载。复制链接后切到手机浏览器打开，就能正常保存（一次就好）。';
+    steps.innerHTML=
+      '<div class="row"><div class="n">1</div><div class="t">点绿色按钮<b>「复制资料链接」</b></div></div>'+
+      '<div class="row"><div class="n">2</div><div class="t">退出微信，打开<b>手机浏览器</b>（Safari / Chrome / QQ浏览器），长按地址栏<b>粘贴访问</b></div></div>'+
+      '<div class="row"><div class="n">3</div><div class="t">在浏览器页面点绿色<b>「保存」</b>即可下载</div></div>';
+    hint.innerHTML='也可以点右上角「··· → 在浏览器中打开」，再点保存。';
+  } else if(kind==='ios'){
+    title.textContent='苹果设备存资料，按这 3 步';
+    lead.innerHTML='iPhone 不给网页直接下载 PDF。复制链接到浏览器，或用下方按钮打开后存到「文件」。';
+    steps.innerHTML=
+      '<div class="row"><div class="n">1</div><div class="t">点<b>「复制资料链接」</b>，到 Safari 长按地址栏<b>粘贴访问</b></div></div>'+
+      '<div class="row"><div class="n">2</div><div class="t">资料打开后，点底部/左上<b>「分享」图标 →「存储到文件」</b></div></div>'+
+      '<div class="row"><div class="n">3</div><div class="t">选好位置（如「我的iPhone」）存下即可</div></div>';
+    hint.innerHTML='若点保存直接预览了资料，同样在预览页点「分享 → 存储到文件」。';
+  }
+  document.getElementById('dlMask').classList.add('show');
+}
+
+// 绑定复制按钮：真实复制，成功后给明确反馈
+document.getElementById('dlgBtn').addEventListener('click', function(){
+  copyText(curUrl, function(ok){
+    var okMsg=document.getElementById('dlgOk');
+    if(ok){ okMsg.style.display='block'; }
+    else {
+      // 复制失败：选中 URL 让用户手动长按复制
+      var box=document.getElementById('dlgUrl');
+      var r=document.createRange(); r.selectNodeContents(box);
+      var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      okMsg.textContent='自动复制未成功，请长按下方绿色地址手动复制';
+      okMsg.style.display='block';
+    }
+  });
+});
+// 直接打开资料：新窗口打开直链
+document.getElementById('dlgOpen').addEventListener('click', function(){
+  window.open(curUrl, '_blank', 'noopener');
+});
+
+document.addEventListener('click', function(e){
+  var a = e.target.closest ? e.target.closest('a.op-save[data-file]') : null;
+  if(!a) return;
+  countMat('save', a.getAttribute('data-file')||a.href); // 统计保存次数
+  // 微信：download 完全失效，拦截弹引导（复制/跳转）
+  if(IS_WEIXIN){ e.preventDefault(); showGuide('weixin', a.href); return; }
+  // 苹果：download 属性常失效，拦截弹引导，不再让它悄悄打开预览
+  if(IS_IOS){ e.preventDefault(); showGuide('ios', a.href); return; }
+  // 安卓/电脑/其他：若不支持 download 属性，兜底直接打开
+  if(!supportDownload){ e.preventDefault(); window.open(a.href, '_blank'); }
+});
+
+/* ===== 资料预览层：手机/平板/PWA 点「打开」立即预览，不依赖 target=_blank（会被拦） ===== */
+(function(){
+  var CSS='.yc-pv-mask{position:fixed;inset:0;z-index:10000;background:#fff;display:none;flex-direction:column}'
+    +'.yc-pv-mask.on{display:flex}'
+    +'.yc-pv-bar{flex:none;display:flex;align-items:center;gap:7px;padding:9px 10px;background:#B91C1C;color:#fff;min-height:50px}'
+    +'.yc-pv-bar .t{flex:1;min-width:0;font-size:13.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+    +'.yc-pv-bar button{flex:none;background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:8px;padding:8px 9px;font-size:12px;font-weight:700;white-space:nowrap}'
+    +'.yc-pv-frame{flex:1;width:100%;border:0;background:#fff;min-height:0}'
+    +'.yc-pv-tip{flex:none;padding:8px 12px;background:#fff7ed;color:#9a3412;font-size:12px;line-height:1.5;text-align:center;display:none}';
+  var s=document.createElement('style'); s.textContent=CSS; document.head.appendChild(s);
+  var mask=document.createElement('div'); mask.className='yc-pv-mask'; mask.id='ycPvMask';
+  mask.innerHTML='<div class="yc-pv-bar"><button id="ycPvBack">‹ 返回</button><div class="t" id="ycPvTitle">资料预览</div><button id="ycPvNew">新窗口</button><button id="ycPvCopy">复制链接</button></div>'+
+    '<iframe class="yc-pv-frame" id="ycPvFrame" src="" title="资料预览"></iframe>'+
+    '<div class="yc-pv-tip" id="ycPvTip">PDF 若显示不出来，点右上「新窗口」或「复制链接」用浏览器打开；苹果设备可在预览里点「分享 → 存储到文件」</div>';
+  document.body.appendChild(mask);
+  var cur='';
+  function closePv(){ mask.classList.remove('on'); document.getElementById('ycPvFrame').src=''; }
+  function openPv(url,title){
+    cur=url;
+    document.getElementById('ycPvTitle').textContent=title||'资料预览';
+    document.getElementById('ycPvFrame').src=url;
+    document.getElementById('ycPvTip').style.display=/\\.pdf(\\?|$)/i.test(url)||IS_WEIXIN||IS_IOS?'block':'none';
+    mask.classList.add('on');
+    if(typeof countMat==='function')countMat('open',url); // 统计打开次数
+    try{ new Image().src='https://visitor-badge.laobi.icu/badge?page_id=ycgk.pvopen&r='+Date.now(); }catch(e){}
+  }
+  document.getElementById('ycPvBack').addEventListener('click',closePv);
+  document.getElementById('ycPvNew').addEventListener('click',function(){ window.open(cur,'_blank','noopener'); });
+  document.getElementById('ycPvCopy').addEventListener('click',function(){
+    if(typeof copyText==='function'){ copyText(cur,function(ok){ alert(ok?'链接已复制，粘贴到浏览器打开即可':'请长按资料链接手动复制'); }); }
+    else { prompt('复制这个资料链接：',cur); }
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest ? e.target.closest('a.op-open[data-file]') : null;
+    if(!a) return;
+    e.preventDefault();
+    var row=a.parentElement||a;
+    var sv=row.querySelector ? row.querySelector('a.op-save[download]') : null;
+    var title=sv?sv.getAttribute('download'):(a.textContent||'资料预览').trim();
+    openPv(a.href,title);
+  },true);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePv(); });
+})();
+</script>
+<div id="matHookBar" role="dialog" aria-label="刷题引导">
+  <button class="hb-x" id="mhBarX" aria-label="关闭">×</button>
+  <div class="hb-t">✓ 资料已保存</div>
+  <div class="hb-d">光看资料容易忘——去题库刷 10 道题检验一下：<b>答对每题 +1 积分</b>，攒积分能兑换 AI批改 / 一对一咨询 / 实物好礼</div>
+  <div class="hb-btns">
+    <a class="hb-quiz" href="./index.html" id="mhGoQuiz">马上去刷题 ›</a>
+    <a class="hb-inst" href="./install.html" id="mhGoInst">装到桌面</a>
+  </div>
+</div>
+<script src="./assets/yc-guestcap.js?v=2" defer></script><!-- 访客三档限制 v1（账号体系改造 v2）：领资料累计 3 份软锁 -->
+
+<script>
+/* ===== 领资料接住钩子 v1：保存后引导刷题（积分钩子）+ 安装引导 + 转化统计 =====
+   池 ycgk-mat-hook-v1 契约: {shown:N, goQuiz:N, goInstall:N, days:{YYYYMMDD:{shown:N,goQuiz:N,goInstall:N}}, ts:ms}
+   只统计不记人，与 ycgk-mat-v1 分池互不影响 */
+var HOOK_KEY='ycgk-mat-hook-v1';
+function hookPad(n){return ('0'+n).slice(-2)}
+function hookDay(){var d=new Date();return ''+d.getFullYear()+hookPad(d.getMonth()+1)+hookPad(d.getDate())}
+function hookStat(kind){
+  try{
+    var lk='ycgk.mat.hook.'+kind,now=Date.now();
+    var last=parseInt(localStorage.getItem(lk)||'0',10)||0;
+    if(now-last<20000)return; // 20秒节流，防连点灌水
+    localStorage.setItem(lk,String(now));
+  }catch(e){}
+  fetch('https://textdb.dev/api/data/'+HOOK_KEY,{cache:'no-store'})
+    .then(function(r){return r.text()})
+    .then(function(t){
+      var p=null;
+      if(t&&t.charAt(0)==='{'){try{p=JSON.parse(t)}catch(e){p=null}}
+      /* fail-closed：云端有内容但解析异常时放弃本次计数（不整池覆盖），下次再计 */
+      if(t&&String(t).trim()&&!p)return;
+      if(!p)p={};
+      ['shown','goQuiz','goInstall'].forEach(function(k){p[k]=parseInt(p[k],10)||0;});
+      if(!p.days||typeof p.days!=='object')p.days={};
+      var d=hookDay();if(!p.days[d]||typeof p.days[d]!=='object')p.days[d]={shown:0,goQuiz:0,goInstall:0};
+      p[kind]=(p[kind]||0)+1; p.days[d][kind]=(p.days[d][kind]||0)+1;
+      var ks=Object.keys(p.days).sort();if(ks.length>30){for(var i=0;i<ks.length-30;i++)delete p.days[ks[i]];}
+      p.ts=Date.now();
+      return fetch('https://textdb.dev/api/data/'+HOOK_KEY,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)});
+    }).catch(function(){});
+}
+function showHookBar(){
+  try{ if(sessionStorage.getItem('ycgk.mat.hook.shown')==='1')return; sessionStorage.setItem('ycgk.mat.hook.shown','1'); }catch(e){}
+  var bar=document.getElementById('matHookBar'); if(!bar)return;
+  bar.classList.add('show');
+  hookStat('shown');
+}
+function closeHookBar(){ var bar=document.getElementById('matHookBar'); if(bar)bar.classList.remove('show'); }
+/* 保存动作触发（含微信/苹果引导弹窗场景，弹窗关闭后提示条仍在） */
+/* 强下载：跨域 COS 直链的 download 属性会被浏览器忽略；fetch blob 转本地对象 URL 再触发下载，真正保存到本地 */
+function forceDownload(url, name){
+  fetch(url, {mode:'cors'}).then(function(r){
+    if(!r.ok)throw new Error('http '+r.status);
+    return r.blob();
+  }).then(function(blob){
+    var u=URL.createObjectURL(blob);
+    var b=document.createElement('a');
+    b.href=u; b.download=name||'资料';
+    document.body.appendChild(b); b.click(); document.body.removeChild(b);
+    setTimeout(function(){URL.revokeObjectURL(u)},4000);
+  }).catch(function(){
+    /* blob 失败兜底：直接新窗口打开，用户右键另存为 */
+    var w=window.open(url,'_blank');
+    if(!w){ var b=document.createElement('a'); b.href=url; b.target='_blank'; document.body.appendChild(b); b.click(); document.body.removeChild(b); }
+  });
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest?e.target.closest('a.op-save[data-file]'):null;
+  if(!a)return;
+  /* 访客领资料上限 v1（账号体系改造 v2）：未注册累计 3 份软锁；capture 阶段拦截，超限不放行下载 */
+  var blocked=false;
+  try{
+    if(window.YCGuestCap&&!window.YCGuestCap.isReg()){
+      if(window.YCGuestCap.over('mat')){ e.preventDefault(); e.stopPropagation(); window.YCGuestCap.showLock('mat'); return; }
+      window.YCGuestCap.add('mat',1);
+    }
+  }catch(err){}
+  /* 强制保存到本地：拦下默认跳转，走 fetch blob 下载 */
+  e.preventDefault(); e.stopPropagation();
+  try{
+    forceDownload(a.href, a.getAttribute('download')||(a.dataset&&a.dataset.file)||'资料');
+  }catch(err){ location.href=a.href; }
+  setTimeout(showHookBar,700); // 让下载先启动，再轻提示
+},true);
+/* 提示条按钮：点击计转化后放行默认跳转 */
+document.getElementById('mhGoQuiz').addEventListener('click',function(){ hookStat('goQuiz'); });
+document.getElementById('mhGoInst').addEventListener('click',function(){ hookStat('goInstall'); });
+document.getElementById('mhBarX').addEventListener('click',closeHookBar);
+/* 顶部横幅：关闭后永久记住；去刷题计转化 */
+(function(){
+  var bn=document.getElementById('matHookBanner'); if(!bn)return;
+  try{ if(localStorage.getItem('ycgk.matbanner.closed.v1')==='1'){ bn.style.display='none'; return; } }catch(e){}
+  document.getElementById('mhBannerX').addEventListener('click',function(){
+    bn.style.display='none';
+    try{ localStorage.setItem('ycgk.matbanner.closed.v1','1'); }catch(e){}
+  });
+  document.getElementById('mhBannerGo').addEventListener('click',function(){ hookStat('goQuiz'); });
+})();
+</script>
+<script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-enhance.js?v=33" onerror="var s=document.createElement('script');s.src='./assets/yc-enhance.js?v=33';document.head.appendChild(s);"></script><!-- 全页面统一一键报错（P1-6 lite 模式） -->
+<script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=11" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=11';document.head.appendChild(s);"></script>
+<script defer src="./assets/yc-floatbar.js?v=1"></script><!-- 右侧悬浮工具条：放到桌面/联系客服 -->
+
+  <div class="tip" id="dlTip">
+    <b>怎么保存：</b>点绿色「保存」按钮即可下载。想先看一眼，点「打开」在新窗口预览。 iPhone/iPad 若点保存后打开预览，再点「分享 → 存储到文件」；微信里请点右上角「··· → 在浏览器中打开」后再保存；电脑直接下载到「下载」文件夹。<br>还是存不了？看 <a href="./install.html" style="color:#15803D;font-weight:700;text-decoration:underline;">图文安装指引 ›</a>
+  </div>
+
+  <a class="back-big" href="./index.html">‹ 返回亿成公考，继续刷题</a>
+</div>
+
+</body>
+</html>
