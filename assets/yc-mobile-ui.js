@@ -287,6 +287,18 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     vd.addEventListener('click', function () { location.href = './videos.html'; });
     home.appendChild(vd);
 
+    /* 通勤必听（2026-12-20 站长令：手机/平板新首页补入口，与PC端同源直达） */
+    var lp = el('button', 'ycmb-wide', '<span class="ic">🎧</span><span class="tx"><span class="nm">通勤必听</span><span class="ct">每日时政音频，通勤路上听</span></span><span class="ar">›</span>');
+    lp.type = 'button';
+    lp.addEventListener('click', function () { location.href = './suishang-listen.html'; });
+    home.appendChild(lp);
+
+    /* 河南专区（2026-12-20 站长令：手机/平板新首页补入口，与PC端同源直达） */
+    var hn = el('button', 'ycmb-wide', '<span class="ic">🌾</span><span class="tx"><span class="nm">河南专区</span><span class="ct">河南考情资料与视频，持续更新</span></span><span class="ar">›</span>');
+    hn.type = 'button';
+    hn.addEventListener('click', function () { location.href = './henan/'; });
+    home.appendChild(hn);
+
     /* 六大模块 */
     home.appendChild(el('div', 'ycmb-sec', '<h3>刷题模块</h3><span>点击直达</span>'));
     var g6 = el('div', 'ycmb-grid6');
