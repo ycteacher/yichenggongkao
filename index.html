@@ -293,9 +293,9 @@
     <link rel="stylesheet" href="./assets/yc-fourtab.css?v=1">
         <link href="./assets/material-icons.css?v=1" rel="stylesheet">
     <!-- 手机端/平板 UI 重构 v1：仅 ≤1023px 生效，PC 零影响（施工约束：独立文件，index.html 仅此两行） -->
-    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=8">
+    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=9">
     <link rel="stylesheet" href="./assets/yc-xczc.css?v=1"><!-- 行测/职测切换条样式 v1 -->
-    <script src="./assets/yc-mobile-ui.js?v=10" defer></script>
+    <script src="./assets/yc-mobile-ui.js?v=11" defer></script>
     <script>
     /* base.js 走 COS（国内秒下），失败回退本站；顶层代码自带 DOM 就绪判断，异步执行安全 */
     (function(){
@@ -10408,6 +10408,39 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     instRow.appendChild(ib);
     set.appendChild(instRow);
     grid.appendChild(set);
+    /* P0：个人中心三卡——内测名额 / 积分明细入口 / 打卡累计（开关 meExtras） */
+    if (window.YC_FLAGS && YC_FLAGS.meExtras) {
+      var mePts = el('div', 'yc-card');
+      mePts.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">💰 积分明细</span></div>' +
+        '<div class="yc-me-row"><span>当前余额</span><b>' + pointsBalance() + ' 分</b></div>';
+      var ptsBtn = el('button', 'yc-btn ghost', '查看积分明细 ›');
+      ptsBtn.type = 'button';
+      ptsBtn.addEventListener('click', function () {
+        var c = document.getElementById('ycChipPts');
+        if (c) c.click(); else toast('积分明细暂不可用');
+      });
+      mePts.appendChild(ptsBtn);
+      grid.appendChild(mePts);
+      var meCk = el('div', 'yc-card');
+      var ckAll = lsGet('yicheng-gk-checkin-v1') || [];
+      if (!Array.isArray(ckAll)) ckAll = [];
+      meCk.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">📅 打卡记录</span></div>' +
+        '<div class="yc-me-row"><span>连续打卡</span><b>' + streakFromCheckin() + ' 天</b></div>' +
+        '<div class="yc-me-row"><span>累计打卡</span><b>' + ckAll.length + ' 天</b></div>';
+      grid.appendChild(meCk);
+      if (window.YC_FLAGS && YC_FLAGS.regProgress) {
+        var meReg = el('div', 'yc-card');
+        meReg.innerHTML = '<div class="yc-card-h"><span class="yc-card-t">🎁 内测名额</span></div>' +
+          '<div class="yc-me-row"><span>认领进度</span><b id="ycMeReg">查询中…</b></div>';
+        grid.appendChild(meReg);
+        if (typeof window.ycRegCount === 'function') {
+          ycRegCount(function (n) {
+            var m = document.getElementById('ycMeReg');
+            if (m) m.textContent = n > 0 ? (n + ' / 1000 · 当前注册永久免费') : '名额查询暂不可用';
+          });
+        }
+      }
+    }
   }
 
   /* ---------- 视图：我的段位（2026-12-12改版清单④：等级换游戏段位，段位由积分实时计算不单独存，天然多端同步） ---------- */
