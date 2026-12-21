@@ -144,15 +144,19 @@
     .hero h1{font-size:27px}
     .hero p{font-size:14px}
     .sec-t{font-size:15.5px}
-    .items-grid{grid-template-columns:repeat(5,1fr)!important;gap:14px}
-    .items-grid .item{text-align:left;align-items:flex-start;padding:14px 12px}
+    .items-grid{grid-template-columns:repeat(3,1fr)!important;gap:16px}
+    .items-grid .item{text-align:left;align-items:flex-start;padding:16px 14px}
     .items-grid .item .ic{margin:0 0 1px}
     .items-grid .item .tx{text-align:left;margin-top:2px}
-    .items-grid .op{padding:8px 4px;font-size:12px}
+    .items-grid .item .t{font-size:14px;-webkit-line-clamp:2;}
+    .items-grid .item .s{font-size:12px}
+    .items-grid .ops,.items-grid .dl-row{flex-wrap:wrap;gap:6px}
+    .items-grid .op{flex:0 0 auto;padding:8px 12px;font-size:12px;white-space:nowrap}
     .mask{padding:40px}
     .dlg{max-width:920px;padding:36px 40px;border-radius:22px}
     #matHookBar{left:32px;right:32px;max-width:none;border-radius:14px}
   }
+  html,body{overflow-x:hidden;}
 </style>
 
 <script src="./assets/yc-pc-frame.js?v=2" defer></script>
