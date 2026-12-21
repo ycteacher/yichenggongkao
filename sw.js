@@ -94,7 +94,7 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v502→v503：知识默写提位（2026-12-22 凌晨站长令「放到常用的工具里面」）——①应用首页快捷功能新增「知识默写」卡（置第二位，替换与核心卡重复的「申论题库」入口，总数不变布局不乱）；②PC侧栏学习工具组内知识默写由末尾提至「常识知识」之后。仅 index.html 与 sw.js，题目数据零改动 */
 /* v504→v505：河南专卷目录新增第二卷「河南100个知识点」（2026-12-22 站长令）——zhuanjuan.html HN_PAPERS 追加 hn-zj-02（100考点×300题六大板块：时政20/法律18/经济12/历史文化25/地理科技12/河南专章13，限时180分钟，每题配考点延伸材料与记忆口诀解析，localStorage按卷隔离断点续做）；该卷「下载文档（PDF）」加门槛：须在本卷答满20题方可下载，未答满点击弹温馨提示弹窗（好心口吻说明本站宗旨与答满20题规则，可一键去答题）；题目卷PDF已传COS核验。仅动 henan/zhuanjuan.html 与 sw.js 版本号，题目数据零改动 */
 /* v503→v504：12-22站长整改令UI批（公式修复另批上线）——①index.html落地页「常识与工具」区补「知识默写」入口（展示所有工具）；②PC侧栏改数据驱动+动态排序：打开任何模块，所在组整组提到最前、组内当前项置顶（学参考App逻辑）；③zhishi-moxie.html：顶部导航换成主站标准全局导航（主页/AI聊天/行测学习/申论学习/职测学习/综应学习，hash直达应用内页）、新增与主站同源的左侧边栏（默写置顶，平板收窄、手机隐藏走分类胶囊）、全页字体加大（知识表17px/题目32px/反馈16px等）；④assets/yc-mobile-ui.js：手机/平板新首页补「通勤必听」「河南专区」宽卡入口（12-20站长令遗留）。题目数据零改动 */
-var CACHE = 'yc-static-v510';
+var CACHE = 'yc-static-v511';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
