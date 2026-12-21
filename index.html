@@ -7662,54 +7662,80 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   /* 顶栏三档切换器初始高亮：此时shell尚未插入文档，getElementById查不到，同步改在refreshHeader()与load兜底（2026-12-12站长令） */
 
   var sb = el('nav', 'yc-sb');
-  /* BALA式分组侧栏（2026-12-11全量照搬施工令）：四组带组标题，按站内实际功能填 */
-  function sbGroup(t) {
-    var d = el('div', 'yc-sb-group', t);
-    sb.appendChild(d);
-  }
-  function sbItem(it) {
-    var b = el('button', 'yc-sb-item', '<span class="yc-sb-ic">' + it.ic + '</span><span>' + it.t + '</span>');
-    b.type = 'button';
-    b.dataset.route = it.r || '';
-    b.addEventListener('click', function () {
-      if (it.u) { location.href = it.u; return; } /* 独立功能页直达，无中间层 */
-      location.hash = '#/' + it.r;
+  /* BALA式分组侧栏（2026-12-11全量照搬施工令）：四组带组标题，按站内实际功能填
+     12-22站长令：侧栏动态排序——打开任何模块，所在组整组提到最前、组内当前项置顶（学参考App逻辑） */
+  var SB_DATA = [
+    { t: '题库练习', items: [
+      { r: 'special', ic: '🎯', t: '行测/职测专项练习' },
+      { r: 'qbank', ic: '✏️', t: '行测/职测题库' },
+      { r: 'wrong', ic: '📕', t: '错题集' },
+      { r: 'fav', ic: '⭐', t: '收藏' },
+      { r: 'notes', ic: '📝', t: '题目笔记' }
+    ] },
+    { t: '学习工具', items: [
+      { r: 'common', ic: '💡', t: '常识知识' },
+      { u: './zhishi-moxie.html', ic: '🧠', t: '知识默写' },
+      { r: 'news', ic: '📰', t: '今日时政' },
+      { r: 'calc', ic: '⚡', t: '速算训练' },
+      { r: 'assess', ic: '🎓', t: '水平测试' },
+      { r: 'knowledge', ic: '🧩', t: '知识拆解' },
+      { u: './tuiliu-3d.html', ic: '🧊', t: '图推3D练习' },
+      { r: 'idiom', ic: '📚', t: '成语积累' },
+      { u: './suishang-listen.html', ic: '🎧', t: '通勤必听' },
+      { u: './ai-review.html', ic: '🖖', t: 'AI批改记录' },
+      { u: './renwu.html', ic: '📖', t: '公考人物志' },
+      { r: 'plan', ic: '🗓️', t: '学习计划' },
+      { r: 'ai-chat', ic: '🤖', t: 'AI聊天' },
+      { u: './interview.html', ic: '🎤', t: '面试专区' }
+    ] },
+    { t: '申论', items: [
+      { u: './shenlun-words.html', ic: '📖', t: '申论规范词' },
+      { u: './shenlun-fanwen.html', ic: '📜', t: '申论范文' },
+      { u: './shenlun-jbg.html', ic: '🖋️', t: '申论基本功' },
+      { u: './shenlun-gongwen.html', ic: '📋', t: '申论公文格式' },
+      { r: 'shenlun', ic: '📄', t: '申论题库' },
+      { r: 'shenlun-special', ic: '✍️', t: '申论专项' }
+    ] },
+    { t: '数据', items: [
+      { r: 'report', ic: '📊', t: '学习报告' },
+      { r: 'rank', ic: '🏆', t: '我的段位' },
+      { r: 'me', ic: '👤', t: '个人中心' },
+      { r: 'experience', ic: '🎖️', t: '体验馆计划' }
+    ] }
+  ];
+  function buildSidebar(activeR) {
+    sb.innerHTML = '';
+    var groups = SB_DATA.map(function (g) { return { t: g.t, items: g.items.slice() }; });
+    var gi = -1;
+    if (activeR) {
+      for (var i = 0; i < groups.length; i++) {
+        for (var k = 0; k < groups[i].items.length; k++) {
+          if (groups[i].items[k].r === activeR) { gi = i; break; }
+        }
+        if (gi > -1) break;
+      }
+    }
+    if (gi > 0) groups.unshift(groups.splice(gi, 1)[0]);
+    if (gi > -1) {
+      var ag = groups[0], ii = -1;
+      for (var j = 0; j < ag.items.length; j++) { if (ag.items[j].r === activeR) { ii = j; break; } }
+      if (ii > 0) ag.items.unshift(ag.items.splice(ii, 1)[0]);
+    }
+    groups.forEach(function (g) {
+      sb.appendChild(el('div', 'yc-sb-group', g.t));
+      g.items.forEach(function (it) {
+        var b = el('button', 'yc-sb-item', '<span class="yc-sb-ic">' + it.ic + '</span><span>' + it.t + '</span>');
+        b.type = 'button';
+        b.dataset.route = it.r || '';
+        b.addEventListener('click', function () {
+          if (it.u) { location.href = it.u; return; } /* 独立功能页直达，无中间层 */
+          location.hash = '#/' + it.r;
+        });
+        sb.appendChild(b);
+      });
     });
-    sb.appendChild(b);
   }
-  sbGroup('题库练习');
-  sbItem({ r: 'special', ic: '🎯', t: '行测/职测专项练习' });
-  sbItem({ r: 'qbank', ic: '✏️', t: '行测/职测题库' });
-  sbItem({ r: 'wrong', ic: '📕', t: '错题集' });
-  sbItem({ r: 'fav', ic: '⭐', t: '收藏' });
-  sbItem({ r: 'notes', ic: '📝', t: '题目笔记' });
-  sbGroup('学习工具');
-  sbItem({ r: 'common', ic: '💡', t: '常识知识' });
-  sbItem({ u: './zhishi-moxie.html', ic: '🧠', t: '知识默写' });
-  sbItem({ r: 'news', ic: '📰', t: '今日时政' });
-  sbItem({ r: 'calc', ic: '⚡', t: '速算训练' });
-  sbItem({ r: 'assess', ic: '🎓', t: '水平测试' });
-  sbItem({ r: 'knowledge', ic: '🧩', t: '知识拆解' });
-  sbItem({ u: './tuiliu-3d.html', ic: '🧊', t: '图推3D练习' });
-  sbItem({ r: 'idiom', ic: '📚', t: '成语积累' });
-  sbItem({ u: './suishang-listen.html', ic: '🎧', t: '通勤必听' });
-  sbItem({ u: './ai-review.html', ic: '🖖', t: 'AI批改记录' });
-  sbItem({ u: './renwu.html', ic: '📖', t: '公考人物志' });
-  sbItem({ r: 'plan', ic: '🗓️', t: '学习计划' });
-  sbItem({ r: 'ai-chat', ic: '🤖', t: 'AI聊天' });
-  sbItem({ u: './interview.html', ic: '🎤', t: '面试专区' });
-  sbGroup('申论');
-  sbItem({ u: './shenlun-words.html', ic: '📖', t: '申论规范词' });
-  sbItem({ u: './shenlun-fanwen.html', ic: '📜', t: '申论范文' });
-  sbItem({ u: './shenlun-jbg.html', ic: '🖋️', t: '申论基本功' });
-  sbItem({ u: './shenlun-gongwen.html', ic: '📋', t: '申论公文格式' });
-  sbItem({ r: 'shenlun', ic: '📄', t: '申论题库' });
-  sbItem({ r: 'shenlun-special', ic: '✍️', t: '申论专项' });
-  sbGroup('数据');
-  sbItem({ r: 'report', ic: '📊', t: '学习报告' });
-  sbItem({ r: 'rank', ic: '🏆', t: '我的段位' });
-  sbItem({ r: 'me', ic: '👤', t: '个人中心' });
-  sbItem({ r: 'experience', ic: '🎖️', t: '体验馆计划' });
+  buildSidebar('');
   shell.appendChild(sb);
 
   var mn = el('main', 'yc-mn');
@@ -7924,6 +7950,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var prevRoute = currentRoute; /* 行测/职测切换：记录前一路由，仅路由切换时同步分类，页内重渲染不重置 */
     currentRoute = p.r;
     applyLandingState(p.r);
+    buildSidebar(p.r); /* 12-22站长令：侧栏动态排序，当前模块靠前 */
     setActive(p.r);
     colMain.innerHTML = ''; colSide.innerHTML = '';
     mnIn.classList.remove('has-side');
@@ -8072,6 +8099,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     ]);
     var sec3 = lfSec('常识与工具', [
       { ic: '💡', t: '常识知识', s: '基础知识，随时复习', u: '#/common' },
+      { ic: '🧠', t: '知识默写', s: '背了就忘？默写才记得牢', u: './zhishi-moxie.html' },
       { ic: '📰', t: '今日时政', s: '每日时政热点速览', u: '#/news' },
       { ic: '🧩', t: '知识拆解', s: '考点拆解，逐层掌握', u: '#/knowledge' },
       { ic: '📚', t: '资料合集', s: '讲义课件，一键下载', u: './materials.html' },
