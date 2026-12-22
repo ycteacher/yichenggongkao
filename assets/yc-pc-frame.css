@@ -1,19 +1,24 @@
 /* ============================================================
-   亿成公考 · PC 全域宽屏化样式层 v1（2026-12-10 综合定稿令）
+   亿成公考 · PC 全域宽屏化样式层 v2（2026-12-22 综合定稿令）
    - 仅 ≥1024px 视口生效；<1024px 零改动零回归
    - 容器 1160px、隐藏手机返回箭头、网格一行 4 个、字号放大
    - 模考大赛只加宽样式层（720→1160px），业务逻辑零改动
+   - v2（12-22站长令）：独立功能页常驻左侧栏 220px——
+     侧栏由 yc-pc-frame.js v7 渲染（#yc-sb2），本文件只管样式与让位：
+     顶栏/吸顶条 left:220px，正文 padding-left:220px
    - 零外链依赖
    ============================================================ */
 
 /* PC 导航条：默认隐藏（由 yc-pc-frame.js 在 ≥1024px 时渲染） */
 #yc-pcnav{ display:none; }
+/* 侧边栏：默认隐藏（由 yc-pc-frame.js 在 ≥1024px 时渲染） */
+#yc-sb2{ display:none; }
 
 @media (min-width:1024px){
 
   /* ---------- PC 顶部导航条 ---------- */
   #yc-pcnav{
-    display:block; position:fixed; top:0; left:0; right:0; height:60px; z-index:2147482000;
+    display:block; position:fixed; top:0; left:220px; right:0; height:60px; z-index:2147482000;
     background:#fffdf9; border-bottom:1px solid #f0e4d8; box-shadow:0 1px 10px rgba(122,50,30,.06);
   }
   #yc-pcnav .yc-pcnav-in{
@@ -35,6 +40,37 @@
   body.yc-pc-on{ padding-top:60px; }
   body.yc-pc-on .topbar{ top:60px !important; }          /* 吸顶/固定顶栏下移 */
   body.yc-pc-on .cat-tabs{ top:60px !important; }        /* 材料页分类吸顶条下移 */
+
+  /* ---------- v7 常驻侧边栏：样式 + 全站让位 ---------- */
+  #yc-sb2{
+    display:block; position:fixed; top:0; left:0; bottom:0; width:220px; z-index:2147481900;
+    background:#fffdf9; border-right:1px solid #f0e4d8; padding:68px 10px 28px; overflow-y:auto;
+    scrollbar-width:thin;
+  }
+  #yc-sb2 .yc-sb2-g{
+    font-size:11.5px; color:#b09a8a; font-weight:700; letter-spacing:1px;
+    padding:12px 12px 5px; white-space:nowrap;
+  }
+  #yc-sb2 a.yc-sb2-i{
+    display:flex; align-items:center; gap:9px; padding:9px 12px; border-radius:9px;
+    font-size:14px; color:#5b4a3f; text-decoration:none; margin-bottom:2px;
+    white-space:nowrap; transition:background .15s,color .15s;
+  }
+  #yc-sb2 a.yc-sb2-i:hover{ background:#faf1ea; color:#a40d24; }
+  #yc-sb2 a.yc-sb2-i.on{ background:#a40d24; color:#fff; font-weight:700; }
+  #yc-sb2 a.yc-sb2-i .ic{ flex:none; font-size:15px; }
+  /* 主题跟随（与 index.html 侧栏同款配色） */
+  html[data-theme="dark"] #yc-sb2{ background:#1d2025; border-right-color:#2a2d33; }
+  html[data-theme="dark"] #yc-sb2 a.yc-sb2-i{ color:#B8BEC9; }
+  html[data-theme="dark"] #yc-sb2 a.yc-sb2-i:hover{ background:#26292f; color:#e5e7eb; }
+  html[data-theme="dark"] #yc-sb2 .yc-sb2-g{ color:#6b7280; }
+  html[data-theme="eye"] #yc-sb2{ background:#EAF4E6; border-right-color:#C4DEBF; }
+  html[data-theme="eye"] #yc-sb2 a.yc-sb2-i{ color:#3F4A3F; }
+  html[data-theme="eye"] #yc-sb2 a.yc-sb2-i:hover{ background:#DDEDD6; color:#2F5D33; }
+  /* 正文与固定元素让出侧栏宽度 */
+  body.yc-pc-on{ padding-left:220px; }
+  body.yc-pc-on .topbar{ left:220px !important; right:0; }
+  body.yc-pc-on .cat-tabs{ left:220px !important; right:0; }
 
   /* ---------- 容器加宽到 1160px ---------- */
   .wrap{ max-width:1160px !important; }

@@ -1,3 +1,4 @@
+/* v509→v510：申论范文742篇全量上架+全站功能页常驻左侧栏（12-22站长令）——①shenlun-fanwen.html 重写为完整列表+详情页：742篇原创范文（题干选自2008-2026年公开真题，来源真实标注），分类chips（全部/国考/省考/选调生/公安招警）+省考地区二级筛选+关键词搜索+分页加载，详情含真题题干/范文全文/立意点拨/结构批注，hash深链#fw=id；数据分片assets/fanwen-data-1~5.js按需加载并进OFFSHELL预缓存；②yc-pc-frame.js v6→v7：独立功能页≥1024px渲染常驻左侧栏（SB_DATA与index.html同源四组30项，当前页高亮，hash项跳index.html#/路由）；yc-pc-frame.css v1→v2：侧栏样式+主题跟随+全站让位（顶栏/吸顶条left:220px、正文padding-left:220px）；③13个功能页接入frame（shenlun-fanwen/words/gongwen、zhishi-moxie、suishang-listen、ai-review、interview、tuiliu-3d、mustread、ziliao-newbie、shuliang-newbie、live-zone、henan-exam-hub），全站23页引用版本同步v7/v2；手机/平板(<1024px)零改动，iframe内不注入，index.html SPA自带侧栏不重复。题目数据零改动 */
 /* v506→v507：P0 改版七项上线（2026-12-22 站长拍板精简方案）——①新增 js/flags.js（全站功能开关）与 assets/yc-action.js（今日动作统一标记 ycAct/ycActDone + 内测名额真实计数 ycRegCount 读 textdb ycgk-reg-v1）；②index.html 首页打卡卡下新增「今日动作」6卡（今日模考/今日河南要情/今日通勤/今日默写/菜鸟闯关/AI批阅，真实完成状态红点/绿勾，点击带 from=home_action）与「内测名额」真实进度条（X/1000·当前注册永久免费，台账读不到整块隐藏，可关闭记当日）；③个人中心新增积分明细入口/打卡累计/内测名额三卡；④henan/index.html 河南站侧栏新增「每日省情·即将上线」空态占位（只放河南站，不放通用区）；⑤ai-review.html 记录卡新增「导出长图」（canvas手绘分享卡+长按保存弹层）与「去刷同考点」（行测→#/special，申论→shenlun.html），生成报告写 ycAct('ai')；⑥suishang-listen.html 播完弹轻量回顾层（有题答题答对+5积分，无题给「去默写」+「标记已听」，不伪造题目），听完写 ycAct('listen')；⑦kaoshi/zhishi-moxie/shuliang-newbie/ziliao-newbie 各加一行 ycAct 埋点（mock/moxie/newbie）；⑧pub 仓库（ycgongkao-pub）资料卡「领完即练」行仅对真实收录 paper_id 的11套显示。题目数据零改动；新文件进 OFFSHELL 预缓存 */
 /* v505→v506：QQ群卡片全站下线+电脑版隐藏底部四Tab栏（2026-12-22 站长令）——①删除 index/materials/mtest-reg/pdf/videos 五页的 yc-group-qr.js 注入与 __YC_GQR_PAGE 变量，页内嵌群卡不再渲染；②yc-fourtab.js v2→v3：宽屏(≥768px)不注入底部「刷题/视频/错题/我的」四Tab栏，手机端保留；index/videos/template 引用参数同步 v=3。题目数据零改动 */
 /* v497→v498：考场页停用实时排名（2026-12-20 站长令，开考前）——交卷后不再自动公布榜单：rankBox 隐藏、updateRank 置空，获奖名单考后由站长手动公布；kaoshi.html 同步修改。题目数据零改动 */
@@ -94,7 +95,7 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v502→v503：知识默写提位（2026-12-22 凌晨站长令「放到常用的工具里面」）——①应用首页快捷功能新增「知识默写」卡（置第二位，替换与核心卡重复的「申论题库」入口，总数不变布局不乱）；②PC侧栏学习工具组内知识默写由末尾提至「常识知识」之后。仅 index.html 与 sw.js，题目数据零改动 */
 /* v504→v505：河南专卷目录新增第二卷「河南100个知识点」（2026-12-22 站长令）——zhuanjuan.html HN_PAPERS 追加 hn-zj-02（100考点×300题六大板块：时政20/法律18/经济12/历史文化25/地理科技12/河南专章13，限时180分钟，每题配考点延伸材料与记忆口诀解析，localStorage按卷隔离断点续做）；该卷「下载文档（PDF）」加门槛：须在本卷答满20题方可下载，未答满点击弹温馨提示弹窗（好心口吻说明本站宗旨与答满20题规则，可一键去答题）；题目卷PDF已传COS核验。仅动 henan/zhuanjuan.html 与 sw.js 版本号，题目数据零改动 */
 /* v503→v504：12-22站长整改令UI批（公式修复另批上线）——①index.html落地页「常识与工具」区补「知识默写」入口（展示所有工具）；②PC侧栏改数据驱动+动态排序：打开任何模块，所在组整组提到最前、组内当前项置顶（学参考App逻辑）；③zhishi-moxie.html：顶部导航换成主站标准全局导航（主页/AI聊天/行测学习/申论学习/职测学习/综应学习，hash直达应用内页）、新增与主站同源的左侧边栏（默写置顶，平板收窄、手机隐藏走分类胶囊）、全页字体加大（知识表17px/题目32px/反馈16px等）；④assets/yc-mobile-ui.js：手机/平板新首页补「通勤必听」「河南专区」宽卡入口（12-20站长令遗留）。题目数据零改动 */
-var CACHE = 'yc-static-v511';
+var CACHE = 'yc-static-v512';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
@@ -120,7 +121,7 @@ self.addEventListener('message', function (e) {
 
 /* P1-3 离线壳：install 预缓存最小离线资源（首页HTML＋base.js＋样式＋图标，约0.5MB），
    断网首开也能渲染出页面与失败提示，不再白屏；逐项容错，任一失败不阻塞安装。 */
-var OFFSHELL = ['./index.html', './base.js', './assets/index-C2M5URtc.css', './assets/ycicon-192-a.png', './assets/yc-track.js', './assets/yc-account.js', './assets/yc-xczc.js', './assets/yc-xczc.css', './assets/yc-henan.js', './offline.html', './shenlun-words.html', './suishang-listen.html', './ai-review.html', './tuiliu-3d.html', './assets/data/shenlun-words.json', './shenlun-fanwen.html', './shenlun-jbg.html', './shenlun-gongwen.html', './zhishi-moxie.html', './kaoshi.html', './mokao.html', './assets/yc-mockpush.js', './js/flags.js', './assets/yc-action.js'];
+var OFFSHELL = ['./index.html', './base.js', './assets/fanwen-data-1.js', './assets/fanwen-data-2.js', './assets/fanwen-data-3.js', './assets/fanwen-data-4.js', './assets/fanwen-data-5.js', './assets/index-C2M5URtc.css', './assets/ycicon-192-a.png', './assets/yc-track.js', './assets/yc-account.js', './assets/yc-xczc.js', './assets/yc-xczc.css', './assets/yc-henan.js', './offline.html', './shenlun-words.html', './suishang-listen.html', './ai-review.html', './tuiliu-3d.html', './assets/data/shenlun-words.json', './shenlun-fanwen.html', './shenlun-jbg.html', './shenlun-gongwen.html', './zhishi-moxie.html', './kaoshi.html', './mokao.html', './assets/yc-mockpush.js', './js/flags.js', './assets/yc-action.js'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(self.skipWaiting()); /* 12-12质检：跳过等待立即接管，用户刷新即可用新版 */

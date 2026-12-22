@@ -145,7 +145,7 @@
     { t: '数据', items: [
       { r: 'report', ic: '📊', t: '学习报告' },
       { r: 'rank', ic: '🏆', t: '我的段位' },
-      { u: './jifen.html', ic: '🪙', t: '积分商城' },
+      { u: './jifen.html', ic: '💰', t: '积分商城' },
       { r: 'me', ic: '👤', t: '个人中心' },
       { r: 'experience', ic: '🎖️', t: '体验馆计划' }
     ] }
