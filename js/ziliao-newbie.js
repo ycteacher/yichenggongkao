@@ -9,7 +9,7 @@
   'use strict';
   /* 对外命名空间（只读探测，不暴露写入口） */
   window.YCGK_ZILIAO_NEWBIE = window.YCGK_ZILIAO_NEWBIE || {};
-  window.YCGK_ZILIAO_NEWBIE.version = 'v1';
+  window.YCGK_ZILIAO_NEWBIE.version = 'v2';
   window.YCGK_ZILIAO_NEWBIE.progressKey = 'ycgk-newbie-ziliao-progress-v1';
 
   var DATA_URL = './site_data_json/newbie-ziliao/ziliao-newbie-v1.json?v=3';
@@ -30,6 +30,25 @@
     } else {
       SEGS = [['识别它', 0, 30], ['最笨第一步', 30, 95], ['变体长什么样', 95, 120]];
     }
+  }
+
+  /* ===== 每关一句话目标 + 预计时间（v2 路线条/关卡地图用） ===== */
+  var GOALS = {
+    zhaoshu: '看到题先圈准 时间·主体·单位·累计当月',
+    susuan: '会截位直除，算前两位就停',
+    jiqi: '会套 基期=现期÷(1+增速)',
+    zengzhangl: '看到增长率题，知道用 增量÷基期',
+    zengzhangliang: '会用速查法口算增长量',
+    bizhi: '会套 比重=部分÷整体',
+    pingjun: '平均数倍数一除就出，综合题先易后难'
+  };
+  function goalText(ch) {
+    if (!ch) return '';
+    return GOALS[ch.id] || ('会套「' + baodiLesson(ch).lessonTitle + '」');
+  }
+  function estMin(lesson) {
+    var items = (lesson && lesson.items) || [];
+    return Math.max(3, Math.ceil((lesson && lesson.simDur ? lesson.simDur : 120) / 60) + items.length * 2);
   }
 
   /* ===== 小工具 ===== */
@@ -154,7 +173,10 @@
       b.type = 'button';
       b.className = 'zl-mnode' + (done ? ' done' : (isCur || open ? ' cur' : ' locked'));
       var pip = done ? '✓' : (open ? String(ci + 1) : '🔒');
-      b.innerHTML = '<span class="zl-pip">' + pip + '</span><span class="zl-nm">' + esc(c.name) + '</span>' + (done ? '<span class="zl-stamp">已通关</span>' : '');
+      b.innerHTML = '<span class="zl-pip">' + pip + '</span>' +
+        '<span class="zl-mtxt"><span class="zl-nm">' + esc(c.name) + '</span>' +
+        '<span class="zl-sub2">' + esc(goalText(c)) + ' · 约' + estMin(baodiLesson(c)) + '分钟</span></span>' +
+        (done ? '<span class="zl-stamp">已通关</span>' : (isCur ? '<span class="zl-stamp zl-stamp-cur">当前</span>' : ''));
       b.addEventListener('click', function () {
         if (!open && !done) { toast('先通关上一关的保底层'); return; }
         var target = null;
@@ -178,6 +200,17 @@
     $('zlMProgTxt').textContent = '第' + (S.chIdx + 1) + '关/共' + (DATA.chapters || []).length + '关';
     $('zlMProgFill').style.width = Math.round(((S.chIdx + 1) / (DATA.chapters || []).length) * 100) + '%';
     $('zlMapCur').textContent = '当前为第' + (S.chIdx + 1) + '关 · ' + (S.ch ? S.ch.name : '');
+    renderRouteBar();
+  }
+  function renderRouteBar() {
+    var reals = realChapters();
+    var doneCount = reals.filter(chapterDone).length;
+    $('zlRbCur').textContent = '当前第' + (S.chIdx + 1) + '关 · ' + (S.ch ? S.ch.name : '');
+    $('zlRbDone').textContent = '已完成' + doneCount + '/' + reals.length;
+    $('zlRbTime').textContent = '本关预计' + estMin(S.lesson) + '分钟';
+    $('zlRbGoal').textContent = '通关目标：' + goalText(S.ch);
+    if (S.lesson) $('zlOneThing').textContent = '本关只干一件事：学会「' + S.lesson.lessonTitle + '」';
+    $('zlLayerHint').style.display = (S.lesson && S.lesson.layer === 'baodi') ? 'block' : 'none';
   }
   function layerTag(l) {
     return l.layer === 'baodi' ? '【保底层】' : (l.layer === 'yanshen' ? '【延伸层】' : '【瞭望层】');
@@ -335,21 +368,48 @@
   }
 
   /* ===== Tab ===== */
+  function switchTab(t) {
+    Array.prototype.forEach.call($('zlTabs').children, function (x) { x.classList.toggle('zl-on', x.dataset.t === t); });
+    $('zlHandoutPane').style.display = t === 'handout' ? 'block' : 'none';
+    $('zlQuizPane').style.display = t === 'quiz' ? 'block' : 'none';
+    setFlow(t === 'handout' ? 1 : 2);
+    if (t === 'handout') setAction('handout');
+  }
   $('zlTabs').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var t = b.dataset.t;
     if (t === 'ana') { openDrawer(); return; }
-    Array.prototype.forEach.call($('zlTabs').children, function (x) { x.classList.toggle('zl-on', x === b); });
-    $('zlHandoutPane').style.display = t === 'handout' ? 'block' : 'none';
-    $('zlQuizPane').style.display = t === 'quiz' ? 'block' : 'none';
+    switchTab(t);
+    if (t === 'quiz') renderQuiz();
   });
+  $('zlHandoutGo').addEventListener('click', function () { switchTab('quiz'); renderQuiz(); window.scrollTo(0, 0); });
+
+  /* ===== 步骤条状态 ===== */
+  function setFlow(step) {
+    Array.prototype.forEach.call(document.querySelectorAll('#zlFlowbar .zl-f'), function (x) {
+      var f = +x.dataset.f;
+      x.classList.toggle('zl-f-on', f === step);
+      x.classList.toggle('zl-f-done', f < step);
+    });
+  }
 
   /* ===== 引导式解析（三步折叠：默认展第一步，可一键全开） ===== */
+  /* 公式按逗号拆行、单行完整展示不折断；关键词拆成固定小标签 */
+  function fmtSteps(txt) {
+    return String(txt || '').split('，').map(function (x) {
+      return '<div class="zl-fml">' + esc(x) + '</div>';
+    }).join('');
+  }
+  function kwTags(txt) {
+    return String(txt || '').split('｜').map(function (x) {
+      return '<span class="zl-kwtag">' + esc(x) + '</span>';
+    }).join('');
+  }
   function anaHTML(it) {
     var kws = it.keywords || '';
     return '<div class="zl-ana-h">引导式解析 · ' + esc(it.coreType || S.lesson.coreType) + '</div>' +
-      '<div class="zl-step zl-kw"><div class="zl-st">第一步 · 识别关键词（圈四要素）</div><div class="zl-bd">' + esc(kws) + '</div></div>' +
-      '<div class="zl-step zl-dim"><div class="zl-st">第二步 · 第一步写什么</div><div class="zl-bd">' + esc(it.firstStep || '') + '</div></div>' +
+      '<div class="zl-step zl-kw"><div class="zl-st">第一步 · 识别关键词（圈四要素）</div><div class="zl-bd">' + kwTags(kws) + '</div></div>' +
+      '<div class="zl-step zl-dim"><div class="zl-st">第二步 · 第一步写什么</div><div class="zl-bd">' + fmtSteps(it.firstStep || '') + '</div></div>' +
       '<div class="zl-step zl-dim"><div class="zl-st">第三步 · 完整解法</div><div class="zl-bd">' + esc(it.full || ('答案 ' + esc(it.options[it.correct]))) + '</div></div>' +
       '<button class="zl-ana-all" type="button" data-anaall>展开全部</button>' +
       '<div class="zl-clip-note">答错时自动跳到老师讲题片段（' + (S.lesson.firstStepTs || 0) + 's 起，' + (it.endTs || (S.lesson.firstStepTs || 0) + 40) + 's 停）。<button type="button" data-replay>重听一遍</button></div>';
@@ -376,7 +436,20 @@
     var d = $('zlDrawerBody');
     d.innerHTML = anaHTML(it);
     wireAna(d);
+    paintAnaToggle();
   }
+  /* 右栏解析默认折叠，点开才展开（v2） */
+  var ANA_OPEN = false;
+  function paintAnaToggle() {
+    var t = $('zlAnaToggle');
+    var name = (S.lesson && S.lesson.layer !== 'liaowang') ? (S.lesson.coreType || '') : '';
+    t.textContent = '不会点这里：' + name + ' 引导式解析 ' + (ANA_OPEN ? '▾' : '▸');
+  }
+  $('zlAnaToggle').addEventListener('click', function () {
+    ANA_OPEN = !ANA_OPEN;
+    $('zlAnaBody').style.display = ANA_OPEN ? 'block' : 'none';
+    paintAnaToggle();
+  });
 
   /* ===== 手机抽屉 ===== */
   function openDrawer() {
@@ -431,12 +504,13 @@
       $('zlQFeed').textContent = '答对了 ✓';
       wrongRemove(qid);
       var last = S.itemIdx >= (S.lesson.items || []).length - 1;
-      if (last) { S.done = true; setAction(S.watched ? 'pass' : 'watch'); }
+      if (last) { S.done = true; setFlow(3); setAction('pass'); }  /* v3：随堂题全对即通关，视频为鼓励项 */
       else setAction('next');
     } else {
       btn.classList.add('zl-bad');
       Array.prototype.forEach.call($('zlQOpts').children, function (x) { if (x !== btn) x.disabled = true; });
       btn.disabled = false;
+      S.wrongFirst = (S.wrongFirst || 0) + 1;
       $('zlQFeed').textContent = '答错了 · 已弹解析，可重新作答';
       wrongAdd(qid, 'newbie-ziliao');
       renderAna(it);
@@ -457,27 +531,37 @@
       b.className = 'zl-act-btn'; b.disabled = false;
       b.onclick = null;
     });
-    if (state === 'idle') {
+    if (state === 'handout') {
+      btns.forEach(function (b) { b.classList.add('zl-go'); b.textContent = '我已看懂，去做随堂题 →'; b.onclick = function () { switchTab('quiz'); renderQuiz(); window.scrollTo(0, 0); }; });
+    } else if (state === 'idle') {
       btns.forEach(function (b) { b.disabled = true; b.textContent = '请选择答案'; });
     } else if (state === 'retry') {
       btns.forEach(function (b) { b.classList.add('zl-re'); b.textContent = '重新作答'; b.onclick = function () { resetItem(); }; });
     } else if (state === 'next') {
       btns.forEach(function (b) { b.classList.add('zl-go'); b.textContent = '下一题 →'; b.onclick = function () { S.itemIdx++; renderQuiz(); }; });
-    } else if (state === 'watch') {
-      btns.forEach(function (b) { b.disabled = true; b.textContent = '随堂题全对 ✓ · 再看完视频（≥80%）即可通关'; });
     } else if (state === 'pass') {
-      btns.forEach(function (b) { b.classList.add('zl-go'); b.textContent = '恭喜通关，进入下一关 →'; b.onclick = doPass; });
+      /* v3：全对即通关；按钮直接给「解锁下一关」 */
+      var reals = realChapters();
+      var nx = reals[S.chIdx + 1];
+      var sameMore = S.ch.lessons.some(function (l) { return l !== S.lesson && !(PROG.lessons[l.id] && PROG.lessons[l.id].done); });
+      btns.forEach(function (b) {
+        b.classList.add('zl-go');
+        b.textContent = sameMore ? '继续：本关延伸内容 →' : (nx ? '解锁第' + (S.chIdx + 2) + '关 · ' + nx.name : '已完成全部关卡 🎉');
+        b.onclick = doPass;
+      });
     }
     paintCond();
   }
   function paintCond() {
-    if (!S.lesson || S.lesson.layer === 'liaowang' || !S.done) { $('zlCondHint').textContent = ''; return; }
-    $('zlCondHint').textContent = S.watched ? '' : '还差一点：视频看到 80%（当前峰值 ' + Math.round(S.peak * 100) + '%）';
+    var el = $('zlCondHint');
+    if (!S.lesson || S.lesson.layer === 'liaowang') { el.textContent = ''; return; }
+    /* v3：视频为鼓励项，不卡通关 */
+    el.textContent = (!S.done && !S.watched && S.lesson.videoPath) ? '小贴士：看完讲解视频，做题更顺（不卡通关）' : '';
   }
 
   /* ===== 通关 ===== */
   function doPass() {
-    if (!S.done || !S.watched) return;
+    if (!S.done) return;  /* v3：随堂题全对即通关，视频不设门槛 */
     var rec = PROG.lessons[S.lesson.id] || {};
     if (!rec.done) {
       rec.done = 1; rec.ts = Date.now();
@@ -486,6 +570,10 @@
       addPoints(PASS_POINTS, '材料专区通关', '「资料分析 · ' + S.ch.name + ' · ' + S.lesson.lessonTitle + '」通关 +' + PASS_POINTS);
       try { if (window.ycAct) ycAct('newbie'); } catch(e){} /* P0：首页「今日动作·菜鸟闯关」完成标记 */
     }
+    /* 通关反馈：本关用时与答错情况（v2） */
+    var mins = S.startTs ? Math.max(1, Math.round((Date.now() - S.startTs) / 60000)) : 0;
+    $('zlPassStat').textContent = '本关随堂题 ' + (S.lesson.items || []).length + ' 题全对 · 用时约 ' + mins + ' 分钟' +
+      (S.wrongFirst ? ' · 中途答错 ' + S.wrongFirst + ' 次，错题已进错题本，回炉再看' : ' · 一次全对，稳！');
     renderMap();
     var reals = realChapters();
     var next = null, nextCh = null, nextCi = 0;
@@ -514,6 +602,7 @@
     S.ch = ch; S.chIdx = chIdx; S.lesson = lesson;
     applySegs(lesson);
     S.itemIdx = 0; S.done = false; S.cur = 0; S.clipEnd = 0; S.playing = false;
+    S.startTs = Date.now(); S.wrongFirst = 0;
     clearInterval(S.timer);
     var rec = lessonRec(lesson.id) || {};
     S.peak = rec.peak || 0;
@@ -526,11 +615,13 @@
     buildVideo();
     wireSeekBar();
     renderSegbar();
-    Array.prototype.forEach.call($('zlTabs').children, function (x) { x.classList.toggle('zl-on', x.dataset.t === 'quiz'); });
-    $('zlHandoutPane').style.display = 'none';
-    $('zlQuizPane').style.display = 'block';
+    /* v2：单一主线——默认先看讲义，主按钮引导去做随堂题 */
+    Array.prototype.forEach.call($('zlTabs').children, function (x) { x.classList.toggle('zl-on', x.dataset.t === 'handout'); });
+    $('zlHandoutPane').style.display = 'block';
+    $('zlQuizPane').style.display = 'none';
     $('zlTabAna').style.display = (isMobile() && lesson.layer !== 'liaowang') ? 'block' : 'none';
     renderQuiz();
+    if (lesson.layer !== 'liaowang') { setFlow(1); setAction('handout'); }
     immersion();
     if (isMobile()) $('zlDrawer').classList.remove('zl-open');
     window.scrollTo(0, 0);
@@ -538,6 +629,16 @@
 
   /* ===== 手机返回：回首页 ===== */
   $('zlMBack').addEventListener('click', function () { location.href = './index.html'; });
+
+  /* ===== 首次进入三步引导（v2 轻量） ===== */
+  $('zlTourOk').addEventListener('click', function () {
+    $('zlTour').classList.remove('zl-show');
+    PROG.tourSeen = 1; saveProg();
+  });
+  function maybeTour() {
+    if (PROG.tourSeen) return;
+    $('zlTour').classList.add('zl-show');
+  }
 
   /* ===== 启动：直接进当前关（第一个未通关的保底层） ===== */
   loadProg();
@@ -570,7 +671,7 @@
       }
     }
     if (!target && reals.length) { tCh = reals[0]; target = tCh.lessons[0]; tCi = 0; }
-    if (target) openLesson(tCh, tCi, target);
+    if (target) { openLesson(tCh, tCi, target); maybeTour(); }
   }).catch(function () {
     document.querySelector('.zl-bench').insertAdjacentHTML('beforebegin', '<p class="zl-load-err">内容加载失败，请刷新重试</p>');
   });

@@ -68,6 +68,8 @@
   display: flex; align-items: center; justify-content: center; font-size: 12px;
 }
 .zl-newbie-page .zl-mnode .zl-nm { font-size: 13px; color: var(--zl-sub); min-width: 0; }
+.zl-newbie-page .zl-mnode .zl-mtxt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.zl-newbie-page .zl-mnode .zl-sub2 { font-size: 11px; color: #a8b4aa; line-height: 1.4; }
 .zl-newbie-page .zl-mnode.done .zl-pip { background: var(--zl-mint); border-color: var(--zl-mint); color: #fff; }
 .zl-newbie-page .zl-mnode.done .zl-nm { color: var(--zl-ink); }
 .zl-newbie-page .zl-mnode.cur .zl-pip { border-color: var(--zl-mint); background: var(--zl-mint-soft); color: var(--zl-mint); font-weight: 700; }
@@ -75,6 +77,7 @@
 .zl-newbie-page .zl-mnode.locked .zl-pip { border-style: dashed; background: var(--zl-soft); color: #b3beb5; }
 .zl-newbie-page .zl-mnode.locked .zl-nm { color: #b3beb5; }
 .zl-newbie-page .zl-mnode .zl-stamp { margin-left: auto; font-size: 11px; color: var(--zl-mint); background: var(--zl-mint-soft); border-radius: 4px; padding: 0 5px; }
+.zl-newbie-page .zl-mnode .zl-stamp.zl-stamp-cur { color: #fff; background: var(--zl-mint); }
 
 /* ===== 中栏 ===== */
 .zl-newbie-page .zl-vcard { border: 1px solid var(--zl-line); border-radius: 14px; background: var(--zl-panel); overflow: hidden; box-shadow: 0 2px 10px rgba(62,155,110,.06); }
@@ -225,4 +228,91 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .zl-newbie-page .zl-drawer, .zl-newbie-page .zl-toast { transition: none; }
+}
+
+/* ============================================================
+   v2 改版新增（2026-12-22）：路线条 / 步骤条 / 关卡地图 / 折叠解析 / 公式不断行 / 引导气泡
+   ============================================================ */
+
+/* ===== 菜鸟路线条（跨三栏） ===== */
+.zl-newbie-page .zl-routebar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 10px 14px; background: var(--zl-panel); border-bottom: 1px solid var(--zl-line);
+  font-size: 12.5px; color: var(--zl-sub);
+}
+.zl-newbie-page .zl-routebar .zl-rb-tag {
+  flex: none; background: var(--zl-mint); color: #fff; font-weight: 700;
+  border-radius: 999px; padding: 2px 10px; font-size: 12px;
+}
+.zl-newbie-page .zl-routebar .zl-rb-item { flex: none; background: var(--zl-soft); border-radius: 999px; padding: 2px 10px; }
+.zl-newbie-page .zl-routebar .zl-rb-goal { flex: 1 1 100%; color: var(--zl-mint); font-weight: 600; }
+
+/* ===== 本关只干一件事 ===== */
+.zl-newbie-page .zl-onething {
+  margin-top: 12px; font-size: 13.5px; font-weight: 700; color: var(--zl-ink);
+  background: var(--zl-mint-soft); border: 1px dashed #cfe3d6; border-radius: 10px; padding: 8px 12px;
+}
+
+/* ===== 步骤条（单一主线） ===== */
+.zl-newbie-page .zl-flowbar {
+  display: flex; align-items: center; gap: 6px; margin-top: 10px;
+  font-size: 12px; color: var(--zl-sub); overflow-x: auto; white-space: nowrap;
+}
+.zl-newbie-page .zl-flowbar .zl-f { flex: none; border-radius: 999px; padding: 3px 10px; background: var(--zl-soft); }
+.zl-newbie-page .zl-flowbar .zl-f.zl-f-on { background: var(--zl-mint); color: #fff; font-weight: 700; }
+.zl-newbie-page .zl-flowbar .zl-f.zl-f-done { background: var(--zl-mint-soft); color: var(--zl-mint); }
+.zl-newbie-page .zl-flowbar .zl-f-arrow { flex: none; color: #c4d2c6; }
+
+/* ===== 保底层解释 ===== */
+.zl-newbie-page .zl-layer-hint { margin-top: 8px; font-size: 12px; color: var(--zl-sub); }
+
+/* ===== 右栏解析折叠 ===== */
+.zl-newbie-page .zl-ana-fold { margin: 14px; }
+.zl-newbie-page .zl-ana-toggle {
+  display: block; width: 100%; border: 1.5px dashed var(--zl-mint); border-radius: 12px;
+  background: var(--zl-mint-soft); color: var(--zl-mint); font-weight: 700;
+  padding: 12px 14px; font-size: 13.5px; text-align: left;
+}
+.zl-newbie-page .zl-ana-body .zl-ana { margin: 10px 0 0; }
+
+/* ===== 公式单行完整展示（不折断） ===== */
+.zl-newbie-page .zl-fml {
+  white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  background: var(--zl-sky-soft); border-radius: 6px; padding: 5px 8px; margin-top: 4px;
+  font-size: 14px; color: #33526b;
+}
+.zl-newbie-page .zl-kwtag {
+  display: inline-block; background: var(--zl-sky-soft); color: #33526b;
+  border-radius: 4px; padding: 1px 7px; margin: 2px 4px 2px 0; font-size: 12.5px;
+}
+
+/* ===== 首次进入三步引导 ===== */
+.zl-newbie-page .zl-tour {
+  position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%);
+  z-index: 85; width: min(88vw, 380px); background: var(--zl-panel);
+  border: 1.5px solid var(--zl-mint); border-radius: 16px; padding: 18px 18px 14px;
+  box-shadow: 0 12px 40px rgba(43,58,49,.2); display: none;
+}
+.zl-newbie-page .zl-tour.zl-show { display: block; }
+.zl-newbie-page .zl-tour b { font-size: 15px; color: var(--zl-ink); }
+.zl-newbie-page .zl-tour ol { padding-left: 20px; margin: 8px 0 12px; }
+.zl-newbie-page .zl-tour li { font-size: 13px; color: var(--zl-sub); margin: 4px 0; }
+.zl-newbie-page .zl-tour button {
+  display: block; width: 100%; border: 1.5px solid var(--zl-mint); background: var(--zl-mint-soft);
+  color: var(--zl-mint); border-radius: 10px; padding: 10px 0; font-size: 14px; font-weight: 700;
+}
+
+/* ===== 本页不显示右侧悬浮工具条（放到桌面/联系客服与主线无关，避免分心） ===== */
+.zl-newbie-page #ycFloatBar { display: none; }
+
+/* ===== 三端适配补丁 ===== */
+@media (max-width: 899.9px) {
+  .zl-newbie-page .zl-routebar { font-size: 12px; padding: 8px 12px; }
+  .zl-newbie-page .zl-routebar .zl-rb-goal { flex: 1 1 100%; }
+  .zl-newbie-page .zl-mnode .zl-sub2 { display: none; }  /* 手机横滑地图只留关名 */
+  .zl-newbie-page .zl-flowbar { font-size: 11px; }
+  .zl-newbie-page .zl-tour { bottom: 100px; }
+}
+@media (min-width: 900px) {
+  .zl-newbie-page .zl-routebar { grid-column: 1 / -1; }
 }
