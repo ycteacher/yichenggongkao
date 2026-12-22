@@ -383,6 +383,11 @@
   .lead-done b{font-size:19px;}
   .lead-done small{display:block;margin-top:12px;font-size:14px;color:var(--ink);line-height:1.8;text-align:left;}
   .lead-done small b{color:var(--red);}
+  /* 提交后三层提醒（12-23站长令）：②顶部常驻提示条 ③约60秒后轻量二次提醒 */
+  #ycRemindBar{position:fixed;top:0;left:0;right:0;z-index:110;background:var(--red);color:#fff;font-size:13.5px;font-weight:700;text-align:center;padding:10px 12px;letter-spacing:.02em;box-shadow:0 2px 10px rgba(0,0,0,.15);}
+  #ycRemindToast{position:fixed;left:14px;right:14px;bottom:84px;z-index:130;background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:16px 18px 14px;max-width:400px;margin:0 auto;}
+  #ycRemindToast small{display:block;font-size:13.5px;line-height:1.8;color:var(--ink);padding-right:18px;}
+  #ycRemindToast .yc-remind-x{position:absolute;top:4px;right:8px;border:0;background:none;font-size:16px;color:#999;cursor:pointer;padding:6px;line-height:1;}
 
   /* 福利弹窗 */
   .pop-mask{    position:fixed;inset:0;z-index:99;
@@ -996,8 +1001,8 @@
           <div class="wx-err" id="wxErr">手机号好像不对：要11位数字，请填写正确的手机号。</div>
         </div>
         <div class="wx-revealed" hidden>
-          <b>领取成功 🎉</b>
-          <small class="wx-tip"><b>12小时内</b>注意查收短信，按短信提示添加助教老师；课程在<b>小程序</b>上课，手机、平板、电脑都能听。</small>
+          <b>领取成功！</b>
+          <small class="wx-tip">白天留意短信，按短信提示添加助教老师企业微信，老师给你排课，并送你一份专属于你的备考资料。</small>
         </div>
       </div>
     </div>
@@ -1360,8 +1365,8 @@
       <p class="lead-note">领取后 <b>12小时内</b> 会收到短信，按短信提示添加助教老师；课程在<b>小程序</b>上课，手机、平板、电脑都能听。</p>
     </div>
     <div id="leadDone" class="lead-done" hidden>
-      <b>领取成功 🎉</b>
-      <small><b>12小时内</b>注意查收短信，按短信提示添加助教老师；课程在<b>小程序</b>上课，手机、平板、电脑都能听。</small>
+      <b>领取成功！</b>
+      <small>白天留意短信，按短信提示添加助教老师企业微信，老师给你排课，并送你一份专属于你的备考资料。</small>
     </div>
   </div>
 </div>
@@ -1494,6 +1499,8 @@
   function unlock(phone){
     try{ localStorage.setItem(OK_KEY, '1'); }catch(e){}
     showRevealed();
+    /* 提交成功 → 三层提醒流程（12-23站长令） */
+    if (window.__ycLeadSuccess) window.__ycLeadSuccess();
     /* 领取登记：后台对账用，失败不影响领取 */
     poolRead(function(cur){
       const d = (cur && cur.v === 1 && cur.p) ? cur : {v:1, p:{}};
@@ -1543,6 +1550,80 @@
   }
   leadGo.addEventListener('click', leadSubmit);
   leadPhone.addEventListener('keydown', e => { if(e.key === 'Enter') leadSubmit(); });
+})();
+
+/* 提交后三层提醒（12-23站长令）：①提交成功大弹窗（文案已更新）②关闭后顶部常驻提示条③约60秒后轻量二次提醒（会话内最多一次） */
+(() => {
+  const BAR_KEY = 'ycgk-remind-bar-v1';
+  const TOAST_KEY = 'ycgk-remind-toast-v1';
+  const COPY = '领取成功！白天留意短信，按短信提示添加助教老师企业微信，老师给你排课，并送你一份专属于你的备考资料。';
+  const BAR_TEXT = '白天留意短信 → 添加助教微信 → 排课+专属备考资料';
+  const leadMask = document.getElementById('leadMask');
+  const leadForm = document.getElementById('leadForm');
+  const leadDone = document.getElementById('leadDone');
+  let submitted = false, barShown = false, toastTimer = null;
+
+  function store(k, v){ try{ sessionStorage.setItem(k, v); }catch(e){} }
+  function read(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
+
+  /* ② 顶部常驻提示条：本次会话内不消失 */
+  function showBar(){
+    if (barShown) return;
+    barShown = true;
+    store(BAR_KEY, '1');
+    if (!document.getElementById('ycRemindBar')){
+      const bar = document.createElement('div');
+      bar.id = 'ycRemindBar';
+      bar.setAttribute('role', 'status');
+      bar.textContent = BAR_TEXT;
+      document.body.appendChild(bar);
+      document.body.classList.add('yc-remind-on');
+      /* 按提示条实际高度让位，避免盖住吸顶导航 */
+      try{ document.body.style.paddingTop = bar.offsetHeight + 'px'; }catch(e){}
+    }
+    scheduleToast();
+  }
+
+  /* ③ 约60秒后轻量二次提醒：同一会话最多一次 */
+  function scheduleToast(){
+    if (toastTimer || read(TOAST_KEY) === '1') return;
+    toastTimer = setTimeout(showToast, 60000);
+  }
+  function showToast(){
+    if (read(TOAST_KEY) === '1' || document.getElementById('ycRemindToast')) return;
+    store(TOAST_KEY, '1');
+    const t = document.createElement('div');
+    t.id = 'ycRemindToast';
+    t.setAttribute('role', 'alert');
+    const x = document.createElement('button');
+    x.className = 'yc-remind-x';
+    x.type = 'button';
+    x.setAttribute('aria-label', '关闭');
+    x.textContent = '✕';
+    x.addEventListener('click', () => t.remove());
+    const msg = document.createElement('small');
+    msg.textContent = COPY;
+    t.appendChild(x);
+    t.appendChild(msg);
+    document.body.appendChild(t);
+  }
+
+  /* ① 提交成功：立刻弹大弹窗（两条提交路径统一走这里） */
+  window.__ycLeadSuccess = function(){
+    if (submitted) return;
+    submitted = true;
+    try{ leadForm.hidden = true; leadDone.hidden = false; leadMask.hidden = false; }catch(e){}
+  };
+
+  /* 弹窗关闭后：出现常驻提示条，并预约二次提醒 */
+  function onLeadClose(){
+    if (submitted) showBar();
+  }
+  document.getElementById('leadX').addEventListener('click', onLeadClose);
+  leadMask.addEventListener('click', e => { if (e.target === leadMask) onLeadClose(); });
+
+  /* 会话内刷新：提示条不消失（二次提醒仍受会话频控） */
+  if (read(BAR_KEY) === '1') showBar();
 })();
 
 /* 福利弹窗已停用：从首页弹窗进来的用户直接看内容，页面本身有报名按钮，不再自动弹窗 */
