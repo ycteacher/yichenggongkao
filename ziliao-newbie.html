@@ -3,167 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>资料分析：菜鸟专区 - 亿成公考</title>
-<meta name="description" content="零基础闯关式学资料分析：找对、列对、算前两位。看视频、做随堂题、闯关解锁，一关一关拿分。">
-<!--
-  资料分析菜鸟专区 v2（2026-12-22 站长认可改版：菜鸟路线条/单一主线/关卡地图/解析默认折叠/公式不断行）
-  - 独立文件 / 独立 CSS 前缀 .zl-newbie- / 独立 JS 命名空间 window.YCGK_ZILIAO_NEWBIE / 独立进度 key ycgk-newbie-ziliao-progress-v1
-  - 不改 shuliang-newbie.html / interview.html / mokao / scan / 积分商城逻辑；积分只调用站内既有 addPoints(n, reason, detail)
-  - 风格：清新轻量护眼（米白/浅薄荷绿/浅天蓝），与数量专区深蓝风区分
-  - 7关：找数防坑→速算底座→基期与现期→增长率→增长量→比重→平均数与倍数·综合取舍
-  - 每关三层：保底（必学，通关条件）/ 延伸（选学）/ 瞭望（只读）
-  - 通关规则 v3（2026-12-22 站长令）：随堂题全对即通关；视频为鼓励项不卡通关；答错跳片段到 endTs 强制暂停，可重做不惩罚
--->
-<link rel="stylesheet" href="./css/ziliao-newbie.css?v=2">
-<link rel="stylesheet" href="./assets/yc-pc-frame.css?v=2">
+<title>资料分析：菜鸟专区 - 升级维护中 - 亿成公考</title>
+<meta name="description" content="资料分析菜鸟专区正在升级，预计今晚21:00维护完毕，全新版本即将上线。">
+<!-- 维护页（2026-12-22 站长令）：独立内联样式，不依赖任何 js/css/数据文件；改版完成后由新版页面替换 -->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(160deg, #f4faf6 0%, #eef6fb 100%);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; color: #2b3a31;
+  }
+  .card {
+    max-width: 460px; width: 100%;
+    background: #ffffff; border: 1px solid #e3ebe2; border-radius: 20px;
+    padding: 44px 32px 40px; text-align: center;
+    box-shadow: 0 6px 30px rgba(62, 155, 110, .08);
+  }
+  .icon { font-size: 52px; line-height: 1; }
+  h1 { font-size: 22px; font-weight: 900; margin-top: 18px; color: #2b3a31; }
+  h1 span { color: #3e9b6e; }
+  .msg { font-size: 15px; color: #5c6b60; margin-top: 14px; line-height: 1.8; }
+  .msg b { color: #c0392b; }
+  .bar {
+    margin: 26px auto 0; max-width: 280px; height: 8px;
+    background: #eef4f0; border-radius: 99px; overflow: hidden;
+  }
+  .bar i {
+    display: block; height: 100%; width: 60%; border-radius: 99px;
+    background: linear-gradient(90deg, #3e9b6e, #6db8e8);
+  }
+  .back {
+    display: inline-block; margin-top: 30px; padding: 12px 34px;
+    background: #3e9b6e; color: #ffffff; border-radius: 99px;
+    font-size: 15px; font-weight: 700; text-decoration: none;
+  }
+  .back:active { opacity: .85; }
+  .tip { font-size: 12px; color: #9aa8a0; margin-top: 18px; }
+</style>
 </head>
-<body class="zl-newbie-page">
-
-<header class="zl-topbar">
-  <button class="zl-m-back" id="zlMBack" type="button" aria-label="返回">‹</button>
-  <div class="zl-m-prog" id="zlMProg"><b id="zlMProgTxt">第1关/共7关</b><span class="zl-bar"><i id="zlMProgFill"></i></span></div>
-  <nav class="zl-crumb" id="zlCrumb">
-    <a href="./index.html">专区</a><span class="zl-sep">›</span><span id="zlCrumbCh">第X关</span><span class="zl-sep">›</span><span class="zl-here" id="zlCrumbLes">第X节</span>
-  </nav>
-</header>
-
-<!-- 专区横幅（清新风：浅薄荷→浅天蓝渐变，右侧三步卡） -->
-<section class="zl-hero" style="background:linear-gradient(120deg,#e9f5ee 0%,#e8f1f7 100%);border-bottom:1px solid #e3ebe2;padding:22px 16px 20px;">
-  <div style="max-width:1240px;margin:0 auto;display:flex;gap:20px;flex-wrap:wrap;align-items:stretch;">
-    <div style="flex:1 1 320px;min-width:0;">
-      <div style="font-size:24px;font-weight:900;color:#2b3a31;">资料分析 · <span style="color:#3e9b6e;">菜鸟专区</span></div>
-      <div style="font-size:14px;color:#7d8a80;margin-top:6px;">不用精算，不堆公式。只练三件事：<b style="color:#3e9b6e;">找对、列对、算前两位</b>。</div>
-      <div style="font-size:13px;color:#7d8a80;margin-top:10px;background:#ffffff;border:1px dashed #cfe3d6;border-radius:10px;padding:8px 12px;display:inline-block;">成哥陪跑：每天一关，先把资料分析最容易拿的分拿稳。</div>
-    </div>
-    <div style="flex:1 1 300px;min-width:0;background:#ffffff;border:1px solid #e3ebe2;border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(62,155,110,.06);">
-      <div style="font-size:13px;font-weight:800;color:#2b3a31;margin-bottom:8px;">右侧三步（每题都这么走）</div>
-      <ol style="list-style:none;font-size:13.5px;color:#4b5a50;display:grid;gap:6px;">
-        <li><b style="color:#3e9b6e;">1）先圈数：</b>时间 / 主体 / 单位 / 累计或当月</li>
-        <li><b style="color:#3e9b6e;">2）再定式：</b>只认最基础那一个式子</li>
-        <li><b style="color:#3e9b6e;">3）再速算：</b>截位直除，算前两位就停</li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<main class="zl-bench">
-  <!-- 菜鸟路线条（跨三栏） -->
-  <div class="zl-routebar" id="zlRouteBar">
-    <span class="zl-rb-tag">菜鸟保底层</span>
-    <span class="zl-rb-item" id="zlRbRoute">7关路线</span>
-    <span class="zl-rb-item" id="zlRbCur">当前第1关</span>
-    <span class="zl-rb-item" id="zlRbDone">已完成0/7</span>
-    <span class="zl-rb-item" id="zlRbTime">本关预计6分钟</span>
-    <span class="zl-rb-goal" id="zlRbGoal">通关目标：加载中…</span>
-  </div>
-
-  <!-- 左栏：通关地图（7关） -->
-  <aside class="zl-col-map">
-    <div class="zl-map-head"><b id="zlMapCur">当前为第X关</b><span id="zlMapCond">通关条件：随堂题全对即通关（视频看完效果更好，不卡通关）</span></div>
-    <div class="zl-map-list" id="zlMapList"></div>
-  </aside>
-
-  <!-- 中栏：步骤条 + 视频 + 讲义/随堂题 -->
-  <section class="zl-col-main">
-    <div class="zl-onething" id="zlOneThing"></div>
-    <div class="zl-flowbar" id="zlFlowbar">
-      <span class="zl-f zl-f-on" data-f="1">① 看讲义 / 看视频</span><span class="zl-f-arrow">→</span>
-      <span class="zl-f" data-f="2">② 做随堂题</span><span class="zl-f-arrow">→</span>
-      <span class="zl-f" data-f="3">③ 通关解锁下一关</span>
-    </div>
-    <div class="zl-layer-hint" id="zlLayerHint">保底层 = 先保证基础题不丢分，不追求偏难速算；通关后还有延伸层帮你提速。</div>
-    <div class="zl-tabs" id="zlTabs">
-      <button type="button" data-t="handout" class="zl-on">讲义</button>
-      <button type="button" data-t="quiz">随堂题</button>
-      <button type="button" data-t="ana" id="zlTabAna" style="display:none">解析</button>
-    </div>
-
-    <div class="zl-qcard zl-handout" id="zlHandoutPane">
-      <div class="zl-qno">本节讲义</div>
-      <div class="zl-rich" id="zlHandoutBody">讲义随本节内容加载…</div>
-      <div class="zl-act-wrap"><button class="zl-act-btn zl-go" id="zlHandoutGo" type="button">我已看懂，去做随堂题 →</button></div>
-    </div>
-
-    <div class="zl-qcard" id="zlQuizPane" style="display:none">
-      <div class="zl-qno" id="zlQNo">随堂题 1/1</div>
-      <div class="zl-material" id="zlQMat" style="display:none"><span class="zl-mat-tag">材料局部</span><div id="zlQMatBody"></div></div>
-      <div class="zl-stem" id="zlQStem">加载中…</div>
-      <div class="zl-opts" id="zlQOpts"></div>
-      <div class="zl-qfeed" id="zlQFeed"></div>
-      <div class="zl-cond-hint" id="zlCondHint"></div>
-      <div class="zl-act-wrap"><button class="zl-act-btn" id="zlActBtn" disabled>请选择答案</button></div>
-    </div>
-
-    <div class="zl-read-card" id="zlReadCard" style="display:none">
-      <div class="zl-qno">瞭望层 · 只读</div>
-      <div id="zlReadBody"></div>
-    </div>
-
-    <div class="zl-vcard">
-      <div class="zl-vbox" id="zlVbox">
-        <button class="zl-vplay" id="zlVplay" type="button" aria-label="播放">▶</button>
-        <span class="zl-ph-t" id="zlVph">视频占位 · 正式版配讲解视频</span>
-      </div>
-      <div class="zl-vctrl">
-        <span id="zlVTime">0:00 / 2:00</span>
-        <span class="zl-bar"><i id="zlVFill"></i></span>
-        <span id="zlVPeak">峰值0%</span>
-      </div>
-      <div class="zl-segbar" id="zlSegbar"></div>
-    </div>
-  </section>
-
-  <!-- 右栏：引导式解析（默认折叠，不会再点开） -->
-  <aside class="zl-col-ana" id="zlAnaCol">
-    <div class="zl-ana-fold">
-      <button class="zl-ana-toggle" id="zlAnaToggle" type="button">不会点这里：引导式解析 ▸</button>
-      <div class="zl-ana-body" id="zlAnaBody" style="display:none">
-        <div class="zl-ana" id="zlAnaPanel"></div>
-      </div>
-    </div>
-  </aside>
-</main>
-
-<!-- 手机底部固定主按钮 -->
-<div class="zl-m-act" id="zlMAct"><button class="zl-act-btn" id="zlMActBtn" disabled>请选择答案</button></div>
-
-<!-- 手机解析抽屉 -->
-<div class="zl-drawer" id="zlDrawer">
-  <div class="zl-d-grab"></div>
-  <button class="zl-d-close" id="zlDClose" type="button" aria-label="收起">✕</button>
-  <div id="zlDrawerBody"></div>
-</div>
-
-<!-- 沉浸提示 / 通关弹窗 -->
-<div class="zl-veil" id="zlVeil"><div class="zl-imm" id="zlVeilTxt"></div></div>
-<div class="zl-veil" id="zlPassVeil">
-  <div class="zl-modal">
-    <b>🎉 闯关成功</b>
-    <p id="zlPassTxt">+5 积分已入账，下一关已点亮。</p>
-    <p id="zlPassStat" style="font-size:12.5px;color:#3e9b6e;"></p>
-    <button type="button" id="zlPassNext">进入下一关 →</button>
-    <button type="button" id="zlPassStay">留在本关</button>
-  </div>
-</div>
-
-<!-- 首次进入三步引导 -->
-<div class="zl-tour" id="zlTour">
-  <b>第一次来？三步上手</b>
-  <ol>
-    <li>左边：看 7 关路线，知道自己学到哪了</li>
-    <li>中间：先看讲义、看视频，再做随堂题</li>
-    <li>右边：不会的时候，再点开引导式解析</li>
-  </ol>
-  <button type="button" id="zlTourOk">知道了，开始</button>
-</div>
-
-<div class="zl-toast" id="zlToast"></div>
-
-<script src="../js/flags.js?v=1"></script><!-- P0 功能开关 -->
-<script src="../assets/yc-action.js?v=1"></script><!-- P0：通关写 ycAct('newbie')，首页今日动作卡亮起 -->
-<script src="./js/ziliao-newbie.js?v=4"></script>
-<script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=11" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=11';document.head.appendChild(s);"></script>
-<script defer src="./assets/yc-floatbar.js?v=1"></script><!-- 右侧悬浮工具条：放到桌面/联系客服 -->
-<script src="./assets/yc-pc-frame.js?v=8" defer></script>
+<body>
+  <main class="card">
+    <div class="icon">🔧</div>
+    <h1>菜鸟专区<span>正在升级</span></h1>
+    <p class="msg">预计今晚 <b>21:00</b> 维护完毕，<br>给大家带来全新版本，敬请期待！</p>
+    <div class="bar"><i></i></div>
+    <a class="back" href="./index.html">返回首页</a>
+    <p class="tip">升级期间不影响站内其他功能使用</p>
+  </main>
 </body>
 </html>
