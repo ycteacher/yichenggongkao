@@ -34,6 +34,7 @@
     ['专项练习', '#/special'],
     ['模考大赛', null, './mokao.html'],
     ['积分商城', null, './jifen.html'],
+    ['记忆游戏', null, './youxi.html'],
     ['个人中心', '#/me']
   ];
 
@@ -132,6 +133,7 @@
       { u: './renwu.html', ic: '📖', t: '公考人物志' },
       { r: 'plan', ic: '🗓️', t: '学习计划' },
       { r: 'ai-chat', ic: '🤖', t: 'AI聊天' },
+      { u: './youxi.html', ic: '🎮', t: '记忆游戏' },
       { u: './interview.html', ic: '🎤', t: '面试专区' }
     ] },
     { t: '申论', items: [
@@ -210,18 +212,34 @@
     var tryInject = function () {
       var nav = document.querySelector('.yc-hd .yc-nav') || document.querySelector('.yc-topbar');
       if (!nav) return false;
-      if (nav.getAttribute('data-yc-jifen') === '1') return true;
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'yc-nav-a';
-      b.textContent = '积分商城';
-      b.setAttribute('data-href', './jifen.html');
-      b.addEventListener('click', function () {
-        location.href = this.getAttribute('data-href');
-      });
-      nav.appendChild(b);
-      nav.setAttribute('data-yc-jifen', '1');
-      return true;
+      var done = true;
+      /* 积分商城按钮（12-22站长令） */
+      if (nav.getAttribute('data-yc-jifen') !== '1') {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'yc-nav-a';
+        b.textContent = '积分商城';
+        b.setAttribute('data-href', './jifen.html');
+        b.addEventListener('click', function () {
+          location.href = this.getAttribute('data-href');
+        });
+        nav.appendChild(b);
+        nav.setAttribute('data-yc-jifen', '1');
+      }
+      /* 记忆游戏按钮（12-22站长令：益智小游戏合集统称记忆游戏，挂工具栏） */
+      if (nav.getAttribute('data-yc-youxi') !== '1') {
+        var y = document.createElement('button');
+        y.type = 'button';
+        y.className = 'yc-nav-a';
+        y.textContent = '记忆游戏';
+        y.setAttribute('data-href', './youxi.html');
+        y.addEventListener('click', function () {
+          location.href = this.getAttribute('data-href');
+        });
+        nav.appendChild(y);
+        nav.setAttribute('data-yc-youxi', '1');
+      }
+      return done;
     };
     if (tryInject()) return;
     var n = 0;

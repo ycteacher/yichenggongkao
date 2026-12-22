@@ -194,6 +194,17 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     return bar;
   }
 
+  /* ---------- 记忆游戏横条（12-22站长令：益智小游戏合集统称记忆游戏，挂工具栏，直达 youxi.html） ---------- */
+  function buildYouxiBar() {
+    var bar = el('div', 'ycmb-youxi-bar');
+    bar.innerHTML = '<span class="ic">🧠</span>' +
+      '<div class="tx"><b>记忆游戏 · 每天玩几分钟</b>' +
+      '<span class="sub">舒尔特方格 / 心算 / 24点 / 翻牌配对…</span></div>' +
+      '<span class="go">去开玩 ›</span>';
+    bar.addEventListener('click', function () { location.href = './youxi.html'; });
+    return bar;
+  }
+
   /* ---------- 「我们是谁」横幅（12-18站长令：与PC端 buildWhoBar 同款，手机端独立实现） ---------- */
   function buildWhoBar() {
     var whoBar = el('section', 'yc-who-bar ycmb-who-bar');
@@ -243,6 +254,9 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
 
     /* 积分商城横条（12-22站长令：手机端此前无任何可见入口，置顶补显眼入口，直达 jifen.html） */
     home.appendChild(buildJifenBar());
+
+    /* 记忆游戏横条（12-22站长令：益智小游戏合集统称记忆游戏，直达 youxi.html） */
+    home.appendChild(buildYouxiBar());
 
     /* 打卡大卡 */
     var card = el('div', 'ycmb-checkin-card');
@@ -531,6 +545,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     ]},
     { title: '工具与手册', items: [
       { ic: '🪙', t: '积分商城', u: './jifen.html' },
+      { ic: '🎮', t: '记忆游戏', u: './youxi.html' },
       { ic: '⚡', t: '速算特训', e: '速算特训' },
       { ic: '📝', t: '我的笔记', e: '我的笔记' },
       { ic: '🔍', t: '母题拆解', e: '母题拆解手册' },
