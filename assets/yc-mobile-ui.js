@@ -22,16 +22,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
   var lsGet = function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
   var lsSet = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
-  /* TEMP-LIVE-ZONE：管理员账号判定（18521094888 的 md5 前16位），供临时直播专区入口显隐用 */
-  function isAdminAccount() {
-    try {
-      var a = lsGet('yicheng-gk-account-v1');
-      if (a && a.md5 && String(a.md5).slice(0, 16) === 'e7be8d95e5fe5a73') return true;
-      var m = document.cookie.match(/(?:^|;\s*)ycgk\.acc\.v1=([^;]*)/);
-      if (m) { try { var c = JSON.parse(decodeURIComponent(m[1])); if (c && c.md5 && String(c.md5).slice(0, 16) === 'e7be8d95e5fe5a73') return true; } catch (e) {} }
-    } catch (e) {}
-    return false;
-  }
+  /* 12-23站长令：临时直播刷题专区已撤，管理员判定函数随入口一并移除 */
 
 
   /* ---------- 原入口查找（点击代理） ---------- */
@@ -147,11 +138,11 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
   var GRID4 = [
     { t: '专项练习', d: '选模块·定题量·开练', ic: '🎯', fn: function () { proxyEntry('开始今天的练习'); } },
     { t: '申论练习', d: '归纳·分析·公文·大作文', ic: '📝', fn: function () { proxyEntry('申论练习'); } },
-    { t: '模考大赛', d: '12月20日 17:00 开考', ic: '🏆', fn: function () { leaveHome(); viaHome(function () { return findEntry('模考大赛'); }); } },
+    { t: '模考大赛', d: '全真模拟 · 练考试节奏', ic: '🏆', fn: function () { leaveHome(); viaHome(function () { return findEntry('模考大赛'); }); } },
     { t: '速算特训', d: '草稿验算 + AI 圈错', ic: '⚡', fn: function () { proxyEntry('速算特训'); } }
   ];
 
-  /* ---------- 模考大赛横条（12-20站长令：置顶+进入考场直达，与PC端 yc-mock-card 同款信息） ---------- */
+  /* ---------- 模考大赛横条（12-20站长令：置顶+进入考场直达；12-23站长令：模考已结束，入口已撤，函数保留备查） ---------- */
   function buildMockBar() {
     var bar = el('div', 'ycmb-mock-bar');
     bar.innerHTML = '<span class="ic">🏆</span>' +
@@ -235,8 +226,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
       setTimeout(function () { refs.card.style.transform = ''; }, 220);
     });
 
-    /* 模考大赛横条（12-20站长令：置顶第一位，含进入考场直达入口） */
-    home.appendChild(buildMockBar());
+    /* 12-23站长令：过期模考横条整条撤下（第二次模考12-20已结束，不展示"已截止"），buildMockBar 停用保留备查 */
 
     /* 「我们是谁」横幅（12-18站长令：手机端应用主页顶部，与PC三处触发对齐，点击直达团队页） */
     home.appendChild(buildWhoBar());
@@ -338,14 +328,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     nb.querySelector('.zl').addEventListener('click', function () { location.href = './ziliao-newbie.html'; });
     home.appendChild(nb);
 
-    /* TEMP-LIVE-ZONE-BEGIN（临时直播刷题专区，仅管理员账号可见；用完整段删除即可撤下） */
-    if (isAdminAccount()) {
-      var lz = el('button', 'ycmb-wide ycmb-live', '<span class="ic">🔴</span><span class="tx"><span class="nm">直播刷题专场</span><span class="ct">国考标准卷 135题 · 直播投屏专用</span></span><span class="ar">›</span>');
-      lz.type = 'button';
-      lz.addEventListener('click', function () { location.href = './live-zone.html'; });
-      home.appendChild(lz);
-    }
-    /* TEMP-LIVE-ZONE-END */
+    /* 12-23站长令：临时直播刷题专区入口整个删掉（直播用完了，不是隐藏） */
 
     /* 视频讲解专区（2026-12-12 站长令：手机版视频入口藏太深，放到首页显眼位） */
     var vd = el('button', 'ycmb-wide', '<span class="ic">🎬</span><span class="tx"><span class="nm">视频讲解专区</span><span class="ct">亿成老师精讲课 · 逐题配音讲解</span></span><span class="ar">›</span>');
