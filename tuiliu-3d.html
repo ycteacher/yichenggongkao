@@ -154,6 +154,7 @@ if('serviceWorker' in navigator){var __swr=false;navigator.serviceWorker.addEven
     <button class="mode" data-mode="cut">立体切割</button>
     <button class="mode" data-mode="view">三视图</button>
     <button class="mode drill" data-mode="drill">真题演练</button>
+    <button class="mode drill" data-mode="qbank">图推题库</button>
   </div>
   <button class="ai-quick" id="aiQuick">📷 上传题图<small>AI拆解3D关系</small></button>
 </div>
@@ -233,6 +234,22 @@ if('serviceWorker' in navigator){var __swr=false;navigator.serviceWorker.addEven
         <button class="btn ghost" id="resetBtn">重新开始</button>
       </div>
     </div>
+    <div class="card" id="sideQB" style="display:none">
+      <div class="card-h">题库进度<span class="right-tip" id="qbStat">加载中…</span></div>
+      <div class="progress" id="qbBarwrap" style="height:6px;background:#efe9da;border-radius:999px;overflow:hidden;margin:10px 16px 4px"><div id="qbBar" style="height:100%;width:0;background:#15803D;transition:width .3s"></div></div>
+      <div style="padding:0 16px 12px;font-size:12px;color:var(--sub)" id="qbStatLine"></div>
+    </div>
+    <div class="card" id="sideQBq" style="display:none">
+      <div class="card-h" id="qbTitle">题库加载中…</div>
+      <div class="stem" id="qbStem" style="display:none"></div>
+      <div class="netbox" id="qbFig" style="line-height:0"></div>
+      <div class="opts" id="qbOpts"></div>
+      <div class="explain" id="qbExplain"></div>
+      <div class="btnrow">
+        <button class="btn ghost" id="qbPrev">上一题</button>
+        <button class="btn" id="qbNext">下一题</button>
+      </div>
+    </div>
   </div>
 </div>
 <div class="foot-note">对照题图，动手验证空间判断 · 技巧：先定「基准面」，再数对面<br>
@@ -249,7 +266,8 @@ var MODES = {
   assemble:{title:'立体拼合工作台', tip:'观察缺口，选组件试拼，放对自动补全'},
   cut:     {title:'立体切割工作台', tip:'拖动滑杆转动切面，实时看截面形状'},
   view:    {title:'三视图工作台', tip:'旋转立体，实时对照主视/俯视/左视'},
-  drill:   {title:'真题演练', tip:'12 道展开图真题，选答案看解析'}
+  drill:   {title:'真题演练', tip:'12 道展开图真题，选答案看解析'},
+  qbank:   {title:'图推题库 · 371题', tip:'全站图推真题，选答案看解析'}
 };
 var curMode = 'fold', curQ = 0;
 var drillState = {answered:[], done:0, correct:0};
@@ -1059,6 +1077,125 @@ document.getElementById('studyBtn').onclick = function(){
   showToast('第 ' + (curQ+1) + ' 题已带到' + MODES[m].title + '，研究完回真题演练作答');
 };
 
+/* ==================== 图推题库（371题，已核验） ==================== */
+var QB = { list: [], loaded: false, idx: 0 };
+function qbProgress(){
+  try { var po = JSON.parse(localStorage.getItem('yc-quiz-progress-v2') || 'null'); if (po && po.done) return po; } catch(e){}
+  return { done: {} };
+}
+function qbRecord(q, ok){
+  try {
+    var po = qbProgress();
+    var d = po.done[q.id] || { c: 0, w: 0 };
+    if (ok) d.c = (d.c || 0) + 1; else d.w = (d.w || 0) + 1;
+    po.done[q.id] = d;
+    localStorage.setItem('yc-quiz-progress-v2', JSON.stringify(po));
+    /* 与主站做题口径一致：同步学习统计 */
+    var st = JSON.parse(localStorage.getItem('yicheng-gk-study-v1') || 'null') || {};
+    var td = new Date();
+    var ymd = td.getFullYear() + '-' + (td.getMonth() + 1) + '-' + td.getDate();
+    if (st.todayDate !== ymd) { st.todayAnswered = 0; st.todayCorrect = 0; st.todayDate = ymd; }
+    st.totalAnswered = (st.totalAnswered || 0) + 1;
+    if (ok) st.totalCorrect = (st.totalCorrect || 0) + 1;
+    st.todayAnswered = (st.todayAnswered || 0) + 1;
+    if (ok) st.todayCorrect = (st.todayCorrect || 0) + 1;
+    if (!st.moduleProgress || typeof st.moduleProgress !== 'object') st.moduleProgress = {};
+    var mp = st.moduleProgress[q.module] || { answered: 0, correct: 0 };
+    mp.answered = (mp.answered || 0) + 1;
+    if (ok) mp.correct = (mp.correct || 0) + 1;
+    st.moduleProgress[q.module] = mp;
+    if (!ok) {
+      var wq = Array.isArray(st.wrongQuestions) ? st.wrongQuestions : [];
+      if (wq.indexOf(q.id) < 0) { wq.push(q.id); st.wrongQuestions = wq.slice(-200); }
+    }
+    localStorage.setItem('yicheng-gk-study-v1', JSON.stringify(st));
+  } catch(e){}
+}
+function qbAnswered(q){ var d = qbProgress().done[q.id]; return !!(d && ((d.c || 0) + (d.w || 0) > 0)); }
+function qbEnter(){
+  if (QB.loaded) { qbRender(); return; }
+  document.getElementById('qbTitle').textContent = '题库加载中…';
+  var sc = document.createElement('script');
+  sc.src = './assets/qk-tuitui-135.js';
+  sc.onload = function(){
+    var qs = [];
+    try {
+      (window.YC_MORE_QBANKS || []).forEach(function(arr){
+        (arr || []).forEach(function(q){ if (q && q.module === 'tuitui' && !qs.some(function(x){ return x.id === q.id; })) qs.push(q); });
+      });
+    } catch(e){}
+    qs.sort(function(a,b){ return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; });
+    QB.list = qs; QB.loaded = true;
+    /* 跳到第一道没答过的题 */
+    for (var i = 0; i < qs.length; i++) { if (!qbAnswered(qs[i])) { QB.idx = i; break; } }
+    qbRender();
+  };
+  sc.onerror = function(){ document.getElementById('qbTitle').textContent = '题库加载失败，请刷新重试'; };
+  document.body.appendChild(sc);
+}
+function qbRender(){
+  var qs = QB.list;
+  if (!qs.length) return;
+  if (QB.idx >= qs.length) QB.idx = 0;
+  var q = qs[QB.idx];
+  var done = 0;
+  for (var i = 0; i < qs.length; i++) if (qbAnswered(qs[i])) done++;
+  document.getElementById('qbBar').style.width = Math.round(done / qs.length * 100) + '%';
+  document.getElementById('qbStat').textContent = '已答 ' + done + ' / ' + qs.length;
+  document.getElementById('qbStatLine').textContent = '进度自动保存，与主站刷题记录同步';
+  document.getElementById('qbTitle').textContent = '第 ' + (QB.idx + 1) + ' 题 / 共 ' + qs.length + ' 题';
+  var stem = document.getElementById('qbStem');
+  stem.style.display = q.prompt ? '' : 'none';
+  stem.textContent = q.prompt || '';
+  document.getElementById('qbFig').innerHTML = q.fig || '';
+  var box = document.getElementById('qbOpts'); box.innerHTML = '';
+  var L = ['A','B','C','D'];
+  var answered = qbAnswered(q);
+  q.options.forEach(function(o, k){
+    var d = document.createElement('div'); d.className = 'opt';
+    d.textContent = L[k] + '. ' + o;
+    if (!answered) d.onclick = function(){ qbAnswer(k, d); };
+    box.appendChild(d);
+  });
+  var ex = document.getElementById('qbExplain');
+  ex.innerHTML = '<b>解析：</b>' + (q.explanation || '暂无解析');
+  if (answered) {
+    var d0 = qbProgress().done[q.id];
+    var ok = (d0.c || 0) > (d0.w || 0);
+    ex.classList.add('on');
+    document.querySelectorAll('#qbOpts .opt').forEach(function(o, i){
+      o.classList.add('on');
+      if (i === q.answer) o.classList.add('ok'); else if (ok === false && i === q.answer) o.classList.add('bad');
+    });
+  } else ex.classList.remove('on');
+  document.getElementById('qbPrev').disabled = (QB.idx === 0);
+  document.getElementById('qbNext').textContent = (QB.idx === qs.length - 1) ? '回到开头' : '下一题';
+}
+function qbAnswer(k, el){
+  var q = QB.list[QB.idx];
+  if (qbAnswered(q)) return;
+  var ok = (k === q.answer);
+  qbRecord(q, ok);
+  document.querySelectorAll('#qbOpts .opt').forEach(function(o, i){
+    o.classList.add('on');
+    if (i === q.answer) o.classList.add('ok'); else if (i === k) o.classList.add('bad');
+    o.onclick = null;
+  });
+  document.getElementById('qbExplain').classList.add('on');
+  qbRenderStat();
+}
+function qbRenderStat(){
+  var qs = QB.list, done = 0;
+  for (var i = 0; i < qs.length; i++) if (qbAnswered(qs[i])) done++;
+  document.getElementById('qbBar').style.width = Math.round(done / qs.length * 100) + '%';
+  document.getElementById('qbStat').textContent = '已答 ' + done + ' / ' + qs.length;
+}
+document.getElementById('qbPrev').onclick = function(){ if (QB.idx > 0) { QB.idx--; qbRender(); } };
+document.getElementById('qbNext').onclick = function(){
+  if (QB.idx < QB.list.length - 1) { QB.idx++; qbRender(); }
+  else { QB.idx = 0; qbRender(); }
+};
+
 /* ==================== 模式切换 ==================== */
 function setMode(id){
   curMode = id;
@@ -1069,6 +1206,7 @@ function setMode(id){
   document.getElementById('stageTitle').innerHTML = info.title + '<span class="right-tip">'+info.tip+'</span>';
   var isFold = (id === 'fold'), isDrill = (id === 'drill');
   var isCut = (id === 'cut'), isView = (id === 'view'), isAsm = (id === 'assemble');
+  var isQb = (id === 'qbank');
   document.getElementById('tplRow').style.display = isFold ? '' : 'none';
   document.getElementById('labelRow').style.display = isFold ? '' : 'none';
   document.getElementById('oppDemoRow').style.display = isFold ? 'flex' : 'none';
@@ -1081,6 +1219,8 @@ function setMode(id){
   document.getElementById('sideK').style.display = isCut ? '' : 'none';
   document.getElementById('sideDrill').style.display = isDrill ? '' : 'none';
   document.getElementById('sideQ').style.display = isDrill ? '' : 'none';
+  document.getElementById('sideQB').style.display = isQb ? '' : 'none';
+  document.getElementById('sideQBq').style.display = isQb ? '' : 'none';
   document.getElementById('aiBubble').classList.toggle('on', isAsm);
   document.getElementById('stageBadge').style.display = isAsm ? '' : 'none';
   document.getElementById('stageBigTitle').style.display = isAsm ? '' : 'none';
@@ -1090,13 +1230,15 @@ function setMode(id){
     assemble:'画布中央是拆成三块的 2×2×2 正方体（<b>蓝色底座 + 绿色 L 形上层 + 橙色补角方块</b>）。先观察各部件的连接位置，再从右侧「拼合部件」逐块点击放入——<b>全部免费，点对自动拼入</b>。也可以拖拽旋转，从不同角度确认。',
     cut:'拖动三个滑杆改变切面的角度和位置，<b>实时观察截面形状</b>。试试：水平切出正方形 → 斜切过三条棱出三角形 → 斜切六条棱出六边形。',
     view:'拖拽旋转立体，对照右侧<b>主视 / 俯视 / 左视</b>三个实时投影。想一想：从每个方向看，哪些方块被「压扁」重叠了？',
-    drill:'12 道展开图真题。卡住了就点「带题去研究」，回上面的工作台把这题折一折、转一转——<b>方法自己找出来的才记得牢</b>。'
+    drill:'12 道展开图真题。卡住了就点「带题去研究」，回上面的工作台把这题折一折、转一转——<b>方法自己找出来的才记得牢</b>。',
+    qbank:'全站图推真题 371 道，做完一题记一题进度。看图找规律，选完看解析——<b>错题回头再折一折、转一转</b>。'
   }[id];
   if (isFold){ loadTpl(curTpl); }
   else if (isAsm){ loadAsm(); }
   else if (isCut){ buildCut(); }
   else if (isView){ loadView(curView); loadQ3(); }
   else if (isDrill){ clearScene(); renderQ(curQ); }
+  else if (isQb){ clearScene(); qbEnter(); }
 }
 document.querySelectorAll('#modes .mode').forEach(function(b){
   b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); });
