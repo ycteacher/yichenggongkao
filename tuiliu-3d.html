@@ -121,7 +121,7 @@ if('serviceWorker' in navigator){var __swr=false;navigator.serviceWorker.addEven
   .study-hint .cbtn{font-size:12px;padding:5px 10px}
   .study-tip{font-size:11.5px;color:#a89f92}
   .btnrow{display:flex;gap:10px;padding:14px 16px 16px}
-  .btn{background:linear-gradient(135deg,#e8b04b,#c8102e);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:14px;font-weight:800;cursor:pointer}
+  .btn{background:linear-gradient(135deg,#e8b04b,#c8102e);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
   .btn:disabled{opacity:.5;cursor:wait}
   .btn.ghost{background:#f4efe6;color:var(--ink)}
   /* 进度 */
@@ -143,6 +143,7 @@ if('serviceWorker' in navigator){var __swr=false;navigator.serviceWorker.addEven
     .ai-quick{padding:7px 14px;font-size:13px;margin-left:0}
   }
 </style>
+<link rel="stylesheet" href="./assets/yc-pc-frame.css?v=2">
 </head>
 <body>
 <div class="topbar">
@@ -1153,7 +1154,10 @@ function qbRender(){
   var answered = qbAnswered(q);
   q.options.forEach(function(o, k){
     var d = document.createElement('div'); d.className = 'opt';
-    d.textContent = L[k] + '. ' + o;
+    /* 图推题选项本身就是字母（选项图画在题图里），只渲染一个字母，不再重复 */
+    var oLO = String(o).trim().toUpperCase() === L[k];
+    d.textContent = oLO ? L[k] : L[k] + '. ' + o;
+    if (oLO) { d.style.textAlign = 'center'; d.style.letterSpacing = '1px'; }
     if (!answered) d.onclick = function(){ qbAnswer(k, d); };
     box.appendChild(d);
   });
@@ -1442,5 +1446,6 @@ loadTpl(0);
 })();
 </script>
 <script defer src="./assets/yc-floatbar.js?v=1"></script><!-- 右侧悬浮工具条：放到桌面/联系客服 -->
+<script src="./assets/yc-pc-frame.js?v=9" defer></script>
 </body>
 </html>

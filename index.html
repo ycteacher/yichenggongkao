@@ -5115,7 +5115,9 @@ document.addEventListener('click', function(e){
     function render(){
       var q=qs[idx],opts2='',letters=['A','B','C','D'];
       for(var i=0;i<q.options.length;i++){
-        opts2+='<div class="yc-ob-opt'+(answers[idx]===i?' sel':'')+'" data-o="'+i+'"><span class="k">'+letters[i]+'</span><span>'+esc(q.options[i])+'</span></div>';
+        /* 图推题选项本身就是字母（选项图画在题图里），只渲染一个字母，不再重复 */
+        var oLO=String(q.options[i]).trim().toUpperCase()===letters[i];
+        opts2+='<div class="yc-ob-opt'+(answers[idx]===i?' sel':'')+'" data-o="'+i+'"><span class="k">'+letters[i]+'</span>'+(oLO?'':'<span>'+esc(q.options[i])+'</span>')+'</div>';
       }
       var pct=Math.round((idx)/qs.length*100);
       var cdHtml='';
@@ -8917,7 +8919,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
             '<div class="yc-tt-ex-q">' + esc(q.prompt) + '</div>' + (q.fig ? '<div class="yc-tt-fig">' + q.fig + '</div>' : '');
           var letters = ['A', 'B', 'C', 'D'];
           q.options.forEach(function (o, i) {
-            var b = el('button', 'yc-tt-opt' + (picks[idx] === i ? ' sel' : ''), '<span>' + letters[i] + '</span><span>' + esc(o) + '</span>');
+            /* 图推题选项本身就是字母（选项图画在题图里），只渲染一个字母，不再重复 */
+            var oLO = String(o).trim().toUpperCase() === letters[i];
+            var b = el('button', 'yc-tt-opt' + (picks[idx] === i ? ' sel' : ''), oLO ? '<span style="font-weight:800;letter-spacing:1px">' + letters[i] + '</span>' : ('<span>' + letters[i] + '</span><span>' + esc(o) + '</span>'));
             b.type = 'button';
             b.addEventListener('click', function () { picks[idx] = i; Array.prototype.forEach.call(card.querySelectorAll('.yc-tt-opt'), function (x, j) { x.classList.toggle('sel', j === i); }); });
             card.appendChild(b);
@@ -8927,6 +8931,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
           if (idx > 0) {
             var prev = el('button', 'yc-tt-ex-btn', '‹ 上一题');
             prev.type = 'button';
+            /* 与下一题按钮同高同款，不再被挤成竖条 */
+            prev.style.cssText = 'flex:none;white-space:nowrap;padding:12px 24px;font-size:14px;border-radius:12px';
             prev.addEventListener('click', function () { idx--; renderQ(); });
             nav.appendChild(prev);
           }
@@ -9638,7 +9644,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var opts = el('div');
     var picked = {};
     q.options.forEach(function (opt, oi) {
-      var b = el('button', 'yc-opt', '<span class="yc-opt-key">' + 'ABCD'[oi] + '</span>' + opt);
+      /* 图推题选项本身就是字母（选项图画在题图里），只渲染字母徽标，不再重复 */
+      var oLO = String(opt).trim().toUpperCase() === 'ABCD'[oi];
+      var b = el('button', 'yc-opt', '<span class="yc-opt-key">' + 'ABCD'[oi] + '</span>' + (oLO ? '' : opt));
       b.type = 'button';
       b.addEventListener('click', function () {
         if (quiz.answered) return;
