@@ -114,6 +114,36 @@
   .hanoi-ctl{ display:flex; gap:10px; justify-content:center; margin-top:14px; }
   .hanoi-ctl button{ padding:12px 20px; border-radius:10px; border:1px solid var(--line); background:#fff;
         font-size:14px; cursor:pointer; min-height:44px; }
+  /* ===== 手机端：≤767px，紧凑布局 + 触控优化 ===== */
+  @media (max-width:767px){
+    .top{ padding:14px 4px 16px; gap:10px; }
+    .top .logo{ width:40px; height:40px; font-size:21px; border-radius:12px; }
+    .top h1{ font-size:18px; }
+    .top .slogan{ font-size:12px; }
+    .top .back{ padding:8px 14px; font-size:13px; min-height:38px; }
+    .hero .d1{ width:160px; height:160px; top:-80px; right:-60px; }
+    .hero .d3{ display:none; }
+    .hub-grid{ gap:10px; margin-top:12px; }
+    .gcard{ padding:14px 12px; border-radius:14px; gap:10px; }
+    .gcard .ic{ width:46px; height:46px; font-size:24px; border-radius:12px; }
+    .gcard b{ font-size:15px; }
+    .gcard span{ font-size:12.5px; }
+    .gcard .best:empty{ display:none; }
+    .panel{ padding:16px 12px; border-radius:14px; }
+    .ghead{ padding:12px 0 8px; }
+    .ghead b{ font-size:16px; }
+    .ghead .bk{ padding:8px 12px; font-size:13px; min-height:38px; }
+    .desc{ font-size:13px; margin-bottom:10px; }
+    .stat{ gap:12px; font-size:13px; margin-bottom:10px; }
+    .stat b{ font-size:16px; }
+    .stroop-word{ font-size:40px; padding:18px 0; }
+    .math-q{ font-size:32px; padding:16px 0; }
+    .g24-nums button{ width:52px; height:52px; font-size:19px; }
+    .g24-exp{ font-size:18px; }
+    .g24-ops button{ padding:11px 0; font-size:17px; }
+    .peg{ min-height:150px; }
+    .hub-tip{ margin-top:14px; font-size:12px; }
+  }
   /* ===== 平板端：768–1023px，两列大厅 ===== */
   @media (min-width:768px) and (max-width:1023px){
     .wrap{ padding:0 22px 48px; }
