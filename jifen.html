@@ -363,6 +363,9 @@
     }catch(e){}
     return null;
   }
+  /* Crockford Base32，与站内邀请体系一致；必须定义在下方立即执行的初始化之前（v25 修复：原位置在后段，首跑时还是 undefined，numToCode 直接报错） */
+  var INV_ALPHABET='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  function numToCode(n){ var s=''; do{ s=INV_ALPHABET[n%32]+s; n=Math.floor(n/32); }while(n>0); return s; }
   (function(){
     var el=document.getElementById('myPts');
     var acc=getAcc();
@@ -441,8 +444,6 @@
     if(v){ el.textContent='🎖️ 已识别：'+v+' · 商城礼遇已生效'; el.classList.remove('none'); }
   }
   /* ---------- 拉新：专属邀请码 + 实时战绩 + 六六大顺VIP群 ---------- */
-  var INV_ALPHABET='0123456789ABCDEFGHJKMNPQRSTVWXYZ'; /* Crockford Base32，与站内邀请体系一致 */
-  function numToCode(n){ var s=''; do{ s=INV_ALPHABET[n%32]+s; n=Math.floor(n/32); }while(n>0); return s; }
   function myInviteNo(){ try{ var r=JSON.parse(localStorage.getItem('yc-invite-v1')||'null'); if(r&&r.no) return r.no; }catch(e){} return 0; }
   function myInviteCode(){ var n=myInviteNo(); return n?numToCode(n):''; }
   /* 12-22 站长令：登录了就该有自己的专属邀请码，不能一直挂着「登录后生成」。
