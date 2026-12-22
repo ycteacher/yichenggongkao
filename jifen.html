@@ -127,7 +127,8 @@
   .vip-list li { font-size:13px; line-height:1.9; margin-bottom:7px; }
   .vip-list li b { color:#ffd88a; }
   .vip-teachers { display:grid; grid-template-columns:repeat(10,1fr); gap:6px; margin-top:14px; }
-  .vip-teachers .t-av { aspect-ratio:1; border-radius:50%; background:rgba(255,216,138,.15); border:1px solid rgba(255,216,138,.3); display:flex; align-items:center; justify-content:center; font-size:13px; color:#ffd88a; font-weight:800; }
+  .vip-teachers .t-av { aspect-ratio:1; border-radius:50%; background:rgba(255,216,138,.15); border:1px solid rgba(255,216,138,.3); display:flex; align-items:center; justify-content:center; font-size:13px; color:#ffd88a; font-weight:800; overflow:hidden; }
+  .vip-teachers .t-av img { width:100%; height:100%; object-fit:cover; display:block; }
   .vip-note { font-size:11px; margin-top:12px; opacity:.75; line-height:1.7; }
 
   /* ---------- 防作弊 ---------- */
@@ -384,6 +385,7 @@
       }
     }catch(e){}
     showVetBadge();
+    renderTeacherAvatars();
     initInvite();
   })();
   /* 兑换走站内账号：积分够 → 确认（实物填收货信息）→ 写入站长后台兑换订单与寄书管理 */
@@ -490,9 +492,12 @@
       bar.style.width=pct+'%';
       barLab.textContent = n>=6 ? '六六大顺！核心 VIP 群已达标，老师会主动联系你' : '再带 '+(6-n)+' 位同学，六六大顺进核心 VIP 群';
     }
-    /* 老师头像位：20 位老师，照片素材到位后替换 */
-    var tw=document.getElementById('vipTeachers');
-    if(tw){ var h=''; for(var i=1;i<=20;i++){ h+='<span class="t-av">师'+i+'</span>'; } tw.innerHTML=h; }
+  }
+  function renderTeacherAvatars(){
+    var tw=document.getElementById('vipTeachers'); if(!tw||tw.dataset.done) return;
+    tw.dataset.done='1';
+    var h=''; for(var i=1;i<=20;i++){ h+='<span class="t-av"><img src="./assets/teacher-avatar.jpg" alt="亿成老师'+i+'" loading="lazy" onerror="this.remove();this.parentNode.textContent=\'师'+i+'\'"></span>'; }
+    tw.innerHTML=h;
   }
   function myRedeems(){ try{ return JSON.parse(localStorage.getItem('yicheng-gk-redeems-v1')||'[]'); }catch(e){ return []; } }
   function deductPoints(cost,name){
