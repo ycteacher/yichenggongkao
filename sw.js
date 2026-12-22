@@ -98,7 +98,8 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v504→v505：河南专卷目录新增第二卷「河南100个知识点」（2026-12-22 站长令）——zhuanjuan.html HN_PAPERS 追加 hn-zj-02（100考点×300题六大板块：时政20/法律18/经济12/历史文化25/地理科技12/河南专章13，限时180分钟，每题配考点延伸材料与记忆口诀解析，localStorage按卷隔离断点续做）；该卷「下载文档（PDF）」加门槛：须在本卷答满20题方可下载，未答满点击弹温馨提示弹窗（好心口吻说明本站宗旨与答满20题规则，可一键去答题）；题目卷PDF已传COS核验。仅动 henan/zhuanjuan.html 与 sw.js 版本号，题目数据零改动 */
 /* v503→v504：12-22站长整改令UI批（公式修复另批上线）——①index.html落地页「常识与工具」区补「知识默写」入口（展示所有工具）；②PC侧栏改数据驱动+动态排序：打开任何模块，所在组整组提到最前、组内当前项置顶（学参考App逻辑）；③zhishi-moxie.html：顶部导航换成主站标准全局导航（主页/AI聊天/行测学习/申论学习/职测学习/综应学习，hash直达应用内页）、新增与主站同源的左侧边栏（默写置顶，平板收窄、手机隐藏走分类胶囊）、全页字体加大（知识表17px/题目32px/反馈16px等）；④assets/yc-mobile-ui.js：手机/平板新首页补「通勤必听」「河南专区」宽卡入口（12-20站长令遗留）。题目数据零改动 */
 /* v513→v514：资料分析菜鸟专区v2改版（2026-12-22 站长认可方案）——ziliao-newbie.html/js/css 三件套重构：新增7关路线条（当前关/完成数/预计用时/通关目标）、「本关只干一件事」、三步流程条（看讲义→做随堂题→通关解锁）、首次进入三步引导；通关规则对齐v3站长令：随堂题全对即通关，视频改为鼓励性小贴士不设门槛；右栏引导式解析默认折叠（公式单行不断行、关键词标签化）；通关弹窗新增本关正确率/用时/答错统计；本页隐藏右侧悬浮工具条减少分心；css/js引用版本号升v2/v4。进度键 ycgk-newbie-ziliao-progress-v1 不变，老进度无缝接续。题目数据零改动 */
-var CACHE = 'yc-static-v517';
+/* v517→v518：菜鸟专区v3纵向单列改版上线（2026-12-22晚站长令）——ziliao-newbie.html/js/css/v2.json 双通道更新，升版本号强制刷新缓存。题目数据零改动 */
+var CACHE = 'yc-static-v518';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
