@@ -18,6 +18,7 @@
 /* v468→v469：手机/平板首页新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：手机平板同步上新；yc-mobile-ui.js v3→v4）。题目数据零改动 */
 /* v467→v468：图推3D三处升级（2026-12-18 站长令）——①真题演练加「带题去研究」：卡住可把当前真题展开图带进折叠工作台自己折一折找方法，研究完回演练作答；②布局铺满：主区1180→1560px、侧栏330→352px、画布加高；③AI拆题手机/平板加「拍照识图」（capture调起相机，电脑端自动隐藏）+设备建议提示。题目数据零改动 */
 /* v466→v467：图推3D AI拆题看图通道切换自家代理（2026-12-18 站长令）——有图时改调 api.ycgongkao.top/api/ai/vision（智谱 GLM-4V-Flash，密钥仅存服务器），替代 pollinations 限速通道；前端新增 compressImg 压图（最长边1000px JPEG 0.8）控制请求体积；文字拆题通道不变。题目数据零改动 */
+/* v514→v515：资料分析菜鸟专区挂维护页（2026-12-22晚站长令：改版期间入口锁死），sw.js仅版本号+1 */
 /* v446→v447：banana横幅三处改版收尾（2026-12-18 凌晨4点站长语音令）——①修复 v446 遗留作用域bug：buildWhoBar 原声明在 if(appEntered()) 块内，主脚本为严格模式，落地页与进站必读两处调用会 ReferenceError，现提升至 SPA 外层作用域（index.html）；②手机/平板端补齐三处触发：yc-mobile-ui.js buildHome 顶部注入同款横幅（yc-mobile-ui.js v4→v5、yc-mobile-ui.css v2→v3），进站必读与落地页两处由 colMain 渲染天然覆盖移动端；③「认识一下」改红色#C0392B居中、文案重写、删「河南娃」字样（assets/yc-team-intro.js、team.html）；④修复 CACHE 常量历史污染：v443→v444 起版本注释被误拼入缓存名字符串（长达1.2万字符且大量重复），现恢复为注释并置干净缓存名 yc-static-v447；题目数据零改动 */
 /* v445→v446：首页「我们是谁」横幅升级（2026-12-18 站长令）——①whoBar 新增代码自绘温馨风 banana SVG 图标（渐变果身+棕色果柄，无AI生图）；②横幅点击由 mustread.html 改为直达 team.html 团队介绍页；③team.html 大标题改为「我们不是一群冷冰冰的机器，我们是平均5年以上教龄的真实的内容、真实的实战老师」；仅 index.html（COS线上版）与 team.html，题目数据零改动；qk-kongjian-01.js为另一会话未提交改动不随本批发布 */
 /* v436→v437：常识题库扩容第4批（2026-12-17 出题专家组日更）——新增常识分片 qk-changshi-09（经济常识 cs-jj-9001~9105 共105题、历史常识 cs-ls-9001~9110 共110题、地理常识 cs-dl-9001~9110 共110题，合计325题，module=changshi，官方通说口径）；qbank-index tt181→tt182（total 75584→75909、mergedTotal 75483→75808、changshi 15972→16297）；12-16改版后索引由 assets/index-b34.js 动态拉取 qbank-index.json（network-first），index.html 无需联动；题目零改动 */
@@ -96,7 +97,7 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v504→v505：河南专卷目录新增第二卷「河南100个知识点」（2026-12-22 站长令）——zhuanjuan.html HN_PAPERS 追加 hn-zj-02（100考点×300题六大板块：时政20/法律18/经济12/历史文化25/地理科技12/河南专章13，限时180分钟，每题配考点延伸材料与记忆口诀解析，localStorage按卷隔离断点续做）；该卷「下载文档（PDF）」加门槛：须在本卷答满20题方可下载，未答满点击弹温馨提示弹窗（好心口吻说明本站宗旨与答满20题规则，可一键去答题）；题目卷PDF已传COS核验。仅动 henan/zhuanjuan.html 与 sw.js 版本号，题目数据零改动 */
 /* v503→v504：12-22站长整改令UI批（公式修复另批上线）——①index.html落地页「常识与工具」区补「知识默写」入口（展示所有工具）；②PC侧栏改数据驱动+动态排序：打开任何模块，所在组整组提到最前、组内当前项置顶（学参考App逻辑）；③zhishi-moxie.html：顶部导航换成主站标准全局导航（主页/AI聊天/行测学习/申论学习/职测学习/综应学习，hash直达应用内页）、新增与主站同源的左侧边栏（默写置顶，平板收窄、手机隐藏走分类胶囊）、全页字体加大（知识表17px/题目32px/反馈16px等）；④assets/yc-mobile-ui.js：手机/平板新首页补「通勤必听」「河南专区」宽卡入口（12-20站长令遗留）。题目数据零改动 */
 /* v513→v514：资料分析菜鸟专区v2改版（2026-12-22 站长认可方案）——ziliao-newbie.html/js/css 三件套重构：新增7关路线条（当前关/完成数/预计用时/通关目标）、「本关只干一件事」、三步流程条（看讲义→做随堂题→通关解锁）、首次进入三步引导；通关规则对齐v3站长令：随堂题全对即通关，视频改为鼓励性小贴士不设门槛；右栏引导式解析默认折叠（公式单行不断行、关键词标签化）；通关弹窗新增本关正确率/用时/答错统计；本页隐藏右侧悬浮工具条减少分心；css/js引用版本号升v2/v4。进度键 ycgk-newbie-ziliao-progress-v1 不变，老进度无缝接续。题目数据零改动 */
-var CACHE = 'yc-static-v514';
+var CACHE = 'yc-static-v515';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
