@@ -58,16 +58,23 @@
   function show(m){
     if(document.getElementById('ycAckMask'))return;
     markRead([m.id]); /* 先记已读：账号系统 6 秒后的 checkMsgs 不再 toast 同一条 */
+    var isGift=(m.form==='gift');
     var mask=document.createElement('div');
     mask.id='ycAckMask';
     mask.style.cssText='position:fixed;inset:0;z-index:2147483850;background:rgba(0,0,0,.66);display:flex;align-items:center;justify-content:center;padding:16px;';
     var box=document.createElement('div');
     box.style.cssText='background:linear-gradient(160deg,#fffdf8,#f6fbf7);border-radius:18px;max-width:420px;width:100%;padding:26px 22px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 12px 48px rgba(0,0,0,.4);text-align:center;font-family:inherit;';
     box.innerHTML=
-      '<div style="font-size:44px;line-height:1">🌙</div>'+
-      '<div style="margin-top:12px;font-size:16px;font-weight:800;color:#1f2937;line-height:1.7;white-space:pre-wrap;word-break:break-word">'+esc(String(m.text||'').slice(0,300))+'</div>'+
-      '<button id="ycAckBtn" style="margin-top:20px;width:100%;padding:13px 6px;border-radius:12px;border:none;background:#15803D;color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(21,128,61,.35)">我知道啦</button>'+
-      '<div style="margin-top:10px;font-size:11px;color:#9ca3af">亿成公考 · 站长深夜问候</div>';
+      (isGift
+        ? '<div style="font-size:44px;line-height:1">🎁</div>'+
+          '<div style="margin-top:10px;font-size:17px;font-weight:800;color:#B45309">恭喜！你有一份意外惊喜</div>'+
+          '<div style="margin-top:12px;font-size:15px;font-weight:600;color:#1f2937;line-height:1.8;white-space:pre-wrap;word-break:break-word;text-align:left;background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:14px 14px">'+esc(String(m.text||'').slice(0,300))+'</div>'+
+          '<button id="ycAckBtn" style="margin-top:20px;width:100%;padding:13px 6px;border-radius:12px;border:none;background:#15803D;color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(21,128,61,.35)">确 定</button>'+
+          '<div style="margin-top:10px;font-size:11px;color:#9ca3af">亿成公考 · 专属福利</div>'
+        : '<div style="font-size:44px;line-height:1">🌙</div>'+
+          '<div style="margin-top:12px;font-size:16px;font-weight:800;color:#1f2937;line-height:1.7;white-space:pre-wrap;word-break:break-word">'+esc(String(m.text||'').slice(0,300))+'</div>'+
+          '<button id="ycAckBtn" style="margin-top:20px;width:100%;padding:13px 6px;border-radius:12px;border:none;background:#15803D;color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(21,128,61,.35)">我知道啦</button>'+
+          '<div style="margin-top:10px;font-size:11px;color:#9ca3af">亿成公考 · 站长深夜问候</div>');
     mask.appendChild(box);
     document.body.appendChild(mask);
     document.getElementById('ycAckBtn').addEventListener('click',function(){
@@ -92,7 +99,7 @@
       var arr=null; try{ arr=JSON.parse(t); }catch(ex){ return; }
       if(!Array.isArray(arr))return;
       var read=readIds();
-      var mine=arr.filter(function(m){ return m&&typeof m==='object'&&m.form==='ack'&&m.to===k16&&m.text&&read.indexOf(m.id)<0; });
+      var mine=arr.filter(function(m){ return m&&typeof m==='object'&&(m.form==='ack'||m.form==='gift')&&m.to===k16&&m.text&&read.indexOf(m.id)<0; });
       if(mine.length)setTimeout(function(){ show(mine[mine.length-1]); }, 1800);
     });
   }
