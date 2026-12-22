@@ -498,7 +498,8 @@
   function renderTeacherAvatars(){
     var tw=document.getElementById('vipTeachers'); if(!tw||tw.dataset.done) return;
     tw.dataset.done='1';
-    var h=''; for(var i=1;i<=20;i++){ h+='<span class="t-av"><img src="./assets/teacher-avatar.jpg" alt="亿成老师'+i+'" loading="lazy" onerror="this.remove();this.parentNode.textContent=\'师'+i+'\'"></span>'; }
+    var faces=['😀','😎','🤓','🙂','😊','🥳','😃','😌','🤗','😆','😄','😇','🤩','😉','🥰','😋','🤠','👍','✨','🎓'];
+    var h=''; for(var i=0;i<20;i++){ h+='<span class="t-av" aria-hidden="true">'+faces[i]+'</span>'; }
     tw.innerHTML=h;
   }
   function myRedeems(){ try{ return JSON.parse(localStorage.getItem('yicheng-gk-redeems-v1')||'[]'); }catch(e){ return []; } }
