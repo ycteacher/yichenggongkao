@@ -445,8 +445,24 @@
   function numToCode(n){ var s=''; do{ s=INV_ALPHABET[n%32]+s; n=Math.floor(n/32); }while(n>0); return s; }
   function myInviteNo(){ try{ var r=JSON.parse(localStorage.getItem('yc-invite-v1')||'null'); if(r&&r.no) return r.no; }catch(e){} return 0; }
   function myInviteCode(){ var n=myInviteNo(); return n?numToCode(n):''; }
+  /* 12-22 站长令：登录了就该有自己的专属邀请码，不能一直挂着「登录后生成」。
+     老邀请模块 11-30 下架后新注册学生没有编号，这里从账号哈希稳定派生一个：
+     同一账号换设备、清缓存都是同一个码；区间 20000+ 避开老编号段（1-500 元老、501 起受邀），不与历史台账撞号 */
+  function ensureInviteNo(){
+    var acc=getAcc(); if(!acc||!acc.md5) return 0;
+    try{
+      var rec=JSON.parse(localStorage.getItem('yc-invite-v1')||'null');
+      if(rec&&rec.no) return rec.no;
+    }catch(e){}
+    var h=acc.md5, n=0;
+    for(var i=0;i<h.length;i++){ n=(n*31+h.charCodeAt(i))%100000000; }
+    var no=20000+(n%80000);
+    try{ localStorage.setItem('yc-invite-v1',JSON.stringify({no:no,ph:acc.md5,tail:acc.tail||'',at:Date.now(),src:'mall'})); }catch(e){}
+    return no;
+  }
   function initInvite(){
     var codeEl=document.getElementById('invCode'), btn=document.getElementById('invCopyBtn');
+    if(!myInviteNo()) ensureInviteNo();
     var code=myInviteCode();
     if(!code){ btn.style.display='none'; return; }
     codeEl.textContent=code;
