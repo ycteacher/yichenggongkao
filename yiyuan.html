@@ -120,6 +120,7 @@
   /* 我是谁 */
   .profile-media{border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(60,40,20,.12);margin-bottom:16px;}
   .profile-media img{width:100%;}
+  .media-row{display:grid;grid-template-columns:1fr;gap:16px;}
   .story{font-size:15.5px;color:var(--ink);}
   .story p{margin-bottom:14px;}
   .story .hl{color:var(--red);font-weight:700;}
@@ -269,7 +270,7 @@
   }
 
   /* 辅导老师卡 */
-  .teachers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;}
+  .teachers{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px;max-width:480px;}
   .teacher{
     background:var(--card);border:1px solid var(--line);border-radius:14px;
     padding:14px 12px;text-align:center;
@@ -360,9 +361,31 @@
   .flow li small{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:2px;line-height:1.6;}
   .flow-note{font-size:12.5px;color:#a89e92;padding:0 0 12px;}
 
+  /* 领取弹窗 */
+  .lead-mask{position:fixed;inset:0;z-index:120;background:rgba(30,20,10,.55);display:flex;align-items:center;justify-content:center;padding:20px;}
+  .lead-mask[hidden]{display:none;}
+  .lead-box{background:#fff;border-radius:16px;max-width:400px;width:100%;padding:26px 22px 22px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.25);}
+  .lead-x{position:absolute;top:8px;right:12px;border:0;background:none;font-size:20px;color:#a89e92;cursor:pointer;padding:6px;}
+  .lead-box h3{font-size:20px;font-weight:900;line-height:1.4;}
+  .lead-price{display:flex;align-items:baseline;gap:10px;margin:10px 0 14px;}
+  .lead-price .p-now{font-size:34px;font-weight:900;color:var(--red);}
+  .lead-price .p-now small{font-size:16px;font-weight:700;}
+  .lead-price .p-old{color:#a89e92;text-decoration:line-through;font-size:14px;}
+  .lead-box .row{display:flex;gap:10px;}
+  .lead-box input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;}
+  .lead-box .go{background:var(--red);color:#fff;border:0;border-radius:10px;font-size:16px;font-weight:700;padding:12px 18px;cursor:pointer;white-space:nowrap;}
+  .lead-box .go:active{background:var(--red-dark);}
+  .lead-err{display:none;color:var(--red);font-size:13px;margin-top:8px;}
+  .lead-err.show{display:block;}
+  .lead-note{font-size:13px;color:var(--ink-soft);margin-top:12px;line-height:1.7;}
+  .lead-note b{color:var(--red);}
+  .lead-done{text-align:center;padding:14px 0 6px;}
+  .lead-done b{font-size:19px;}
+  .lead-done small{display:block;margin-top:12px;font-size:14px;color:var(--ink);line-height:1.8;text-align:left;}
+  .lead-done small b{color:var(--red);}
+
   /* 福利弹窗 */
-  .pop-mask{
-    position:fixed;inset:0;z-index:99;
+  .pop-mask{    position:fixed;inset:0;z-index:99;
     background:rgba(30,20,10,.55);
     display:flex;align-items:center;justify-content:center;padding:24px;
   }
@@ -644,6 +667,8 @@
     /* 我是谁：左文右图 */
     .profile-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start;}
     .profile-media{margin-bottom:16px;}
+    .media-row{grid-template-columns:1fr 1fr;gap:20px;align-items:start;}
+    .media-row .profile-media{margin-bottom:0;}
 
     /* B端数据带四栏 */
     .stat-strip{grid-template-columns:repeat(4,1fr);gap:14px;}
@@ -742,21 +767,23 @@
           </ul>
         </div>
       </div>
-      <div>
+      <div class="media-col">
         <div class="profile-media" data-image-unit data-image-state="available">
           <div data-image-region>
             <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_27563134c0904bcbacca7e44ae561ec0.png" alt="《行测秒题技巧一本通》书影，亿成老师主编" loading="lazy" decoding="async">
           </div>
         </div>
-        <div class="profile-media" data-image-unit data-image-state="available">
-          <div data-image-region>
-            <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_532665ebfecb4230a7712dbd3118f0d2.png" alt="新浪教育专题报道：对话多助公考亿成" loading="lazy" decoding="async">
-          </div>
+      </div>
+    </div>
+    <div class="media-row">
+      <div class="profile-media" data-image-unit data-image-state="available">
+        <div data-image-region>
+          <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_532665ebfecb4230a7712dbd3118f0d2.png" alt="新浪教育专题报道：对话多助公考亿成" loading="lazy" decoding="async">
         </div>
-        <div class="profile-media" data-image-unit data-image-state="available">
-          <div data-image-region>
-            <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_a8161559ef1a4127bbeabadeb56eadac.png" alt="亿成老师资历与数据" loading="lazy" decoding="async">
-          </div>
+      </div>
+      <div class="profile-media" data-image-unit data-image-state="available">
+        <div data-image-region>
+          <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_a8161559ef1a4127bbeabadeb56eadac.png" alt="亿成老师资历与数据" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -906,6 +933,7 @@
       <p class="sv-note">这是亿成老师讲「常识蒙题」的一段实讲——常识不靠死记硬背，靠方法。14分钟，直接点开看。</p>
       <video controls preload="none" playsinline poster="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_1a46e00b66e24327b857197df2066f5a.jpg" src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_video_d14d9e57f31146558a33c8b18defe043.mp4"></video>
       <p class="sv-cap">节选自系统课实讲 · 全程亿成老师亲自讲</p>
+      <a class="btn" href="#lingqu" style="margin-top:24px;">立即领取 · 0元听3天课</a>
     </div>
   </div>
 </section>
@@ -935,24 +963,6 @@
             <div class="t-duty">10年教研经验，3天课全程亲自讲，问诊质量由他把关。</div>
           </div>
         </div>
-        <div class="teacher">
-          <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_aed84eafb1ef43f4bd6d7dd03409524e.jpg" alt="周老师" loading="lazy" decoding="async">
-          <div class="t-info">
-            <h4>周老师</h4>
-            <div class="t-role">辅导老师 · 政策答疑</div>
-            <div class="t-school">南京大学硕士</div>
-            <div class="t-duty">专管「考什么、报什么」：国省考、事业编政策，岗位怎么选、时间怎么排，问她就对了。</div>
-          </div>
-        </div>
-        <div class="teacher">
-          <img src="https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_fae1384411d14ac6887fcd94ef35d8f4.jpg" alt="林老师" loading="lazy" decoding="async">
-          <div class="t-info">
-            <h4>林老师</h4>
-            <div class="t-role">辅导老师 · 计划督导</div>
-            <div class="t-school">华东师范大学硕士</div>
-            <div class="t-duty">专管「怎么学」：按你的基础和备考时间出学习计划表，之后盯着你执行。</div>
-          </div>
-        </div>
       </div>
 
       <a class="btn" href="#lingqu" style="margin-top:18px;">0元领取 · 马上预约问诊时间</a>
@@ -961,12 +971,12 @@
       <div class="flow" id="flowBox">
         <h3>领取后怎么上课？4步走</h3>
         <ol>
-          <li><b>点上方按钮，填手机号 0 元领取</b><small>手机号一定填对——老师好联系你、给你留名额。</small></li>
-          <li><b>添加辅导老师的企业微信</b><small>走企业微信是腾讯监管的通道，比个人号更安全，放心加。</small></li>
-          <li><b>给老师留言约课：说要约「亿成老师」的课</b><small>这步最重要——一定要点名亿成老师，不然可能被排到其他老师的课。顺带把「领取亿成老师的技巧直播课」发给老师。</small></li>
-          <li><b>晚上7点开课，准时来听</b><small>课都是晚上7点开始。老师会先问你考什么、什么时候考，给你针对性的备考资料和计划。</small></li>
+          <li><b>点「立即领取」，填写正确的手机号</b><small>手机号一定填对——短信就发到这个号上。</small></li>
+          <li><b>12小时内收到短信</b><small>领取成功后请留意手机短信，12小时内一定到。</small></li>
+          <li><b>按短信提示添加助教老师企业微信</b><small>短信里会说清楚怎么加，照着做就行。</small></li>
+          <li><b>在小程序上课</b><small>课程在小程序上听：手机、平板、电脑都能听，随时随地。</small></li>
         </ol>
-        <p class="flow-note">卡在哪一步了？下方填手机号领取，加老师微信直接问。</p>
+        <p class="flow-note">卡在哪一步了？下方填手机号领取，等短信就行。</p>
       </div>
 
       <p class="c-note"><b>小提醒：</b>问题提前准备好。政策、方向、计划尽管问——无关紧要的问题就别占了，半小时时间宝贵，留给真正需要的人。</p>
@@ -978,17 +988,16 @@
         </button>
         <div class="wx-form" id="wxForm" hidden>
           <b>0元领取</b>
-          <small>填你的<b style="display:inline">手机号</b>，点「0元领取」后显示辅导老师微信，加微信进群开课。内测期限定，领完即止。</small>
+          <small>填写<b style="display:inline">正确的手机号</b>，点「立即领取」。领取后 <b style="display:inline">12小时内</b> 会收到短信，按短信提示在小程序上课。</small>
           <div class="row">
-            <input id="wxPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="填手机号 · 0元领取" autocomplete="tel">
-            <button class="go" id="wxGo" type="button">0元领取</button>
+            <input id="wxPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="填写正确的手机号" autocomplete="tel">
+            <button class="go" id="wxGo" type="button">立即领取</button>
           </div>
-          <div class="wx-err" id="wxErr">手机号好像不对：要11位数字，填好就能领。</div>
+          <div class="wx-err" id="wxErr">手机号好像不对：要11位数字，请填写正确的手机号。</div>
         </div>
         <div class="wx-revealed" hidden>
-          <b>辅导老师微信</b>
-          <div class="wx-id">微信号：<span id="wxId">mshongwen</span></div>
-          <small class="wx-tip">长按复制微信号，加好友备注「0元课」，老师会尽快通过、拉你进群开课。</small>
+          <b>领取成功 🎉</b>
+          <small class="wx-tip"><b>12小时内</b>注意查收短信，按短信提示添加助教老师；课程在<b>小程序</b>上课，手机、平板、电脑都能听。</small>
         </div>
       </div>
     </div>
@@ -1009,6 +1018,7 @@
     <div class="why-quote">
       一句话：0元领的是<b>3天课的完整听课权</b>，不是"引流资格"，也不是"试听几分钟"。
     </div>
+    <a class="btn" href="#lingqu" style="margin-top:24px;">立即领取 · 0元听3天课</a>
   </div>
 </section>
 
@@ -1040,6 +1050,7 @@
     <div class="market-advice">
       亿成老师的建议：<b>先观察，别急着掏钱</b>。市面上课很多，先找到讲得对路、方法好用的老师，再决定花大钱。这门0元的课，就是给你"先观察"的机会。
     </div>
+    <a class="btn" href="#lingqu" style="margin-top:24px;">立即领取 · 0元听3天课</a>
   </div>
 </section>
 
@@ -1334,6 +1345,27 @@
   </div>
 </div>
 
+<!-- 领取弹窗：全站领取入口统一弹出 -->
+<div class="lead-mask" id="leadMask" hidden>
+  <div class="lead-box" role="dialog" aria-modal="true" aria-label="0元领取">
+    <button class="lead-x" id="leadX" type="button" aria-label="关闭">✕</button>
+    <div id="leadForm">
+      <h3>0元领取 · 3天行测技巧课</h3>
+      <div class="lead-price"><span class="p-now">0<small>元</small></span><span class="p-old">原价¥299</span></div>
+      <div class="row">
+        <input id="leadPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="填写正确的手机号" autocomplete="tel">
+        <button class="go" id="leadGo" type="button">立即领取</button>
+      </div>
+      <div class="lead-err" id="leadErr">手机号好像不对：要11位数字，请填写正确的手机号。</div>
+      <p class="lead-note">领取后 <b>12小时内</b> 会收到短信，按短信提示添加助教老师；课程在<b>小程序</b>上课，手机、平板、电脑都能听。</p>
+    </div>
+    <div id="leadDone" class="lead-done" hidden>
+      <b>领取成功 🎉</b>
+      <small><b>12小时内</b>注意查收短信，按短信提示添加助教老师；课程在<b>小程序</b>上课，手机、平板、电脑都能听。</small>
+    </div>
+  </div>
+</div>
+
 <script>
 (() => {
   const examDate = '2026-12-05';
@@ -1479,6 +1511,38 @@
   }
   go.addEventListener('click', submit);
   input.addEventListener('keydown', e => { if(e.key === 'Enter') submit(); });
+
+  /* 全站领取入口：统一弹窗填手机号，不再跳页 */
+  const leadMask = document.getElementById('leadMask');
+  const leadForm = document.getElementById('leadForm');
+  const leadDone = document.getElementById('leadDone');
+  const leadPhone = document.getElementById('leadPhone');
+  const leadGo = document.getElementById('leadGo');
+  const leadErr = document.getElementById('leadErr');
+  function openLead(){
+    leadMask.hidden = false;
+    try{
+      if(localStorage.getItem(OK_KEY) === '1'){ leadForm.hidden = true; leadDone.hidden = false; }
+      else { leadForm.hidden = false; leadDone.hidden = true; leadPhone.focus(); }
+    }catch(e){}
+  }
+  document.querySelectorAll('a[href="#lingqu"]').forEach(a => {
+    a.addEventListener('click', e => { e.preventDefault(); openLead(); });
+  });
+  document.getElementById('leadX').addEventListener('click', () => { leadMask.hidden = true; });
+  leadMask.addEventListener('click', e => { if(e.target === leadMask) leadMask.hidden = true; });
+  function leadSubmit(){
+    const phone = (leadPhone.value || '').replace(/\D/g, '');
+    if(!/^1\d{10}$/.test(phone)){ leadErr.classList.add('show'); try{ leadPhone.focus(); }catch(e){} return; }
+    leadErr.classList.remove('show');
+    leadGo.disabled = true;
+    leadGo.textContent = '领取中…';
+    unlock(phone);
+    leadForm.hidden = true;
+    leadDone.hidden = false;
+  }
+  leadGo.addEventListener('click', leadSubmit);
+  leadPhone.addEventListener('keydown', e => { if(e.key === 'Enter') leadSubmit(); });
 })();
 
 /* 福利弹窗已停用：从首页弹窗进来的用户直接看内容，页面本身有报名按钮，不再自动弹窗 */
