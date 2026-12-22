@@ -3,54 +3,160 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>资料分析：菜鸟专区 - 升级维护中 - 亿成公考</title>
-<meta name="description" content="资料分析菜鸟专区正在升级，预计今晚21:00维护完毕，全新版本即将上线。">
-<!-- 维护页（2026-12-22 站长令）：独立内联样式，不依赖任何 js/css/数据文件；改版完成后由新版页面替换 -->
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: linear-gradient(160deg, #f4faf6 0%, #eef6fb 100%);
-    display: flex; align-items: center; justify-content: center;
-    padding: 24px; color: #2b3a31;
-  }
-  .card {
-    max-width: 460px; width: 100%;
-    background: #ffffff; border: 1px solid #e3ebe2; border-radius: 20px;
-    padding: 44px 32px 40px; text-align: center;
-    box-shadow: 0 6px 30px rgba(62, 155, 110, .08);
-  }
-  .icon { font-size: 52px; line-height: 1; }
-  h1 { font-size: 22px; font-weight: 900; margin-top: 18px; color: #2b3a31; }
-  h1 span { color: #3e9b6e; }
-  .msg { font-size: 15px; color: #5c6b60; margin-top: 14px; line-height: 1.8; }
-  .msg b { color: #c0392b; }
-  .bar {
-    margin: 26px auto 0; max-width: 280px; height: 8px;
-    background: #eef4f0; border-radius: 99px; overflow: hidden;
-  }
-  .bar i {
-    display: block; height: 100%; width: 60%; border-radius: 99px;
-    background: linear-gradient(90deg, #3e9b6e, #6db8e8);
-  }
-  .back {
-    display: inline-block; margin-top: 30px; padding: 12px 34px;
-    background: #3e9b6e; color: #ffffff; border-radius: 99px;
-    font-size: 15px; font-weight: 700; text-decoration: none;
-  }
-  .back:active { opacity: .85; }
-  .tip { font-size: 12px; color: #9aa8a0; margin-top: 18px; }
-</style>
+<title>资料分析：菜鸟专区 - 亿成公考</title>
+<meta name="description" content="零基础闯关式学资料分析：先认词、再懂道理、再学计算、最后做题。看视频、做随堂题、闯关解锁，一关一关拿分。">
+<!--
+  资料分析菜鸟专区 v3（2026-12-22 站长拍板骨架：纵向单列流式教材）
+  - 结构：顶部极简（标题+一句话+全局进度条）→ 第0关·名词认知（8术语卡+3易混词对比+5概念检测）→ 第1~7关（为什么学卡→认题型→最笨步骤→老师讲题视频→随堂题，收进一张大卡）→ 通关回报（积分+总复盘）→ 辅助区（错题小本/误区避雷/快速回看）
+  - 独立文件 / 独立 CSS 前缀 .zl-newbie- / 独立 JS 命名空间 window.YCGK_ZILIAO_NEWBIE / 独立进度 key ycgk-newbie-ziliao-progress-v1
+  - 不改 shuliang-newbie.html / interview.html / mokao / scan / 积分商城逻辑；积分只调用站内既有 addPoints(n, reason, detail)
+  - 配色体系不动：清新轻量护眼（米白/浅薄荷绿/浅天蓝）
+  - 数据：site_data_json/newbie-ziliao/ziliao-newbie-v2.json（第1~7关题目ID、题干、答案零改动）
+  - 通关规则 v3（2026-12-22 站长令）：随堂题全对即通关；视频为鼓励项不卡通关；答错跳片段到 endTs 强制暂停，可重做不惩罚
+-->
+<link rel="stylesheet" href="./css/ziliao-newbie.css?v=3">
+<link rel="stylesheet" href="./assets/yc-pc-frame.css?v=2">
 </head>
-<body>
-  <main class="card">
-    <div class="icon">🔧</div>
-    <h1>菜鸟专区<span>正在升级</span></h1>
-    <p class="msg">预计今晚 <b>21:00</b> 维护完毕，<br>给大家带来全新版本，敬请期待！</p>
-    <div class="bar"><i></i></div>
-    <a class="back" href="./index.html">返回首页</a>
-    <p class="tip">升级期间不影响站内其他功能使用</p>
-  </main>
+<body class="zl-newbie-page">
+
+<header class="zl-topbar">
+  <button class="zl-m-back" id="zlMBack" type="button" aria-label="返回">‹</button>
+  <div class="zl-m-prog" id="zlMProg"><b id="zlMProgTxt">第1关/共8关</b><span class="zl-bar"><i id="zlMProgFill"></i></span></div>
+  <nav class="zl-crumb" id="zlCrumb">
+    <a href="./index.html">专区</a><span class="zl-sep">›</span><span id="zlCrumbCh">第X关</span><span class="zl-sep">›</span><span class="zl-here" id="zlCrumbLes">第X节</span>
+  </nav>
+</header>
+
+<!-- 顶部极简：标题 + 一句话 + 全局进度条 -->
+<section class="zl-hero">
+  <div class="zl-hero-in">
+    <div class="zl-hero-title">资料分析 · <span>菜鸟专区</span></div>
+    <div class="zl-hero-sub">零基础按顺序学，不跳课，先打底再刷题。</div>
+    <div class="zl-hero-prog">
+      <span class="zl-bar"><i id="zlHeroFill"></i></span>
+      <b id="zlHeroTxt">第1关/共8关</b>
+    </div>
+  </div>
+</section>
+
+<main class="zl-flow">
+  <!-- 一行小字：进度 · 预计时间 -->
+  <div class="zl-routebar" id="zlRouteBar">进度 加载中…</div>
+
+  <!-- 为什么学卡（每关开头） -->
+  <section class="zl-why" id="zlWhyCard" style="display:none">
+    <div class="zl-why-row"><span class="zl-why-k">为什么学</span><p id="zlWhyWhy"></p></div>
+    <div class="zl-why-row"><span class="zl-why-k">考试怎么考</span><p id="zlWhyHow"></p></div>
+    <div class="zl-why-row"><span class="zl-why-k">学会能拿几分</span><p id="zlWhyWorth"></p></div>
+    <button class="zl-why-go" id="zlWhyGo" type="button">知道了，开始学 →</button>
+  </section>
+
+  <!-- 主学习大卡：认题型 + 最笨步骤 + 视频 + 随堂题 -->
+  <section class="zl-maincard" id="zlMainCard">
+    <div class="zl-mc-head" id="zlMcHead">加载中…</div>
+    <div class="zl-mc-type" id="zlMcType"></div>
+    <div class="zl-mc-steps" id="zlMcSteps"></div>
+    <div class="zl-terms" id="zlTerms" style="display:none"></div>
+    <div class="zl-confusions" id="zlConfusions" style="display:none"></div>
+
+    <div class="zl-vcard" id="zlVideoWrap">
+      <div class="zl-vbox" id="zlVbox">
+        <button class="zl-vplay" id="zlVplay" type="button" aria-label="播放">▶</button>
+        <span class="zl-ph-t" id="zlVph">视频占位 · 正式版配讲解视频</span>
+      </div>
+      <div class="zl-vctrl">
+        <span id="zlVTime">0:00 / 2:00</span>
+        <span class="zl-bar"><i id="zlVFill"></i></span>
+        <span id="zlVPeak">峰值0%</span>
+      </div>
+      <div class="zl-segbar" id="zlSegbar"></div>
+    </div>
+
+    <div class="zl-quiz" id="zlQuizPane">
+      <div class="zl-qno" id="zlQNo">随堂题 1/1</div>
+      <div class="zl-material" id="zlQMat" style="display:none"><span class="zl-mat-tag">材料局部</span><div id="zlQMatBody"></div></div>
+      <div class="zl-stem" id="zlQStem">加载中…</div>
+      <div class="zl-opts" id="zlQOpts"></div>
+      <div class="zl-qfeed" id="zlQFeed"></div>
+      <div class="zl-cond-hint" id="zlCondHint"></div>
+    </div>
+
+    <div class="zl-ana" id="zlAnaInline" style="display:none"></div>
+    <div class="zl-act-wrap" style="margin-top:16px"><button class="zl-act-btn" id="zlActBtn" disabled>请选择答案</button></div>
+  </section>
+
+  <!-- 延伸 / 瞭望（通关后选学） -->
+  <div id="zlOptional"></div>
+
+  <!-- 辅助区：错题小本 / 误区避雷 / 快速回看 -->
+  <section class="zl-aux" id="zlAux">
+    <div class="zl-aux-h">学习工具</div>
+    <div class="zl-aux-grid">
+      <button type="button" class="zl-aux-btn" id="zlAuxWrong">📒 错题小本<span id="zlWrongCnt"></span></button>
+      <button type="button" class="zl-aux-btn" id="zlAuxPit">⚠️ 误区避雷专栏</button>
+      <button type="button" class="zl-aux-btn" id="zlAuxReview">📊 我的总复盘</button>
+    </div>
+    <div class="zl-jump" id="zlJump"></div>
+  </section>
+
+  <!-- 错题小本面板 -->
+  <section class="zl-panel-sec" id="zlWrongPanel" style="display:none">
+    <div class="zl-ps-head"><b>📒 错题小本</b><button type="button" class="zl-ps-close" id="zlWrongClose">收起</button></div>
+    <div id="zlWrongBody" class="zl-wrong-body"></div>
+    <a class="zl-ps-more" href="./ai-review.html">错题已同步到站内错题回顾，去完整回顾 →</a>
+  </section>
+
+  <!-- 误区避雷专栏 -->
+  <section class="zl-panel-sec" id="zlPitPanel" style="display:none">
+    <div class="zl-ps-head"><b>⚠️ 误区避雷专栏 · 新手最容易踩的坑</b><button type="button" class="zl-ps-close" id="zlPitClose">收起</button></div>
+    <ol class="zl-pit-list" id="zlPitList"></ol>
+  </section>
+</main>
+
+<!-- 手机底部固定主按钮 -->
+<div class="zl-m-act" id="zlMAct"><button class="zl-act-btn" id="zlMActBtn" disabled>请选择答案</button></div>
+
+<!-- 沉浸提示 / 通关弹窗 -->
+<div class="zl-veil" id="zlVeil"><div class="zl-imm" id="zlVeilTxt"></div></div>
+<div class="zl-veil" id="zlPassVeil">
+  <div class="zl-modal">
+    <b>🎉 闯关成功</b>
+    <p id="zlPassTxt">+5 积分已入账，下一关已点亮。</p>
+    <p id="zlPassStat" style="font-size:12.5px;color:#3e9b6e;"></p>
+    <button type="button" id="zlPassNext">进入下一关 →</button>
+    <button type="button" id="zlPassReview">看我的总复盘 →</button>
+    <button type="button" id="zlPassStay">留在本关</button>
+  </div>
+</div>
+
+<!-- 总复盘弹窗 -->
+<div class="zl-veil" id="zlReviewVeil">
+  <div class="zl-modal zl-review-modal">
+    <b>📊 我的总复盘</b>
+    <div id="zlReviewBody" class="zl-review-body"></div>
+    <button type="button" id="zlReviewGo">去回炉 →</button>
+    <button type="button" id="zlReviewClose">关闭</button>
+  </div>
+</div>
+
+<!-- 首次进入三步引导 -->
+<div class="zl-tour" id="zlTour">
+  <b>第一次来？三步上手</b>
+  <ol>
+    <li>先看「为什么学」，知道这关图啥</li>
+    <li>中间一张大卡：看讲义、看视频，再做随堂题</li>
+    <li>全对就通关，积分到手，下一关点亮</li>
+  </ol>
+  <button type="button" id="zlTourOk">知道了，开始</button>
+</div>
+
+<div class="zl-toast" id="zlToast"></div>
+
+<script src="../js/flags.js?v=1"></script><!-- P0 功能开关 -->
+<script src="../assets/yc-action.js?v=1"></script><!-- P0：通关写 ycAct('newbie')，首页今日动作卡亮起 -->
+<script src="./js/ziliao-newbie.js?v=5"></script>
+<script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=11" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=11';document.head.appendChild(s);"></script>
+<script defer src="./assets/yc-floatbar.js?v=1"></script><!-- 右侧悬浮工具条（本页隐藏） -->
+<script src="./assets/yc-pc-frame.js?v=9" defer></script>
 </body>
 </html>

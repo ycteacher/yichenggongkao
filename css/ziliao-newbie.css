@@ -1,7 +1,9 @@
 /* ============================================================
-   资料分析·菜鸟专区 独立样式（v1）
+   资料分析·菜鸟专区 独立样式（v3 纵向单列流式）
    隔离约定：所有类名带 .zl-newbie- 前缀，不污染全局样式
    风格：清新轻量护眼——米白/浅薄荷绿/浅天蓝，低饱和大留白
+   v3（2026-12-22 站长拍板骨架）：纵向单列教材流；讲义+视频+做题收进一张大卡；
+   字号层级 20/14/12；卡间距≥20px；重点红色标注；动效只留淡入
    ============================================================ */
 .zl-newbie-page {
   --zl-line: #e3ebe2;
@@ -20,13 +22,14 @@
   --zl-ok-soft: #e9f5ee;
   --zl-bad: #cf6b5d;
   --zl-bad-soft: #faeeec;
+  --zl-red: #c0392b;
   --zl-topbar-h: 50px;
 
   background: #fafbf8;
   color: var(--zl-ink);
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.7;
   min-height: 100vh;
 }
 .zl-newbie-page * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -50,37 +53,89 @@
 .zl-newbie-page .zl-m-prog .zl-bar { flex: 1; height: 6px; background: var(--zl-soft); border-radius: 4px; overflow: hidden; }
 .zl-newbie-page .zl-m-prog .zl-bar i { display: block; height: 100%; background: var(--zl-mint); width: 0; border-radius: 4px; }
 
-/* ===== 三栏工作台 ===== */
-.zl-newbie-page .zl-bench { display: block; min-height: calc(100vh - var(--zl-topbar-h)); }
-.zl-newbie-page .zl-col-map { border-bottom: 1px solid var(--zl-line); background: var(--zl-panel); }
-.zl-newbie-page .zl-col-main { padding: 14px; min-width: 0; }
-.zl-newbie-page .zl-col-ana { display: none; }
-
-/* ===== 左栏 通关地图 ===== */
-.zl-newbie-page .zl-map-head { padding: 12px 14px 4px; font-size: 13px; color: var(--zl-sub); }
-.zl-newbie-page .zl-map-head b { display: block; color: var(--zl-ink); font-size: 14px; }
-.zl-newbie-page .zl-map-list { position: relative; padding: 10px 14px 16px; }
-.zl-newbie-page .zl-map-list::before { content: ''; position: absolute; left: 27px; top: 20px; bottom: 20px; width: 2px; background: var(--zl-line-soft); }
-.zl-newbie-page .zl-mnode { position: relative; display: flex; align-items: center; gap: 10px; padding: 7px 0; border: 0; background: none; width: 100%; text-align: left; border-radius: 8px; }
-.zl-newbie-page .zl-mnode .zl-pip {
-  position: relative; z-index: 1; flex: none; width: 26px; height: 26px; border-radius: 50%;
-  border: 2px solid var(--zl-line); background: var(--zl-panel); color: var(--zl-sub);
-  display: flex; align-items: center; justify-content: center; font-size: 12px;
+/* ===== 顶部极简 Hero ===== */
+.zl-newbie-page .zl-hero {
+  background: linear-gradient(120deg, #e9f5ee 0%, #e8f1f7 100%);
+  border-bottom: 1px solid var(--zl-line);
+  padding: 26px 16px 22px;
 }
-.zl-newbie-page .zl-mnode .zl-nm { font-size: 13px; color: var(--zl-sub); min-width: 0; }
-.zl-newbie-page .zl-mnode .zl-mtxt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-.zl-newbie-page .zl-mnode .zl-sub2 { font-size: 11px; color: #a8b4aa; line-height: 1.4; }
-.zl-newbie-page .zl-mnode.done .zl-pip { background: var(--zl-mint); border-color: var(--zl-mint); color: #fff; }
-.zl-newbie-page .zl-mnode.done .zl-nm { color: var(--zl-ink); }
-.zl-newbie-page .zl-mnode.cur .zl-pip { border-color: var(--zl-mint); background: var(--zl-mint-soft); color: var(--zl-mint); font-weight: 700; }
-.zl-newbie-page .zl-mnode.cur .zl-nm { color: var(--zl-ink); font-weight: 700; }
-.zl-newbie-page .zl-mnode.locked .zl-pip { border-style: dashed; background: var(--zl-soft); color: #b3beb5; }
-.zl-newbie-page .zl-mnode.locked .zl-nm { color: #b3beb5; }
-.zl-newbie-page .zl-mnode .zl-stamp { margin-left: auto; font-size: 11px; color: var(--zl-mint); background: var(--zl-mint-soft); border-radius: 4px; padding: 0 5px; }
-.zl-newbie-page .zl-mnode .zl-stamp.zl-stamp-cur { color: #fff; background: var(--zl-mint); }
+.zl-newbie-page .zl-hero-in { max-width: 760px; margin: 0 auto; }
+.zl-newbie-page .zl-hero-title { font-size: 20px; font-weight: 900; color: var(--zl-ink); }
+.zl-newbie-page .zl-hero-title span { color: var(--zl-mint); }
+.zl-newbie-page .zl-hero-sub { font-size: 14px; color: var(--zl-sub); margin-top: 6px; }
+.zl-newbie-page .zl-hero-prog { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.zl-newbie-page .zl-hero-prog .zl-bar { flex: 1; height: 8px; background: rgba(255,255,255,.8); border-radius: 99px; overflow: hidden; border: 1px solid var(--zl-line-soft); }
+.zl-newbie-page .zl-hero-prog .zl-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--zl-mint), #6db8e8); border-radius: 99px; transition: width .4s; }
+.zl-newbie-page .zl-hero-prog b { font-size: 12px; color: var(--zl-sub); white-space: nowrap; }
 
-/* ===== 中栏 ===== */
-.zl-newbie-page .zl-vcard { border: 1px solid var(--zl-line); border-radius: 14px; background: var(--zl-panel); overflow: hidden; box-shadow: 0 2px 10px rgba(62,155,110,.06); }
+/* ===== 纵向单列主流 ===== */
+.zl-newbie-page .zl-flow { max-width: 760px; margin: 0 auto; padding: 16px 16px 40px; }
+
+/* 一行小字：进度 · 预计时间 */
+.zl-newbie-page .zl-routebar {
+  font-size: 12px; color: var(--zl-sub);
+  background: var(--zl-soft); border-radius: 999px;
+  padding: 5px 14px; display: inline-block; margin-bottom: 16px;
+}
+
+/* ===== 为什么学卡 ===== */
+.zl-newbie-page .zl-why {
+  background: var(--zl-panel); border: 1px solid var(--zl-line); border-radius: 16px;
+  padding: 20px 20px 16px; margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(62,155,110,.06);
+  animation: zl-fadein .4s ease;
+}
+.zl-newbie-page .zl-why-row { display: flex; gap: 12px; margin-bottom: 12px; align-items: flex-start; }
+.zl-newbie-page .zl-why-k {
+  flex: none; font-size: 12px; font-weight: 700; color: var(--zl-mint);
+  background: var(--zl-mint-soft); border-radius: 6px; padding: 2px 8px; margin-top: 2px;
+}
+.zl-newbie-page .zl-why-row p { font-size: 14px; color: var(--zl-ink); }
+.zl-newbie-page .zl-why-go {
+  display: block; width: 100%; margin-top: 6px;
+  border: 0; border-radius: 12px; padding: 13px 0; min-height: 48px;
+  background: var(--zl-mint); color: #fff; font-size: 15px; font-weight: 700;
+}
+.zl-newbie-page .zl-why-go:active { opacity: .88; }
+
+/* ===== 主学习大卡 ===== */
+.zl-newbie-page .zl-maincard {
+  background: var(--zl-panel); border: 1px solid var(--zl-line); border-radius: 16px;
+  padding: 20px; margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(62,155,110,.06);
+  animation: zl-fadein .4s ease;
+}
+.zl-newbie-page .zl-mc-head { font-size: 20px; font-weight: 900; color: var(--zl-ink); }
+.zl-newbie-page .zl-mc-head small { display: block; font-size: 12px; font-weight: 400; color: var(--zl-sub); margin-top: 4px; }
+.zl-newbie-page .zl-mc-type {
+  margin-top: 14px; background: var(--zl-sky-soft); border-radius: 10px; padding: 10px 14px;
+  font-size: 14px; color: #33526b;
+}
+.zl-newbie-page .zl-mc-type b { color: var(--zl-sky); }
+.zl-newbie-page .zl-mc-steps { margin-top: 14px; }
+.zl-newbie-page .zl-mc-steps h3 { font-size: 15px; margin: 10px 0 4px; }
+.zl-newbie-page .zl-mc-steps p, .zl-newbie-page .zl-mc-steps li { font-size: 14px; margin: 5px 0; }
+.zl-newbie-page .zl-mc-steps ul, .zl-newbie-page .zl-mc-steps ol { padding-left: 20px; }
+.zl-newbie-page .zl-mc-steps b { color: var(--zl-red); font-weight: 700; }
+
+/* ===== 第0关：术语卡 / 易混词对比卡 ===== */
+.zl-newbie-page .zl-terms { margin-top: 16px; display: grid; gap: 12px; }
+.zl-newbie-page .zl-term-card {
+  border: 1px solid var(--zl-line-soft); border-radius: 12px; padding: 14px 16px; background: #fdfefc;
+}
+.zl-newbie-page .zl-term-card .zl-t-name { font-size: 16px; font-weight: 900; color: var(--zl-mint); }
+.zl-newbie-page .zl-term-card .zl-t-plain { font-size: 14px; margin-top: 4px; }
+.zl-newbie-page .zl-term-card .zl-t-eg { font-size: 12px; color: var(--zl-sub); margin-top: 6px; background: var(--zl-soft); border-radius: 8px; padding: 6px 10px; }
+.zl-newbie-page .zl-confusions { margin-top: 16px; display: grid; gap: 12px; }
+.zl-newbie-page .zl-conf-card {
+  border: 1.5px dashed var(--zl-amber); border-radius: 12px; padding: 14px 16px; background: var(--zl-amber-soft);
+}
+.zl-newbie-page .zl-conf-card .zl-c-vs { font-size: 15px; font-weight: 900; color: var(--zl-amber); }
+.zl-newbie-page .zl-conf-card .zl-c-diff { font-size: 14px; margin-top: 6px; }
+.zl-newbie-page .zl-conf-card .zl-c-eg { font-size: 12px; color: var(--zl-sub); margin-top: 6px; }
+
+/* ===== 视频卡（嵌在大卡内） ===== */
+.zl-newbie-page .zl-vcard { border: 1px solid var(--zl-line); border-radius: 14px; background: var(--zl-panel); overflow: hidden; margin-top: 16px; }
 .zl-newbie-page .zl-vbox { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #eef6f0, #e8f1f7); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; }
 .zl-newbie-page .zl-vbox video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #14201a; }
 .zl-newbie-page .zl-vbox .zl-ph-t { font-size: 13px; color: var(--zl-sub); letter-spacing: 2px; }
@@ -95,29 +150,99 @@
 .zl-newbie-page .zl-segbar button b { display: block; font-size: 12px; color: var(--zl-ink); }
 .zl-newbie-page .zl-segbar button.zl-hot { background: var(--zl-mint-soft); }
 
-.zl-newbie-page .zl-tabs { display: flex; border: 1px solid var(--zl-line); border-radius: 12px; background: var(--zl-panel); margin-top: 12px; overflow: hidden; }
-.zl-newbie-page .zl-tabs button { flex: 1; border: 0; border-right: 1px solid var(--zl-line-soft); background: none; padding: 11px 0; font-size: 14px; color: var(--zl-sub); min-height: 44px; }
-.zl-newbie-page .zl-tabs button:last-child { border-right: 0; }
-.zl-newbie-page .zl-tabs button.zl-on { background: var(--zl-mint-soft); color: var(--zl-mint); font-weight: 700; }
-
-/* 材料局部（两段式） */
-.zl-newbie-page .zl-qcard { border: 1px solid var(--zl-line); border-radius: 14px; background: var(--zl-panel); padding: 16px; margin-top: 12px; box-shadow: 0 2px 10px rgba(62,155,110,.05); }
-.zl-newbie-page .zl-qcard .zl-qno { font-size: 12px; color: var(--zl-sub); margin-bottom: 8px; }
+/* ===== 随堂题（在大卡内） ===== */
+.zl-newbie-page .zl-quiz { margin-top: 16px; border-top: 1px dashed var(--zl-line); padding-top: 16px; }
+.zl-newbie-page .zl-quiz .zl-qno { font-size: 12px; color: var(--zl-sub); margin-bottom: 8px; }
 .zl-newbie-page .zl-material { background: var(--zl-sky-soft); border: 1px dashed #c4dcf0; border-radius: 10px; padding: 10px 12px; font-size: 14px; color: #33526b; margin-bottom: 10px; }
 .zl-newbie-page .zl-material .zl-mat-tag { display: inline-block; font-size: 11px; color: var(--zl-sky); background: #fff; border-radius: 4px; padding: 0 6px; margin-bottom: 4px; }
-.zl-newbie-page .zl-qcard .zl-stem { font-size: 16px; font-weight: 600; }
-.zl-newbie-page .zl-opts { display: flex; gap: 10px; margin-top: 14px; }
+.zl-newbie-page .zl-quiz .zl-stem { font-size: 16px; font-weight: 600; }
+.zl-newbie-page .zl-opts { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
 .zl-newbie-page .zl-opts button {
-  flex: 1; border: 1.5px solid var(--zl-line); border-radius: 10px; background: var(--zl-panel);
-  padding: 14px 6px; font-size: 16px; min-height: 48px; color: var(--zl-ink); transition: transform .12s;
+  border: 1.5px solid var(--zl-line); border-radius: 10px; background: var(--zl-panel);
+  padding: 13px 14px; font-size: 15px; min-height: 48px; color: var(--zl-ink); text-align: left; transition: transform .12s;
 }
-.zl-newbie-page .zl-opts button:active { transform: scale(.97); }
+.zl-newbie-page .zl-opts button:active { transform: scale(.98); }
 .zl-newbie-page .zl-opts button.zl-ok { border-color: var(--zl-ok); background: var(--zl-ok-soft); color: var(--zl-ok); font-weight: 700; }
 .zl-newbie-page .zl-opts button.zl-bad { border-color: var(--zl-bad); background: var(--zl-bad-soft); color: var(--zl-bad); font-weight: 700; }
 .zl-newbie-page .zl-opts button:disabled { cursor: default; }
 .zl-newbie-page .zl-qfeed { margin-top: 10px; font-size: 13px; color: var(--zl-sub); min-height: 20px; }
+.zl-newbie-page .zl-cond-hint { margin-top: 8px; font-size: 12px; color: var(--zl-amber); text-align: center; min-height: 18px; }
 
-.zl-newbie-page .zl-act-wrap { margin-top: 14px; }
+/* ===== 引导式解析（答错时展开在大卡内） ===== */
+.zl-newbie-page .zl-ana { border: 1.5px dashed var(--zl-mint); border-radius: 12px; background: var(--zl-mint-soft); padding: 14px; margin-top: 14px; animation: zl-fadein .3s ease; }
+.zl-newbie-page .zl-ana-h { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--zl-mint); }
+.zl-newbie-page .zl-step { border: 1px solid var(--zl-line-soft); border-radius: 10px; padding: 10px 12px; margin-top: 8px; background: #fdfefc; }
+.zl-newbie-page .zl-step .zl-st { font-size: 12px; color: var(--zl-mint); letter-spacing: 1px; font-weight: 600; }
+.zl-newbie-page .zl-step .zl-bd { font-size: 14px; margin-top: 4px; }
+.zl-newbie-page .zl-step.zl-kw .zl-bd { color: #33526b; background: var(--zl-sky-soft); border-radius: 6px; padding: 6px 8px; }
+.zl-newbie-page .zl-fml {
+  white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  background: var(--zl-sky-soft); border-radius: 6px; padding: 5px 8px; margin-top: 4px;
+  font-size: 14px; color: #33526b;
+}
+.zl-newbie-page .zl-kwtag {
+  display: inline-block; background: var(--zl-sky-soft); color: #33526b;
+  border-radius: 4px; padding: 1px 7px; margin: 2px 4px 2px 0; font-size: 12.5px;
+}
+.zl-newbie-page .zl-clip-note { margin-top: 10px; font-size: 12px; color: var(--zl-sub); border-top: 1px dashed var(--zl-line-soft); padding-top: 8px; }
+.zl-newbie-page .zl-clip-note button { border: 0; background: none; color: var(--zl-mint); text-decoration: underline; font-size: 12px; padding: 4px 0; }
+
+/* ===== 延伸 / 瞭望（通关后选学） ===== */
+.zl-newbie-page .zl-opt-card {
+  background: var(--zl-panel); border: 1px solid var(--zl-line); border-radius: 16px;
+  padding: 18px 20px; margin-bottom: 20px; animation: zl-fadein .4s ease;
+}
+.zl-newbie-page .zl-opt-card .zl-qno { font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+.zl-newbie-page .zl-opt-card.zl-yanshen .zl-qno { color: var(--zl-sky); }
+.zl-newbie-page .zl-opt-card.zl-liaowang { background: var(--zl-amber-soft); border-color: #f0e2c8; }
+.zl-newbie-page .zl-opt-card.zl-liaowang .zl-qno { color: var(--zl-amber); }
+.zl-newbie-page .zl-opt-card h3 { font-size: 15px; margin: 6px 0; }
+.zl-newbie-page .zl-opt-card p, .zl-newbie-page .zl-opt-card li { font-size: 14px; margin: 5px 0; }
+.zl-newbie-page .zl-opt-card ul, .zl-newbie-page .zl-opt-card ol { padding-left: 20px; }
+.zl-newbie-page .zl-opt-card.zl-yanshen b { color: var(--zl-sky); }
+.zl-newbie-page .zl-opt-card.zl-liaowang b { color: var(--zl-amber); }
+.zl-newbie-page .zl-opt-quiz { margin-top: 12px; border-top: 1px dashed var(--zl-line); padding-top: 12px; }
+
+/* ===== 辅助区 ===== */
+.zl-newbie-page .zl-aux { margin-top: 4px; }
+.zl-newbie-page .zl-aux-h { font-size: 12px; color: var(--zl-sub); letter-spacing: 2px; margin-bottom: 10px; }
+.zl-newbie-page .zl-aux-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.zl-newbie-page .zl-aux-btn {
+  border: 1px solid var(--zl-line); border-radius: 12px; background: var(--zl-panel);
+  padding: 14px 8px; font-size: 13px; color: var(--zl-ink); min-height: 56px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.zl-newbie-page .zl-aux-btn span { font-size: 11px; color: var(--zl-mint); font-weight: 700; }
+.zl-newbie-page .zl-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.zl-newbie-page .zl-jump button {
+  border: 1px solid var(--zl-line); border-radius: 999px; background: var(--zl-panel);
+  padding: 6px 14px; font-size: 12.5px; color: var(--zl-sub); min-height: 34px;
+}
+.zl-newbie-page .zl-jump button.zl-j-done { border-color: var(--zl-mint); color: var(--zl-mint); background: var(--zl-mint-soft); }
+.zl-newbie-page .zl-jump button.zl-j-cur { border-color: var(--zl-mint); background: var(--zl-mint); color: #fff; font-weight: 700; }
+.zl-newbie-page .zl-jump button:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ===== 错题小本 / 误区避雷 面板 ===== */
+.zl-newbie-page .zl-panel-sec {
+  background: var(--zl-panel); border: 1px solid var(--zl-line); border-radius: 16px;
+  padding: 18px 20px; margin-top: 20px; animation: zl-fadein .3s ease;
+}
+.zl-newbie-page .zl-ps-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.zl-newbie-page .zl-ps-head b { font-size: 15px; }
+.zl-newbie-page .zl-ps-close { border: 0; background: none; color: var(--zl-sub); font-size: 13px; padding: 4px 8px; }
+.zl-newbie-page .zl-wrong-body { display: grid; gap: 10px; }
+.zl-newbie-page .zl-wrong-item { border: 1px solid var(--zl-line-soft); border-radius: 10px; padding: 10px 12px; background: #fdfefc; }
+.zl-newbie-page .zl-wrong-item .zl-w-tag { font-size: 11px; color: var(--zl-bad); font-weight: 700; }
+.zl-newbie-page .zl-wrong-item .zl-w-stem { font-size: 13.5px; margin-top: 4px; }
+.zl-newbie-page .zl-wrong-item button { border: 0; background: none; color: var(--zl-mint); font-size: 12px; text-decoration: underline; padding: 4px 0; }
+.zl-newbie-page .zl-wrong-empty { font-size: 13px; color: var(--zl-sub); text-align: center; padding: 14px 0; }
+.zl-newbie-page .zl-ps-more { display: block; margin-top: 12px; font-size: 12.5px; color: var(--zl-mint); text-decoration: none; }
+.zl-newbie-page .zl-pit-list { padding-left: 20px; }
+.zl-newbie-page .zl-pit-list li { font-size: 14px; margin: 8px 0; }
+.zl-newbie-page .zl-pit-list li b { color: var(--zl-red); }
+
+/* ===== 手机底部固定主按钮 ===== */
+.zl-newbie-page .zl-m-act { display: none; }
 .zl-newbie-page .zl-act-btn {
   display: block; width: 100%; border: 1.5px solid var(--zl-line); border-radius: 12px;
   background: var(--zl-soft); color: var(--zl-sub); padding: 14px 16px; font-size: 16px; min-height: 50px;
@@ -125,38 +250,6 @@
 .zl-newbie-page .zl-act-btn.zl-go { border-color: var(--zl-mint); background: var(--zl-mint-soft); color: var(--zl-mint); font-weight: 700; }
 .zl-newbie-page .zl-act-btn.zl-re { border-color: var(--zl-line); background: var(--zl-soft); color: var(--zl-sub); }
 .zl-newbie-page .zl-act-btn:disabled { cursor: not-allowed; }
-.zl-newbie-page .zl-cond-hint { margin-top: 8px; font-size: 12px; color: var(--zl-amber); text-align: center; min-height: 18px; }
-
-/* ===== 右栏 引导式解析 ===== */
-.zl-newbie-page .zl-ana { border: 1px solid var(--zl-line); border-radius: 14px; background: var(--zl-panel); padding: 14px; margin: 14px; box-shadow: 0 2px 10px rgba(62,155,110,.05); }
-.zl-newbie-page .zl-ana-h { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
-.zl-newbie-page .zl-step { border: 1px solid var(--zl-line-soft); border-radius: 10px; padding: 10px 12px; margin-top: 8px; background: #fdfefc; }
-.zl-newbie-page .zl-step .zl-st { font-size: 12px; color: var(--zl-mint); letter-spacing: 1px; font-weight: 600; }
-.zl-newbie-page .zl-step .zl-bd { font-size: 14px; margin-top: 4px; }
-.zl-newbie-page .zl-step.zl-kw .zl-bd { color: #33526b; background: var(--zl-sky-soft); border-radius: 6px; padding: 6px 8px; }
-.zl-newbie-page .zl-step.zl-dim .zl-bd { filter: blur(5px); user-select: none; pointer-events: none; }
-.zl-newbie-page .zl-step.zl-dim { position: relative; }
-.zl-newbie-page .zl-step.zl-dim::after { content: '虚化预览 · 未展开'; position: absolute; right: 8px; top: 8px; font-size: 10px; color: #b3beb5; }
-.zl-newbie-page .zl-ana-all { display: block; width: 100%; margin-top: 12px; border: 1px dashed var(--zl-line); border-radius: 10px; background: none; padding: 9px 0; font-size: 13px; color: var(--zl-sub); min-height: 40px; }
-.zl-newbie-page .zl-clip-note { margin-top: 10px; font-size: 12px; color: var(--zl-sub); border-top: 1px dashed var(--zl-line-soft); padding-top: 8px; }
-.zl-newbie-page .zl-clip-note button { border: 0; background: none; color: var(--zl-mint); text-decoration: underline; font-size: 12px; padding: 4px 0; }
-
-/* ===== 瞭望层只读卡 ===== */
-.zl-newbie-page .zl-read-card { border: 1px solid var(--zl-line); border-radius: 14px; background: var(--zl-amber-soft); padding: 16px; margin-top: 12px; }
-.zl-newbie-page .zl-read-card .zl-qno { font-size: 12px; color: var(--zl-amber); margin-bottom: 8px; font-weight: 700; }
-.zl-newbie-page .zl-read-card .zl-rich h3 { font-size: 15px; margin: 6px 0; }
-.zl-newbie-page .zl-read-card .zl-rich p, .zl-newbie-page .zl-read-card .zl-rich li { font-size: 14px; margin: 6px 0; }
-.zl-newbie-page .zl-read-card .zl-rich ul, .zl-newbie-page .zl-read-card .zl-rich ol { padding-left: 20px; }
-.zl-newbie-page .zl-read-card .zl-rich b { color: var(--zl-amber); }
-
-/* ===== 讲义 ===== */
-.zl-newbie-page .zl-handout .zl-rich h3 { font-size: 15px; margin: 8px 0 4px; }
-.zl-newbie-page .zl-handout .zl-rich p, .zl-newbie-page .zl-handout .zl-rich li { font-size: 14px; margin: 5px 0; }
-.zl-newbie-page .zl-handout .zl-rich ul, .zl-newbie-page .zl-handout .zl-rich ol { padding-left: 20px; }
-.zl-newbie-page .zl-handout .zl-rich b { color: var(--zl-mint); }
-
-/* ===== 手机底部固定主按钮 ===== */
-.zl-newbie-page .zl-m-act { display: none; }
 
 /* ===== 底部抽屉（手机解析） ===== */
 .zl-newbie-page .zl-drawer {
@@ -170,16 +263,28 @@
 .zl-newbie-page .zl-drawer .zl-d-grab { width: 44px; height: 4px; border-radius: 2px; background: #d5dfd6; margin: 0 auto 10px; }
 .zl-newbie-page .zl-drawer .zl-d-close { position: absolute; right: 12px; top: 10px; border: 0; background: none; font-size: 18px; color: var(--zl-sub); padding: 6px; }
 
-/* ===== 沉浸提示 / 通关弹窗 ===== */
+/* ===== 沉浸提示 / 通关弹窗 / 总复盘 ===== */
 .zl-newbie-page .zl-veil { position: fixed; inset: 0; z-index: 80; background: rgba(43,58,49,.45); display: none; align-items: center; justify-content: center; }
 .zl-newbie-page .zl-veil.zl-show { display: flex; }
 .zl-newbie-page .zl-veil .zl-imm { color: #fff; font-size: 22px; font-weight: 700; letter-spacing: 2px; text-align: center; }
 .zl-newbie-page .zl-veil .zl-imm small { display: block; font-size: 13px; font-weight: 400; color: rgba(255,255,255,.85); margin-top: 8px; }
-.zl-newbie-page .zl-modal { background: var(--zl-panel); border: 1px solid var(--zl-line); border-radius: 16px; padding: 26px 22px; width: min(86vw, 360px); text-align: center; box-shadow: 0 12px 40px rgba(43,58,49,.18); }
+.zl-newbie-page .zl-modal { background: var(--zl-panel); border: 1px solid var(--zl-line); border-radius: 16px; padding: 26px 22px; width: min(88vw, 380px); max-height: 82vh; overflow: auto; text-align: center; box-shadow: 0 12px 40px rgba(43,58,49,.18); }
 .zl-newbie-page .zl-modal b { font-size: 20px; color: var(--zl-mint); }
 .zl-newbie-page .zl-modal p { font-size: 14px; color: var(--zl-sub); margin: 10px 0 16px; }
 .zl-newbie-page .zl-modal button { display: block; width: 100%; border: 1.5px solid var(--zl-mint); background: var(--zl-mint-soft); color: var(--zl-mint); border-radius: 10px; padding: 12px 0; font-size: 15px; font-weight: 700; }
 .zl-newbie-page .zl-modal button + button { margin-top: 10px; border-style: dashed; background: none; font-weight: 400; }
+.zl-newbie-page .zl-review-modal { text-align: left; }
+.zl-newbie-page .zl-review-modal b { display: block; text-align: center; }
+.zl-newbie-page .zl-review-body { margin: 14px 0; }
+.zl-newbie-page .zl-rv-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.zl-newbie-page .zl-rv-stat { background: var(--zl-soft); border-radius: 12px; padding: 12px 6px; text-align: center; }
+.zl-newbie-page .zl-rv-stat b { display: block; font-size: 20px; color: var(--zl-mint); margin: 0; }
+.zl-newbie-page .zl-rv-stat span { font-size: 11px; color: var(--zl-sub); }
+.zl-newbie-page .zl-rv-sec { margin-top: 10px; }
+.zl-newbie-page .zl-rv-sec h4 { font-size: 13px; color: var(--zl-ink); margin-bottom: 6px; }
+.zl-newbie-page .zl-rv-sec ul { padding-left: 18px; }
+.zl-newbie-page .zl-rv-sec li { font-size: 13px; color: var(--zl-sub); margin: 4px 0; }
+.zl-newbie-page .zl-rv-sec li b { color: var(--zl-red); }
 
 .zl-newbie-page .zl-toast {
   position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%) translateY(8px);
@@ -188,103 +293,6 @@
 }
 .zl-newbie-page .zl-toast.zl-show { opacity: 1; transform: translateX(-50%); }
 .zl-newbie-page .zl-load-err { text-align: center; color: var(--zl-sub); padding: 40px 16px; }
-
-/* ===== 平板 ≥900px：三栏（180/220） ===== */
-@media (min-width: 900px) {
-  .zl-newbie-page .zl-bench { display: grid; grid-template-columns: 180px minmax(0, 1fr) 220px; }
-  .zl-newbie-page .zl-col-map { border-bottom: 0; border-right: 1px solid var(--zl-line); }
-  .zl-newbie-page .zl-col-ana { display: block; border-left: 1px solid var(--zl-line); }
-  .zl-newbie-page .zl-m-back, .zl-newbie-page .zl-m-prog { display: none; }
-  .zl-newbie-page .zl-crumb { display: flex; }
-  .zl-newbie-page .zl-m-act { display: none; }
-  .zl-newbie-page .zl-opts button { padding: 12px 6px; }
-}
-/* ===== 桌面 ≥1280px：铺满 230/280 ===== */
-@media (min-width: 1280px) {
-  .zl-newbie-page .zl-bench { grid-template-columns: 230px minmax(0, 1fr) 280px; }
-  .zl-newbie-page .zl-col-main { padding: 20px 24px; }
-  .zl-newbie-page .zl-mnode .zl-nm { font-size: 14px; }
-}
-/* ===== 手机 <900px：单列 + 底部固定按钮 ===== */
-@media (max-width: 899.9px) {
-  .zl-newbie-page .zl-crumb { display: none; }
-  .zl-newbie-page .zl-m-back, .zl-newbie-page .zl-m-prog { display: flex; }
-  .zl-newbie-page .zl-map-list { display: flex; overflow-x: auto; padding: 8px 12px 12px; }
-  .zl-newbie-page .zl-map-list::before { display: none; }
-  .zl-newbie-page .zl-mnode { width: auto; flex: none; flex-direction: column; gap: 4px; padding: 4px 8px; }
-  .zl-newbie-page .zl-mnode .zl-nm { font-size: 11px; max-width: 72px; text-align: center; }
-  .zl-newbie-page .zl-mnode .zl-stamp { display: none; }
-  .zl-newbie-page .zl-opts { flex-direction: column; }
-  .zl-newbie-page .zl-opts button { width: 100%; text-align: left; padding: 13px 14px; min-height: 44px; }
-  .zl-newbie-page .zl-col-ana { display: none; }
-  .zl-newbie-page .zl-m-act {
-    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    background: var(--zl-panel); border-top: 1px solid var(--zl-line);
-  }
-  .zl-newbie-page .zl-m-act .zl-act-btn { margin: 0; }
-  .zl-newbie-page { padding-bottom: 84px; }
-  .zl-newbie-page .zl-toast { bottom: 100px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .zl-newbie-page .zl-drawer, .zl-newbie-page .zl-toast { transition: none; }
-}
-
-/* ============================================================
-   v2 改版新增（2026-12-22）：路线条 / 步骤条 / 关卡地图 / 折叠解析 / 公式不断行 / 引导气泡
-   ============================================================ */
-
-/* ===== 菜鸟路线条（跨三栏） ===== */
-.zl-newbie-page .zl-routebar {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-  padding: 10px 14px; background: var(--zl-panel); border-bottom: 1px solid var(--zl-line);
-  font-size: 12.5px; color: var(--zl-sub);
-}
-.zl-newbie-page .zl-routebar .zl-rb-tag {
-  flex: none; background: var(--zl-mint); color: #fff; font-weight: 700;
-  border-radius: 999px; padding: 2px 10px; font-size: 12px;
-}
-.zl-newbie-page .zl-routebar .zl-rb-item { flex: none; background: var(--zl-soft); border-radius: 999px; padding: 2px 10px; }
-.zl-newbie-page .zl-routebar .zl-rb-goal { flex: 1 1 100%; color: var(--zl-mint); font-weight: 600; }
-
-/* ===== 本关只干一件事 ===== */
-.zl-newbie-page .zl-onething {
-  margin-top: 12px; font-size: 13.5px; font-weight: 700; color: var(--zl-ink);
-  background: var(--zl-mint-soft); border: 1px dashed #cfe3d6; border-radius: 10px; padding: 8px 12px;
-}
-
-/* ===== 步骤条（单一主线） ===== */
-.zl-newbie-page .zl-flowbar {
-  display: flex; align-items: center; gap: 6px; margin-top: 10px;
-  font-size: 12px; color: var(--zl-sub); overflow-x: auto; white-space: nowrap;
-}
-.zl-newbie-page .zl-flowbar .zl-f { flex: none; border-radius: 999px; padding: 3px 10px; background: var(--zl-soft); }
-.zl-newbie-page .zl-flowbar .zl-f.zl-f-on { background: var(--zl-mint); color: #fff; font-weight: 700; }
-.zl-newbie-page .zl-flowbar .zl-f.zl-f-done { background: var(--zl-mint-soft); color: var(--zl-mint); }
-.zl-newbie-page .zl-flowbar .zl-f-arrow { flex: none; color: #c4d2c6; }
-
-/* ===== 保底层解释 ===== */
-.zl-newbie-page .zl-layer-hint { margin-top: 8px; font-size: 12px; color: var(--zl-sub); }
-
-/* ===== 右栏解析折叠 ===== */
-.zl-newbie-page .zl-ana-fold { margin: 14px; }
-.zl-newbie-page .zl-ana-toggle {
-  display: block; width: 100%; border: 1.5px dashed var(--zl-mint); border-radius: 12px;
-  background: var(--zl-mint-soft); color: var(--zl-mint); font-weight: 700;
-  padding: 12px 14px; font-size: 13.5px; text-align: left;
-}
-.zl-newbie-page .zl-ana-body .zl-ana { margin: 10px 0 0; }
-
-/* ===== 公式单行完整展示（不折断） ===== */
-.zl-newbie-page .zl-fml {
-  white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
-  background: var(--zl-sky-soft); border-radius: 6px; padding: 5px 8px; margin-top: 4px;
-  font-size: 14px; color: #33526b;
-}
-.zl-newbie-page .zl-kwtag {
-  display: inline-block; background: var(--zl-sky-soft); color: #33526b;
-  border-radius: 4px; padding: 1px 7px; margin: 2px 4px 2px 0; font-size: 12.5px;
-}
 
 /* ===== 首次进入三步引导 ===== */
 .zl-newbie-page .zl-tour {
@@ -302,17 +310,41 @@
   color: var(--zl-mint); border-radius: 10px; padding: 10px 0; font-size: 14px; font-weight: 700;
 }
 
-/* ===== 本页不显示右侧悬浮工具条（放到桌面/联系客服与主线无关，避免分心） ===== */
+/* ===== 本页不显示右侧悬浮工具条 ===== */
 .zl-newbie-page #ycFloatBar { display: none; }
 
-/* ===== 三端适配补丁 ===== */
-@media (max-width: 899.9px) {
-  .zl-newbie-page .zl-routebar { font-size: 12px; padding: 8px 12px; }
-  .zl-newbie-page .zl-routebar .zl-rb-goal { flex: 1 1 100%; }
-  .zl-newbie-page .zl-mnode .zl-sub2 { display: none; }  /* 手机横滑地图只留关名 */
-  .zl-newbie-page .zl-flowbar { font-size: 11px; }
+/* ===== 淡入动效（唯一保留的动效） ===== */
+@keyframes zl-fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ===== 手机 <768px ===== */
+@media (max-width: 767.9px) {
+  .zl-newbie-page .zl-crumb { display: none; }
+  .zl-newbie-page .zl-m-back, .zl-newbie-page .zl-m-prog { display: flex; }
+  .zl-newbie-page .zl-flow { padding: 12px 14px 40px; }
+  .zl-newbie-page .zl-maincard, .zl-newbie-page .zl-why { padding: 16px; }
+  .zl-newbie-page .zl-mc-head { font-size: 18px; }
+  .zl-newbie-page .zl-aux-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .zl-newbie-page .zl-aux-btn { font-size: 12px; padding: 12px 4px; }
+  .zl-newbie-page .zl-m-act {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: var(--zl-panel); border-top: 1px solid var(--zl-line);
+  }
+  .zl-newbie-page .zl-m-act .zl-act-btn { margin: 0; }
+  .zl-newbie-page { padding-bottom: 84px; }
+  .zl-newbie-page .zl-toast { bottom: 100px; }
   .zl-newbie-page .zl-tour { bottom: 100px; }
 }
-@media (min-width: 900px) {
-  .zl-newbie-page .zl-routebar { grid-column: 1 / -1; }
+/* ===== 平板 ≥768px ===== */
+@media (min-width: 768px) {
+  .zl-newbie-page .zl-flow { padding: 20px 24px 48px; }
+}
+/* ===== 桌面 ≥1200px：内容区居中加宽 ===== */
+@media (min-width: 1200px) {
+  .zl-newbie-page .zl-flow { max-width: 860px; padding: 24px 24px 56px; }
+  .zl-newbie-page .zl-hero-in { max-width: 860px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zl-newbie-page .zl-drawer, .zl-newbie-page .zl-toast, .zl-newbie-page .zl-hero-prog .zl-bar i { transition: none; animation: none; }
+  .zl-newbie-page .zl-why, .zl-newbie-page .zl-maincard, .zl-newbie-page .zl-opt-card, .zl-newbie-page .zl-panel-sec, .zl-newbie-page .zl-ana { animation: none; }
 }
