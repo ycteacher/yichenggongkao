@@ -9,8 +9,10 @@
 (function () {
   'use strict';
   if (window.__ycFourTab) return;
-  /* 站长令 12-22：电脑版（宽屏）不注入底部四Tab栏，避免网页版下方悬挂「刷题/视频/错题/我的」 */
-  try { if (window.innerWidth >= 768) return; } catch (e) {}
+  /* 站长令 12-22：电脑版（宽屏≥1024）不注入底部四Tab栏；12-23修复：阈值 768→1024，
+     平板(768-1023)恢复构建 .yc4-bar（被 yc-mobile-ui.css 隐藏，学生不可见），
+     解锁 yc-mobile-ui.js 新首页/5Tab/AI面试官卡在平板上的 boot 门槛 */
+  try { if (window.innerWidth >= 1024) return; } catch (e) {}
   window.__ycFourTab = true;
 
   var doc = document, rootEl = doc.documentElement;

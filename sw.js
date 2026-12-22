@@ -102,7 +102,8 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v518→v519：数量关系菜鸟专区新增「通关刷题」板块（2026-12-22晚站长令）——shuliang-newbie.html 页面内新增通关刷题：混合+7类题型×3档难度，10题一组即时反馈解析，答对+2积分，按题型×难度统计正确率；新题库 shuliang-drill-v1.json（756道，走COS双通道）。sw 仅版本号+1 */
 /* v519→v520：图推3D新增「图推题库」模式+判断推理图文课接配套刷题（2026-12-22晚站长令）——①tuiliu-3d.html 新增第六模式「图推题库」：接入已核验的 qk-tuitui-135（371题），看图选题看解析，进度存 yc-quiz-progress-v2 与主站刷题记录同步，学习统计同步累加；②videos.html 判断推理技巧全解11条（总览+b1~b10）接 quiz：新分片 vid-kj-panduan-mix/b1~b10（各10题，从题库按块主题挑选并逐题结构核验，源题ID/题干/答案零改动）。sw 仅版本号+1 */
 /* v520→v521：图推题选项去重+上一题按钮适配（12-23站长令）——①图推题（module=tuitui，选项本身是字母、选项图画在题图里）在四处渲染器不再重复渲染字母：index.html 图推限时小模考（yc-tt-opt 只留一个字母）、主站刷题 startQuiz（yc-opt 只留字母徽标）、整卷弹层 runQuiz（yc-ob-opt 只留字母徽标）、tuiliu-3d.html 图推题库模式（只留字母居中）；②图推限时小模考「‹ 上一题」按钮与「下一题」同高同款（flex:none+nowrap+同圆角内边距），不再被挤成竖条；③tuiliu-3d.html .btn 加 white-space:nowrap+flex-shrink:0 防窄屏换行。文字题选项渲染零改动。题目数据零改动 */
-var CACHE = 'yc-static-v521';
+/* v521→v522：平板新首页修复（12-23站长令「平板找不到AI、没有首页」）——根因：12-22提交4c5e7c1d把yc-fourtab.js构建阈值设为≥768退出，平板(768-1023px)不再有.yc4-bar，而yc-mobile-ui.js的boot一直等.yc4-bar才建新首页，导致平板新首页覆盖层、底部5Tab、AI面试官宽卡全部不出现。修复：yc-fourtab.js阈值768→1024（桌面≥1024仍零注入，符合12-22站长令；平板恢复构建.yc4-bar但被yc-mobile-ui.css隐藏不可见），引用参数v=3→v=4。题目数据零改动 */
+var CACHE = 'yc-static-v522';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
