@@ -2094,6 +2094,7 @@ document.addEventListener('click', function(e){
   /* ---------- 模考大赛入口卡片（12-20站长令：置顶内容区第一+进入考场直达入口） ---------- */
   function addMockCard(){
     if (document.getElementById("yc-mock-card")) return;
+    if (window.innerWidth < 768) return; /* 12-22站长令：手机端撤下模考大赛入口，平板/电脑保留 */
     var dui = document.getElementById("yc-dui-card");
     var anchor = null, mode = null;
     if (dui && dui.parentNode) { anchor = dui.parentNode.firstChild; mode = "top"; }
@@ -5368,12 +5369,6 @@ document.addEventListener('click', function(e){
       pb.addEventListener('click',function(){ screenPlan(true); });
       actions.insertBefore(pb,actions.firstChild);
     }
-    if(isPhoneNav && actions && !$('ycMockTabBtn')){
-      var mob=document.createElement('button'); mob.id='ycMockTabBtn'; mob.className='yc-plan-btn';
-      mob.innerHTML='📝'; mob.title='模考大赛'; mob.setAttribute('aria-label','模考大赛');
-      mob.addEventListener('click',function(){ screenMock('全部'); });
-      actions.insertBefore(mob,actions.firstChild);
-    }
   }
   var tries=0,ij=setInterval(function(){ injectEntries(); if((document.querySelector('.yc-tabbar')&&document.querySelector('.yc-top-actions'))||++tries>40) clearInterval(ij); },150);
   document.addEventListener('DOMContentLoaded',injectEntries);
@@ -8065,6 +8060,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
           '<button type="button" data-u="#/mokao"><i class="mini-ic" style="background:#E3EBE4;color:#2E4B3F">🏆</i><span class="mini-tx"><b>模考大赛</b></span></button>' +
       '</div>' +
       '</div>';
+    if (window.innerWidth < 768) { var __mk = hero.querySelector('[data-u="#/mokao"]'); if (__mk) __mk.remove(); } /* 12-22站长令：手机端撤下模考大赛入口 */
     hero.querySelector('#ycStartLearn').addEventListener('click', function () {
       enterApp(); render(); try { window.scrollTo(0, 0); } catch (e) {}
       toast('已进入学习模式，左侧是全部功能入口');
@@ -8090,9 +8086,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var core4 = [
       { ic: '📝', t: '行测/职测题库', s: '常识·言语·判断·数量·资料·政治 六科真题', u: '#/qbank' },
       { ic: '🎯', t: '行测/职测专项练习', s: '按模块+题量组卷，弱项优先', u: '#/special' },
-      { ic: '📄', t: '申论题库', s: '给定材料 + 作答方格', u: '#/shenlun' },
-      { ic: '🏆', t: '模考大赛', s: '全真模拟，练考试节奏', u: '#/mokao' }
-    ];
+      { ic: '📄', t: '申论题库', s: '给定材料 + 作答方格', u: '#/shenlun' }
+    ].concat(window.innerWidth < 768 ? [] : [{ ic: '🏆', t: '模考大赛', s: '全真模拟，练考试节奏', u: '#/mokao' }]); /* 12-22站长令：手机端撤下模考大赛入口 */
     var fh = '<div class="yc-lf-h"><h2>从哪开始练？</h2><p>刷题 · 测评 · 报告，一台电脑全搞定</p></div>';
     var fg = '<div class="yc-lf-grid">';
     core4.forEach(function (c) {
@@ -8196,14 +8191,13 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     colMain.appendChild(assessCard);
 
     var quick = el('div', 'yc-core4');
-    [
-      { ic: '🏆', t: '模考大赛', s: '12月20日 17:00 开考', u: '#/mokao' },
+    (window.innerWidth < 768 ? [] : [{ ic: '🏆', t: '模考大赛', s: '12月20日 17:00 开考', u: '#/mokao' }]).concat([ /* 12-22站长令：手机端撤下模考大赛入口 */
       { ic: '🧠', t: '知识默写', s: '背了就忘？默写才记得牢', u: './zhishi-moxie.html' },
       { ic: '🎬', t: '视频课', s: '跨省精讲 · 逐题配音', u: './videos.html' },
       { ic: '📚', t: '资料合集', s: '讲义 · 课件 · 预测卷', u: './materials.html' },
       { ic: '📢', t: '考试通告', s: '最新招考公告', u: './notices.html' },
       { ic: '📷', t: '拍题讲解', s: '拍照上传 AI 讲解', u: './scan.html' }
-    ].forEach(function (c) {
+    ]).forEach(function (c) {
       var b = el('button', 'yc-core', '<span class="yc-core-ic">' + c.ic + '</span><b>' + c.t + '</b><span>' + c.s + '</span>');
       b.type = 'button';
       b.addEventListener('click', function () { location.href = c.u; });
