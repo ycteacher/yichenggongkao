@@ -310,17 +310,17 @@
   .ycmb-wide .tx { flex: 1; min-width: 0; }
   .ycmb-wide .nm { font-size: 15px; font-weight: 700; color: var(--mb-navy); }
   .ycmb-wide .ct { font-size: 11px; color: #8A94A6; margin-top: 2px; }
-  /* AI面试官高亮卡（12-11 站长令：放显眼位置） */
+  /* AI面试官高亮卡（12-11 站长令：放显眼位置；12-23站长令：紫渐变改品牌绿渐变，全站配色统一） */
   .ycmb-wide.ycmb-hot {
-    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+    background: linear-gradient(135deg, #15803D 0%, #22A055 100%);
     border-color: transparent;
-    box-shadow: 0 4px 14px rgba(79, 70, 229, .35);
+    box-shadow: 0 4px 14px rgba(21, 128, 61, .3);
   }
   .ycmb-wide.ycmb-hot .nm { color: #fff; font-size: 16px; }
   .ycmb-wide.ycmb-hot .ct { color: rgba(255, 255, 255, .82); }
   .ycmb-wide.ycmb-hot .ar { color: rgba(255, 255, 255, .9); }
   .ycmb-wide.ycmb-hot .ic { font-size: 24px; }
-  /* 菜鸟专区双入口卡（12-19站长令：两专区合并一处，颜色区分一眼可感知） */
+  /* 菜鸟专区双入口卡（12-19站长令：两专区合并一处；12-23站长令：配色统一——数量关系绿主色、资料分析橙强调，去高饱和渐变） */
   .ycmb-newbie {
     margin-top: var(--mb-gap);
     background: var(--mb-card);
@@ -344,8 +344,8 @@
   .ycmb-nb-btn .ic { font-size: 20px; }
   .ycmb-nb-btn .nm { font-size: 14.5px; font-weight: 800; }
   .ycmb-nb-btn .ct { font-size: 10.5px; opacity: .88; line-height: 1.4; }
-  .ycmb-nb-btn.sl { background: linear-gradient(135deg, #1E40AF, #3B82F6); box-shadow: 0 3px 10px rgba(59, 130, 246, .3); }
-  .ycmb-nb-btn.zl { background: linear-gradient(135deg, #2E8B62, #3e9b6e); box-shadow: 0 3px 10px rgba(62, 155, 110, .3); }
+  .ycmb-nb-btn.sl { background: #15803D; box-shadow: 0 3px 10px rgba(21, 128, 61, .28); }
+  .ycmb-nb-btn.zl { background: #D97706; box-shadow: 0 3px 10px rgba(217, 119, 6, .28); }
   .ycmb-badge {
     flex: none;
     min-width: 20px;
@@ -711,37 +711,7 @@
   html[data-theme="dark"] .yc4-m-close { background: rgba(29,32,37,.92) !important; border-color: #33363C !important; }
 }
 
-/* TEMP-LIVE-ZONE-BEGIN（临时直播刷题专区入口卡，仅管理员可见；撤专区时整段删除） */
-@media (max-width: 1023px) {
-  .ycmb-wide.ycmb-live {
-    background: linear-gradient(135deg, #0E7A4C, #12965E);
-    border: none;
-    box-shadow: 0 4px 14px rgba(14, 122, 76, .3);
-  }
-  .ycmb-wide.ycmb-live .nm { color: #fff; font-size: 16px; }
-  .ycmb-wide.ycmb-live .ct { color: rgba(255, 255, 255, .85); }
-  .ycmb-wide.ycmb-live .ar { color: rgba(255, 255, 255, .9); }
-  .ycmb-wide.ycmb-live .ic { font-size: 24px; }
-}
-/* TEMP-LIVE-ZONE-END */
-
-/* ---------- 模考大赛横条（12-20站长令：置顶第一位+进入考场直达） ---------- */
-.ycmb-mock-bar {
-  display: flex; align-items: center; gap: 10px;
-  margin: 10px 12px 0; padding: 12px 14px; border-radius: 14px;
-  background: linear-gradient(135deg, #B91C1C, #DC2626 55%, #F59E0B);
-  color: #fff; box-shadow: 0 4px 14px rgba(185, 28, 28, .35); cursor: pointer;
-}
-.ycmb-mock-bar .ic { font-size: 24px; flex: none; }
-.ycmb-mock-bar .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.ycmb-mock-bar .tx b { font-size: 14px; font-weight: 800; line-height: 1.3; }
-.ycmb-mock-bar .tx .cd { font-size: 10px; background: rgba(255, 255, 255, .28); border-radius: 99px; padding: 2px 7px; margin-left: 4px; font-weight: 700; }
-.ycmb-mock-bar .tx .sub { font-size: 11px; opacity: .96; line-height: 1.4; }
-.ycmb-mock-bar .btn-exam, .ycmb-mock-bar .btn-sign {
-  flex: none; font-size: 12px; font-weight: 800; border-radius: 99px; padding: 7px 12px; cursor: pointer;
-}
-.ycmb-mock-bar .btn-exam { background: #059669; color: #fff; }
-.ycmb-mock-bar .btn-sign { background: #fff; color: #B91C1C; }
+/* 12-23站长令：临时直播刷题专区已撤（TEMP-LIVE-ZONE 样式段随入口一并删除）、过期模考横条已撤（.ycmb-mock-bar 样式段一并删除） */
 
 /* ---------- 积分商城横条（12-22站长令：手机端显眼入口，直达 jifen.html） ---------- */
 .ycmb-jifen-bar {
