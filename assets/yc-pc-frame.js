@@ -22,6 +22,7 @@
          SPA 顶栏不再整栏替换——恢复原始六项（主页/AI聊天/行测/
          申论/职测/综应），bootIndex 只在末尾追加「积分商城」一个
          按钮（button+location.href，base.js 拦截 <a> 点击）；
+   - v10（12-22站长令）：学习工具组首项加「网站玩转」入口（./guide-tour.html），SPA 与独立页侧栏同步
    - v9（12-22站长令）：①NAV 删掉「积分商城」「记忆游戏」两项
          （独立页 jifen.html / youxi.html 仍可直达，侧栏 SB_DATA 不动）；
          ②bootIndex 不再往 index 顶栏注入这两个按钮，SPA 顶栏恢复
@@ -122,6 +123,7 @@
       { r: 'notes', ic: '📝', t: '题目笔记' }
     ] },
     { t: '学习工具', items: [
+      { u: './guide-tour.html', ic: '🧭', t: '网站玩转' },
       { r: 'common', ic: '💡', t: '常识知识' },
       { u: './zhishi-moxie.html', ic: '🧠', t: '知识默写' },
       { r: 'news', ic: '📰', t: '今日时政' },
