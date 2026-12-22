@@ -239,7 +239,7 @@
   function renderRouteBar() {
     var reals = realChapters();
     var doneCount = reals.filter(chapterDone).length;
-    $('zlRouteBar').textContent = '进度 ' + doneCount + '/' + reals.length + ' · 本关约' + estMin(S.lesson) + '分钟 · ' + goalText(S.ch);
+    $('zlRouteBar').textContent = '进度 ' + doneCount + '/' + reals.length + ' · 本关约' + estMin(S.lesson) + '分钟 · 本关只干一件事：' + goalText(S.ch);
   }
   function renderJump() {
     var box = $('zlJump'); box.innerHTML = '';
@@ -745,7 +745,7 @@
         if (passed) {
           inner += '<div class="zl-opt-quiz"><div class="zl-qno">延伸随堂题 ' + l.items.length + ' 题（不计通关）</div><div class="zl-opts" data-optopts></div><div class="zl-qfeed" data-optfeed></div></div>';
         } else {
-          inner += '<div class="zl-opt-quiz"><div class="zl-qno">延伸随堂题 · 先通关保底层再解锁</div></div>';
+          inner += '<div class="zl-opt-quiz"><div class="zl-qno">延伸随堂题 · 先通关保底层再解锁</div><div style="font-size:12.5px;color:#7a8b80;margin-top:4px;">保底层＝先保证基础题不丢分，不追求偏难速算；通关后再选学延伸层。</div></div>';
         }
       }
       card.innerHTML = inner;
