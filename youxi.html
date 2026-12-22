@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>记忆游戏 · 亿成公考</title>
+<style>
+  :root{ --g:#15803D; --g2:#166534; --bg:#F4FAF2; --line:#DCEFE0; --txt:#1F2937; --sub:#6B7280; }
+  *{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ height:100%; }
+  body{ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+        background:var(--bg); color:var(--txt); }
+  .wrap{ max-width:720px; margin:0 auto; padding:14px 14px 40px; }
+  /* 顶栏 */
+  .top{ display:flex; align-items:center; gap:10px; padding:12px 4px; }
+  .top .logo{ width:38px; height:38px; border-radius:10px; background:var(--g); color:#fff;
+        display:flex; align-items:center; justify-content:center; font-size:20px; }
+  .top h1{ font-size:19px; }
+  .top .slogan{ font-size:12px; color:var(--sub); }
+  .top .back{ margin-left:auto; border:1px solid var(--line); background:#fff; color:var(--g);
+        border-radius:999px; padding:7px 14px; font-size:13px; cursor:pointer; }
+  /* 大厅 */
+  .hub-grid{ display:grid; grid-template-columns:1fr; gap:12px; margin-top:8px; }
+  @media(min-width:560px){ .hub-grid{ grid-template-columns:1fr 1fr; } }
+  .gcard{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 16px;
+        cursor:pointer; transition:transform .12s, box-shadow .12s; display:flex; gap:14px; align-items:center; }
+  .gcard:active{ transform:scale(.98); }
+  .gcard:hover{ box-shadow:0 6px 18px rgba(21,128,61,.12); }
+  .gcard .ic{ font-size:34px; width:56px; height:56px; border-radius:14px; background:var(--bg);
+        display:flex; align-items:center; justify-content:center; flex:none; }
+  .gcard b{ font-size:17px; display:block; }
+  .gcard span{ font-size:13px; color:var(--sub); display:block; margin-top:4px; line-height:1.5; }
+  .gcard .best{ margin-left:auto; font-size:12px; color:var(--g); white-space:nowrap; flex:none; }
+  .hub-tip{ text-align:center; font-size:12px; color:var(--sub); margin-top:16px; }
+  /* 游戏通用 */
+  .game{ display:none; }
+  .game.on{ display:block; }
+  .ghead{ display:flex; align-items:center; gap:10px; padding:10px 0; }
+  .ghead .bk{ border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 14px;
+        font-size:13px; color:var(--g); cursor:pointer; }
+  .ghead b{ font-size:17px; }
+  .ghead .bst{ margin-left:auto; font-size:12px; color:var(--g); }
+  .panel{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 14px; }
+  .desc{ font-size:14px; color:var(--sub); text-align:center; margin-bottom:14px; line-height:1.6; }
+  .stat{ display:flex; justify-content:center; gap:18px; font-size:14px; margin-bottom:14px; }
+  .stat b{ color:var(--g); font-size:18px; }
+  .btn{ display:block; width:100%; max-width:320px; margin:14px auto 0; background:var(--g); color:#fff;
+        border:none; border-radius:12px; padding:13px; font-size:16px; cursor:pointer; }
+  .btn:active{ background:var(--g2); }
+  .btn.ghost{ background:#fff; color:var(--g); border:1px solid var(--line); }
+  .result{ text-align:center; padding:20px 0 6px; display:none; }
+  .result b{ font-size:22px; color:var(--g); display:block; }
+  .result span{ font-size:14px; color:var(--sub); display:block; margin-top:8px; }
+  /* 舒尔特方格 */
+  .schulte{ display:grid; grid-template-columns:repeat(5,1fr); gap:8px; max-width:420px; margin:0 auto; }
+  .schulte button{ aspect-ratio:1; border:1px solid var(--line); border-radius:10px; background:#fff;
+        font-size:20px; color:var(--txt); cursor:pointer; }
+  .schulte button.done{ background:var(--g); color:#fff; border-color:var(--g); }
+  .schulte button.err{ background:#FEE2E2; border-color:#EF4444; }
+  /* 斯特鲁普 */
+  .stroop-word{ text-align:center; font-size:52px; font-weight:700; padding:30px 0; letter-spacing:4px; }
+  .stroop-ops{ display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:360px; margin:0 auto; }
+  .stroop-ops button{ padding:16px; border-radius:12px; border:1px solid var(--line); background:#fff;
+        font-size:17px; cursor:pointer; }
+  /* 心算 */
+  .math-q{ text-align:center; font-size:40px; font-weight:700; padding:24px 0; }
+  .math-ops{ display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:360px; margin:0 auto; }
+  .math-ops button{ padding:16px; border-radius:12px; border:1px solid var(--line); background:#fff;
+        font-size:19px; cursor:pointer; }
+  /* 翻牌 */
+  .mem{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; max-width:420px; margin:0 auto; }
+  .mem .card{ aspect-ratio:1; border-radius:10px; background:var(--g); color:transparent; font-size:30px;
+        display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background .15s; }
+  .mem .card.open{ background:#fff; color:var(--txt); border:1px solid var(--line); }
+  .mem .card.ok{ background:#DCFCE7; color:var(--g); border-color:var(--g); }
+  /* 24点 */
+  .g24-nums{ display:flex; gap:10px; justify-content:center; margin-bottom:12px; flex-wrap:wrap; }
+  .g24-nums button{ width:58px; height:58px; border-radius:12px; border:1px solid var(--line); background:#fff;
+        font-size:22px; font-weight:700; cursor:pointer; }
+  .g24-nums button.used{ opacity:.3; pointer-events:none; }
+  .g24-exp{ min-height:44px; background:var(--bg); border-radius:10px; display:flex; align-items:center;
+        justify-content:center; font-size:22px; font-weight:700; margin-bottom:12px; word-break:break-all; padding:6px; }
+  .g24-ops{ display:grid; grid-template-columns:repeat(6,1fr); gap:8px; max-width:420px; margin:0 auto; }
+  .g24-ops button{ padding:12px 0; border-radius:10px; border:1px solid var(--line); background:#fff;
+        font-size:18px; cursor:pointer; }
+  .g24-msg{ text-align:center; font-size:14px; min-height:22px; margin-top:10px; }
+  .g24-msg.ok{ color:var(--g); font-weight:700; }
+  .g24-msg.no{ color:#DC2626; }
+  /* 汉诺塔 */
+  .hanoi{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:460px; margin:0 auto; }
+  .peg{ min-height:190px; background:var(--bg); border-radius:12px; display:flex; flex-direction:column;
+        justify-content:flex-end; align-items:center; padding:10px 6px; cursor:pointer; border:2px solid transparent; }
+  .peg.sel{ border-color:var(--g); }
+  .peg .base{ height:4px; background:var(--line); border-radius:2px; width:100%; margin-top:6px; }
+  .peg .lbl{ font-size:12px; color:var(--sub); margin-top:4px; }
+  .disk{ height:22px; border-radius:999px; margin-top:4px; }
+  .hanoi-ctl{ display:flex; gap:10px; justify-content:center; margin-top:14px; }
+  .hanoi-ctl button{ padding:10px 18px; border-radius:10px; border:1px solid var(--line); background:#fff;
+        font-size:14px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">🧠</div>
+    <div><h1>记忆游戏</h1><div class="slogan">每天玩几分钟，专注反应都练到</div></div>
+    <button class="back" onclick="location.href='./index.html'">回首页</button>
+  </div>
+
+  <!-- 大厅 -->
+  <div id="hub">
+    <div class="hub-grid" id="hubGrid"></div>
+    <div class="hub-tip">成绩保存在本机，随时回来破自己的纪录</div>
+  </div>
+
+  <!-- 舒尔特方格 -->
+  <div class="game" id="g-schulte">
+    <div class="ghead"><button class="bk" data-back>‹ 大厅</button><b>舒尔特方格</b><span class="bst" id="schulteBest"></span></div>
+    <div class="panel">
+      <div class="desc">按 <b>1 → 25</b> 的顺序依次点数字，越快越好。点第一个数字开始计时。</div>
+      <div class="stat" id="schulteStat" style="display:none"><span>用时 <b id="schulteTime">0.0</b> 秒</span><span>下一个 <b id="schulteNext">1</b></span></div>
+      <div class="schulte" id="schulteGrid"></div>
+      <div class="result" id="schulteRes"><b></b><span></span></div>
+      <button class="btn" id="schulteStart">开始挑战</button>
+    </div>
+  </div>
+
+  <!-- 斯特鲁普 -->
+  <div class="game" id="g-stroop">
+    <div class="ghead"><button class="bk" data-back>‹ 大厅</button><b>斯特鲁普挑战</b><span class="bst" id="stroopBest"></span></div>
+    <div class="panel">
+      <div class="desc">选出<b>文字的颜色</b>（不是文字念什么），限时 60 秒。</div>
+      <div class="stat"><span>得分 <b id="stroopScore">0</b></span><span>剩余 <b id="stroopLeft">60</b> 秒</span></div>
+      <div class="stroop-word" id="stroopWord">开始</div>
+      <div class="stroop-ops" id="stroopOps"></div>
+      <div class="result" id="stroopRes"><b></b><span></span></div>
+      <button class="btn" id="stroopStart">开始挑战</button>
+    </div>
+  </div>
+
+  <!-- 闪电心算 -->
+  <div class="game" id="g-math">
+    <div class="ghead"><button class="bk" data-back>‹ 大厅</button><b>闪电心算</b><span class="bst" id="mathBest"></span></div>
+    <div class="panel">
+      <div class="desc">限时 60 秒口算，选出正确答案，越到后面越难。</div>
+      <div class="stat"><span>得分 <b id="mathScore">0</b></span><span>剩余 <b id="mathLeft">60</b> 秒</span></div>
+      <div class="math-q" id="mathQ">—</div>
+      <div class="math-ops" id="mathOps"></div>
+      <div class="result" id="mathRes"><b></b><span></span></div>
+      <button class="btn" id="mathStart">开始挑战</button>
+    </div>
+  </div>
+
+  <!-- 瞬间记忆 -->
+  <div class="game" id="g-mem">
+    <div class="ghead"><button class="bk" data-back>‹ 大厅</button><b>瞬间记忆</b><span class="bst" id="memBest"></span></div>
+    <div class="panel">
+      <div class="desc">翻开卡片找出所有<b>成对</b>的图案，步数越少越好。</div>
+      <div class="stat"><span>步数 <b id="memMoves">0</b></span><span>已配对 <b id="memPairs">0/8</b></span></div>
+      <div class="mem" id="memGrid"></div>
+      <div class="result" id="memRes"><b></b><span></span></div>
+      <button class="btn" id="memStart">开始挑战</button>
+    </div>
+  </div>
+
+  <!-- 24点 -->
+  <div class="game" id="g-g24">
+    <div class="ghead"><button class="bk" data-back>‹ 大厅</button><b>数字24点</b><span class="bst" id="g24Best"></span></div>
+    <div class="panel">
+      <div class="desc">用 4 个数字和加减乘除（可加括号）算出 <b>24</b>，每个数字都要用上且只用一次。</div>
+      <div class="g24-nums" id="g24Nums"></div>
+      <div class="g24-exp" id="g24Exp">点击数字和符号拼算式</div>
+      <div class="g24-ops">
+        <button data-op="+">＋</button><button data-op="-">－</button><button data-op="*">×</button>
+        <button data-op="/">÷</button><button data-op="(">(</button><button data-op=")">)</button>
+      </div>
+      <div class="g24-ops" style="margin-top:8px">
+        <button id="g24Ok" style="grid-column:span 2;color:var(--g);font-weight:700">＝ 提交</button>
+        <button id="g24Undo" style="grid-column:span 2">退一格</button>
+        <button id="g24New" style="grid-column:span 2">换一题</button>
+      </div>
+      <div class="g24-msg" id="g24Msg"></div>
+      <div class="stat" style="margin-top:6px"><span>已解开 <b id="g24Solved">0</b> 题</span></div>
+    </div>
+  </div>
+
+  <!-- 汉诺塔 -->
+  <div class="game" id="g-hanoi">
+    <div class="ghead"><button class="bk" data-back>‹ 大厅</button><b>汉诺塔</b><span class="bst" id="hanoiBest"></span></div>
+    <div class="panel">
+      <div class="desc">把左边的塔全部搬到右边：每次只能移<b>最上面</b>一片，大盘不能压小盘。</div>
+      <div class="stat"><span>步数 <b id="hanoiMoves">0</b></span><span>层数 <b id="hanoiN">3</b></span></div>
+      <div class="hanoi" id="hanoiBoard"></div>
+      <div class="hanoi-ctl">
+        <button id="hanoiLv">换层数</button><button id="hanoiReset">重来</button>
+      </div>
+      <div class="g24-msg" id="hanoiMsg"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ---------- 大厅 ---------- */
+var GAMES = [
+  { id:'schulte', ic:'🔢', name:'舒尔特方格', desc:'按顺序点 1~25，练专注力', best:function(){ var v=lsGet('schulte'); return v? '最快 '+v+' 秒':''; } },
+  { id:'stroop',  ic:'🎨', name:'斯特鲁普挑战', desc:'颜色干扰里找答案，练反应', best:function(){ var v=lsGet('stroop'); return v? '最高 '+v+' 分':''; } },
+  { id:'math',    ic:'⚡', name:'闪电心算', desc:'限时口算，越对越快', best:function(){ var v=lsGet('math'); return v? '最高 '+v+' 分':''; } },
+  { id:'mem',     ic:'🃏', name:'瞬间记忆', desc:'翻牌配对，步数越少越好', best:function(){ var v=lsGet('mem'); return v? '最少 '+v+' 步':''; } },
+  { id:'g24',     ic:'🎯', name:'数字24点', desc:'四则运算凑出 24', best:function(){ var v=lsGet('g24'); return v? '已解 '+v+' 题':''; } },
+  { id:'hanoi',   ic:'🗼', name:'汉诺塔', desc:'大盘不压小盘，搬到右边', best:function(){ var v=lsGet('hanoi3'); return v? '3层最少 '+v+' 步':''; } }
+];
+function lsGet(k){ try{ var v=localStorage.getItem('ycgk.yx.'+k); return v?+v:0; }catch(e){ return 0; } }
+function lsSet(k,v){ try{ localStorage.setItem('ycgk.yx.'+k, v); }catch(e){} }
+var hub = document.getElementById('hubGrid');
+GAMES.forEach(function(g){
+  var d = document.createElement('div');
+  d.className='gcard';
+  d.innerHTML = '<div class="ic">'+g.ic+'</div><div style="min-width:0"><b>'+g.name+'</b><span>'+g.desc+'</span></div><span class="best">'+g.best()+'</span>';
+  d.addEventListener('click', function(){ open(g.id); });
+  hub.appendChild(d);
+});
+function refreshBest(){
+  document.getElementById('schulteBest').textContent = (function(){var v=lsGet('schulte');return v?'最快 '+v+' 秒':'';})();
+  document.getElementById('stroopBest').textContent = (function(){var v=lsGet('stroop');return v?'最高 '+v+' 分':'';})();
+  document.getElementById('mathBest').textContent = (function(){var v=lsGet('math');return v?'最高 '+v+' 分':'';})();
+  document.getElementById('memBest').textContent = (function(){var v=lsGet('mem');return v?'最少 '+v+' 步':'';})();
+  document.getElementById('g24Best').textContent = (function(){var v=lsGet('g24');return v?'已解 '+v+' 题':'';})();
+  document.getElementById('hanoiBest').textContent = (function(){var v=lsGet('hanoi3');return v?'3层最少 '+v+' 步':'';})();
+}
+function open(id){
+  document.getElementById('hub').style.display='none';
+  document.querySelectorAll('.game').forEach(function(x){ x.classList.remove('on'); });
+  document.getElementById('g-'+id).classList.add('on');
+  window.scrollTo(0,0);
+  refreshBest();
+}
+function back(){
+  document.querySelectorAll('.game').forEach(function(x){ x.classList.remove('on'); });
+  document.getElementById('hub').style.display='block';
+  document.querySelectorAll('.gcard').forEach(function(c,i){ c.querySelector('.best').textContent = GAMES[i].best(); });
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-back]').forEach(function(b){ b.addEventListener('click', back); });
+function showRes(id, main, sub){
+  var r = document.getElementById(id);
+  r.querySelector('b').textContent = main;
+  r.querySelector('span').textContent = sub;
+  r.style.display='block';
+}
+function hideRes(id){ document.getElementById(id).style.display='none'; }
+function rnd(n){ return Math.floor(Math.random()*n); }
+
+/* ---------- 舒尔特方格 ---------- */
+var scNext, scT0, scTimer;
+document.getElementById('schulteStart').addEventListener('click', function(){
+  hideRes('schulteRes');
+  document.getElementById('schulteStat').style.display='flex';
+  scNext = 1; scT0 = 0;
+  clearInterval(scTimer);
+  var grid = document.getElementById('schulteGrid');
+  grid.innerHTML='';
+  var nums = []; for(var i=1;i<=25;i++) nums.push(i);
+  nums.sort(function(){ return Math.random()-.5; });
+  nums.forEach(function(n){
+    var b = document.createElement('button');
+    b.textContent = n;
+    b.addEventListener('click', function(){
+      if(n !== scNext){
+        b.classList.add('err');
+        setTimeout(function(){ b.classList.remove('err'); }, 250);
+        return;
+      }
+      if(scT0 === 0){ scT0 = Date.now(); scTimer = setInterval(function(){
+        document.getElementById('schulteTime').textContent = ((Date.now()-scT0)/1000).toFixed(1);
+      }, 100); }
+      b.classList.add('done'); b.disabled = true;
+      scNext++;
+      document.getElementById('schulteNext').textContent = scNext;
+      if(scNext > 25){
+        clearInterval(scTimer);
+        var sec = +((Date.now()-scT0)/1000).toFixed(1);
+        var best = lsGet('schulte');
+        var isNew = !best || sec < best;
+        if(isNew) lsSet('schulte', sec);
+        refreshBest();
+        showRes('schulteRes', sec+' 秒完成！', isNew? '🎉 新纪录！':'历史最快 '+best+' 秒');
+        document.getElementById('schulteStat').style.display='none';
+        grid.innerHTML='';
+      }
+    });
+    grid.appendChild(b);
+  });
+});
+
+/* ---------- 斯特鲁普 ---------- */
+var COLORS = [ ['红','#DC2626'], ['蓝','#2563EB'], ['绿','#15803D'], ['黄','#D97706'] ];
+var stScore=0, stLeft=60, stTimer, stAns;
+document.getElementById('stroopStart').addEventListener('click', function(){
+  hideRes('stroopRes');
+  stScore=0; stLeft=60;
+  document.getElementById('stroopScore').textContent='0';
+  document.getElementById('stroopLeft').textContent='60';
+  document.getElementById('stroopStart').style.display='none';
+  nextStroop();
+  clearInterval(stTimer);
+  stTimer = setInterval(function(){
+    stLeft--;
+    document.getElementById('stroopLeft').textContent = stLeft;
+    if(stLeft<=0) endStroop();
+  }, 1000);
+});
+function nextStroop(){
+  var wi = rnd(4), ci = rnd(4);
+  stAns = ci;
+  var w = document.getElementById('stroopWord');
+  w.textContent = COLORS[wi][0];
+  w.style.color = COLORS[ci][1];
+  var ops = document.getElementById('stroopOps');
+  ops.innerHTML='';
+  COLORS.forEach(function(c,i){
+    var b = document.createElement('button');
+    b.textContent = c[0];
+    b.style.color = c[1];
+    b.addEventListener('click', function(){
+      if(i === stAns){ stScore++; document.getElementById('stroopScore').textContent = stScore; }
+      nextStroop();
+    });
+    ops.appendChild(b);
+  });
+}
+function endStroop(){
+  clearInterval(stTimer);
+  document.getElementById('stroopStart').style.display='block';
+  document.getElementById('stroopWord').textContent='时间到';
+  document.getElementById('stroopWord').style.color='var(--txt)';
+  document.getElementById('stroopOps').innerHTML='';
+  var best = lsGet('stroop'), isNew = stScore > best;
+  if(isNew) lsSet('stroop', stScore);
+  refreshBest();
+  showRes('stroopRes', stScore+' 分', isNew? '🎉 新纪录！':'历史最高 '+best+' 分');
+}
+
+/* ---------- 闪电心算 ---------- */
+var mScore=0, mLeft=60, mTimer, mAns, mLevel=0;
+document.getElementById('mathStart').addEventListener('click', function(){
+  hideRes('mathRes');
+  mScore=0; mLeft=60; mLevel=0;
+  document.getElementById('mathScore').textContent='0';
+  document.getElementById('mathLeft').textContent='60';
+  document.getElementById('mathStart').style.display='none';
+  nextMath();
+  clearInterval(mTimer);
+  mTimer = setInterval(function(){
+    mLeft--;
+    document.getElementById('mathLeft').textContent = mLeft;
+    if(mLeft<=0) endMath();
+  }, 1000);
+});
+function nextMath(){
+  mLevel++;
+  var a, b, op, q;
+  var r = rnd(3);
+  if(mLevel < 8){ r = rnd(2); }
+  if(r===0){ a=rnd(50)+1; b=rnd(50)+1; op='+'; mAns=a+b; q=a+' + '+b; }
+  else if(r===1){ a=rnd(50)+10; b=rnd(a-1)+1; op='−'; mAns=a-b; q=a+' − '+b; }
+  else { a=rnd(12)+2; b=rnd(12)+2; op='×'; mAns=a*b; q=a+' × '+b; }
+  document.getElementById('mathQ').textContent = q + ' = ?';
+  var set = new Set([mAns]);
+  while(set.size < 4){ set.add(mAns + rnd(21) - 10); }
+  var arr = Array.from(set); arr.sort(function(){ return Math.random()-.5; });
+  var ops = document.getElementById('mathOps');
+  ops.innerHTML='';
+  arr.forEach(function(v){
+    var b = document.createElement('button');
+    b.textContent = v;
+    b.addEventListener('click', function(){
+      if(v === mAns){ mScore++; document.getElementById('mathScore').textContent = mScore; }
+      nextMath();
+    });
+    ops.appendChild(b);
+  });
+}
+function endMath(){
+  clearInterval(mTimer);
+  document.getElementById('mathStart').style.display='block';
+  document.getElementById('mathQ').textContent = '时间到';
+  document.getElementById('mathOps').innerHTML='';
+  var best = lsGet('math'), isNew = mScore > best;
+  if(isNew) lsSet('math', mScore);
+  refreshBest();
+  showRes('mathRes', mScore+' 分', isNew? '🎉 新纪录！':'历史最高 '+best+' 分');
+}
+
+/* ---------- 瞬间记忆 ---------- */
+var EMO = ['🍎','🌟','🐱','🚗','🎈','📚','☕','🌻'];
+var mmMoves=0, mmPairs=0, mmOpen=[], mmLock=false;
+document.getElementById('memStart').addEventListener('click', function(){
+  hideRes('memRes');
+  mmMoves=0; mmPairs=0; mmOpen=[]; mmLock=false;
+  document.getElementById('memMoves').textContent='0';
+  document.getElementById('memPairs').textContent='0/8';
+  document.getElementById('memStart').style.display='none';
+  var grid = document.getElementById('memGrid');
+  grid.innerHTML='';
+  var deck = EMO.concat(EMO).sort(function(){ return Math.random()-.5; });
+  deck.forEach(function(e){
+    var c = document.createElement('div');
+    c.className='card'; c.textContent = e;
+    c.addEventListener('click', function(){
+      if(mmLock || c.classList.contains('open') || c.classList.contains('ok')) return;
+      c.classList.add('open'); mmOpen.push(c);
+      if(mmOpen.length === 2){
+        mmMoves++; document.getElementById('memMoves').textContent = mmMoves;
+        mmLock = true;
+        var a = mmOpen[0], b = mmOpen[1];
+        if(a.textContent === b.textContent){
+          a.classList.add('ok'); b.classList.add('ok');
+          a.classList.remove('open'); b.classList.remove('open');
+          mmOpen=[]; mmLock=false; mmPairs++;
+          document.getElementById('memPairs').textContent = mmPairs+'/8';
+          if(mmPairs === 8){
+            var best = lsGet('mem'), isNew = !best || mmMoves < best;
+            if(isNew) lsSet('mem', mmMoves);
+            refreshBest();
+            document.getElementById('memStart').style.display='block';
+            showRes('memRes', mmMoves+' 步完成！', isNew? '🎉 新纪录！':'历史最少 '+best+' 步');
+          }
+        } else {
+          setTimeout(function(){
+            a.classList.remove('open'); b.classList.remove('open');
+            mmOpen=[]; mmLock=false;
+          }, 650);
+        }
+      }
+    });
+    grid.appendChild(c);
+  });
+});
+
+/* ---------- 24点 ---------- */
+var g24Nums=[], g24Expr='', g24Solved=lsGet('g24');
+document.getElementById('g24Solved').textContent = g24Solved;
+function g24Deal(){
+  var ok = false, pick;
+  while(!ok){
+    pick = [rnd(13)+1, rnd(13)+1, rnd(13)+1, rnd(13)+1];
+    ok = !(pick[0]===pick[1] && pick[1]===pick[2] && pick[2]===pick[3]);
+  }
+  g24Nums = pick.slice();
+  g24Expr = '';
+  render24();
+}
+function render24(){
+  var box = document.getElementById('g24Nums');
+  box.innerHTML='';
+  g24Nums.forEach(function(n, i){
+    var b = document.createElement('button');
+    b.textContent = n;
+    if(n === null) b.classList.add('used');
+    b.addEventListener('click', function(){
+      g24Expr += n;
+      g24Nums[i] = null;
+      render24();
+    });
+    box.appendChild(b);
+  });
+  document.getElementById('g24Exp').textContent = g24Expr || '点击数字和符号拼算式';
+  document.getElementById('g24Msg').textContent='';
+  document.getElementById('g24Msg').className='g24-msg';
+}
+document.querySelectorAll('#g-g24 [data-op]').forEach(function(b){
+  b.addEventListener('click', function(){
+    g24Expr += b.getAttribute('data-op') === '*' ? '×' : (b.getAttribute('data-op') === '/' ? '÷' : b.getAttribute('data-op'));
+    document.getElementById('g24Exp').textContent = g24Expr;
+    document.getElementById('g24Msg').textContent='';
+    document.getElementById('g24Msg').className='g24-msg';
+  });
+});
+document.getElementById('g24Undo').addEventListener('click', function(){
+  g24Expr = g24Expr.slice(0, -1);
+  document.getElementById('g24Exp').textContent = g24Expr || '点击数字和符号拼算式';
+});
+document.getElementById('g24New').addEventListener('click', g24Deal);
+document.getElementById('g24Ok').addEventListener('click', function(){
+  var msg = document.getElementById('g24Msg');
+  if(!g24Expr){ msg.textContent='先拼一个算式'; msg.className='g24-msg no'; return; }
+  var used = (g24Expr.match(/\d+/g) || []).map(Number).sort(function(a,b){return a-b;});
+  var avail = g24Nums.filter(function(x){ return x!==null; }).sort(function(a,b){return a-b;});
+  if(avail.length > 0){ msg.textContent='还有 '+avail.length+' 个数字没用上'; msg.className='g24-msg no'; return; }
+  var js = g24Expr.replace(/×/g,'*').replace(/÷/g,'/');
+  if(!/^[0-9+\-*/(). ]+$/.test(js)){ msg.textContent='算式里有奇怪的字符'; msg.className='g24-msg no'; return; }
+  var val;
+  try{ val = Function('"use strict";return ('+js+')')(); }catch(e){ val = NaN; }
+  if(val === null || typeof val !== 'number' || isNaN(val) || !isFinite(val)){
+    msg.textContent='这个算式算不出来'; msg.className='g24-msg no'; return;
+  }
+  if(Math.abs(val - 24) < 1e-9){
+    g24Solved++; lsSet('g24', g24Solved);
+    document.getElementById('g24Solved').textContent = g24Solved;
+    refreshBest();
+    msg.textContent = g24Expr + ' = 24 ✓ 换一题继续！';
+    msg.className='g24-msg ok';
+    setTimeout(g24Deal, 900);
+  } else {
+    msg.textContent = g24Expr + ' = ' + (Math.round(val*1000)/1000) + '，不是 24';
+    msg.className='g24-msg no';
+  }
+});
+g24Deal();
+
+/* ---------- 汉诺塔 ---------- */
+var hnPegs, hnSel=-1, hnMoves=0, hnN=3;
+var DISK_COLORS = ['#F87171','#FB923C','#FBBF24','#34D399','#60A5FA'];
+function hnInit(n){
+  hnN = n; hnMoves = 0; hnSel = -1;
+  document.getElementById('hanoiN').textContent = n;
+  document.getElementById('hanoiMoves').textContent = '0';
+  document.getElementById('hanoiMsg').textContent='';
+  hnPegs = [[], [], []];
+  for(var i=n; i>=1; i--) hnPegs[0].push(i);
+  hnRender();
+}
+function hnRender(){
+  var board = document.getElementById('hanoiBoard');
+  board.innerHTML='';
+  hnPegs.forEach(function(pegs, pi){
+    var p = document.createElement('div');
+    p.className = 'peg' + (hnSel === pi ? ' sel' : '');
+    pegs.forEach(function(sz){
+      var d = document.createElement('div');
+      d.className = 'disk';
+      d.style.background = DISK_COLORS[sz-1];
+      d.style.width = (30 + sz*14) + '%';
+      p.appendChild(d);
+    });
+    var base = document.createElement('div'); base.className='base'; p.appendChild(base);
+    var lbl = document.createElement('div'); lbl.className='lbl'; lbl.textContent = ['左','中','右'][pi]; p.appendChild(lbl);
+    p.addEventListener('click', function(){ hnTap(pi); });
+    board.appendChild(p);
+  });
+}
+function hnTap(pi){
+  var msg = document.getElementById('hanoiMsg');
+  msg.textContent=''; msg.className='g24-msg';
+  if(hnSel === -1){
+    if(hnPegs[pi].length === 0) return;
+    hnSel = pi;
+  } else if(hnSel === pi){
+    hnSel = -1;
+  } else {
+    var from = hnPegs[hnSel], to = hnPegs[pi];
+    var d = from[from.length-1];
+    if(to.length && to[to.length-1] < d){ msg.textContent='大盘不能压小盘'; msg.className='g24-msg no'; hnSel=-1; hnRender(); return; }
+    to.push(from.pop());
+    hnMoves++;
+    document.getElementById('hanoiMoves').textContent = hnMoves;
+    hnSel = -1;
+    if(hnPegs[2].length === hnN){
+      var key = 'hanoi'+hnN, best = lsGet(key), isNew = !best || hnMoves < best;
+      if(isNew) lsSet(key, hnMoves);
+      refreshBest();
+      msg.textContent = '🎉 '+hnMoves+' 步完成！' + (isNew? ' 新纪录！':'（最少 '+best+' 步）');
+      msg.className='g24-msg ok';
+    }
+  }
+  hnRender();
+}
+document.getElementById('hanoiReset').addEventListener('click', function(){ hnInit(hnN); });
+document.getElementById('hanoiLv').addEventListener('click', function(){ hnInit(hnN >= 5 ? 3 : hnN + 1); });
+hnInit(3);
+refreshBest();
+})();
+</script>
+</body>
+</html>
