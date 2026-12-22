@@ -10,7 +10,8 @@
 <!--
   菜鸟专区 v2：草图UI合体版（2026-12-14 站长令：草图方案直接上线，三端差异化适配照做）。
   - 视图：专区首页（Hero+路径缩略图+继续学习）→ 通关地图 → 学习页（v2三栏工作台）→ 我的。
-  - 学习页闯关逻辑保持 v2 不变：视频峰值≥80%（Math.max 记峰值）+ 随堂题全对 → 通关+5积分；
+  - 学习页闯关逻辑 v3（2026-12-22 站长令：做题通关即可，视频不再硬性要求）：随堂题全对 → 通关+5积分；
+    视频峰值≥80% 仍记「已看」并在题已答完时放行（兼容旧进度）；
     答错即点即判 + 引导式解析（默认只展第一步）+ 错题入库 + 老师讲题片段自动暂停。
   - 三端：PC≥1280px 三栏 230/自适应/280；平板≥900px 180/220；<900px 手机单列+底部固定主按钮+解析抽屉。
   - 数据 site_data_json/newbie-shuliang/shuliang-newbie-v1.json 一字不改；进度 key ycgk-newbie-progress-v1。
@@ -1359,7 +1360,7 @@
 <main class="bench" id="bench">
   <!-- 左栏：通关地图（7章节点纵排） -->
   <aside class="col-map">
-    <div class="map-head"><b id="mapCur">当前为第X关</b><span id="mapCond">解锁条件：视频看到80% + 随堂题做对</span></div>
+    <div class="map-head"><b id="mapCur">当前为第X关</b><span id="mapCond">解锁条件：随堂题全部做对</span></div>
     <div class="map-list" id="benchMapList"></div>
   </aside>
 
@@ -2208,9 +2209,8 @@
       S.okCnt++;
       var last = S.itemIdx >= (S.lesson.items || []).length - 1;
       if (last) {
-        /* 通关门控：答完最后一题，还须视频峰值到过80%才算通关 */
-        if (S.watched) { S.done = true; setAction('pass'); }
-        else setAction('wait');
+        /* 通关规则 v3：随堂题全部做对即通关，视频不再作为硬性条件 */
+        S.done = true; setAction('pass');
       }
       else setAction('next');
     } else {
