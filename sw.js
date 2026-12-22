@@ -100,7 +100,8 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v513→v514：资料分析菜鸟专区v2改版（2026-12-22 站长认可方案）——ziliao-newbie.html/js/css 三件套重构：新增7关路线条（当前关/完成数/预计用时/通关目标）、「本关只干一件事」、三步流程条（看讲义→做随堂题→通关解锁）、首次进入三步引导；通关规则对齐v3站长令：随堂题全对即通关，视频改为鼓励性小贴士不设门槛；右栏引导式解析默认折叠（公式单行不断行、关键词标签化）；通关弹窗新增本关正确率/用时/答错统计；本页隐藏右侧悬浮工具条减少分心；css/js引用版本号升v2/v4。进度键 ycgk-newbie-ziliao-progress-v1 不变，老进度无缝接续。题目数据零改动 */
 /* v517→v518：菜鸟专区v3纵向单列改版上线（2026-12-22晚站长令）——ziliao-newbie.html/js/css/v2.json 双通道更新，升版本号强制刷新缓存。题目数据零改动 */
 /* v518→v519：数量关系菜鸟专区新增「通关刷题」板块（2026-12-22晚站长令）——shuliang-newbie.html 页面内新增通关刷题：混合+7类题型×3档难度，10题一组即时反馈解析，答对+2积分，按题型×难度统计正确率；新题库 shuliang-drill-v1.json（756道，走COS双通道）。sw 仅版本号+1 */
-var CACHE = 'yc-static-v519';
+/* v519→v520：图推3D新增「图推题库」模式+判断推理图文课接配套刷题（2026-12-22晚站长令）——①tuiliu-3d.html 新增第六模式「图推题库」：接入已核验的 qk-tuitui-135（371题），看图选题看解析，进度存 yc-quiz-progress-v2 与主站刷题记录同步，学习统计同步累加；②videos.html 判断推理技巧全解11条（总览+b1~b10）接 quiz：新分片 vid-kj-panduan-mix/b1~b10（各10题，从题库按块主题挑选并逐题结构核验，源题ID/题干/答案零改动）。sw 仅版本号+1 */
+var CACHE = 'yc-static-v520';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
