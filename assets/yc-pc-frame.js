@@ -1,5 +1,5 @@
 /* ============================================================
-   亿成公考 · PC 全域宽屏化导航 v8（2026-12-22）
+   亿成公考 · PC 全域宽屏化导航 v9（2026-12-22）
    - 仅 ≥1024px 渲染 60px PC 导航条 + 220px 常驻侧边栏；
      <1024px 零改动零回归
    - 与 index.html PC SPA v5 同一套路由（hash 深链直达）
@@ -22,6 +22,10 @@
          SPA 顶栏不再整栏替换——恢复原始六项（主页/AI聊天/行测/
          申论/职测/综应），bootIndex 只在末尾追加「积分商城」一个
          按钮（button+location.href，base.js 拦截 <a> 点击）；
+   - v9（12-22站长令）：①NAV 删掉「积分商城」「记忆游戏」两项
+         （独立页 jifen.html / youxi.html 仍可直达，侧栏 SB_DATA 不动）；
+         ②bootIndex 不再往 index 顶栏注入这两个按钮，SPA 顶栏恢复
+         原始六项，不再有任何注入；
    - 零外链依赖
    ============================================================ */
 (function () {
@@ -33,8 +37,6 @@
     ['申论学习', '#/shenlun'],
     ['专项练习', '#/special'],
     ['模考大赛', null, './mokao.html'],
-    ['积分商城', null, './jifen.html'],
-    ['记忆游戏', null, './youxi.html'],
     ['个人中心', '#/me']
   ];
 
@@ -202,48 +204,13 @@
     document.body.insertBefore(nav, document.body.firstChild);
   }
 
-  /* ---------- index.html SPA：顶栏恢复原始六项，仅追加积分商城 ---------- */
-  /* v8 站长令：不再整栏替换 SPA 顶栏（v6 的统一导航被站长否了）。
-     原始顶栏是 index.html 内联的六个 .yc-nav-a 按钮（主页/AI聊天/
-     行测/申论/职测/综应，data-chip/data-u 委托点击），一律不碰；
-     只在末尾追加「积分商城」一个按钮（button+location.href，
-     index.html 的 base.js 会拦截 <a> 点击，不能用 <a>）。 */
+  /* ---------- index.html SPA：顶栏保持原始六项，不再注入额外按钮 ---------- */
+  /* v9 站长令：删掉 v8 往 index 顶栏追加的「积分商城」「记忆游戏」两个
+     注入按钮（v8 的 bootIndex 注入逻辑整体移除）；SPA 顶栏恢复
+     index.html 内联的六个 .yc-nav-a 按钮（主页/AI聊天/行测/申论/
+     职测/综应），一律不碰。侧栏 SB_DATA 不动。 */
   function bootIndex() {
-    var tryInject = function () {
-      var nav = document.querySelector('.yc-hd .yc-nav') || document.querySelector('.yc-topbar');
-      if (!nav) return false;
-      var done = true;
-      /* 积分商城按钮（12-22站长令） */
-      if (nav.getAttribute('data-yc-jifen') !== '1') {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'yc-nav-a';
-        b.textContent = '积分商城';
-        b.setAttribute('data-href', './jifen.html');
-        b.addEventListener('click', function () {
-          location.href = this.getAttribute('data-href');
-        });
-        nav.appendChild(b);
-        nav.setAttribute('data-yc-jifen', '1');
-      }
-      /* 记忆游戏按钮（12-22站长令：益智小游戏合集统称记忆游戏，挂工具栏） */
-      if (nav.getAttribute('data-yc-youxi') !== '1') {
-        var y = document.createElement('button');
-        y.type = 'button';
-        y.className = 'yc-nav-a';
-        y.textContent = '记忆游戏';
-        y.setAttribute('data-href', './youxi.html');
-        y.addEventListener('click', function () {
-          location.href = this.getAttribute('data-href');
-        });
-        nav.appendChild(y);
-        nav.setAttribute('data-yc-youxi', '1');
-      }
-      return done;
-    };
-    if (tryInject()) return;
-    var n = 0;
-    var timer = setInterval(function () { if (tryInject() || ++n > 40) clearInterval(timer); }, 150);
+    /* v9：无注入动作，保留空实现避免外部调用报错 */
   }
 
   function start() {
