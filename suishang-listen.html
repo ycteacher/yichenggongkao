@@ -84,6 +84,7 @@
     .player .ops button.dl { display:none; }
   }
 </style>
+<link rel="stylesheet" href="./assets/yc-pc-frame.css?v=2">
 </head>
 <body>
 <nav class="nav"><div class="in">
@@ -143,15 +144,21 @@ function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&l
 async function load() {
   const today = new Date();
   document.getElementById('dateBadge').textContent = today.toLocaleDateString('zh-CN', {month:'long', day:'numeric', weekday:'long'});
+  /* 累积模式：拉取最近14天全部清单合并展示，只增不删，越积越多 */
+  const todayKey = today.toISOString().slice(0,10).replaceAll("-","");
+  const jobs = [];
   for (let back = 0; back < 14; back++) {
     const dt = new Date(today.getTime() - back*86400000);
     const key = dt.toISOString().slice(0,10).replaceAll("-","");
-    try {
-      const r = await fetch(`_ss_listen/manifest_${key}.json?v=${key}`);
-      if (r.ok) { manifest = await r.json(); break; }
-    } catch(e) {}
+    jobs.push(fetch(`_ss_listen/manifest_${key}.json?v=${key}`).then(r => r.ok ? r.json() : null).catch(() => null).then(m => m && {key, m}));
   }
-  if (!manifest) { document.getElementById('list').innerHTML = '<div class="loading">今日内容暂未就绪，请稍后再来</div>'; return; }
+  const days = (await Promise.all(jobs)).filter(Boolean);
+  if (!days.length) { document.getElementById('list').innerHTML = '<div class="loading">今日内容暂未就绪，请稍后再来</div>'; return; }
+  manifest = {items: []};
+  days.forEach(({key, m}) => {
+    const label = key === todayKey ? '今天' : d(key);
+    (m.items || []).forEach(i => manifest.items.push(Object.assign({}, i, {day: label})));
+  });
   const counts = {};
   manifest.items.forEach(i => counts[i.cat] = (counts[i.cat]||0)+1);
   let h = "";
@@ -176,8 +183,8 @@ function renderList() {
   document.getElementById("list").innerHTML = filtered.map((it,i) => `
     <div class="item ${cur===i?'on':''}" onclick="play(${i})">
       <button class="pbtn">${cur===i?'❚❚':'▶'}</button>
-      <div class="info"><div class="t">${esc(it.title)}</div><div class="s">${esc(it.src)}</div></div>
-      <div class="dur">${it.text.length>70?'约1分钟':'约30秒'}</div>
+      <div class="info"><div class="t">${esc(it.title)}</div><div class="s">${it.day ? esc(it.day) + ' · ' : ''}${esc(it.src)}</div></div>
+      <div class="dur">${it.text.length>1200?'约4分钟':it.text.length>500?'约2分钟':it.text.length>70?'约1分钟':'约30秒'}</div>
     </div>`).join("");
 }
 
@@ -291,5 +298,6 @@ load();
 </script>
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=11" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=11';document.head.appendChild(s);"></script>
 <script defer src="./assets/yc-floatbar.js?v=1"></script><!-- 右侧悬浮工具条：放到桌面/联系客服 -->
+<script src="./assets/yc-pc-frame.js?v=8" defer></script>
 </body>
 </html>
