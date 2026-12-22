@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>网站玩转 · 新手导览 · 亿成公考</title>
+<meta name="description" content="从第一道题开始到上岸那天：手把手带你玩转亿成公考的刷题、看课、模考与资料。">
+<style>
+  :root { --red:#b91c1c; --red2:#d6362b; --ink:#1F2937; --gray:#6b7280; --line:#e5e7eb; --bg:#fff; --soft:#f6f7f9; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { background:#faf7f5; }
+  body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:#faf7f5; color:var(--ink); line-height:1.75; }
+  .hero { background:linear-gradient(135deg,#d6362b,#b91c1c); color:#fff; padding:44px 20px 38px; text-align:center; }
+  .hero .slogan { font-size:clamp(22px,4.5vw,34px); font-weight:900; letter-spacing:1px; line-height:1.4; }
+  .hero .sub { margin-top:10px; font-size:clamp(13px,2vw,16px); opacity:.92; }
+  .hero .badge { display:inline-block; margin-top:16px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.4); border-radius:999px; padding:6px 18px; font-size:13px; }
+  .wrap { max-width:860px; margin:0 auto; padding:26px 18px 70px; }
+  .step { background:#fff; border:1px solid #eef0f3; border-left:4px solid var(--red2); border-radius:16px; padding:22px 22px 18px; margin-top:18px; box-shadow:0 2px 10px rgba(30,40,60,.05); }
+  .step h2 { font-size:19px; font-weight:900; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .step h2 .no { flex:none; width:30px; height:30px; border-radius:50%; background:var(--red2); color:#fff; font-size:15px; font-weight:900; display:inline-flex; align-items:center; justify-content:center; }
+  .step p { margin-top:10px; font-size:15px; color:#374151; }
+  .step p b, .step li b { color:var(--red); }
+  .step ul { margin-top:8px; padding-left:20px; }
+  .step li { font-size:14.5px; color:#374151; margin-top:6px; }
+  .mat { display:inline-block; margin-top:12px; background:#fff7ed; border:1px dashed #fdba74; color:#9a3412; border-radius:999px; padding:3px 12px; font-size:12px; font-weight:700; }
+  .go { display:inline-block; margin-top:12px; margin-right:8px; background:var(--red2); color:#fff; text-decoration:none; border-radius:999px; padding:9px 22px; font-size:14px; font-weight:800; box-shadow:0 4px 14px rgba(214,54,43,.28); }
+  .go:active { transform:scale(.98); }
+  .go.ghost { background:#fff; color:var(--red); border:1.5px solid var(--red2); box-shadow:none; }
+  .tip { margin-top:12px; background:#f6f9f6; border:1px solid #e2ede2; border-radius:12px; padding:12px 15px; font-size:13.5px; color:#3d4d3d; }
+  .warn { margin-top:12px; background:#fff7ed; border:1px solid #fdba74; border-radius:12px; padding:12px 15px; font-size:14px; color:#9a3412; font-weight:700; text-align:center; }
+  .team-box { margin-top:14px; }
+  footer { text-align:center; color:#9ca3af; font-size:12.5px; padding:26px 16px 40px; }
+  footer .fin { font-size:15px; font-weight:900; color:var(--red); margin-bottom:6px; }
+  @media (min-width:1024px) {
+    .wrap { max-width:920px; padding:34px 24px 80px; }
+    .step { padding:26px 28px 22px; }
+    .step h2 { font-size:22px; }
+    .step p { font-size:16px; }
+  }
+</style>
+<link rel="stylesheet" href="./assets/yc-pc-frame.css?v=2">
+<script src="./assets/yc-pc-frame.js?v=9" defer></script>
+</head>
+<body>
+<div class="hero">
+  <div class="slogan">从你的第一道题，到上岸那天</div>
+  <div class="sub">刷题、看课、模考、资料，这里全都有。接下来我带你走一遍，十分钟玩明白。</div>
+  <div class="badge">👋 欢迎你，未来的公务员</div>
+</div>
+<div class="wrap">
+
+  <div class="step">
+    <h2><span class="no">1</span>进站先读我</h2>
+    <p>新同学先别急着刷题。点开「进站必读」，把<b>目标考试、地区、科目、级别</b>填清楚——这就叫定方向，方向定了后面才不乱。</p>
+    <span class="mat">素材02｜进站必读页</span><br>
+    <a class="go" href="./mustread.html">去进站必读 →</a>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">2</span>认识一下我们</h2>
+    <p>侧边栏和首页「我们是谁」里就是我们全体老师：谁教数量、谁教言语、谁带申论，先混个脸熟，以后听课就像见熟人。</p>
+    <span class="mat">素材03｜老师介绍区</span>
+    <div id="teamBox" class="team-box"></div>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">3</span>测一测，你啥水平</h2>
+    <p>点「水平测试」，做一次基础测评。别凭感觉觉得自己行，让分数告诉你现在站在哪，后面练什么才有的放矢。</p>
+    <span class="mat">素材04｜水平测试全流程</span><br>
+    <a class="go" href="./cesi.html">去水平测试 →</a>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">4</span>领一份你的计划</h2>
+    <p>测完看「学习计划」：先学什么、后练什么、每天做什么，系统都排好了，你只管照着走。</p>
+    <span class="mat">素材05｜学习计划页</span><br>
+    <a class="go" href="./index.html">去领计划 →</a>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">5</span>刷题，就这么刷（重点，仔细看）</h2>
+    <p>拿言语理解给你打个样。点「专项练习」→选言语理解→随机练习，题就出来了。</p>
+    <p>看右边这块——<b>答题卡</b>。做到哪点哪，想跳题？直接点题号就跳过去，不用挨着磨。</p>
+    <p>这道题好？点题干旁边的<b>⭐收藏</b>，考前翻出来全是精华。做错了也别慌，错题自动进<b>「错题集」</b>，答案、解析都在里面，反复回看，错一次就真的会了。</p>
+    <span class="mat">素材06｜专项练习全流程</span>
+    <span class="mat">素材07｜答题卡跳题</span>
+    <span class="mat">素材08｜收藏按钮</span>
+    <span class="mat">素材09｜错题集回看</span><br>
+    <a class="go" href="./index.html">去刷第一道题 →</a>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">6</span>数学、资料分析差的同学，专属通道</h2>
+    <p>去菜鸟专区打「通关任务」：像打游戏一样一关一关过。每关先看老师把一个考点讲透，再做几道随堂题，<b>全对了才算通关、解锁下一关</b>。好多同学刷完第一关就说配比突然会算了——去试。</p>
+    <span class="mat">素材10｜关卡列表</span>
+    <span class="mat">素材11｜通关全流程</span><br>
+    <a class="go" href="./shuliang-newbie.html">数量关系闯关 →</a>
+    <a class="go ghost" href="./ziliao-newbie.html">资料分析闯关 →</a>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">7</span>图推不会？3D练习</h2>
+    <p>立体折叠、空间重构，光靠脑补容易晕。「图推3D练习」让图形在你手里转起来，转两下，折叠关系一眼看穿。</p>
+    <span class="mat">素材12｜3D图形转动</span><br>
+    <a class="go" href="./tuiliu-3d.html">去转一转 →</a>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">8</span>每天必做的三件小事</h2>
+    <ul>
+      <li>🎧 <b>通勤必听</b>：五个频道——时政热点、常识随听、成语实词、范文赏析、规范词，每天更新新音频，走路坐车戴上耳机听，碎片时间全变分，内容会一直累积，随时回听。<span class="mat">素材13</span></li>
+      <li>📖 <b>公考人物志</b>：申论面试能用的人物素材库，每天看一个人物，把事迹记下来，作文里就是论据。<span class="mat">素材14</span></li>
+      <li>⚡ <b>速算训练</b>：每天几分钟速算练习，资料分析的提速全靠平时这点功夫。<span class="mat">素材15</span></li>
+    </ul>
+    <a class="go" href="./suishang-listen.html">去通勤必听 →</a>
+    <a class="go ghost" href="./renwu.html">去人物志 →</a>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">9</span>AI 老师们，24小时在线</h2>
+    <p><b>「AI聊天」</b>随问随答：概念不懂、题不会，直接问它，像随身带个老师。</p>
+    <p><b>「AI批改」</b>：申论、综应写完交上去，它像老师一样逐条给你圈问题、给建议，还能陪你把答案改得更口语、更接地气。</p>
+    <span class="mat">素材16｜AI聊天问答</span>
+    <span class="mat">素材17｜AI批改报告</span><br>
+    <a class="go" href="./ai-chat.html">去问AI →</a>
+    <a class="go ghost" href="./ai-review.html">去AI批改 →</a>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">10</span>进面了怎么办？</h2>
+    <p>恭喜走到这步！「面试专区」直接开练：真题、示范、AI面试官陪你模拟，练着练着就会了，别等报班。</p>
+    <span class="mat">素材18｜面试模拟问答</span><br>
+    <a class="go" href="./interview.html">去面试专区 →</a>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">11</span>申论四件套（专治申论）</h2>
+    <p>这四个都是帮你提申论的：</p>
+    <ul>
+      <li><b>申论范文</b>：700多篇真题范文，按国考省考分好类，先看人家怎么写。<span class="mat">素材19</span></li>
+      <li><b>申论规范词</b>：把大白话换成阅卷人爱看的词，一天记几个。<span class="mat">素材20</span></li>
+      <li><b>申论基本功</b>：从标点到概括，一步一步打地基，还能写完存记录。<span class="mat">素材21</span></li>
+      <li><b>申论公文格式</b>：通知、倡议书、讲话稿的格式模板，照着套不出错。<span class="mat">素材22</span></li>
+    </ul>
+    <a class="go" href="./shenlun-fanwen.html">范文</a>
+    <a class="go ghost" href="./shenlun-words.html">规范词</a>
+    <a class="go ghost" href="./shenlun-jbg.html">基本功</a>
+    <a class="go ghost" href="./shenlun-gongwen.html">公文格式</a>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">12</span>学习工具箱（各一句，都用得上）</h2>
+    <ul>
+      <li><b>常识知识</b>：常识考点库，考前突击就翻它；</li>
+      <li><b>知识默写</b>：学完合上书写一遍，记住才算数；</li>
+      <li><b>今日时政</b>：每天更新当天时政要点，考前不用到处找；</li>
+      <li><b>成语积累</b>：高频成语带意思带用法，言语题里天天见；</li>
+      <li><b>知识拆解</b>：把大知识点拆成小块，一块一块吃透。</li>
+    </ul>
+    <span class="mat">素材23｜五个页面拼版</span><br>
+    <a class="go" href="./zhishi-moxie.html">去知识默写 →</a>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">13</span>你的数据，看得见</h2>
+    <p><b>「学习报告」</b>记录你刷了多少题、正确率多少；<b>「我的段位」</b>让你越刷越上头；<b>「积分商城」</b>刷题攒积分还能换东西。</p>
+    <span class="mat">素材24｜报告·段位·商城</span><br>
+    <a class="go" href="./jifen.html">去积分商城 →</a>
+  </div>
+
+  <div class="warn">好了，导览到这儿。别的不多说了——现在，去刷你的第一道题。</div>
+</div>
+<footer>
+  <div class="fin">从第一道题开始，到上岸那天，我们都在。</div>
+  亿成公考 · 网站玩转新手导览
+</footer>
+<script src="./assets/yc-team-intro.js?v=8"></script>
+<script>
+  (function(){
+    var box = document.getElementById('teamBox');
+    if (box && window.YCTeamIntro && typeof YCTeamIntro.render === 'function') {
+      try { YCTeamIntro.render(box); } catch(e) { box.style.display='none'; }
+    } else if (box) { box.style.display='none'; }
+  })();
+</script>
+</body>
+</html>
