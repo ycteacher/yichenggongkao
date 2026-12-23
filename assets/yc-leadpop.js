@@ -84,15 +84,15 @@
       var box=document.createElement('div');
       box.style.cssText='background:#fff;border-radius:16px;max-width:360px;width:100%;padding:22px 20px;font-family:inherit;box-shadow:0 12px 40px rgba(0,0,0,.4);text-align:center;position:relative';
       box.innerHTML='<div style="position:absolute;top:10px;right:14px;font-size:18px;color:#9ca3af;cursor:pointer" id="ycLeadPopX">✕</div>'+
-        '<div style="font-size:38px;line-height:1">📚</div>'+
-        '<div style="font-size:18px;font-weight:800;color:#15803D;margin:10px 0 2px">3天带刷课，免费报名</div>'+
-        '<div style="font-size:12px;color:#6b7280;margin-bottom:10px">亿成老师直播带刷，讲透方法再刷题</div>'+
+        '<div style="font-size:38px;line-height:1">🎁</div>'+
+        '<div style="font-size:18px;font-weight:800;color:#DC2626;margin:10px 0 2px">上课就送 10 次 1 对 1</div>'+
+        '<div style="font-size:12px;color:#6b7280;margin-bottom:10px">3天带刷课 · 免费报名 · 权益3个月内有效</div>'+
         '<div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:12px 12px;text-align:left;font-size:13px;line-height:1.9;color:#374151">'+
-        '· 亿成老师亲自直播，连上3天<br>'+
-        '· 讲透六大板块 <b>153个秒题技巧</b><br>'+
-        '· <b>能秒的教你怎么秒，不会的教你怎么蒙</b><br>'+
-        '· 课后按你的考试类型，一对一整理针对性资料</div>'+
-        '<button id="ycLeadPopGo" style="margin-top:14px;width:100%;padding:12px 0;border:none;border-radius:10px;background:#15803D;color:#fff;font-size:15px;font-weight:800;cursor:pointer">立即报名</button>'+
+        '· <b>5次真人申论批改</b> + <b>5次真人视频问诊</b>（每次90分钟）<br>'+
+        '· 亿成老师亲自直播，讲透六大板块 <b>153个秒题技巧</b><br>'+
+        '· 权益覆盖到<b>3月省考</b>，考前都能用<br>'+
+        '· 考前<b>预测卷免费更新</b>，跟着大考走</div>'+
+        '<button id="ycLeadPopGo" style="margin-top:14px;width:100%;padding:12px 0;border:none;border-radius:10px;background:#15803D;color:#fff;font-size:15px;font-weight:800;cursor:pointer">立即报名，锁定福利</button>'+
         '<button id="ycLeadPopOff" style="margin-top:8px;width:100%;padding:10px 0;border:none;border-radius:10px;background:#f3f4f6;color:#6b7280;font-size:13px;cursor:pointer">不再提醒</button>';
       m.appendChild(box); document.body.appendChild(m);
       function close(k){
