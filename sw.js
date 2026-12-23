@@ -1,3 +1,4 @@
+/* v541→v542：记忆游戏入口全站铺开+问卷防重复提示（2026-12-24 站长令）——①yc-floatbar.js v1→v2：悬浮工具条新增「记忆游戏」按钮（直达 youxi.html），手机/平板/电脑三端全站可见；41个引用页 ?v=1→?v=2；②wenjuan.html：已提交学员再进问卷显示「已经填过了，不需要再填啦，记得听课就行」，不再重复出权益页；sw仅版本号+1 */
 /* v538→v539：站长补充——①wenjuan.html 权益页加「考前福利：3月大考前推出考前预测卷免费更新」与「注意查收开课短信·权益自领取起3个月内有效（覆盖到3月省考笔试）」；②问卷提交与状态接口改走 https://api.ycgongkao.top（COS域名不反代/api，相对路径404）；③index.html ycSurveyEntry 状态查询同步改 api 域名；④yiyuan.html 上课小提示加「注意查收开课短信」；⑤引流弹窗已报名跳过逻辑 v535 已有，核验无需改动；sw仅版本号+1 */
 /* v537→v538：课后问卷+权益解锁上线（2026-12-24 站长令）——新增 wenjuan.html（领课学员登录后填7项问卷：考什么/复习阶段/头疼模块/想解决的问题/选老师/上传上课照片1~3张/老师上得好不好畅所欲言），提交走后端 /api/survey/submit（照片存服务器本地，不设公开URL），提交即出10份1对1权益页+站长微信码进VIP群；yiyuan.html 领取成功处加「上课拍照片」提醒；index.html 新增 ycSurveyEntry 进站弹窗（领课未填问卷每天弹1次）与用户中心「课后问卷·领福利」入口；后端 server.js 新增 survey 接口；wenjuan.html 进OFFSHELL预缓存；sw仅版本号+1 */
 /* v540→v541：模考大赛整站隐藏（2026-12-24 站长令）：模考已结束，撤下全部入口——首页首屏四格与落地页功能卡的「模考大赛」、手机端GRID4入口与「今日模考」动作、电脑壳导航「模考大赛」；yc-mockpop.js 与 yc-mockpush.js 两个弹窗脚本停用（early return）；mokao.html/kaoshi.html 页面文件保留不删除，直链仍可访问，随时可恢复；sw仅版本号+1 */
@@ -119,7 +120,7 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v526→v527：积分商城横条撤下手机/平板首页（12-23站长令「放到这儿难受，换到我的里面」）——buildHome不再挂积分横条，入口保留在「我的」页工具与手册组；yc-mobile-ui.js引用参数v=13→v=14。题目数据零改动 */
 /* v527→v528：「我们是谁」横幅撤下手机/平板首页（12-23站长令「不要放那么明显位置，放到我的学习中心」）——buildHome不再挂横幅，入口新增到「我的」页工具与手册组（直达team.html）；yc-mobile-ui.js引用参数v=14→v=15。题目数据零改动 */
 /* v532→v533：河南专区新增「2026年3月14日河南省考行测真题卷」——henan/zhuanjuan.html 注入 hn-zj-03（120题在线刷题自动判分，题图/材料图14张走 pub 绝对地址）；henan/index.html 省考下载区上架该卷 PDF（henan/papers/hn-0314-xingce.pdf），下载点击先弹温馨提示（建议先刷题，可「直接下载」不强求）；files/ 下同名 PDF 同步替换为清理第三方字样的干净版；sw仅版本号+1 */
-var CACHE = "yc-static-v541";
+var CACHE = "yc-static-v542";
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
