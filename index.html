@@ -3069,8 +3069,10 @@ document.addEventListener('click', function(e){
 })();
 </script>
 <script>
-/* 刷满10分钟弹问卷邀请：礼品=专业老师一对一问诊1小时。每人只弹一次。 */
+/* 刷满10分钟弹问卷邀请：礼品=专业老师一对一问诊1小时。每人只弹一次。
+   2026-12-23站长令：弹窗太多打扰学生，整段停用（代码保留备查，直接返回不再弹出）。 */
 (function(){
+  return; /* 12-23站长令：问卷邀请弹窗停用 */
   var DONE='ycgk.fbinvite.done', ACC='ycgk.fbinvite.sec';
   try{if(localStorage.getItem(DONE))return}catch(e){return}
   var acc=0,last=Date.now(),timing=false,invited=false;
