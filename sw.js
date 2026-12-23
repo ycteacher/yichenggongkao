@@ -1,4 +1,4 @@
-/* v535→v536：连续刷题关怀提醒（2026-12-23 站长令）：连续答题满1小时温和弹窗提醒休息（夜间22点后文案转早点睡），每天最多1次，间隔超30分钟重计；index.html recordAnswer 挂钩；sw仅版本号+1 */
+/* v535→v537：连续刷题关怀提醒（2026-12-23 站长令）：连续答题满1小时温和弹窗提醒休息（夜间22点后文案转早点睡），每天最多1次，间隔超30分钟重计；index.html recordAnswer 挂钩；sw仅版本号+1 */
 /* v534→v535：新增引流弹窗 assets/yc-leadpop.js（2026-12-23 站长令）：只对没看过的新用户弹一次，弹出即写标记永不再自动弹；「立即报名」/「不再提醒」/✕ 均关闭；云端 ycgk-leadpop-cfg-v1 远程开关、ycgk-leadpop-stats-v1 统计；已报1元课学员不弹；index.html 加一行 script 引用；sw仅版本号+1 */
 /* v533→v534：视频专区新增「新手导览」分区并上架《网站使用导览：一条视频带你玩转亿成公考》（4分26秒，视频走 www.ycgongkao.top CDN）；YCGK_NEWS 置顶一条上新通知（总数保持4条）；sw仅版本号+1 */
 /* v529→v530：修复 yc-upd-chip.js 路径判断误拦子站首页（henan/index.html 等子站 index 也应显示更新按钮），仅根路径 /index.html 跳过；sw仅版本号+1 */
@@ -115,7 +115,7 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v526→v527：积分商城横条撤下手机/平板首页（12-23站长令「放到这儿难受，换到我的里面」）——buildHome不再挂积分横条，入口保留在「我的」页工具与手册组；yc-mobile-ui.js引用参数v=13→v=14。题目数据零改动 */
 /* v527→v528：「我们是谁」横幅撤下手机/平板首页（12-23站长令「不要放那么明显位置，放到我的学习中心」）——buildHome不再挂横幅，入口新增到「我的」页工具与手册组（直达team.html）；yc-mobile-ui.js引用参数v=14→v=15。题目数据零改动 */
 /* v532→v533：河南专区新增「2026年3月14日河南省考行测真题卷」——henan/zhuanjuan.html 注入 hn-zj-03（120题在线刷题自动判分，题图/材料图14张走 pub 绝对地址）；henan/index.html 省考下载区上架该卷 PDF（henan/papers/hn-0314-xingce.pdf），下载点击先弹温馨提示（建议先刷题，可「直接下载」不强求）；files/ 下同名 PDF 同步替换为清理第三方字样的干净版；sw仅版本号+1 */
-var CACHE = 'yc-static-v536';
+var CACHE = "yc-static-v537";
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
