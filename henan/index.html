@@ -77,6 +77,17 @@ button{font-family:inherit}
 .zj-card .zgo{flex-shrink:0;background:linear-gradient(135deg,#D97706,#B45309);border:none;border-radius:999px;padding:14px 34px;font-size:16px;font-weight:700;color:#fff;white-space:nowrap;box-shadow:0 4px 14px rgba(180,83,9,.32)}
 @media(max-width:720px){.zj-card{flex-direction:column;align-items:flex-start;padding:22px 20px;gap:16px}.zj-card .zgo{padding:13px 0;width:100%;text-align:center;font-size:16px}}
 @media(max-width:720px){.quiz-card{flex-direction:column;align-items:flex-start;padding:22px 20px;gap:16px}.quiz-card .qgo{padding:13px 0;width:100%;text-align:center;font-size:16px}}
+/* ===== 真卷下载温馨提示弹窗（2026-03-14河南省考卷：建议先刷题再下载） ===== */
+.dlgate{display:none;position:fixed;inset:0;background:rgba(17,29,22,.55);z-index:210;align-items:center;justify-content:center;padding:20px}
+.dlgate.on{display:flex}
+.dlgate-box{background:#fff;border-radius:20px;max-width:420px;width:100%;padding:30px 28px 24px;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,.25);border-top:5px solid #D97706}
+.dlgate-ico{font-size:40px;line-height:1}
+.dlgate-box h3{font-size:19px;color:#B45309;margin:10px 0 12px}
+.dlgate-box p{font-size:14px;line-height:1.9;color:#4B5563;text-align:left;margin-bottom:10px}
+.dlgate-btns{display:flex;gap:10px;margin-top:16px}
+.dlgate-btns button{flex:1;border:none;border-radius:12px;padding:12px 0;font-size:15px;font-weight:700;cursor:pointer}
+.dlgate-main{background:linear-gradient(135deg,#116232,#1B8F4B);color:#fff}
+.dlgate-sub{background:#F3F1EA;color:#6B7280}
 /* ===== 本页刷题覆盖层（2026-12-19 站长令：河南专区页内直接开刷，不跳主站） ===== */
 .hnqz-mask{position:fixed;inset:0;background:#F7F5F0;z-index:200;display:flex;flex-direction:column}
 .hnqz-top{background:linear-gradient(135deg,#116232,#15803D 60%,#1B8F4B);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 2px 12px rgba(17,98,50,.25)}
@@ -321,6 +332,7 @@ h2.sect .more:hover{text-decoration:underline}
 <div class="container" id="view"></div>
 <footer class="foot">亿成公考 · 河南专区 —— 国考 · 省考 · 事业编 · 军队文职 · 三支一扶 · 央国企<br>资料与视频持续更新中，<a href="/">前往主站</a>刷题备考</footer>
 <div id="toast"></div>
+<div class="dlgate" id="dlGateMask"><div class="dlgate-box" id="dlGateBody"></div></div>
 <script>
 (function(){
 "use strict";
@@ -371,6 +383,23 @@ function triggerDownload(r){
   return true;
 }
 
+/* 真卷下载温馨提示：建议先刷题再做卷子（不强求，可直接下载） */
+function showDlGate(r){
+  var m = document.getElementById("dlGateMask");
+  document.getElementById("dlGateBody").innerHTML = ''
+    +'<div class="dlgate-ico">💛</div>'
+    +'<h3>温馨提示</h3>'
+    +'<p>同学你好呀～这份《'+esc(r.title)+'》建议<b>先在专卷页在线刷题</b>：选完即判分、自动统计正确率，效果比直接做卷子更好。</p>'
+    +'<p>当然，打印下来手写练习也完全可以，按你的习惯来～</p>'
+    +'<div class="dlgate-btns"><button type="button" class="dlgate-main" id="dlGoQuiz">去在线刷题 ›</button><button type="button" class="dlgate-sub" id="dlDirect">直接下载</button></div>';
+  m.classList.add("on");
+  document.getElementById("dlDirect").onclick = function(){ m.classList.remove("on"); triggerDownload(r); };
+  document.getElementById("dlGoQuiz").onclick = function(){ m.classList.remove("on"); location.href = "zhuanjuan.html"; };
+}
+document.getElementById("dlGateMask").addEventListener("click", function(e){
+  if(e.target === this) this.classList.remove("on");
+});
+
 /* ================= 静态兜底数据 ================= */
 var SECTIONS = ["行测","申论","面试","公基","河南特色题目"];
 var SECTION_ICONS = {"行测":"📐","申论":"✍️","面试":"🎤","公基":"📚","河南特色题目":"🦁"};
@@ -403,6 +432,7 @@ var MAT_DATA = {
     ["国考申论分级命题差异","HTML","4KB","申论","申论分级命题差异","国考申论分级命题差异.html"]
   ],
   shengkao:[
+    ["2026年3月14日河南省考行测真题卷（回忆版）","PDF","1.3MB","行测","120题全+答案速查，网友回忆版多源核验，建议先在专卷页刷题","henan/papers/hn-0314-xingce.pdf","https://ycteacher.github.io/yichenggongkao/henan/papers/hn-0314-xingce.pdf"],
     ["河南特色常识知识地图·题目卷（100考点300题）","PDF","1.2MB","常识","河南特色100考点·300道特色例题·六大板块，干净版可直接打印刷题","河南特色常识知识地图_题目卷_干净版.pdf"],
     ["河南特色常识知识地图·答案与解析（详细版）","PDF","2.3MB","常识","300题逐题答案+详细解析，配套题目卷对照使用","河南特色常识知识地图_答案与解析_详细版.pdf"],
     ["河南省考高频考点手册（2027）","PDF","0.6MB","公基","河南卷考情+行测申论精讲+省情深度梳理+自测题，15页","henan-shengkao-2027.pdf","https://www.ycgongkao.top/henan/docs/henan-shengkao-2027.pdf"],
@@ -684,6 +714,7 @@ function bindCards(root, list){
     b.addEventListener("click", function(e){
       e.stopPropagation();
       var r = findItem(b.getAttribute("data-dl"));
+      if(r && r.url && /hn-0314-xingce/.test(r.url)){ showDlGate(r); return; }
       if(r && r.url){ triggerDownload(r); }
       else if(r && r.demo){ toast("示例数据 · 正式资料即将上线，敬请期待"); }
       else if(r){ toast("开始下载：" + r.title); }
@@ -1185,7 +1216,7 @@ function renderResource(rid){
   if(isRealVid){ var rv = document.getElementById("resVideo"); if(rv){ rv.dataset.ycMediaId = r.id || r.title || ""; rv.dataset.ycTitle = r.title || ""; } }
   var act = document.getElementById(isVid ? "resPlay" : "resDl");
   if(act) act.addEventListener("click", function(){
-    if(r.url && !isVid){ triggerDownload(r); return; }
+    if(r.url && !isVid){ if(/hn-0314-xingce/.test(r.url)){ showDlGate(r); return; } triggerDownload(r); return; }
     if(isRealVid){ var pv = document.getElementById("resVideo"); if(pv){ pv.play().catch(function(){}); } return; }
     if(isVid){ if(r.doc){ window.open("../" + r.doc, "_blank"); return; } playIntro(r); return; }
     if(r.demo) toast("示例数据 · 正式资料即将上线，敬请期待");
