@@ -7796,7 +7796,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 
   var sb = el('nav', 'yc-sb');
   /* BALA式分组侧栏（2026-12-11全量照搬施工令）：四组带组标题，按站内实际功能填
-     12-22站长令：侧栏动态排序——打开任何模块，所在组整组提到最前、组内当前项置顶（学参考App逻辑） */
+     12-24站长令：废除动态排序——侧栏固定顺序不再跳动，当前项只高亮不移动（与 assets/yc-pc-frame.js SB_DATA 同源，改条目两处同步） */
   var SB_DATA = [
     { t: '题库练习', items: [
       { r: 'special', ic: '🎯', t: '行测/职测专项练习' },
@@ -7819,6 +7819,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       { u: './renwu.html', ic: '📖', t: '公考人物志' },
       { r: 'plan', ic: '🗓️', t: '学习计划' },
       { r: 'ai-chat', ic: '🤖', t: 'AI聊天' },
+      { u: './youxi.html', ic: '🎮', t: '记忆游戏' },
       { u: './interview.html', ic: '🎤', t: '面试专区' }
     ] },
     { t: '申论', items: [
@@ -7837,25 +7838,10 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       { r: 'experience', ic: '🎖️', t: '体验馆计划' }
     ] }
   ];
-  function buildSidebar(activeR) {
+  function buildSidebar() {
+    /* 12-24站长令：固定顺序渲染，只建一次；路由切换由 setActive() 高亮，不再重排重绘（修侧栏乱跳） */
     sb.innerHTML = '';
-    var groups = SB_DATA.map(function (g) { return { t: g.t, items: g.items.slice() }; });
-    var gi = -1;
-    if (activeR) {
-      for (var i = 0; i < groups.length; i++) {
-        for (var k = 0; k < groups[i].items.length; k++) {
-          if (groups[i].items[k].r === activeR) { gi = i; break; }
-        }
-        if (gi > -1) break;
-      }
-    }
-    if (gi > 0) groups.unshift(groups.splice(gi, 1)[0]);
-    if (gi > -1) {
-      var ag = groups[0], ii = -1;
-      for (var j = 0; j < ag.items.length; j++) { if (ag.items[j].r === activeR) { ii = j; break; } }
-      if (ii > 0) ag.items.unshift(ag.items.splice(ii, 1)[0]);
-    }
-    groups.forEach(function (g) {
+    SB_DATA.forEach(function (g) {
       sb.appendChild(el('div', 'yc-sb-group', g.t));
       g.items.forEach(function (it) {
         var b = el('button', 'yc-sb-item', '<span class="yc-sb-ic">' + it.ic + '</span><span>' + it.t + '</span>');
@@ -8085,8 +8071,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var prevRoute = currentRoute; /* 行测/职测切换：记录前一路由，仅路由切换时同步分类，页内重渲染不重置 */
     currentRoute = p.r;
     applyLandingState(p.r);
-    buildSidebar(p.r); /* 12-22站长令：侧栏动态排序，当前模块靠前 */
-    setActive(p.r);
+    setActive(p.r); /* 12-24站长令：侧栏固定顺序，路由切换只切换高亮，不再重建侧栏 */
     colMain.innerHTML = ''; colSide.innerHTML = '';
     mnIn.classList.remove('has-side');
     colSide.style.display = 'none';
@@ -11756,5 +11741,5 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 
 <script defer src="./assets/yc-floatbar.js?v=2"></script><!-- 右侧悬浮工具条：放到桌面/联系客服 -->
 <script src="./assets/yc-qrep.js?v=2" defer></script><!-- 一键报错 v2（2026-12-21 站长令）：默认选中报错类型+成功回告弹窗内提示，修「提交按钮按不动」；题目右上角报错直达站长，修复后弹窗回告 -->
-<script defer src="./assets/yc-pc-frame.js?v=9"></script><!-- 12-22站长令：PC同一套固定导航并入顶栏（≥1024px），与各功能页导航条目永远一致 -->
+<script defer src="./assets/yc-pc-frame.js?v=10"></script><!-- 12-22站长令：PC同一套固定导航并入顶栏（≥1024px），与各功能页导航条目永远一致 -->
 </body></html>
