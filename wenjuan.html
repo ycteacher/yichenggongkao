@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>亿成公考 · 课后1分钟问卷</title>
+<meta name="description" content="亿成公考课后问卷——填完解锁你的10份1对1专属福利">
+<style>
+:root{--green:#15803D;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bg:#f6f7f4;--gold:#c9a227;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:40px;}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px;}
+.head{text-align:center;padding:26px 0 6px;}
+.head .logo{font-size:13px;font-weight:800;color:var(--green);letter-spacing:.1em;}
+.head h1{font-size:21px;font-weight:800;margin-top:8px;}
+.head p{font-size:13px;color:var(--mut);margin-top:6px;}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin-top:14px;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+.q-t{font-size:15px;font-weight:800;margin-bottom:10px;}
+.q-t .req{color:#dc2626;font-size:12px;margin-left:4px;font-weight:600;}
+.opt{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:8px;font-size:14px;cursor:pointer;background:#fff;}
+.opt.on{border-color:var(--green);background:rgba(21,128,61,.06);font-weight:700;}
+.opt .dot{width:16px;height:16px;border-radius:50%;border:2px solid #cbd5e1;flex:none;position:relative;}
+.opt.on .dot{border-color:var(--green);}
+.opt.on .dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--green);}
+textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;font-family:inherit;resize:vertical;min-height:72px;background:#fff;color:var(--ink);}
+textarea:focus{outline:none;border-color:var(--green);}
+.hint{font-size:12px;color:var(--mut);margin-top:6px;}
+.photos{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+.ph{width:86px;height:86px;border:1.5px dashed #cbd5e1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#94a3b8;cursor:pointer;position:relative;overflow:hidden;background:#fafafa;}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.ph .rm{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:13px;line-height:20px;text-align:center;z-index:2;}
+.btn-main{width:100%;padding:14px 0;border:none;border-radius:12px;background:var(--green);color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:18px;font-family:inherit;}
+.btn-main:disabled{opacity:.5;}
+.err{color:#dc2626;font-size:13px;margin-top:10px;display:none;}
+.lock{text-align:center;padding:40px 10px;}
+.lock .ic{font-size:44px;}
+.lock h2{font-size:18px;font-weight:800;margin:12px 0 8px;}
+.lock p{font-size:14px;color:var(--mut);}
+.lock a{display:inline-block;margin-top:18px;padding:12px 34px;background:var(--green);color:#fff;border-radius:10px;text-decoration:none;font-weight:800;font-size:15px;}
+/* 权益页 */
+.bonus{text-align:center;padding:10px 0 4px;}
+.bonus .ic{font-size:46px;}
+.bonus h2{font-size:20px;font-weight:800;color:var(--green);margin:10px 0 4px;}
+.bonus p{font-size:13px;color:var(--mut);}
+.blist{list-style:none;text-align:left;margin-top:14px;}
+.blist li{display:flex;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px;}
+.blist li:last-child{border-bottom:none;}
+.blist .ck{color:var(--green);font-weight:800;flex:none;}
+.qr{text-align:center;margin-top:16px;padding:16px 12px;background:#fffdf5;border:1px solid rgba(201,162,39,.4);border-radius:14px;}
+.qr img{width:190px;height:auto;border-radius:12px;}
+.qr .qt{font-size:13px;color:var(--ink);margin-top:8px;font-weight:700;}
+.qr .qs{font-size:12px;color:var(--mut);margin-top:4px;}
+.foot{text-align:center;font-size:12px;color:#9ca3af;margin-top:22px;}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="head">
+    <div class="logo">亿成公考</div>
+    <h1>课后1分钟问卷</h1>
+    <p>填完解锁你的 10 份 1 对 1 专属福利</p>
+  </div>
+  <div id="body"></div>
+</div>
+<script>
+(function(){
+  var API = location.protocol === 'file:' ? 'http://127.0.0.1:8377' : '';
+  var PAID_URLS = ['https://textdb.dev/api/data/ycgk-paid-v1','https://textdb.online/ycgk-paid-v1'];
+  var DONE_KEY = 'ycgk-survey-done-v1';
+  var TEACHERS = [
+    '亿成老师 · 亿成公考创始人','李老师 · 行测文主讲','王老师 · 行测理主讲','张老师 · 申论主讲','赵老师 · 岗位指导',
+    '刘老师 · 心理辅导','陈老师 · 技术研发','孙老师 · 数量关系主讲','周老师 · 资料分析主讲','吴老师 · 判断推理主讲',
+    '郑老师 · 言语理解主讲','冯老师 · 常识判断主讲','蒋老师 · 面试教研','沈老师 · 综合应用主讲','韩老师 · 时政教研',
+    '杨老师 · 申论批改','朱老师 · 资料分析教研','林老师 · 常识教研','何老师 · 判断推理教研','高老师 · 学习规划师'
+  ];
+  var Q1 = ['省考','国考','事业单位','三支一扶','还没想好，先学着'];
+  var Q2 = ['刚开始，还没入门','看过课，刷题不多','天天刷题，想冲高分','考过一次以上，想再战'];
+  var Q3 = ['言语理解','判断推理','数量关系','资料分析','常识','申论','面试'];
+  var ans = {q1:'',q2:'',q3:[],q4:'',q5:'',q7:''};
+  var photos = [];
+  var body = document.getElementById('body');
+  var myPhone = '';
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function getAcc(){try{return JSON.parse(localStorage.getItem('yicheng-gk-account-v1')||localStorage.getItem('yicheng-gk-user-v1')||'null');}catch(e){return null;}}
+  function myPh(){var a=getAcc();return a?String(a.ph||a.phone||''):'';}
+
+  function fetchFirst(urls,cb){var done=0,got=false;urls.forEach(function(u){fetch(u,{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){if(t&&!got){got=true;cb(null,t);}done++;if(done===urls.length&&!got)cb(new Error('empty'),null);}).catch(function(){done++;if(done===urls.length&&!got)cb(new Error('net'),null);});});}
+  function inPaidList(ph,cb){fetchFirst(PAID_URLS,function(err,t){if(err)return cb(false);try{var d=JSON.parse(t);cb(!!(d&&d.p&&Object.prototype.hasOwnProperty.call(d.p,ph)));}catch(e){cb(false);}});}
+  function checkStatus(ph,cb){fetch(API+'/api/survey/status?phone='+encodeURIComponent(ph),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){cb(d&&d.ok?!!d.submitted:null);}).catch(function(){cb(null);});}
+
+  function showLogin(){body.innerHTML='<div class="card lock"><div class="ic">🔒</div><h2>先登录，再填问卷</h2><p>问卷只对登录学员开放，用你平时刷题的账号登录即可。</p><a href="index.html">去登录</a></div>';}
+  function showNotPaid(){body.innerHTML='<div class="card lock"><div class="ic">📋</div><h2>本问卷面向已报名带刷课的学员</h2><p>还没领课？回到首页领取「3天带刷课」，上完第一节课再来解锁福利。</p><a href="yiyuan.html">去领课</a></div>';}
+
+  function showBonus(){
+    body.innerHTML='<div class="card bonus">'+
+      '<div class="ic">🎉</div><h2>恭喜解锁 10 份 1 对 1 专属权益</h2><p>已为你登记，福利马上安排</p>'+
+      '<ul class="blist">'+
+      '<li><span class="ck">✅</span><span><b>5次真人申论批改</b>——老师逐段给意见，不止打分</span></li>'+
+      '<li><span class="ck">✅</span><span><b>5次真人视频一对一问诊</b>——每次90分钟，考试内容、政策方向、备考规划随便问</span></li>'+
+      '<li><span class="ck">✅</span><span><b>20位老师任选</b>——亿成老师也在其中</span></li>'+
+      '<li><span class="ck">✅</span><span>进<b>「亿成公考 VIP 学员小群」</b>，优先安排</span></li>'+
+      '</ul>'+
+      '<div class="qr"><img src="assets/wx-qr-yicheng.jpg" alt="亿成老师微信二维码"><div class="qt">长按识别加微信 · 备注「带刷课」· 拉你进 VIP 小群</div><div class="qs">照片审核通过后，老师在群里第一时间为你安排</div></div>'+
+      '</div><div class="foot">亿成公考 · 陪你上岸</div>';
+    try{localStorage.setItem(DONE_KEY,JSON.stringify({ph:myPhone,at:Date.now()}));}catch(e){}
+  }
+
+  function optRow(group,val,label,multi){
+    return '<div class="opt" data-g="'+group+'" data-v="'+esc(val)+'" data-multi="'+(multi?1:0)+'"><span class="dot"></span><span>'+esc(label)+'</span></div>';
+  }
+  function renderForm(){
+    var h='';
+    h+='<div class="card"><div class="q-t">1. 你准备考什么？<span class="req">*必填</span></div>';
+    Q1.forEach(function(v){h+=optRow('q1',v,v,false);});h+='</div>';
+    h+='<div class="card"><div class="q-t">2. 你现在复习到哪一步了？<span class="req">*必填</span></div>';
+    Q2.forEach(function(v){h+=optRow('q2',v,v,false);});h+='</div>';
+    h+='<div class="card"><div class="q-t">3. 哪个模块最让你头疼？<span class="hint" style="display:inline">可多选</span></div>';
+    Q3.forEach(function(v){h+=optRow('q3',v,v,true);});h+='</div>';
+    h+='<div class="card"><div class="q-t">4. 你最希望老师帮你解决什么问题？</div><textarea id="fq4" maxlength="200" placeholder="比如：「资料分析总是算不完」「申论不知道怎么下笔」"></textarea></div>';
+    h+='<div class="card"><div class="q-t">5. 你想让哪位老师带你？<span class="req">*必填</span><span class="hint" style="display:inline">20位老师任选</span></div><div id="tlist">';
+    TEACHERS.forEach(function(v){h+=optRow('q5',v.split(' · ')[0],v,false);});
+    h+='</div></div>';
+    h+='<div class="card"><div class="q-t">6. 上传第一节课的照片/截图<span class="req">*必填，1~3张</span></div>'+
+      '<div class="photos" id="photos"><div class="ph" id="addPh">＋</div></div>'+
+      '<input type="file" id="fileIn" accept="image/jpeg,image/png,image/webp" multiple hidden>'+
+      '<div class="hint">上课照片或屏幕截图都行，每张不超过5MB。照片只用于审核，不会公开。</div></div>';
+    h+='<div class="card"><div class="q-t">7. 老师上得好不好？畅所欲言</div><textarea id="fq7" maxlength="200" placeholder="夸也行、提意见也行，说真话就好，参与就有福利"></textarea></div>';
+    h+='<button class="btn-main" id="submitBtn" type="button">提交问卷 · 解锁福利</button><div class="err" id="err"></div>';
+    body.innerHTML=h;
+
+    body.addEventListener('click',function(ev){
+      var o=ev.target.closest('.opt');if(!o)return;
+      var g=o.getAttribute('data-g'),v=o.getAttribute('data-v'),multi=o.getAttribute('data-multi')==='1';
+      if(multi){
+        var i=ans[g].indexOf(v);
+        if(i>=0){ans[g].splice(i,1);o.classList.remove('on');}
+        else{ans[g].push(v);o.classList.add('on');}
+      }else{
+        ans[g]=v;
+        document.querySelectorAll('.opt[data-g="'+g+'"]').forEach(function(x){x.classList.remove('on');});
+        o.classList.add('on');
+      }
+    });
+    var fileIn=document.getElementById('fileIn'),addPh=document.getElementById('addPh');
+    addPh.addEventListener('click',function(){if(photos.length>=3)return showErr('最多传3张');fileIn.click();});
+    fileIn.addEventListener('change',function(){
+      var fs=Array.prototype.slice.call(fileIn.files||[]);
+      fs.forEach(function(f){
+        if(photos.length>=3)return;
+        if(!/^image\/(jpeg|png|webp)$/.test(f.type))return showErr('只支持 jpg / png / webp 图片');
+        if(f.size>5*1024*1024)return showErr('「'+f.name+'」超过5MB，换张小点的');
+        photos.push(f);renderThumbs();
+      });
+      fileIn.value='';
+    });
+    document.getElementById('submitBtn').addEventListener('click',submit);
+  }
+  function renderThumbs(){
+    var box=document.getElementById('photos');if(!box)return;
+    box.innerHTML='';
+    photos.forEach(function(f,i){
+      var d=document.createElement('div');d.className='ph';
+      var img=document.createElement('img');img.src=URL.createObjectURL(f);
+      var rm=document.createElement('span');rm.className='rm';rm.textContent='×';
+      rm.addEventListener('click',function(ev){ev.stopPropagation();photos.splice(i,1);renderThumbs();});
+      d.appendChild(img);d.appendChild(rm);box.appendChild(d);
+    });
+    var add=document.createElement('div');add.className='ph';add.id='addPh';add.textContent='＋';
+    add.addEventListener('click',function(){if(photos.length>=3)return showErr('最多传3张');document.getElementById('fileIn').click();});
+    box.appendChild(add);
+  }
+  function showErr(m){var e=document.getElementById('err');if(!e)return;e.textContent=m;e.style.display='block';setTimeout(function(){e.style.display='none';},3000);}
+  function submit(){
+    if(!ans.q1)return showErr('第1题还没选');
+    if(!ans.q2)return showErr('第2题还没选');
+    if(!ans.q5)return showErr('第5题选一位老师');
+    if(photos.length<1)return showErr('第6题要上传1~3张上课照片');
+    var btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='提交中…';
+    var fd=new FormData();
+    fd.append('phone',myPhone);
+    fd.append('answers',JSON.stringify(ans));
+    photos.forEach(function(f){fd.append('photos',f);});
+    fetch(API+'/api/survey/submit',{method:'POST',body:fd})
+      .then(function(r){return r.json().catch(function(){throw new Error('bad');});})
+      .then(function(d){
+        if(d&&d.ok)return showBonus();
+        if(d&&d.reason==='submitted')return showBonus();
+        throw new Error(d&&d.reason||'fail');
+      })
+      .catch(function(){
+        btn.disabled=false;btn.textContent='提交问卷 · 解锁福利';
+        showErr('网络好像不太顺，稍后再试一次；不行就联系站长');
+      });
+  }
+
+  var ph=myPh();
+  if(!ph){showLogin();return;}
+  myPhone=ph;
+  var done=null;try{done=JSON.parse(localStorage.getItem(DONE_KEY)||'null');}catch(e){}
+  if(done&&done.ph===ph){showBonus();return;}
+  inPaidList(ph,function(ok){
+    if(!ok){showNotPaid();return;}
+    checkStatus(ph,function(submitted){
+      if(submitted===true){showBonus();return;}
+      renderForm();
+    });
+  });
+})();
+</script>
+</body>
+</html>
