@@ -9,7 +9,7 @@
   try{ if(window.self!==window.top) return; }catch(e){ return; } /* iframe 内不注入 */
   try{
     var pp=(location.pathname||'').replace(/\/+$/,'').toLowerCase();
-    if(pp===''||pp==='/'||pp.indexOf('/')===-1||/\/index\.html$/.test(pp)) return; /* 首页自带顶栏更新 */
+    if(pp===''||pp==='/'||pp==='/index.html') return; /* 仅根路径首页自带顶栏更新，子站 index 不受影响 */
   }catch(e){}
 
   var updating=false;
