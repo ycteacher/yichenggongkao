@@ -121,7 +121,8 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v527→v528：「我们是谁」横幅撤下手机/平板首页（12-23站长令「不要放那么明显位置，放到我的学习中心」）——buildHome不再挂横幅，入口新增到「我的」页工具与手册组（直达team.html）；yc-mobile-ui.js引用参数v=14→v=15。题目数据零改动 */
 /* v532→v533：河南专区新增「2026年3月14日河南省考行测真题卷」——henan/zhuanjuan.html 注入 hn-zj-03（120题在线刷题自动判分，题图/材料图14张走 pub 绝对地址）；henan/index.html 省考下载区上架该卷 PDF（henan/papers/hn-0314-xingce.pdf），下载点击先弹温馨提示（建议先刷题，可「直接下载」不强求）；files/ 下同名 PDF 同步替换为清理第三方字样的干净版；sw仅版本号+1 */
 /* v542→v543：2027省考联考倒计时入口上线（2026-12-24 站长令）——PC首页内容区顶部新增倒计时卡（实时显示距2027-03-13笔试天数/小时，点击直达河南专区），手机/平板覆盖层「开始刷题」下方新增同款深蓝渐变倒计时卡；yc-mobile-ui.js引用v=15→v=16、yc-mobile-ui.css引用v=11→v=12。题目数据零改动 */
-var CACHE = "yc-static-v543";
+/* v543→v544：同步功能修复+引流页措辞整改（2026-12-24 站长令）——①同步云端换自有服务器：后端新增 /api/sync/get、/api/sync/put 两个KV接口（自有服务器，国内手机网络稳定），index.html 同步引擎 ENDPOINTS 头插「自有线路」为主线路，textdb 两条降级备用；邀请好友模块同步读写同样加自有线路优先。②yiyuan.html 措辞全面整改：删「包括朱老师」点名，统一口径「听课跟刷题库是两回事没有任何关系；助教老师不知道刷题库福利上课期间别提；刷题库问题联系站点客服」；领课成功弹窗（wx-revealed/leadDone）各加「去填问卷·领福利」按钮直达 wenjuan.html。题目数据零改动 */
+var CACHE = "yc-static-v544";
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
