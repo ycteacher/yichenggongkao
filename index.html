@@ -6499,7 +6499,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       fetch('https://textdb.dev/api/data/ycgk-paid-v1', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
         var d = null; try { d = JSON.parse(t); } catch (e) {}
         if (!(d && d.p && Object.prototype.hasOwnProperty.call(d.p, ph))) return;
-        fetch('/api/survey/status?phone=' + encodeURIComponent(ph), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (s) {
+        fetch('https://api.ycgongkao.top/api/survey/status?phone=' + encodeURIComponent(ph), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (s) {
           if (s && s.ok && s.submitted) return;
           st.shownDate = today(); lsSet(K, st);
           var old = document.getElementById('ycSurveyMask'); if (old) old.remove();
