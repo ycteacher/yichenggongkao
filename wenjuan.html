@@ -64,7 +64,7 @@ textarea:focus{outline:none;border-color:var(--green);}
 </div>
 <script>
 (function(){
-  var API = location.protocol === 'file:' ? 'http://127.0.0.1:8377' : '';
+  var API = 'https://api.ycgongkao.top';
   var PAID_URLS = ['https://textdb.dev/api/data/ycgk-paid-v1','https://textdb.online/ycgk-paid-v1'];
   var DONE_KEY = 'ycgk-survey-done-v1';
   var TEACHERS = [
@@ -100,8 +100,9 @@ textarea:focus{outline:none;border-color:var(--green);}
       '<li><span class="ck">✅</span><span><b>5次真人视频一对一问诊</b>——每次90分钟，考试内容、政策方向、备考规划随便问</span></li>'+
       '<li><span class="ck">✅</span><span><b>20位老师任选</b>——亿成老师也在其中</span></li>'+
       '<li><span class="ck">✅</span><span>进<b>「亿成公考 VIP 学员小群」</b>，优先安排</span></li>'+
+      '<li><span class="ck">✅</span><span><b>考前福利</b>：3月大考前我们会推出考前预测卷，免费更新给大家</span></li>'+
       '</ul>'+
-      '<div class="qr"><img src="assets/wx-qr-yicheng.jpg" alt="亿成老师微信二维码"><div class="qt">长按识别加微信 · 备注「带刷课」· 拉你进 VIP 小群</div><div class="qs">照片审核通过后，老师在群里第一时间为你安排</div></div>'+
+      '<div class="qr"><img src="assets/wx-qr-yicheng.jpg" alt="亿成老师微信二维码"><div class="qt">长按识别加微信 · 备注「带刷课」· 拉你进 VIP 小群</div><div class="qs">注意查收开课短信 · 权益自领取起3个月内有效（覆盖到3月省考笔试，考前都有效）<br>照片审核通过后，老师在群里第一时间为你安排</div></div>'+
       '</div><div class="foot">亿成公考 · 陪你上岸</div>';
     try{localStorage.setItem(DONE_KEY,JSON.stringify({ph:myPhone,at:Date.now()}));}catch(e){}
   }
