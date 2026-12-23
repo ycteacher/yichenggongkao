@@ -107,6 +107,14 @@ textarea:focus{outline:none;border-color:var(--green);}
     try{localStorage.setItem(DONE_KEY,JSON.stringify({ph:myPhone,at:Date.now()}));}catch(e){}
   }
 
+  function showAlready(){
+    body.innerHTML='<div class="card bonus">'+
+      '<div class="ic">🎧</div><h2>已经填过了，不需要再填啦</h2>'+
+      '<p>你的问卷我们已经收到，福利也登记好了，<b>记得听课就行</b>。</p>'+
+      '<p>上课有不懂的随时找亿成老师，听完课记得来群里报到～</p>'+
+      '</div><div class="foot">亿成公考 · 陪你上岸</div>';
+  }
+
   function optRow(group,val,label,multi){
     return '<div class="opt" data-g="'+group+'" data-v="'+esc(val)+'" data-multi="'+(multi?1:0)+'"><span class="dot"></span><span>'+esc(label)+'</span></div>';
   }
@@ -186,7 +194,7 @@ textarea:focus{outline:none;border-color:var(--green);}
       .then(function(r){return r.json().catch(function(){throw new Error('bad');});})
       .then(function(d){
         if(d&&d.ok)return showBonus();
-        if(d&&d.reason==='submitted')return showBonus();
+        if(d&&d.reason==='submitted')return showAlready();
         throw new Error(d&&d.reason||'fail');
       })
       .catch(function(){
@@ -199,11 +207,11 @@ textarea:focus{outline:none;border-color:var(--green);}
   if(!ph){showLogin();return;}
   myPhone=ph;
   var done=null;try{done=JSON.parse(localStorage.getItem(DONE_KEY)||'null');}catch(e){}
-  if(done&&done.ph===ph){showBonus();return;}
+  if(done&&done.ph===ph){showAlready();return;}
   inPaidList(ph,function(ok){
     if(!ok){showNotPaid();return;}
     checkStatus(ph,function(submitted){
-      if(submitted===true){showBonus();return;}
+      if(submitted===true){showAlready();return;}
       renderForm();
     });
   });
