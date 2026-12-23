@@ -980,6 +980,7 @@
           <li><b>12小时内收到短信</b><small>领取成功后请留意手机短信，12小时内一定到。</small></li>
           <li><b>按短信提示添加助教老师企业微信</b><small>短信里会说清楚怎么加，照着做就行。</small></li>
           <li><b>在小程序上课</b><small>课程在小程序上听：手机、平板、电脑都能听，随时随地。</small></li>
+          <li><b>听完课回来填问卷、传截图</b><small>课程跟本网站没有直接联系，上课的老师（包括朱老师）不知道这个网站，有问题别问他们，直接找亿成老师。听完课回来填问卷、传上课照片或截图，福利才能登记到手。</small></li>
         </ol>
         <p class="flow-note">卡在哪一步了？下方填手机号领取，等短信就行。</p>
       </div>
@@ -1003,7 +1004,7 @@
         <div class="wx-revealed" hidden>
           <b>领取成功！</b>
           <small class="wx-tip">白天留意短信，按短信提示添加助教老师企业微信，老师给你排课，并送你一份专属于你的备考资料。</small>
-          <small class="wx-tip" style="margin-top:8px;padding:10px 12px;background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.45);border-radius:10px;display:block;text-align:left">📌 <b>上课小提示：</b>注意查收开课短信。第一节课上课时，方便的话拍几张上课照片或屏幕截图，听完课回来填问卷时可以传上，帮老师把课上得更好。没有也没关系，填完问卷福利照样到手。</small>
+          <small class="wx-tip" style="margin-top:8px;padding:10px 12px;background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.45);border-radius:10px;display:block;text-align:left">📌 <b>重要提醒：</b>这个课在<b>小程序</b>上，跟本网站没有直接联系——上课的助教老师（包括朱老师）都不知道这个网站，有问题<b>别问他们</b>，直接找亿成老师（微信在下方）。听完课记得回来：<b>①填问卷 ②传上课照片或截图</b>，福利才能登记到手。</small>
         </div>
       </div>
     </div>
@@ -1368,6 +1369,7 @@
     <div id="leadDone" class="lead-done" hidden>
       <b>领取成功！</b>
       <small>白天留意短信，按短信提示添加助教老师企业微信，老师给你排课，并送你一份专属于你的备考资料。</small>
+      <small style="display:block;margin-top:8px;padding:10px 12px;background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.45);border-radius:10px;text-align:left">📌 <b>重要提醒：</b>课程在小程序上，跟本网站没有直接联系，上课的老师（包括朱老师）不知道这个网站，有问题别问他们，直接找亿成老师。听完课记得回来<b>填问卷、传上课截图</b>，福利才能登记到手。</small>
     </div>
   </div>
 </div>
@@ -1557,8 +1559,8 @@
 (() => {
   const BAR_KEY = 'ycgk-remind-bar-v1';
   const TOAST_KEY = 'ycgk-remind-toast-v1';
-  const COPY = '领取成功！白天留意短信，按短信提示添加助教老师企业微信，老师给你排课，并送你一份专属于你的备考资料。';
-  const BAR_TEXT = '白天留意短信 → 添加助教微信 → 排课+专属备考资料';
+  const COPY = '领取成功！白天留意短信，按短信提示添加助教老师企业微信，老师给你排课。注意：课程跟本网站没有直接联系，上课的老师（包括朱老师）不知道这个网站，有问题别问他们，直接找亿成老师。听完课记得回来填问卷、传上课截图，福利才能登记到手。';
+  const BAR_TEXT = '白天留意短信 → 上完课回来填问卷+传截图 → 领福利';
   const leadMask = document.getElementById('leadMask');
   const leadForm = document.getElementById('leadForm');
   const leadDone = document.getElementById('leadDone');

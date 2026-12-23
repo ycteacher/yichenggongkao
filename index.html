@@ -293,9 +293,9 @@
     <link rel="stylesheet" href="./assets/yc-fourtab.css?v=1">
         <link href="./assets/material-icons.css?v=1" rel="stylesheet">
     <!-- 手机端/平板 UI 重构 v1：仅 ≤1023px 生效，PC 零影响（施工约束：独立文件，index.html 仅此两行） -->
-    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=11">
+    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=12">
     <link rel="stylesheet" href="./assets/yc-xczc.css?v=1"><!-- 行测/职测切换条样式 v1 -->
-    <script src="./assets/yc-mobile-ui.js?v=15" defer></script>
+    <script src="./assets/yc-mobile-ui.js?v=16" defer></script>
     <script>
     /* base.js 走 COS（国内秒下），失败回退本站；顶层代码自带 DOM 就绪判断，异步执行安全 */
     (function(){
@@ -2162,6 +2162,45 @@ document.addEventListener('click', function(e){
     else anchor.parentNode.insertBefore(card, anchor);
   }
 
+  /* ---------- 2027省考联考倒计时入口卡片（12-24站长令：距3·13笔试实时倒计时，点击直达河南专区备考） ---------- */
+  function addLiankaoCard(){
+    if (document.getElementById("yc-liankao-card")) return;
+    if (window.innerWidth < 768) return; /* 手机/平板由 yc-mobile-ui.js 覆盖层负责 */
+    var dui = document.getElementById("yc-dui-card");
+    var anchor = null;
+    if (dui && dui.parentNode) anchor = dui.parentNode.firstChild;
+    else {
+      var scan = document.getElementById("yc-scan-card");
+      if (scan && scan.parentNode) anchor = scan;
+      else return;
+    }
+    var card = document.createElement("div");
+    card.id = "yc-liankao-card";
+    card.style.cssText = "display:flex;align-items:center;gap:12px;padding:14px 16px;margin:10px 0;border-radius:16px;background:linear-gradient(135deg,#1E3A8A,#2563EB 60%,#0891B2);color:#fff;box-shadow:0 4px 14px rgba(30,58,138,.35);cursor:pointer";
+    card.innerHTML =
+      '<span style="font-size:26px">⏳</span>' +
+      '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">2027省考联考倒计时 <span id="yc-lk-cd" style="font-size:10px;background:rgba(255,255,255,.28);border-radius:99px;padding:2px 7px;vertical-align:2px;margin-left:4px">计算中…</span></div>' +
+      '<div style="font-size:12px;opacity:.96;margin-top:3px">预计 <b style="background:rgba(255,255,255,.22);border-radius:6px;padding:1px 6px">3月13日（周六）</b> 笔试 · 公告预计1月中下旬发布，以官方为准<br>河南真题卷已上架，跟着联考节奏练</div></div>' +
+      '<span style="font-size:13px;font-weight:700;background:#F59E0B;color:#fff;border-radius:99px;padding:6px 14px;flex:none">去备考 ›</span>';
+    (function(){
+      var TARGET = new Date('2027-03-13T09:00:00+08:00').getTime();
+      var cd = document.getElementById('yc-lk-cd');
+      function tick(){
+        if (!cd || !document.body.contains(cd)) return;
+        var left = TARGET - Date.now();
+        if (left <= 0) { cd.textContent = '联考笔试开考'; return; }
+        var d = Math.floor(left/86400000), h = Math.floor(left%86400000/3600000);
+        cd.textContent = '距笔试还有 ' + d + ' 天 ' + h + ' 小时';
+      }
+      tick();
+      setInterval(tick, 60000);
+    })();
+    card.addEventListener("click", function(){
+      window.location.href = "henan/";
+    });
+    anchor.parentNode.insertBefore(card, anchor);
+  }
+
   /* ---------- 数量关系菜鸟专区入口卡片（12-14 站长令：专区已上线但首页无入口） ---------- */
   function addNewbieCard(){
     if (document.getElementById("yc-newbie-card")) return;
@@ -2836,9 +2875,9 @@ document.addEventListener('click', function(e){
       if (g.textContent.indexOf("国考专题页") > -1) g.classList.add("yc-grid-3");
     });
   }
-  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addNewbieCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner(); });
+  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addLiankaoCard(); addNewbieCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner(); });
     mo.observe(document.body, {childList: true, subtree: true});
-    addScanCard(); addNewbieCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner();
+    addScanCard(); addLiankaoCard(); addNewbieCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

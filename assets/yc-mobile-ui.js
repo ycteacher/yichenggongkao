@@ -297,6 +297,25 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     start.addEventListener('click', function () { proxyEntry('开始今天的练习'); });
     home.appendChild(start);
 
+    /* 2027省考联考倒计时（12-24站长令：距3·13笔试实时倒计时，点击直达河南专区备考） */
+    var lk = el('button', 'ycmb-wide ycmb-lk', '<span class="ic">⏳</span><span class="tx"><span class="nm">2027省考联考倒计时 <span class="yc-lk-cd">…</span></span><span class="ct">预计3月13日（周六）笔试 · 河南真题卷已上架</span></span><span class="ar">›</span>');
+    lk.type = 'button';
+    lk.addEventListener('click', function () { location.href = './henan/'; });
+    home.appendChild(lk);
+    (function () {
+      var TARGET = new Date('2027-03-13T09:00:00+08:00').getTime();
+      var cd = lk.querySelector('.yc-lk-cd');
+      function tick() {
+        if (!cd || !document.body.contains(cd)) return;
+        var left = TARGET - Date.now();
+        if (left <= 0) { cd.textContent = '已开考'; return; }
+        var d = Math.floor(left / 86400000), h = Math.floor(left % 86400000 / 3600000);
+        cd.textContent = '剩' + d + '天' + h + '时';
+      }
+      tick();
+      setInterval(tick, 60000);
+    })();
+
     /* AI语音面试官（仅手机/平板：本脚本只在≤1023px运行，PC端天然无入口）
        站长12-11令：放在显眼位置——提到「开始刷题」正下方首位，高亮样式 */
     var iv = el('button', 'ycmb-wide ycmb-hot', '<span class="ic">🎤</span><span class="tx"><span class="nm">AI面试官</span><span class="ct">结构化面试 · 开口陪练 · 免费内测</span></span><span class="ar">›</span>');
