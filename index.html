@@ -8128,10 +8128,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
           '<button type="button" data-u="#/qbank"><i class="mini-ic" style="background:#EAF4EC;color:#15803D">📝</i><span class="mini-tx"><b>行测/职测题库</b></span></button>' +
           '<button type="button" data-u="#/special"><i class="mini-ic" style="background:#EAF4EC;color:#15803D">🎯</i><span class="mini-tx"><b>行测/职测专项练习</b></span></button>' +
           '<button type="button" data-u="#/shenlun"><i class="mini-ic" style="background:#EAF4EC;color:#15803D">📄</i><span class="mini-tx"><b>申论题库</b></span></button>' +
-          '<button type="button" data-u="#/mokao"><i class="mini-ic" style="background:#EAF4EC;color:#15803D">🏆</i><span class="mini-tx"><b>模考大赛</b></span></button>' +
-      '</div>' +
+      '</div>' + /* 12-24站长令：原第4格「模考大赛」撤下（模考已结束整站隐藏），页面文件保留随时可恢复 */
       '</div>';
-    if (window.innerWidth < 768) { var __mk = hero.querySelector('[data-u="#/mokao"]'); if (__mk) __mk.remove(); } /* 12-22站长令：手机端撤下模考大赛入口 */
+    if (window.innerWidth < 768) { var __mk = hero.querySelector('[data-u="#/mokao"]'); if (__mk) __mk.remove(); } /* 12-22站长令：手机端撤下模考大赛入口（12-24起入口已全端撤下，此行保留兜底） */
     hero.querySelector('#ycStartLearn').addEventListener('click', function () {
       enterApp(); render(); try { window.scrollTo(0, 0); } catch (e) {}
       toast('已进入学习模式，左侧是全部功能入口');
@@ -8158,7 +8157,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       { ic: '📝', t: '行测/职测题库', s: '常识·言语·判断·数量·资料·政治 六科真题', u: '#/qbank' },
       { ic: '🎯', t: '行测/职测专项练习', s: '按模块+题量组卷，弱项优先', u: '#/special' },
       { ic: '📄', t: '申论题库', s: '给定材料 + 作答方格', u: '#/shenlun' }
-    ].concat(window.innerWidth < 768 ? [] : [{ ic: '🏆', t: '模考大赛', s: '全真模拟，练考试节奏', u: '#/mokao' }]); /* 12-22站长令：手机端撤下模考大赛入口 */
+    ].concat([]); /* 12-24站长令：原第4项「模考大赛」撤下（模考已结束整站隐藏），页面文件保留随时可恢复 */
     var fh = '<div class="yc-lf-h"><h2>从哪开始练？</h2><p>刷题 · 测评 · 报告，一台电脑全搞定</p></div>';
     var fg = '<div class="yc-lf-grid">';
     core4.forEach(function (c) {

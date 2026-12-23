@@ -4,6 +4,7 @@
    内容：实时倒计时 + 今天17:00第二次模考大赛开考 + 立即报名(mokao.html#baoming) + 永久关闭。 */
 (function(){
   if (window.__ycMockPush) return; window.__ycMockPush = 1;
+  return; /* 12-24站长令：模考大赛已结束，整站隐藏模考入口与弹窗（页面文件保留，随时可恢复），本弹窗脚本停用 */
 
   var START_MS = new Date('2026-12-20T17:00:00+08:00').getTime();
   var END_MS   = new Date('2026-12-20T19:00:00+08:00').getTime();

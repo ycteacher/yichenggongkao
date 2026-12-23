@@ -22,6 +22,7 @@
    转化率 = 弹窗报名人数 / 弹窗展示人数。 */
 (function(){
   if (window.__ycMockPop) return; window.__ycMockPop = 1;
+  return; /* 12-24站长令：模考大赛已结束，整站隐藏模考入口与弹窗（页面文件保留，随时可恢复），本弹窗脚本停用 */
   var SRC = 'yc-mock-src';
   var SESS = 'yc-mockpop-sess'; /* v7：本次浏览已关闭标记（sessionStorage，关标签页即失效） */
   var CLOSED = 'yc-mockpop-closed-v1'; /* v8：永久关闭标记（localStorage，×/先逛逛/遮罩关闭一次后永不自动弹） */

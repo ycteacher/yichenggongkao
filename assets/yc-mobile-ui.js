@@ -138,7 +138,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
   var GRID4 = [
     { t: '专项练习', d: '选模块·定题量·开练', ic: '🎯', fn: function () { proxyEntry('开始今天的练习'); } },
     { t: '申论练习', d: '归纳·分析·公文·大作文', ic: '📝', fn: function () { proxyEntry('申论练习'); } },
-    { t: '模考大赛', d: '全真模拟 · 练考试节奏', ic: '🏆', fn: function () { leaveHome(); viaHome(function () { return findEntry('模考大赛'); }); } },
+    /* 12-24站长令：原「模考大赛」入口撤下（模考已结束整站隐藏），页面文件保留随时可恢复 */
     { t: '速算特训', d: '草稿验算 + AI 圈错', ic: '⚡', fn: function () { proxyEntry('速算特训'); } }
   ];
 
@@ -245,8 +245,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
       var actCard = el('div', 'ycmb-act-card');
       var actHtml = '<div class="ycmb-act-h">⚡ 今日动作<span>做完一项亮一项</span></div><div class="ycmb-act-grid">';
       [
-        { ic: '📝', t: '今日模考', u: './kaoshi.html?from=home_action', k: 'mock' },
-        { ic: '🦁', t: '河南要情', u: './henan/index.html?from=home_action', k: 'hn' },
+        { ic: '🦁', t: '河南要情', u: './henan/index.html?from=home_action', k: 'hn' }, /* 12-24站长令：原「今日模考」动作撤下（模考已结束整站隐藏），页面文件保留随时可恢复 */
         { ic: '🎧', t: '今日通勤', u: './suishang-listen.html?from=home_action', k: 'listen' },
         { ic: '🧠', t: '今日默写', u: './zhishi-moxie.html?from=home_action', k: 'moxie' },
         { ic: '🎮', t: '菜鸟闯关', u: './shuliang-newbie.html?from=home_action', k: 'newbie' },
