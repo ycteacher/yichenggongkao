@@ -108,7 +108,8 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v522→v523：首页UI第一步小改（12-23站长令）——①PC端撤过期模考卡（addMockCard停用+quick数组撤模考条目）；②直播刷题专场入口整删（PC端addLiveZoneCard/ycLiveZoneAdmin删除+注册清理，手机端TEMP-LIVE-ZONE块删除）；③「学习计划+学习打卡」合并为「今日任务」合并卡（保留打卡周历/连续天数/领积分，有计划显今日任务、无计划显引导）；④配色统一：主色绿#15803D、强调橙#D97706，红橙/黄绿/紫/蓝绿高饱和渐变改白底细边框或纯色（0元课引流红卡豁免）；⑤按钮圆角统一12px、卡片圆角12-16px、卡片间距20→16px；⑥手机端yc-mobile-ui.js（v=12→13）/yc-mobile-ui.css（v=10→11）同步改版并升引用参数。电脑端大布局/侧边栏/顶栏/强推弹窗逻辑不动。题目数据零改动 */
 /* v525→v526：手机/平板「刷新了还是老版本」根治（12-23站长令）——根因：页面导航虽是网络优先，但 fetch(req) 默认走浏览器HTTP缓存，COS/GitHub给index.html的缓存头有效期内直接回旧HTML（连带旧版引用参数→整套旧资源），学生怎么刷新都旧版。修复：导航请求改 fetch(req,{cache:'no-store'}) 强制绕过HTTP缓存，每次打开必拿最新页面；离线兜底链不变。另：手机下拉刷新无反应是因页面为全屏应用布局（内容区内部滚动，浏览器下拉刷新不触发），修复后无需手动刷新，打开即最新。题目数据零改动 */
 /* v526→v527：积分商城横条撤下手机/平板首页（12-23站长令「放到这儿难受，换到我的里面」）——buildHome不再挂积分横条，入口保留在「我的」页工具与手册组；yc-mobile-ui.js引用参数v=13→v=14。题目数据零改动 */
-var CACHE = 'yc-static-v527';
+/* v527→v528：「我们是谁」横幅撤下手机/平板首页（12-23站长令「不要放那么明显位置，放到我的学习中心」）——buildHome不再挂横幅，入口新增到「我的」页工具与手册组（直达team.html）；yc-mobile-ui.js引用参数v=14→v=15。题目数据零改动 */
+var CACHE = 'yc-static-v528';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
