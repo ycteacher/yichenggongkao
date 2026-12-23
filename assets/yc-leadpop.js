@@ -107,7 +107,6 @@
   function boot(){
     try{
       if(localStorage.getItem(SEEN_KEY)) return; /* 看过=点过=✕=不再提醒：该设备永不再自动弹 */
-      if(window.ycHomePopDone&&window.ycHomePopDone()) return; /* 首页弹窗总开关：默认不弹 */
       if(inQuizView()) return;
       if(document.querySelector('.yc-modal-mask,#ycGiftMask,#ycMockPopMask')) return;
       cloudGet(CFG_KEY,function(err,t){
