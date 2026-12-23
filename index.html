@@ -6426,6 +6426,34 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     s.wrongQuestions = Array.isArray(s.wrongQuestions) ? s.wrongQuestions : [];
     return s;
   }
+  /* ---------- 连续刷题关怀提醒 v1（2026-12-23 站长令）：连续答题满1小时温和提醒休息，每天最多1次 ---------- */
+  function ycRestCheck() {
+    try {
+      var now = Date.now(), K = 'yicheng-gk-rest-v1';
+      var st = lsGet(K) || {};
+      if (st.shownDate === today()) return; /* 每天最多提醒1次 */
+      if (!st.start || !st.last || (now - st.last) > 30 * 60 * 1000) st.start = now; /* 间隔超30分钟算新一段 */
+      st.last = now;
+      if (now - st.start < 60 * 60 * 1000) { lsSet(K, st); return; }
+      st.shownDate = today(); lsSet(K, st);
+      var hr = new Date().getHours(), night = (hr >= 22 || hr < 6);
+      var old = document.getElementById('ycRestMask'); if (old) old.remove();
+      var m = document.createElement('div'); m.id = 'ycRestMask';
+      m.style.cssText = 'position:fixed;inset:0;z-index:1050;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px';
+      var box = document.createElement('div');
+      box.style.cssText = 'background:#fff;border-radius:16px;max-width:340px;width:100%;padding:22px 20px;font-family:inherit;box-shadow:0 12px 40px rgba(0,0,0,.35);text-align:center';
+      box.innerHTML = '<div style="font-size:38px;line-height:1">' + (night ? '🌙' : '☕') + '</div>' +
+        '<div style="font-size:17px;font-weight:800;color:#15803D;margin:10px 0 8px">' + (night ? '夜深了，早点睡' : '休息一下吧') + '</div>' +
+        '<div style="font-size:13px;line-height:1.8;color:#374151;text-align:left">' +
+        (night
+          ? '你已经连续刷了一个多小时的题了，站长心疼你。题目明天还在，眼睛和睡眠只有一副。放下手机好好睡一觉，明天效率会更高。'
+          : '你已经连续刷了一个多小时的题了，起来走走、看看远处，让眼睛和大脑歇一歇。休息好了，下一轮正确率更高。') +
+        '</div>' +
+        '<button id="ycRestOk" style="margin-top:16px;width:100%;padding:11px 0;border:none;border-radius:10px;background:#15803D;color:#fff;font-size:14px;font-weight:700;cursor:pointer">' + (night ? '好的，这就去睡' : '好的，歇一会儿') + '</button>';
+      m.appendChild(box); document.body.appendChild(m);
+      document.getElementById('ycRestOk').addEventListener('click', function () { m.remove(); });
+    } catch (e) {}
+  }
   function recordAnswer(mod, qid, correct) {
     var s = studyRead();
     s.totalAnswered += 1; s.todayAnswered += 1;
@@ -6438,6 +6466,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     if (correct) delete set[qid]; else set[qid] = 1;
     s.wrongQuestions = Object.keys(set).slice(-200);
     lsSet(studyKey(), s);
+    ycRestCheck();
   }
   function masteredMap() { var m = lsGet(masteredKey()); return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {}; }
   function markMastered(qid) { var m = masteredMap(); m[qid] = 1; lsSet(masteredKey(), m); }
