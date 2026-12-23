@@ -3239,9 +3239,11 @@ document.addEventListener('click', function(e){
   var NET_RETRY_MAX=3, CONFLICT_RETRY_MAX=3;
   function backoffMs(attempt){ return Math.min(1000*Math.pow(2,attempt||0), 30000); }
 
-  /* ---- 云端 IO（与 v1 相同的双线路） ---- */
+  /* ---- 云端 IO（v544: 自有服务器线路优先，textdb 两条降级备用） ---- */
   var EP_KEY="yicheng-gk-sync-ep-v1";
   var ENDPOINTS=[
+    {name:"自有线路",get:function(key,cb){fetch("https://api.ycgongkao.top/api/sync/get?key="+encodeURIComponent(key),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){cb(null,t)}).catch(function(e){cb(e)})},
+     put:function(key,val,cb){fetch("https://api.ycgongkao.top/api/sync/put?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"text/plain"},body:val}).then(function(r){if(r.ok){cb(null)}else{cb(new Error("HTTP "+r.status))}}).catch(function(e){cb(e)})}},
     {name:"主线路",get:function(key,cb){fetch("https://textdb.online/"+key,{method:"GET"}).then(function(r){return r.text()}).then(function(t){cb(null,t)}).catch(function(e){cb(e)})},
      put:function(key,val,cb){fetch("https://textdb.online/update/?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"value="+encodeURIComponent(val)}).then(function(r){return r.json()}).then(function(j){cb(null,j)}).catch(function(e){cb(e)})}},
     {name:"备用线路",get:function(key,cb){fetch("https://textdb.dev/api/data/"+key,{method:"GET"}).then(function(r){return r.text()}).then(function(t){cb(null,t)}).catch(function(e){cb(e)})},
@@ -3843,7 +3845,7 @@ document.addEventListener('click', function(e){
 <script>
 /* share & referral v1: 邀请好友得积分 */
 (function(){
-  var GET_URLS=["https://textdb.online/","https://textdb.dev/api/data/"];
+  var GET_URLS=["https://api.ycgongkao.top/api/sync/get?key=","https://textdb.online/","https://textdb.dev/api/data/"];
   /* v139修复：本闭包此前引用同步层的codeOff导致boot()抛错中断（邀请卡/积分弹窗补丁失效），补本地定义 */
   var CODE_OFF_TS=Date.UTC(2026,10,30,15,59,59);
   function codeOff(){ try{ if(new URLSearchParams(location.search).has("ycofftest")) return true; }catch(e){} return Date.now()>=CODE_OFF_TS; }
@@ -3867,9 +3869,11 @@ document.addEventListener('click', function(e){
       }).catch(function(e){err=e;done++;if(done===GET_URLS.length&&!got)cb(err,null)});
     });
   }
+  /* v544: 自有服务器线路优先，textdb 两条备用；三线路任一成功即算写入成功 */
   function cloudPut(key,val,cb){
-    var done=0,ok=false;
-    function fin(){done++;if(done===2)cb(ok?null:new Error("写入失败"))}
+    var done=0,ok=false,total=3;
+    function fin(){done++;if(done===total)cb(ok?null:new Error("写入失败"))}
+    fetch("https://api.ycgongkao.top/api/sync/put?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"text/plain"},body:val}).then(function(r){if(r.ok)ok=true;fin()},function(){fin()});
     fetch("https://textdb.online/update/?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"value="+encodeURIComponent(val)}).then(function(){fin()},function(){fin()}); /* v2: 表单POST替代GET拼URL，防大值超长 */
     fetch("https://textdb.dev/api/data/"+key,{method:"POST",headers:{"Content-Type":"text/plain"},body:val}).then(function(r){if(r.ok)ok=true;fin()},function(){fin()});
   }
