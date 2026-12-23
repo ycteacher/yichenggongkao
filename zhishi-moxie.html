@@ -98,6 +98,12 @@
   .skiprow button:hover { color:var(--red); }
   .empty { text-align:center; color:var(--gray); padding:70px 0; font-size:14.5px; }
   footer { text-align:center; color:#9ca3af; font-size:12px; padding:16px 20px 22px; }
+  /* 12-24站长令：电脑端（≥1024px）由全站框架统一供顶栏+侧栏，页面自带的一套隐藏，避免双导航/双侧栏叠影与内容右移 */
+  @media (min-width:1024px) {
+    .nav { display:none; }
+    .sb { display:none; }
+    .page { padding-left:0; }
+  }
   @media (max-width:1024px) {
     .layout { grid-template-columns:180px 1fr; }
     .sb { width:190px; }
