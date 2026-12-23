@@ -174,16 +174,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     return bar;
   }
 
-  /* ---------- 积分商城横条（12-22站长令：手机端显眼入口，直达 jifen.html） ---------- */
-  function buildJifenBar() {
-    var bar = el('div', 'ycmb-jifen-bar');
-    bar.innerHTML = '<span class="ic">🪙</span>' +
-      '<div class="tx"><b>积分商城 · 刷题攒分，好礼免费换</b>' +
-      '<span class="sub">备考包 / 真题卷 / AI批改卡 / 实物好礼</span></div>' +
-      '<span class="go">去兑换 ›</span>';
-    bar.addEventListener('click', function () { location.href = './jifen.html'; });
-    return bar;
-  }
+  /* ---------- 积分商城横条（12-23站长令：首页横条撤下，入口保留在「我的」页工具组） ---------- */
 
   /* ---------- 「我们是谁」横幅（12-18站长令：与PC端 buildWhoBar 同款，手机端独立实现） ---------- */
   function buildWhoBar() {
@@ -231,8 +222,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     /* 「我们是谁」横幅（12-18站长令：手机端应用主页顶部，与PC三处触发对齐，点击直达团队页） */
     home.appendChild(buildWhoBar());
 
-    /* 积分商城横条（12-22站长令：手机端此前无任何可见入口，置顶补显眼入口，直达 jifen.html） */
-    home.appendChild(buildJifenBar());
+    /* 积分商城横条已撤（12-23站长令：首页不放，入口在「我的」页工具与手册组） */
 
     /* 打卡大卡 */
     var card = el('div', 'ycmb-checkin-card');
