@@ -1,3 +1,4 @@
+/* v537→v538：课后问卷+权益解锁上线（2026-12-24 站长令）——新增 wenjuan.html（领课学员登录后填7项问卷：考什么/复习阶段/头疼模块/想解决的问题/选老师/上传上课照片1~3张/老师上得好不好畅所欲言），提交走后端 /api/survey/submit（照片存服务器本地，不设公开URL），提交即出10份1对1权益页+站长微信码进VIP群；yiyuan.html 领取成功处加「上课拍照片」提醒；index.html 新增 ycSurveyEntry 进站弹窗（领课未填问卷每天弹1次）与用户中心「课后问卷·领福利」入口；后端 server.js 新增 survey 接口；wenjuan.html 进OFFSHELL预缓存；sw仅版本号+1 */
 /* v535→v537：连续刷题关怀提醒（2026-12-23 站长令）：连续答题满1小时温和弹窗提醒休息（夜间22点后文案转早点睡），每天最多1次，间隔超30分钟重计；index.html recordAnswer 挂钩；sw仅版本号+1 */
 /* v534→v535：新增引流弹窗 assets/yc-leadpop.js（2026-12-23 站长令）：只对没看过的新用户弹一次，弹出即写标记永不再自动弹；「立即报名」/「不再提醒」/✕ 均关闭；云端 ycgk-leadpop-cfg-v1 远程开关、ycgk-leadpop-stats-v1 统计；已报1元课学员不弹；index.html 加一行 script 引用；sw仅版本号+1 */
 /* v533→v534：视频专区新增「新手导览」分区并上架《网站使用导览：一条视频带你玩转亿成公考》（4分26秒，视频走 www.ycgongkao.top CDN）；YCGK_NEWS 置顶一条上新通知（总数保持4条）；sw仅版本号+1 */
@@ -115,7 +116,7 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v526→v527：积分商城横条撤下手机/平板首页（12-23站长令「放到这儿难受，换到我的里面」）——buildHome不再挂积分横条，入口保留在「我的」页工具与手册组；yc-mobile-ui.js引用参数v=13→v=14。题目数据零改动 */
 /* v527→v528：「我们是谁」横幅撤下手机/平板首页（12-23站长令「不要放那么明显位置，放到我的学习中心」）——buildHome不再挂横幅，入口新增到「我的」页工具与手册组（直达team.html）；yc-mobile-ui.js引用参数v=14→v=15。题目数据零改动 */
 /* v532→v533：河南专区新增「2026年3月14日河南省考行测真题卷」——henan/zhuanjuan.html 注入 hn-zj-03（120题在线刷题自动判分，题图/材料图14张走 pub 绝对地址）；henan/index.html 省考下载区上架该卷 PDF（henan/papers/hn-0314-xingce.pdf），下载点击先弹温馨提示（建议先刷题，可「直接下载」不强求）；files/ 下同名 PDF 同步替换为清理第三方字样的干净版；sw仅版本号+1 */
-var CACHE = "yc-static-v537";
+var CACHE = "yc-static-v538";
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
@@ -141,7 +142,7 @@ self.addEventListener('message', function (e) {
 
 /* P1-3 离线壳：install 预缓存最小离线资源（首页HTML＋base.js＋样式＋图标，约0.5MB），
    断网首开也能渲染出页面与失败提示，不再白屏；逐项容错，任一失败不阻塞安装。 */
-var OFFSHELL = ['./index.html', './base.js', './assets/fanwen-data-1.js', './assets/fanwen-data-2.js', './assets/fanwen-data-3.js', './assets/fanwen-data-4.js', './assets/fanwen-data-5.js', './assets/index-C2M5URtc.css', './assets/ycicon-192-a.png', './assets/yc-track.js', './assets/yc-account.js', './assets/yc-xczc.js', './assets/yc-xczc.css', './assets/yc-henan.js', './offline.html', './shenlun-words.html', './suishang-listen.html', './ai-review.html', './tuiliu-3d.html', './assets/data/shenlun-words.json', './shenlun-fanwen.html', './shenlun-jbg.html', './shenlun-gongwen.html', './zhishi-moxie.html', './kaoshi.html', './mokao.html', './assets/yc-mockpush.js', './assets/yc-leadpop.js', './js/flags.js', './assets/yc-action.js', './assets/yc-upd-chip.js'];
+var OFFSHELL = ['./index.html', './base.js', './assets/fanwen-data-1.js', './assets/fanwen-data-2.js', './assets/fanwen-data-3.js', './assets/fanwen-data-4.js', './assets/fanwen-data-5.js', './assets/index-C2M5URtc.css', './assets/ycicon-192-a.png', './assets/yc-track.js', './assets/yc-account.js', './assets/yc-xczc.js', './assets/yc-xczc.css', './assets/yc-henan.js', './offline.html', './shenlun-words.html', './suishang-listen.html', './ai-review.html', './tuiliu-3d.html', './assets/data/shenlun-words.json', './shenlun-fanwen.html', './shenlun-jbg.html', './shenlun-gongwen.html', './zhishi-moxie.html', './kaoshi.html', './mokao.html', './assets/yc-mockpush.js', './assets/yc-leadpop.js', './js/flags.js', './assets/yc-action.js', './assets/yc-upd-chip.js', './wenjuan.html'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(self.skipWaiting()); /* 12-12质检：跳过等待立即接管，用户刷新即可用新版 */

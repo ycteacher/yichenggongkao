@@ -6483,6 +6483,43 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     } catch (e) {}
   }
   setTimeout(ycFollowPopup, 1500); /* 上线即查，稍等登录态就绪 */
+  /* ---------- 课后问卷入口弹窗 v1（2026-12-24 站长令）：领课学员未填问卷时进站提醒，每天最多1次 ---------- */
+  function ycSurveyEntry() {
+    try {
+      var acc = null;
+      try { acc = JSON.parse(localStorage.getItem('yicheng-gk-account-v1') || localStorage.getItem('yicheng-gk-user-v1') || 'null'); } catch (e) {}
+      var ph = acc ? String(acc.ph || acc.phone || '') : '';
+      if (!ph) return;
+      var K = 'yicheng-gk-survey-entry-v1';
+      var st = lsGet(K) || {};
+      if (st.shownDate === today()) return; /* 每天最多弹1次 */
+      var done = null;
+      try { done = JSON.parse(localStorage.getItem('ycgk-survey-done-v1') || 'null'); } catch (e) {}
+      if (done && done.ph === ph) return; /* 已提交过 */
+      fetch('https://textdb.dev/api/data/ycgk-paid-v1', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+        var d = null; try { d = JSON.parse(t); } catch (e) {}
+        if (!(d && d.p && Object.prototype.hasOwnProperty.call(d.p, ph))) return;
+        fetch('/api/survey/status?phone=' + encodeURIComponent(ph), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (s) {
+          if (s && s.ok && s.submitted) return;
+          st.shownDate = today(); lsSet(K, st);
+          var old = document.getElementById('ycSurveyMask'); if (old) old.remove();
+          var m = document.createElement('div'); m.id = 'ycSurveyMask';
+          m.style.cssText = 'position:fixed;inset:0;z-index:1050;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px';
+          var box = document.createElement('div');
+          box.style.cssText = 'background:#fff;border-radius:16px;max-width:340px;width:100%;padding:22px 20px;font-family:inherit;box-shadow:0 12px 40px rgba(0,0,0,.35);text-align:center';
+          box.innerHTML = '<div style="font-size:38px;line-height:1">🎁</div>' +
+            '<div style="font-size:17px;font-weight:800;color:#15803D;margin:10px 0 8px">第一节课听完啦？</div>' +
+            '<div style="font-size:13px;line-height:1.8;color:#374151;text-align:left">花1分钟填个问卷，解锁你的 <b>10 份 1 对 1 专属福利</b>：5次真人申论批改 + 5次真人视频问诊，还有 VIP 学员小群等你进。</div>' +
+            '<button id="ycSurveyGo" style="margin-top:16px;width:100%;padding:11px 0;border:none;border-radius:10px;background:#15803D;color:#fff;font-size:14px;font-weight:700;cursor:pointer">去填问卷，领福利 →</button>' +
+            '<button id="ycSurveyLater" style="margin-top:8px;width:100%;padding:9px 0;border:none;border-radius:10px;background:#f3f4f6;color:#6b7280;font-size:13px;cursor:pointer">下次再说</button>';
+          m.appendChild(box); document.body.appendChild(m);
+          document.getElementById('ycSurveyGo').addEventListener('click', function () { location.href = './wenjuan.html'; });
+          document.getElementById('ycSurveyLater').addEventListener('click', function () { m.remove(); });
+        }).catch(function () {});
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  setTimeout(ycSurveyEntry, 2500);
   function recordAnswer(mod, qid, correct) {
     var s = studyRead();
     s.totalAnswered += 1; s.todayAnswered += 1;
@@ -7701,6 +7738,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
           '<div class="yc-am-head" id="ycAmHead"><b>访客</b><span>登录后同步进度与积分</span></div>' +
           '<button type="button" class="yc-am-it" data-act="login" id="ycAmLogin" style="color:#4f46e5;font-weight:700;background:#eef2ff"><span class="ic">🔑</span>登录 / 注册</button>' +
           '<button type="button" class="yc-am-it" data-act="me"><span class="ic">👤</span>个人中心</button>' +
+          '<button type="button" class="yc-am-it" data-act="survey" id="ycSurveyEntry" style="color:#15803D;font-weight:700"><span class="ic">🎁</span>课后问卷 · 领福利</button>' +
           '<button type="button" class="yc-am-it" data-act="rank"><span class="ic">🏆</span>我的段位</button>' +
           '<button type="button" class="yc-am-it" data-act="explorer"><span class="ic">🎖️</span>体验官计划</button>' +
           '<button type="button" class="yc-am-it" data-act="feedback"><span class="ic">💬</span>意见反馈</button>' +
@@ -7902,6 +7940,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         acctClose();
         if (act === 'login') { if (window.ycOpenAccount) window.ycOpenAccount(); return; }
         if (act === 'me') { enterApp(); location.hash = '#/me'; render(); return; }
+        if (act === 'survey') { location.href = './wenjuan.html'; return; }
         if (act === 'rank') { enterApp(); location.hash = '#/rank'; render(); return; }
         if (act === 'explorer') { enterApp(); location.hash = '#/experience'; render(); return; }
         if (act === 'feedback') { location.href = './feedback.html'; return; }
