@@ -106,7 +106,8 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v520→v521：图推题选项去重+上一题按钮适配（12-23站长令）——①图推题（module=tuitui，选项本身是字母、选项图画在题图里）在四处渲染器不再重复渲染字母：index.html 图推限时小模考（yc-tt-opt 只留一个字母）、主站刷题 startQuiz（yc-opt 只留字母徽标）、整卷弹层 runQuiz（yc-ob-opt 只留字母徽标）、tuiliu-3d.html 图推题库模式（只留字母居中）；②图推限时小模考「‹ 上一题」按钮与「下一题」同高同款（flex:none+nowrap+同圆角内边距），不再被挤成竖条；③tuiliu-3d.html .btn 加 white-space:nowrap+flex-shrink:0 防窄屏换行。文字题选项渲染零改动。题目数据零改动 */
 /* v521→v522：平板新首页修复（12-23站长令「平板找不到AI、没有首页」）——根因：12-22提交4c5e7c1d把yc-fourtab.js构建阈值设为≥768退出，平板(768-1023px)不再有.yc4-bar，而yc-mobile-ui.js的boot一直等.yc4-bar才建新首页，导致平板新首页覆盖层、底部5Tab、AI面试官宽卡全部不出现。修复：yc-fourtab.js阈值768→1024（桌面≥1024仍零注入，符合12-22站长令；平板恢复构建.yc4-bar但被yc-mobile-ui.css隐藏不可见），引用参数v=3→v=4。题目数据零改动 */
 /* v522→v523：首页UI第一步小改（12-23站长令）——①PC端撤过期模考卡（addMockCard停用+quick数组撤模考条目）；②直播刷题专场入口整删（PC端addLiveZoneCard/ycLiveZoneAdmin删除+注册清理，手机端TEMP-LIVE-ZONE块删除）；③「学习计划+学习打卡」合并为「今日任务」合并卡（保留打卡周历/连续天数/领积分，有计划显今日任务、无计划显引导）；④配色统一：主色绿#15803D、强调橙#D97706，红橙/黄绿/紫/蓝绿高饱和渐变改白底细边框或纯色（0元课引流红卡豁免）；⑤按钮圆角统一12px、卡片圆角12-16px、卡片间距20→16px；⑥手机端yc-mobile-ui.js（v=12→13）/yc-mobile-ui.css（v=10→11）同步改版并升引用参数。电脑端大布局/侧边栏/顶栏/强推弹窗逻辑不动。题目数据零改动 */
-var CACHE = 'yc-static-v525';
+/* v525→v526：手机/平板「刷新了还是老版本」根治（12-23站长令）——根因：页面导航虽是网络优先，但 fetch(req) 默认走浏览器HTTP缓存，COS/GitHub给index.html的缓存头有效期内直接回旧HTML（连带旧版引用参数→整套旧资源），学生怎么刷新都旧版。修复：导航请求改 fetch(req,{cache:'no-store'}) 强制绕过HTTP缓存，每次打开必拿最新页面；离线兜底链不变。另：手机下拉刷新无反应是因页面为全屏应用布局（内容区内部滚动，浏览器下拉刷新不触发），修复后无需手动刷新，打开即最新。题目数据零改动 */
+var CACHE = 'yc-static-v526';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
@@ -235,7 +236,7 @@ self.addEventListener('fetch', function (e) {
     /* 12-12质检整改：网络优先、绝不复用缓存——站长每次改动用户必须立刻看到新版；
        仅网络彻底失败才走 index/offline 预缓存兜底（防白屏），不回退旧页面 */
     e.respondWith(
-      fetch(req).then(function (res) {
+      fetch(req, { cache: 'no-store' }).then(function (res) {
         if (res && res.ok) {
           caches.open(CACHE).then(function (c) { c.put(req, res.clone()); trimCache(); });
           return res;
