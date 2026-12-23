@@ -1,5 +1,5 @@
-/* yc-floatbar.js v1: 右侧悬浮工具条（照巴拉公考样式）
-   两个按钮：放到桌面（下载桌面快捷方式ZIP弹窗）、联系客服（微信二维码浮层）。
+/* yc-floatbar.js v2: 右侧悬浮工具条（照巴拉公考样式）
+   三个按钮：记忆游戏（直达 youxi.html）、放到桌面（下载桌面快捷方式ZIP弹窗）、联系客服（微信二维码浮层）。
    手机端按钮缩小贴边、弹窗近全屏；不遮挡顶栏同步芯片与底部Tab。 */
 (function(){
   if (window.__ycFloatBar) return; window.__ycFloatBar = 1;
@@ -59,12 +59,14 @@
   }
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
 
+  var ICON_GAME = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h4M8 7v4"/><path d="M15.5 9.5h.01M17.5 11.5h.01"/><path d="M7 5h10a5 5 0 0 1 5 5v4a4 4 0 0 1-7 2.6L14 15h-4l-1 1.6A4 4 0 0 1 2 14v-4a5 5 0 0 1 5-5z"/></svg>';
   var ICON_DESKTOP = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>';
   var ICON_KEFU = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0"/><rect x="2.5" y="12" width="4" height="6.5" rx="2"/><rect x="17.5" y="12" width="4" height="6.5" rx="2"/><path d="M19.5 18.5c0 2-2.2 3-5.5 3"/></svg>';
 
   var bar = document.createElement('div');
   bar.id = 'ycFloatBar';
   bar.innerHTML =
+    '<button class="ycfb-btn" id="ycfbGame" type="button" aria-label="记忆游戏">' + ICON_GAME + '<span>记忆游戏</span></button>' +
     '<button class="ycfb-btn" id="ycfbDesktop" type="button" aria-label="放到桌面">' + ICON_DESKTOP + '<span>放到桌面</span></button>' +
     '<button class="ycfb-btn" id="ycfbKefu" type="button" aria-label="联系客服">' + ICON_KEFU + '<span>联系客服</span></button>';
 
@@ -80,7 +82,9 @@
   bar.addEventListener('click', function(e){
     var t = e.target.closest('.ycfb-btn');
     if (!t) return;
-    if (t.id === 'ycfbDesktop') {
+    if (t.id === 'ycfbGame') {
+      location.href = './youxi.html';
+    } else if (t.id === 'ycfbDesktop') {
       openModal(
         '<h3 class="ycfb-t">把亿成公考放到桌面</h3>' +
         '<p class="ycfb-s">下次从桌面打开，学习更方便。</p>' +
