@@ -16,10 +16,10 @@
   function rd(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
   function markSeen(){ try{ localStorage.setItem(SEEN_KEY, String(Date.now())); }catch(e){} }
 
-  /* 云端读写（与 yc-notice.js 同款双源，超时收紧） */
+  /* 云端读写（与 yc-notice.js 同款双源）；实测 textdb 响应约1.5-2.8s，超时放宽到4s，避免开关读取被误超时 */
   function fetchT(u,ms){
     var ctl=new AbortController();
-    var to=setTimeout(function(){ctl.abort()},ms||3000);
+    var to=setTimeout(function(){ctl.abort()},ms||4000);
     return fetch(u,{cache:'no-store',signal:ctl.signal}).then(function(r){clearTimeout(to);return r},function(e){clearTimeout(to);throw e});
   }
   function cloudGet(key,cb){
@@ -27,7 +27,7 @@
     var i=0,done=false;
     (function next(){
       if(i>=urls.length){cb(true,null);return}
-      fetchT(urls[i++],1500).then(function(r){return r.ok?r.text():Promise.reject()}).then(function(t){
+      fetchT(urls[i++],4000).then(function(r){return r.ok?r.text():Promise.reject()}).then(function(t){
         if(done)return;
         if(t&&t.trim()){done=true;cb(false,t);}else{next();}
       },next);
