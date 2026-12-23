@@ -9550,17 +9550,25 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         if (g.every(function (q) { return dedupOk(q.id); })) picked.push(g);
       }
       if (!picked.length) { toast('整题模式暂无可练材料组，请稍后再试'); return; }
-      var flat = [];
-      picked.forEach(function (g) { g.forEach(function (q) { flat.push(q); }); });
-      beginQuiz(mod, flat, label || '资料分析 · 整题', true);
+      var flat = [], pickedBounds = [];
+      picked.forEach(function (g) {
+        var st = flat.length;
+        g.forEach(function (q) { flat.push(q); });
+        pickedBounds.push({ start: st, end: flat.length - 1 });
+      });
+      beginQuiz(mod, flat, label || '资料分析 · 整题', true, pickedBounds);
     }).catch(function () { toast('题库加载失败，请检查网络后重试'); });
   }
-  function beginQuiz(mod, list, label, whole) {
+  function beginQuiz(mod, list, label, whole, preBounds) {
     quiz = { mod: mod, list: list, i: 0, right: 0, t0: Date.now(), answered: false, picks: [], label: label || '', times: [], marks: [], qT0: Date.now(), _internal: true };
     /* 2026-12-18 站长令·粉笔模式：资料分析整题模式——一个材料带一组题，先读材料找数据再逐题作答 */
     if (whole && mod === 'ziliao') {
       quiz.whole = true;
       quiz.wholeStarted = Date.now();
+      /* 1224站长令修复：整题边界一律以实际抽中的组为准——旧逻辑按全量分组表反查，材料题被难度/去重过滤掉时整组丢边界，做题中途掉回单题样式 */
+      if (preBounds && preBounds.length) {
+        quiz.wholeBounds = preBounds.slice().sort(function (a, b) { return a.start - b.start; });
+      } else {
       var ids = list.map(function (q) { return q.id; });
       quiz.wholeBounds = [];
       (window.YC_ZILIAO_GROUPS || []).forEach(function (g) {
@@ -9576,6 +9584,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         }
       });
       quiz.wholeBounds.sort(function (a, b) { return a.start - b.start; });
+      }
     }
     /* 河南模式（2026-12-18 站长令）：保留 henan/year 参数，答题中刷新/返回仍在河南真题模式内 */
     if (parseHash().r !== 'qbank') location.hash = (window.YCHENAN && YCHENAN.active()) ? ('#/qbank?henan=1' + (YCHENAN.year() ? '&year=' + encodeURIComponent(YCHENAN.year()) : '')) : '#/qbank';
@@ -9881,6 +9890,25 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       zlSplit.appendChild(zlGrip);
       zlSplit.appendChild(card);
       colMain.appendChild(zlSplit);
+      /* 1224站长令修复：材料面板默认宽度按内容自适应——大表大图自动撑宽（上限78%），不再被44%切边；手动拖过则以记忆宽度为准 */
+      try {
+        var savedW0 = parseFloat(localStorage.getItem('ycZlMatW'));
+        if (!(savedW0 >= 24 && savedW0 <= 78) && window.innerWidth >= 1024) {
+          var fitMat = function () {
+            try {
+              var needW = 0;
+              Array.prototype.forEach.call(zlMatBody.children, function (c) { needW = Math.max(needW, c.scrollWidth || 0); });
+              var splitW = zlSplit.getBoundingClientRect().width || 0;
+              if (needW && splitW) {
+                var pctF = Math.min(78, Math.max(44, Math.ceil((needW + 30) / splitW * 100)));
+                if (pctF > 44) zlSplit.style.setProperty('--zl-mat-w', pctF + '%');
+              }
+            } catch (eF) {}
+          };
+          fitMat();
+          Array.prototype.forEach.call(zlMatBody.querySelectorAll('img'), function (im) { if (!im.complete) im.addEventListener('load', fitMat); });
+        }
+      } catch (eA) {}
     } else colMain.appendChild(card);
     /* 2026-12-21站长令：答题卡跳回已答题——恢复作答状态与解析（只读回看，不重复记账） */
     if (ttNav && (quiz.marks[quiz.i] === true || quiz.marks[quiz.i] === false)) {
