@@ -416,12 +416,25 @@ html.review-open .page-shell [class*="F4F8F3"]::after {
 .yc-zl-mat-body img{ max-width:none !important; height:auto; cursor:zoom-in; }
 .yc-zl-mat-body img.yc-narrow{ max-width:100% !important; cursor:default; }
 .yc-zl-split .yc-qcard{ flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; margin-bottom:0; }
-/* PC（≥1024px）：左右分屏——左材料右题目，比例固定、两端对齐、不可拖拽 */
+/* 站长令1224：材料面板宽度可拖拽——中间把手左右拖，大表大图拉宽看全；宽度记住下次不变 */
+.yc-zl-grip{ display:none; }
 @media (min-width:1024px){
   .yc-zl-split{ flex-direction:row; align-items:stretch; height:calc(100vh - 190px); }
-  .yc-zl-mat{ flex:0 0 44%; max-width:44%; }
-  .yc-zl-split .yc-qcard{ flex:1; }
+  .yc-zl-mat{ flex:0 0 var(--zl-mat-w,44%); max-width:78%; min-width:24%; }
+  .yc-zl-split .yc-qcard{ flex:1; min-width:0; }
+  .yc-zl-grip{ display:flex; flex:0 0 16px; align-items:center; justify-content:center; cursor:col-resize; user-select:none; -webkit-user-select:none; touch-action:none; }
+  .yc-zl-grip::before{ content:''; width:4px; height:64px; border-radius:4px; background:#D6DEE8; transition:background .15s,height .15s; }
+  .yc-zl-grip:hover::before,.yc-zl-grip.yc-grip-on::before{ background:#15803D; height:88px; }
 }
+/* 站长令1224：材料头加「放大」按钮——点开全屏看材料，表格图表一眼看全，手机也能用 */
+.yc-zl-mat-hd{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.yc-zl-mat-hd .yc-zl-full-btn{ flex:none; border:1px solid #CDE3D2; background:#fff; color:#15803D; font-size:12px; font-weight:700; border-radius:999px; padding:2px 10px; cursor:pointer; }
+.yc-zl-mat-hd .yc-zl-full-btn:active{ transform:scale(.95); }
+.yc-zl-full-ov{ position:fixed; inset:0; z-index:2147483646; background:rgba(248,250,252,.98); display:flex; flex-direction:column; }
+.yc-zl-full-ov .yc-zl-full-hd{ flex:none; display:flex; align-items:center; justify-content:space-between; padding:10px 16px; border-bottom:1px solid #E8ECF2; background:#fff; }
+.yc-zl-full-ov .yc-zl-full-hd b{ font-size:14px; color:#15803D; }
+.yc-zl-full-ov .yc-zl-full-x{ border:1px solid #E8ECF2; background:#fff; border-radius:999px; padding:5px 14px; font-size:13px; font-weight:700; color:#374151; cursor:pointer; }
+.yc-zl-full-ov .yc-zl-full-body{ flex:1; overflow:auto; -webkit-overflow-scrolling:touch; padding:16px 20px; box-sizing:border-box; }
 .yc-q-timer{ display:inline-flex; align-items:center; font-variant-numeric:tabular-nums; font-weight:800; color:#15803D; background:#EAF4EC; border:1px solid #CDE3D2; border-radius:999px; padding:2px 10px; font-size:12.5px; }
 .yc-zl-modeseg button{ padding:4px 10px; font-size:12px; }
 </style><style id="yc-ui2">
@@ -9768,10 +9781,48 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       });
       card.appendChild(el('div', 'yc-quiz-foot', cf));
     }
+    /* 站长令1224：题面文字清理——隐形字符清掉、连续空格收成一个、汉字之间的空格删掉，不再满屏乱空格（整题/单题模式都生效） */
+    if (!window.ycCleanQText) window.ycCleanQText = function (root) {
+      try {
+        var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var ns = [], tn;
+        while ((tn = w.nextNode())) ns.push(tn);
+        ns.forEach(function (t) {
+          var s = t.nodeValue; if (!s || s.length < 2) return;
+          var o = s;
+          s = s.replace(/[\u200B-\u200D\uFEFF]/g, '');
+          s = s.replace(/[ \t\u00A0\u3000]{2,}/g, ' ');
+          s = s.replace(/([\u4e00-\u9fff\u3001-\u303f\uff01-\uff5e])[ \u00A0]+(?=[\u4e00-\u9fff\u3001-\u303f\uff01-\uff5e])/g, '$1');
+          if (s !== o) t.nodeValue = s;
+        });
+      } catch (e) {}
+    };
+    window.ycCleanQText(card);
     if (wholeInfo) {
       var zlSplit = el('div', 'yc-zl-split');
       var zlMat = el('div', 'yc-zl-mat');
-      zlMat.appendChild(el('div', 'yc-zl-mat-hd', wholeInfo.single ? '📋 材料 · 图表' : '📋 材料 · 本组 ' + wholeInfo.qTotal + ' 题'));
+      /* 站长令1224：材料头右侧加「放大」按钮——全屏看材料，大表大图一眼看全 */
+      var zlHd = el('div', 'yc-zl-mat-hd');
+      zlHd.appendChild(el('span', null, wholeInfo.single ? '📋 材料 · 图表' : '📋 材料 · 本组 ' + wholeInfo.qTotal + ' 题'));
+      var zlFullBtn = el('button', 'yc-zl-full-btn', '⤢ 放大');
+      zlFullBtn.type = 'button';
+      zlFullBtn.addEventListener('click', function () {
+        var ov = el('div', 'yc-zl-full-ov');
+        var fhd = el('div', 'yc-zl-full-hd');
+        fhd.appendChild(el('b', null, '材料全览 · 大表大图一眼看全'));
+        var fx = el('button', 'yc-zl-full-x', '关闭 ✕');
+        fx.type = 'button';
+        fx.addEventListener('click', function () { ov.remove(); });
+        fhd.appendChild(fx);
+        ov.appendChild(fhd);
+        var fbody = el('div', 'yc-zl-full-body');
+        fbody.innerHTML = zlMatBody.innerHTML;
+        ov.appendChild(fbody);
+        ov.addEventListener('click', function (ev) { if (ev.target === ov) ov.remove(); });
+        document.body.appendChild(ov);
+      });
+      zlHd.appendChild(zlFullBtn);
+      zlMat.appendChild(zlHd);
       var zlMatBody = el('div', 'yc-zl-mat-body');
       if (wholeInfo.mat) zlMatBody.appendChild(el('div', 'yc-q-prompt', wholeInfo.mat));
       if (wholeInfo.fig) zlMatBody.appendChild(el('div', 'yc-q-fig', wholeInfo.fig));
@@ -9790,7 +9841,44 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         });
       });
       zlMat.appendChild(zlMatBody);
+      window.ycCleanQText(zlMatBody); /* 站长令1224：材料文字同样清理 */
+      /* 站长令1224：材料宽度记住——上次拉到多宽，这次还是多宽 */
+      try {
+        var savedW = parseFloat(localStorage.getItem('ycZlMatW'));
+        if (savedW >= 24 && savedW <= 78) zlSplit.style.setProperty('--zl-mat-w', savedW + '%');
+      } catch (eW) {}
+      /* 站长令1224：中间拖拽把手——按住左右拖，材料面板拉宽拉窄随意调；双击恢复默认 */
+      var zlGrip = el('div', 'yc-zl-grip');
+      zlGrip.title = '左右拖动调整材料宽度，双击恢复默认';
+      zlGrip.addEventListener('mousedown', function (eD) {
+        eD.preventDefault();
+        zlGrip.classList.add('yc-grip-on');
+        var startX = eD.clientX;
+        var splitW = zlSplit.getBoundingClientRect().width || 1;
+        var startW = zlMat.getBoundingClientRect().width;
+        function gv(ev) {
+          var pct = (startW + (ev.clientX - startX)) / splitW * 100;
+          pct = Math.max(24, Math.min(78, pct));
+          zlSplit.style.setProperty('--zl-mat-w', pct.toFixed(2) + '%');
+        }
+        function ge() {
+          zlGrip.classList.remove('yc-grip-on');
+          document.removeEventListener('mousemove', gv);
+          document.removeEventListener('mouseup', ge);
+          try {
+            var cur = zlMat.getBoundingClientRect().width / (zlSplit.getBoundingClientRect().width || 1) * 100;
+            localStorage.setItem('ycZlMatW', cur.toFixed(2));
+          } catch (eS) {}
+        }
+        document.addEventListener('mousemove', gv);
+        document.addEventListener('mouseup', ge);
+      });
+      zlGrip.addEventListener('dblclick', function () {
+        zlSplit.style.removeProperty('--zl-mat-w');
+        try { localStorage.removeItem('ycZlMatW'); } catch (eR) {}
+      });
       zlSplit.appendChild(zlMat);
+      zlSplit.appendChild(zlGrip);
       zlSplit.appendChild(card);
       colMain.appendChild(zlSplit);
     } else colMain.appendChild(card);
