@@ -320,6 +320,21 @@
   .ycmb-wide.ycmb-hot .ct { color: rgba(255, 255, 255, .82); }
   .ycmb-wide.ycmb-hot .ar { color: rgba(255, 255, 255, .9); }
   .ycmb-wide.ycmb-hot .ic { font-size: 24px; }
+  /* 2027省考联考倒计时卡（12-24站长令：深蓝渐变，与AI面试官绿卡区分） */
+  .ycmb-wide.ycmb-lk {
+    background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 60%, #0891B2 100%);
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(30, 58, 138, .3);
+  }
+  .ycmb-wide.ycmb-lk .nm { color: #fff; font-size: 15px; }
+  .ycmb-wide.ycmb-lk .ct { color: rgba(255, 255, 255, .85); }
+  .ycmb-wide.ycmb-lk .ar { color: rgba(255, 255, 255, .9); }
+  .ycmb-lk-cd {
+    font-size: 10px; font-weight: 700; color: #fff;
+    background: rgba(255, 255, 255, .25); border-radius: 99px;
+    padding: 1px 7px; vertical-align: 2px; margin-left: 4px;
+    white-space: nowrap;
+  }
   /* 菜鸟专区双入口卡（12-19站长令：两专区合并一处；12-23站长令：配色统一——数量关系绿主色、资料分析橙强调，去高饱和渐变） */
   .ycmb-newbie {
     margin-top: var(--mb-gap);
