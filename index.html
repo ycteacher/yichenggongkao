@@ -6454,6 +6454,35 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       document.getElementById('ycRestOk').addEventListener('click', function () { m.remove(); });
     } catch (e) {}
   }
+  /* ---------- 指定学员上线弹窗 v1（2026-12-24 站长令）：领课学员上线时弹提醒，每天最多1次 ---------- */
+  var YC_FOLLOW_PHONES = ['15915070589']; /* 名单：命中即弹，移出即停 */
+  function ycFollowPopup() {
+    try {
+      var acc = null;
+      try { acc = JSON.parse(localStorage.getItem('yicheng-gk-account-v1') || localStorage.getItem('yicheng-gk-user-v1') || 'null'); } catch (e) {}
+      var ph = acc ? String(acc.ph || acc.phone || '') : '';
+      if (!ph || YC_FOLLOW_PHONES.indexOf(ph) < 0) return;
+      var K = 'yicheng-gk-follow-v1';
+      var st = lsGet(K) || {};
+      if (st.shownDate === today()) return; /* 每天最多弹1次 */
+      st.shownDate = today(); lsSet(K, st);
+      var old = document.getElementById('ycFollowMask'); if (old) old.remove();
+      var m = document.createElement('div'); m.id = 'ycFollowMask';
+      m.style.cssText = 'position:fixed;inset:0;z-index:1050;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px';
+      var box = document.createElement('div');
+      box.style.cssText = 'background:#fff;border-radius:16px;max-width:340px;width:100%;padding:22px 20px;font-family:inherit;box-shadow:0 12px 40px rgba(0,0,0,.35);text-align:center';
+      box.innerHTML = '<div style="font-size:38px;line-height:1">📩</div>' +
+        '<div style="font-size:17px;font-weight:800;color:#15803D;margin:10px 0 8px">亿成老师给你留了言</div>' +
+        '<div style="font-size:13px;line-height:1.8;color:#374151;text-align:left">同学你好！看到你领取了<b>「3天带刷课」</b>，开课短信白天会发到你手机。收到短信后记得按短信指引添加亿成老师微信，加上后跟老师说两件事：' +
+        '<br>① 你是来约<b>「技巧直播课」</b>的；' +
+        '<br>② 你准备考什么、现在复习到哪一步了。' +
+        '<br>老师会根据你的情况，给你准备一份<b>专属备考资料</b>。</div>' +
+        '<button id="ycFollowOk" style="margin-top:16px;width:100%;padding:11px 0;border:none;border-radius:10px;background:#15803D;color:#fff;font-size:14px;font-weight:700;cursor:pointer">好的，收到</button>';
+      m.appendChild(box); document.body.appendChild(m);
+      document.getElementById('ycFollowOk').addEventListener('click', function () { m.remove(); });
+    } catch (e) {}
+  }
+  setTimeout(ycFollowPopup, 1500); /* 上线即查，稍等登录态就绪 */
   function recordAnswer(mod, qid, correct) {
     var s = studyRead();
     s.totalAnswered += 1; s.todayAnswered += 1;
