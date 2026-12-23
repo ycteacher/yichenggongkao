@@ -122,10 +122,10 @@ textarea:focus{outline:none;border-color:var(--green);}
     h+='<div class="card"><div class="q-t">5. 你想让哪位老师带你？<span class="req">*必填</span><span class="hint" style="display:inline">20位老师任选</span></div><div id="tlist">';
     TEACHERS.forEach(function(v){h+=optRow('q5',v.split(' · ')[0],v,false);});
     h+='</div></div>';
-    h+='<div class="card"><div class="q-t">6. 上传第一节课的照片/截图<span class="req">*必填，1~3张</span></div>'+
+    h+='<div class="card"><div class="q-t">6. 上传第一节课的照片/截图<span class="hint" style="display:inline">选填，1~3张</span></div>'+
       '<div class="photos" id="photos"><div class="ph" id="addPh">＋</div></div>'+
       '<input type="file" id="fileIn" accept="image/jpeg,image/png,image/webp" multiple hidden>'+
-      '<div class="hint">上课照片或屏幕截图都行，每张不超过5MB。照片只用于审核，不会公开。</div></div>';
+      '<div class="hint">有截图就传几张，方便老师把课上得更好；没有也没关系，不影响你领福利。每张不超过5MB，照片不会公开。</div></div>';
     h+='<div class="card"><div class="q-t">7. 老师上得好不好？畅所欲言</div><textarea id="fq7" maxlength="200" placeholder="夸也行、提意见也行，说真话就好，参与就有福利"></textarea></div>';
     h+='<button class="btn-main" id="submitBtn" type="button">提交问卷 · 解锁福利</button><div class="err" id="err"></div>';
     body.innerHTML=h;
@@ -176,7 +176,7 @@ textarea:focus{outline:none;border-color:var(--green);}
     if(!ans.q1)return showErr('第1题还没选');
     if(!ans.q2)return showErr('第2题还没选');
     if(!ans.q5)return showErr('第5题选一位老师');
-    if(photos.length<1)return showErr('第6题要上传1~3张上课照片');
+    if(photos.length>3)return showErr('照片最多传3张');
     var btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='提交中…';
     var fd=new FormData();
     fd.append('phone',myPhone);
