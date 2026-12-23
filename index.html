@@ -9499,7 +9499,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   function zlSplitPrompt(prompt) {
     if (typeof prompt !== 'string') return null;
     var m = prompt.match(/^【材料】\s*([\s\S]*?)【题干】([\s\S]*)$/);
-    if (m && m[1].trim().length >= 30) return { mat: m[1].trim(), q: m[2].trim() };
+    /* 1224站长令修复：显式【材料】/【题干】标记无条件信任，短材料（如图表题）不再拆分失败漏出前缀 */
+    if (m) return { mat: m[1].trim(), q: m[2].trim() };
     m = prompt.match(/^材料：\s*([\s\S]*?)\n问题：([\s\S]*)$/);
     if (m && m[1].trim().length >= 30) return { mat: m[1].trim(), q: m[2].trim() };
     return null;
@@ -9983,6 +9984,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var secs = Math.round((Date.now() - quiz.t0) / 1000);
     var mod = quiz.mod;
     var wasAssess = !!quiz.assess; /* 测评卷：交卷直接出专属测评报告（2026-12-11站长令） */
+    var wasWholeZl = !!(quiz.whole && quiz.mod === 'ziliao'); /* 1224站长令修复：整题卷交卷后「再来一组」仍走整题，不再掉回单题 */
+    var wholeGroupN = (quiz.wholeBounds && quiz.wholeBounds.length) || Math.max(1, Math.round(quiz.list.length / 5));
     var assessData = null;
     if (wasAssess) {
       var per = {};
@@ -10017,6 +10020,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var again = el('button', 'yc-btn pri', '再来一组');
     again.type = 'button';
     if (mod === 'assess') { again.textContent = '再做一次测评'; again.addEventListener('click', function () { location.hash = '#/assess'; render(); }); }
+    else if (wasWholeZl) again.addEventListener('click', function () { startQuizWhole('ziliao', wholeGroupN, '资料分析 · 整题'); });
     else again.addEventListener('click', function () { startQuiz(mod, total); });
     var back = el('button', 'yc-btn ghost', '回首页');
     back.type = 'button';
