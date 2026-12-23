@@ -6037,6 +6037,7 @@ document.addEventListener('click', function(e){
 <script src="./assets/yc-notice.js?v=4" defer></script><!-- 通用强推通知栏：云端 ycgk-notice-v1 单一数据源，强推一次+两按钮反馈+点击统计，后台看板「通知反馈」卡展示 -->
 <script src="./assets/yc-ackpop.js?v=2" defer></script><!-- 站长晚安弹窗：云端 ycgk-msg-v1 中 form:'ack' 定向消息，弹卡片+「我知道啦」回执写 ycgk-msg-ack-v1，仅注册学员 -->
 <script src="./assets/yc-mockpush.js?v=1" defer></script><!-- 第二次模考（12·20 17:00）全站提醒弹窗：未报名且未关闭者进站必弹+每3分钟可再弹，已报名/永久关闭不弹 -->
+<script src="./assets/yc-leadpop.js?v=1" defer></script><!-- 引流弹窗 v1（2026-12-23 站长令）：只对没看过的新用户弹一次，弹出即写标记永不再弹；「立即报名」/「不再提醒」/✕ 均关闭；云端 ycgk-leadpop-cfg-v1 可远程停弹，ycgk-leadpop-stats-v1 统计 seen/go/off；已报1元课学员不弹 -->
 <script>
 /* 浮条/计时器脚本加载加固：COS 优先（国内稳定），失败回退本站，再失败换参数重试一次。
    此前直接引本站地址，新版号首次不在 SW 缓存内，每次都直连 github.io 拉取，
