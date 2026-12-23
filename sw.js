@@ -1,3 +1,4 @@
+/* v528→v529：全站手机/平板「一键更新」按钮铺开（12-23站长令）——新增 assets/yc-upd-chip.js（左下角悬浮小按钮，仅<1024px显示，iframe内不注入，index.html顶栏已有不重复），注入57个功能页（含河南站3页，路径../assets/）；点击走与首页顶栏一致的更新流程（skip-waiting→yc-clear-cache清SW缓存→强制网络重拉本页资源→?upd=时间戳重载→「✓ 已更新到最新版本」提示）；脚本进OFFSHELL预缓存；sw仅版本号+1 */
 /* v524→v525：大视频改走CDN缓存（12-23站长令）——全站直连COS的.mp4引用改为www.ycgongkao.top CDN域名（videos.html/assets/sk-videos.js/henan/index.html/henan/daoxue.html 共369处），命中CDN后不再产生COS外网下行流量费；sw仅版本号+1 */
 /* v523→v524：yiyuan.html 提交后三层提醒上线（12-23站长令）——①提交成功弹窗文案改为「领取成功！白天留意短信，按短信提示添加助教老师企业微信，老师给你排课，并送你一份专属于你的备考资料。」（弹窗与内嵌两条提交路径同步）；②弹窗关闭后页面顶部出现常驻提示条（白天留意短信→添加助教微信→排课+专属备考资料，本次会话内不消失）；③继续浏览约60秒后再弹一次轻量提醒（同一文案带关闭按钮，sessionStorage 会话频控最多一次）；仅 yiyuan.html 与 sw.js 版本号，0元/老师介绍/弹窗填号流程与题目数据零改动 */
 /* v509→v510：申论范文742篇全量上架+全站功能页常驻左侧栏（12-22站长令）——①shenlun-fanwen.html 重写为完整列表+详情页：742篇原创范文（题干选自2008-2026年公开真题，来源真实标注），分类chips（全部/国考/省考/选调生/公安招警）+省考地区二级筛选+关键词搜索+分页加载，详情含真题题干/范文全文/立意点拨/结构批注，hash深链#fw=id；数据分片assets/fanwen-data-1~5.js按需加载并进OFFSHELL预缓存；②yc-pc-frame.js v6→v7：独立功能页≥1024px渲染常驻左侧栏（SB_DATA与index.html同源四组30项，当前页高亮，hash项跳index.html#/路由）；yc-pc-frame.css v1→v2：侧栏样式+主题跟随+全站让位（顶栏/吸顶条left:220px、正文padding-left:220px）；③13个功能页接入frame（shenlun-fanwen/words/gongwen、zhishi-moxie、suishang-listen、ai-review、interview、tuiliu-3d、mustread、ziliao-newbie、shuliang-newbie、live-zone、henan-exam-hub），全站23页引用版本同步v7/v2；手机/平板(<1024px)零改动，iframe内不注入，index.html SPA自带侧栏不重复。题目数据零改动 */
@@ -109,7 +110,7 @@ var VIDEO_HOST = 'yicheng-video.oss-cn-beijing.aliyuncs.com';
 /* v525→v526：手机/平板「刷新了还是老版本」根治（12-23站长令）——根因：页面导航虽是网络优先，但 fetch(req) 默认走浏览器HTTP缓存，COS/GitHub给index.html的缓存头有效期内直接回旧HTML（连带旧版引用参数→整套旧资源），学生怎么刷新都旧版。修复：导航请求改 fetch(req,{cache:'no-store'}) 强制绕过HTTP缓存，每次打开必拿最新页面；离线兜底链不变。另：手机下拉刷新无反应是因页面为全屏应用布局（内容区内部滚动，浏览器下拉刷新不触发），修复后无需手动刷新，打开即最新。题目数据零改动 */
 /* v526→v527：积分商城横条撤下手机/平板首页（12-23站长令「放到这儿难受，换到我的里面」）——buildHome不再挂积分横条，入口保留在「我的」页工具与手册组；yc-mobile-ui.js引用参数v=13→v=14。题目数据零改动 */
 /* v527→v528：「我们是谁」横幅撤下手机/平板首页（12-23站长令「不要放那么明显位置，放到我的学习中心」）——buildHome不再挂横幅，入口新增到「我的」页工具与手册组（直达team.html）；yc-mobile-ui.js引用参数v=14→v=15。题目数据零改动 */
-var CACHE = 'yc-static-v528';
+var CACHE = 'yc-static-v529';
 var SWR_PAT = /(index-b34|yc-enhance)\.js$/;
 var NETFIRST_PAT = /(qbank-index\.json|qbank-idmap\.json|group_qr_config\.json|yc-group-qr\.js)$/;
 var dbg = { fetches: 0, lastError: null, lastStatus: null, log: [] };
@@ -135,7 +136,7 @@ self.addEventListener('message', function (e) {
 
 /* P1-3 离线壳：install 预缓存最小离线资源（首页HTML＋base.js＋样式＋图标，约0.5MB），
    断网首开也能渲染出页面与失败提示，不再白屏；逐项容错，任一失败不阻塞安装。 */
-var OFFSHELL = ['./index.html', './base.js', './assets/fanwen-data-1.js', './assets/fanwen-data-2.js', './assets/fanwen-data-3.js', './assets/fanwen-data-4.js', './assets/fanwen-data-5.js', './assets/index-C2M5URtc.css', './assets/ycicon-192-a.png', './assets/yc-track.js', './assets/yc-account.js', './assets/yc-xczc.js', './assets/yc-xczc.css', './assets/yc-henan.js', './offline.html', './shenlun-words.html', './suishang-listen.html', './ai-review.html', './tuiliu-3d.html', './assets/data/shenlun-words.json', './shenlun-fanwen.html', './shenlun-jbg.html', './shenlun-gongwen.html', './zhishi-moxie.html', './kaoshi.html', './mokao.html', './assets/yc-mockpush.js', './js/flags.js', './assets/yc-action.js'];
+var OFFSHELL = ['./index.html', './base.js', './assets/fanwen-data-1.js', './assets/fanwen-data-2.js', './assets/fanwen-data-3.js', './assets/fanwen-data-4.js', './assets/fanwen-data-5.js', './assets/index-C2M5URtc.css', './assets/ycicon-192-a.png', './assets/yc-track.js', './assets/yc-account.js', './assets/yc-xczc.js', './assets/yc-xczc.css', './assets/yc-henan.js', './offline.html', './shenlun-words.html', './suishang-listen.html', './ai-review.html', './tuiliu-3d.html', './assets/data/shenlun-words.json', './shenlun-fanwen.html', './shenlun-jbg.html', './shenlun-gongwen.html', './zhishi-moxie.html', './kaoshi.html', './mokao.html', './assets/yc-mockpush.js', './js/flags.js', './assets/yc-action.js', './assets/yc-upd-chip.js'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(self.skipWaiting()); /* 12-12质检：跳过等待立即接管，用户刷新即可用新版 */

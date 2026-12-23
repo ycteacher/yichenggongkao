@@ -880,6 +880,113 @@
 .nb2 .score-track{margin-top:10px;background:var(--ink);border-radius:10px;padding:10px 14px;color:#e3dcbf;font-size:13px;display:flex;justify-content:space-between;align-items:center}
 .nb2 .score-track b{color:var(--gold);font-size:18px}
 
+/* ===== 通关刷题 · 千题实战 ===== */
+.nb2 .drill{padding:0 2vw clamp(40px,4vw,64px)}
+.nb2 .drill .panel-body{padding:clamp(14px,1.4vw,22px)}
+.nb2 .dr-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.nb2 .dr-lb{flex:none;font-size:13.5px;font-weight:800;color:var(--ink-2);padding:7px 0;min-width:34px}
+.nb2 .dr-chips{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.nb2 .dr-chip{
+  border:1.5px solid var(--line);background:var(--card-2);color:var(--txt);
+  border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;cursor:pointer;
+  transition:all .15s;
+}
+.nb2 .dr-chip:hover{border-color:var(--gold)}
+.nb2 .dr-chip.on{background:var(--ink);color:var(--gold);border-color:var(--ink)}
+.nb2 .dr-start-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 6px}
+.nb2 .dr-start{
+  background:var(--ok);color:#fff;border:none;border-radius:12px;cursor:pointer;
+  font-size:15.5px;font-weight:800;padding:12px 26px;
+  box-shadow:0 3px 10px rgba(46,125,79,.28);
+}
+.nb2 .dr-start:hover{filter:brightness(1.08)}
+.nb2 .dr-poolinfo{font-size:12.5px;color:var(--txt-soft)}
+.nb2 .dr-stats{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nb2 .dr-stats table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:520px}
+.nb2 .dr-stats th,.nb2 .dr-stats td{border:1px solid var(--line);padding:6px 8px;text-align:center;white-space:nowrap}
+.nb2 .dr-stats th{background:var(--card-2);color:var(--ink-2);font-weight:800}
+.nb2 .dr-stats td:first-child,.nb2 .dr-stats th:first-child{text-align:left}
+.nb2 .dr-stats .good{color:var(--ok);font-weight:800}
+.nb2 .dr-stats .mid{color:var(--gold-deep);font-weight:800}
+.nb2 .dr-stats .weak{color:var(--bad);font-weight:800}
+.nb2 .dr-stats .na{color:var(--gray)}
+/* 刷题进行中 */
+.nb2 .dr-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.nb2 .dr-pos{font-size:13.5px;font-weight:800;color:var(--ink-2)}
+.nb2 .dr-quit{margin-left:auto;border:1.5px solid var(--line);background:var(--card-2);color:var(--txt-soft);border-radius:999px;padding:5px 14px;font-size:12.5px;font-weight:700;cursor:pointer}
+.nb2 .dr-quit:hover{color:var(--bad);border-color:var(--bad)}
+.nb2 .dr-card{display:flex;gap:6px;flex-wrap:wrap}
+.nb2 .dr-card .cell{
+  width:30px;height:30px;border-radius:8px;border:1.5px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;
+  background:var(--card-2);color:var(--txt-soft);
+}
+.nb2 .dr-card .cell.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+.nb2 .dr-card .cell.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.nb2 .dr-card .cell.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.nb2 .dr-q{
+  background:var(--card-2);border:1.5px solid var(--line);border-radius:14px;
+  padding:14px 16px;font-size:15.5px;line-height:1.8;color:var(--ink);font-weight:600;
+}
+.nb2 .dr-q .dr-tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;margin-right:8px;vertical-align:1px}
+.nb2 .dr-q .dr-tag.ty{background:var(--blue-soft);color:var(--blue-deep)}
+.nb2 .dr-q .dr-tag.df{background:var(--gold-soft);color:var(--gold-deep)}
+.nb2 .dr-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.nb2 .dr-opt{
+  border:1.5px solid var(--line);background:var(--card);border-radius:12px;
+  padding:11px 14px;font-size:14.5px;text-align:left;cursor:pointer;color:var(--txt);
+  display:flex;align-items:center;gap:8px;transition:all .12s;
+}
+.nb2 .dr-opt .abc{
+  flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--txt-soft);
+}
+.nb2 .dr-opt:hover{border-color:var(--gold)}
+.nb2 .dr-opt.picked{border-color:var(--blue);background:var(--blue-soft)}
+.nb2 .dr-opt.picked .abc{border-color:var(--blue);color:var(--blue-deep);background:#fff}
+.nb2 .dr-opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.nb2 .dr-opt.right .abc{border-color:var(--ok);color:var(--ok);background:#fff}
+.nb2 .dr-opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.nb2 .dr-opt.wrong .abc{border-color:var(--bad);color:var(--bad);background:#fff}
+.nb2 .dr-opt:disabled{cursor:default;opacity:.92}
+.nb2 .dr-feed{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.75;display:none}
+.nb2 .dr-feed.show{display:block}
+.nb2 .dr-feed.f-ok{background:var(--ok-soft);border:1.5px solid var(--ok)}
+.nb2 .dr-feed.f-bad{background:var(--bad-soft);border:1.5px solid var(--bad)}
+.nb2 .dr-feed .verdict{font-weight:900;font-size:15.5px;margin-bottom:6px}
+.nb2 .dr-feed.f-ok .verdict{color:var(--ok)}
+.nb2 .dr-feed.f-bad .verdict{color:var(--bad)}
+.nb2 .dr-feed .steps{margin:6px 0 6px 0;padding:0}
+.nb2 .dr-feed .steps li{margin:4px 0 4px 18px;color:var(--txt)}
+.nb2 .dr-feed .wrongwhy{background:#fff;border-radius:8px;padding:8px 10px;margin:6px 0;color:var(--bad);font-size:13.5px}
+.nb2 .dr-feed .tiptxt{color:var(--ink-2);font-size:13.5px}
+.nb2 .dr-feed .tiptxt b{color:var(--gold-deep)}
+.nb2 .dr-nav{margin-top:12px;display:flex;justify-content:flex-end}
+.nb2 .dr-next{
+  background:var(--ink);color:var(--gold);border:none;border-radius:12px;cursor:pointer;
+  font-size:15px;font-weight:800;padding:11px 30px;
+}
+.nb2 .dr-next:hover{filter:brightness(1.2)}
+.nb2 .dr-scratch{margin-top:14px}
+.nb2 .dr-scratch .lb{font-size:12.5px;color:var(--txt-soft);font-weight:800;margin-bottom:6px}
+.nb2 .dr-scratch textarea{
+  width:100%;min-height:120px;border:1.5px solid var(--line);border-radius:12px;
+  padding:10px 12px;font-size:14px;line-height:26px;color:var(--ink);resize:vertical;
+  background:repeating-linear-gradient(180deg,#fff 0px,#fff 25px,#dfe7f0 25px,#dfe7f0 26px);
+  font-family:inherit;outline:none;
+}
+.nb2 .dr-scratch textarea:focus{border-color:var(--gold)}
+.nb2 .dr-done{ text-align:center;padding:26px 10px }
+.nb2 .dr-done .big{font-size:22px;font-weight:900;color:var(--ink)}
+.nb2 .dr-done .sub{margin-top:8px;color:var(--txt-soft);font-size:14px}
+.nb2 .dr-done .score{margin-top:14px;font-size:15px;font-weight:800;color:var(--ok)}
+@media (max-width: 640px){
+  .nb2 .dr-opts{grid-template-columns:minmax(0,1fr)}
+  .nb2 .dr-stats table{min-width:460px}
+  .nb2 .dr-start{width:100%}
+  .nb2 .dr-card .cell{width:26px;height:26px;font-size:11.5px}
+}
+
 /* ===== 右侧栏 ===== */
 .nb2 .side-card{background:var(--card);border:1px solid var(--line);border-radius:16px;
   box-shadow:0 4px 16px rgba(16,28,51,.07);padding:clamp(16px,1.6vw,22px)}
@@ -1073,6 +1180,7 @@
   .nb2 .popts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
+<link rel="stylesheet" href="./assets/yc-pc-frame.css?v=2">
 </head>
 <body class="at-home">
 
@@ -1317,6 +1425,46 @@
           <div class="medal"><span class="m">🎯</span><b>全卷通杀</b><small>7 章全部通关解锁</small></div>
         </div>
         <div class="score-track"><span>累计保底分</span><b id="pvScoreBig">0</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 通关刷题 · 千题实战（页面内直接刷，不跳转） ===== -->
+  <section class="drill" id="drillSec" aria-label="通关刷题">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>通关刷题 · 千题实战</h2>
+        <span class="hint">七类题型 × 三档难度 · 共 <b id="drTotal">--</b> 道题，就在本页刷</span>
+      </div>
+      <div class="panel-body">
+        <!-- 配置区 -->
+        <div id="drillSetup">
+          <div class="dr-row"><span class="dr-lb">题型</span><div class="dr-chips" id="drTypeChips"></div></div>
+          <div class="dr-row"><span class="dr-lb">难度</span><div class="dr-chips" id="drDiffChips"></div></div>
+          <div class="dr-start-row">
+            <button class="dr-start" id="drStart" type="button">开始刷题（10 道一组）</button>
+            <span class="dr-poolinfo" id="drPoolInfo"></span>
+          </div>
+          <div class="dr-stats" id="drStats"></div>
+        </div>
+        <!-- 刷题区 -->
+        <div id="drillPlay" style="display:none">
+          <div class="dr-top">
+            <span class="dr-pos" id="drPos"></span>
+            <div class="dr-card" id="drCard"></div>
+            <button class="dr-quit" id="drQuit" type="button">结束本组</button>
+          </div>
+          <div class="dr-q" id="drQ"></div>
+          <div class="dr-opts" id="drOpts"></div>
+          <div class="dr-feed" id="drFeed"></div>
+          <div class="dr-nav"><button class="dr-next" id="drNext" type="button" style="display:none">下一题 →</button></div>
+          <div class="dr-scratch">
+            <div class="lb">✏️ 答题卡 · 草稿区（演算、列式都在这里写）</div>
+            <textarea id="drScratch" placeholder="在这里打草稿：列式、验算、画图……"></textarea>
+          </div>
+        </div>
+        <!-- 结算区 -->
+        <div id="drillDone" style="display:none"></div>
       </div>
     </div>
   </section>
@@ -2128,7 +2276,8 @@
   });
   $('hdDown').addEventListener('click', function () {
     if (!hasHandout()) { toast('讲义下载制作中 · 正式版随视频一起上线'); return; }
-    var html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>讲义 · ' + S.lesson.lessonTitle + '</title><style>body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#1f2933;line-height:1.9}h3{font-size:20px;border-bottom:2px solid #c0392b;padding-bottom:8px}ol{padding-left:24px}li{margin:6px 0}style{margin:0}@media print{body{margin:0}}</style></head><body>' + S.lesson.notes + '<p style="margin-top:24px;color:#9aa7b5;font-size:12px">亿成公考 · 材料专区 · 讲义与随堂视频配套使用</p><script defer src="./assets/yc-floatbar.js?v=1"><\/script><!-- 右侧悬浮工具条：放到桌面/联系客服 --></body></html>';
+    var html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>讲义 · ' + S.lesson.lessonTitle + '</title><style>body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#1f2933;line-height:1.9}h3{font-size:20px;border-bottom:2px solid #c0392b;padding-bottom:8px}ol{padding-left:24px}li{margin:6px 0}style{margin:0}@media print{body{margin:0}}</style></head><body>' + S.lesson.notes + '<p style="margin-top:24px;color:#9aa7b5;font-size:12px">亿成公考 · 材料专区 · 讲义与随堂视频配套使用</p><script defer src="./assets/yc-floatbar.js?v=1"><\/script><!-- 右侧悬浮工具条：放到桌面/联系客服 --><script src="./assets/yc-upd-chip.js?v=1" defer></script><!-- 全站一键更新（手机/平板） -->
+</body></html>';
     var blob = new Blob([html], { type: 'text/html' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -2402,6 +2551,293 @@
     });
 })();
 </script>
+<script>
+/* ===== 通关刷题 · 千题实战（页面内直接刷，不跳转） ===== */
+(function () {
+  'use strict';
+  var DRILL_URL = './site_data_json/newbie-shuliang/shuliang-drill-v1.json?v=1';
+  var K_DRILL = 'ycgk-newbie-drill-progress-v1';
+  var K_POINTS = 'yicheng-gk-points-v1';
+  var K_CHK = 'yicheng-gk-points-chk-v1';
+  var POINTS_PER_CORRECT = 2;
+  var GROUP_SIZE = 10;
+  var DIFF_NAME = { basic: '基础', advanced: '进阶', expert: '高阶' };
+  var DIFF_ORDER = ['basic', 'advanced', 'expert'];
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function today() { return new Date().toISOString().slice(0, 10); }
+
+  var BANK = null, TYPES = [], QBY = {};   /* QBY[tid][diff] = [q…] */
+  var PROG = null;
+  var selType = 'mix', selDiff = 'mix';
+  var session = null;   /* {qs:[…], i:0, picked:null, results:[…]} */
+
+  function loadProg() {
+    var p = lsGet(K_DRILL);
+    if (!p || typeof p !== 'object') p = {};
+    p.stats = (p.stats && typeof p.stats === 'object') ? p.stats : {};
+    p.doneIds = Array.isArray(p.doneIds) ? p.doneIds : [];
+    p.wrongIds = Array.isArray(p.wrongIds) ? p.wrongIds : [];
+    PROG = p;
+  }
+  function saveProg() { lsSet(K_DRILL, PROG); }
+
+  function addPoints(amount, reason, detail) {
+    var p = lsGet(K_POINTS) || {};
+    p.balance = (p.balance || 0) + amount;
+    var t = today();
+    if (p.todayDate !== t) { p.todayEarned = 0; p.todayDate = t; }
+    if (amount > 0) p.todayEarned = (p.todayEarned || 0) + amount;
+    p.ledger = p.ledger || [];
+    p.ledger.unshift({ id: 'yc-' + Date.now(), time: new Date().toLocaleString('zh-CN', { hour12: false }).slice(0, 16), amount: amount, reason: reason, detail: detail });
+    p.ledger = p.ledger.slice(0, 30);
+    lsSet(K_POINTS, p);
+    try { localStorage.setItem(K_CHK, JSON.stringify({ bal: p.balance || 0, t: Date.now() })); } catch (e) {}
+  }
+
+  function statCell(tid, diff) {
+    PROG.stats[tid] = PROG.stats[tid] || {};
+    PROG.stats[tid][diff] = PROG.stats[tid][diff] || { a: 0, c: 0 };
+    return PROG.stats[tid][diff];
+  }
+
+  function pool() {
+    var out = [];
+    TYPES.forEach(function (t) {
+      if (selType !== 'mix' && selType !== t.id) return;
+      DIFF_ORDER.forEach(function (d) {
+        if (selDiff !== 'mix' && selDiff !== d) return;
+        (QBY[t.id] && QBY[t.id][d] || []).forEach(function (q) { out.push(q); });
+      });
+    });
+    return out;
+  }
+
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  /* ===== 配置区渲染 ===== */
+  function renderChips() {
+    var tHtml = '<button type="button" class="dr-chip' + (selType === 'mix' ? ' on' : '') + '" data-t="mix">🔀 混合刷</button>';
+    TYPES.forEach(function (t) {
+      tHtml += '<button type="button" class="dr-chip' + (selType === t.id ? ' on' : '') + '" data-t="' + t.id + '">' + esc(t.name) + '</button>';
+    });
+    $('drTypeChips').innerHTML = tHtml;
+    var dHtml = '<button type="button" class="dr-chip' + (selDiff === 'mix' ? ' on' : '') + '" data-d="mix">🎲 全难度混合</button>';
+    DIFF_ORDER.forEach(function (d) {
+      dHtml += '<button type="button" class="dr-chip' + (selDiff === d ? ' on' : '') + '" data-d="' + d + '">' + DIFF_NAME[d] + '题</button>';
+    });
+    $('drDiffChips').innerHTML = dHtml;
+    Array.prototype.forEach.call($('drTypeChips').querySelectorAll('.dr-chip'), function (b) {
+      b.onclick = function () { selType = b.getAttribute('data-t'); renderChips(); renderPoolInfo(); };
+    });
+    Array.prototype.forEach.call($('drDiffChips').querySelectorAll('.dr-chip'), function (b) {
+      b.onclick = function () { selDiff = b.getAttribute('data-d'); renderChips(); renderPoolInfo(); };
+    });
+  }
+
+  function renderPoolInfo() {
+    var p = pool();
+    $('drPoolInfo').textContent = '当前选择共 ' + p.length + ' 道题，每次随机抽 ' + GROUP_SIZE + ' 道';
+  }
+
+  function accClass(a, c) {
+    if (!a) return 'na';
+    var r = c / a;
+    return r >= 0.8 ? 'good' : (r >= 0.5 ? 'mid' : 'weak');
+  }
+
+  function renderStats() {
+    var head = '<table><thead><tr><th>题型</th>';
+    DIFF_ORDER.forEach(function (d) { head += '<th>' + DIFF_NAME[d] + '</th>'; });
+    head += '<th>合计</th></tr></thead><tbody>';
+    var tot = { basic: { a: 0, c: 0 }, advanced: { a: 0, c: 0 }, expert: { a: 0, c: 0 }, all: { a: 0, c: 0 } };
+    TYPES.forEach(function (t) {
+      var row = '<tr><td>' + esc(t.name) + '</td>';
+      DIFF_ORDER.forEach(function (d) {
+        var s = (PROG.stats[t.id] && PROG.stats[t.id][d]) || { a: 0, c: 0 };
+        tot[d].a += s.a; tot[d].c += s.c; tot.all.a += s.a; tot.all.c += s.c;
+        row += s.a ? '<td class="' + accClass(s.a, s.c) + '">' + s.c + '/' + s.a + ' · ' + Math.round(s.c * 100 / s.a) + '%</td>' : '<td class="na">未刷</td>';
+      });
+      row += tot.all.a || PROG.stats[t.id] ? '' : '';
+      row += '</tr>';
+      head += row;
+    });
+    head += '<tr><td><b>合计</b></td>';
+    DIFF_ORDER.forEach(function (d) {
+      head += tot[d].a ? '<td>' + tot[d].c + '/' + tot[d].a + ' · ' + Math.round(tot[d].c * 100 / tot[d].a) + '%</td>' : '<td class="na">未刷</td>';
+    });
+    head += tot.all.a ? '<td class="' + accClass(tot.all.a, tot.all.c) + '">' + tot.all.c + '/' + tot.all.a + ' · ' + Math.round(tot.all.c * 100 / tot.all.a) + '%</td>' : '<td class="na">未刷</td>';
+    head += '</tr></tbody></table>';
+    $('drStats').innerHTML = head;
+  }
+
+  /* ===== 刷题流程 ===== */
+  function startSession() {
+    var p = shuffle(pool().slice());
+    if (!p.length) return;
+    session = { qs: p.slice(0, GROUP_SIZE), i: 0, picked: null, results: [] };
+    $('drillSetup').style.display = 'none';
+    $('drillDone').style.display = 'none';
+    $('drillPlay').style.display = 'block';
+    renderCard();
+    showQ();
+    var sec = $('drillSec');
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderCard() {
+    var h = '';
+    session.qs.forEach(function (q, idx) {
+      var cls = 'cell';
+      if (idx < session.i) cls += session.results[idx] ? ' ok' : ' bad';
+      else if (idx === session.i) cls += ' cur';
+      h += '<span class="' + cls + '">' + (idx + 1) + '</span>';
+    });
+    $('drCard').innerHTML = h;
+    $('drPos').textContent = '第 ' + (session.i + 1) + ' / ' + session.qs.length + ' 题';
+  }
+
+  function showQ() {
+    var q = session.qs[session.i];
+    session.picked = null;
+    var tName = '';
+    TYPES.forEach(function (t) { if (t.id === q.type) tName = t.name; });
+    $('drQ').innerHTML = '<span class="dr-tag ty">' + esc(tName) + '</span><span class="dr-tag df">' + DIFF_NAME[q.diff] + '</span><br>' + esc(q.stem);
+    var abc = ['A', 'B', 'C', 'D'];
+    var h = '';
+    q.options.forEach(function (o, i) {
+      h += '<button type="button" class="dr-opt" data-i="' + i + '"><span class="abc">' + abc[i] + '</span><span>' + esc(o) + '</span></button>';
+    });
+    $('drOpts').innerHTML = h;
+    $('drFeed').className = 'dr-feed';
+    $('drFeed').innerHTML = '';
+    $('drNext').style.display = 'none';
+    Array.prototype.forEach.call($('drOpts').querySelectorAll('.dr-opt'), function (b) {
+      b.onclick = function () { pick(parseInt(b.getAttribute('data-i'), 10)); };
+    });
+    renderCard();
+  }
+
+  function pick(i) {
+    if (session.picked !== null) return;
+    var q = session.qs[session.i];
+    session.picked = i;
+    var right = i === q.answer;
+    var btns = $('drOpts').querySelectorAll('.dr-opt');
+    Array.prototype.forEach.call(btns, function (b, bi) {
+      b.disabled = true;
+      if (bi === q.answer) b.classList.add('right');
+      else if (bi === i) b.classList.add('wrong');
+    });
+    /* 记进度 */
+    var sc = statCell(q.type, q.diff);
+    sc.a += 1;
+    if (right) sc.c += 1;
+    if (PROG.doneIds.indexOf(q.id) === -1) PROG.doneIds.push(q.id);
+    if (!right && PROG.wrongIds.indexOf(q.id) === -1) PROG.wrongIds.push(q.id);
+    PROG.doneIds = PROG.doneIds.slice(-2000);
+    PROG.wrongIds = PROG.wrongIds.slice(-500);
+    saveProg();
+    /* 首次答对给积分 */
+    var ptsMsg = '';
+    if (right) {
+      addPoints(POINTS_PER_CORRECT, '通关刷题答对', '「' + q.id + '」+' + POINTS_PER_CORRECT);
+      ptsMsg = '<div style="margin-top:6px;font-weight:800;color:var(--ok)">+' + POINTS_PER_CORRECT + ' 积分已入账 💰</div>';
+    }
+    /* 反馈 */
+    var abc = ['A', 'B', 'C', 'D'];
+    var steps = '';
+    q.explain.steps.forEach(function (s) { steps += '<li>' + esc(s) + '</li>'; });
+    var feed = $('drFeed');
+    feed.className = 'dr-feed show ' + (right ? 'f-ok' : 'f-bad');
+    feed.innerHTML = '<div class="verdict">' + (right ? '✅ 答对了！' : '❌ 答错了，正确答案是 ' + abc[q.answer]) + '</div>'
+      + (right ? '' : '<div class="wrongwhy"><b>为什么错了：</b>' + esc(q.explain.wrong) + '</div>')
+      + '<ul class="steps"><b>正确思路：</b>' + steps + '</ul>'
+      + '<div class="tiptxt"><b>💡 记住：</b>' + esc(q.explain.tip) + '</div>'
+      + ptsMsg;
+    session.results.push(right);
+    $('drNext').style.display = 'block';
+    $('drNext').textContent = session.i + 1 >= session.qs.length ? '看本组成绩 →' : '下一题 →';
+    renderCard();
+  }
+
+  function next() {
+    if (session.i + 1 >= session.qs.length) { finishSession(); return; }
+    session.i += 1;
+    showQ();
+  }
+
+  function finishSession() {
+    var okN = session.results.filter(Boolean).length;
+    var n = session.results.length;
+    var rate = Math.round(okN * 100 / n);
+    var msg = rate >= 80 ? '太稳了，这个题型你已经拿下了！'
+      : (rate >= 50 ? '有基础了，错过的题看讲解再刷一轮更牢。'
+        : '别灰心，把每道题的「正确思路」看一遍，再来一组就顺了。');
+    $('drillPlay').style.display = 'none';
+    var done = $('drillDone');
+    done.style.display = 'block';
+    done.innerHTML = '<div class="dr-done"><div class="big">本组成绩：' + okN + ' / ' + n + '（' + rate + '%）</div>'
+      + '<div class="sub">' + msg + '</div>'
+      + '<div class="score">+' + okN * POINTS_PER_CORRECT + ' 积分已入账</div>'
+      + '<button class="dr-start" id="drAgain" type="button" style="margin-top:16px">再来一组</button> '
+      + '<button class="dr-quit" id="drBack" type="button" style="margin-top:16px;margin-left:8px">返回选题</button></div>';
+    $('drAgain').onclick = startSession;
+    $('drBack').onclick = backToSetup;
+    renderStats();
+    var sec = $('drillSec');
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function backToSetup() {
+    $('drillDone').style.display = 'none';
+    $('drillPlay').style.display = 'none';
+    $('drillSetup').style.display = 'block';
+    renderStats();
+  }
+
+  function quitSession() {
+    if (session && session.results.length > 0) { finishSession(); return; }
+    backToSetup();
+  }
+
+  /* ===== 启动 ===== */
+  loadProg();
+  $('drStart').onclick = startSession;
+  $('drNext').onclick = next;
+  $('drQuit').onclick = quitSession;
+  fetch(DRILL_URL, { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(function (j) {
+      BANK = j;
+      TYPES = j.types || [];
+      QBY = {};
+      (j.questions || []).forEach(function (q) {
+        QBY[q.type] = QBY[q.type] || {};
+        QBY[q.type][q.diff] = QBY[q.type][q.diff] || [];
+        QBY[q.type][q.diff].push(q);
+      });
+      $('drTotal').textContent = (j.questions || []).length;
+      renderChips();
+      renderPoolInfo();
+      renderStats();
+    })
+    .catch(function () {
+      $('drTotal').textContent = '--';
+      $('drPoolInfo').textContent = '题库加载失败，请刷新重试';
+    });
+})();
+</script>
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=11" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=11';document.head.appendChild(s);"></script>
+<script src="./assets/yc-pc-frame.js?v=9" defer></script>
 </body>
 </html>
