@@ -142,6 +142,11 @@ if('serviceWorker' in navigator){var __swr=false;navigator.serviceWorker.addEven
     .mode{padding:7px 11px;font-size:13px}
     .ai-quick{padding:7px 14px;font-size:13px;margin-left:0}
   }
+  /* 12-24站长令：电脑端（≥1024px）由全站框架统一供顶栏+侧栏，页面顶栏只保留功能按钮，品牌与返回隐藏，避免双导航 */
+  @media (min-width:1024px){
+    .topbar .brand{ display:none; }
+    .topbar .back{ display:none; }
+  }
 </style>
 <link rel="stylesheet" href="./assets/yc-pc-frame.css?v=3">
 </head>

@@ -83,6 +83,10 @@
     .player { padding:10px 16px 12px; }
     .player .ops button.dl { display:none; }
   }
+  /* 12-24站长令：电脑端（≥1024px）由全站框架统一供顶栏+侧栏，页面自带顶栏隐藏，避免双导航 */
+  @media (min-width:1024px){
+    .nav{ display:none; }
+  }
 </style>
 <link rel="stylesheet" href="./assets/yc-pc-frame.css?v=3">
 </head>
