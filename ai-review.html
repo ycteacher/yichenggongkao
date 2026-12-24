@@ -59,7 +59,13 @@
   .dim { background:var(--soft); border-radius:8px; padding:6px 10px; font-size:13px; font-weight:700; display:flex; align-items:center; gap:6px; }
   .dim i { width:44px; height:6px; background:#e5e7eb; border-radius:3px; overflow:hidden; display:inline-block; }
   .dim i::after { content:""; display:block; height:100%; background:linear-gradient(90deg,#f3c1c1,var(--red)); width:var(--w,60%); }
-  .rec-body { font-size:14px; line-height:1.9; color:#374151; white-space:pre-wrap; }
+  .rec-body { font-size:14px; line-height:1.9; color:#374151; }
+  /* 12-24站长令：批改报告结构化渲染——【】小标题分块、星号标记转标红重点、条目拉开间距，不再整段糊成一坨 */
+  .rec-body .sec { margin:0 0 16px; }
+  .rec-body .sec-h { font-weight:800; color:var(--red); font-size:14.5px; line-height:1.6; margin-bottom:5px; padding-left:9px; border-left:3px solid var(--red); }
+  .rec-body .sec-i { margin:5px 0; padding-left:12px; }
+  .rec-body .para { margin:5px 0; }
+  .rec-body b.hl { color:var(--red); font-weight:700; }
   .rec-actions { margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; }
   .rec-actions button { font-size:12px; border:1px solid var(--line); background:#fff; border-radius:999px; padding:5px 13px; cursor:pointer; color:var(--gray); }
   .rec-actions button:hover { color:var(--red); border-color:var(--red); }
@@ -206,7 +212,7 @@ function renderRecs(){
       '<span class="rec-time">' + esc(r.time) + ' · AI生成</span></div>' +
       (r.score ? '<div class="score">综合评分 <b>' + esc(r.score) + '</b></div>' : '') +
       '<div class="dims">' + (dims || '') + '</div>' +
-      '<div class="rec-body">' + esc(r.body) + '</div>' +
+      '<div class="rec-body">' + renderBody(r.body) + '</div>' +
       '<div class="rec-actions"><button data-act="del" data-i="' + i + '">删除记录</button>' +
       '<button data-act="again" data-i="' + i + '">重新分析</button>' +
       (window.YC_FLAGS && YC_FLAGS.aiReviewShare ? '<button data-act="share" data-i="' + i + '">导出长图</button>' : '') +
@@ -313,6 +319,39 @@ function parseReport(raw){
   });
   if (curB) blocks.push(curB);
   return blocks;
+}
+
+/* 12-24站长令：批改报告结构化渲染——星号标记转标红重点、【】小标题分块、条目拉开间距 */
+function fmtInline(s){
+  return s
+    .replace(/\*\*([^*\n]+)\*\*/g, '<b class="hl">$1</b>')
+    .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<b class="hl">$2</b>');
+}
+function renderBody(raw){
+  var out = [], sec = null;
+  function flush(){
+    if (!sec) return;
+    out.push('<div class="sec"><div class="sec-h">【' + esc(sec.h) + '】</div>' +
+      sec.items.map(function(it){ return '<div class="sec-i">' + it + '</div>'; }).join('') + '</div>');
+    sec = null;
+  }
+  String(raw || '').split('\n').forEach(function(ln){
+    var t = ln.trim();
+    if (!t || /^[-=*_ ]{3,}$/.test(t)) return;
+    t = t.replace(/^#{1,6}\s*/, '').replace(/^[-•]\s+/, '');
+    var mh = t.match(/^【(.+?)】\s*(.*)$/);
+    if (mh){
+      flush();
+      sec = { h: mh[1], items: [] };
+      if (mh[2].trim()) sec.items.push(fmtInline(esc(mh[2].trim())));
+      return;
+    }
+    var body = fmtInline(esc(t));
+    if (sec) sec.items.push(body);
+    else out.push('<div class="para">' + body + '</div>');
+  });
+  flush();
+  return out.join('');
 }
 
 document.getElementById('tabs').addEventListener('click', function(e){
