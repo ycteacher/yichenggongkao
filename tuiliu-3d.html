@@ -1329,6 +1329,7 @@ loadTpl(0);
     <span class="tip">拍题、截图都行；再配一句话描述更准</span>
   </div>
   <div class="tip" style="display:block;margin-top:8px;line-height:1.7">💡 小建议：电脑屏幕大，看展开图、转立体更清楚，学习建议用电脑；手机、平板也同步支持，拍照即可识图</div>
+  <div class="tip" style="display:block;margin-top:6px;line-height:1.7;color:#B45309;font-weight:600">⚠️ 提醒：只有「给展开图、问能折成哪个正方体」的折纸盒类题，才能生成3D模型；立体组合、数方块、三视图等题没有展开图，只出文字拆解、不出3D，属正常现象</div>
   <div style="margin-top:6px;font-size:11px;color:#94a3b8;text-align:right">拆题引擎 v3 · 平板圈选修复版</div>
   <img class="prev" id="aiPrev" style="display:none">
   <textarea id="aiTxt" placeholder="例：1-4-1展开图，含一面是圆；问哪个面与圆面相对？选项A…"></textarea>
@@ -1425,7 +1426,7 @@ loadTpl(0);
     /* 双保险：看图模型没输出3D数据时，让文字模型按拆解结论补一行，保证能变3D */
     function ensure3d(t){
       if(!imgData||last3D)return;
-      if(!/折叠|展开图|六面体/.test(t))return;
+      if(!/折叠|展开图|六面体/.test(t)){out.textContent+='\n\n💡 说明：这道题不是「展开图/折纸盒」类题，没有展开图可折，生成不了3D模型（不是坏了）；上面的文字拆解照常有效。想看3D模型，换一道「给展开图问能折成哪个」的题即可。';return;}
       st.textContent='正在生成3D演示…';
       fetch('https://api.ycgongkao.top/api/ai/chat?via=deepseek',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'deepseek-chat',temperature:0.2,messages:[{role:'system',content:'只输出一行机器数据，格式严格为：【3D】{"net":[[列,行],…共6格],"faces":{"列,行":"符号"}}【/3D】。net为展开图6格坐标（横为列、纵为行，从0起，6格连成一块合法展开图）；faces符号只能用：x、o、S、D、c、v、t、b、R、A、blank。不要输出任何其他文字。'},{role:'user',content:'根据以下拆解结论还原展开图数据：\n'+(txt.value.trim()?'学生描述：'+txt.value.trim()+'\n':'')+'拆解结论：'+t}]})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw 0;var c=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!c)throw 0;var m=c.match(/【3D】([\s\S]*?)【\/3D】/);if(!m)throw 0;var d=JSON.parse(m[1]);if(!d||!d.net||d.net.length!==6||!d.faces)throw 0;last3D=d;to3d.style.display='inline-block';load3D(false);st.textContent='';out.textContent=t+'\n\n🧊 3D演示已生成，关掉面板就能折起来看';});}).catch(function(){st.textContent='';});
     }
@@ -1452,6 +1453,6 @@ loadTpl(0);
 </script>
 <script defer src="./assets/yc-floatbar.js?v=2"></script><!-- 右侧悬浮工具条：放到桌面/联系客服 -->
 <script src="./assets/yc-pc-frame.js?v=13" defer></script>
-<script src="./assets/yc-upd-chip.js?v=1" defer></script><!-- 全站一键更新（手机/平板） -->
+<script src="./assets/yc-upd-chip.js?v=2" defer></script><!-- 全站一键更新（手机/平板） -->
 </body>
 </html>

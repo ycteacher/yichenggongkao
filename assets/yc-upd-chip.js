@@ -1,6 +1,6 @@
-/* 亿成公考 全站「一键更新」悬浮按钮 v1（2026-12-23 站长令：铺到手机/平板所有页面）
+/* 亿成公考 全站「一键更新」悬浮按钮 v2（2026-12-25 站长令：从左下角挪到顶部居中）
    - 仅视口 <1024px（手机/平板）显示，电脑端不显示；iframe 内不注入；index.html 顶栏已有更新按钮，不注入本脚本
-   - 位置：左下角悬浮小按钮（避开右侧悬浮工具条/图推AI按钮，位于底部四Tab栏上方）
+   - 位置：顶部居中悬浮小按钮（2026-12-25 起原左下角位置废弃）
    - 点击流程与首页顶栏一键更新完全一致：
      ① 通知 SW skip-waiting ② 发 yc-clear-cache 清 SW 缓存 ③ 强制网络重拉本页引用资源
      ④ 带 ?upd=时间戳 重载 ⑤ 回来后提示「✓ 已更新到最新版本」（sessionStorage: ycUpdOk） */
@@ -68,12 +68,12 @@
     var css=document.createElement('style');
     css.id='yc-upd-chip-css';
     css.textContent=
-      '#yc-upd-chip{position:fixed;left:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:2147482900;'+
-      'display:none;align-items:center;background:#1F2937;color:#FDE68A;border:1.5px solid rgba(253,230,138,.85);'+
-      'border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer;'+
+      '#yc-upd-chip{position:fixed;top:calc(env(safe-area-inset-top, 0px) + 8px);left:50%;transform:translateX(-50%);z-index:2147482900;'+
+      'display:none;align-items:center;background:rgba(31,41,49,.92);color:#FDE68A;border:1.5px solid rgba(253,230,138,.85);'+
+      'border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;'+
       'box-shadow:0 4px 16px rgba(0,0,0,.3);'+
       'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;white-space:nowrap;}'+
-      '#yc-upd-chip:active{transform:scale(.95)}'+
+      '#yc-upd-chip:active{transform:translateX(-50%) scale(.95)}'+
       '#yc-upd-chip.yc-updating{opacity:.75;pointer-events:none}'+
       '@media (min-width:1024px){#yc-upd-chip{display:none!important}}';
     document.head.appendChild(css);
