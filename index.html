@@ -155,7 +155,7 @@
       /* 版本统一来源：assets/qbank-index.json 的 v 字段；禁止在页面多处手写版本号 */
       try{
         var K="yc-page-ver";
-        var FALLBACK="tt179"; /* 1216 手机端卡顿修复：版本号+1，绕开 ?v=tt174 的CDN坏缓存条目 */ /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（tt178：新增常识分片 qk-changshi-02，健康卫生/安全急救/食品常识450题，2026-12-14） */
+        var FALLBACK="tt193"; /* 1216 手机端卡顿修复：版本号+1，绕开 ?v=tt174 的CDN坏缓存条目 */ /* 兜底：仅首次访问且索引请求失败时使用；随线上 qbank-index.json 的 v 同步维护（tt178：新增常识分片 qk-changshi-02，健康卫生/安全急救/食品常识450题，2026-12-14） */
         function fixIcons(v){
           try{
             var i1=document.querySelector('link[rel="icon"]'),i2=document.querySelector('link[rel="apple-touch-icon"]'),og=document.querySelector('meta[property="og:image"]');
@@ -6731,6 +6731,17 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
             (typeof q.answer === 'number' || Array.isArray(q.answer))) out.push(q);
       });
     });
+    /* 2026-12-25：qk-changshi-09/10/11（经济/历史/地理 966题）走 YC_CS_BANK 通道且缺 module 字段，
+       索引已计入常识但题池读不到——此处并入常识池并补 module，口径与索引一致（12-17~12-19每日出题批次，入库时已核验） */
+    if (mod === 'changshi' && (window.YC_CS_BANK || []).length) {
+      (window.YC_CS_BANK || []).forEach(function (q) {
+        if (q && typeof q.prompt === 'string' && q.prompt && q.options && q.options.length === 4 &&
+            (typeof q.answer === 'number' || Array.isArray(q.answer))) {
+          if (!q.module) q.module = 'changshi';
+          out.push(q);
+        }
+      });
+    }
     return out;
   }
   /* ---------- P0-1 题库预取：空闲后台预载分片，点测评秒出 ---------- */
@@ -7132,6 +7143,21 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-spx-go{border:none;background:#2F80ED;color:#fff;border-radius:8px;padding:9px 18px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}',
     '.yc-spx-go:hover{background:#1E6FD0}',
     '@media(max-width:900px){.yc-spx-row{flex-wrap:wrap}.yc-spx-ctrl{margin-left:0;width:100%;flex-wrap:wrap}}',
+    /* 2026-12-25站长令：子分类可展开层（照抄竞品BALA：模块行左侧箭头展开，子分类逐行显示题量+开始练习） */
+    '.yc-spx-toggle{color:#9CA3AF;font-size:13px;flex:none;width:16px;text-align:center;cursor:pointer;user-select:none;transition:transform .18s;font-family:inherit}',
+    '.yc-spx-toggle.on{transform:rotate(90deg);color:#2563EB}',
+    '.yc-spx-subs{display:none;flex-direction:column;gap:0;background:#fff;border:1px solid #EEF1F5;border-top:none;border-radius:0 0 12px 12px;padding:4px 10px 10px 18px;box-shadow:0 1px 3px rgba(0,0,0,.03)}',
+    '.yc-spx-subs.open{display:flex}',
+    '.yc-spx-sub{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px dashed #EEF1F5}',
+    '.yc-spx-sub:last-child{border-bottom:none}',
+    '.yc-spx-sub-name{font-size:13.5px;font-weight:600;color:#374151;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;text-align:left}',
+    '.yc-spx-sub-cnt{font-size:11.5px;color:#9CA3AF;background:#F3F4F6;border-radius:5px;padding:2px 7px;white-space:nowrap;flex:none}',
+    '.yc-spx-sub-go{border:1px solid #BFDBFE;background:#EFF6FF;color:#2563EB;border-radius:7px;padding:5px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;flex:none}',
+    '.yc-spx-sub-go:hover{background:#DBEAFE}',
+    'html[data-theme="dark"] .yc-spx-subs{background:#1d2025;border-color:#2a2d33}',
+    'html[data-theme="dark"] .yc-spx-sub{border-bottom-color:#2a2d33}',
+    'html[data-theme="dark"] .yc-spx-sub-name{color:#D1D5DB}',
+    'html[data-theme="dark"] .yc-spx-sub-go{background:#1F2A33;border-color:#2C4A6E;color:#7EB8F7}',
     '.yc-spx-help{margin-top:24px;border-top:1px solid #E8ECF2;padding-top:20px}',
     '.yc-spx-help>h4{font-size:14px;color:#374151;margin:0 0 14px;font-weight:700}',
     '.yc-spx-help-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}',
@@ -9096,6 +9122,90 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     }
     renderTab();
   }
+  /* 2026-12-25站长令：专项练习子分类可展开层（照抄竞品BALA）——索引按模块存原始 __sub 计数，这里归并成干净分类 */
+  var SP_SUB_ALIAS = {
+    yanyu: [
+      { n: '逻辑填空', m: ['选词填空', '逻辑填空', '成语辨析', '双空辨析', '实词辨析', '三空辨析', '语音字形'] },
+      { n: '片段阅读', m: ['片段阅读', '标题填入', '词句理解', '态度观点', '意图判断', '细节理解', '主旨概括', '言语理解与表达', '言语理解'] },
+      { n: '语句表达', m: ['语句表达', '语句排序', '语句衔接', '语句填空', '接语选择'] }
+    ],
+    shuliang: 'prefix', /* 按「·」前缀归并：行程问题·流水→行程问题 */
+    panduan: [
+      { n: '逻辑判断', m: ['逻辑判断'] },
+      { n: '定义判断', m: ['定义判断'] },
+      { n: '类比推理', m: ['类比推理'] },
+      { n: '图形推理', rest: true } /* 其余零散图推考点归此类；立体类主入口仍在图推专区 */
+    ],
+    changshi: [
+      { n: '法律', m: ['法律', '法律常识'] },
+      { n: '人文历史', m: ['人文历史', '科技人文'] },
+      { n: '科技', m: ['科技', '科技常识', '计算机基础'] },
+      { n: '政治理论', m: ['政治理论', '党史党建'] },
+      { n: '时政', m: ['时政'] },
+      { n: '经济', m: ['经济常识'] },
+      { n: '地理国情', m: ['地理国情'] },
+      { n: '公文写作', m: ['公文写作'] }
+    ],
+    zhengzhi: [
+      { n: '习近平新时代中国特色社会主义思想', m: ['习思想'] },
+      { n: '马克思主义基本原理', m: ['马原'] },
+      { n: '毛泽东思想', m: ['毛思想'] },
+      { n: '中国特色社会主义理论体系', m: ['中特'] },
+      { n: '党史', m: ['党史'] },
+      { n: '党章党规', m: ['党章党规'] },
+      { n: '年度时政', m: ['年度时政'] },
+      { n: '四中全会·十五五', m: ['四中全会·十五五'] }
+    ],
+    ziliao: [
+      { n: '增长率与增长量', m: ['增长率与增长量', '增长量'] },
+      { n: '比重', m: ['比重'] },
+      { n: '倍数', m: ['倍数'] },
+      { n: '简单计算', m: ['简单计算'] },
+      { n: '基期与现期', m: ['基期与现期'] }
+    ]
+  };
+  function buildSubGroups(mk, raw) {
+    if (!raw) return [];
+    var keys = Object.keys(raw), conf = SP_SUB_ALIAS[mk], out = [], used = {};
+    function mkGroup(n, ks) {
+      var c = 0; ks.forEach(function (k) { c += raw[k] || 0; used[k] = 1; });
+      if (c > 0) out.push({ n: n, m: ks, c: c });
+    }
+    if (conf === 'prefix') {
+      var byP = {};
+      keys.forEach(function (k) {
+        if (k === '其他' || k === '数量关系') return;
+        var p = k.split('·')[0];
+        (byP[p] = byP[p] || []).push(k);
+      });
+      Object.keys(byP).forEach(function (p) { mkGroup(p, byP[p]); });
+    } else if (conf) {
+      conf.forEach(function (g) {
+        if (g.rest) {
+          var rest = keys.filter(function (k) { return !used[k] && k !== '其他' && k !== '判断推理'; });
+          if (rest.length) mkGroup(g.n, rest);
+        } else {
+          var ks = g.m.filter(function (k) { return raw[k]; });
+          if (ks.length) mkGroup(g.n, ks);
+        }
+      });
+    }
+    /* 未归并的零散值（含「其他」与模块同名值）先归入「其他考点」 */
+    var rest2 = keys.filter(function (k) { return !used[k]; });
+    if (rest2.length) mkGroup('其他考点', rest2);
+    out.sort(function (a, b) { return b.c - a.c; });
+    /* 最多展示 9 类，其余并入「其他考点」 */
+    if (out.length > 9) {
+      var head = [], tailG = { n: '其他考点', m: [], c: 0 };
+      for (var i = 0; i < out.length; i++) {
+        if (i < 9 && out[i].n !== '其他考点') { head.push(out[i]); continue; }
+        tailG.m = tailG.m.concat(out[i].m); tailG.c += out[i].c;
+      }
+      if (tailG.c > 0) head.push(tailG);
+      return head;
+    }
+    return out;
+  }
   function viewSpecial() {
     /* 竞品BALA行式版（2026-12-11亿成老师令：照抄竞品清爽页面）：每行=模块+题量+自定义+开始练习 */
     var head = el('div', 'yc-spx-head');
@@ -9165,7 +9275,10 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         }
 
         var row = el('div', 'yc-spx-row');
-        row.appendChild(el('span', 'yc-spx-arrow', '›'));
+        /* 2026-12-25站长令：左侧箭头改展开/收起子分类（照抄竞品BALA） */
+        var tog = el('span', 'yc-spx-toggle', '▶');
+        tog.title = '展开子分类';
+        row.appendChild(tog);
         row.appendChild(el('span', 'yc-spx-ico', m.ic));
         row.appendChild(el('span', 'yc-spx-name', m.n));
         row.appendChild(el('span', 'yc-spx-prog', a + '/' + total + ' 题'));
@@ -9250,7 +9363,35 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
           ctrl.appendChild(ttBtn);
         }
         row.appendChild(ctrl);
+
+        /* 2026-12-25站长令：子分类可展开层——逐行显示子分类+题量+开始练习，按子分类过滤出题 */
+        var subsBox = el('div', 'yc-spx-subs');
+        var subGroups = buildSubGroups(m.k, idx.modules && idx.modules[m.k] && idx.modules[m.k].subs);
+        subGroups.forEach(function (g) {
+          var sr = el('div', 'yc-spx-sub');
+          sr.appendChild(el('span', 'yc-spx-sub-name', g.n));
+          sr.appendChild(el('span', 'yc-spx-sub-cnt', g.c + ' 题'));
+          var sg = el('button', 'yc-spx-sub-go', '开始练习');
+          sg.type = 'button';
+          sg.addEventListener('click', function () {
+            var cnt = m.group ? selCount * 10 : selCount;
+            var label = m.n + ' · ' + g.n;
+            var subFn = function (q) { return g.m.indexOf(q.__sub) >= 0; };
+            var tf = selTier ? function (q) { return subFn(q) && tierOf(q && q.diff) === selTier; } : subFn;
+            /* 资料分子类练习按单题模式出（整题模式一材多题跨考点，分子类过滤会拆散材料） */
+            startQuiz(m.k, cnt, null, tf, label);
+          });
+          sr.appendChild(sg);
+          subsBox.appendChild(sr);
+        });
+        tog.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = subsBox.classList.toggle('open');
+          tog.classList.toggle('on', open);
+          tog.textContent = open ? '▼' : '▶';
+        });
         list.appendChild(row);
+        if (subGroups.length) list.appendChild(subsBox);
       });
     });
 
