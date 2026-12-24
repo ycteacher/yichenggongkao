@@ -184,7 +184,7 @@ function renderList() {
     <div class="item ${cur===i?'on':''}" onclick="play(${i})">
       <button class="pbtn">${cur===i?'❚❚':'▶'}</button>
       <div class="info"><div class="t">${esc(it.title)}</div><div class="s">${it.day ? esc(it.day) + ' · ' : ''}${esc(it.src)}</div></div>
-      <div class="dur">${it.text.length>1200?'约4分钟':it.text.length>500?'约2分钟':it.text.length>70?'约1分钟':'约30秒'}</div>
+      <div class="dur">${(it.text||'').length>1200?'约4分钟':(it.text||'').length>500?'约2分钟':(it.text||'').length>70?'约1分钟':'约30秒'}</div>
     </div>`).join("");
 }
 
