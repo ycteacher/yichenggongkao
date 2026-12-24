@@ -13,8 +13,9 @@
   - 配色体系不动：清新轻量护眼（米白/浅薄荷绿/浅天蓝）
   - 数据：site_data_json/newbie-ziliao/ziliao-newbie-v2.json（第1~7关题目ID、题干、答案零改动）
   - 通关规则 v3（2026-12-22 站长令）：随堂题全对即通关；视频为鼓励项不卡通关；答错跳片段到 endTs 强制暂停，可重做不惩罚
+  - v4（2026-12-25 站长令）：网页版真宽屏——≥900px 左导航+右主列，≥1280px 三栏满版+右侧公式速查栏；手机 <900px 布局零改动
 -->
-<link rel="stylesheet" href="./css/ziliao-newbie.css?v=3">
+<link rel="stylesheet" href="./css/ziliao-newbie.css?v=4">
 <link rel="stylesheet" href="./assets/yc-pc-frame.css?v=3">
 </head>
 <body class="zl-newbie-page">
@@ -111,6 +112,23 @@
     <div class="zl-ps-head"><b>⚠️ 误区避雷专栏 · 新手最容易踩的坑</b><button type="button" class="zl-ps-close" id="zlPitClose">收起</button></div>
     <ol class="zl-pit-list" id="zlPitList"></ol>
   </section>
+
+  <!-- 桌面右侧速查栏（≥1280px 显示，v4） -->
+  <aside class="zl-desk-rail" id="zlDeskRail">
+    <div class="zl-rail-card">
+      <h4>📐 公式速查</h4>
+      <div class="zl-rail-fm"><span class="zl-fm-name">基期量</span><div class="zl-fm-v">基期 = 现期 ÷ (1 + 增长率)</div></div>
+      <div class="zl-rail-fm"><span class="zl-fm-name">增长量</span><div class="zl-fm-v">增长量 = 现期 − 基期</div></div>
+      <div class="zl-rail-fm"><span class="zl-fm-name">增长率</span><div class="zl-fm-v">增长率 = 增长量 ÷ 基期</div></div>
+      <div class="zl-rail-fm"><span class="zl-fm-name">比重</span><div class="zl-fm-v">比重 = 部分 ÷ 整体</div></div>
+      <div class="zl-rail-fm"><span class="zl-fm-name">平均数</span><div class="zl-fm-v">平均数 = 总量 ÷ 份数</div></div>
+      <div class="zl-rail-fm"><span class="zl-fm-name">倍数</span><div class="zl-fm-v">是几倍 = A ÷ B；多几倍 = A ÷ B − 1</div></div>
+    </div>
+    <div class="zl-rail-card">
+      <h4>🧭 老师叮嘱</h4>
+      <p class="zl-rail-tip">① 算前两位就停，<b>别精算</b>；<br>② 动笔前先圈 <b>时间 · 主体 · 单位</b>；<br>③ 综合题<b>先易后难</b>，别从 A 硬磕到 D；<br>④ 随堂题全对才通关，视频是加分项。</p>
+    </div>
+  </aside>
 </main>
 
 <!-- 手机底部固定主按钮 -->
