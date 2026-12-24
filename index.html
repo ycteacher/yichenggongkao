@@ -3226,6 +3226,14 @@ document.addEventListener('click', function(e){
   var BASELINE_FLAG="yicheng-gk-sync-baseline-v1";   /* lastPushed 基线快照 */
   var WRONGDEL_FLAG="yicheng-gk-wrongdel-v1";        /* 错题删除墓碑（随云同步） */
   var BASE="https://textdb.online", PRE="ycgkS1-", CHUNK_ENC=5000;
+  var PRE_W="ycgkS1W-";   /* v559 单键整存键前缀：整份快照一个键原子写入，杜绝清单+分块撕裂 */
+  /* v559 流水清洗：丢弃坏条目（非对象/缺时间/金额非数值），防止坏数据在合并中传播污染增量 */
+  function cleanLedger(arr){
+    if(!Array.isArray(arr))return [];
+    return arr.filter(function(x){
+      return x&&typeof x==="object"&&typeof x.time==="string"&&x.time&&typeof x.amount==="number"&&isFinite(x.amount);
+    });
+  }
   var KEYS=["yicheng-gk-fav-v1","yicheng-gk-last-v1","yicheng-gk-profile-v1","yicheng-gk-study-v1","yicheng-gk-speed-v1","yicheng-gk-points-v1","yc-quiz-resume-v1","yc-paper-resume-v1","ycgk.skzone.v3","ycgk.yuce.v1","yicheng-gk-wrongdel-v1","yc-quiz-progress-v2","yicheng-gk-idiom-v1"];
   var CODE_CHARS="0123456789";
   var CODE_OFF_TS=Date.UTC(2026,10,30,15,59,59);
@@ -3291,48 +3299,66 @@ document.addEventListener('click', function(e){
   function chunkStr(s,size){var out=[];for(var i=0;i<s.length;i+=size)out.push(s.slice(i,i+size));return out}
 
   /* ---- 云端读写（带修订号） ---- */
+  /* v559 同步防撕裂：清单+分块分离写在并发/跨块增减时会产生「新分块+旧清单」撕裂快照
+     （12-24 全站扫描：2 个账号整份损坏、1 个账号流水坏条目+余额被覆盖）。
+     修复：①写云先整存单键（PRE_W+码，单键原子，杜绝撕裂），成功后再写分块镜像（兼容旧客户端）；
+     ②读云优先读单键版，读到且解析成功即用；单键不存在才降级分块通道；
+     ③任何通道内容解析失败一律视为「该通道数据损坏」，按错误处理（重试/放弃本轮），
+       绝不当作「云端为空」触发推送覆盖云端较新数据。 */
   function cloudRead(cb){
-    cloudGet(PRE+myCode(),function(e,metaTxt){
-      if(e){cb(e,null);return}
-      var meta=null;try{meta=metaTxt?JSON.parse(metaTxt):null}catch(err){cb(err,null);return}
-      if(!meta||!meta.n){cb(null,null);return}   /* 云端为空：新账号首次同步 */
-      var parts=new Array(meta.n),got=0,failed=null;
-      for(var i=0;i<meta.n;i++){
-        (function(i){
-          cloudGet(PRE+myCode()+"-c"+i,function(e2,t2){
-            if(e2)failed=e2;else parts[i]=t2;
-            got++;
-            if(got===meta.n){
-              if(failed){cb(failed,null);return}
-              var raw=fromB64(parts.join(""));
-              if(raw===null){cb("decode",null);return}
-              try{cb(null,JSON.parse(raw))}catch(e3){cb(e3,null)}
-            }
-          });
-        })(i);
+    cloudGet(PRE_W+myCode(),function(e1,t1){
+      if(!e1&&t1){
+        var raw1=fromB64(t1);
+        if(raw1!==null){
+          try{cb(null,JSON.parse(raw1));return}catch(e1p){}
+        }
+        /* 单键存在但损坏：降级分块通道，不当作云端为空 */
       }
+      cloudGet(PRE+myCode(),function(e,metaTxt){
+        if(e){cb(e,null);return}
+        var meta=null;try{meta=metaTxt?JSON.parse(metaTxt):null}catch(err){cb(err||new Error("meta parse"),null);return}
+        if(!meta||!meta.n){cb(null,null);return}   /* 云端为空：新账号首次同步 */
+        var parts=new Array(meta.n),got=0,failed=null;
+        for(var i=0;i<meta.n;i++){
+          (function(i){
+            cloudGet(PRE+myCode()+"-c"+i,function(e2,t2){
+              if(e2)failed=e2;else parts[i]=t2;
+              got++;
+              if(got===meta.n){
+                if(failed){cb(failed,null);return}
+                var raw=fromB64(parts.join(""));
+                if(raw===null){cb("decode",null);return}
+                try{cb(null,JSON.parse(raw))}catch(e3){cb(e3,null)}
+              }
+            });
+          })(i);
+        }
+      });
     });
   }
   function cloudWrite(cloud,cb){
     var payload;try{payload=toB64(JSON.stringify(cloud))}catch(e){cb(e);return}
-    var parts=chunkStr(payload,CHUNK_ENC),meta={v:(cloud.v||1),ts:cloud.ts,n:parts.length};
-    var i=0,failed=null;
-    function putMeta(){cloudPut(PRE+myCode(),JSON.stringify(meta),function(e2){cb(e2||null)})}
-    function next(){
-      if(failed){cb(failed);return}
-      if(i>=parts.length){putMeta();return}
-      var idx=i++,tries=0;
-      function attempt(){
-        cloudPut(PRE+myCode()+"-c"+idx,parts[idx],function(e){
-          if(e&&tries<2){tries++;attempt();return}
-          if(e)failed=e;
-          next();
-        });
+    /* 第一步：单键整存（原子提交点），任一线路成功即可；全失败则本轮放弃，不碰分块 */
+    cloudPut(PRE_W+myCode(),payload,function(e1){
+      if(e1){cb(e1);return}
+      /* 第二步：分块镜像（兼容旧客户端读通道），尽力而为：先全部分块、最后清单（清单=提交点），
+         镜像失败不影响本次写入结果（新客户端读单键版，旧客户端下次同步会重写镜像） */
+      var parts=chunkStr(payload,CHUNK_ENC),meta={v:(cloud.v||1),ts:cloud.ts,n:parts.length};
+      var i=0;
+      function putMeta(){cloudPut(PRE+myCode(),JSON.stringify(meta),function(){cb(null)})}
+      function next(){
+        if(i>=parts.length){putMeta();return}
+        var idx=i++,tries=0;
+        (function attempt(){
+          cloudPut(PRE+myCode()+"-c"+idx,parts[idx],function(e){
+            if(e&&tries<2){tries++;attempt();return}
+            next();  /* 镜像分块失败不中断：清单仍会写，单键版已是权威数据 */
+          });
+        })();
       }
-      attempt();
-    }
-    if(parts.length===0){putMeta();return}
-    next();
+      if(parts.length===0){putMeta();return}
+      next();
+    });
   }
 
   /* ---- 增量 diff：本地当前 vs 推送基线 ---- */
@@ -3376,7 +3402,7 @@ document.addEventListener('click', function(e){
     ["yicheng-gk-last-v1","yicheng-gk-profile-v1","yc-quiz-resume-v1","yc-paper-resume-v1","ycgk.skzone.v3","ycgk.yuce.v1","yc-quiz-progress-v2"].forEach(function(k){
       if(JSON.stringify(cur[k]||null)!==JSON.stringify(base[k]||null))ch.dirty=true;
     });
-    var cl=(cur["yicheng-gk-points-v1"]||{}).ledger||[],bl=(bpt.ledger||[]);
+    var cl=cleanLedger((cur["yicheng-gk-points-v1"]||{}).ledger),bl=cleanLedger(bpt.ledger||[]);   /* v559 先清洗再比对，坏条目不参与增量判定 */
     if(cl.length!==bl.length)ch.dirty=true;
     return ch;
   }
@@ -3446,7 +3472,8 @@ document.addEventListener('click', function(e){
     out["yicheng-gk-speed-v1"]={doneIds:idArr(csp.doneIds).concat(idArr(lsp.doneIds)).filter(function(x,i,a){return a.indexOf(x)===i}),attempted:(csp.attempted||0)+ch.delta.attempted};
     /* points：balance 云端+增量、ledger 并集（按条目去重，防止重复拉取叠加翻倍，自测 S1 抓出） */
     var lpt=loc["yicheng-gk-points-v1"]||{balance:0,ledger:[]},cpt=d["yicheng-gk-points-v1"]||{balance:0,ledger:[]};
-    var ledSeen={},ledOut=[];(cpt.ledger||[]).concat((lpt.ledger||[]).slice(-200)).forEach(function(x){var k=JSON.stringify(x);if(!ledSeen[k]){ledSeen[k]=1;ledOut.push(x)}});
+    /* v559 合并前先清洗两端流水：坏条目（空对象/缺时间/金额非数值）不进并集，不随同步传播 */
+    var ledSeen={},ledOut=[];cleanLedger(cpt.ledger).concat(cleanLedger(lpt.ledger).slice(-200)).forEach(function(x){var k=JSON.stringify(x);if(!ledSeen[k]){ledSeen[k]=1;ledOut.push(x)}});
     /* 负积分修复③：兑换前有余额校验，正常使用余额不会为负；负值=同步漂移损坏，
        合并时归零自愈并随下次推送写回云端（受影响学员打开应用约90秒内自动恢复为0） */
     /* 负积分修复⑤：合并时保留今日打卡标记（取日期较新的两端状态）——
