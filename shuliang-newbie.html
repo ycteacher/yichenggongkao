@@ -2276,8 +2276,7 @@
   });
   $('hdDown').addEventListener('click', function () {
     if (!hasHandout()) { toast('讲义下载制作中 · 正式版随视频一起上线'); return; }
-    var html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>讲义 · ' + S.lesson.lessonTitle + '</title><style>body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#1f2933;line-height:1.9}h3{font-size:20px;border-bottom:2px solid #c0392b;padding-bottom:8px}ol{padding-left:24px}li{margin:6px 0}style{margin:0}@media print{body{margin:0}}</style></head><body>' + S.lesson.notes + '<p style="margin-top:24px;color:#9aa7b5;font-size:12px">亿成公考 · 材料专区 · 讲义与随堂视频配套使用</p><script defer src="./assets/yc-floatbar.js?v=2"><\/script><!-- 右侧悬浮工具条：放到桌面/联系客服 --><script src="./assets/yc-upd-chip.js?v=1" defer></script><!-- 全站一键更新（手机/平板） -->
-</body></html>';
+    var html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>讲义 · ' + S.lesson.lessonTitle + '</title><style>body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#1f2933;line-height:1.9}h3{font-size:20px;border-bottom:2px solid #c0392b;padding-bottom:8px}ol{padding-left:24px}li{margin:6px 0}style{margin:0}@media print{body{margin:0}}</style></head><body>' + S.lesson.notes + '<p style="margin-top:24px;color:#9aa7b5;font-size:12px">亿成公考 · 材料专区 · 讲义与随堂视频配套使用</p><script defer src="./assets/yc-floatbar.js?v=2"><\/script><script src="./assets/yc-upd-chip.js?v=1" defer><\/script></body></html>';
     var blob = new Blob([html], { type: 'text/html' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
