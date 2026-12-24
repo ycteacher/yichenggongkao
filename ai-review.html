@@ -328,18 +328,23 @@ function showChip(msg){
   c.textContent = msg;
   c.classList.add('on');
 }
+var autoFilled = false; /* 标记输入框当前内容是系统自动带出（学生没打过字），切板块时可安全替换 */
 function prefillReal(){
   var inp = document.getElementById('input');
-  if (!inp || inp.value.trim()) return; /* 学生已打字就不动 */
+  if (!inp) return;
+  if (inp.value.trim() && !autoFilled) return; /* 学生自己打过字就不动 */
+  if (autoFilled && inp.value) inp.value = ''; /* 上一板块自动带出的数据切板块时清掉重带 */
   var brief = buildDataBrief();
   if (cur === 'xingce'){
     if (brief){
       inp.value = '【我的站内刷题数据（自动带出）】' + brief.text + '\n【补充说明】';
+      autoFilled = true;
       showChip('✓ 已自动带出你的站内刷题数据（' + brief.text.split('；')[0] + '），直接点「AI 智能分析」即可，也可以在后面补充说明。');
     }
   } else if (cur === 'cuo'){
     if (brief){
       inp.value = '【我的站内刷题数据（自动带出）】' + brief.text;
+      autoFilled = true;
       showChip('✓ 已自动带出你的刷题数据和 ' + brief.wrong.length + ' 道待复习错题，正在匹配错题原文…');
       if (brief.wrong.length){
         loadWrongContent(brief.wrong, Date.now() + 20000).then(function(qs){
@@ -357,6 +362,7 @@ function prefillReal(){
     showChip('把写好的作文全文粘到下面框里（含题目更好），AI 按阅卷标准逐维度打分并给改法。');
   }
 }
+document.getElementById('input').addEventListener('input', function(){ autoFilled = false; });
 
 function renderQuicks(){
   var box = document.getElementById('quicks'); box.innerHTML = '';
