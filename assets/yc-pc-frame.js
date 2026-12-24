@@ -1,5 +1,5 @@
 /* ============================================================
-   亿成公考 · PC 全域宽屏化导航 v12（2026-12-24）
+   亿成公考 · PC 全域宽屏化导航 v13（2026-12-24）
    - 仅 ≥1024px 渲染 60px PC 导航条 + 220px 常驻侧边栏；
      <1024px 零改动零回归
    - 与 index.html PC SPA v5 同一套路由（hash 深链直达）
@@ -33,6 +33,9 @@
          （youxi.html，SPA 侧栏此前漏配）、积分商城图标统一为🪙；
          ②侧栏/顶栏高亮色由红(#a40d24)统一为主站绿(#15803D/#EAF4EC)，
            样式改在 yc-pc-frame.css（v3），深色/护眼主题补 .on 配色；
+   - v13（12-24站长令「一会儿白色一会儿黄色」根治）：主题扫描染色
+         sweepTheme 支持切回默认主题时恢复原样（此前只染不退，护眼↔默认
+         来回切就白黄互换残留）；动态内容染色防抖 300ms→50ms 减闪变；
    - 零外链依赖
    ============================================================ */
 (function () {
@@ -63,13 +66,28 @@
     } catch (e) { return ''; }
   }
 
+  /* v13（12-24站长令「一会儿白一会儿黄」根治）：
+     ①主题切回默认时，恢复 sweepTheme 染过的内联样式（此前只染不退，
+       护眼→默认切换后页面残留黄底，来回切就白黄互换）；
+     ②动态内容染色防抖 300ms→50ms，减轻「先白后黄」闪变；
+     ③eye/dark 染色逻辑不变 */
   function sweepTheme(t) {
     if (!document.body) return;
     var isEye = t === 'eye';
+    var isDark = t === 'dark';
     var surface = isEye ? '#F4FAF2' : '#1d2025';
     var els = document.body.querySelectorAll('*');
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
+      if (!t) {
+        /* 回退默认主题：清掉之前染上的内联背景/字色 */
+        if (el.__ycThemed) {
+          el.style.backgroundColor = '';
+          el.style.color = '';
+          try { delete el.__ycThemed; } catch (e) { el.__ycThemed = false; }
+        }
+        continue;
+      }
       if (el.__ycThemed) continue;
       el.__ycThemed = true;
       var cs;
@@ -78,7 +96,7 @@
       if (bg === 'rgb(255, 255, 255)' || bg === 'rgba(255, 255, 255, 1)') {
         el.style.backgroundColor = surface;
       }
-      if (!isEye) {
+      if (isDark) {
         var m = /^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/.exec(cs.color);
         if (m && +m[1] < 70 && +m[2] < 70 && +m[3] < 70) el.style.color = '#e5e7eb';
       }
@@ -88,7 +106,11 @@
   function applyTheme() {
     var t = currentTheme();
     var root = document.documentElement;
-    if (!t) { root.removeAttribute('data-theme'); return; }
+    if (!t) {
+      root.removeAttribute('data-theme');
+      sweepTheme(''); /* v13：切回默认主题时清掉染过的内联样式，不再残留黄底 */
+      return;
+    }
     if (root.getAttribute('data-theme') === t) return;
     root.setAttribute('data-theme', t);
     if (!document.getElementById('yc-theme-inner')) {
@@ -98,13 +120,13 @@
       document.head.appendChild(st);
     }
     sweepTheme(t);
-    /* 动态渲染的内容（视频卡片、列表等）也覆盖 */
+    /* 动态渲染的内容（视频卡片、列表等）也覆盖；v13：防抖 300ms→50ms 减轻先白后黄闪变 */
     if (!applyTheme._obs) {
       applyTheme._obs = true;
       var pending = null;
       var mo = new MutationObserver(function () {
         if (pending) return;
-        pending = setTimeout(function () { pending = null; sweepTheme(currentTheme()); }, 300);
+        pending = setTimeout(function () { pending = null; sweepTheme(currentTheme()); }, 50);
       });
       var startObs = function () {
         if (document.body) mo.observe(document.body, { childList: true, subtree: true });
