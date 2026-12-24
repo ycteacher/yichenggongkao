@@ -77,6 +77,17 @@
   .foot-note { grid-column:1/-1; text-align:center; color:#9ca3af; font-size:12px; margin-top:10px; line-height:1.9; }
   a.lk { color:var(--gray); }
   a.lk:hover { color:var(--red); }
+  /* 12-24站长令：板块说明卡——一眼看懂这个板块是干嘛的、怎么用 */
+  .howwrap { max-width:1560px; margin:16px auto 0; padding:0 28px; }
+  .howcard { background:#fff; border:1px solid #eef0f3; border-left:4px solid var(--red); border-radius:12px; padding:14px 18px; }
+  .how-t { font-weight:800; font-size:14.5px; margin-bottom:6px; }
+  .how-l { list-style:none; }
+  .how-l li { font-size:13.5px; line-height:1.8; color:#374151; }
+  .how-l b { color:var(--red); }
+  .how-s { font-size:12px; color:#9ca3af; margin-top:6px; line-height:1.7; }
+  /* 12-24站长令：数据自动带出提示条 */
+  .datchip { display:none; margin-top:12px; background:#fdf1f1; border:1px solid #f3c1c1; border-radius:10px; padding:9px 12px; font-size:13px; color:#7a1f1f; line-height:1.7; }
+  .datchip.on { display:block; }
   @media (max-width:1024px) {
     .cols { grid-template-columns:1fr; }
   }
@@ -86,6 +97,7 @@
     .hero { padding:20px 16px 0; }
     .hero h1 { font-size:22px; }
     .segwrap { padding:0 16px; }
+    .howwrap { padding:0 16px; }
     .seg button { padding:8px 13px; font-size:13px; }
     .cols { padding:16px 16px 40px; }
     .card { padding:16px; }
@@ -120,12 +132,24 @@
     <button data-t="cuo">错题 AI 补练</button>
   </div>
 </div>
+<div class="howwrap">
+  <div class="howcard">
+    <div class="how-t">这个板块是干嘛的？</div>
+    <ul class="how-l">
+      <li><b>行测智能分析</b>：自动读取你在站内的真实刷题数据（题量、正确率、错题），AI 按你的实际情况找薄弱模块、给 7 天提分路径——不用手填数据。</li>
+      <li><b>申论智能批改</b>：把写好的作文粘进来，AI 按阅卷标准逐维度打分，每个问题都给「怎么改」的可抄示范。</li>
+      <li><b>错题 AI 补练</b>：站内错题自动带出，不用记题目编号，AI 直接给同考点补练题和错因诊断。</li>
+    </ul>
+    <div class="how-s">AI 批改基于大模型生成，仅供参考 · 批改记录只保存在你自己的设备上 · 想要真人精批，去积分商城兑换「一对一申论批改」</div>
+  </div>
+</div>
 <div class="cols">
   <!-- 左栏：新记录生成 -->
   <div>
     <div class="card" id="newCard">
       <h2 id="newTitle">行测试卷 AI 智能分析</h2>
       <p class="muted" id="newHint">完成试卷后，把答题情况发给我，AI 自动生成分析报告：总分、五大模块得分、薄弱点定位、提分建议。</p>
+      <div class="datchip" id="datchip"></div>
       <textarea id="input" placeholder="例：行测模拟卷，120题60分钟，总分63分。言语理解 78% / 数量关系 55% / 判断推理 70% / 常识判断 60% / 资料分析 68%。错误集中在数量关系行程问题和资料分析增长率计算。"></textarea>
       <div class="quick" id="quicks"></div>
       <div class="row">
@@ -150,24 +174,24 @@
 var TI = {
   xingce: {
     title: '行测试卷 AI 智能分析',
-    hint: '完成试卷后，把答题情况发给我，AI 自动生成分析报告：总分、五大模块得分、薄弱点定位、提分建议。',
-    placeholder: '例：行测模拟卷，120题60分钟，总分63分。言语理解 78% / 数量关系 55% / 判断推理 70% / 常识判断 60% / 资料分析 68%。错误集中在数量关系行程问题和资料分析增长率计算。',
-    qs: ['模拟卷：言语78/数量55/判断70/常识60/资料68，总分63', '真题：第3次模考，总分71，数量关系蒙了8道', '专项：资料分析8分钟错6题，重点在增长率比较'],
-    sys: '你是资深公考行测教研专家，深谙国考省考行测命题规律与考生备考策略。用户会提供一份行测答题数据（总时长/总分/各模块正确率/错题分布）。请输出严格按以下格式的分析报告：\n【总分研判】一句话总评+分数区间定位（如可上70分/综合难/偏科型），60字内。\n【模块得分】五大模块（言语理解与表达/数量关系/判断推理/常识判断/资料分析）各一行，格式：模块名 得分% + 最耗时题型一句。\n【薄弱点定位】列出2-4个具体薄弱题型（要具体到题型，如"行程问题""增长率比较"），每个附一句原因分析。\n【提分建议】3条可执行建议，每条不超过40字，按性价比排序，注明预计提分效果。\n【训练路径】未来两周每天练什么，合计不超过100字。\n只输出报告正文，不要寒暄。'
+    hint: '你在站内的刷题数据会自动带出，直接点「AI 智能分析」就按你的真实数据出报告；下面框里也可以补充说明你的情况。',
+    placeholder: '可以留空直接分析（自动用你的站内刷题数据），也可以补充说明，比如：数量关系基本靠蒙、资料分析总是来不及做、想重点攻常识…',
+    qs: ['补充：数量关系基本靠蒙，想系统学', '补充：资料分析总是来不及做', '补充：常识靠猜，想抓高频考点'],
+    sys: '你是公考私教，说话直接、具体、不堆术语。用户的数据来自站内真实刷题记录（累计题量、总正确率、各模块正确率、错题数，可能还有用户补充说明）。请输出严格按以下格式的分析：\n【一句话诊断】先用一句大白话说清你现在最大的问题是什么。\n【薄弱点】只挑数据里最弱的1-2个模块，说清弱在哪类题、大概错因，不要把所有模块都罗列一遍。\n【怎么练】给未来7天的具体训练安排：每天练什么模块、练多少题、用什么方式（限时刷/错题重做/专项突破），照着就能做。\n【提分判断】按现状坚持练，预计哪个模块先提分、大概能到什么水平，说话留有余地。\n硬性要求：所有结论必须引用用户数据（如"数量正确率45%，是最低的"）；数据不足就明说"先去刷X组题再来分析"，禁止输出与数据无关的套话。'
   },
   shenlun: {
     title: '申论作文 AI 智能批改',
-    hint: '提交一篇申论大作文（或作答），AI 按采分点逐项批改：立意、结构、论证、规范表达、文采，给出分维度评分和修改示范。',
+    hint: '把写好的作文全文粘到下面框里（含题目更好），点「AI 智能批改」：AI 按阅卷标准逐维度打分、标出问题句、给可直接抄的改法，最后告诉你先练什么。',
     placeholder: '把作文原文粘贴在这里（含题目和给定材料背景更佳），AI 会逐项打分并给出逐句修改建议。',
-    qs: ['大作文：给定"基层治理现代化"主题，写1000字议论文', '概括题：给定材料1-3，请概括基层减负的主要做法', '应用文：写一份关于老旧小区改造的调研报告提纲'],
-    sys: '你是申论阅卷组长level的资深申论教研专家，深谙国考申论阅卷评分细则。用户会粘贴一篇申论作答（含题目）。请输出严格按以下格式的批改报告：\n【综合评分】百分制总分 + 一句话总评。\n【分维度评分】立意/结构框架/论证方法/规范表达/卷面文采 五个维度各一档分值（每维20分）各一行，附一句点评。\n【亮点】1-3条值得保留的优点，具体到句子。\n【问题】按严重程度列出3-5个问题，每个附一句修改示范（before→after示例）。\n【规范词升级】挑3处可升级为规范表达的地方，给出规范表达替换。\n【提升方向】2条下一步训练建议。\n只输出报告正文，不要寒暄。'
+    qs: [],
+    sys: '你是申论阅卷组长level的资深申论教研专家。用户会粘贴一篇申论作答（含题目）。请输出严格按以下格式的批改：\n【综合评分】百分制总分 + 一句话总评。\n【分维度评分】立意/结构框架/论证方法/规范表达/卷面文采 五个维度各一档分值（每维20分）各一行，附一句点评。\n【亮点】1-3条值得保留的优点，具体到句子。\n【问题】按严重程度列出3-5个问题。每个问题必须给「怎么改」：先用一句话说清病因，再给一个可直接模仿的改写示范（before→after，after要写到能直接抄进作文的程度，带具体案例或数据示例）。\n【如果只改三处】挑最要命的3处，每处给一个具体的修改动作（如"第2段观点句后补一个带数字的案例"）。\n【提升方向】2条下一步训练建议，具体到练什么、怎么练（如"每天精读一篇人民日报评论，摘抄3个规范表述"）。\n只输出报告正文，不要寒暄。'
   },
   cuo: {
     title: '错题 AI 补练',
-    hint: '把做错的题（或错题编号/题型）发给 AI，AI 生成补练方案：错因归类、对应知识点、同类题补练清单。',
-    placeholder: '例：判断推理图推，错题编号 12/25/38，题型为立体重构，总是把展开图折错。',
-    qs: ['数量关系：行程问题错3道（相遇追及分不清）', '资料分析：两期比重比较错4道', '言语理解：逻辑填空错题集中在关联词'],
-    sys: '你是公考错题分析专家。用户会提供做错的题目信息（题型/错题分布/错误特征）。请输出严格按以下格式的补练方案：\n【错因归类】把错误分为2-4类（概念不清/方法不熟/审题失误/计算粗心），每类题数和占比。\n【知识点地图】列出涉及的知识点清单，标注掌握度（高/中/低）。\n【补练清单】生成5道补练习题清单（只出题不写答案），要求按难度递进、针对性强，标注每题考察点。\n【避坑口诀】编一条记忆口诀，帮助下次不再犯同类错误。\n只输出报告正文，不要寒暄。'
+    hint: '不用记题目编号——你在站内的错题和各模块正确率会自动带出，点「AI 智能分析」就出针对性的补练方案。',
+    placeholder: '错题会自动带出，一般不用填。想补充可以写：比如"图推总是看不出规律""资料分析增长率公式记混了"…',
+    qs: [],
+    sys: '你是公考私教。用户的数据来自站内真实记录：累计刷题、各模块正确率、待复习错题数，可能已自动带出错题原文。请输出严格按以下格式的补练方案：\n【错因诊断】结合数据说清错题集中在哪个模块哪类题，最可能的原因（概念不清/方法不熟/审题失误/计算粗心）。\n【补练清单】针对最弱的1-2块出5道补练题（只出题不写答案，每题标注考点），由易到难；如已带出错题原文，第1-2题必须与错题同考点同题型。\n【练法】这些题怎么用：先重做错题→再练补练题→对答案后把错因写一句话，具体到顺序和时长。\n【避坑口诀】编一条针对本次错因的记忆口诀。\n数据不足时明确说"先去刷X组题再来生成补练"，不要空谈。'
   }
 };
 var cur = 'xingce', store = {};
@@ -176,11 +200,169 @@ var counts = { xingce: 0, shenlun: 0, cuo: 0 };
 
 function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
+/* ===== 12-24站长令：站内真实数据自动带出——不用学生手填，AI 批改针对个人 ===== */
+var STUDY_KEY = 'yicheng-gk-study-v1';
+var MASTERED_KEY = 'yicheng-gk-wrong-mastered-v1';
+var MOD_CN = { changshi:'常识判断', yanyu:'言语理解', panduan:'判断推理', shuliang:'数量关系', zhengzhi:'政治理论', ziliao:'资料分析', tuitui:'图形推理' };
+var PREFIX_MAP = { cs:'changshi', yy:'yanyu', pd:'panduan', sl:'shuliang', zz:'zhengzhi', kz:'ziliao', geo:'shuliang' };
+
+function readStudyData(){
+  try { var raw = localStorage.getItem(STUDY_KEY); if (raw) return JSON.parse(raw); } catch(e){}
+  /* 主站 studyKey 可能带后缀（YCXCZC.studySuffix），精确键没有就扫前缀兜底 */
+  try {
+    for (var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if (k && k.indexOf('yicheng-gk-study') === 0){
+        var d = JSON.parse(localStorage.getItem(k));
+        if (d && (d.totalAnswered || d.moduleProgress)) return d;
+      }
+    }
+  } catch(e){}
+  return null;
+}
+function masteredIds(){
+  var out = {};
+  try {
+    var m = JSON.parse(localStorage.getItem(MASTERED_KEY) || '{}');
+    if (m && typeof m === 'object') Object.keys(m).forEach(function(k){ out[k] = 1; });
+  } catch(e){}
+  return out;
+}
+function guessModule(id){
+  var m = String(id).match(/^([a-z]+)[0-9]*-/);
+  return (m && PREFIX_MAP[m[1]]) || null;
+}
+function buildDataBrief(){
+  var d = readStudyData();
+  if (!d) return null;
+  var ta = d.totalAnswered || 0;
+  var mp = d.moduleProgress || {};
+  var hasMod = false;
+  Object.keys(mp).forEach(function(k){ if (mp[k] && mp[k].answered) hasMod = true; });
+  if (!ta && !hasMod && !(d.wrongQuestions || []).length) return null;
+  var pct = ta ? Math.round((d.totalCorrect || 0) / ta * 100) : 0;
+  var mastered = masteredIds();
+  var wrong = (d.wrongQuestions || []).filter(function(id){ return !mastered[id]; });
+  var parts = ['累计刷题' + ta + '题，总正确率' + pct + '%，待复习错题' + wrong.length + '道'];
+  Object.keys(mp).forEach(function(k){
+    var m = mp[k];
+    if (m && m.answered) parts.push((MOD_CN[k] || k) + '：正确率' + Math.round((m.correct || 0) / m.answered * 100) + '%（' + m.answered + '题）');
+  });
+  return { text: parts.join('；'), wrong: wrong, ta: ta };
+}
+var bankIdxCache = null;
+function loadBankIdx(){
+  if (bankIdxCache) return Promise.resolve(bankIdxCache);
+  return fetch('./assets/qbank-index.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function(r){ return r.json(); })
+    .then(function(j){ bankIdxCache = j; return j; })
+    .catch(function(){ return null; });
+}
+function loadShardFile(file, vv){
+  return new Promise(function(res){
+    var s = document.createElement('script');
+    s.src = './assets/' + file + '.js?v=' + vv;
+    s.onload = function(){ res(); };
+    s.onerror = function(){ res(); };
+    document.head.appendChild(s);
+  });
+}
+function poolAll(){
+  var out = [];
+  function push(arr){
+    if (!arr) return;
+    if (arr.length === 1 && Array.isArray(arr[0])) arr = arr[0];
+    for (var i = 0; i < arr.length; i++) if (arr[i] && arr[i].id) out.push(arr[i]);
+  }
+  (window.YC_MORE_QBANKS || []).forEach(push);
+  /* YC_CS_BANK 是扁平题目数组（分片逐题 push），与 MORE_QBANKS 的数组套数组不同 */
+  (window.YC_CS_BANK || []).forEach(function(q){ if (q && q.id) out.push(q); });
+  return out;
+}
+function loadWrongContent(wrongIds, deadline){
+  /* 错题按模块分组→只装错题最多的前2个模块的分片→有界加载（≤6分片、≤10题、超时即停） */
+  var groups = {};
+  wrongIds.forEach(function(id){
+    var mod = guessModule(id);
+    if (mod){ (groups[mod] = groups[mod] || []).push(id); }
+  });
+  var mods = Object.keys(groups).sort(function(a,b){ return groups[b].length - groups[a].length; }).slice(0,2);
+  if (!mods.length) return Promise.resolve([]);
+  var want = {};
+  mods.forEach(function(m){ groups[m].forEach(function(id){ want[id] = 1; }); });
+  window.YC_MORE_QBANKS = window.YC_MORE_QBANKS || [];
+  var found = [];
+  function scan(){
+    poolAll().forEach(function(q){
+      if (want[q.id] && found.length < 10 && !found.some(function(x){ return x.id === q.id; })) found.push(q);
+    });
+  }
+  scan();
+  if (found.length >= 10) return Promise.resolve(found);
+  return loadBankIdx().then(function(idx){
+    if (!idx || !idx.modules) return found;
+    var files = [];
+    mods.forEach(function(m){
+      var mi = idx.modules[m];
+      if (mi && mi.files) files = files.concat(mi.files);
+    });
+    var vv = idx.v || 'tt190', loaded = 0, i = 0;
+    function next(){
+      if (i >= files.length || found.length >= 10 || loaded >= 6 || Date.now() > deadline) return Promise.resolve(found);
+      return loadShardFile(files[i++], vv).then(function(){ loaded++; scan(); return next(); });
+    }
+    return next();
+  }).catch(function(){ return found; });
+}
+function modName(k){ return MOD_CN[k] || k; }
+function wrongToText(qs){
+  return qs.map(function(q){
+    var stem = String(q.prompt || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 120);
+    var ans = (typeof q.answer === 'number' && q.options && q.options[q.answer] !== undefined) ? q.options[q.answer] : q.answer;
+    return '[' + modName(q.module || guessModule(q.id) || '') + '] ' + stem + '（正确答案：' + ans + '）';
+  }).join('\n');
+}
+function showChip(msg){
+  var c = document.getElementById('datchip');
+  if (!c) return;
+  c.textContent = msg;
+  c.classList.add('on');
+}
+function prefillReal(){
+  var inp = document.getElementById('input');
+  if (!inp || inp.value.trim()) return; /* 学生已打字就不动 */
+  var brief = buildDataBrief();
+  if (cur === 'xingce'){
+    if (brief){
+      inp.value = '【我的站内刷题数据（自动带出）】' + brief.text + '\n【补充说明】';
+      showChip('✓ 已自动带出你的站内刷题数据（' + brief.text.split('；')[0] + '），直接点「AI 智能分析」即可，也可以在后面补充说明。');
+    }
+  } else if (cur === 'cuo'){
+    if (brief){
+      inp.value = '【我的站内刷题数据（自动带出）】' + brief.text;
+      showChip('✓ 已自动带出你的刷题数据和 ' + brief.wrong.length + ' 道待复习错题，正在匹配错题原文…');
+      if (brief.wrong.length){
+        loadWrongContent(brief.wrong, Date.now() + 20000).then(function(qs){
+          if (cur !== 'cuo') return;
+          if (qs.length){
+            inp.value += '\n【我的错题原文（自动带出）】\n' + wrongToText(qs);
+            showChip('✓ 已自动带出你的刷题数据和 ' + qs.length + ' 道错题原文，直接点「AI 智能分析」即可，不用记题目编号。');
+          } else {
+            showChip('✓ 已自动带出你的刷题数据（错题原文加载中，AI 会按模块正确率分析），直接点「AI 智能分析」即可。');
+          }
+        });
+      }
+    }
+  } else if (cur === 'shenlun'){
+    showChip('把写好的作文全文粘到下面框里（含题目更好），AI 按阅卷标准逐维度打分并给改法。');
+  }
+}
+
 function renderQuicks(){
   var box = document.getElementById('quicks'); box.innerHTML = '';
   TI[cur].qs.forEach(function(q){
     var sp = document.createElement('span'); sp.textContent = q;
-    sp.onclick = function(){ document.getElementById('input').value = q; };
+    sp.onclick = function(){ var inp = document.getElementById('input'); inp.value = (inp.value ? inp.value + '\n' : '') + q; inp.focus(); };
     box.appendChild(sp);
   });
 }
@@ -192,6 +374,7 @@ function switchTab(t){
   document.getElementById('newHint').textContent = TI[t].hint;
   document.getElementById('input').placeholder = TI[t].placeholder;
   renderQuicks(); renderRecs();
+  prefillReal();
 }
 
 function renderRecs(){
