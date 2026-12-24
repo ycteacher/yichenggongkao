@@ -339,12 +339,84 @@
 @media (min-width: 768px) {
   .zl-newbie-page .zl-flow { padding: 20px 24px 48px; }
 }
-/* ===== 桌面 ≥1200px：内容区居中加宽 ===== */
-@media (min-width: 1200px) {
-  .zl-newbie-page .zl-flow { max-width: 860px; padding: 24px 24px 56px; }
-  .zl-newbie-page .zl-hero-in { max-width: 860px; }
-}
+/* ===== 桌面宽屏布局见文末 v4（≥900px 两栏 / ≥1280px 三栏满版） ===== */
 @media (prefers-reduced-motion: reduce) {
   .zl-newbie-page .zl-drawer, .zl-newbie-page .zl-toast, .zl-newbie-page .zl-hero-prog .zl-bar i { transition: none; animation: none; }
   .zl-newbie-page .zl-why, .zl-newbie-page .zl-maincard, .zl-newbie-page .zl-opt-card, .zl-newbie-page .zl-panel-sec, .zl-newbie-page .zl-ana { animation: none; }
+}
+
+/* ============================================================
+   v4（2026-12-25 站长令）：网页版真宽屏布局，对标数量关系专区
+   - ≥900px：左侧关卡导航栏（路线条+学习工具+关卡跳转，吸附）+ 右侧学习主列
+   - ≥1280px：三栏满版——左导航 / 中间学习大卡 / 右侧公式速查栏（吸附）
+   - 手机 <900px 布局零改动（仍为纵向单列）
+   ============================================================ */
+
+/* ===== 桌面右侧速查栏（<1280px 隐藏） ===== */
+.zl-newbie-page .zl-desk-rail { display: none; }
+.zl-newbie-page .zl-rail-card {
+  background: var(--zl-panel); border: 1px solid var(--zl-line); border-radius: 16px;
+  padding: 16px 18px; margin-bottom: 16px;
+  box-shadow: 0 2px 12px rgba(62,155,110,.06);
+}
+.zl-newbie-page .zl-rail-card h4 { font-size: 13px; color: var(--zl-mint); letter-spacing: 1px; margin-bottom: 4px; }
+.zl-newbie-page .zl-rail-fm { border: 1px solid var(--zl-line-soft); border-radius: 10px; background: #fdfefc; padding: 8px 12px; margin-top: 8px; }
+.zl-newbie-page .zl-rail-fm .zl-fm-name { display: block; font-size: 11.5px; color: var(--zl-sub); }
+.zl-newbie-page .zl-rail-fm .zl-fm-v { font-size: 13.5px; font-weight: 700; color: var(--zl-ink); margin-top: 2px; }
+.zl-newbie-page .zl-rail-tip { font-size: 12.5px; color: var(--zl-sub); line-height: 1.9; }
+.zl-newbie-page .zl-rail-tip b { color: var(--zl-red); }
+
+/* ===== 平板/小桌面 ≥900px：左导航 + 右主列 ===== */
+@media (min-width: 900px) {
+  .zl-newbie-page .zl-hero-in { max-width: 1080px; }
+  .zl-newbie-page .zl-flow {
+    max-width: 1080px;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    column-gap: 28px;
+    row-gap: 20px;
+    align-items: start;
+  }
+  .zl-newbie-page .zl-routebar { grid-column: 1; grid-row: 1; position: sticky; top: 64px; margin-bottom: 0; }
+  .zl-newbie-page .zl-aux { grid-column: 1; grid-row: 2; position: sticky; top: 108px; margin-top: 0; }
+  .zl-newbie-page .zl-why { grid-column: 2; grid-row: 1; margin-bottom: 0; }
+  .zl-newbie-page .zl-maincard { grid-column: 2; grid-row: 2; margin-bottom: 0; }
+  .zl-newbie-page #zlOptional { grid-column: 2; grid-row: 3; }
+  .zl-newbie-page .zl-panel-sec { margin-top: 0; }
+  .zl-newbie-page #zlWrongPanel { grid-column: 2; grid-row: 4; }
+  .zl-newbie-page #zlPitPanel { grid-column: 2; grid-row: 5; }
+  /* 为什么学卡：三栏横排 */
+  .zl-newbie-page .zl-why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .zl-newbie-page .zl-why-row { display: block; margin-bottom: 0; }
+  .zl-newbie-page .zl-why-k { display: inline-block; margin-bottom: 6px; margin-top: 0; }
+  .zl-newbie-page .zl-why-go { grid-column: 1 / -1; max-width: 320px; margin: 4px auto 0; }
+  /* 第0关术语卡/易混词：两列 */
+  .zl-newbie-page .zl-terms { grid-template-columns: 1fr 1fr; }
+  .zl-newbie-page .zl-confusions { grid-template-columns: 1fr 1fr; }
+  /* 左栏：学习工具竖排 + 关卡跳转竖列 */
+  .zl-newbie-page .zl-aux-grid { grid-template-columns: 1fr; gap: 8px; }
+  .zl-newbie-page .zl-aux-btn { flex-direction: row; justify-content: flex-start; min-height: 44px; padding: 10px 12px; }
+  .zl-newbie-page .zl-jump { flex-direction: column; align-items: stretch; }
+  .zl-newbie-page .zl-jump button { text-align: left; }
+  .zl-newbie-page .zl-toast { bottom: 32px; }
+  .zl-newbie-page .zl-tour { bottom: 32px; }
+}
+
+/* ===== 桌面 ≥1280px：三栏满版 + 右侧公式速查 ===== */
+@media (min-width: 1280px) {
+  .zl-newbie-page .zl-hero-in { max-width: 1320px; }
+  .zl-newbie-page .zl-flow {
+    max-width: 1320px;
+    grid-template-columns: 250px minmax(0, 1fr) 300px;
+    column-gap: 30px;
+  }
+  .zl-newbie-page .zl-desk-rail {
+    display: block; grid-column: 3; grid-row: 1 / span 5;
+    position: sticky; top: 64px;
+  }
+  .zl-newbie-page .zl-maincard { padding: 24px 26px; }
+  .zl-newbie-page .zl-mc-head { font-size: 22px; }
+  .zl-newbie-page .zl-quiz .zl-stem { font-size: 17px; }
+  .zl-newbie-page .zl-opts button { font-size: 15.5px; }
+  .zl-newbie-page .zl-term-card .zl-t-name { font-size: 17px; }
 }
