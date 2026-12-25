@@ -986,6 +986,7 @@ function addBubble(role, text, interim){
   return b;
 }
 /* 流式批改：先建空气泡，边收字边填 */
+var streamRow = null;
 function addStreamBubble(){
   var row = document.createElement('div');
   row.className = 'row ai';
@@ -997,8 +998,13 @@ function addStreamBubble(){
   b.appendChild(txt);
   row.appendChild(b);
   chat.appendChild(row);
+  streamRow = row;
   scrollBottom();
   return { txt: txt };
+}
+/* 评分JSON打字过程中不外露：显示为「正在评分」占位 */
+function streamDisplayText(raw){
+  return /^\s*(```|\{)/.test(raw) ? '面试官正在评分，请稍候…' : raw;
 }
 function showDialog(title, body){
   dlgTitle.textContent = title;
@@ -1724,7 +1730,7 @@ function attempt(n, useStream){
                 if (delta) {
                   got += delta;
                   if (!bubble) bubble = addStreamBubble();
-                  bubble.txt.textContent = got;
+                  bubble.txt.textContent = streamDisplayText(got);
                   scrollBottom();
                 }
               } catch(e) {}
@@ -1847,12 +1853,23 @@ function aiReply(text){
   if (history.length > 12) history = history.slice(-12);
   var d = parseScore(text);
   if (d) {
+    /* 评分卡渲染前移除流式气泡，避免原始JSON与评分卡同时出现 */
+    if (streamRow && streamRow.parentNode) streamRow.parentNode.removeChild(streamRow);
+    streamRow = null;
     renderScoreCard(d);
     phase = 'scored';
     speakSummary(d);
   } else {
     /* 模型偶尔没按格式来：按普通点评显示，仍可继续 */
-    addBubble('ai', text);
+    if (streamRow && streamRow.parentNode) {
+      /* 流式气泡里若是半截JSON，替换成友好提示，不外露代码 */
+      var looksJson = /^\s*(```|\{)/.test(text);
+      if (looksJson) {
+        streamRow.querySelector('.txt').textContent = '评分生成遇到点小问题，点麦克风重新提交刚才的作答即可。';
+      }
+    }
+    streamRow = null;
+    if (!/^\s*(```|\{)/.test(text)) addBubble('ai', text);
     phase = 'scored';
     setState('面试官正在说…');
     setMic('speaking');
