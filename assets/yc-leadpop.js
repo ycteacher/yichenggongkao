@@ -1,4 +1,5 @@
-/* yc-leadpop.js v1: 引流弹窗（2026-12-23 站长令）
+/* yc-leadpop.js v3: 引流弹窗（2026-12-23 站长令；2026-12-25 站长令：进站的人全部给弹窗）
+   v3（2026-12-25）：本地已看标记 seen key v1→v2，全部进站用户（含看过旧弹窗的设备）重弹一次，弹出后仍一台设备只弹一次；文案口径不变；
    需求：强制弹窗体验差 → 新弹窗只对没看过的新用户弹一次；
    弹出即写本地标记（该设备此后不再自动弹，含点「立即报名」/「不再提醒」/✕ 任何方式关闭）；
    底部提供「不再提醒」按钮；
@@ -8,7 +9,7 @@
 (function(){
   if (window.__ycLeadPop) return; window.__ycLeadPop = 1;
 
-  var SEEN_KEY = 'ycgk-leadpop-seen-v1';
+  var SEEN_KEY = 'ycgk-leadpop-seen-v2';
   var CFG_KEY  = 'ycgk-leadpop-cfg-v1';
   var ST_KEY   = 'ycgk-leadpop-stats-v1';
   var PAID_KEY = 'ycgk-paid-v1';
