@@ -139,6 +139,7 @@
       <li><b>行测智能分析</b>：自动读取你在站内的真实刷题数据（题量、正确率、错题），AI 按你的实际情况找薄弱模块、给 7 天提分路径——不用手填数据。</li>
       <li><b>申论智能批改</b>：把写好的作文粘进来，AI 按阅卷标准逐维度打分，每个问题都给「怎么改」的可抄示范。</li>
       <li><b>错题 AI 补练</b>：站内错题自动带出，不用记题目编号，AI 直接给同考点补练题和错因诊断。</li>
+      <li><b>准不准？</b>题量、正确率、错题、打卡天数都来自你本人在本站的真实做题记录，一个数都不掺假；AI 的结论是基于这些真数据的推断，刷得越多、分析越准。它只看得到你在本站的表现，别的平台刷的题它不知道。</li>
     </ul>
     <div class="how-s">AI 批改基于大模型生成，仅供参考 · 批改记录只保存在你自己的设备上 · 想要真人精批，去积分商城兑换「一对一申论批改」</div>
   </div>
@@ -177,7 +178,7 @@ var TI = {
     hint: '你在站内的刷题数据会自动带出，直接点「AI 智能分析」就按你的真实数据出报告；下面框里也可以补充说明你的情况。',
     placeholder: '可以留空直接分析（自动用你的站内刷题数据），也可以补充说明，比如：数量关系基本靠蒙、资料分析总是来不及做、想重点攻常识…',
     qs: ['补充：数量关系基本靠蒙，想系统学', '补充：资料分析总是来不及做', '补充：常识靠猜，想抓高频考点'],
-    sys: '你是公考私教，说话直接、具体、不堆术语。用户的数据来自站内真实刷题记录（累计题量、总正确率、各模块正确率、错题数，可能还有用户补充说明）。请输出严格按以下格式的分析：\n【一句话诊断】先用一句大白话说清你现在最大的问题是什么。\n【薄弱点】只挑数据里最弱的1-2个模块，说清弱在哪类题、大概错因，不要把所有模块都罗列一遍。\n【怎么练】给未来7天的具体训练安排：每天练什么模块、练多少题、用什么方式（限时刷/错题重做/专项突破），照着就能做。\n【提分判断】按现状坚持练，预计哪个模块先提分、大概能到什么水平，说话留有余地。\n硬性要求：所有结论必须引用用户数据（如"数量正确率45%，是最低的"）；数据不足就明说"先去刷X组题再来分析"，禁止输出与数据无关的套话。'
+    sys: '你是公考私教，说话直接、具体、不堆术语。用户的数据来自站内真实刷题记录（累计题量、总正确率、各模块正确率、错题数，可能还有今日题量、连续打卡天数、错题模块分布、最弱模块，以及用户补充说明）。请输出严格按以下格式的分析：\n【整体情况】先用两三句大白话给用户画个像：现在大概什么水平、学习状态怎么样（把题量、正确率、坚持情况放一起看），最需要解决的问题是什么。\n【薄弱点】只挑数据里最弱的1-2个模块，说清弱在哪类题、大概错因，不要把所有模块都罗列一遍。\n【怎么练】给未来7天的具体训练安排：每天练什么模块、练多少题、用什么方式（限时刷/错题重做/专项突破），照着就能做。\n【提分判断】按现状坚持练，预计哪个模块先提分、大概能到什么水平，说话留有余地。\n硬性要求：所有结论必须引用用户数据（如"数量正确率45%，是最低的"）；数据不足就明说"先去刷X组题再来分析"，禁止输出与数据无关的套话。'
   },
   shenlun: {
     title: '申论作文 AI 智能批改',
@@ -191,7 +192,7 @@ var TI = {
     hint: '不用记题目编号——你在站内的错题和各模块正确率会自动带出，点「AI 智能分析」就出针对性的补练方案。',
     placeholder: '错题会自动带出，一般不用填。想补充可以写：比如"图推总是看不出规律""资料分析增长率公式记混了"…',
     qs: [],
-    sys: '你是公考私教。用户的数据来自站内真实记录：累计刷题、各模块正确率、待复习错题数，可能已自动带出错题原文。请输出严格按以下格式的补练方案：\n【错因诊断】结合数据说清错题集中在哪个模块哪类题，最可能的原因（概念不清/方法不熟/审题失误/计算粗心）。\n【补练清单】针对最弱的1-2块出5道补练题（只出题不写答案，每题标注考点），由易到难；如已带出错题原文，第1-2题必须与错题同考点同题型。\n【练法】这些题怎么用：先重做错题→再练补练题→对答案后把错因写一句话，具体到顺序和时长。\n【避坑口诀】编一条针对本次错因的记忆口诀。\n数据不足时明确说"先去刷X组题再来生成补练"，不要空谈。'
+    sys: '你是公考私教。用户的数据来自站内真实记录：累计刷题、各模块正确率、待复习错题数，可能还有错题模块分布、最弱模块，可能已自动带出错题原文。请输出严格按以下格式的补练方案：\n【错因诊断】结合数据说清错题集中在哪个模块哪类题（如已带出错题分布，直接点名），最可能的原因（概念不清/方法不熟/审题失误/计算粗心）。\n【补练清单】针对最弱的1-2块出5道补练题（只出题不写答案，每题标注考点），由易到难；如已带出错题原文，第1-2题必须与错题同考点同题型。\n【练法】这些题怎么用：先重做错题→再练补练题→对答案后把错因写一句话，具体到顺序和时长。\n【避坑口诀】编一条针对本次错因的记忆口诀。\n数据不足时明确说"先去刷X组题再来生成补练"，不要空谈。'
   }
 };
 var cur = 'xingce', store = {};
@@ -232,6 +233,19 @@ function guessModule(id){
   var m = String(id).match(/^([a-z]+)[0-9]*-/);
   return (m && PREFIX_MAP[m[1]]) || null;
 }
+/* 12-25站长令：打卡连续天数——数据源与主站一致（yicheng-gk-checkin-v1，日期字符串数组） */
+function readCheckin(){
+  try { var c = JSON.parse(localStorage.getItem('yicheng-gk-checkin-v1') || '[]'); return Array.isArray(c) ? c : []; } catch(e){ return []; }
+}
+function streakFromCheckin(ck){
+  var set = {}; (ck || []).forEach(function(d){ set[d] = 1; });
+  if (!Object.keys(set).length) return 0;
+  function ds(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  var n = 0, d = new Date();
+  if (!set[ds(d)]) d.setDate(d.getDate() - 1);
+  while (set[ds(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
 function buildDataBrief(){
   var d = readStudyData();
   if (!d) return null;
@@ -244,11 +258,36 @@ function buildDataBrief(){
   var mastered = masteredIds();
   var wrong = (d.wrongQuestions || []).filter(function(id){ return !mastered[id]; });
   var parts = ['累计刷题' + ta + '题，总正确率' + pct + '%，待复习错题' + wrong.length + '道'];
+  /* 今日题量（主站按日重置，todayDate 不是今天就视为0） */
+  var todayN = (d.todayDate === fmtToday()) ? (d.todayAnswered || 0) : 0;
+  if (todayN) parts.push('今日已刷' + todayN + '题');
+  /* 打卡连续天数 */
+  var streak = streakFromCheckin(readCheckin());
+  if (streak) parts.push('连续打卡' + streak + '天');
   Object.keys(mp).forEach(function(k){
     var m = mp[k];
     if (m && m.answered) parts.push((MOD_CN[k] || k) + '：正确率' + Math.round((m.correct || 0) / m.answered * 100) + '%（' + m.answered + '题）');
   });
-  return { text: parts.join('；'), wrong: wrong, ta: ta };
+  /* 错题模块分布——只报数量最多的前2个模块，避免罗列 */
+  var wg = {};
+  wrong.forEach(function(id){ var mo = guessModule(id); if (mo) wg[mo] = (wg[mo] || 0) + 1; });
+  var wtop = Object.keys(wg).sort(function(a,b){ return wg[b] - wg[a]; }).slice(0,2);
+  if (wtop.length) parts.push('错题集中在' + wtop.map(function(m){ return (MOD_CN[m] || m) + wg[m] + '道'; }).join('、'));
+  /* 最弱模块点名——作答量≥10题才点名，避免小样本误判 */
+  var weakest = null;
+  Object.keys(mp).forEach(function(k){
+    var m = mp[k];
+    if (m && m.answered >= 10){
+      var p = Math.round((m.correct || 0) / m.answered * 100);
+      if (!weakest || p < weakest.p) weakest = { name: (MOD_CN[k] || k), p: p };
+    }
+  });
+  if (weakest) parts.push('最弱模块是' + weakest.name + '（正确率' + weakest.p + '%）');
+  return { text: parts.join('；'), wrong: wrong, ta: ta, today: todayN, streak: streak, weakest: weakest };
+}
+function fmtToday(){
+  var d = new Date();
+  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
 }
 var bankIdxCache = null;
 function loadBankIdx(){
@@ -339,13 +378,13 @@ function prefillReal(){
     if (brief){
       inp.value = '【我的站内刷题数据（自动带出）】' + brief.text + '\n【补充说明】';
       autoFilled = true;
-      showChip('✓ 已自动带出你的站内刷题数据（' + brief.text.split('；')[0] + '），直接点「AI 智能分析」即可，也可以在后面补充说明。');
+      showChip('✓ 已自动带出你的站内真实数据（截至' + fmtToday() + '）' + brief.text.split('；')[0] + '，直接点「AI 智能分析」即可，也可以在后面补充说明。');
     }
   } else if (cur === 'cuo'){
     if (brief){
       inp.value = '【我的站内刷题数据（自动带出）】' + brief.text;
       autoFilled = true;
-      showChip('✓ 已自动带出你的刷题数据和 ' + brief.wrong.length + ' 道待复习错题，正在匹配错题原文…');
+      showChip('✓ 已自动带出你的站内真实数据（截至' + fmtToday() + '）和 ' + brief.wrong.length + ' 道待复习错题，正在匹配错题原文…');
       if (brief.wrong.length){
         loadWrongContent(brief.wrong, Date.now() + 20000).then(function(qs){
           if (cur !== 'cuo') return;
