@@ -136,6 +136,9 @@ button{font-family:inherit}
 
 /* ===== 专卷目录 ===== */
 .catalog{max-width:1080px;margin:5vh auto 60px;padding:0 20px}
+.backlink{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--green);background:#fff;border:1px solid #CBE7D6;border-radius:999px;padding:8px 20px;cursor:pointer;text-decoration:none;box-shadow:0 2px 8px rgba(17,98,50,.08)}
+.backlink:hover{background:#E7F4EC}
+.cover .backlink{margin-bottom:20px}
 .cat-head{text-align:center;margin-bottom:28px}
 .catalog .kicker{display:inline-block;font-size:13px;font-weight:700;color:var(--green);background:#E7F4EC;border:1px solid #CBE7D6;border-radius:999px;padding:4px 14px}
 .catalog h1{font-size:26px;font-weight:800;margin:16px 0 12px;color:var(--green-dk)}
@@ -180,6 +183,7 @@ button{font-family:inherit}
 
 <!-- 专卷目录 -->
 <div class="catalog" id="catalog">
+  <div style="margin-bottom:14px"><a class="backlink" href="index.html">‹ 返回河南专区</a></div>
   <div class="cat-head">
     <span class="kicker">河南特色专卷 · 整卷考试模式</span>
     <h1>河南省考 · 河南特色专卷</h1>
@@ -342,7 +346,8 @@ function showCover(p){
   document.getElementById('result').classList.remove('on');
   var c=document.getElementById('cover');
   var secNames=p.sections.map(function(s){return s.name}).join(' · ');
-  c.innerHTML='<span class="kicker">'+esc(p.title)+' · 整卷考试模式</span>'
+  c.innerHTML='<div><button class="backlink" id="coverBack">‹ 返回目录</button></div>'
+    +'<span class="kicker">'+esc(p.title)+' · 整卷考试模式</span>'
     +'<h1>'+esc(p.title)+'</h1>'
     +'<div class="sub">'+esc(p.desc)+(p.id==='hn-zj-01'?'，逐题标注来源试卷与年份':'')+'</div>'
     +'<div class="stats">'
@@ -361,6 +366,7 @@ function showCover(p){
     +'<button class="go-btn" id="startBtn">开始作答 ›</button>';
   c.style.display='block';
   document.getElementById('startBtn').onclick=function(){startPaperFlow(p);};
+  document.getElementById('coverBack').onclick=backToCatalog;
   window.scrollTo(0,0);
 }
 function startPaperFlow(p){
