@@ -5103,7 +5103,7 @@ document.addEventListener('click', function(e){
   function qImage(q){
     var u=q.img||q.image||(q.config&&(q.config.img||q.config.url))||'';
     if(!u) return '';
-    if(!/^https?:/i.test(u)){ u=u.replace(/^\.\//,''); u='https://ycteacher.github.io/yichenggongkao/'+(u.charAt(0)==='/'?u.slice(1):u); }
+    if(!/^https?:/i.test(u)){ u=u.replace(/^\.\//,''); u='https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/'+(u.charAt(0)==='/'?u.slice(1):u); }
     return '<img class="yc-ob-qimg" src="'+esc(u)+'" alt="题目图片" onerror="this.style.display=\'none\'">';
   }
 
