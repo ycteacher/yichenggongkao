@@ -2386,6 +2386,7 @@ function grpOf(name){
 }
 function groupOf(v){
   var t = String(v.title || "");
+  if (v.cat === "新手导览") return "新手先看";
   if (t.indexOf("快速找数") >= 0) return "新手先看";
   if (t.indexOf("判断推理技巧全解 全套10块") >= 0) return "新手先看";
   if (v.cat === "12月8省考试专区" || v.cat === "12月五大自主命题省考·精讲长课" || v.cat === "套卷精讲") return "套卷讲解";
@@ -2405,7 +2406,7 @@ function groupVideos(gname){
     if (groupOf(v) === gname) out.push(i);
   }
   if (gname === "新手先看") {
-    var order = ["快速找数｜导学与第一讲", "快速找数｜第二讲", "快速找数｜第三讲", "判断推理技巧全解 全套10块"];
+    var order = ["网站使用导览", "快速找数｜导学与第一讲", "快速找数｜第二讲", "快速找数｜第三讲", "判断推理技巧全解 全套10块"];
     function rank(i){
       var t = String(VIDEOS[i].title || "");
       for (var k = 0; k < order.length; k++) if (t.indexOf(order[k]) >= 0) return k;
