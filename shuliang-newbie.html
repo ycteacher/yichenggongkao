@@ -1742,6 +1742,8 @@
     $('rpSend').onclick = submitReport;
     v.addEventListener('click', function (e) { if (e.target === v) closeReport(); });
   })();
+  /* 暴露到全局：通关刷题是独立 IIFE，showQ 里也要调用 rpButton */
+  window.rpButton = rpButton;
 
 
   /* ===== 数据与进度 ===== */
