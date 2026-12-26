@@ -495,6 +495,26 @@
   .toast.show { opacity: 1; transform: translateX(-50%); }
   .load-err { text-align: center; color: var(--sub); padding: 40px 16px; }
 
+  /* ===== 报错反馈 ===== */
+  .rp-btn { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; padding: 4px 12px; font-size: 12px; color: var(--txt-soft, #6b7280); background: transparent; border: 1px solid var(--line, #e3ded0); border-radius: 999px; cursor: pointer; }
+  .rp-btn:hover { color: var(--bad, #c0392b); border-color: var(--bad, #c0392b); }
+  .rp-veil { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; }
+  .rp-veil.show { display: flex; }
+  .rp-modal { background: #fff; border-radius: 14px; padding: 22px 20px; width: min(88vw, 380px); text-align: left; }
+  .rp-modal b { font-size: 17px; color: #101c33; }
+  .rp-modal .rp-sub { font-size: 12px; color: #6b7280; margin: 4px 0 12px; }
+  .rp-modal .rp-type { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .rp-modal .rp-type label { font-size: 13px; padding: 5px 12px; border: 1.5px solid #e3ded0; border-radius: 999px; cursor: pointer; color: #2a2f3a; }
+  .rp-modal .rp-type input { display: none; }
+  .rp-modal .rp-type label:has(input:checked) { border-color: #c2402f; background: #f9e8e5; color: #c2402f; font-weight: 700; }
+  .rp-modal textarea { width: 100%; box-sizing: border-box; min-height: 64px; font-size: 13px; padding: 8px 10px; border: 1.5px solid #e3ded0; border-radius: 8px; resize: vertical; font-family: inherit; }
+  .rp-modal .rp-acts { display: flex; gap: 10px; margin-top: 14px; }
+  .rp-modal .rp-acts button { flex: 1; padding: 10px 0; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .rp-modal .rp-send { background: #2a4066; color: #fff; border: none; }
+  .rp-modal .rp-cancel { background: #fff; color: #6b7280; border: 1.5px solid #e3ded0; font-weight: 400; }
+  .rp-modal .rp-send[disabled] { opacity: .5; }
+
+
   /* ===== 平板 ≥900px：三栏（180/220）+ 首页 640 居中 ===== */
   @media (min-width: 900px) {
     .wrap { max-width: 640px; }
@@ -1564,6 +1584,7 @@
       <div class="stem" id="qStem">加载中…</div>
       <div class="opts" id="qOpts"></div>
       <div class="qfeed" id="qFeed"></div>
+      <div id="qRpRow" style="text-align:right"></div>
       <div class="act-wrap" id="actWrap"><button class="act-btn" id="actBtn" disabled>请选择答案</button></div>
     </div>
   </section>
@@ -1596,6 +1617,26 @@
 </div>
 
 <div class="toast" id="toast"></div>
+
+<!-- 报错反馈弹窗 -->
+<div class="rp-veil" id="rpVeil">
+  <div class="rp-modal">
+    <b>⚠ 反馈这道题</b>
+    <div class="rp-sub" id="rpQid"></div>
+    <div class="rp-type" id="rpTypes">
+      <label><input type="radio" name="rpType" value="题干有误" checked><span>题干有误</span></label>
+      <label><input type="radio" name="rpType" value="答案有误"><span>答案有误</span></label>
+      <label><input type="radio" name="rpType" value="解析有误"><span>解析有误</span></label>
+      <label><input type="radio" name="rpType" value="其他"><span>其他</span></label>
+    </div>
+    <textarea id="rpNote" placeholder="补充说明（可选）：哪里不对、正确答案是什么…"></textarea>
+    <div class="rp-acts">
+      <button type="button" class="rp-cancel" id="rpCancel">取消</button>
+      <button type="button" class="rp-send" id="rpSend">提交反馈</button>
+    </div>
+  </div>
+</div>
+
 
 
 <script>
@@ -1641,6 +1682,67 @@
   }
   function today() { return new Date().toISOString().slice(0, 10); }
   function isMobile() { return window.matchMedia('(max-width: 899.9px)').matches; }
+
+  /* ===== 报错反馈 ===== */
+  var RP_URL = 'https://api.ycgongkao.top/api/report';
+  var RP_LAST = {};   /* 同一题 60 秒内只放行一次 */
+  var RP_CUR = null;  /* 当前报错的题目标识 */
+  function rpButton(qid) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'rp-btn';
+    b.textContent = '⚠ 题目有误？报错';
+    b.onclick = function () { openReport(qid); };
+    return b;
+  }
+  function openReport(qid) {
+    RP_CUR = qid;
+    $('rpQid').textContent = '题目编号：' + qid;
+    $('rpNote').value = '';
+    $('rpVeil').classList.add('show');
+  }
+  function closeReport() { $('rpVeil').classList.remove('show'); }
+  function submitReport() {
+    if (!RP_CUR) return;
+    var now = Date.now();
+    if (RP_LAST[RP_CUR] && now - RP_LAST[RP_CUR] < 60000) { toast('这道题刚反馈过，请稍后再试'); return; }
+    var typeEl = document.querySelector('#rpTypes input[name="rpType"]:checked');
+    var payload = {
+      qid: RP_CUR,
+      bank: 'shuliang-drill',
+      page: location.pathname.split('/').pop() || 'shuliang-newbie.html',
+      type: typeEl ? typeEl.value : '其他',
+      note: ($('rpNote').value || '').slice(0, 300),
+      ts: now,
+      ua: navigator.userAgent.slice(0, 120)
+    };
+    var btn = $('rpSend');
+    btn.disabled = true; btn.textContent = '提交中…';
+    var done = function (ok) {
+      btn.disabled = false; btn.textContent = '提交反馈';
+      closeReport();
+      toast(ok ? '已收到，感谢反馈！我们会尽快核对' : '网络开小差了，稍后再试或联系客服');
+      if (ok) RP_LAST[RP_CUR] = now;
+    };
+    try {
+      var ctl = new AbortController();
+      var timer = setTimeout(function () { ctl.abort(); }, 8000);
+      fetch(RP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctl.signal
+      }).then(function (r) { clearTimeout(timer); done(r && r.ok); })
+        .catch(function () { clearTimeout(timer); done(false); });
+    } catch (e) { done(false); }
+  }
+  (function bindReport() {
+    var v = $('rpVeil');
+    if (!v) return;
+    $('rpCancel').onclick = closeReport;
+    $('rpSend').onclick = submitReport;
+    v.addEventListener('click', function (e) { if (e.target === v) closeReport(); });
+  })();
+
 
   /* ===== 数据与进度 ===== */
   var DATA = null, PROG = null;
@@ -2342,6 +2444,8 @@
       box.appendChild(b);
     });
     renderAna(it);
+    var rpRow = $('qRpRow');
+    if (rpRow) { rpRow.innerHTML = ''; rpRow.appendChild(rpButton('slnewbie-' + S.lesson.id + '-' + S.itemIdx)); }
     setAction('idle');
   }
   function answer(oi, btn) {
@@ -2554,7 +2658,7 @@
 /* ===== 通关刷题 · 千题实战（页面内直接刷，不跳转） ===== */
 (function () {
   'use strict';
-  var DRILL_URL = './site_data_json/newbie-shuliang/shuliang-drill-v1.json?v=1';
+  var DRILL_URL = './site_data_json/newbie-shuliang/shuliang-drill-v1.json?v=2';
   var K_DRILL = 'ycgk-newbie-drill-progress-v1';
   var K_POINTS = 'yicheng-gk-points-v1';
   var K_CHK = 'yicheng-gk-points-chk-v1';
@@ -2711,6 +2815,7 @@
     var tName = '';
     TYPES.forEach(function (t) { if (t.id === q.type) tName = t.name; });
     $('drQ').innerHTML = '<span class="dr-tag ty">' + esc(tName) + '</span><span class="dr-tag df">' + DIFF_NAME[q.diff] + '</span><br>' + esc(q.stem);
+    $('drQ').appendChild(rpButton(q.id));
     var abc = ['A', 'B', 'C', 'D'];
     var h = '';
     q.options.forEach(function (o, i) {
