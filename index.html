@@ -295,7 +295,7 @@
     <!-- 手机端/平板 UI 重构 v1：仅 ≤1023px 生效，PC 零影响（施工约束：独立文件，index.html 仅此两行） -->
     <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=14">
     <link rel="stylesheet" href="./assets/yc-xczc.css?v=1"><!-- 行测/职测切换条样式 v1 -->
-    <script src="./assets/yc-mobile-ui.js?v=18" defer></script>
+    <script src="./assets/yc-mobile-ui.js?v=19" defer></script>
     <script>
     /* base.js 走 COS（国内秒下），失败回退本站；顶层代码自带 DOM 就绪判断，异步执行安全 */
     (function(){
@@ -4390,8 +4390,16 @@ document.addEventListener('click', function(e){
       '<div class="yc-inst-sec"><div class="yc-inst-sec-t">手动安装 · '+s.head+'</div>'+s.body+'</div>'+
       s.wx+
       '<a class="yc-inst-link" id="ycInstGuideLink" href="install.html">看完整图文 / 视频指引 ›</a>'+
+      '<button id="ycInstAlready" style="display:block;width:100%;margin-top:10px;background:#fff;color:#6b7280;border:1.5px solid #e5e7eb;border-radius:10px;padding:11px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit">✅ 我已经装过了，不再提醒</button>'+
       '<div class="yc-inst-foot">只想存网页文件？电脑按 Ctrl+S（Mac 按 ⌘S）另存即可<br>安装完全免费 · 题库持续更新</div>';
     card.querySelector('#ycInstX').addEventListener('click',function(){mask.classList.remove('on')});
+    card.querySelector('#ycInstAlready').addEventListener('click',function(){
+      /* 12-28站长令：学生手动菜单装过桌面不触发系统安装事件，标记写不上导致引导反复出现——这里给一句「我已装好」人工确认入口 */
+      try{ localStorage.setItem('ycgk.installDone.v1','1'); }catch(e){}
+      installed=true;
+      var tb=document.getElementById('ycInstallTopBtn'); if(tb) tb.remove();
+      mask.classList.remove('on');
+    });
     var cp=card.querySelector('#ycInstCopy');
     if(cp) cp.addEventListener('click',function(){
       var url=location.href.split('#')[0];
@@ -4784,9 +4792,10 @@ document.addEventListener('click', function(e){
       '<span id="ycInstBubbleX" style="cursor:pointer;color:#9CA3AF;font-size:16px;padding:2px">✕</span></div>'+
       '<button id="ycInstBubbleGo" style="margin-top:12px;width:100%;border:0;border-radius:10px;background:#15803D;color:#fff;font-size:14px;font-weight:700;padding:10px 0;cursor:pointer">查看安装步骤</button>';
     document.body.appendChild(b);
-    function closeB(){ if(window.ycHomePopMark)window.ycHomePopMark(); if(b.parentNode) b.parentNode.removeChild(b); }
-    b.querySelector('#ycInstBubbleX').addEventListener('click',closeB);
-    b.querySelector('#ycInstBubbleGo').addEventListener('click',function(){ closeB(); screenInstall(); });
+    /* 12-28站长令：叉掉=永久不再自动弹（此前叉掉只关本次，学生反馈反复弹消不掉） */
+    function closeB(perm){ if(perm){ try{ dismissInstall(); set(K_ONB,'2'); }catch(e){} } if(window.ycHomePopMark)window.ycHomePopMark(); if(b.parentNode) b.parentNode.removeChild(b); }
+    b.querySelector('#ycInstBubbleX').addEventListener('click',function(){ closeB(true); });
+    b.querySelector('#ycInstBubbleGo').addEventListener('click',function(){ closeB(false); screenInstall(); });
   }
   window.ycOpenInstallGuide=screenInstall; /* 导航「装到桌面」手动入口 */
   /* ---------- 屏幕2：学习计划表单 ---------- */
@@ -5416,6 +5425,8 @@ document.addEventListener('click', function(e){
       /* B2 总开关：设置里关闭后，不自动弹任何引导/提醒 */
       if(window.YCNotify&&!YCNotify.masterOn()) return;
       if(window.ycHomePopDone&&window.ycHomePopDone()) return; /* 首页弹窗总开关：已看过永不再自动弹 */
+      /* 12-28站长令：已注册登录的学生不再自动弹安装引导/学习计划表单（登录后还弹窗=体验硬伤）；计划入口常驻不受影响 */
+      try{ if(window.YCGuestCap&&window.YCGuestCap.isReg()) return; }catch(e){}
       var step=raw(K_ONB)||'0';
       if(step==='2'){ return; } // 已完成引导，正常用（安装轻提醒已下线）
       /* 已填过学习计划的用户（含旧版本键）：视为已完成引导，绝不再弹表单或安装引导 */
@@ -5945,7 +5956,9 @@ document.addEventListener('click', function(e){
     '[data-testid="zhifa-entry"],[data-testid="mother-entry"],[data-testid="jundui-entry"],' +
     '[data-testid="jiaoshi-entry"],[data-testid="ygq-entry"],[data-testid="shiye-entry-big"],' +
     '[data-testid="start-paper-gk"],[data-testid="start-paper-gb"],' +
-    '#yc-video-banner,.yc-tabbar button,[data-yc4k="video"]';
+    '#yc-video-banner,[data-yc4k="video"]';
+  /* 12-28站长令：底部页签切换不算学习板块入口——游客切页签不再弹登录面板
+     （此前 .yc-tabbar button 在拦截名单里，开机自动切页签也会被拦，学生一打开就撞登录窗） */
   function isReg(){
     try{ if (window.YCGuestCap && typeof window.YCGuestCap.isReg === 'function') return window.YCGuestCap.isReg(); }catch(e){}
     try{ var a=JSON.parse(localStorage.getItem('yicheng-gk-account-v1')||'null'); return !!(a&&a.tail); }catch(e){ return false; }

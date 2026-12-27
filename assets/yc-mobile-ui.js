@@ -445,6 +445,17 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
   function leaveHome() {
     document.body.classList.remove('ycmb-home-on');
   }
+  /* 12-28站长令：滚动定位到专项刷题标题——首屏异步渲染会顶跑首次滚动，
+     轮询校正直到标题进入视口顶部（最多约 3 秒），「刷题」「专项」两个页签共用 */
+  function scrollToZhuan(tries) {
+    var sec = findEntry('专项刷题');
+    if (!sec) { if ((tries || 0) < 10) setTimeout(function () { scrollToZhuan((tries || 0) + 1); }, 300); return; }
+    var r = sec.getBoundingClientRect();
+    if (r.top < -60 || r.top > 220) {
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if ((tries || 0) < 10) setTimeout(function () { scrollToZhuan((tries || 0) + 1); }, 300);
+    }
+  }
   function go(k) {
     if (k === 'home') {
       reactTab('study');
@@ -453,13 +464,12 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
       if (home) home.scrollTop = 0;
     } else if (k === 'study') {
       leaveHome(); reactTab('study'); setTab('study');
+      /* 12-28站长令：点「刷题」直接落在专项刷题列表，不再停在原首页顶部（定位不对） */
       window.scrollTo({ top: 0 });
+      setTimeout(function () { scrollToZhuan(); }, 420);
     } else if (k === 'zhuan') {
       leaveHome(); reactTab('study'); setTab('zhuan');
-      setTimeout(function () {
-        var sec = findEntry('专项刷题');
-        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 420);
+      setTimeout(function () { scrollToZhuan(); }, 420);
     } else if (k === 'report') {
       leaveHome(); setTab('report');
       viaHome(function () { return findEntry('个人数据看板'); });
