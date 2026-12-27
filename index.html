@@ -2858,7 +2858,8 @@ document.addEventListener('click', function(e){
   function boot(){
     replaceIcons(); hideProfileCard(); refreshChips(); refreshPtsShort(); dailyBonus(); watchAnswers(); compensateNotice(); cheatLoop(); frozenNotice();
     /* 惊喜弹窗：延迟4秒，错开启动期其他弹层 */
-    setTimeout(giftNotice, 4000);
+    /* 12-27站长令：0元3天课弹窗停用（课程已过/不再弹），素材代码整体保留，恢复弹窗取消下行注释即可 */
+    /* setTimeout(giftNotice, 4000); */
     function tagGrids(){
     document.querySelectorAll(".page-shell .grid.grid-cols-2").forEach(function(g){
       if (g.textContent.indexOf("国考专题页") > -1) g.classList.add("yc-grid-3");
