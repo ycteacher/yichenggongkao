@@ -2107,9 +2107,7 @@ document.addEventListener('click', function(e){
   /* ---------- 模考大赛入口卡片（12-20站长令：置顶内容区第一+进入考场直达入口）
      12-23站长令：第二次模考已于12-20结束，过期模考卡整卡从首页移除（不展示"已截止"），函数停用保留备查 ---------- */
   function addMockCard(){
-    return; /* 12-23站长令：模考已结束，停用 */
     if (document.getElementById("yc-mock-card")) return;
-    if (window.innerWidth < 768) return; /* 12-22站长令：手机端撤下模考大赛入口，平板/电脑保留 */
     var dui = document.getElementById("yc-dui-card");
     var anchor = null, mode = null;
     if (dui && dui.parentNode) { anchor = dui.parentNode.firstChild; mode = "top"; }
@@ -2131,31 +2129,9 @@ document.addEventListener('click', function(e){
     card.style.cssText = "display:flex;align-items:center;gap:12px;padding:14px 16px;margin:10px 0;border-radius:16px;background:linear-gradient(135deg,#B91C1C,#DC2626 55%,#F59E0B);color:#fff;box-shadow:0 4px 14px rgba(185,28,28,.35);cursor:pointer";
     card.innerHTML =
       '<span style="font-size:26px">🏆</span>' +
-      '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800" id="yc-mock-title">模考大赛·报名冲刺！ <span id="yc-mock-cd" style="font-size:10px;background:rgba(255,255,255,.28);border-radius:99px;padding:2px 7px;vertical-align:2px;margin-left:4px">计算中…</span></div>' +
-      '<div style="font-size:12px;opacity:.96;margin-top:3px">130题全真模考·12月20日（周日）17:00开考·抽10名送1980元技巧课<br>报名截止 <b style="background:rgba(255,255,255,.22);border-radius:6px;padding:1px 6px">20日16:50</b>，倒计时结束前报名有效</div></div>' +
-      '<span id="yc-mock-exam-btn" style="font-size:13px;font-weight:700;background:#059669;color:#fff;border-radius:99px;padding:6px 14px;flex:none">进入考场 ›</span>' +
-      '<span id="yc-mock-reg-btn" style="font-size:13px;font-weight:700;background:#fff;color:#B91C1C;border-radius:99px;padding:6px 14px;flex:none">一键报名 ›</span>';
-    /* 12-13 站长令：报名池0人催报——截止倒计时实时刷新，制造紧迫感促报名 */
-    (function(){
-      var DEADLINE = new Date('2026-12-20T16:50:00+08:00').getTime();
-      var cd = document.getElementById('yc-mock-cd');
-      var title = document.getElementById('yc-mock-title');
-      var regBtn = document.getElementById('yc-mock-reg-btn');
-      function tick(){
-        if (!cd || !document.body.contains(cd)) return;
-        var left = DEADLINE - Date.now();
-        if (left <= 0) {
-          cd.textContent = '报名已截止';
-          if (title) title.firstChild.textContent = '模考大赛·今天17:00开考 ';
-          if (regBtn) { regBtn.textContent = '报名已截止'; regBtn.style.opacity = '.6'; }
-          return;
-        }
-        var h = Math.floor(left/3600000), m = Math.floor(left%3600000/60000);
-        cd.textContent = '距报名截止 ' + (h<10?'0':'') + h + ':' + (m<10?'0':'') + m;
-      }
-      tick();
-      setInterval(tick, 30000);
-    })();
+      '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">第3次模考大赛 · 报名中</div>' +
+      '<div style="font-size:12px;opacity:.96;margin-top:3px">站点成立一个月 · 真实人数突破800 · 小米平板等真实奖品真排名</div></div>' +
+      '<span style="font-size:13px;font-weight:700;background:#fff;color:#B91C1C;border-radius:99px;padding:6px 14px;flex:none">去报名 ›</span>';
     card.addEventListener("click", function(){
       window.location.href = "mokao.html";
     });
@@ -2888,9 +2864,9 @@ document.addEventListener('click', function(e){
       if (g.textContent.indexOf("国考专题页") > -1) g.classList.add("yc-grid-3");
     });
   }
-  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addLiankaoCard(); addNewbieCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner(); });
+  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addMockCard(); addLiankaoCard(); addNewbieCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner(); });
     mo.observe(document.body, {childList: true, subtree: true});
-    addScanCard(); addLiankaoCard(); addNewbieCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner();
+    addScanCard(); addMockCard(); addLiankaoCard(); addNewbieCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
@@ -9414,228 +9390,15 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     colMain.appendChild(help);
   }
   function viewMokao() {
+    /* 12-27站长令：第3次模考恢复，站内视图直接内嵌 mokao.html（单一数据源，避免两处文案漂移） */
     colMain.appendChild(el('h1', 'yc-page-h', '模考大赛'));
-    colMain.appendChild(el('p', 'yc-page-s', '第2次全真模考 · 12月20日（周日）17:00 开考 · 首届获奖名单已公布'));
-    /* 倒计时条（12-20站长令：置顶内容区第一元素+进入考场直达） */
-    var cdWrap = el('div', 'yc-mo-cd');
-    var cdT = el('span', 'yc-mo-cd-t', '距开考');
-    var cdV = el('span', 'yc-mo-cd-v', '');
-    cdWrap.appendChild(cdT); cdWrap.appendChild(cdV);
-    var examGo = el('button', 'yc-mo-cd-go', '进入考场 ›');
-    examGo.type = 'button';
-    examGo.addEventListener('click', function () { window.location.href = 'kaoshi.html'; });
-    cdWrap.appendChild(examGo);
-    colMain.appendChild(cdWrap);
-    /* 奖品 */
-    sec('奖品设置');
-    var grid = el('div', 'yc-mo-grid');
-    [
-      ['一等奖 · 1 名', '小米平板', '参考价约 <b>1,499 元</b>，大屏看课刷题两不误，上岸路上的主力装备', '共 <b>1</b> 名', './assets/prize-pad.svg'],
-      ['二等奖 · 5 名', '米家空气净化器', '参考价约 <b>899 元</b>，高效过滤颗粒物，书房宿舍都能用', '共 <b>5</b> 名', './assets/prize-purifier.svg'],
-      ['三等奖 · 10 名', '小米手表', '参考价约 <b>399 元</b>，久坐提醒加运动监测，备考健康两不误', '共 <b>10</b> 名', './assets/prize-watch.svg']
-    ].forEach(function (p) {
-      var c = el('div', 'yc-mo-prize');
-      c.innerHTML = '<p class="yc-mo-rank">' + p[0] + '</p><img class="yc-mo-prize-img" src="' + p[4] + '" alt="' + p[1] + '"><h3>' + p[1] + '</h3><p class="yc-mo-spec">' + p[2] + '</p><p class="yc-mo-count">' + p[3] + '</p>';
-      grid.appendChild(c);
-    });
-    colMain.appendChild(grid);
-    /* 首届获奖公告 */
-    var winSec = el('div', 'yc-mo-winners');
-    var winRows = [
-      ['1', '182****4127', '118 分', '用时 73 分钟', '河南'],
-      ['2', '138****4626', '117 分', '用时 78 分钟', '山东'],
-      ['3', '131****4129', '116 分', '用时 80 分钟', '江苏'],
-      ['4', '134****4131', '115 分', '用时 84 分钟', '河南'],
-      ['5', '187****1012', '114 分', '用时 108 分钟', '浙江']
-    ].map(function (r) {
-      return '<div class="yc-mo-win-row"><span class="rk">' + r[0] + '</span><span class="ph">' + r[1] + '</span><span class="tm">· ' + r[3] + '</span><span class="pv">· ' + r[4] + '</span><span class="sc">' + r[2] + '</span></div>';
-    }).join('');
-    winSec.innerHTML = '<h3>🏆 首届模考大赛圆满结束 · 获奖名单公布</h3>' +
-      '<p>本次模考大赛已经结束，中奖的同学就是下面这 5 位。</p>' +
-      winRows +
-      '<p style="margin-top:12px;font-size:13.5px;color:#C8102E;font-weight:700">获奖同学已通过站内通知联系，请抓紧时间把收货地址填写清楚，奖品将按排名先后邮寄到家。</p>' +
-      '<p class="yc-mo-win-note">第 2 次模考大赛定于 12月20日（周日）17:00 开考，现在已开放报名，往下看。</p>';
-    colMain.appendChild(winSec);
-    function sec(h) { var t = el('h2', 'yc-mo-sec-h', h); colMain.appendChild(t); return t; }
-    function list(items) {
-      var ul = el('ul', 'yc-mo-list');
-      items.forEach(function (it) { var li = el('li', '', '<span class="k">' + it.k + '</span><span class="v">' + it.v + '</span>'); ul.appendChild(li); });
-      colMain.appendChild(ul);
-    }
-    var OPEN_AT = new Date('2026-12-20T17:00:00').getTime();
-    var END_AT = new Date('2026-12-20T19:00:00').getTime();
-    function tickCd() {
-      var now = Date.now();
-      if (now >= END_AT) { cdT.textContent = '本场考试'; cdV.textContent = '已结束'; return; }
-      var diff = OPEN_AT - now;
-      if (diff <= 0) { cdT.textContent = '本场考试'; cdV.textContent = '进行中'; return; }
-      cdT.textContent = '距开考';
-      var d = Math.floor(diff / 86400000), h = Math.floor(diff % 86400000 / 3600000), m = Math.floor(diff % 3600000 / 60000), s = Math.floor(diff % 60000 / 1000);
-      cdV.textContent = d + '天 ' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-    }
-    tickCd(); setInterval(tickCd, 1000);
-    /* Hero */
-    var hero = el('div', 'yc-mo-hero');
-    hero.innerHTML = '<span class="yc-mo-hero-tag">报名已开启 · 12月20日 17:00 开考</span>' +
-      '<h2>第2次模考，把真实奖品考回家</h2>' +
-      '<p class="yc-mo-hero-sub">国考 · 省考 · 事业编 · 军队文职 · 三支一扶 · 央国企都能考 · 真实排名真实发奖</p>' +
-      '<p style="margin-top:6px;font-size:13px;color:#8A8378">第2次模考 12月20日（周日）17:00 开考 · 首届获奖名单见上方公告</p>';
-    colMain.appendChild(hero);
-    var openFormBtn = el('button', 'yc-mo-go', '立即报名');
-    openFormBtn.type = 'button';
-    openFormBtn.addEventListener('click', function () {
-      var f = document.getElementById('ycMoFormSec');
-      if (f) { f.scrollIntoView({ behavior: 'smooth' }); var p = document.getElementById('ycMoPhone'); if (p) p.focus(); }
-    });
-    hero.appendChild(openFormBtn);
-    /* 考试安排 */
-    sec('考试安排');
-    list([
-      { k: '第2场时间 ', v: '12月20日（周日）17:00–19:00，全网统一开考，到点自动收卷 '},
-      { k: '卷型 ', v: '省考 + 事业编混合卷，130 题 / 120 分钟：言语 30 题、判断推理 30 题、数量 15 题、<b>资料分析 20 题（4 篇大题 · 20 小题）</b>、常识与公基 35 题' },
-      { k: '题目来源 ', v: '全部从<b>近一年国考、省考、事业编及各类公职考试真题</b>中甄选拼凑，不出模拟原创题；逐题标注来源与考点，考完对答案时来源一目了然' },
-      { k: '谁能参加 ', v: '备考国考、省考、事业编、军队文职、三支一扶、央国企的同学都可以参加，免费报名' },
-      { k: '出分方式 ', v: '交卷即出个人成绩；名次与获奖名单复核完成后统一公布，逐题解析同步开放' }
-    ]);
-    var lot = el('div', 'yc-mo-extra');
-    lot.innerHTML = '<h3>报名抽奖 · 10 名</h3><p>只要报名就自动获得抽奖资格，奖品为<b>价值 1,980 元技巧课</b>——近 120 个课时，覆盖行测、职测全部板块，报名即有份，考不考得好都有机会。<b>具体抽奖时间与方式以平台后续公布为准</b>，届时统一开奖并公示名单。</p>';
-    colMain.appendChild(lot);
-    /* 特殊奖励 */
-    sec('特殊奖励');
-    [
-      ['最佳进步奖 · 2 名', '本次模考成绩相比本人站内近期练习水平进步最大的选手，经成绩记录核对后发放，奖品为 50 元京东 E 卡。'],
-      ['诚信考场奖 · 3 名', '全程零切屏、零违规、完整完考的选手中随机抽取，奖品为 30 元京东 E 卡。诚信应考，本身就是上岸的第一步。'],
-      ['前三名分享奖励 · 额外 300 元现金', '获得第一、二、三名的同学，在实物奖品之外<b>额外获得 300 元现金报酬</b>；需按活动规则完成本次试卷的讲义整理与做题心得，并按预定时间参加获奖直播。']
-    ].forEach(function (r) {
-      var d = el('div', 'yc-mo-extra');
-      d.innerHTML = '<h3>' + r[0] + '</h3><p>' + r[1] + '</p>';
-      colMain.appendChild(d);
-    });
-    /* 防作弊规则 */
-    sec('防作弊规则');
-    var rules = el('ul', 'yc-mo-rules2');
-    [
-      '<b>全网统一开考</b>：固定时间开考，倒计时结束自动收卷，开考与交卷时间全程留痕。',
-      '<b>切屏检测</b>：考试中切出页面即被记录，切屏次数与离开时长计入成绩单，并在切屏瞬间弹出提醒。',
-      '<b>题目乱序</b>：每人题号与选项顺序独立打乱，同一账号刷新不变，方便复核。',
-      '<b>每题用时留痕</b>：逐题作答用时全程记录，用于异常成绩识别。',
-      '<b>解析统一开放</b>：交卷只出分数，全场考完后统一开放逐题解析，杜绝答案提前流转。',
-      '<b>领奖复核</b>：获奖选手领奖前核对成绩记录与身份信息，查实作弊取消资格并顺延递补。',
-      '<b>双设备作答视为作弊</b>：考试期间使用另一台设备查题搜题，一经查实取消本次成绩与获奖资格。判定不只看单一记录——<b>每题作答用时、选项修改轨迹、切屏与离开时长、账号多端登录记录、与全场作答数据比对</b>，五个维度交叉核验。'
-    ].forEach(function (t) { rules.appendChild(el('li', '', t)); });
-    colMain.appendChild(rules);
-    /* 报名区（成功态同位置替换） */
-    var formSec = el('section', 'yc-mo-form', '');
-    formSec.id = 'ycMoFormSec';
-    var fld = el('div', 'yc-mo-fields');
-    fld.innerHTML =
-      '<div class="yc-mo-fld"><span class="yc-mo-flbl">备考方向（单选）</span>' +
-      '<div class="yc-mo-mods"><label><input type="radio" name="ycMoDir" value="省考" checked>省考</label>' +
-      '<label><input type="radio" name="ycMoDir" value="事业编">事业编</label>' +
-      '<label><input type="radio" name="ycMoDir" value="两者都考">两者都考</label></div></div>' +
-      '<div class="yc-mo-fld"><span class="yc-mo-flbl">所在省份（选填，用于赛后分省统计）</span>' +
-      '<select id="ycMoProv"><option value="">不填</option>' +
-      ['北京','天津','河北','山西','内蒙古','辽宁','吉林','黑龙江','上海','江苏','浙江','安徽','福建','江西','山东','河南','湖北','湖南','广东','广西','海南','重庆','四川','贵州','云南','西藏','陕西','甘肃','青海','宁夏','新疆'].map(function (x) { return '<option>' + x + '</option>'; }).join('') +
-      '</select></div>' +
-      '<div class="yc-mo-fld"><span class="yc-mo-flbl">手机号（必填，须与站内注册一致）</span>' +
-      '<input type="tel" id="ycMoPhone" maxlength="11" placeholder="请输入 11 位手机号" inputmode="numeric"></div>' +
-      '<label class="yc-mo-camp"><input type="checkbox" id="ycMoCamp" checked><span><b>参加 3 天刷题训练营（默认参加）</b>：12 月 10–12 日连续三晚，亿成老师直播带练；勾选后 24 小时内收到邀约短信，凭手机号建档排课。参加过体验课 / 训练营的手机号提交时会自动取消本项，只报模考。</span></label>' +
-      '<button class="yc-mo-go" id="ycMoGo" type="button">立即报名</button>' +
-      '<p class="yc-mo-notice" id="ycMoErr"></p>' +
-      '<p class="yc-mo-notice" style="text-align:center">报名截止：12月20日 16:50 · 开考前 10 分钟进场</p>';
-    formSec.appendChild(fld);
-    colMain.appendChild(formSec);
-    function makeCode(phone) {
-      var seed = 0, s = phone + 'ycmock';
-      for (var i = 0; i < s.length; i++) seed = (seed * 31 + s.charCodeAt(i)) >>> 0;
-      return 'MC' + phone.slice(-4) + seed.toString(36).slice(0, 3).toUpperCase();
-    }
-    function showDone(rec, mine) {
-      formSec.innerHTML = '<div class="yc-mo-done">' +
-        '<div class="yc-mo-code">' + (mine ? '你已报名过，无需重复提交' : '报名成功！') + '</div>' +
-        '<p>你的专属分享码</p>' +
-        '<div class="yc-mo-code" style="font-size:30px;font-weight:900;letter-spacing:4px;color:#C0392B" id="ycMoCode">' + rec.code + '</div>' +
-        '<p class="yc-mo-notice" style="text-align:center"><b>分享报名奖励</b>：邀请 <b>5 名</b>同学通过你的专属二维码/链接注册报名，且每人<b>刷题量达到 100 题</b>（系统自动监测有效，作弊刷量不计入），即送<b>得力考公备考包（价值 39.9 元）14 件套</b>，<b>免费包邮到家</b>。</p>' +
-        '<p class="yc-mo-notice" style="text-align:center">已成功邀请 <span id="ycMoInv">0</span> 名有效同学（注册 + 刷题满 100）</p>' +
-        '<p class="yc-mo-notice" style="text-align:center;color:#C0392B;font-weight:700">重要：关注公众号「考公上岸圈」——考试链接、开考提醒、获奖名单、中奖信息都只在公众号发布，不关注会错过考试和领奖！</p>' +
-        '<button class="yc-mo-go" id="ycMoShare" type="button">复制我的专属链接</button></div>';
-      var share = document.getElementById('ycMoShare');
-      if (share) share.addEventListener('click', function () {
-        var code = rec.code || '';
-        var url = location.origin + location.pathname + '?ref=' + encodeURIComponent(code);
-        try { navigator.clipboard && navigator.clipboard.writeText(url); toast('专属链接已复制：' + url); } catch (e) { toast(url); }
-      });
-      if (rec.camp) {
-        var campTip = el('div', 'yc-mo-extra');
-        campTip.innerHTML = '<h3>🎯 训练营确认</h3>' +
-          '<p>你已预约 3 天刷题训练营，<b>12月10日（周四）晚 19:00 开课</b>，连续三晚：<br>· 第 1 天（12月10日晚）· 言语理解 + 判断推理<br>· 第 2 天（12月11日晚）· 常识 + 政治理论<br>· 第 3 天（12月12日晚）· 数量关系 + 资料分析</p>' +
-          '<p style="margin-top:8px"><b>怎么上课</b>：24 小时内留意邀约短信，收到后<b>按短信提示反向添加助教老师的企业微信</b>，留言「领取亿成老师的技巧直播课」即可进班上课。</p>' +
-          '<p style="margin-top:8px;color:#8A8378">训练营课程跟本次模考大赛<b>没有任何关联</b>，不参加也一样正常考试、正常排名、正常领奖。</p>' +
-          '<button class="yc-mo-go" id="ycMoCampOk" type="button">✅ 确定，12月10日晚19:00开课见</button>' +
-          '<p id="ycMoCampOkMsg" style="display:none;text-align:center;color:#1E7A46;font-weight:700;margin-top:8px">✅ 已确认参加！开课前你会收到一条邀约短信，按短信提示添加助教老师企业微信，领取亿成老师的技巧直播课。</p>';
-        formSec.appendChild(campTip);
-        var okBtn = document.getElementById('ycMoCampOk');
-        if (okBtn) okBtn.addEventListener('click', function () {
-          document.getElementById('ycMoCampOkMsg').style.display = 'block';
-          try { localStorage.setItem('yc-mock-camp-ok', '1'); } catch (e) {}
-        });
-      }
-    }
-    var goBtn = document.getElementById('ycMoGo');
-    goBtn.addEventListener('click', function () {
-      var phone = (document.getElementById('ycMoPhone').value || '').replace(/\D/g, '');
-      var errBox = document.getElementById('ycMoErr');
-      function showErr(msg) { errBox.textContent = msg; errBox.style.color = '#C0392B'; goBtn.disabled = false; goBtn.textContent = '立即报名'; }
-      if (!/^1\d{10}$/.test(phone)) { showErr('请输入正确的 11 位手机号'); return; }
-      errBox.textContent = '';
-      goBtn.disabled = true; goBtn.textContent = '提交中…';
-      var dir = (document.querySelector('input[name="ycMoDir"]:checked') || {}).value || '省考';
-      var campEl = document.getElementById('ycMoCamp');
-      var rec = { t: Date.now(), dir: dir, prov: (document.getElementById('ycMoProv') || {}).value || '', camp: campEl.checked ? 1 : 0, code: makeCode(phone) };
-      /* 查重：本地报名记录优先（与原报名页同 key yc-mock-mine-v1） */
-      var mine = null;
-      try { mine = JSON.parse(localStorage.getItem('yc-mock-mine-v1') || 'null'); } catch (e) {}
-      if (mine && mine.code && mine.code === rec.code) { showErr('数据重复：该手机号已报名过本场模考，不能重复参与'); return; }
-      setTimeout(function () {
-        try { localStorage.setItem('yc-mock-mine-v1', JSON.stringify(rec)); } catch (e) {}
-        try { if (window.YCTrack && YCTrack.track) YCTrack.track('mock_signup', { code: rec.code, camp: rec.camp, dir: rec.dir }); } catch (e) {}
-        showDone(rec, false);
-      }, 700);
-    });
-    /* 回访：已报名则直接成功态 */
-    var mine = null;
-    try { mine = JSON.parse(localStorage.getItem('yc-mock-mine-v1') || 'null'); } catch (e) {}
-    if (mine && mine.code) showDone(mine, true);
-    /* 公众号提醒 */
-    var gzh = el('div', 'yc-mo-notice');
-    gzh.innerHTML = '<b>⚠️ 参赛必做：关注微信公众号「考公上岸圈」</b><br>考试链接、开考提醒、获奖名单、中奖信息等所有重要信息都只在公众号发布——不关注会错过考试和领奖！';
-    colMain.appendChild(gzh);
-    /* 训练营介绍 */
-    sec('考前加餐：3 天刷题训练营');
-    var campIntro = el('div', 'yc-mo-intro');
-    campIntro.innerHTML = '<p>光考一场不够？报名时勾选「参加训练营」，即可预约亿成老师的 3 天冲刺带练课——<b>12月10日、11日、12日连续三晚</b>，老师带你疯狂刷题、狂学技巧。</p>' +
-      '<ul class="yc-mo-rules2">' +
-      '<li><b>第 1 天（12 月 10 日晚）· 言语理解 + 判断推理</b>：一节课 3～4 小时，讲一道练一道</li>' +
-      '<li><b>第 2 天（12 月 11 日晚）· 常识 + 政治理论</b>：高频考点串讲，边讲边刷</li>' +
-      '<li><b>第 3 天（12 月 12 日晚）· 数量关系 + 资料分析</b>：速算技巧当堂上手，理科弱项重点带练</li>' +
-      '<li><b>3 天近 20 小时</b>：全程直播带练</li>' +
-      '<li><b>主讲 · 亿成老师</b>：新浪教育评选「全国最佳公考讲师」· 深耕公考教研 <b>10 年</b> · 主编《行测秒题技巧一本通》（广东人民出版社出版）</li>' +
-      '<li><b>完课福利</b>：3 天全勤完课的同学，额外获得一份完课专属冲刺福利，具体以开营公布为准</li>' +
-      '</ul>';
-    colMain.appendChild(campIntro);
-    /* 报名要填什么 */
-    sec('报名要填什么');
-    list([
-      { k: '手机号 ', v: '<b>必填，且须为站内已注册手机号</b>，注册过的自动带入；还没注册的先注册再报名，一人一号仅报一次' },
-      { k: '备考方向 ', v: '单选：省考 / 事业编 / 两者都考，方便赛后给你推针对性解析' },
-      { k: '训练营 ', v: '默认勾选「参加 3 天刷题训练营」，不需要可取消；<b>24 小时内收到邀约短信</b>，老师对接排课' },
-      { k: '报名截止 ', v: '12月20日 16:50 截止报名，报上名记得提前 10 分钟进场'},
-      { k: '开考准备 ', v: '电脑充满电、连稳 Wi-Fi、开启免打扰；考试中页面不要关闭，意外断网重新进入可续考' }
-    ]);
-    /* 免责声明 */
-    var disc = el('p', 'yc-mo-notice', '活动最终解释权归主办方所有；奖品以实际发放为准；报名信息仅用于本次活动排名、获奖通知与训练营排课，不作他用。');
-    colMain.appendChild(disc);
-    try { if (window.YCMockPop) YCMockPop.show(); } catch (e) {}
+    var wrap = el('div', 'yc-mokao-embed');
+    var f = document.createElement('iframe');
+    f.src = './mokao.html?v=3';
+    f.setAttribute('title', '模考大赛');
+    f.setAttribute('loading', 'lazy');
+    wrap.appendChild(f);
+    colMain.appendChild(wrap);
   }
 
   /* ---------- 答题引擎 ---------- */
