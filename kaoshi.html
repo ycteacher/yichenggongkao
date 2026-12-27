@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>第二次模考大赛（12·20）· 考场</title>
+<title>第3次模考大赛（1·2）· 考场</title>
 <meta name="robots" content="noindex">
 <script src="../js/flags.js?v=1"></script><!-- P0 功能开关 -->
 <script src="../assets/yc-action.js?v=1"></script><!-- P0：交卷写 ycAct('mock')，首页今日动作卡亮起 -->
@@ -119,14 +119,14 @@ input[type=tel]:focus { outline:none; border-color:var(--main); }
   <!-- 顶部倒计时 + 开始考试 -->
   <div id="mockBar" class="card" style="margin-top:12px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;border:2px solid #e0562a;background:#fff7f2">
     <div style="min-width:0">
-      <div style="font-size:15px;font-weight:800;color:#c2410c">第二次模考大赛 · 已开考（不限时，做完为止）</div>
+      <div style="font-size:15px;font-weight:800;color:#c2410c">第3次模考大赛 · 报名中（1月2日 周六 19:00 开考）</div>
       <div style="font-size:13px;color:#7c6a5e;margin-top:2px">距开考还有 <b id="mockCd" style="font-size:20px;color:#e0562a;letter-spacing:1px">--:--:--</b></div>
     </div>
-    <button id="mockStartBtn" class="btn" style="font-size:17px;padding:12px 26px;background:#e0562a;border:none;color:#fff;border-radius:10px;font-weight:800;box-shadow:0 4px 12px rgba(224,86,42,.35)">开始考试</button>
+    <button id="mockStartBtn" class="btn" style="font-size:17px;padding:12px 26px;background:#e0562a;border:none;color:#fff;border-radius:10px;font-weight:800;box-shadow:0 4px 12px rgba(224,86,42,.35)">去报名</button>
   </div>
   <script>
   (function(){
-    var START_MS = new Date('2026-12-20T17:00:00+08:00').getTime();
+    var START_MS = new Date('2027-01-02T19:00:00+08:00').getTime();
     var btn = document.getElementById('mockStartBtn'), cd = document.getElementById('mockCd');
     function pad(n){ return (n<10?'0':'')+n; }
     function tick(){
@@ -141,33 +141,17 @@ input[type=tel]:focus { outline:none; border-color:var(--main); }
       cd.textContent = pad(h)+':'+pad(m)+':'+pad(sec);
     }
     tick(); setInterval(tick, 1000);
+    /* 12-28站长令：第2次模考考场下线，本页改为第3次模考预告+报名入口；新卷就位前不开放进场 */
     btn.addEventListener('click', function(){
-      if (Date.now() < START_MS) {
-        /* 管理员开考前可进场看卷（预览模式）；普通学生维持原提示 */
-        if (isAdmin()) {
-          var g0 = document.getElementById('gate');
-          g0.classList.remove('hide');
-          try { g0.scrollIntoView({behavior:'smooth', block:'center'}); } catch(e) {}
-          var ph0 = document.getElementById('phone');
-          if (ph0 && !ph0.value) ph0.focus();
-          return;
-        }
-        alert('还没到开考时间，今天 17:00 准时开考，先去刷题热热身');
-        return;
-      }
-      var gate = document.getElementById('gate');
-      gate.classList.remove('hide');
-      try { gate.scrollIntoView({behavior:'smooth', block:'center'}); } catch(e) {}
-      var ph = document.getElementById('phone');
-      if (ph && !ph.value) ph.focus();
+      window.location.href = 'mokao.html#baoming';
     });
   })();
   </script>
 
   <!-- 进场 -->
   <div id="gate" class="card hide">
-    <h1>第二次模考大赛（12·20）</h1>
-    <p class="muted" style="margin-top:6px">国考标准卷 · 130题 · 交卷即出分<br>已取消时间限制，随时进场，做完为止</p>
+    <h1>第3次模考大赛（1·2）</h1>
+    <p class="muted" style="margin-top:6px">1月2日（周六）19:00 开考 · 交卷即出分<br>新卷开考前本页不开放进场</p>
     <input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="输入报名手机号进入考场">
     <div id="gateErr" class="err"></div>
     <button id="gateGo" class="btn">进入考场</button>
@@ -178,7 +162,7 @@ input[type=tel]:focus { outline:none; border-color:var(--main); }
   <div id="wait" class="card cd-box hide">
     <h2>已进场 · 等待开考</h2>
     <div class="cd-num" id="waitCd">--:--:--</div>
-    <p class="muted" style="margin-top:10px"><time datetime="2026-12-20T17:00:00+08:00">今天 17:00</time> 准时开考，本页到点自动进入答题。<br>开考后共用 120 分钟，请提前安排好环境，考试期间尽量不要切出页面。</p>
+    <p class="muted" style="margin-top:10px"><time datetime="2027-01-02T19:00:00+08:00">1月2日 19:00</time> 准时开考，本页到点自动进入答题。<br>开考后共用 120 分钟，请提前安排好环境，考试期间尽量不要切出页面。</p>
   </div>
 
   <!-- 考试中 -->
@@ -274,11 +258,11 @@ function paperDecode() {
   return JSON.parse(new TextDecoder('utf-8').decode(u));
 }
 /* ===== 常量 ===== */
-var START = new Date('2026-12-20T17:00:00+08:00').getTime();
-var END   = new Date('2026-12-20T19:00:00+08:00').getTime();
-/* 1220名单同步故障补偿：受影响考生单独延40分钟收卷 */
-var EXTEND_MIN = {"15396310789":40,"17277355699":40,"18955936727":40,"15135388270":40,"15110262129":40,"17656257066":40,"15660437806":40,"18035995547":40,"15762279642":40};
-var EXTEND_CUTOFF = new Date('2026-12-20T17:35:00+08:00').getTime();
+var START = new Date('2027-01-02T19:00:00+08:00').getTime();
+var END   = new Date('2027-01-02T21:00:00+08:00').getTime();
+/* 1220名单同步故障补偿：受影响考生单独延40分钟收卷（第3次暂无延考名单） */
+var EXTEND_MIN = {};
+var EXTEND_CUTOFF = new Date('2027-01-02T19:35:00+08:00').getTime();
 var enteredAt = 0;
 /* 1220 19:04 站长令：取消时间限制，所有人随时进场做完为止 */
 function endFor(ph){ return Infinity; }
