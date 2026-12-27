@@ -73,8 +73,17 @@
   .prize { margin-top: var(--gap-m); }
   .prize .rank { font-size: 14px; letter-spacing: 2px; color: var(--accent); }
   .prize h3 { font-size: 20px; margin-top: 2px; }
-  .prize .figure { margin-top: var(--gap-s); }
-  .prize img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .prize .figure {
+    margin-top: var(--gap-s);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .prize .figure img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .prize .figure.img-cover img { object-fit: cover; }
   .prize .spec { margin-top: var(--gap-s); font-size: 15px; color: var(--sub); }
   .prize .spec strong { color: var(--ink); font-size: 17px; }
   .prize .count { margin-top: 4px; font-size: 15px; }
@@ -283,6 +292,14 @@
     .prizes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
     .prize + .prize { margin-top: 0; }
   }
+  /* ===== 电脑端比例修正：hero 放大、版心呼吸感、奖品图统一 4:3 ===== */
+  @media (min-width: 1024px) {
+    .hero img { max-height: 480px; }
+    section { padding: 26px 30px; }
+    .title-block { padding: 24px 30px 12px; }
+    h2 { font-size: 24px; }
+    .prize h3 { font-size: 21px; }
+  }
 </style>
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=11"></script><!-- 埋点层：报名成功写 mock_signup 台账事件 -->
 <link rel="stylesheet" href="./assets/yc-pc-frame.css?v=3">
@@ -321,7 +338,7 @@
 
 <div class="hero" data-image-unit data-image-state="available">
   <span class="hero-badge">报名已开启</span>
-  <img src="./assets/prize-pad.svg"
+  <img src="./assets/prize-pad.jpg"
        alt="一等奖奖品：小米平板" fetchpriority="high">
 </div>
 
@@ -415,8 +432,8 @@
     <div class="prize" data-image-unit data-image-state="available">
       <p class="rank">一等奖 · 1 名</p>
       <h3>小米平板</h3>
-      <div class="figure" data-image-region>
-        <img src="./assets/prize-pad.svg" alt="一等奖奖品：小米平板" loading="lazy" decoding="async">
+      <div class="figure img-cover" data-image-region>
+        <img src="./assets/prize-pad.jpg" alt="一等奖奖品：小米平板" loading="lazy" decoding="async">
       </div>
       <p class="spec">参考价约 <strong>1,499 元</strong>，大屏看课刷题两不误，上岸路上的主力装备</p>
       <p class="count">共 <b>1</b> 名</p>
@@ -425,7 +442,7 @@
       <p class="rank">二等奖 · 5 名</p>
       <h3>米家空气净化器</h3>
       <div class="figure" data-image-region>
-        <img src="./assets/prize-purifier.svg" alt="二等奖奖品：米家空气净化器" loading="lazy" decoding="async">
+        <img src="./assets/prize-purifier.jpg" alt="二等奖奖品：米家空气净化器" loading="lazy" decoding="async">
       </div>
       <p class="spec">参考价约 <strong>899 元</strong>，高效过滤颗粒物，书房宿舍都能用</p>
       <p class="count">共 <b>5</b> 名</p>
@@ -434,7 +451,7 @@
       <p class="rank">三等奖 · 10 名</p>
       <h3>小米手表</h3>
       <div class="figure" data-image-region>
-        <img src="./assets/prize-watch.svg" alt="三等奖奖品：小米手表" loading="lazy" decoding="async">
+        <img src="./assets/prize-watch.jpg" alt="三等奖奖品：小米手表" loading="lazy" decoding="async">
       </div>
       <p class="spec">参考价约 <strong>399 元</strong>，久坐提醒加运动监测，备考健康两不误</p>
       <p class="count">共 <b>10</b> 名</p>
