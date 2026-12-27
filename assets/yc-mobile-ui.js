@@ -147,9 +147,9 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     var bar = el('button', 'ycmb-mock-bar');
     bar.type = 'button';
     bar.innerHTML = '<span class="ic">🏆</span>' +
-      '<span class="tx"><b>第3次模考大赛 · 报名中 <span class="cd">…</span></b>' +
+      '<span class="tx"><b>第3次模考大赛 · 现在开始报名啦 <span class="cd">…</span></b>' +
       '<span class="sub">1月2日（周六）19:00开考 · 小米平板等真实奖品真排名</span></span>' +
-      '<span class="btn-go">报名 ›</span>';
+      '<span class="btn-go">立即报名 ›</span>';
     (function () {
       var OPEN_AT = new Date('2027-01-02T19:00:00+08:00').getTime();
       var cd = bar.querySelector('.cd');
@@ -222,6 +222,9 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
 
     /* 积分商城横条已撤（12-23站长令：首页不放，入口在「我的」页工具与手册组） */
 
+    /* 12-27晚站长令：第3次模考横条置顶（原排在打卡卡下方不够显眼，提到首页最顶、打卡大卡上方） */
+    home.appendChild(buildMockBar());
+
     /* 打卡大卡 */
     var card = el('div', 'ycmb-checkin-card');
     card.innerHTML = '<div class="ycmb-ck-top"><div class="ycmb-ck-left">' +
@@ -238,9 +241,6 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     refs.ringTxt = card.querySelector('.ycmb-ring-txt b');
     refs.ckBtn = card.querySelector('.ycmb-ck-btn');
     refs.ckBtn.addEventListener('click', doCheckin);
-
-    /* 12-27站长令：第3次模考恢复——模考横条置顶（打卡大卡下方、今日动作上方，与12-20置顶令一致） */
-    home.appendChild(buildMockBar());
 
     /* P0：今日动作卡 6 张 + 内测名额进度条（2026-12-22 站长拍板，与 PC 首页同源数据 yc-action-daily-v1 / textdb ycgk-reg-v1） */
     if (window.YC_FLAGS && YC_FLAGS.homeActions) {

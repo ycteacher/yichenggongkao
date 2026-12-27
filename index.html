@@ -293,9 +293,9 @@
     <link rel="stylesheet" href="./assets/yc-fourtab.css?v=1">
         <link href="./assets/material-icons.css?v=1" rel="stylesheet">
     <!-- 手机端/平板 UI 重构 v1：仅 ≤1023px 生效，PC 零影响（施工约束：独立文件，index.html 仅此两行） -->
-    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=13">
+    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=14">
     <link rel="stylesheet" href="./assets/yc-xczc.css?v=1"><!-- 行测/职测切换条样式 v1 -->
-    <script src="./assets/yc-mobile-ui.js?v=17" defer></script>
+    <script src="./assets/yc-mobile-ui.js?v=18" defer></script>
     <script>
     /* base.js 走 COS（国内秒下），失败回退本站；顶层代码自带 DOM 就绪判断，异步执行安全 */
     (function(){
@@ -6947,6 +6947,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     '.yc-hero-mini .mini-tx b{display:block;font-size:17px;font-weight:800;color:#1F2937;line-height:1.3}',
     '.yc-hero-mini button{margin:0}',
     '@media(max-width:900px){.yc-hero-mini{grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%}}',
+    /* 12-27晚站长令：模考横条报名按钮呼吸动效（应用首页+落地页共用） */
+    '@keyframes ycMockGoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}',
+    '.yc-mock-go{animation:ycMockGoPulse 1.6s ease-in-out infinite}',
     '@media(max-width:900px){.yc-landing .yc-hero{padding:48px 0 34px}.yc-landing .yc-hero-in{flex-direction:column;justify-content:flex-start;gap:28px}.yc-landing .yc-hero-l{flex:1 1 auto;text-align:center;margin:0 auto}.yc-landing .yc-hero .yc-hero-ctas{justify-content:center}.yc-landing .yc-hero-glow{max-width:70vw;max-height:70vw;width:300px;height:300px}}',
     /* 落地页下方功能区（项目总监接手 2026-12-11：cardsBelow>0，照BALA首页全量功能入口） */
     /* 12-18站长令：上下统一纯白，去掉分隔线色差接缝 */
@@ -8221,6 +8224,34 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     hero.querySelectorAll('.yc-hero-mini button').forEach(function (b) {
       b.addEventListener('click', function () { enterApp(); location.hash = b.dataset.u; render(); });
     });
+    /* 12-27晚站长令：落地页首屏顶部加模考横条（红金渐变同款，未进应用的新访客第一眼可见，点击直达 mokao.html） */
+    var mockBarLand = el('section', 'yc-mock-bar-pc');
+    mockBarLand.style.cssText = 'display:flex;align-items:center;gap:12px;padding:14px 16px;margin:0 0 14px;border-radius:16px;background:linear-gradient(135deg,#B91C1C,#DC2626 55%,#F59E0B);color:#fff;box-shadow:0 4px 14px rgba(185,28,28,.35);cursor:pointer';
+    mockBarLand.innerHTML =
+      '<span style="font-size:26px">🏆</span>' +
+      '<div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:800">第3次模考大赛 · 现在开始报名啦 <span class="yc-mock-cd" style="font-size:12px;font-weight:700;background:rgba(255,255,255,.22);border-radius:99px;padding:2px 10px;margin-left:6px;white-space:nowrap">…</span></div>' +
+      '<div style="font-size:12.5px;opacity:.96;margin-top:3px">1月2日（周六）19:00开考 · 小米平板等真实奖品真排名</div></div>' +
+      '<span class="yc-mock-go" style="font-size:13.5px;font-weight:800;background:#fff;color:#B91C1C;border-radius:99px;padding:7px 16px;flex:none;white-space:nowrap">立即报名 ›</span>';
+    (function () {
+      var OPEN_AT = new Date('2027-01-02T19:00:00+08:00').getTime();
+      var cd = mockBarLand.querySelector('.yc-mock-cd');
+      var go = mockBarLand.querySelector('.yc-mock-go');
+      function tick() {
+        if (!mockBarLand.parentNode) return;
+        var left = OPEN_AT - Date.now();
+        if (left <= 0) {
+          if (cd) cd.textContent = '已开考';
+          if (go) go.textContent = '去考试 ›';
+          return;
+        }
+        var d = Math.floor(left / 86400000), h = Math.floor(left % 86400000 / 3600000);
+        if (cd) cd.textContent = '剩' + d + '天' + h + '时';
+      }
+      requestAnimationFrame(function () { tick(); });
+      setInterval(tick, 60000);
+    })();
+    mockBarLand.addEventListener('click', function () { location.href = './mokao.html'; });
+    colMain.appendChild(mockBarLand);
     colMain.appendChild(hero);
 
     /* 落地页下方全量功能入口（项目总监接手 2026-12-11）：照BALA首页，功能只增不减 */
@@ -8317,9 +8348,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     mockBarPc.style.cssText = 'display:flex;align-items:center;gap:12px;padding:14px 16px;margin:10px 0;border-radius:16px;background:linear-gradient(135deg,#B91C1C,#DC2626 55%,#F59E0B);color:#fff;box-shadow:0 4px 14px rgba(185,28,28,.35);cursor:pointer';
     mockBarPc.innerHTML =
       '<span style="font-size:26px">🏆</span>' +
-      '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">第3次模考大赛 · 报名中 <span class="yc-mock-cd" style="font-size:12px;font-weight:700;background:rgba(255,255,255,.22);border-radius:99px;padding:2px 10px;margin-left:6px;white-space:nowrap">…</span></div>' +
-      '<div style="font-size:12px;opacity:.96;margin-top:3px">1月2日（周六）19:00开考 · 小米平板等真实奖品真排名</div></div>' +
-      '<span class="yc-mock-go" style="font-size:13px;font-weight:700;background:#fff;color:#B91C1C;border-radius:99px;padding:6px 14px;flex:none;white-space:nowrap">报名 ›</span>';
+      '<div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:800">第3次模考大赛 · 现在开始报名啦 <span class="yc-mock-cd" style="font-size:12px;font-weight:700;background:rgba(255,255,255,.22);border-radius:99px;padding:2px 10px;margin-left:6px;white-space:nowrap">…</span></div>' +
+      '<div style="font-size:12.5px;opacity:.96;margin-top:3px">1月2日（周六）19:00开考 · 小米平板等真实奖品真排名</div></div>' +
+      '<span class="yc-mock-go" style="font-size:13.5px;font-weight:800;background:#fff;color:#B91C1C;border-radius:99px;padding:7px 16px;flex:none;white-space:nowrap">立即报名 ›</span>';
     (function () {
       var OPEN_AT = new Date('2027-01-02T19:00:00+08:00').getTime();
       var cd = mockBarPc.querySelector('.yc-mock-cd');
@@ -8343,7 +8374,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       enterApp();
       if (location.hash !== '#/mokao') { location.hash = '#/mokao'; } else { render(); }
     });
-    colMain.appendChild(mockBarPc);
+    colMain.insertBefore(mockBarPc, colMain.firstChild); /* 12-27晚站长令：横条置顶（原排在吉祥物下方不够显眼） */
 
     /* 12-17站长令：进站必读上方「我们是谁」长横幅，点击直达团队介绍页（纯平无阴影）
        12-18站长令：横幅抽成函数，三处触发（应用主页顶部/进站必读页顶部/落地页底部声明上方）；
