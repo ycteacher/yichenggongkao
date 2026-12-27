@@ -293,9 +293,9 @@
     <link rel="stylesheet" href="./assets/yc-fourtab.css?v=1">
         <link href="./assets/material-icons.css?v=1" rel="stylesheet">
     <!-- 手机端/平板 UI 重构 v1：仅 ≤1023px 生效，PC 零影响（施工约束：独立文件，index.html 仅此两行） -->
-    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=12">
+    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=13">
     <link rel="stylesheet" href="./assets/yc-xczc.css?v=1"><!-- 行测/职测切换条样式 v1 -->
-    <script src="./assets/yc-mobile-ui.js?v=16" defer></script>
+    <script src="./assets/yc-mobile-ui.js?v=17" defer></script>
     <script>
     /* base.js 走 COS（国内秒下），失败回退本站；顶层代码自带 DOM 就绪判断，异步执行安全 */
     (function(){
@@ -8199,8 +8199,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
           '<button type="button" data-u="#/qbank"><i class="mini-ic" style="background:#EAF4EC;color:#15803D">📝</i><span class="mini-tx"><b>行测/职测题库</b></span></button>' +
           '<button type="button" data-u="#/special"><i class="mini-ic" style="background:#EAF4EC;color:#15803D">🎯</i><span class="mini-tx"><b>行测/职测专项练习</b></span></button>' +
           '<button type="button" data-u="#/shenlun"><i class="mini-ic" style="background:#EAF4EC;color:#15803D">📄</i><span class="mini-tx"><b>申论题库</b></span></button>' +
-      '</div>' + /* 12-24站长令：原第4格「模考大赛」撤下（模考已结束整站隐藏），页面文件保留随时可恢复 */
-      '</div>';
+          '<button type="button" data-u="#/mokao"><i class="mini-ic" style="background:#FDF2F2;color:#B91C1C">🏆</i><span class="mini-tx"><b>模考大赛</b></span></button>' +
+      '</div>'; /* 12-27站长令：第3次模考恢复，Hero第4格加回（三端入口一致；core4数组为历史留档不渲染） */
     if (window.innerWidth < 768) { var __mk = hero.querySelector('[data-u="#/mokao"]'); if (__mk) __mk.remove(); } /* 12-22站长令：手机端撤下模考大赛入口（12-24起入口已全端撤下，此行保留兜底） */
     hero.querySelector('#ycStartLearn').addEventListener('click', function () {
       enterApp(); render(); try { window.scrollTo(0, 0); } catch (e) {}
@@ -8227,8 +8227,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var core4 = [
       { ic: '📝', t: '行测/职测题库', s: '常识·言语·判断·数量·资料·政治 六科真题', u: '#/qbank' },
       { ic: '🎯', t: '行测/职测专项练习', s: '按模块+题量组卷，弱项优先', u: '#/special' },
-      { ic: '📄', t: '申论题库', s: '给定材料 + 作答方格', u: '#/shenlun' }
-    ].concat([]); /* 12-24站长令：原第4项「模考大赛」撤下（模考已结束整站隐藏），页面文件保留随时可恢复 */
+      { ic: '📄', t: '申论题库', s: '给定材料 + 作答方格', u: '#/shenlun' },
+      { ic: '🏆', t: '模考大赛', s: '1月2日19:00开考 · 真实奖品真排名', u: '#/mokao' } /* 12-27站长令：第3次模考恢复，三端入口一致 */
+    ].concat([]);
     var fh = '<div class="yc-lf-h"><h2>从哪开始练？</h2><p>刷题 · 测评 · 报告，一台电脑全搞定</p></div>';
     var fg = '<div class="yc-lf-grid">';
     core4.forEach(function (c) {
@@ -8309,6 +8310,39 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       '</div>';
     mascotBar.querySelector('.yc-mascot-txt [data-tier]').textContent = (ycTier((getPoints().balance)||0)).cur.ic + ' ' + (ycTier((getPoints().balance)||0)).cur.n;
     colMain.appendChild(mascotBar);
+
+    /* 12-27站长令：第3次模考三端入口恢复——PC应用首页横条（红金渐变同款，倒计时到点显示已开考，点击进站内模考视图） */
+    var mockBarPc = el('section', 'yc-mock-bar-pc');
+    mockBarPc.style.cssText = 'display:flex;align-items:center;gap:12px;padding:14px 16px;margin:10px 0;border-radius:16px;background:linear-gradient(135deg,#B91C1C,#DC2626 55%,#F59E0B);color:#fff;box-shadow:0 4px 14px rgba(185,28,28,.35);cursor:pointer';
+    mockBarPc.innerHTML =
+      '<span style="font-size:26px">🏆</span>' +
+      '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">第3次模考大赛 · 报名中 <span class="yc-mock-cd" style="font-size:12px;font-weight:700;background:rgba(255,255,255,.22);border-radius:99px;padding:2px 10px;margin-left:6px;white-space:nowrap">…</span></div>' +
+      '<div style="font-size:12px;opacity:.96;margin-top:3px">1月2日（周六）19:00开考 · 小米平板等真实奖品真排名</div></div>' +
+      '<span class="yc-mock-go" style="font-size:13px;font-weight:700;background:#fff;color:#B91C1C;border-radius:99px;padding:6px 14px;flex:none;white-space:nowrap">报名 ›</span>';
+    (function () {
+      var OPEN_AT = new Date('2027-01-02T19:00:00+08:00').getTime();
+      var cd = mockBarPc.querySelector('.yc-mock-cd');
+      var go = mockBarPc.querySelector('.yc-mock-go');
+      function tick() {
+        if (!mockBarPc.parentNode) return;
+        var left = OPEN_AT - Date.now();
+        if (left <= 0) {
+          if (cd) cd.textContent = '已开考';
+          if (go) go.textContent = '去考试 ›';
+          return;
+        }
+        var d = Math.floor(left / 86400000), h = Math.floor(left % 86400000 / 3600000);
+        if (cd) cd.textContent = '剩' + d + '天' + h + '时';
+      }
+      /* 首帧等插入DOM后再刷（rAF），否则parentNode守卫拦下首帧，徽标空挂60秒 */
+      requestAnimationFrame(function () { tick(); });
+      setInterval(tick, 60000);
+    })();
+    mockBarPc.addEventListener('click', function () {
+      enterApp();
+      if (location.hash !== '#/mokao') { location.hash = '#/mokao'; } else { render(); }
+    });
+    colMain.appendChild(mockBarPc);
 
     /* 12-17站长令：进站必读上方「我们是谁」长横幅，点击直达团队介绍页（纯平无阴影）
        12-18站长令：横幅抽成函数，三处触发（应用主页顶部/进站必读页顶部/落地页底部声明上方）；

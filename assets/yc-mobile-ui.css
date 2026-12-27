@@ -290,6 +290,40 @@
   }
   #ycmb-home .yc-who-bar .yc-who-deco { display: none; }
 
+  /* ---------- 模考大赛横条（12-27站长令：第3次模考恢复——红金渐变呼应模考页，与绿卡/蓝卡区分） ---------- */
+  .ycmb-mock-bar {
+    margin-top: var(--mb-gap);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    background: linear-gradient(135deg, #B91C1C 0%, #DC2626 55%, #F59E0B 100%);
+    border: none;
+    border-radius: var(--mb-radius);
+    box-shadow: 0 4px 14px rgba(185, 28, 28, .3);
+    padding: 14px 16px;
+    text-align: left;
+    transition: transform .2s ease;
+  }
+  .ycmb-mock-bar:active { transform: scale(.98); }
+  .ycmb-mock-bar .ic { font-size: 24px; flex: none; }
+  .ycmb-mock-bar .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .ycmb-mock-bar .tx b { font-size: 15px; font-weight: 800; color: #fff; }
+  .ycmb-mock-bar .cd {
+    font-size: 10px; font-weight: 700; color: #fff;
+    background: rgba(255, 255, 255, .25); border-radius: 99px;
+    padding: 1px 7px; vertical-align: 2px; margin-left: 4px;
+    white-space: nowrap;
+  }
+  .ycmb-mock-bar .sub { font-size: 11px; color: rgba(255, 255, 255, .88); }
+  .ycmb-mock-bar .btn-go {
+    flex: none;
+    font-size: 13px; font-weight: 700;
+    background: #fff; color: #B91C1C;
+    border-radius: 99px; padding: 6px 14px;
+    white-space: nowrap;
+  }
+
   /* ---------- 宽卡（图推 / 错题本） ---------- */
   .ycmb-wide {
     margin-top: var(--mb-gap);

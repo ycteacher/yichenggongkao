@@ -142,34 +142,33 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     { t: '速算特训', d: '草稿验算 + AI 圈错', ic: '⚡', fn: function () { proxyEntry('速算特训'); } }
   ];
 
-  /* ---------- 模考大赛横条（12-20站长令：置顶+进入考场直达；12-23站长令：模考已结束，入口已撤，函数保留备查） ---------- */
+  /* ---------- 模考大赛横条（12-27站长令：第3次模考三端入口恢复——1月2日19:00开考，倒计时到点显示已开考，点击直达 mokao.html） ---------- */
   function buildMockBar() {
-    var bar = el('div', 'ycmb-mock-bar');
+    var bar = el('button', 'ycmb-mock-bar');
+    bar.type = 'button';
     bar.innerHTML = '<span class="ic">🏆</span>' +
-      '<div class="tx"><b>模考大赛·今天 17:00 开考 <span class="cd">…</span></b>' +
-      '<span class="sub">130题全真模考 · 19:00收卷 · 抽10名送1980元技巧课</span></div>' +
-      '<span class="btn-exam">进入考场 ›</span><span class="btn-sign">报名 ›</span>';
-    /* 报名截止倒计时（16:50），截止后报名按钮置灰 */
+      '<span class="tx"><b>第3次模考大赛 · 报名中 <span class="cd">…</span></b>' +
+      '<span class="sub">1月2日（周六）19:00开考 · 小米平板等真实奖品真排名</span></span>' +
+      '<span class="btn-go">报名 ›</span>';
     (function () {
-      var DEADLINE = new Date('2026-12-20T16:50:00+08:00').getTime();
+      var OPEN_AT = new Date('2027-01-02T19:00:00+08:00').getTime();
       var cd = bar.querySelector('.cd');
-      var sign = bar.querySelector('.btn-sign');
+      var go = bar.querySelector('.btn-go');
       function tick() {
         if (!bar.parentNode) return;
-        var left = DEADLINE - Date.now();
+        var left = OPEN_AT - Date.now();
         if (left <= 0) {
-          if (cd) cd.textContent = '报名已截止';
-          if (sign) { sign.textContent = '已截止'; sign.style.opacity = '.6'; sign.style.pointerEvents = 'none'; }
+          if (cd) cd.textContent = '已开考';
+          if (go) go.textContent = '去考试 ›';
           return;
         }
-        var h = Math.floor(left / 3600000), m = Math.floor(left % 3600000 / 60000);
-        if (cd) cd.textContent = '距报名截止 ' + (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+        var d = Math.floor(left / 86400000), h = Math.floor(left % 86400000 / 3600000);
+        if (cd) cd.textContent = '剩' + d + '天' + h + '时';
       }
-      tick();
-      setInterval(tick, 30000);
+      /* 首帧等插入DOM后再刷（rAF），否则parentNode守卫拦下首帧，徽标空挂60秒 */
+      requestAnimationFrame(function () { tick(); });
+      setInterval(tick, 60000);
     })();
-    bar.querySelector('.btn-exam').addEventListener('click', function (e) { e.stopPropagation(); location.href = './kaoshi.html'; });
-    bar.querySelector('.btn-sign').addEventListener('click', function (e) { e.stopPropagation(); location.href = './mokao.html'; });
     bar.addEventListener('click', function () { location.href = './mokao.html'; });
     return bar;
   }
@@ -240,12 +239,16 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     refs.ckBtn = card.querySelector('.ycmb-ck-btn');
     refs.ckBtn.addEventListener('click', doCheckin);
 
+    /* 12-27站长令：第3次模考恢复——模考横条置顶（打卡大卡下方、今日动作上方，与12-20置顶令一致） */
+    home.appendChild(buildMockBar());
+
     /* P0：今日动作卡 6 张 + 内测名额进度条（2026-12-22 站长拍板，与 PC 首页同源数据 yc-action-daily-v1 / textdb ycgk-reg-v1） */
     if (window.YC_FLAGS && YC_FLAGS.homeActions) {
       var actCard = el('div', 'ycmb-act-card');
       var actHtml = '<div class="ycmb-act-h">⚡ 今日动作<span>做完一项亮一项</span></div><div class="ycmb-act-grid">';
       [
-        { ic: '🦁', t: '河南要情', u: './henan/index.html?from=home_action', k: 'hn' }, /* 12-24站长令：原「今日模考」动作撤下（模考已结束整站隐藏），页面文件保留随时可恢复 */
+        { ic: '📝', t: '今日模考', u: './kaoshi.html?from=home_action', k: 'mock' }, /* 12-27站长令：第3次模考恢复，与PC端今日动作同源 */
+        { ic: '🦁', t: '河南要情', u: './henan/index.html?from=home_action', k: 'hn' },
         { ic: '🎧', t: '今日通勤', u: './suishang-listen.html?from=home_action', k: 'listen' },
         { ic: '🧠', t: '今日默写', u: './zhishi-moxie.html?from=home_action', k: 'moxie' },
         { ic: '🎮', t: '菜鸟闯关', u: './shuliang-newbie.html?from=home_action', k: 'newbie' },
