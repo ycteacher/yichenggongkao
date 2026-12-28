@@ -136,6 +136,7 @@
 
   /* ---------- 今日打卡大卡（全页最大权重） ---------- */
   .ycmb-checkin-card {
+    margin-top: 20px;
     background: var(--mb-navy);
     border-radius: var(--mb-radius);
     box-shadow: 0 6px 18px rgba(31, 42, 68, .18);
@@ -295,7 +296,7 @@
 
   /* ---------- 模考大赛横条（改版四期：深蓝底统一主色，倒计时金字/按钮红字做点缀，不再红金渐变抢主按钮） ---------- */
   .ycmb-mock-bar {
-    margin-top: var(--mb-gap);
+    margin-top: 20px;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -351,6 +352,7 @@
   .ycmb-wide .ct { font-size: 11px; color: #8A94A6; margin-top: 2px; }
   /* AI面试官高亮卡（12-11 站长令：放显眼位置；改版四期：绿渐变改深蓝渐变统一主色，绿色只留正确率/已完成） */
   .ycmb-wide.ycmb-hot {
+    margin-top: 20px;
     background: linear-gradient(135deg, #081F5C 0%, #1E3A8A 100%);
     border-color: transparent;
     box-shadow: 0 4px 14px rgba(8, 31, 92, .3);
@@ -1047,20 +1049,33 @@ html[data-theme="dark"] .ycmb-dp-wt { color: #E8EAED; }
   .ycmb-zone-nb .zhead b { font-size: 15px; font-weight: 800; color: var(--mb-navy); }
   .ycmb-zone-nb .zhead .zt { font-size: 11px; color: #8A94A6; }
   .ycmb-zone-nb .zrow { display: flex; gap: 10px; }
+  /* 12-29站长令：菜鸟双卡重做——浅色底+深色字（对比度拉满看得清），图标加底色圈，去高饱和渐变 */
   .ycmb-zone-nb .zbtn {
     flex: 1 1 0; min-width: 0;
-    display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
-    border: none; border-radius: 12px; padding: 12px;
-    color: #fff; text-align: left; cursor: pointer; font-family: inherit;
-    transition: transform .2s ease; min-height: 64px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+    border: 1px solid transparent; border-radius: 14px; padding: 13px 12px;
+    color: var(--mb-navy); text-align: left; cursor: pointer; font-family: inherit;
+    transition: transform .2s ease; min-height: 68px;
     -webkit-tap-highlight-color: transparent;
   }
   .ycmb-zone-nb .zbtn:active { transform: scale(.97); }
-  .ycmb-zone-nb .zbtn .ic { font-size: 18px; }
-  .ycmb-zone-nb .zbtn .nm { font-size: 14px; font-weight: 800; text-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
-  .ycmb-zone-nb .zbtn .ct { font-size: 10.5px; opacity: 1; line-height: 1.4; font-weight: 600; text-shadow: 0 1px 2px rgba(0, 0, 0, .3); }
-  .ycmb-zone-nb .zbtn.sl { background: linear-gradient(160deg, #14532D, #166534); box-shadow: 0 3px 10px rgba(20, 83, 45, .32); }
-  .ycmb-zone-nb .zbtn.zl { background: linear-gradient(160deg, #92400E, #B45309); box-shadow: 0 3px 10px rgba(146, 64, 14, .32); }
+  .ycmb-zone-nb .zbtn .ic {
+    width: 34px; height: 34px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; line-height: 1;
+  }
+  .ycmb-zone-nb .zbtn .nm { font-size: 14.5px; font-weight: 800; color: #14264F; }
+  .ycmb-zone-nb .zbtn .ct { font-size: 11px; line-height: 1.45; font-weight: 600; color: #4A5878; }
+  .ycmb-zone-nb .zbtn.sl { background: #EAF1FF; border-color: #C9DAFF; box-shadow: 0 2px 8px rgba(30, 58, 138, .10); }
+  .ycmb-zone-nb .zbtn.sl .ic { background: #DCE7FF; }
+  .ycmb-zone-nb .zbtn.zl { background: #FFF3E4; border-color: #FFE0B8; box-shadow: 0 2px 8px rgba(249, 115, 22, .10); }
+  .ycmb-zone-nb .zbtn.zl .ic { background: #FFE7C7; }
+  html[data-theme="dark"] .ycmb-zone-nb .zbtn.sl { background: rgba(59, 92, 174, .22); border-color: rgba(122, 156, 255, .35); }
+  html[data-theme="dark"] .ycmb-zone-nb .zbtn.sl .nm { color: #C6D6FF; }
+  html[data-theme="dark"] .ycmb-zone-nb .zbtn.sl .ct { color: #9FB4E8; }
+  html[data-theme="dark"] .ycmb-zone-nb .zbtn.zl { background: rgba(194, 112, 30, .22); border-color: rgba(255, 178, 100, .35); }
+  html[data-theme="dark"] .ycmb-zone-nb .zbtn.zl .nm { color: #FFD9AE; }
+  html[data-theme="dark"] .ycmb-zone-nb .zbtn.zl .ct { color: #E8B98A; }
 
   /* ---------- 更多工具（默认折叠） ---------- */
   .ycmb-moretools { margin-top: 22px; }
@@ -1083,9 +1098,32 @@ html[data-theme="dark"] .ycmb-dp-wt { color: #E8EAED; }
     -webkit-tap-highlight-color: transparent;
   }
   .ycmb-mt-head .chev { font-size: 13px; color: #8A94A6; }
-  .ycmb-mt-body { display: none; flex-direction: column; gap: 10px; margin-top: 10px; }
-  .ycmb-moretools.open .ycmb-mt-body { display: flex; }
+  .ycmb-mt-body { display: none; margin-top: 10px; }
+  .ycmb-moretools.open .ycmb-mt-body { display: block; }
   .ycmb-moretools.open { padding-bottom: 8px; }
+  /* 12-29站长令：更多工具改小方块网格（跟电脑网页版一样），手机3个一行、平板4个一行 */
+  .ycmb-mt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .ycmb-mt-sq {
+    background: var(--mb-card);
+    border: 1px solid var(--mb-border);
+    border-radius: 14px;
+    box-shadow: var(--mb-shadow);
+    padding: 14px 6px 12px;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    font-family: inherit; text-align: center; cursor: pointer;
+    min-height: 86px; -webkit-tap-highlight-color: transparent;
+    transition: transform .15s ease;
+  }
+  .ycmb-mt-sq:active { transform: scale(.95); }
+  .ycmb-mt-sq .ic {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: #EEF2FB; color: var(--mb-navy);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px; line-height: 1;
+  }
+  .ycmb-mt-sq .nm { font-size: 12.5px; font-weight: 800; color: var(--mb-navy); line-height: 1.3; }
+  .ycmb-mt-sq .ct { font-size: 10px; color: #8A94A6; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (min-width: 641px) { .ycmb-mt-grid { grid-template-columns: repeat(4, 1fr); } }
 
   /* ---------- 「我的」分组折叠 ---------- */
   .ycmb-mgroup {

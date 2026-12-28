@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 批改记录 · 亿成公考</title>
+<title>智能分析 · 亿成公考</title>
 <script src="../js/flags.js?v=1"></script><!-- P0 功能开关：aiReviewShare（须先于页面内联脚本） -->
 <script src="../assets/yc-action.js?v=1"></script><!-- P0：今日动作标记（AI批阅完成写 ycAct('ai')） -->
 <style>
@@ -123,21 +123,24 @@
   <div class="links">
     <a href="./index.html">首页</a>
     <a href="./suishang-listen.html">通勤必听</a>
-    <a class="on" href="./ai-review.html">AI批改记录</a>
+    <a class="on" href="./ai-review.html">智能分析</a>
     <a href="./zhishi-moxie.html">知识默写</a>
     <a href="./tuiliu-3d.html">图推3D练习</a>
   </div>
   <a class="back" href="./index.html">‹ 返回首页</a>
 </div></nav>
 <div class="hero">
-  <h1>AI 批改记录</h1>
-  <p>AI 智能分析学习数据，提供个性化提升建议</p>
+  <h1>智能分析</h1>
+  <p>AI 读懂你的刷题数据，生成学习报告 · 批改作文 · 补练错题</p>
 </div>
 <div id="dailyCard" style="display:none"></div><!-- 改版三期：今日已生成的行测分析缓存卡 -->
 <div class="segwrap">
-  <div class="seg" id="tabs">
-    <button class="on" data-t="xingce">行测智能分析</button>
-    <button data-t="shenlun">申论智能批改</button>
+  <div class="seg" id="mainTabs">
+    <button class="on" data-mt="report">学习报告</button>
+    <button data-mt="rec">批改记录</button>
+  </div>
+  <div class="seg" id="subTabs" style="display:none;margin-top:10px">
+    <button class="on" data-t="shenlun">申论智能批改</button>
     <button data-t="cuo">错题 AI 补练</button>
   </div>
 </div>
@@ -145,9 +148,9 @@
   <div class="howcard">
     <div class="how-t">这个板块是干嘛的？</div>
     <ul class="how-l">
-      <li><b>行测智能分析</b>：自动读取你在站内的真实刷题数据（题量、正确率、错题），AI 按你的实际情况找薄弱模块、给 7 天提分路径——不用手填数据。</li>
-      <li><b>申论智能批改</b>：把写好的作文粘进来，AI 按阅卷标准逐维度打分，每个问题都给「怎么改」的可抄示范。</li>
-      <li><b>错题 AI 补练</b>：站内错题自动带出，不用记题目编号，AI 直接给同考点补练题和错因诊断。</li>
+      <li><b>学习报告</b>：自动读取你在站内的真实刷题数据（题量、正确率、连续天数、错题），AI 生成你的专属学习报告——学习概况、强项、薄弱点、今天该练什么，一天一份、不用手填。</li>
+      <li><b>申论智能批改</b>（在「批改记录」页签）：把写好的作文粘进来，AI 按阅卷标准逐维度打分，每个问题都给「怎么改」的可抄示范。</li>
+      <li><b>错题 AI 补练</b>（在「批改记录」页签）：站内错题自动带出，不用记题目编号，AI 直接给同考点补练题和错因诊断。</li>
       <li><b>准不准？</b>题量、正确率、错题、打卡天数都来自你本人在本站的真实做题记录，一个数都不掺假；AI 的结论是基于这些真数据的推断，刷得越多、分析越准。它只看得到你在本站的表现，别的平台刷的题它不知道。</li>
     </ul>
     <div class="how-s">AI 批改基于大模型生成，仅供参考 · 批改记录只保存在你自己的设备上 · 想要真人精批，去积分商城兑换「一对一申论批改」</div>
@@ -156,6 +159,11 @@
 <div class="cols">
   <!-- 左栏：新记录生成 -->
   <div>
+    <div class="card" id="noDataCard" style="display:none">
+      <h2>还没有学习数据</h2>
+      <p class="muted">先去刷几题，AI 才能分析你——刷过之后回来，这里会自动生成你的专属学习报告。</p>
+      <div class="row"><a class="btn" href="./index.html?from=ai_report_empty" style="text-decoration:none">去刷题 ›</a></div>
+    </div>
     <div class="card" id="newCard">
       <h2 id="newTitle">行测试卷 AI 智能分析</h2>
       <p class="muted" id="newHint">完成试卷后，把答题情况发给我，AI 自动生成分析报告：总分、五大模块得分、薄弱点定位、提分建议。</p>
@@ -174,7 +182,7 @@
   <!-- 右栏：记录列表 -->
   <div>
     <div class="card">
-      <h2>批改记录</h2>
+      <h2 id="recListTitle">分析记录</h2>
       <div id="recList"></div>
     </div>
   </div>
@@ -183,17 +191,19 @@
 <script>
 var TI = {
   xingce: {
-    title: '行测试卷 AI 智能分析',
-    hint: '你在站内的刷题数据会自动带出，直接点「AI 智能分析」就按你的真实数据出报告；下面框里也可以补充说明你的情况。',
+    title: 'AI 学习报告',
+    hint: '你在站内的刷题数据会自动带出，直接点下面的按钮，AI 按你的真实数据生成今日学习报告：学习概况、强项、薄弱点、今天练什么；下面框里也可以补充说明你的情况。',
     placeholder: '可以留空直接分析（自动用你的站内刷题数据），也可以补充说明，比如：数量关系基本靠蒙、资料分析总是来不及做、想重点攻常识…',
     qs: ['补充：数量关系基本靠蒙，想系统学', '补充：资料分析总是来不及做', '补充：常识靠猜，想抓高频考点'],
-    sys: '你是公考私教，说话直接、具体、不堆术语。用户的数据来自站内真实刷题记录（累计题量、总正确率、各模块正确率、错题数，可能还有今日题量、连续打卡天数、错题模块分布、最弱模块，以及用户补充说明）。请输出严格按以下格式的分析：\n【整体情况】先用两三句大白话给用户画个像：现在大概什么水平、学习状态怎么样（把题量、正确率、坚持情况放一起看），最需要解决的问题是什么。\n【薄弱点】只挑数据里最弱的1-2个模块，说清弱在哪类题、大概错因，不要把所有模块都罗列一遍。\n【怎么练】给未来7天的具体训练安排：每天练什么模块、练多少题、用什么方式（限时刷/错题重做/专项突破），照着就能做。\n【提分判断】按现状坚持练，预计哪个模块先提分、大概能到什么水平，说话留有余地。\n硬性要求：所有结论必须引用用户数据（如"数量正确率45%，是最低的"）；数据不足就明说"先去刷X组题再来分析"，禁止输出与数据无关的套话。'
+    btn: 'AI 生成我的学习报告',
+    sys: '你是公考私教，说话直接、具体、不堆术语。用户的数据来自站内真实刷题记录（累计题量、总正确率、各模块正确率、错题数，可能还有今日题量、连续打卡天数、错题模块分布、最弱模块，以及用户补充说明）。请输出严格按以下格式的学习报告：\n【学习概况】用两三句大白话给用户画个像：累计刷题量、总正确率、连续学习天数放一起看，现在大概什么水平、学习状态怎么样，最需要解决的问题是什么。\n【强项模块】点出数据里最好的1-2个模块，用数据说话（如"言语正确率78%，是你的强项"），并告诉用户怎么保持。\n【薄弱模块】只挑数据里最弱的1-2个模块，说清弱在哪类题、大概错因，不要把所有模块都罗列一遍。\n【今日建议】给出今天就能照做的安排：建议练哪10题（具体到模块和题型）、复盘哪几道错题、用什么方式（限时刷/错题重做/专项突破）。\n硬性要求：所有结论必须引用用户数据（如"数量正确率45%，是最低的"）；数据不足就明说"先去刷X组题再来分析"，禁止输出与数据无关的套话。'
   },
   shenlun: {
     title: '申论作文 AI 智能批改',
     hint: '把写好的作文全文粘到下面框里（含题目更好），点「AI 智能批改」：AI 按阅卷标准逐维度打分、标出问题句、给可直接抄的改法，最后告诉你先练什么。',
     placeholder: '把作文原文粘贴在这里（含题目和给定材料背景更佳），AI 会逐项打分并给出逐句修改建议。',
     qs: [],
+    btn: 'AI 智能批改',
     sys: '你是申论阅卷组长level的资深申论教研专家。用户会粘贴一篇申论作答（含题目）。请输出严格按以下格式的批改：\n【综合评分】百分制总分 + 一句话总评。\n【分维度评分】立意/结构框架/论证方法/规范表达/卷面文采 五个维度各一档分值（每维20分）各一行，附一句点评。\n【亮点】1-3条值得保留的优点，具体到句子。\n【问题】按严重程度列出3-5个问题。每个问题必须给「怎么改」：先用一句话说清病因，再给一个可直接模仿的改写示范（before→after，after要写到能直接抄进作文的程度，带具体案例或数据示例）。\n【如果只改三处】挑最要命的3处，每处给一个具体的修改动作（如"第2段观点句后补一个带数字的案例"）。\n【提升方向】2条下一步训练建议，具体到练什么、怎么练（如"每天精读一篇人民日报评论，摘抄3个规范表述"）。\n只输出报告正文，不要寒暄。'
   },
   cuo: {
@@ -201,6 +211,7 @@ var TI = {
     hint: '不用记题目编号——你在站内的错题和各模块正确率会自动带出，点「AI 智能分析」就出针对性的补练方案。',
     placeholder: '错题会自动带出，一般不用填。想补充可以写：比如"图推总是看不出规律""资料分析增长率公式记混了"…',
     qs: [],
+    btn: 'AI 智能分析',
     sys: '你是公考私教。用户的数据来自站内真实记录：累计刷题、各模块正确率、待复习错题数，可能还有错题模块分布、最弱模块，可能已自动带出错题原文。请输出严格按以下格式的补练方案：\n【错因诊断】结合数据说清错题集中在哪个模块哪类题（如已带出错题分布，直接点名），最可能的原因（概念不清/方法不熟/审题失误/计算粗心）。\n【补练清单】针对最弱的1-2块出5道补练题（只出题不写答案，每题标注考点），由易到难；如已带出错题原文，第1-2题必须与错题同考点同题型。\n【练法】这些题怎么用：先重做错题→再练补练题→对答案后把错因写一句话，具体到顺序和时长。\n【避坑口诀】编一条针对本次错因的记忆口诀。\n数据不足时明确说"先去刷X组题再来生成补练"，不要空谈。'
   }
 };
@@ -421,13 +432,47 @@ function renderQuicks(){
   });
 }
 
+/* 改版四轮（12-29站长令）：页面大标题「智能分析」，两个类目页签——学习报告 / 批改记录，默认落在学习报告 */
+var mainTab = 'report';
+function switchMain(mt){
+  mainTab = mt;
+  document.querySelectorAll('#mainTabs button').forEach(function(el){ el.classList.toggle('on', el.dataset.mt === mt); });
+  var sub = document.getElementById('subTabs');
+  var daily = document.getElementById('dailyCard');
+  if (mt === 'report'){
+    sub.style.display = 'none';
+    switchTab('xingce');
+    renderDailyCard(); /* 回到学习报告页签：恢复今日报告卡（如已生成） */
+  } else {
+    sub.style.display = '';
+    if (daily.parentNode) daily.style.display = 'none'; /* 今日报告卡只在「学习报告」页签展示 */
+    switchTab(cur === 'xingce' ? 'shenlun' : cur);
+  }
+}
+function applyMainVis(){
+  /* 学习报告页签：没有刷题数据的新学员 → 空状态引导；有数据 → 生成卡 */
+  var hasData = !!buildDataBrief();
+  var noData = document.getElementById('noDataCard');
+  var newCard = document.getElementById('newCard');
+  if (mainTab === 'report' && !hasData){
+    noData.style.display = '';
+    newCard.style.display = 'none';
+    if (typeof window.__ycDailyHide === 'function') window.__ycDailyHide();
+  } else {
+    noData.style.display = 'none';
+    newCard.style.display = '';
+  }
+}
 function switchTab(t){
   cur = t;
-  document.querySelectorAll('#tabs button').forEach(function(el){ el.classList.toggle('on', el.dataset.t === t); });
+  document.querySelectorAll('#subTabs button').forEach(function(el){ el.classList.toggle('on', el.dataset.t === t); });
   document.getElementById('newTitle').textContent = TI[t].title;
   document.getElementById('newHint').textContent = TI[t].hint;
   document.getElementById('input').placeholder = TI[t].placeholder;
+  document.getElementById('runBtn').textContent = TI[t].btn || 'AI 智能分析';
+  document.getElementById('recListTitle').textContent = (mainTab === 'report') ? '分析记录' : '批改记录';
   renderQuicks(); renderRecs();
+  applyMainVis();
   prefillReal();
 }
 
@@ -591,7 +636,10 @@ function renderBody(raw){
   return out.join('');
 }
 
-document.getElementById('tabs').addEventListener('click', function(e){
+document.getElementById('mainTabs').addEventListener('click', function(e){
+  var t = e.target.closest('button'); if (t) switchMain(t.dataset.mt);
+});
+document.getElementById('subTabs').addEventListener('click', function(e){
   var t = e.target.closest('button'); if (t) switchTab(t.dataset.t);
 });
 
@@ -672,6 +720,7 @@ function readDaily(){
   } catch(e){}
   return null;
 }
+window.__ycDailyHide = function(){ var b = document.getElementById('dailyCard'); if (b && b.parentNode) b.style.display = 'none'; };
 function renderDailyCard(){
   var box = document.getElementById('dailyCard'); if (!box) return;
   var c = readDaily();
@@ -685,9 +734,9 @@ function renderDailyCard(){
     '<div class="rec-body">' + renderBody(c.body) + '</div>' +
     '<div class="daily-actions"><button id="dailyRerun">用最新数据重新分析</button></div>' +
     '</div></div></div>';
-  box.style.display = '';
+  box.style.display = (mainTab === 'report') ? '' : 'none';
   document.getElementById('dailyRerun').onclick = function(){
-    switchTab('xingce');
+    switchMain('report');
     var inp = document.getElementById('input');
     var brief = buildDataBrief();
     inp.value = brief ? ('【我的站内刷题数据（自动带出）】' + brief.text + '\n【补充说明】') : '';
@@ -701,20 +750,20 @@ function renderDailyCard(){
 (function(){
   var m = location.search.match(/[?&]auto=1/);
   if (!m) return;
-  switchTab('xingce');
+  switchMain('report');
   var inp = document.getElementById('input');
   var brief = buildDataBrief();
   if (brief){ inp.value = '【我的站内刷题数据（自动带出）】' + brief.text + '\n【补充说明】'; autoFilled = true; }
   setTimeout(function(){ document.getElementById('runBtn').click(); }, 400);
 })();
 
-switchTab('xingce');
+switchMain('report');
 renderDailyCard();
 </script>
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=11" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=11';document.head.appendChild(s);"></script>
 <script src="./assets/yc-ai-bridge.js?v=1"></script><!-- 改版三期：AI能力桥（按人每日限额；速算判错网页桥） -->
 <script defer src="./assets/yc-floatbar.js?v=2"></script><!-- 右侧悬浮工具条：放到桌面/联系客服 -->
 <script src="./assets/yc-pc-frame.js?v=13" defer></script>
-<script src="./assets/yc-upd-chip.js?v=2" defer></script><!-- 全站一键更新（手机/平板） -->
+<script src="./assets/yc-upd-chip.js?v=3" defer></script><!-- 全站一键更新（手机/平板） -->
 </body>
 </html>

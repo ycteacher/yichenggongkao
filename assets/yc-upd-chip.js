@@ -16,7 +16,7 @@
 
   function doUpdate(btn){
     if(updating) return; updating=true;
-    if(btn){ btn.disabled=true; btn.classList.add('yc-updating'); btn.textContent='⟳ 更新中…'; }
+    if(btn){ btn.disabled=true; btn.classList.add('yc-updating'); btn.textContent='⟳'; btn.style.animation='ycUpdSpin 1s linear infinite'; }
     /* 新版本处于 waiting 时，点击才正式激活并刷新 */
     try{
       if(navigator.serviceWorker){
@@ -67,21 +67,32 @@
     if(document.getElementById('yc-upd-chip')) return;
     var css=document.createElement('style');
     css.id='yc-upd-chip-css';
+    /* v3（2026-12-29 站长令：更新按钮在平板/手机上压住页面文字，很严重影响体感）
+       改为右下角小圆钮（仅图标 ⟳，40px），不再悬浮在顶部压标题/正文：
+       - 有底部 Tab 栏的页面（videos 等四Tab页）自动抬高到 Tab 栏上方；
+       - 手机端右侧悬浮工具条在 bottom:92px，本钮贴底 14px，二者不重叠；
+       - 电脑端（≥1024px）仍不显示。 */
     css.textContent=
-      '#yc-upd-chip{position:fixed;top:calc(env(safe-area-inset-top, 0px) + 8px);left:50%;transform:translateX(-50%);z-index:2147482900;'+
-      'display:none;align-items:center;background:rgba(31,41,49,.92);color:#FDE68A;border:1.5px solid rgba(253,230,138,.85);'+
-      'border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;'+
+      '#yc-upd-chip{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom, 0px));z-index:2147482900;'+
+      'width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;'+
+      'background:rgba(31,41,49,.92);color:#FDE68A;border:1.5px solid rgba(253,230,138,.85);'+
+      'font-size:17px;font-weight:700;cursor:pointer;padding:0;line-height:1;'+
       'box-shadow:0 4px 16px rgba(0,0,0,.3);'+
-      'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;white-space:nowrap;}'+
-      '#yc-upd-chip:active{transform:translateX(-50%) scale(.95)}'+
+      'font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}'+
+      '#yc-upd-chip:active{transform:scale(.92)}'+
       '#yc-upd-chip.yc-updating{opacity:.75;pointer-events:none}'+
+      '@keyframes ycUpdSpin{to{transform:rotate(360deg)}}'+
       '@media (min-width:1024px){#yc-upd-chip{display:none!important}}';
     document.head.appendChild(css);
     var b=document.createElement('button');
-    b.id='yc-upd-chip'; b.type='button'; b.setAttribute('aria-label','一键更新到最新版本');
-    b.textContent='⟳ 更新';
+    b.id='yc-upd-chip'; b.type='button'; b.setAttribute('aria-label','一键更新到最新版本'); b.title='一键更新：卡顿、打不开或数据不新时点这里';
+    b.textContent='⟳';
     b.addEventListener('click',function(){ doUpdate(b); });
     document.body.appendChild(b);
+    /* 有底部导航栏的页面：抬高到导航栏上方，不压 Tab */
+    try{
+      if(document.querySelector('.yc4-bar, #ycmb-tabbar')) b.style.bottom='calc(76px + env(safe-area-inset-bottom, 0px))';
+    }catch(e){}
     var mq=window.matchMedia('(max-width:1023.98px)');
     var applyVis=function(){ if(!updating) b.style.display=mq.matches?'flex':'none'; };
     if(mq.addEventListener) mq.addEventListener('change',applyVis); else if(mq.addListener) mq.addListener(applyVis);

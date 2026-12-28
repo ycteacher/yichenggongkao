@@ -557,6 +557,8 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     head.type = 'button';
     head.setAttribute('aria-expanded', open ? 'true' : 'false');
     var body = el('div', 'ycmb-mt-body');
+    /* 12-29站长令：更多工具改小方块网格（跟电脑网页版一样），不再一条条拉太长 */
+    var grid = el('div', 'ycmb-mt-grid');
     [
       { ic: '🎯', nm: '专项练习', ct: '选模块·定题量·开练', fn: function () { go('study'); setTimeout(function () { setQbankMode('zhuan', { scroll: true }); }, 420); } },
       { ic: '📄', nm: '整套卷子', ct: '成套真题·整卷计时', e: '整套卷子' },
@@ -571,15 +573,16 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
       { ic: '📚', nm: '常识知识点', ct: '常识 130 个知识点', e: '常识 130 个知识点' },
       { ic: '📋', nm: '冲刺计划', ct: '专项刷题冲刺计划', e: '专项刷题冲刺计划' }
     ].forEach(function (m) {
-      var b = el('button', 'ycmb-wide', '<span class="ic">' + m.ic + '</span><span class="tx"><span class="nm">' + m.nm + '</span><span class="ct">' + m.ct + '</span></span><span class="ar">›</span>');
+      var b = el('button', 'ycmb-mt-sq', '<span class="ic">' + m.ic + '</span><span class="nm">' + m.nm + '</span><span class="ct">' + m.ct + '</span>');
       b.type = 'button';
       b.addEventListener('click', function () {
         if (m.u) { location.href = m.u; return; }
         if (m.fn) { m.fn(); return; }
         proxyEntry(m.e);
       });
-      body.appendChild(b);
+      grid.appendChild(b);
     });
+    body.appendChild(grid);
     function apply() {
       wrap.classList.toggle('open', open);
       head.querySelector('.chev').textContent = open ? '▴' : '▾';

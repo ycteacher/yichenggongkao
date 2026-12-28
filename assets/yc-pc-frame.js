@@ -160,7 +160,7 @@
       { u: './tuiliu-3d.html', ic: '🧊', t: '图推3D练习' },
       { r: 'idiom', ic: '📚', t: '成语积累' },
       { u: './suishang-listen.html', ic: '🎧', t: '通勤必听' },
-      { u: './ai-review.html', ic: '🖖', t: 'AI批改记录' },
+      { u: './ai-review.html', ic: '🖖', t: '智能分析' },
       { u: './renwu.html', ic: '📖', t: '公考人物志' },
       { r: 'plan', ic: '🗓️', t: '学习计划' },
       { r: 'ai-chat', ic: '🤖', t: 'AI聊天' },
