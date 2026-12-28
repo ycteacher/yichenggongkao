@@ -112,12 +112,16 @@
   doc.body.appendChild(bar);
 
   /* ---------- 我的页（覆盖层，数据全动态） ---------- */
+  /* 12-28站长令：左侧加「返回」按钮（返回上一页=回首页），「我的学习」标题挪到右边 */
   var mine = el('div', 'yc4-mine');
   mine.innerHTML =
     '<button type="button" class="yc4-m-close" aria-label="收起">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
     '</button>' +
-    '<div class="yc4-m-hello">我的学习</div>' +
+    '<div class="yc4-m-topbar">' +
+      '<button type="button" class="yc4-m-back" aria-label="返回">‹ 返回</button>' +
+      '<div class="yc4-m-hello">我的学习</div>' +
+    '</div>' +
     '<div class="yc4-m-profile">' +
       '<div class="yc4-m-l">' +
         '<div class="yc4-av">' + ICONS.grid.user + '</div>' +
@@ -158,6 +162,8 @@
   /* 改版一期：供 yc-mobile-ui 切换其他页签时收起「我的」页 */
   try { window.__yc4closeMine = closeMine; } catch (e) {}
   mine.querySelector('.yc4-m-close').addEventListener('click', closeMine);
+  /* 12-28站长令：左上角「返回」= 回首页（收起我的覆盖层） */
+  mine.querySelector('.yc4-m-back').addEventListener('click', closeMine);
 
   /* ---------- 我的页：动态数据（无写死演示数据） ---------- */
   function refreshMine() {

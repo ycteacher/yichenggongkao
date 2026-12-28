@@ -123,12 +123,35 @@ body.yc4-nobar .yc4-bar { display: none !important; }
 body.yc4-mine-open #ycChipAcc { display: none !important; }
 /* 我的页改为真页面：收起叉不再展示（页签切换即离开），保留节点兼容旧引用 */
 .yc4-m-close { display: none !important; }
+/* 12-28站长令：顶部返回条——左边「‹ 返回」，右边「我的学习」标题 */
+.yc4-m-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 2px 0 14px;
+}
+.yc4-m-back {
+  flex: none;
+  border: 1px solid rgba(36, 86, 166, .25);
+  background: #fff;
+  color: #2456A6;
+  font-family: var(--yc4-sans);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 99px;
+  padding: 7px 16px 7px 12px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(36, 86, 166, .1);
+  transition: transform .15s ease;
+}
+.yc4-m-back:active { transform: scale(.94); }
 .yc4-mine .yc4-m-hello {
   font-family: var(--yc4-serif);
   font-size: 21px;
   font-weight: 800;
   letter-spacing: 1px;
-  margin: 2px 0 14px;
+  margin: 0;
 }
 
 /* 资料卡：墨蓝证书式（阴影收敛：0 8px 20px） */

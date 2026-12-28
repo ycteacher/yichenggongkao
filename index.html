@@ -2174,7 +2174,7 @@ document.addEventListener('click', function(e){
     card.innerHTML =
       '<span style="font-size:26px">⏳</span>' +
       '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">2027省考联考倒计时 <span id="yc-lk-cd" style="font-size:10px;background:rgba(255,255,255,.28);border-radius:99px;padding:2px 7px;vertical-align:2px;margin-left:4px">计算中…</span></div>' +
-      '<div style="font-size:12px;opacity:.96;margin-top:3px">预计 <b style="background:rgba(255,255,255,.22);border-radius:6px;padding:1px 6px">3月13日（周六）</b> 笔试 · 公告预计1月中下旬发布，以官方为准<br>河南真题卷已上架，跟着联考节奏练</div></div>' +
+      '<div style="font-size:12px;opacity:.96;margin-top:3px">预计 <b style="background:rgba(255,255,255,.22);border-radius:6px;padding:1px 6px">3月13日（周六）</b> 笔试 · 公告预计1月中下旬发布，以官方为准<br>省考倒计时唯一主锚点，跟着联考节奏备考</div></div>' +
       '<span style="font-size:13px;font-weight:700;background:#F59E0B;color:#fff;border-radius:99px;padding:6px 14px;flex:none">去备考 ›</span>';
     (function(){
       var TARGET = new Date('2027-03-13T09:00:00+08:00').getTime();
@@ -2190,7 +2190,7 @@ document.addEventListener('click', function(e){
       setInterval(tick, 60000);
     })();
     card.addEventListener("click", function(){
-      window.location.href = "henan/";
+      window.location.href = "notices.html";
     });
     anchor.parentNode.insertBefore(card, anchor);
   }
@@ -2216,8 +2216,8 @@ document.addEventListener('click', function(e){
       '<span style="font-size:10px;background:#1F2A44;color:#fff;border-radius:99px;padding:2px 7px">NEW</span>' +
       '<span style="font-size:11px;color:#8A94A6">一关一关拿分</span></div>' +
       '<div style="display:flex;gap:10px">' +
-      '<button type="button" id="yc-nb-sl" style="flex:1;min-width:0;border:none;border-radius:12px;padding:12px;color:#fff;text-align:left;cursor:pointer;background:#15803D;box-shadow:0 3px 10px rgba(21,128,61,.28)"><span style="font-size:20px">🧮</span><span style="display:block;font-size:14.5px;font-weight:800;margin-top:3px">数量关系</span><span style="display:block;font-size:10.5px;opacity:.88;margin-top:2px">数学不好？优先来这里磨</span></button>' +
-      '<button type="button" id="yc-nb-zl" style="flex:1;min-width:0;border:none;border-radius:12px;padding:12px;color:#fff;text-align:left;cursor:pointer;background:#D97706;box-shadow:0 3px 10px rgba(217,119,6,.28)"><span style="font-size:20px">📊</span><span style="display:block;font-size:14.5px;font-weight:800;margin-top:3px">资料分析</span><span style="display:block;font-size:10.5px;opacity:.88;margin-top:2px">找对、列对、算前两位</span></button>' +
+      '<button type="button" id="yc-nb-sl" style="flex:1;min-width:0;border:none;border-radius:12px;padding:12px;color:#fff;text-align:left;cursor:pointer;background:linear-gradient(160deg,#14532D,#166534);box-shadow:0 3px 10px rgba(20,83,45,.32)"><span style="font-size:20px">🧮</span><span style="display:block;font-size:14.5px;font-weight:800;margin-top:3px;text-shadow:0 1px 2px rgba(0,0,0,.25)">数量关系</span><span style="display:block;font-size:10.5px;font-weight:600;margin-top:2px;text-shadow:0 1px 2px rgba(0,0,0,.3)">数学不好？优先来这里磨</span></button>' +
+      '<button type="button" id="yc-nb-zl" style="flex:1;min-width:0;border:none;border-radius:12px;padding:12px;color:#fff;text-align:left;cursor:pointer;background:linear-gradient(160deg,#92400E,#B45309);box-shadow:0 3px 10px rgba(146,64,14,.32)"><span style="font-size:20px">📊</span><span style="display:block;font-size:14.5px;font-weight:800;margin-top:3px;text-shadow:0 1px 2px rgba(0,0,0,.25)">资料分析</span><span style="display:block;font-size:10.5px;font-weight:600;margin-top:2px;text-shadow:0 1px 2px rgba(0,0,0,.3)">找对、列对、算前两位</span></button>' +
       '</div>';
     card.querySelector("#yc-nb-sl").addEventListener("click", function(){
       window.location.href = "shuliang-newbie.html";
@@ -2284,7 +2284,7 @@ document.addEventListener('click', function(e){
     card.innerHTML =
       '<span style="font-size:26px">🏛️</span>' +
       '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800;color:#1F2937">12月省考专区 <span style="font-size:10px;background:rgba(255,255,255,.28);border-radius:99px;padding:2px 7px;vertical-align:2px">12·6笔试</span></div>' +
-      '<div style="font-size:12px;color:#6B7280;margin-top:3px">押题卷已置顶 · 八省市视频＋刷题全同步，考什么练什么</div></div>' +
+      '<div style="font-size:12px;color:#6B7280;margin-top:3px">仅针对 12月6日笔试的省市（已考完，留作复盘）· 视频＋刷题全同步</div></div>' +
       '<span style="font-size:13px;font-weight:700;color:#15803D">去刷 ›</span>';
     card.addEventListener("click", function(){
       window.location.href = "shengkao.html";
