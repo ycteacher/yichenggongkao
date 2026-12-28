@@ -2,22 +2,24 @@
    亿成公考 · 手机端/平板 UI 重构 v1（yc-mobile-ui.css）
    作用域：仅 ≤1023px 生效；≥1024px（PC端）零影响。
    配套：assets/yc-mobile-ui.js（DOM 注入与交互代理）
-   色板：主色 #1F2A44 · 强调 #15803D(≤15%) · 底 #F5F7FA
-         卡片 #FFFFFF · 边框 #E8ECF2 · 朱红 #C0392B 仅错题/关键答案
+   色板（改版四期 12-28：主色深蓝 #081F5C · 行动橙 #F97316 唯一主按钮 ·
+         绿 #15803D 仅正确率/已完成 · 底 #F5F7FB · 卡片 #FFFFFF · 边框 #E8ECF2 ·
+         朱红 #C0392B 仅错题角标/倒计时点缀）
    数据源：yicheng-gk-study-v1 / points-v1 / checkin-v1 / ycgk.examdate.v1
    ============================================================ */
 
 @media (max-width: 1023px) {
 
   :root {
-    --mb-navy: #1F2A44;
+    --mb-navy: #081F5C;
+    --mb-action: #F97316;
     --mb-green: #15803D;
     --mb-green-soft: #EAF4EE;
-    --mb-bg: #F5F7FA;
+    --mb-bg: #F5F7FB;
     --mb-card: #FFFFFF;
     --mb-border: #E8ECF2;
     --mb-red: #C0392B;
-    --mb-shadow: 0 2px 10px rgba(31, 42, 68, .06);
+    --mb-shadow: 0 2px 10px rgba(8, 31, 92, .07);
     --mb-radius: 14px;
     --mb-gap: 16px;
   }
@@ -194,18 +196,19 @@
   }
   .ycmb-ring-txt b { font-size: 20px; font-weight: 800; }
   .ycmb-ring-txt span { font-size: 10px; opacity: .72; }
-  /* 打卡按钮 */
+  /* 打卡按钮（改版四期：行动橙——打卡是动作；完成后回绿「已完成」态） */
   .ycmb-ck-btn {
     margin-top: 16px;
     width: 100%;
     height: 48px;
     border: none;
     border-radius: 12px;
-    background: var(--mb-green);
+    background: var(--mb-action);
     color: #fff;
     font-size: 16px;
     font-weight: 700;
     letter-spacing: 2px;
+    box-shadow: 0 4px 14px rgba(249, 115, 22, .26);
     transition: transform .2s ease, opacity .2s ease;
   }
   .ycmb-ck-btn:active { transform: scale(.97); }
@@ -215,19 +218,19 @@
     letter-spacing: 1px;
   }
 
-  /* ---------- 开始刷题主按钮 ---------- */
+  /* ---------- 开始刷题主按钮（改版四期：行动橙） ---------- */
   .ycmb-start {
     margin-top: var(--mb-gap);
     width: 100%;
     height: 54px;
     border: none;
     border-radius: var(--mb-radius);
-    background: var(--mb-green);
+    background: var(--mb-action);
     color: #fff;
     font-size: 17px;
     font-weight: 800;
     letter-spacing: 3px;
-    box-shadow: 0 4px 14px rgba(21, 128, 61, .28);
+    box-shadow: 0 4px 14px rgba(249, 115, 22, .28);
     transition: transform .2s ease;
   }
   .ycmb-start:active { transform: scale(.97); }
@@ -290,17 +293,17 @@
   }
   #ycmb-home .yc-who-bar .yc-who-deco { display: none; }
 
-  /* ---------- 模考大赛横条（12-27站长令：第3次模考恢复——红金渐变呼应模考页，与绿卡/蓝卡区分） ---------- */
+  /* ---------- 模考大赛横条（改版四期：深蓝底统一主色，倒计时金字/按钮红字做点缀，不再红金渐变抢主按钮） ---------- */
   .ycmb-mock-bar {
     margin-top: var(--mb-gap);
     display: flex;
     align-items: center;
     gap: 12px;
     width: 100%;
-    background: linear-gradient(135deg, #B91C1C 0%, #DC2626 55%, #F59E0B 100%);
+    background: linear-gradient(135deg, #0B2559 0%, #12327A 60%, #1E3A8A 100%);
     border: none;
     border-radius: var(--mb-radius);
-    box-shadow: 0 4px 14px rgba(185, 28, 28, .3);
+    box-shadow: 0 4px 14px rgba(8, 31, 92, .3);
     padding: 14px 16px;
     text-align: left;
     transition: transform .2s ease;
@@ -310,8 +313,8 @@
   .ycmb-mock-bar .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .ycmb-mock-bar .tx b { font-size: 16px; font-weight: 800; color: #fff; }
   .ycmb-mock-bar .cd {
-    font-size: 10px; font-weight: 700; color: #fff;
-    background: rgba(255, 255, 255, .25); border-radius: 99px;
+    font-size: 10px; font-weight: 700; color: #3B2300;
+    background: #F59E0B; border-radius: 99px;
     padding: 1px 7px; vertical-align: 2px; margin-left: 4px;
     white-space: nowrap;
   }
@@ -346,11 +349,11 @@
   .ycmb-wide .tx { flex: 1; min-width: 0; }
   .ycmb-wide .nm { font-size: 15px; font-weight: 700; color: var(--mb-navy); }
   .ycmb-wide .ct { font-size: 11px; color: #8A94A6; margin-top: 2px; }
-  /* AI面试官高亮卡（12-11 站长令：放显眼位置；12-23站长令：紫渐变改品牌绿渐变，全站配色统一） */
+  /* AI面试官高亮卡（12-11 站长令：放显眼位置；改版四期：绿渐变改深蓝渐变统一主色，绿色只留正确率/已完成） */
   .ycmb-wide.ycmb-hot {
-    background: linear-gradient(135deg, #15803D 0%, #22A055 100%);
+    background: linear-gradient(135deg, #081F5C 0%, #1E3A8A 100%);
     border-color: transparent;
-    box-shadow: 0 4px 14px rgba(21, 128, 61, .3);
+    box-shadow: 0 4px 14px rgba(8, 31, 92, .3);
   }
   .ycmb-wide.ycmb-hot .nm { color: #fff; font-size: 16px; }
   .ycmb-wide.ycmb-hot .ct { color: rgba(255, 255, 255, .82); }
@@ -395,8 +398,8 @@
   .ycmb-nb-btn .ic { font-size: 20px; }
   .ycmb-nb-btn .nm { font-size: 14.5px; font-weight: 800; }
   .ycmb-nb-btn .ct { font-size: 10.5px; opacity: .88; line-height: 1.4; }
-  .ycmb-nb-btn.sl { background: #15803D; box-shadow: 0 3px 10px rgba(21, 128, 61, .28); }
-  .ycmb-nb-btn.zl { background: #D97706; box-shadow: 0 3px 10px rgba(217, 119, 6, .28); }
+  .ycmb-nb-btn.sl { background: var(--mb-navy); box-shadow: 0 3px 10px rgba(8, 31, 92, .28); }
+  .ycmb-nb-btn.zl { background: var(--mb-action); box-shadow: 0 3px 10px rgba(249, 115, 22, .28); }
   .ycmb-badge {
     flex: none;
     min-width: 20px;
@@ -507,7 +510,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   #ycmb-tabbar button .ti { font-size: 20px; line-height: 1.2; }
-  #ycmb-tabbar button.on { color: var(--mb-green); font-weight: 700; }
+  #ycmb-tabbar button.on { color: var(--mb-navy); font-weight: 700; }
 
   /* ---------- 我的页：低频功能分组 ---------- */
   .yc4-mine .ycmb-mine-groups { margin: 18px 16px 30px; }
@@ -790,7 +793,8 @@
 .ycmb-act .st { font-size: 10.5px; color: #9CA3AF; }
 .ycmb-act.done { background: #F0F9F1; border-color: #CDE8D2; }
 .ycmb-act.done .st { color: #15803D; font-weight: 700; }
-.ycmb-act .st::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #DC2626; margin-right: 4px; vertical-align: 1px; }
+/* 改版四期：红点收敛——今日动作状态点改中性灰，全站红点只留错题本角标 */
+.ycmb-act .st::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #C6CFDB; margin-right: 4px; vertical-align: 1px; }
 .ycmb-act.done .st::before { background: #15803D; }
 .ycmb-regbar { background: #fff; border-radius: 16px; padding: 13px 14px; margin: 0 14px 12px; box-shadow: 0 2px 10px rgba(20,30,50,.06); }
 .ycmb-regbar .t { font-size: 13.5px; font-weight: 800; color: #1F2937; display: flex; align-items: center; }
@@ -894,7 +898,7 @@ body.ycmb-data-on #ycmb-datapage { display: block; }
 .ycmb-dp-week .bars { display: flex; align-items: flex-end; gap: 8px; height: 110px; }
 .ycmb-dp-week .bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
 .ycmb-dp-week .col { width: 100%; height: 72px; display: flex; align-items: flex-end; }
-.ycmb-dp-week .col i { display: block; width: 100%; background: linear-gradient(180deg,#4ADE80,#15803D); border-radius: 4px 4px 0 0; }
+.ycmb-dp-week .col i { display: block; width: 100%; background: linear-gradient(180deg,#3B5BDB,#081F5C); border-radius: 4px 4px 0 0; }
 .ycmb-dp-week .col.zero i { background: #EDEFF2; }
 .ycmb-dp-week .bar span { font-size: 10px; color: #9CA3AF; margin-top: 4px; }
 .ycmb-dp-week .bar b { font-size: 10px; color: #374151; font-weight: 700; min-height: 12px; }
@@ -991,7 +995,7 @@ html[data-theme="dark"] .ycmb-dp-wt { color: #E8EAED; }
   .ycmb-t3 .ic { font-size: 24px; line-height: 1.2; }
   .ycmb-t3 b { font-size: 14.5px; font-weight: 800; }
   .ycmb-t3 span { font-size: 10.5px; line-height: 1.4; }
-  .ycmb-t3.t3-drill { background: var(--mb-green); color: #fff; box-shadow: 0 4px 14px rgba(21, 128, 61, .28); }
+  .ycmb-t3.t3-drill { background: var(--mb-action); color: #fff; box-shadow: 0 4px 14px rgba(249, 115, 22, .3); }
   .ycmb-t3.t3-drill span { color: rgba(255, 255, 255, .85); }
   .ycmb-t3.t3-mock { background: var(--mb-card); color: var(--mb-navy); border: 1px solid var(--mb-border); box-shadow: var(--mb-shadow); }
   .ycmb-t3.t3-mock span { color: #8A94A6; }
@@ -1134,4 +1138,74 @@ html[data-theme="dark"] .ycmb-dp-wt { color: #E8EAED; }
     .ycmb-zones { gap: 12px; }
     .ycmb-mg-grid { grid-template-columns: repeat(4, 1fr); }
   }
+
+  /* ============================================================
+     改版四期（2026-12-28站长令）：视觉统一
+     ① emoji 图标统一底色圈 ② AI 智能分析新卡（首页入口 + 数据页）
+     ============================================================ */
+
+  /* 图标统一底色圈：白卡上的 emoji 统一浅蓝灰圆角底，彩色卡上用半透明白 */
+  .ycmb-mod .ic,
+  .ycmb-wide .ic,
+  .ycmb-g4 .ic,
+  .ycmb-zone .ic,
+  .ycmb-act .ic,
+  .ycmb-t3 .ic {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #EEF2F8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    line-height: 1;
+    flex: none;
+  }
+  .ycmb-act .ic { width: 34px; height: 34px; border-radius: 10px; font-size: 18px; }
+  .ycmb-t3 .ic { margin-bottom: 2px; }
+  .ycmb-t3.t3-drill .ic,
+  .ycmb-mock-bar .ic,
+  .ycmb-wide.ycmb-hot .ic,
+  .ycmb-wide.ycmb-lk .ic,
+  .ycmb-nb-btn .ic {
+    background: rgba(255, 255, 255, .16);
+  }
+  .ycmb-nb-btn .ic { width: 34px; height: 34px; border-radius: 10px; font-size: 18px; }
+
+  /* 数据页 AI 智能分析卡（今日摘要 / 一键生成） */
+  .ycmb-dp-ai {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; box-sizing: border-box;
+    background: linear-gradient(135deg, #0B2559 0%, #12327A 100%);
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 10px;
+    font-family: inherit;
+    cursor: pointer;
+    min-height: 52px;
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .2s ease;
+  }
+  .ycmb-dp-ai:active { transform: scale(.98); }
+  .ycmb-dp-ai > span:first-child { font-size: 20px; flex: none; }
+  .ycmb-dp-ai b { font-size: 14px; color: #fff; font-weight: 700; }
+  .ycmb-dp-ai .go { margin-left: auto; color: #FDBA74; font-weight: 700; font-size: 12px; text-align: right; max-width: 55%; }
+
+  /* 首页 AI 智能分析入口卡（宽卡，行动橙描边强调） */
+  .ycmb-ai-entry { border-color: #FED7AA; background: linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 60%); }
+  .ycmb-ai-entry .nm { color: var(--mb-navy); }
+  .ycmb-ai-entry .ar { color: var(--mb-action); font-weight: 700; }
+
+  /* 深色模式：图标底色圈与新卡同步 */
+  html[data-theme="dark"] .ycmb-mod .ic,
+  html[data-theme="dark"] .ycmb-wide .ic,
+  html[data-theme="dark"] .ycmb-g4 .ic,
+  html[data-theme="dark"] .ycmb-zone .ic,
+  html[data-theme="dark"] .ycmb-act .ic,
+  html[data-theme="dark"] .ycmb-t3 .ic { background: #262B33; }
+  html[data-theme="dark"] .ycmb-ai-entry { background: #1D2025; border-color: #4A2C12; }
+  html[data-theme="dark"] .ycmb-ai-entry .nm { color: #E5E7EB; }
 }

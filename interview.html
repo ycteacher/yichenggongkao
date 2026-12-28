@@ -1675,6 +1675,12 @@ var busy = false;
 var lastSent = null;
 function sendToAI(text){
   if (busy) return;
+  /* 改版三期：按人每日限额（AI批改/分析共用 5 次/天） */
+  if (window.ycAIQuota && !window.ycAIQuota.charge('main')) {
+    setState('今天的 AI 批改次数用完啦（每人每天 5 次），明天再来');
+    setTimeout(function(){ try{ setState('点击下方按钮开始'); }catch(e){} }, 3200);
+    return;
+  }
   busy = true;
   stopCd();   /* 12-16 工作台：提交即停思考/作答倒计时 */
   phase = 'thinking';
@@ -2421,6 +2427,7 @@ document.addEventListener('visibilitychange', function(){
 })();
 </script>
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=11" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=11';document.head.appendChild(s);"></script>
+<script src="./assets/yc-ai-bridge.js?v=1"></script><!-- 改版三期：AI能力桥（按人每日限额；速算判错网页桥） -->
 <script defer src="./assets/yc-floatbar.js?v=2"></script><!-- 右侧悬浮工具条：放到桌面/联系客服 -->
 <script src="./assets/yc-pc-frame.js?v=13" defer></script>
 <script src="./assets/yc-upd-chip.js?v=2" defer></script><!-- 全站一键更新（手机/平板） -->

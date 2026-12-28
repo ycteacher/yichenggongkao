@@ -35,6 +35,14 @@
   .cols { max-width:1560px; margin:0 auto; padding:20px 28px 60px; display:grid; grid-template-columns:5fr 7fr; gap:20px; align-items:start; }
   .card { background:#fff; border:1px solid #eef0f3; border-radius:16px; padding:24px 26px; box-shadow:0 2px 12px rgba(30,40,60,.05); }
   .card+.card { margin-top:16px; }
+  /* 改版三期：今日 AI 智能分析缓存卡（当天生成过分析，进页直接看结论） */
+  .daily-card { border-left:4px solid var(--red); }
+  .daily-top { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .daily-stale { font-size:12px; color:#B45309; background:#FEF3C7; border:1px solid #FCD34D; border-radius:999px; padding:2px 10px; }
+  .daily-time { font-size:12px; color:var(--gray); margin:6px 0 10px; }
+  .daily-actions { margin-top:12px; }
+  .daily-actions button { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:8px 20px; font-size:13.5px; font-weight:600; cursor:pointer; }
+  .daily-actions button:hover { color:var(--red); border-color:var(--red); }
   .card h2 { font-size:17px; font-weight:800; margin-bottom:6px; }
   .muted { color:var(--gray); font-size:13px; }
   textarea { width:100%; min-height:170px; border:1px solid var(--line); border-radius:12px; padding:13px 15px; font-size:14px; font-family:inherit; resize:vertical; background:var(--soft); margin-top:12px; line-height:1.8; }
@@ -125,6 +133,7 @@
   <h1>AI 批改记录</h1>
   <p>AI 智能分析学习数据，提供个性化提升建议</p>
 </div>
+<div id="dailyCard" style="display:none"></div><!-- 改版三期：今日已生成的行测分析缓存卡 -->
 <div class="segwrap">
   <div class="seg" id="tabs">
     <button class="on" data-t="xingce">行测智能分析</button>
@@ -589,6 +598,8 @@ document.getElementById('tabs').addEventListener('click', function(e){
 document.getElementById('runBtn').addEventListener('click', function(){
   var input = document.getElementById('input').value.trim();
   if (input.length < 10){ showErr('请先填写答题情况或粘贴作答内容（至少10个字）'); return; }
+  /* 改版三期：按人每日限额（AI批改/分析共用 5 次/天） */
+  if (window.ycAIQuota && !window.ycAIQuota.charge('main')){ showErr('今天的 AI 批改/分析次数用完啦（每人每天 5 次），明天再来。已生成的分析不受影响，可随时回看。'); return; }
   var btn = this; btn.disabled = true;
   document.getElementById('loading').classList.add('on');
   document.getElementById('busyTxt').style.display = '';
@@ -628,6 +639,14 @@ document.getElementById('runBtn').addEventListener('click', function(){
       dims: dims, body: text, src: input
     });
     localStorage.setItem('yc_ai_review', JSON.stringify(store));
+    /* 改版三期：行测分析写每日缓存（移动端数据页/本页顶部展示），并清「数据有更新」标记 */
+    try {
+      if (cur === 'xingce'){
+        localStorage.setItem('yicheng-gk-ai-daily-v1', JSON.stringify({ d: fmtToday(), body: text, time: new Date().toLocaleString('zh-CN', {month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}) }));
+        localStorage.removeItem('yicheng-gk-ai-stale-v1');
+        renderDailyCard();
+      }
+    } catch(e){}
     try { if (window.ycAct) ycAct('ai'); } catch(e){} /* P0：首页「今日动作·AI批阅」完成标记 */
     renderRecs();
     document.getElementById('loading').classList.remove('on');
@@ -645,9 +664,55 @@ document.getElementById('runBtn').addEventListener('click', function(){
 
 function showErr(msg){ var e = document.getElementById('err'); e.style.display = msg ? 'block' : 'none'; e.textContent = msg; }
 
+/* ===== 改版三期：今日 AI 智能分析缓存卡 ===== */
+function readDaily(){
+  try {
+    var c = JSON.parse(localStorage.getItem('yicheng-gk-ai-daily-v1') || 'null');
+    if (c && c.d === fmtToday() && c.body) return c;
+  } catch(e){}
+  return null;
+}
+function renderDailyCard(){
+  var box = document.getElementById('dailyCard'); if (!box) return;
+  var c = readDaily();
+  if (!c){ box.style.display = 'none'; box.innerHTML = ''; return; }
+  var stale = false;
+  try { var s = JSON.parse(localStorage.getItem('yicheng-gk-ai-stale-v1') || 'null'); stale = !!(s && s.d === fmtToday()); } catch(e){}
+  box.innerHTML = '<div class="cols" style="padding-bottom:0"><div style="grid-column:1/-1"><div class="card daily-card">' +
+    '<div class="daily-top"><h2>今日 AI 智能分析</h2>' +
+    (stale ? '<span class="daily-stale">做题数据有更新，可重新分析</span>' : '') + '</div>' +
+    '<div class="daily-time">' + esc(c.time || '') + ' 生成 · 数据来自你的站内刷题记录</div>' +
+    '<div class="rec-body">' + renderBody(c.body) + '</div>' +
+    '<div class="daily-actions"><button id="dailyRerun">用最新数据重新分析</button></div>' +
+    '</div></div></div>';
+  box.style.display = '';
+  document.getElementById('dailyRerun').onclick = function(){
+    switchTab('xingce');
+    var inp = document.getElementById('input');
+    var brief = buildDataBrief();
+    inp.value = brief ? ('【我的站内刷题数据（自动带出）】' + brief.text + '\n【补充说明】') : '';
+    autoFilled = true;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('runBtn').click();
+  };
+}
+
+/* 改版三期：?auto=1 从移动端数据页「生成今日分析」跳入——自动切行测、带站内数据、直接开跑 */
+(function(){
+  var m = location.search.match(/[?&]auto=1/);
+  if (!m) return;
+  switchTab('xingce');
+  var inp = document.getElementById('input');
+  var brief = buildDataBrief();
+  if (brief){ inp.value = '【我的站内刷题数据（自动带出）】' + brief.text + '\n【补充说明】'; autoFilled = true; }
+  setTimeout(function(){ document.getElementById('runBtn').click(); }, 400);
+})();
+
 switchTab('xingce');
+renderDailyCard();
 </script>
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=11" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=11';document.head.appendChild(s);"></script>
+<script src="./assets/yc-ai-bridge.js?v=1"></script><!-- 改版三期：AI能力桥（按人每日限额；速算判错网页桥） -->
 <script defer src="./assets/yc-floatbar.js?v=2"></script><!-- 右侧悬浮工具条：放到桌面/联系客服 -->
 <script src="./assets/yc-pc-frame.js?v=13" defer></script>
 <script src="./assets/yc-upd-chip.js?v=2" defer></script><!-- 全站一键更新（手机/平板） -->

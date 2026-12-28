@@ -683,9 +683,15 @@
     html += '<div style="margin-top:14px;padding-top:12px;border-top:1px dashed #E5E1D8;">';
     html += '<p style="margin:0 0 6px;font-size:13px;font-weight:700;">参考答案</p>';
     html += '<p style="margin:0;font-size:13px;line-height:1.9;color:#444;">' + esc(q.referenceAnswer) + '</p></div>';
-    html += '<p style="margin:12px 0 0;font-size:12px;color:#7C3AED;">✦ 想看逐句精细点评？点上方「AI 深度批阅」。</p>';
+    /* 改版三期：交卷后 AI 批改引导前置（刚写完最想批改的时刻） */
+    html += '<div id="aiNudge" style="margin-top:14px;padding:12px 14px;background:linear-gradient(135deg,#081F5C,#1E40AF);border-radius:14px;display:flex;align-items:center;gap:10px;">';
+    html += '<div style="flex:1;min-width:0;"><p style="margin:0;font-size:13.5px;font-weight:700;color:#fff;">✦ 让 AI 深度批阅这篇作答</p>';
+    html += '<p style="margin:2px 0 0;font-size:11px;color:rgba(255,255,255,.78);">逐句点评 · 指出怎么改 · 每人每天 5 次</p></div>';
+    html += '<button id="aiNudgeGo" type="button" style="flex:none;border:none;border-radius:99px;padding:8px 16px;font-size:13px;font-weight:800;background:#fff;color:#081F5C;cursor:pointer;">立即批阅</button></div>';
     html += '</div>';
     box.innerHTML = html;
+    var nudgeGo = document.getElementById('aiNudgeGo');
+    if (nudgeGo) nudgeGo.onclick = function(){ deepReview(q, answer, nudgeGo); };
     var pr = box.closest('.sl-practice'); if(pr) pr.classList.add('sl-reviewed');
   }
 
@@ -710,9 +716,15 @@
       saveHistory();
     };
 
-    // 有本机配置的在线大模型 → 用真·AI；否则用内置引擎（无需联网）
+    // 有本机配置的在线大模型 → 用真·AI；否则走站内 AI 中转（密钥只在服务器）；中转不可达再用内置引擎（无需联网）
     var cfg = state.aiCfg;
+    var quotaStop = function(){
+      btn.disabled = false; btn.textContent = oldText;
+      alert('今天的 AI 批改次数用完啦（每人每天 5 次），明天再来；「交卷批阅」按采分点判分不限次，随时可用。');
+    };
     if(cfg && cfg.url && cfg.key){
+      /* 改版三期：按人每日限额（AI批改/分析共用 5 次/天） */
+      if (window.ycAIQuota && !window.ycAIQuota.charge('main')) { quotaStop(); return; }
       btn.textContent = 'AI 批阅中…';
       callOnlineAi(cfg, buildAiPrompt(q, answer, g), function(text){
         finish(text, '在线大模型 · ' + (cfg.model||'deepseek-chat'));
@@ -720,8 +732,34 @@
         finish(localDeepReview(q, answer, g) + '\n\n（在线模型未成功：' + err + '，已用内置阅卷引擎批阅）', '内置智能阅卷引擎');
       });
     } else {
-      setTimeout(function(){ finish(localDeepReview(q, answer, g), '内置智能阅卷引擎'); }, 420);
+      /* 改版三期：默认接站内 AI 中转（ai-endpoint.json，密钥只在服务器，前端零密钥） */
+      loadRelayCfg().then(function(rc){
+        if (rc && rc.url) {
+          if (window.ycAIQuota && !window.ycAIQuota.charge('main')) { quotaStop(); return; }
+          btn.textContent = 'AI 批阅中…';
+          callOnlineAi(rc, buildAiPrompt(q, answer, g), function(text){
+            finish(text, '在线大模型 · ' + (rc.model||'AI中转'));
+          }, function(err){
+            finish(localDeepReview(q, answer, g) + '\n\n（在线模型未成功：' + err + '，已用内置阅卷引擎批阅）', '内置智能阅卷引擎');
+          });
+        } else {
+          setTimeout(function(){ finish(localDeepReview(q, answer, g), '内置智能阅卷引擎'); }, 420);
+        }
+      });
     }
+  }
+
+  /* 改版三期：站内 AI 中转配置（用户自配优先；./assets 与 COS 双源） */
+  var __relayCfg = null, __relayTried = false;
+  function loadRelayCfg(){
+    if (__relayTried) return Promise.resolve(__relayCfg);
+    __relayTried = true;
+    var COS_BASE = 'https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/';
+    function get(u){ return fetch(u, {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('404'); return r.json(); }); }
+    return get('./assets/ai-endpoint.json?t=' + Date.now())
+      .catch(function(){ return get(COS_BASE + 'assets/ai-endpoint.json?t=' + Date.now()); })
+      .then(function(j){ if (j && j.url && j.key) __relayCfg = j; return __relayCfg; })
+      .catch(function(){ return null; });
   }
 
   function callOnlineAi(cfg, prompt, ok, fail){
@@ -893,6 +931,7 @@
 </script>
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-enhance.js?v=33" onerror="var s=document.createElement('script');s.src='./assets/yc-enhance.js?v=33';document.head.appendChild(s);"></script><!-- 全页面统一一键报错（P1-6 lite 模式） -->
 <script defer src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=11" onerror="var s=document.createElement('script');s.src='./assets/yc-track.js?v=11';document.head.appendChild(s);"></script>
+<script src="./assets/yc-ai-bridge.js?v=1"></script><!-- 改版三期：AI能力桥（按人每日限额；速算判错网页桥） -->
 <script defer src="./assets/yc-floatbar.js?v=2"></script><!-- 右侧悬浮工具条：放到桌面/联系客服 -->
 <script src="./assets/yc-upd-chip.js?v=2" defer></script><!-- 全站一键更新（手机/平板） -->
 </body>

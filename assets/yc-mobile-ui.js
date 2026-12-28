@@ -396,6 +396,12 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     refs.ckBtn = card.querySelector('.ycmb-ck-btn');
     refs.ckBtn.addEventListener('click', doCheckin);
 
+    /* 改版三期：AI 批改入口宽卡（链 AI 智能分析页，按真实刷题数据出报告） */
+    var aiEntry = el('button', 'ycmb-wide ycmb-ai-entry', '<span class="ic">🤖</span><span class="tx"><span class="nm">AI 智能分析</span><span class="ct">按你的真实刷题数据出报告 · 每人每天 5 次</span></span><span class="ar">›</span>');
+    aiEntry.type = 'button';
+    aiEntry.addEventListener('click', function () { location.href = './ai-review.html'; });
+    home.appendChild(aiEntry);
+
     /* P0：今日动作卡 6 张 + 内测名额进度条（2026-12-22 站长拍板，与 PC 首页同源数据 yc-action-daily-v1 / textdb ycgk-reg-v1） */
     if (window.YC_FLAGS && YC_FLAGS.homeActions) {
       var actCard = el('div', 'ycmb-act-card');
@@ -727,6 +733,12 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     wr.addEventListener('click', function () { go('study'); setTimeout(function () { proxyEntry('错题本'); }, 350); });
     dataPage.appendChild(wr);
     dataRefs.wrong = wr;
+    /* 改版三期：AI 智能分析卡（今日已生成显示摘要，否则一键生成，跳 ai-review.html?auto=1 自动带数据开跑） */
+    var ai = el('button', 'ycmb-dp-ai', '');
+    ai.type = 'button';
+    ai.addEventListener('click', function () { location.href = './ai-review.html?auto=1'; });
+    dataPage.appendChild(ai);
+    dataRefs.ai = ai;
     /* 说明 */
     var note = el('div', 'ycmb-dp-note', '数据说明：做题数、正确率、连续学习天数全站同一份记录（含速算、专项、整套卷、申论批阅外的行测做题），每天累计一次，多端登录以本机记录为准。');
     dataPage.appendChild(note);
@@ -750,8 +762,22 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     dataRefs.wrong.innerHTML = w > 0
       ? '<span>📕</span><b>' + w + ' 道错题待重练</b><span class="go">去复盘 ›</span>'
       : '<span>📕</span><b>错题本暂时是空的，继续刷题吧</b>';
+    /* 改版三期：AI 智能分析卡内容（今日缓存摘要 / 引导生成；做过题提示数据有更新） */
+    var daily = null;
+    try { daily = JSON.parse(localStorage.getItem('yicheng-gk-ai-daily-v1') || 'null'); } catch (e) {}
+    var tk = todayKey();
+    var hasDaily = !!(daily && daily.d === tk && daily.body);
+    var aiStale = false;
+    try { var ast = JSON.parse(localStorage.getItem('yicheng-gk-ai-stale-v1') || 'null'); aiStale = !!(ast && ast.d === tk); } catch (e) {}
+    if (hasDaily) {
+      var brief = String(daily.body).replace(/[#>*`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+      dataRefs.ai.innerHTML = '<span>🤖</span><b>今日 AI 智能分析' + (aiStale ? ' · 做题数据有更新' : '') + '</b><span class="go">' + escHtml(brief) + '… 查看全文 ›</span>';
+    } else {
+      dataRefs.ai.innerHTML = '<span>🤖</span><b>AI 智能分析</b><span class="go">' + (aiStale ? '今天做过题，生成今日分析 ›' : '按你的真实数据出报告 · 生成 ›') + '</span>';
+    }
   }
   function fmtNum(n) { return n >= 10000 ? (n / 10000).toFixed(1).replace(/\.0$/, '') + '万' : String(n); }
+  function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
   /* ---------- 刷题页顶部「全部 / 专项」切换（改版一期：刷题+专项合并同一页面） ---------- */
   var qToggle = null;

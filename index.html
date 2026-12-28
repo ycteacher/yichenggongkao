@@ -170,6 +170,11 @@
             /* 修改点（P0-0c）：yc-notify 也补 COS 失败回退本站，与主JS/CSS/base.js/yc-enhance 对齐 */
             nt.onerror=function(){ try{ var n2=document.createElement('script'); n2.src=(window.ycCdnFallback?window.ycCdnFallback('./assets/yc-notify.js'):'./assets/yc-notify.js')+'?v='+v; document.head.appendChild(n2); }catch(e){} };
             document.head.appendChild(nt);
+            var br=document.createElement('script');
+            /* 改版三期：AI能力桥（速算手写AI判错网页版桥+按人每日限额），须先于主包加载 */
+            br.src='./assets/yc-ai-bridge.js?v=1';
+            br.onerror=function(){ try{ var b2=document.createElement('script'); b2.src=(window.ycCdnFallback?window.ycCdnFallback('./assets/yc-ai-bridge.js'):'./assets/yc-ai-bridge.js')+'?v=1'; document.head.appendChild(b2); }catch(e){} };
+            document.head.appendChild(br);
             var sc=document.createElement('script');
             sc.type='module';sc.async=false;sc.crossOrigin='';
             sc.src=(window.ycAsset&&!ycSkipCdn()?window.ycAsset('./assets/index-b34.js'):'./assets/index-b34.js')+'?v='+v;
@@ -293,9 +298,9 @@
     <link rel="stylesheet" href="./assets/yc-fourtab.css?v=3">
         <link href="./assets/material-icons.css?v=1" rel="stylesheet">
     <!-- 手机端/平板 UI 重构 v1：仅 ≤1023px 生效，PC 零影响（施工约束：独立文件，index.html 仅此两行） -->
-    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=16">
+    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=17">
     <link rel="stylesheet" href="./assets/yc-xczc.css?v=1"><!-- 行测/职测切换条样式 v1 -->
-    <script src="./assets/yc-mobile-ui.js?v=21" defer></script>
+    <script src="./assets/yc-mobile-ui.js?v=22" defer></script>
     <script>
     /* base.js 走 COS（国内秒下），失败回退本站；顶层代码自带 DOM 就绪判断，异步执行安全 */
     (function(){
@@ -6603,13 +6608,36 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var mp = s.moduleProgress[mod] || { answered: 0, correct: 0 };
     mp.answered += 1; if (correct) mp.correct += 1;
     s.moduleProgress[mod] = mp;
+    /* 改版三期：错题自动归集 + 两次做对移出——
+       做错 → 自动进错题本（原有行为保留）并回到「待复盘」；
+       重练做对 → 第1次自动标「已掌握」（离开待复盘，题目保留在错题本）；
+       连续第2次做对 → 自动移出错题本；中途再做错 → 连击清零、退回待复盘。 */
+    var inWrong = s.wrongQuestions.indexOf(qid) > -1;
     var set = {};
     s.wrongQuestions.forEach(function (id) { set[id] = 1; });
-    if (correct) delete set[qid]; else set[qid] = 1;
+    if (correct) {
+      if (inWrong) {
+        var st = wrongStreakMap();
+        st[qid] = (st[qid] || 0) + 1;
+        if (st[qid] >= 2) { delete set[qid]; delete st[qid]; lsSet(WRONG_STREAK_KEY, st); }
+        else { lsSet(WRONG_STREAK_KEY, st); if (!masteredMap()[qid]) markMastered(qid); }
+      }
+    } else {
+      set[qid] = 1;
+      var st2 = wrongStreakMap();
+      if (st2[qid]) { delete st2[qid]; lsSet(WRONG_STREAK_KEY, st2); }
+      if (masteredMap()[qid]) unmarkMastered(qid);
+    }
     s.wrongQuestions = Object.keys(set).slice(-200);
     lsSet(studyKey(), s);
+    /* 改版三期：做题后打「数据有更新」标记（当天有效）——AI 智能分析页据此提示用最新数据重新分析 */
+    try { localStorage.setItem('yicheng-gk-ai-stale-v1', JSON.stringify({ d: dstr(new Date()) })); } catch (e) {}
     ycRestCheck();
   }
+  /* 改版三期：错题连击计数（本机键，qid→连续做对次数） */
+  var WRONG_STREAK_KEY = 'yicheng-gk-wrong-streak-v1';
+  function wrongStreakMap() { var m = lsGet(WRONG_STREAK_KEY); return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {}; }
+  function unmarkMastered(qid) { var m = masteredMap(); delete m[qid]; lsSet(masteredKey(), m); }
   function masteredMap() { var m = lsGet(masteredKey()); return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {}; }
   function markMastered(qid) { var m = masteredMap(); m[qid] = 1; lsSet(masteredKey(), m); }
   function streakFromCheckin() {
