@@ -127,21 +127,15 @@
     '</div>' +
     '<div class="yc4-sec-title">常用功能</div>' +
     '<div class="yc4-m-panel"><div class="yc4-mgrid">' +
-      ['资料领取|file|blue', '考试通告|horn|orange', '数据看板|chart|green',
-       '我的积分|coin|orange', '邀请好友|gift|blue', '偏好设置|gear|gray']
+      /* 改版二期（12-28站长令）：「我的」按功能分组折叠——数据看板/我的积分/偏好设置等移入下方
+         分组（学习数据/我的资产/设置），高频项（资料领取/考试通告/邀请好友）保留常显宫格 */
+      ['资料领取|file|blue', '考试通告|horn|orange', '邀请好友|gift|blue']
         .map(function (s) {
           var p = s.split('|');
           return '<button type="button" class="yc4-mg" data-act="' + p[0] + '">' +
             '<span class="yc4-ig ' + p[2] + '">' + ICONS.grid[p[1]] + '</span><span>' + p[0] + '</span></button>';
         }).join('') +
-    '</div></div>' +
-    '<div class="yc4-sec-title">更多</div>' +
-    '<div class="yc4-mrow">' +
-      '<div class="yc4-r" data-act="sync"><div class="yc4-l">' + ICONS.grid.sync + '学习码多设备同步</div>' + ICONS.grid.chev + '</div>' +
-      '<div class="yc4-r" data-act="plan"><div class="yc4-l">' + ICONS.grid.plan + '学习计划与方向</div>' + ICONS.grid.chev + '</div>' +
-      '<div class="yc4-r" data-act="pref"><div class="yc4-l">' + ICONS.grid.gear + '偏好设置</div>' + ICONS.grid.chev + '</div>' +
-      '<div class="yc4-r" data-act="logout" style="color:#dc2626;"><div class="yc4-l">' + ICONS.grid.gear + '退出登录 / 切换账号</div>' + ICONS.grid.chev + '</div>' +
-    '</div>';
+    '</div></div>';
   doc.body.appendChild(mine);
 
   var mineOpen = false;

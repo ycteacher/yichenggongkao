@@ -290,12 +290,12 @@
 <link rel="icon" type="image/png" href="./assets/ycicon-512-a.png?v=4">
     <link rel="apple-touch-icon" href="./assets/ycicon-512-a.png?v=4">
     <link rel="manifest" href="./manifest.json?v=1">
-    <link rel="stylesheet" href="./assets/yc-fourtab.css?v=2">
+    <link rel="stylesheet" href="./assets/yc-fourtab.css?v=3">
         <link href="./assets/material-icons.css?v=1" rel="stylesheet">
     <!-- 手机端/平板 UI 重构 v1：仅 ≤1023px 生效，PC 零影响（施工约束：独立文件，index.html 仅此两行） -->
-    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=15">
+    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=16">
     <link rel="stylesheet" href="./assets/yc-xczc.css?v=1"><!-- 行测/职测切换条样式 v1 -->
-    <script src="./assets/yc-mobile-ui.js?v=20" defer></script>
+    <script src="./assets/yc-mobile-ui.js?v=21" defer></script>
     <script>
     /* base.js 走 COS（国内秒下），失败回退本站；顶层代码自带 DOM 就绪判断，异步执行安全 */
     (function(){
@@ -5252,7 +5252,8 @@ document.addEventListener('click', function(e){
       '<div style="background:#F7F5F0;border-radius:12px;padding:11px 14px;font-size:13px;color:#5b5560;line-height:1.7;margin-bottom:12px">💡 '+advice+'</div>'+
       '<div style="font-size:13px;font-weight:900;color:#374151;margin-bottom:4px">各模块正确率</div>'+rows+
       '<div class="yc-ob-nav"><button class="prev" id="rReview">看错题</button><button class="next" id="rPlan">按结果优化计划</button></div>'+
-      '<button class="yc-ob-ghost" id="rAgain">再做一套 / 返回专区</button>';
+      '<button class="yc-ob-ghost" id="rAgain">再做一套 / 返回专区</button>'+
+      '<div class="yc-ob-nav" id="rActNav"><button class="prev" id="rGoQbank" style="background:#15803D;color:#fff">去刷题</button><button class="next" id="rGoWrong">去错题本</button></div>';
     openCard('ycObResult',html,{closable:true,wide:true});
     $('rReview').addEventListener('click',function(){ reviewWrong(res); });
     $('rPlan').addEventListener('click',function(){
@@ -5265,6 +5266,8 @@ document.addEventListener('click', function(e){
       closeCard(true,true); screenPlan();
     });
     $('rAgain').addEventListener('click',function(){ closeCard(true,true); screenMock(); });
+    $('rGoQbank').addEventListener('click',function(){ closeCard(true,true); location.hash='#/qbank'; });
+    $('rGoWrong').addEventListener('click',function(){ closeCard(true,true); location.hash='#/wrong'; });
   }
   function moduleToWeak(m){ var inv={'changshi':'常识判断','yanyu':'言语理解','panduan':'判断推理','shuliang':'数量关系','ziliao':'资料分析','shenlun':'申论','zy':'综合应用'}; return inv[m]||''; }
   function reviewWrong(res){
@@ -11859,7 +11862,63 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 </script>
 
 
-<script src="./assets/yc-fourtab.js?v=5" defer></script>
+<script>
+/* 二期：做题报告页底部加「去刷题」「去错题本」行动按钮 —— 观察 React 结果页 retry-quiz 出现后向其按钮列注入，id 防重复 */
+(function () {
+  function mkBtn(label, green) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.style.cssText = 'flex:1;border:none;border-radius:16px;padding:13px 0;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;transition:transform .15s' +
+      (green ? ';background:#15803D;color:#fff;box-shadow:0 4px 16px rgba(21,128,61,0.24)' : ';background:#fff;color:#202020;box-shadow:inset 0 0 0 1px #E5E1D8');
+    return b;
+  }
+  function goQbank() {
+    var bh = document.querySelector('[data-testid="back-home"]');
+    if (bh) bh.click();
+    setTimeout(function () {
+      var bs = document.querySelectorAll('button');
+      for (var i = 0; i < bs.length; i++) {
+        if (bs[i].textContent.indexOf('开始今天的练习') >= 0) { bs[i].click(); return; }
+      }
+    }, 700);
+  }
+  function goWrong() {
+    var gw = document.querySelector('[data-testid="go-wrong-book"]');
+    if (gw) { gw.click(); return; }
+    var bh = document.querySelector('[data-testid="back-home"]');
+    if (bh) bh.click();
+    setTimeout(function () {
+      var ts = document.querySelectorAll('.yc-tabbar button');
+      for (var i = 0; i < ts.length; i++) {
+        if (ts[i].textContent.indexOf('错题本') >= 0) { ts[i].click(); return; }
+      }
+    }, 700);
+  }
+  function tryInject() {
+    var anchor = document.querySelector('[data-testid="retry-quiz"]');
+    if (!anchor) return;
+    var col = anchor.parentNode;
+    if (!col || col.querySelector('#yc-report-actions-v1')) return;
+    var row = document.createElement('div');
+    row.id = 'yc-report-actions-v1';
+    row.style.cssText = 'display:flex;gap:10px;margin-top:10px';
+    var b1 = mkBtn('去刷题', true), b2 = mkBtn('去错题本', false);
+    b1.addEventListener('click', goQbank);
+    b2.addEventListener('click', goWrong);
+    row.appendChild(b1); row.appendChild(b2);
+    col.appendChild(row);
+  }
+  function start() {
+    if (!document.body) { setTimeout(start, 200); return; }
+    tryInject();
+    new MutationObserver(function () { tryInject(); }).observe(document.body, { childList: true, subtree: true });
+  }
+  start();
+})();
+</script>
+
+<script src="./assets/yc-fourtab.js?v=6" defer></script>
 
 <script>window.addEventListener("load",function(){setTimeout(function(){document.querySelectorAll("img[data-src]").forEach(function(im){im.src=im.getAttribute("data-src");});},300);});</script>
 <style>

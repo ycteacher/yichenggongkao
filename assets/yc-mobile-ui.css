@@ -926,3 +926,212 @@ html[data-theme="dark"] .ycmb-dp-wt { color: #E8EAED; }
   .ycmb-dp-grid { grid-template-columns: repeat(4, 1fr); }
   .ycmb-dp-card { min-height: 76px; }
 }
+
+/* ============================================================
+   改版二期（2026-12-28站长令）新增样式
+   ① 首页重排：考试倒计时横幅 / 三大按钮 / 专区卡片组 / 更多工具折叠
+   ② 「我的」分组折叠
+   作用域：仅 ≤1023px 生效；触控目标 ≥44px；平板 ≥768px 自适应加宽
+   ============================================================ */
+@media (max-width: 1023px) {
+
+  /* ---------- 考试倒计时横幅（顶部，深蓝渐变，与模考横幅同构不同色） ---------- */
+  .ycmb-exam-bar {
+    margin-top: var(--mb-gap);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 60%, #0891B2 100%);
+    border: none;
+    border-radius: var(--mb-radius);
+    box-shadow: 0 4px 14px rgba(30, 58, 138, .3);
+    padding: 13px 16px;
+    text-align: left;
+    transition: transform .2s ease;
+    min-height: 48px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ycmb-exam-bar:active { transform: scale(.98); }
+  .ycmb-exam-bar .ic { font-size: 24px; flex: none; }
+  .ycmb-exam-bar .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .ycmb-exam-bar .tx b { font-size: 15px; font-weight: 800; color: #fff; }
+  .ycmb-exam-bar .tx .sub { font-size: 11px; color: rgba(255, 255, 255, .82); }
+  .ycmb-exam-bar .cd {
+    flex: none;
+    font-size: 11px; font-weight: 800; color: #1E3A8A;
+    background: #fff; border-radius: 99px;
+    padding: 5px 11px; white-space: nowrap;
+  }
+
+  /* ---------- 三张大按钮（刷题 / 模考 / 错题本） ---------- */
+  .ycmb-trio {
+    margin-top: var(--mb-gap);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .ycmb-t3 {
+    border: none;
+    border-radius: var(--mb-radius);
+    padding: 14px 6px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-family: inherit;
+    cursor: pointer;
+    min-height: 88px;
+    text-align: center;
+    transition: transform .2s ease;
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ycmb-t3:active { transform: scale(.96); }
+  .ycmb-t3 .ic { font-size: 24px; line-height: 1.2; }
+  .ycmb-t3 b { font-size: 14.5px; font-weight: 800; }
+  .ycmb-t3 span { font-size: 10.5px; line-height: 1.4; }
+  .ycmb-t3.t3-drill { background: var(--mb-green); color: #fff; box-shadow: 0 4px 14px rgba(21, 128, 61, .28); }
+  .ycmb-t3.t3-drill span { color: rgba(255, 255, 255, .85); }
+  .ycmb-t3.t3-mock { background: var(--mb-card); color: var(--mb-navy); border: 1px solid var(--mb-border); box-shadow: var(--mb-shadow); }
+  .ycmb-t3.t3-mock span { color: #8A94A6; }
+  .ycmb-t3.t3-wrong { background: var(--mb-card); color: var(--mb-navy); border: 1px solid var(--mb-border); box-shadow: var(--mb-shadow); }
+  .ycmb-t3.t3-wrong span { color: #8A94A6; }
+  .ycmb-t3 .ycmb-badge { position: absolute; top: 8px; right: 8px; }
+
+  /* ---------- 专区卡片组（按使用频次排序） ---------- */
+  .ycmb-zones { display: flex; flex-direction: column; gap: 10px; }
+  .ycmb-zone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    background: var(--mb-card);
+    border: 1px solid var(--mb-border);
+    border-radius: var(--mb-radius);
+    box-shadow: var(--mb-shadow);
+    padding: 13px 16px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform .2s ease;
+    min-height: 52px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ycmb-zone:active { transform: scale(.98); }
+  .ycmb-zone .ic { font-size: 22px; flex: none; }
+  .ycmb-zone .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .ycmb-zone .nm { font-size: 15px; font-weight: 700; color: var(--mb-navy); }
+  .ycmb-zone .ct { font-size: 11px; color: #8A94A6; }
+  .ycmb-zone .ar { color: #B9C2CF; font-size: 18px; flex: none; }
+  .ycmb-zone-nb { display: block; cursor: default; }
+  .ycmb-zone-nb .zhead { display: flex; align-items: baseline; gap: 8px; padding: 0 2px 10px; }
+  .ycmb-zone-nb .zhead .ic { font-size: 18px; }
+  .ycmb-zone-nb .zhead b { font-size: 15px; font-weight: 800; color: var(--mb-navy); }
+  .ycmb-zone-nb .zhead .zt { font-size: 11px; color: #8A94A6; }
+  .ycmb-zone-nb .zrow { display: flex; gap: 10px; }
+  .ycmb-zone-nb .zbtn {
+    flex: 1 1 0; min-width: 0;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+    border: none; border-radius: 12px; padding: 12px;
+    color: #fff; text-align: left; cursor: pointer; font-family: inherit;
+    transition: transform .2s ease; min-height: 64px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ycmb-zone-nb .zbtn:active { transform: scale(.97); }
+  .ycmb-zone-nb .zbtn .ic { font-size: 18px; }
+  .ycmb-zone-nb .zbtn .nm { font-size: 14px; font-weight: 800; }
+  .ycmb-zone-nb .zbtn .ct { font-size: 10.5px; opacity: .88; line-height: 1.4; }
+  .ycmb-zone-nb .zbtn.sl { background: #15803D; box-shadow: 0 3px 10px rgba(21, 128, 61, .28); }
+  .ycmb-zone-nb .zbtn.zl { background: #D97706; box-shadow: 0 3px 10px rgba(217, 119, 6, .28); }
+
+  /* ---------- 更多工具（默认折叠） ---------- */
+  .ycmb-moretools { margin-top: 22px; }
+  .ycmb-mt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: var(--mb-card);
+    border: 1px solid var(--mb-border);
+    border-radius: var(--mb-radius);
+    box-shadow: var(--mb-shadow);
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--mb-navy);
+    cursor: pointer;
+    min-height: 48px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ycmb-mt-head .chev { font-size: 13px; color: #8A94A6; }
+  .ycmb-mt-body { display: none; flex-direction: column; gap: 10px; margin-top: 10px; }
+  .ycmb-moretools.open .ycmb-mt-body { display: flex; }
+  .ycmb-moretools.open { padding-bottom: 8px; }
+
+  /* ---------- 「我的」分组折叠 ---------- */
+  .ycmb-mgroup {
+    background: var(--mb-card);
+    border: 1px solid var(--mb-border);
+    border-radius: var(--mb-radius);
+    box-shadow: var(--mb-shadow);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .ycmb-mg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    border: none;
+    background: none;
+    padding: 13px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--mb-navy);
+    cursor: pointer;
+    min-height: 48px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ycmb-mg-head .tt { display: flex; align-items: center; gap: 6px; }
+  .ycmb-mg-head .tt::before {
+    content: "";
+    width: 3px;
+    height: 12px;
+    border-radius: 2px;
+    background: var(--mb-green);
+  }
+  .ycmb-mg-head .chev { font-size: 12px; color: #8A94A6; transition: transform .2s ease; }
+  .ycmb-mgroup.open .ycmb-mg-head .chev { transform: rotate(180deg); }
+  .ycmb-mgroup .ycmb-mg-grid { display: none; padding: 2px 10px 12px; }
+  .ycmb-mgroup.open .ycmb-mg-grid { display: grid; }
+  .ycmb-mg-item.danger { color: #DC2626; }
+
+  /* ---------- 深色模式同步 ---------- */
+  html[data-theme="dark"] .ycmb-t3.t3-mock,
+  html[data-theme="dark"] .ycmb-t3.t3-wrong,
+  html[data-theme="dark"] .ycmb-zone,
+  html[data-theme="dark"] .ycmb-mt-head,
+  html[data-theme="dark"] .ycmb-mgroup { background: #1D2025; border-color: #33363C; }
+  html[data-theme="dark"] .ycmb-zone .nm,
+  html[data-theme="dark"] .ycmb-zone-nb .zhead b,
+  html[data-theme="dark"] .ycmb-mt-head,
+  html[data-theme="dark"] .ycmb-mg-head { color: #E5E7EB; }
+  html[data-theme="dark"] .ycmb-zone .ct,
+  html[data-theme="dark"] .ycmb-zone-nb .zhead .zt,
+  html[data-theme="dark"] .ycmb-t3.t3-mock span,
+  html[data-theme="dark"] .ycmb-t3.t3-wrong span,
+  html[data-theme="dark"] .ycmb-mt-head .chev,
+  html[data-theme="dark"] .ycmb-mg-head .chev { color: #9AA3B2; }
+
+  /* ---------- 平板适配 ≥768px：单列保持、间距加宽 ---------- */
+  @media (min-width: 768px) {
+    .ycmb-trio { gap: 14px; }
+    .ycmb-t3 { min-height: 100px; padding: 18px 8px 16px; }
+    .ycmb-t3 b { font-size: 15.5px; }
+    .ycmb-zones { gap: 12px; }
+    .ycmb-mg-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+}
