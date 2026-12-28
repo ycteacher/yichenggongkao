@@ -290,12 +290,12 @@
 <link rel="icon" type="image/png" href="./assets/ycicon-512-a.png?v=4">
     <link rel="apple-touch-icon" href="./assets/ycicon-512-a.png?v=4">
     <link rel="manifest" href="./manifest.json?v=1">
-    <link rel="stylesheet" href="./assets/yc-fourtab.css?v=1">
+    <link rel="stylesheet" href="./assets/yc-fourtab.css?v=2">
         <link href="./assets/material-icons.css?v=1" rel="stylesheet">
     <!-- 手机端/平板 UI 重构 v1：仅 ≤1023px 生效，PC 零影响（施工约束：独立文件，index.html 仅此两行） -->
-    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=14">
+    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=15">
     <link rel="stylesheet" href="./assets/yc-xczc.css?v=1"><!-- 行测/职测切换条样式 v1 -->
-    <script src="./assets/yc-mobile-ui.js?v=19" defer></script>
+    <script src="./assets/yc-mobile-ui.js?v=20" defer></script>
     <script>
     /* base.js 走 COS（国内秒下），失败回退本站；顶层代码自带 DOM 就绪判断，异步执行安全 */
     (function(){
@@ -2865,9 +2865,9 @@ document.addEventListener('click', function(e){
       if (g.textContent.indexOf("国考专题页") > -1) g.classList.add("yc-grid-3");
     });
   }
-  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addMockCard(); addLiankaoCard(); addNewbieCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner(); });
+  var mo = new MutationObserver(function(){ replaceIcons(); hideProfileCard(); tagGrids(); addScanCard(); addMockCard(); addLiankaoCard(); addNewbieCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addYiyuanCard(); addBetaBanner(); addFbBanner(); });
     mo.observe(document.body, {childList: true, subtree: true});
-    addScanCard(); addMockCard(); addLiankaoCard(); addNewbieCard(); addDuiCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addGaopinCard(); addYiyuanCard(); addBetaBanner(); addFbBanner();
+    addScanCard(); addMockCard(); addLiankaoCard(); addNewbieCard(); addSkCard(); addYuceCard(); addZfCard(); addNoticesCard(); addMaterialsCard(); addYiyuanCard(); addBetaBanner(); addFbBanner();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
@@ -7835,8 +7835,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       '</div>' +
       '<button type="button" class="yc-chip" data-chip="pts">💰 积分 <b>0</b></button>' +
       /* 账号菜单（2026-12-12改版清单①）：点头像弹出下拉，含退出账号 */
+      /* 改版一期（12-28站长令）：旧「用户中心」一级入口撤下——登录同步走顶栏同步芯片，个人中心/段位/反馈等走PC导航与侧栏，功能不删 */
       '<div class="yc-acct" id="ycAcct">' +
-        '<button type="button" class="yc-acct-btn" id="ycAcctBtn" title="用户中心" aria-haspopup="menu" aria-expanded="false"><span class="ic">👤</span>用户中心</button>' +
         '<div class="yc-acct-menu" id="ycAcctMenu" role="menu">' +
           '<div class="yc-am-head" id="ycAmHead"><b>访客</b><span>登录后同步进度与积分</span></div>' +
           '<button type="button" class="yc-am-it" data-act="login" id="ycAmLogin" style="color:#4f46e5;font-weight:700;background:#eef2ff"><span class="ic">🔑</span>登录 / 注册</button>' +
@@ -7875,7 +7875,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       { u: './tuiliu-3d.html', ic: '🧊', t: '图推3D练习' },
       { r: 'idiom', ic: '📚', t: '成语积累' },
       { u: './suishang-listen.html', ic: '🎧', t: '通勤必听' },
-      { u: './ai-review.html', ic: '🖖', t: 'AI批改记录' },
+      { u: './ai-review.html', ic: '🖖', t: 'AI智能分析' },
       { u: './renwu.html', ic: '📖', t: '公考人物志' },
       { r: 'plan', ic: '🗓️', t: '学习计划' },
       { r: 'ai-chat', ic: '🤖', t: 'AI聊天' },
@@ -8299,7 +8299,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       { ic: '🧊', t: '图推3D练习', s: '折叠·拼合·切割·三视图·真题演练+AI拆题', u: './tuiliu-3d.html' },
       { ic: '📖', t: '申论规范词', s: '材料语言→规范表达，125条', u: './shenlun-words.html' },
       { ic: '🎧', t: '通勤必听', s: '每日时政音频，通勤必听', u: './suishang-listen.html' },
-      { ic: '🖖', t: 'AI批改记录', s: '行测分析/申论批改/错题补练', u: './ai-review.html' },
+      { ic: '🖖', t: 'AI智能分析', s: '行测分析/申论批改/错题补练', u: './ai-review.html' },
       { ic: '✍️', t: '申论专项', s: '按题型话题单题训练', u: '#/shenlun-special' },
       { ic: '📋', t: '综应练习', s: '综合应用能力训练', u: '#/zongying' },
       { ic: '🎤', t: 'AI面试官', s: '结构化面试，开口陪练', u: './interview.html' },
@@ -11859,7 +11859,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 </script>
 
 
-<script src="./assets/yc-fourtab.js?v=4" defer></script>
+<script src="./assets/yc-fourtab.js?v=5" defer></script>
 
 <script>window.addEventListener("load",function(){setTimeout(function(){document.querySelectorAll("img[data-src]").forEach(function(im){im.src=im.getAttribute("data-src");});},300);});</script>
 <style>

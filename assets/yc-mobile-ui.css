@@ -478,7 +478,7 @@
     color: var(--mb-navy);
   }
 
-  /* ---------- 底部 5 Tab ---------- */
+  /* ---------- 底部 4 Tab（改版一期：首页/刷题/数据/我的） ---------- */
   #ycmb-tabbar {
     position: fixed;
     left: 0;
@@ -489,20 +489,22 @@
     border-top: 1px solid var(--mb-border);
     padding-bottom: env(safe-area-inset-bottom, 0px);
     display: none;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
   body.ycmb-ui-on #ycmb-tabbar { display: grid; }
   #ycmb-tabbar button {
     border: none;
     background: none;
-    padding: 8px 0 10px;
+    padding: 10px 0 12px;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 2px;
     color: #8A94A6;
-    font-size: 10px;
+    font-size: 11px;
     transition: color .2s ease;
+    min-height: 52px;
+    -webkit-tap-highlight-color: transparent;
   }
   #ycmb-tabbar button .ti { font-size: 20px; line-height: 1.2; }
   #ycmb-tabbar button.on { color: var(--mb-green); font-weight: 700; }
@@ -800,3 +802,127 @@
 html[data-theme="dark"] .ycmb-act-card, html[data-theme="dark"] .ycmb-regbar { background: #22262c; }
 html[data-theme="dark"] .ycmb-act { background: #1b1e23; border-color: #2a2d33; }
 html[data-theme="dark"] .ycmb-act b, html[data-theme="dark"] .ycmb-regbar .t { color: #E8EAED; }
+
+/* ============================================================
+   改版一期（2026-12-28站长令）新增样式
+   ① 底部4Tab（首页/刷题/数据/我的） ② 数据页 ③ 刷题页「全部/专项」切换
+   ④ 专项模式过滤 ⑤ 悬浮工具条收进「我的」菜单
+   ============================================================ */
+
+/* ---------- 悬浮工具条收进菜单：手机/平板撤下（放到桌面/联系客服/记忆游戏入「我的」）；PC 端保留 ---------- */
+@media (max-width: 1023px) {
+  #ycFloatBar { display: none !important; }
+}
+
+/* ---------- 刷题页顶部「全部/专项」切换条（粘性，触控目标≥44px） ---------- */
+.ycmb-qtoggle {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  gap: 6px;
+  background: rgba(250,250,248,.96);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  padding: 8px 0;
+  margin: 0 -4px 8px;
+  border-radius: 0 0 14px 14px;
+}
+.ycmb-qtoggle button {
+  flex: 1;
+  border: 1px solid #E5E1D8;
+  background: #fff;
+  color: #6B7280;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 0;
+  border-radius: 999px;
+  font-family: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  -webkit-tap-highlight-color: transparent;
+}
+.ycmb-qtoggle button.on {
+  background: var(--mb-navy, #1F2A44);
+  border-color: var(--mb-navy, #1F2A44);
+  color: #fff;
+}
+html[data-theme="dark"] .ycmb-qtoggle { background: rgba(20,23,28,.96); }
+html[data-theme="dark"] .ycmb-qtoggle button { background: #1d2025; border-color: #33363c; color: #9aa0a6; }
+html[data-theme="dark"] .ycmb-qtoggle button.on { background: #E8EAED; border-color: #E8EAED; color: #14171C; }
+
+/* ---------- 专项模式：只保留「专项刷题」链路，其余板块隐藏 ---------- */
+body.ycmb-zhuan-on .page-shell > :not([data-ycmb-zk]) { display: none !important; }
+body.ycmb-zhuan-on .page-shell > [data-ycmb-zk] > :not([data-ycmb-zk]) { display: none !important; }
+
+/* ---------- 数据页（底部「数据」Tab，统一口径基础做题数据） ---------- */
+#ycmb-datapage {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--mb-bg, #F6F7F9);
+  padding: 18px 16px calc(96px + env(safe-area-inset-bottom, 0px));
+  display: none;
+}
+body.ycmb-data-on #ycmb-datapage { display: block; }
+.ycmb-dp-hd { margin-bottom: 14px; }
+.ycmb-dp-hd b { display: block; font-size: 22px; font-weight: 800; color: var(--mb-navy, #1F2A44); }
+.ycmb-dp-hd span { font-size: 12px; color: #8A94A6; }
+.ycmb-dp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ycmb-dp-card {
+  background: var(--mb-card, #fff);
+  border: 1px solid var(--mb-border, #E8E4DB);
+  border-radius: 14px;
+  padding: 16px 14px;
+  box-shadow: 0 2px 10px rgba(20,30,50,.05);
+  min-height: 64px;
+}
+.ycmb-dp-card .v { font-size: 28px; font-weight: 800; color: var(--mb-navy, #1F2A44); line-height: 1.1; }
+.ycmb-dp-card .v i { font-style: normal; font-size: 12px; font-weight: 600; color: #8A94A6; margin-left: 3px; }
+.ycmb-dp-card .t { font-size: 12px; color: #8A94A6; margin-top: 4px; }
+.ycmb-dp-week {
+  background: var(--mb-card, #fff);
+  border: 1px solid var(--mb-border, #E8E4DB);
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 10px;
+  box-shadow: 0 2px 10px rgba(20,30,50,.05);
+}
+.ycmb-dp-wt { font-size: 14px; font-weight: 800; color: var(--mb-navy, #1F2A44); margin-bottom: 10px; }
+.ycmb-dp-week .bars { display: flex; align-items: flex-end; gap: 8px; height: 110px; }
+.ycmb-dp-week .bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.ycmb-dp-week .col { width: 100%; height: 72px; display: flex; align-items: flex-end; }
+.ycmb-dp-week .col i { display: block; width: 100%; background: linear-gradient(180deg,#4ADE80,#15803D); border-radius: 4px 4px 0 0; }
+.ycmb-dp-week .col.zero i { background: #EDEFF2; }
+.ycmb-dp-week .bar span { font-size: 10px; color: #9CA3AF; margin-top: 4px; }
+.ycmb-dp-week .bar b { font-size: 10px; color: #374151; font-weight: 700; min-height: 12px; }
+.ycmb-dp-wrong {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; box-sizing: border-box;
+  background: var(--mb-card, #fff);
+  border: 1px solid var(--mb-border, #E8E4DB);
+  border-radius: 14px;
+  padding: 15px 14px;
+  margin-top: 10px;
+  font-family: inherit;
+  cursor: pointer;
+  min-height: 52px;
+  -webkit-tap-highlight-color: transparent;
+}
+.ycmb-dp-wrong b { font-size: 14px; color: #1F2937; font-weight: 700; }
+.ycmb-dp-wrong .go { margin-left: auto; color: #15803D; font-weight: 700; font-size: 13px; }
+.ycmb-dp-note { font-size: 11.5px; color: #9CA3AF; line-height: 1.7; margin-top: 14px; }
+html[data-theme="dark"] #ycmb-datapage { background: #14171C; }
+html[data-theme="dark"] .ycmb-dp-card, html[data-theme="dark"] .ycmb-dp-week,
+html[data-theme="dark"] .ycmb-dp-wrong { background: #22262c; border-color: #33363c; }
+html[data-theme="dark"] .ycmb-dp-card .v, html[data-theme="dark"] .ycmb-dp-hd b,
+html[data-theme="dark"] .ycmb-dp-wt { color: #E8EAED; }
+
+/* ---------- 平板适配（≥680px）：内容单列居中、触控目标不缩水 ---------- */
+@media (min-width: 680px) {
+  #ycmb-datapage { max-width: 720px; margin: 0 auto; left: 0; right: 0; padding-left: 24px; padding-right: 24px; }
+  .ycmb-dp-grid { grid-template-columns: repeat(4, 1fr); }
+  .ycmb-dp-card { min-height: 76px; }
+}

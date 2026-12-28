@@ -105,11 +105,11 @@ body.yc4-on .yc-tabbar { display: none !important; }
 /* 答题/选岗/申论等全屏视图：React 移除原底栏时，新底栏同步隐藏 */
 body.yc4-nobar .yc4-bar { display: none !important; }
 
-/* ---------- 我的页（覆盖层） ---------- */
+/* ---------- 我的页（改版一期：由弹层改为真页面——层级降到内容层之上、底栏之下，去掉右上角收起叉，页签切换即离开） ---------- */
 .yc4-mine {
   position: fixed;
   inset: 0;
-  z-index: 2147481000;
+  z-index: 1250;
   background: var(--yc4-paper);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
@@ -121,24 +121,8 @@ body.yc4-nobar .yc4-bar { display: none !important; }
 .yc4-mine.on { display: block; }
 /* 我的页打开时隐藏悬浮同步芯片，避免压在覆盖层上 */
 body.yc4-mine-open #ycChipAcc { display: none !important; }
-/* 我的页右上角收起按钮 */
-.yc4-m-close {
-  position: fixed;
-  top: calc(10px + var(--yc4-sat));
-  right: 12px;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--yc4-hairline-deep);
-  border-radius: 50%;
-  background: rgba(253, 252, 249, .9);
-  color: var(--yc4-g2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.yc4-m-close svg { width: 16px; height: 16px; }
+/* 我的页改为真页面：收起叉不再展示（页签切换即离开），保留节点兼容旧引用 */
+.yc4-m-close { display: none !important; }
 .yc4-mine .yc4-m-hello {
   font-family: var(--yc4-serif);
   font-size: 21px;

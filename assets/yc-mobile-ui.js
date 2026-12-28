@@ -110,6 +110,98 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     return 0;
   }
 
+  /* ---------- 统一做题数据口径（改版一期 12-28站长令） ----------
+     一张做题事件日表 yicheng-gk-events-v1：{v, days:{'YYYY-MM-DD':{n,c}}, total:{n,c}, seeded}
+     首页数据卡、刷题页统计条、数据页、「我的」连续学习全部读这一份，消除
+     「连续学习2天vs9天」「做题20道vs123道」等口径矛盾。 */
+  var EVKEY = 'yicheng-gk-events-v1';
+  function evLoad() {
+    var e = lsGet(EVKEY);
+    if (!e || typeof e !== 'object' || !e.total) e = { v: 1, days: {}, total: { n: 0, c: 0 }, seeded: false };
+    if (!e.days) e.days = {};
+    return e;
+  }
+  function evSave(e) { lsSet(EVKEY, e); }
+  function studyTotals(s) {
+    var a = (s && s.totalAnswered) || 0, c = (s && s.totalCorrect) || 0;
+    if (!a && s && s.moduleProgress) {
+      Object.keys(s.moduleProgress).forEach(function (k) {
+        a += (s.moduleProgress[k].answered || 0);
+        c += (s.moduleProgress[k].correct || 0);
+      });
+    }
+    return { n: a, c: c };
+  }
+  /* 首次启用：以现有做题累计为基线，历史不丢、口径从今天起统一 */
+  function evSeed() {
+    var e = evLoad();
+    if (e.seeded) return e;
+    var t = studyTotals(study());
+    e.total = { n: t.n, c: t.c };
+    e.seeded = true;
+    evSave(e);
+    return e;
+  }
+  /* 拦截做题存档写入：总量出现增量即记入当天事件（各刷题入口同源生效） */
+  function evOnStudyWrite(val) {
+    try {
+      var s = JSON.parse(val);
+      if (!s || typeof s !== 'object') return;
+      var e = evSeed();
+      var t = studyTotals(s);
+      var dn = t.n - e.total.n, dc = t.c - e.total.c;
+      if (dn === 0 && dc === 0) return;
+      if (dn > 0 || dc > 0) {
+        var d = todayKey();
+        var day = e.days[d] || { n: 0, c: 0 };
+        day.n += Math.max(0, dn); day.c += Math.max(0, dc);
+        e.days[d] = day;
+        e.total.n += Math.max(0, dn); e.total.c += Math.max(0, dc);
+      } else {
+        /* 云端回档/换账号导致总量缩小：总量跟随，不产生负事件 */
+        e.total.n = t.n; e.total.c = t.c;
+      }
+      /* 日表只保留最近120天，防无限膨胀 */
+      var keys = Object.keys(e.days).sort();
+      while (keys.length > 120) { delete e.days[keys.shift()]; }
+      evSave(e);
+    } catch (err) {}
+  }
+  (function patchStudyWrites() {
+    try {
+      var raw = localStorage.setItem;
+      localStorage.setItem = function (k, v) {
+        if (k === 'yicheng-gk-study-v1') evOnStudyWrite(v);
+        return raw.call(localStorage, k, v);
+      };
+    } catch (e) {}
+  })();
+  /* 统一口径读数：全站唯一 */
+  function uniTotal() { var e = evSeed(); return { n: e.total.n || 0, c: e.total.c || 0 }; }
+  function uniToday() {
+    var e = evSeed(), d = e.days[todayKey()];
+    return d ? d.n : 0;
+  }
+  function uniRate() { var t = uniTotal(); return t.n ? Math.round(t.c / t.n * 100) : 0; }
+  function uniStreak() {
+    var e = evSeed(), set = {}, d = new Date();
+    Object.keys(e.days).forEach(function (k) { if (e.days[k].n > 0) set[k] = 1; });
+    if (!set[todayKey()]) d.setDate(d.getDate() - 1);
+    function key(x) { return x.toISOString().slice(0, 10); }
+    var n = 0;
+    while (set[key(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function uniWeek() {
+    var e = evSeed(), out = [], d = new Date();
+    for (var i = 6; i >= 0; i--) {
+      var x = new Date(d.getTime() - i * 86400000);
+      var k = x.toISOString().slice(0, 10);
+      out.push({ d: k, n: (e.days[k] && e.days[k].n) || 0 });
+    }
+    return out;
+  }
+
   /* ---------- DOM 构建 ---------- */
   var home, tabbar, refs = {};
   function el(tag, cls, html) {
@@ -340,11 +432,8 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
 
     /* 12-23站长令：临时直播刷题专区入口整个删掉（直播用完了，不是隐藏） */
 
-    /* 视频讲解专区（2026-12-12 站长令：手机版视频入口藏太深，放到首页显眼位） */
-    var vd = el('button', 'ycmb-wide', '<span class="ic">🎬</span><span class="tx"><span class="nm">视频讲解专区</span><span class="ct">亿成老师精讲课 · 逐题配音讲解</span></span><span class="ar">›</span>');
-    vd.type = 'button';
-    vd.addEventListener('click', function () { location.href = './videos.html'; });
-    home.appendChild(vd);
+    /* 改版一期（12-28站长令）：视频板块一级入口撤下（死板块），功能不删——
+       视频课程入口收进「我的 › 专题与视频 › 视频课程」 */
 
     /* 通勤必听（2026-12-20 站长令：手机/平板新首页补入口，与PC端同源直达） */
     var lp = el('button', 'ycmb-wide', '<span class="ic">🎧</span><span class="tx"><span class="nm">通勤必听</span><span class="ct">每日时政音频，通勤路上听</span></span><span class="ar">›</span>');
@@ -414,12 +503,11 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     document.body.appendChild(home);
   }
 
-  /* ---------- 底部 5 Tab ---------- */
+  /* ---------- 底部 4 Tab（改版一期 12-28站长令：首页/刷题/数据/我的） ---------- */
   var TABS = [
     { k: 'home', ic: '🏠', t: '首页' },
     { k: 'study', ic: '📚', t: '刷题' },
-    { k: 'zhuan', ic: '🎯', t: '专项' },
-    { k: 'report', ic: '📈', t: '报告' },
+    { k: 'data', ic: '📈', t: '数据' },
     { k: 'mine', ic: '👤', t: '我的' }
   ];
   function buildTabbar() {
@@ -445,36 +533,44 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
   function leaveHome() {
     document.body.classList.remove('ycmb-home-on');
   }
-  /* 12-28站长令：滚动定位到专项刷题标题——首屏异步渲染会顶跑首次滚动，
-     轮询校正直到标题进入视口顶部（最多约 3 秒），「刷题」「专项」两个页签共用 */
-  function scrollToZhuan(tries) {
-    var sec = findEntry('专项刷题');
-    if (!sec) { if ((tries || 0) < 10) setTimeout(function () { scrollToZhuan((tries || 0) + 1); }, 300); return; }
-    var r = sec.getBoundingClientRect();
-    if (r.top < -60 || r.top > 220) {
-      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if ((tries || 0) < 10) setTimeout(function () { scrollToZhuan((tries || 0) + 1); }, 300);
-    }
+  /* 改版一期（12-28站长令）：刷题页跳转定位修复——点「刷题」不再强制滚到顶部/专项区，
+     离开刷题页时记住滚动位置，回到刷题页停留在原位置（首次进入停在顶部） */
+  var lastStudyY = 0;
+  function saveStudyPos() {
+    try { if (!document.body.classList.contains('ycmb-home-on')) lastStudyY = window.scrollY || 0; } catch (e) {}
   }
   function go(k) {
+    if (k !== 'study') saveStudyPos();
+    /* 「我的」是覆盖层页：切到其他页签先收起（yc-fourtab 暴露的关闭入口） */
+    if (k !== 'mine' && document.body.classList.contains('yc4-mine-open')) {
+      if (typeof window.__yc4closeMine === 'function') window.__yc4closeMine();
+    }
     if (k === 'home') {
       reactTab('study');
       document.body.classList.add('ycmb-home-on');
+      document.body.classList.remove('ycmb-data-on');
       setTab('home');
       if (home) home.scrollTop = 0;
     } else if (k === 'study') {
-      leaveHome(); reactTab('study'); setTab('study');
-      /* 12-28站长令：点「刷题」直接落在专项刷题列表，不再停在原首页顶部（定位不对） */
-      window.scrollTo({ top: 0 });
-      setTimeout(function () { scrollToZhuan(); }, 420);
-    } else if (k === 'zhuan') {
-      leaveHome(); reactTab('study'); setTab('zhuan');
-      setTimeout(function () { scrollToZhuan(); }, 420);
-    } else if (k === 'report') {
-      leaveHome(); setTab('report');
-      viaHome(function () { return findEntry('个人数据看板'); });
+      leaveHome();
+      document.body.classList.remove('ycmb-data-on');
+      reactTab('study'); setTab('study');
+      /* 停留在原位置：恢复上次刷题页滚动位置，不强制定位 */
+      ensureQbankUI();
+      setTimeout(function () {
+        try { window.scrollTo({ top: lastStudyY || 0 }); } catch (e) { window.scrollTo(0, lastStudyY || 0); }
+        ensureQbankUI();
+      }, 60);
+    } else if (k === 'data') {
+      leaveHome();
+      reactTab('study');
+      document.body.classList.add('ycmb-data-on');
+      setTab('data');
+      refreshData();
     } else if (k === 'mine') {
-      leaveHome(); reactTab('mine'); setTab('mine');
+      leaveHome();
+      document.body.classList.remove('ycmb-data-on');
+      reactTab('mine'); setTab('mine');
     }
   }
 
@@ -499,10 +595,10 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     refs.ckBtn.textContent = done ? '今日已打卡 ✓' : '一键打卡';
     refs.ckBtn.classList.toggle('done', done);
     refs.ckIco.classList.toggle('done', done);
-    var tt2 = totals();
+    var tt2 = { n: uniTotal().n, rate: uniRate() };
     refs.rateTxt.textContent = tt2.rate + '%';
     refs.rateNum.textContent = tt2.rate + '%';
-    refs.totalNum.textContent = tt2.a >= 10000 ? (tt2.a / 10000).toFixed(1).replace(/\.0$/, '') + '万' : tt2.a;
+    refs.totalNum.textContent = tt2.n >= 10000 ? (tt2.n / 10000).toFixed(1).replace(/\.0$/, '') + '万' : tt2.n;
     setRing(refs.rateRing, tt2.rate);
     var w = wrongCount();
     refs.badge.textContent = w > 99 ? '99+' : String(w);
@@ -515,6 +611,143 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
         m.ct.textContent = mm ? mm[1] + ' 题待练习' : '点击开始';
       } else m.ct.textContent = '点击开始';
     });
+    /* 统一口径回写刷题页统计条（累计做题/正确率/连续学习天），消除各处口径矛盾 */
+    patchStatsGrid();
+    if (document.body.classList.contains('ycmb-data-on')) refreshData();
+  }
+
+  /* 刷题页顶部统计条改为统一口径读数 */
+  function patchStatsGrid() {
+    var g = document.querySelector('.page-shell section.grid.grid-cols-3');
+    if (!g) return;
+    var cells = g.children;
+    if (!cells || cells.length < 3) return;
+    function setNum(cell, val) {
+      var p = cell.querySelector('p');
+      if (p && p.textContent !== String(val)) p.textContent = val;
+    }
+    try {
+      setNum(cells[0], uniTotal().n);
+      setNum(cells[1], uniRate() + '%');
+      setNum(cells[2], uniStreak());
+    } catch (e) {}
+  }
+
+  /* ---------- 数据页（改版一期：底部「数据」Tab，统一口径基础做题数据） ---------- */
+  var dataPage = null, dataRefs = {};
+  function buildDataPage() {
+    if (dataPage) return;
+    dataPage = el('div', ''); dataPage.id = 'ycmb-datapage';
+    var hd = el('div', 'ycmb-dp-hd');
+    hd.innerHTML = '<b>学习数据</b><span>全站统一口径 · 每次做题实时累计</span>';
+    dataPage.appendChild(hd);
+    var grid = el('div', 'ycmb-dp-grid');
+    [
+      { k: 'total', t: '累计做题', u: '道' },
+      { k: 'today', t: '今日做题', u: '道' },
+      { k: 'rate', t: '累计正确率', u: '' },
+      { k: 'streak', t: '连续学习', u: '天' }
+    ].forEach(function (m) {
+      var c = el('div', 'ycmb-dp-card', '<div class="v">0<i>' + m.u + '</i></div><div class="t">' + m.t + '</div>');
+      grid.appendChild(c);
+      dataRefs[m.k] = c.querySelector('.v');
+    });
+    dataPage.appendChild(grid);
+    /* 近7天做题 */
+    var wk = el('div', 'ycmb-dp-week');
+    wk.innerHTML = '<div class="ycmb-dp-wt">近7天做题</div><div class="bars"></div>';
+    dataPage.appendChild(wk);
+    dataRefs.bars = wk.querySelector('.bars');
+    /* 错题提醒行 */
+    var wr = el('button', 'ycmb-dp-wrong', '');
+    wr.type = 'button';
+    wr.addEventListener('click', function () { go('study'); setTimeout(function () { proxyEntry('错题本'); }, 350); });
+    dataPage.appendChild(wr);
+    dataRefs.wrong = wr;
+    /* 说明 */
+    var note = el('div', 'ycmb-dp-note', '数据说明：做题数、正确率、连续学习天数全站同一份记录（含速算、专项、整套卷、申论批阅外的行测做题），每天累计一次，多端登录以本机记录为准。');
+    dataPage.appendChild(note);
+    document.body.appendChild(dataPage);
+  }
+  function refreshData() {
+    buildDataPage();
+    var t = uniTotal();
+    dataRefs.total.innerHTML = fmtNum(t.n) + '<i>道</i>';
+    dataRefs.today.innerHTML = fmtNum(uniToday()) + '<i>道</i>';
+    dataRefs.rate.innerHTML = uniRate() + '<i>%</i>';
+    dataRefs.streak.innerHTML = uniStreak() + '<i>天</i>';
+    var wk = uniWeek(), max = 1;
+    wk.forEach(function (x) { if (x.n > max) max = x.n; });
+    dataRefs.bars.innerHTML = wk.map(function (x) {
+      var h = Math.max(4, Math.round(x.n / max * 100));
+      var lb = x.d.slice(5).replace('-', '/');
+      return '<div class="bar"><div class="col' + (x.n ? '' : ' zero') + '"><i style="height:' + h + '%"></i></div><span>' + lb + '</span><b>' + (x.n || '') + '</b></div>';
+    }).join('');
+    var w = wrongCount();
+    dataRefs.wrong.innerHTML = w > 0
+      ? '<span>📕</span><b>' + w + ' 道错题待重练</b><span class="go">去复盘 ›</span>'
+      : '<span>📕</span><b>错题本暂时是空的，继续刷题吧</b>';
+  }
+  function fmtNum(n) { return n >= 10000 ? (n / 10000).toFixed(1).replace(/\.0$/, '') + '万' : String(n); }
+
+  /* ---------- 刷题页顶部「全部 / 专项」切换（改版一期：刷题+专项合并同一页面） ---------- */
+  var qToggle = null;
+  function qbankMode() {
+    try { return localStorage.getItem('yicheng-gk-qtab-v1') === 'zhuan' ? 'zhuan' : 'all'; } catch (e) { return 'all'; }
+  }
+  function setQbankMode(m, opts) {
+    try { localStorage.setItem('yicheng-gk-qtab-v1', m); } catch (e) {}
+    applyQbankMode(m, opts);
+  }
+  function findZhuanSection() {
+    var hs = document.querySelectorAll('.page-shell h2');
+    for (var i = 0; i < hs.length; i++) {
+      if (hs[i].textContent.trim() === '专项刷题' && hs[i].closest('.page-shell')) {
+        var sec = hs[i].closest('section');
+        if (sec) return sec;
+      }
+    }
+    return null;
+  }
+  function applyQbankMode(m, opts) {
+    if (!qToggle) return;
+    var btns = qToggle.querySelectorAll('button');
+    btns[0].classList.toggle('on', m === 'all');
+    btns[1].classList.toggle('on', m === 'zhuan');
+    if (m === 'zhuan') {
+      var sec = findZhuanSection();
+      if (sec) {
+        /* 打路径标记：page-shell 直子级与中间容器只保留专项链路 */
+        sec.setAttribute('data-ycmb-zk', '1');
+        var p = sec.parentElement;
+        while (p && p.classList && !p.classList.contains('page-shell')) {
+          if (p.tagName === 'SECTION' || p.tagName === 'DIV') p.setAttribute('data-ycmb-zk', '1');
+          p = p.parentElement;
+        }
+        document.body.classList.add('ycmb-zhuan-on');
+        /* 仅在用户主动切换到专项时滚动定位，重渲染补挂不抢滚动 */
+        if (opts && opts.scroll) sec.scrollIntoView({ block: 'start' });
+      } else {
+        document.body.classList.remove('ycmb-zhuan-on');
+      }
+    } else {
+      document.body.classList.remove('ycmb-zhuan-on');
+    }
+  }
+  function ensureQbankUI() {
+    /* 顶部切换条：粘在刷题页顶部（React 重渲染后自动补挂） */
+    var shell = document.querySelector('.page-shell');
+    if (!shell) return;
+    if (!qToggle || !qToggle.parentNode || qToggle.parentNode !== shell) {
+      if (qToggle && qToggle.parentNode) qToggle.parentNode.removeChild(qToggle);
+      qToggle = el('div', 'ycmb-qtoggle');
+      qToggle.innerHTML = '<button type="button" class="on">全部刷题</button><button type="button">专项刷题</button>';
+      qToggle.children[0].addEventListener('click', function () { setQbankMode('all'); });
+      qToggle.children[1].addEventListener('click', function () { setQbankMode('zhuan', { scroll: true }); });
+      shell.insertBefore(qToggle, shell.firstChild);
+    }
+    applyQbankMode(qbankMode());
+    patchStatsGrid();
   }
 
   /* ---------- 我的页：低频功能分组 ---------- */
@@ -542,6 +775,11 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
       { ic: '📚', t: '常识知识点', e: '常识 130 个知识点' },
       { ic: '📋', t: '冲刺计划', e: '专项刷题冲刺计划' }
     ]},
+    { title: '桌面与客服', items: [
+      /* 改版一期（12-28站长令）：「放到桌面」保留、收进菜单（悬浮条在手机/平板撤下） */
+      { ic: '🖥️', t: '放到桌面', fn: function () { var b = document.getElementById('ycfbDesktop'); if (b) b.click(); } },
+      { ic: '💬', t: '联系客服', fn: function () { var b = document.getElementById('ycfbKefu'); if (b) b.click(); } }
+    ]},
     { title: '考编专项', items: [
       { ic: '🏢', t: '事业编', e: '事业编专项' },
       { ic: '🎖️', t: '军队文职', e: '军队文职' },
@@ -551,7 +789,8 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     { title: '专题与视频', items: [
       { ic: '🚩', t: '国考专题', e: '国考专题页' },
       { ic: '⚖️', t: '执法卷专题', e: '执法卷专题页' },
-      { ic: '🎬', t: '视频课程', tab: 'video' }
+      /* 改版一期：视频板块一级入口撤下，视频课程收进「我的」（功能不删） */
+      { ic: '🎬', t: '视频课程', u: './videos.html' }
     ]}
   ];
   function injectMine() {
@@ -565,6 +804,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
         var b = el('button', 'ycmb-mg-item', '<span class="ic">' + it.ic + '</span><span>' + it.t + '</span>');
         b.type = 'button';
         b.addEventListener('click', function () {
+          if (it.fn) { it.fn(); return; }
           if (it.u) { location.href = it.u; return; }
           if (it.tab) { leaveHome(); reactTab(it.tab); }
           else proxyEntry(it.e);
@@ -583,12 +823,15 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     var rt = activeReactTab();
     var mineOpen = document.body.classList.contains('yc4-mine-open');
     if (mineOpen) { setTab('mine'); injectMine(); return; }
+    if (document.body.classList.contains('ycmb-data-on')) { setTab('data'); return; }
     if (rt === 'study') {
       if (document.body.classList.contains('ycmb-home-on')) setTab('home');
       else {
         /* 用户从原首页操作后回到原首页：保持当前非首页 Tab 高亮 */
         var cur = tabbar.querySelector('button.on');
         if (!cur || cur.getAttribute('data-ycmbk') === 'home' || cur.getAttribute('data-ycmbk') === 'study') setTab('study');
+        /* 刷题页顶部「全部/专项」切换条 + 统计条统一口径：React 重渲染后自动补挂 */
+        ensureQbankUI();
       }
     } else if (rt === 'video' || rt === 'wrong') {
       setTab('');

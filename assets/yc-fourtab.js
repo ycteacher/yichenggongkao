@@ -161,6 +161,8 @@
     syncActiveFromOriginal();
   }
   function toggleMine() { mineOpen ? closeMine() : openMine(); }
+  /* 改版一期：供 yc-mobile-ui 切换其他页签时收起「我的」页 */
+  try { window.__yc4closeMine = closeMine; } catch (e) {}
   mine.querySelector('.yc4-m-close').addEventListener('click', closeMine);
 
   /* ---------- 我的页：动态数据（无写死演示数据） ---------- */
@@ -177,11 +179,24 @@
       nickEl.textContent = tail ? ('尾号 ' + tail) : '未设置昵称';
       nickEl.classList.add('yc4-nick-empty');
     }
-    /* 打卡：study-v1 streakDays；0 → 引导文案 */
-    var st = ls('yicheng-gk-study-v1') || {};
-    var days = (st && st.streakDays) || 0;
+    /* 连续学习：统一口径 yicheng-gk-events-v1（与首页/数据页同源），无记录回退打卡 */
+    var days = 0;
+    try {
+      var ev = ls('yicheng-gk-events-v1');
+      if (ev && ev.days) {
+        var set = {}, d = new Date();
+        Object.keys(ev.days).forEach(function (k) { if (ev.days[k] && ev.days[k].n > 0) set[k] = 1; });
+        function dkey(x) { return x.toISOString().slice(0, 10); }
+        if (!set[dkey(d)]) d.setDate(d.getDate() - 1);
+        while (set[dkey(d)]) { days++; d.setDate(d.getDate() - 1); }
+      }
+    } catch (e) {}
+    if (!days) {
+      var st = ls('yicheng-gk-study-v1') || {};
+      days = (st && st.streakDays) || 0;
+    }
     mine.querySelector('.yc4-m-streak').textContent =
-      days > 0 ? ('已连续打卡 ' + days + ' 天') : '开始今天的学习吧';
+      days > 0 ? ('已连续学习 ' + days + ' 天') : '开始今天的学习吧';
     mirrorChip();
   }
 
