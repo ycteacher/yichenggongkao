@@ -256,15 +256,10 @@
       if (pts) pts.click();
       else clickTab('资料');
     } else if (act === '邀请好友') {
+      /* 12-29 修复：邀请码下架后首页分享卡不再注入，原「切资料页轮询点卡」永远落空=点了没反应。
+         改直达积分商城「拉新专区」：专属邀请码、复制邀请链接、实时战绩都在那一页 */
       closeMine();
-      clickTab('资料');
-      /* 切到资料视图后轮询点击邀请卡 */
-      var n = 0, iv = setInterval(function () {
-        n++;
-        var card = doc.getElementById('yc-share-card');
-        if (card) { clearInterval(iv); card.click(); return; }
-        if (n > 100) clearInterval(iv);
-      }, 200);
+      location.href = './jifen.html';
     } else if (act === '偏好设置' || act === 'pref') {
       closeMine();
       var s = doc.getElementById('ycPopSetBtn');

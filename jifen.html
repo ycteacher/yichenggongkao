@@ -471,7 +471,9 @@
     var code=myInviteCode();
     if(!code){ btn.style.display='none'; return; }
     codeEl.textContent=code;
-    var link=location.origin+location.pathname+'?inv='+code;
+    /* 12-29 修复：邀请链接改落主站首页——好友点开直接进应用，注册时邀请码自动预填
+       （原链接落积分商城本页，本页不加载账号脚本，?inv= 码无人接住，邀请关系全丢） */
+    var link=location.origin+'/index.html?inv='+code;
     btn.addEventListener('click',function(){
       var done=function(){ btn.textContent='已复制 ✓'; setTimeout(function(){ btn.textContent='复制链接'; },2000); };
       if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done,function(){ window.prompt('全选复制你的邀请链接：',link); });
@@ -485,9 +487,12 @@
       fetch(u,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){fin((t||'').trim()||null)}).catch(function(){fin(null)});
     });
     function count(t){
-      var arr=null; try{ arr=JSON.parse(t); }catch(e){ arr=null; }
-      if(!Array.isArray(arr)){ statEl.textContent='战绩暂时查不到，稍后再来看'; return; }
-      var n=arr.filter(function(x){ return x&&x.iv===code; }).length;
+      /* 12-29 修复：注册台账现行形态是 {v:1,r:{key:rec}} 对象池（rec.iv=邀请码），
+         原代码按数组解析必然失败，战绩永远显示「查不到」；两种形态都兼容 */
+      var pool=null; try{ pool=JSON.parse(t); }catch(e){ pool=null; }
+      var recs=Array.isArray(pool)?pool:(pool&&pool.r&&!Array.isArray(pool.r)?Object.keys(pool.r).map(function(k){return pool.r[k];}):[]);
+      if(!pool){ statEl.textContent='战绩暂时查不到，稍后再来看'; return; }
+      var n=recs.filter(function(x){ return x&&x.iv===code; }).length;
       var earned=Math.min(n,10)*200;
       statEl.innerHTML='已带 <b>'+n+'</b> 位同学进站 · 已得 <b>'+earned+'</b> 分（每月上限 10 人）';
       var pct=Math.min(100,Math.round(n/6*100));
