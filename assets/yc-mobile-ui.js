@@ -329,7 +329,8 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     '</svg>' +
     '<div class="yc-who-l"><b>我们是谁｜10年公考老兵，陪你把基础分拿稳</b><span>20位平均教龄5年以上的真实实战老师，不讲套路只讲干货</span></div>' +
     '<span class="yc-who-go">认识一下 ›</span>';
-    whoBar.addEventListener('click', function () { location.href = './team.html?v=5'; });
+    /* 备案前锁死：我们是谁入口暂不跳转（2026-12-30站长令） */
+    whoBar.addEventListener('click', function () { /* dead link: team.html 备案前锁死 */ });
     return whoBar;
   }
 
@@ -939,7 +940,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
       { ic: '💡', t: '常识一条', e: '常识一条' }
     ]},
     { id: 'tools', title: '工具与手册', open: false, items: [
-      { ic: '🤝', t: '我们是谁', u: './team.html' },
+      { ic: '🤝', t: '我们是谁', fn: function () { /* dead link: team.html 备案前锁死 */ } },
       { ic: '🎮', t: '记忆游戏', u: './youxi.html' },
       { ic: '⚡', t: '速算特训', e: '速算特训' },
       { ic: '📝', t: '我的笔记', e: '我的笔记' },
