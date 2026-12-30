@@ -298,9 +298,9 @@
     <link rel="stylesheet" href="./assets/yc-fourtab.css?v=3">
         <link href="./assets/material-icons.css?v=1" rel="stylesheet">
     <!-- 手机端/平板 UI 重构 v1：仅 ≤1023px 生效，PC 零影响（施工约束：独立文件，index.html 仅此两行） -->
-    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=18">
+    <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=19">
     <link rel="stylesheet" href="./assets/yc-xczc.css?v=1"><!-- 行测/职测切换条样式 v1 -->
-    <script src="./assets/yc-mobile-ui.js?v=23" defer></script>
+    <script src="./assets/yc-mobile-ui.js?v=24" defer></script>
     <script>
     /* base.js 走 COS（国内秒下），失败回退本站；顶层代码自带 DOM 就绪判断，异步执行安全 */
     (function(){
@@ -4229,32 +4229,10 @@ document.addEventListener('click', function(e){
 </script>
 
 <script>
-/* 空间构造模块维护上闸（2026-12-09 用户指令；2026-12-10晚 图推1500道脑库真题核验通过，图形推理全量放开（含今日任务），仅保留空间构造拦截）
-   拦截范围：①专项刷题模块卡片 module-kongjian ②文本含「空间构造」的按钮。
-   白名单放行：测试号 18521094888 / 19128852034 及管理员账号（本地账号锚点识别）。
-   捕获阶段拦截，阻止 React 合成事件；幂等（data-yc-ttlock 标记）。 */
+/* 空间构造入口直达3D练习页（2026-12-30 站长令：原「维护中」拦截下线，专项卡片及含「空间构造」的按钮点击直达 tuiliu-3d.html；
+   「更多工具」里的图推3D练习入口保留不动。捕获阶段接管，阻止原模块打开空题库；幂等（data-yc-ttlock 标记）。 */
 (function(){
   if(window.__ycTtLock) return; window.__ycTtLock = true;
-  function isWhitelist(){
-    try{
-      var acc=JSON.parse(localStorage.getItem('yicheng-gk-account-v1')||'null');
-      if(acc&&(acc.ph==='18521094888'||acc.ph==='19128852034'))return true;
-      if(acc&&acc.md5==='e7be8d95e5fe5a73a768b6f7a40bcc2d')return true;
-      if(window.__ycTtAdmin&&window.__ycTtAdmin())return true;
-    }catch(e){}
-    return false;
-  }
-  var MSG = '空间构造模块系统维护正在升级，敬请期待';
-  var toast = document.createElement('div');
-  toast.style.cssText = 'position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147483646;background:#1F2937;color:#fff;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;box-shadow:0 6px 22px rgba(0,0,0,.35);font-family:inherit;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none;max-width:92vw;overflow:hidden;text-overflow:ellipsis;';
-  function arm(){ document.body.appendChild(toast); }
-  if(document.body) arm(); else document.addEventListener('DOMContentLoaded',arm);
-  var tm = null;
-  function showToast(msg){
-    toast.textContent = msg; toast.style.opacity = '1';
-    clearTimeout(tm);
-    tm = setTimeout(function(){ toast.style.opacity = '0'; }, 2600);
-  }
   function isTtTarget(el){
     if(!el || !el.closest) return false;
     if(el.closest('[data-testid="module-kongjian"]')) return true;
@@ -4267,10 +4245,9 @@ document.addEventListener('click', function(e){
   }
   document.addEventListener('click', function(e){
     try{
-      if(isWhitelist()) return;
       if(isTtTarget(e.target)){
         e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
-        showToast(MSG);
+        location.href = './tuiliu-3d.html';
       }
     }catch(err){}
   }, true);
@@ -9282,11 +9259,11 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     var rest2 = keys.filter(function (k) { return !used[k]; });
     if (rest2.length) mkGroup('其他考点', rest2);
     out.sort(function (a, b) { return b.c - a.c; });
-    /* 最多展示 9 类，其余并入「其他考点」 */
-    if (out.length > 9) {
+    /* 最多展示 12 类（2026-12-30站长令：数量关系需露出排列组合概率等主要子类；其余模块均不足9类不受影响），其余并入「其他考点」 */
+    if (out.length > 12) {
       var head = [], tailG = { n: '其他考点', m: [], c: 0 };
       for (var i = 0; i < out.length; i++) {
-        if (i < 9 && out[i].n !== '其他考点') { head.push(out[i]); continue; }
+        if (i < 12 && out[i].n !== '其他考点') { head.push(out[i]); continue; }
         tailG.m = tailG.m.concat(out[i].m); tailG.c += out[i].c;
       }
       if (tailG.c > 0) head.push(tailG);
@@ -11954,11 +11931,13 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 #yc-icp{position:fixed;left:10px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:2147482900;font-size:11px;line-height:1.6;letter-spacing:.2px}
 #yc-icp a{color:#fff;background:rgba(13,19,32,.55);padding:3px 10px;border-radius:10px;text-decoration:none;display:inline-block}
 @media (min-width:720px){#yc-icp{left:12px;bottom:10px}}
+/* 2026-12-30 站长令：手机端撤下首页悬浮备案号（飘在首页上方影响观感），备案号改在「我的」页底部展示 */
+@media (max-width:719px){#yc-icp{display:none}}
 </style>
 <div id="yc-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">豫ICP备2026065148号</a></div>
 <!-- 2026-12-18 站长令：右下角「AI面试官」浮窗下线（多此一举），面试功能保留导航「面试专区」入口 -->
 
 <script defer src="./assets/yc-floatbar.js?v=2"></script><!-- 右侧悬浮工具条：放到桌面/联系客服 -->
-<script src="./assets/yc-qrep.js?v=2" defer></script><!-- 一键报错 v2（2026-12-21 站长令）：默认选中报错类型+成功回告弹窗内提示，修「提交按钮按不动」；题目右上角报错直达站长，修复后弹窗回告 -->
+<script src="./assets/yc-qrep.js?v=3" defer></script><!-- 一键报错 v3（2026-12-30 站长令）：提交成功弹深蓝感谢弹窗+首次报错真实+5积分（服务端按账号+题号判重） -->
 <script defer src="./assets/yc-pc-frame.js?v=13"></script><!-- 12-22站长令：PC同一套固定导航并入顶栏（≥1024px），与各功能页导航条目永远一致 -->
 </body></html>

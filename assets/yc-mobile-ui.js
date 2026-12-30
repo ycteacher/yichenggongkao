@@ -1002,6 +1002,11 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
       sec.appendChild(grid);
       wrap.appendChild(sec);
     });
+    /* 2026-12-30 站长令：首页悬浮备案号撤下，备案号挪到「我的」页底部小字展示（合规可查） */
+    if (!mine.querySelector('.ycmb-icp')) {
+      var icp = el('div', 'ycmb-icp', '<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">豫ICP备2026065148号</a>');
+      wrap.appendChild(icp);
+    }
     mine.appendChild(wrap);
   }
 

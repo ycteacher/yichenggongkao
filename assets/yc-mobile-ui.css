@@ -1260,3 +1260,7 @@ html[data-theme="dark"] .ycmb-dp-wt { color: #E8EAED; }
   html[data-theme="dark"] .ycmb-ai-entry { background: #1D2025; border-color: #4A2C12; }
   html[data-theme="dark"] .ycmb-ai-entry .nm { color: #E5E7EB; }
 }
+
+/* 2026-12-30 站长令：「我的」页底部备案号小字（替代首页悬浮备案号） */
+.ycmb-icp{ text-align:center; padding:16px 0 20px; font-size:11px; letter-spacing:.2px; }
+.ycmb-icp a{ color:#9AA3B2; text-decoration:none; }

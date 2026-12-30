@@ -29,6 +29,9 @@ if('serviceWorker' in navigator){var __swr=false;navigator.serviceWorker.addEven
   .ai-quick:hover{opacity:.88}
   .ai-quick small{font-weight:400;opacity:.85;font-size:11.5px;margin-left:4px}
   /* 主区 */
+  .devtip{max-width:1560px;margin:10px auto 0;padding:9px 16px;background:#F0FAF2;border:1px solid #CDE3D2;border-radius:12px;color:#166534;font-size:13.5px;line-height:1.6}
+  .devtip b{font-weight:800}
+  @media (max-width:640px){.devtip{margin:8px 12px 0;padding:8px 12px;font-size:12.5px}}
   .wrap{max-width:1560px;margin:0 auto;padding:16px 22px 50px;display:flex;gap:18px;align-items:flex-start}
   .stage-col{flex:1;min-width:0}
   .side-col{flex:0 0 352px;max-width:352px}
@@ -164,6 +167,7 @@ if('serviceWorker' in navigator){var __swr=false;navigator.serviceWorker.addEven
   </div>
   <button class="ai-quick" id="aiQuick">📷 上传题图<small>AI拆解3D关系</small></button>
 </div>
+<div class="devtip">💡 3D 工具建议使用<b>平板或电脑</b>练习：屏幕大、拖拽旋转更顺手；手机屏幕较小，体验不佳</div>
 <div class="wrap">
   <div class="stage-col">
     <div class="card">
