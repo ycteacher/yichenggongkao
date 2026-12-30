@@ -1,5 +1,5 @@
 window.YC_NOTICES = {
- "updated": "2026年12月29日",
+ "updated": "2026年12月30日",
  "items": [
   {
    "tag": "省考",
