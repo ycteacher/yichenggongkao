@@ -7843,8 +7843,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       '</div>' +
       '<button type="button" class="yc-chip" data-chip="pts">💰 积分 <b>0</b></button>' +
       /* 账号菜单（2026-12-12改版清单①）：点头像弹出下拉，含退出账号 */
-      /* 改版一期（12-28站长令）：旧「用户中心」一级入口撤下——登录同步走顶栏同步芯片，个人中心/段位/反馈等走PC导航与侧栏，功能不删 */
+      /* 12-28改版一期曾撤下按钮致菜单无入口（12-31站长令恢复）：个人中心按钮回到积分后面右上角，点开下拉含个人中心/段位/反馈/退出账号 */
       '<div class="yc-acct" id="ycAcct">' +
+        '<button type="button" class="yc-acct-btn" id="ycAcctBtn" title="个人中心" aria-haspopup="menu" aria-expanded="false"><span class="ic">👤</span>个人中心</button>' +
         '<div class="yc-acct-menu" id="ycAcctMenu" role="menu">' +
           '<div class="yc-am-head" id="ycAmHead"><b>访客</b><span>登录后同步进度与积分</span></div>' +
           '<button type="button" class="yc-am-it" data-act="login" id="ycAmLogin" style="color:#4f46e5;font-weight:700;background:#eef2ff"><span class="ic">🔑</span>登录 / 注册</button>' +
@@ -8002,7 +8003,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         /* 2026-12-17站长令：退出后顶栏要有明显登录入口——访客态按钮变「登录 / 注册」，点击直达登录面板 */
         var logIt = acctMenu.querySelector('#ycAmLogin');
         if (logIt) logIt.style.display = 'none';
-        if (acctBtn) { acctBtn.innerHTML = '<span class="ic">👤</span>用户中心'; acctBtn.removeAttribute('style'); }
+        if (acctBtn) { acctBtn.innerHTML = '<span class="ic">👤</span>个人中心'; acctBtn.removeAttribute('style'); }
       } else {
         if (head) head.innerHTML = '<b>访客</b><span>登录后同步进度与积分</span>';
         if (outIt) outIt.style.display = 'none';

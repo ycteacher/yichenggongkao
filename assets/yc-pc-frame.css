@@ -47,20 +47,21 @@
   /* ---------- v7 常驻侧边栏：样式 + 全站让位 ---------- */
   #yc-sb2{
     display:block; position:fixed; top:0; left:0; bottom:0; width:220px; z-index:2147481900;
-    background:#fffdf9; border-right:1px solid #f0e4d8; padding:68px 10px 28px; overflow-y:auto;
+    /* 12-31站长令「一会儿黄一会儿白」根治：独立页侧栏底色/文字与 index.html SPA 侧栏完全一致（白底+灰字），不再米黄底 */
+    background:#fff; border-right:1px solid #E8ECF2; padding:68px 10px 28px; overflow-y:auto;
     scrollbar-width:thin;
   }
   #yc-sb2 .yc-sb2-g{
-    font-size:11.5px; color:#b09a8a; font-weight:700; letter-spacing:1px;
+    font-size:11.5px; color:#9CA3AF; font-weight:700; letter-spacing:1px;
     padding:12px 12px 5px; white-space:nowrap;
   }
   #yc-sb2 a.yc-sb2-i{
     display:flex; align-items:center; gap:9px; padding:9px 12px; border-radius:9px;
-    font-size:14px; color:#5b4a3f; text-decoration:none; margin-bottom:2px;
+    font-size:14px; color:#4B5563; text-decoration:none; margin-bottom:2px;
     white-space:nowrap; transition:background .15s,color .15s; position:relative;
   }
   /* 12-24站长令：高亮统一主站绿（与 index.html SPA 侧栏同款：浅绿底+绿字+左侧绿条） */
-  #yc-sb2 a.yc-sb2-i:hover{ background:#F5F7FA; color:#15803D; }
+  #yc-sb2 a.yc-sb2-i:hover{ background:#F5F7FA; color:#1F2937; }
   #yc-sb2 a.yc-sb2-i.on{ background:#EAF4EC; color:#15803D; font-weight:700; }
   #yc-sb2 a.yc-sb2-i.on::before{ content:""; position:absolute; left:0; top:9px; bottom:9px; width:3px; border-radius:2px; background:#15803D; }
   #yc-sb2 a.yc-sb2-i .ic{ flex:none; font-size:15px; }
