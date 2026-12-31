@@ -412,8 +412,9 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
         { ic: '📊', t: '菜鸟·资料', u: './ziliao-newbie.html?from=home_action', k: 'newbie2' },
         { ic: '🎮', t: '记忆游戏', u: './youxi.html?from=home_action', k: 'game' },
         { ic: '🧠', t: '今日默写', u: './zhishi-moxie.html?from=home_action', k: 'moxie' },
-        { ic: '🤖', t: 'AI批阅', u: './ai-review.html?from=home_action', k: 'ai' },
-        { ic: '🦁', t: '河南要情', u: './henan/index.html?from=home_action', k: 'hn' }
+        { ic: '🤖', t: 'AI批阅', u: './ai-review.html?from=home_action', k: 'ai' }
+        /* 2027-01-01 站长令：河南专区入口暂时隐藏（页面保留，直链仍可达；恢复时取消下行注释） */
+        /* ,{ ic: '🦁', t: '河南要情', u: './henan/index.html?from=home_action', k: 'hn' } */
       ];
       var freq = actFreq();
       var actSorted = ACT_LIST.slice().sort(function (a, b) {
@@ -510,7 +511,8 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     var f = zoneFreq(); f[id] = (f[id] || 0) + 1; lsSet(ZONE_KEY, f);
   }
   var ZONES = [
-    { id: 'hn', ic: '🌾', nm: '河南专区', ct: '河南考情资料与视频，持续更新', u: './henan/' },
+    /* 2027-01-01 站长令：河南专区入口暂时隐藏（页面保留，直链仍可达；恢复时取消下行注释） */
+    /* { id: 'hn', ic: '🌾', nm: '河南专区', ct: '河南考情资料与视频，持续更新', u: './henan/' }, */
     { id: 'nb', ic: '🧮', nm: '菜鸟专区', ct: '零基础小白必进 · 一关一关拿分', two: true },
     { id: 'shenlun', ic: '📝', nm: '申论练习', ct: '归纳·分析·公文·大作文', e: '申论练习' },
     { id: 'listen', ic: '🎧', nm: '通勤必听', ct: '每日时政音频，通勤路上听', u: './suishang-listen.html' },

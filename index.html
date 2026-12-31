@@ -8312,8 +8312,9 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       { ic: '🖖', t: 'AI智能分析', s: '行测分析/申论批改/错题补练', u: './ai-review.html' },
       { ic: '✍️', t: '申论专项', s: '按题型话题单题训练', u: '#/shenlun-special' },
       { ic: '📋', t: '综应练习', s: '综合应用能力训练', u: '#/zongying' },
-      { ic: '🎤', t: 'AI面试官', s: '结构化面试，开口陪练', u: './interview.html' },
-      { ic: '🌾', t: '河南专区', s: '河南考情资料与视频，持续更新', u: './henan/' }
+      { ic: '🎤', t: 'AI面试官', s: '结构化面试，开口陪练', u: './interview.html' }
+      /* 2027-01-01 站长令：河南专区使用率低，入口暂时隐藏（页面保留，直链仍可达；恢复时取消下行注释） */
+      /* { ic: '🌾', t: '河南专区', s: '河南考情资料与视频，持续更新', u: './henan/' } */
     ]);
     var sec3 = lfSec('常识与工具', [
       { ic: '💡', t: '常识知识', s: '基础知识，随时复习', u: '#/common' },
@@ -8518,7 +8519,8 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       var actGrid = el('div', 'yc-act6');
       [
         { ic: '📝', t: '今日模考', u: './kaoshi.html?from=home_action', k: 'mock' },
-        { ic: '🦁', t: '今日河南要情', u: './henan/index.html?from=home_action', k: 'hn', unread: true },
+        /* 2027-01-01 站长令：河南专区入口暂时隐藏（页面保留，直链仍可达；恢复时取消下行注释） */
+        /* { ic: '🦁', t: '今日河南要情', u: './henan/index.html?from=home_action', k: 'hn', unread: true }, */
         { ic: '🎧', t: '今日通勤', u: './suishang-listen.html?from=home_action', k: 'listen' },
         { ic: '🧠', t: '今日默写', u: './zhishi-moxie.html?from=home_action', k: 'moxie' },
         { ic: '🎮', t: '菜鸟闯关', u: './shuliang-newbie.html?from=home_action', k: 'newbie' },
