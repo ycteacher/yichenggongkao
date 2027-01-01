@@ -1,9 +1,12 @@
-/* yc-floatbar.js v2: 右侧悬浮工具条（照巴拉公考样式）
+/* yc-floatbar.js v3: 右侧悬浮工具条（照巴拉公考样式）
    三个按钮：记忆游戏（直达 youxi.html）、放到桌面（下载桌面快捷方式ZIP弹窗）、联系客服（微信二维码浮层）。
-   手机端按钮缩小贴边、弹窗近全屏；不遮挡顶栏同步芯片与底部Tab。 */
+   手机端按钮缩小贴边、弹窗近全屏；不遮挡顶栏同步芯片与底部Tab。
+   v3: 被内嵌（iframe）时不注入——外层壳页面（SPA内嵌视图/数据后台等）自带同一条，
+       电脑宽屏下内外各渲染一条形成叠影；内嵌场景一律由外层壳负责展示。 */
 (function(){
   if (window.__ycFloatBar) return; window.__ycFloatBar = 1;
   if (document.getElementById('ycFloatBar')) return;
+  try { if (window.self !== window.top) return; } catch(e) { return; }
 
   var ZIP_URL = 'https://ycgongkao.top/assets/yc-desktop-shortcut.zip';
   var QR_URL = './assets/img/kefu-qr.png';
