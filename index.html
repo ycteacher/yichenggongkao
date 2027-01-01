@@ -1553,6 +1553,56 @@ document.addEventListener('click', function(e){
       document.getElementById("ycGiftX").addEventListener("click",function(){ if(window.ycHomePopMark)window.ycHomePopMark(); m.remove(); });
     }catch(e){}
   }
+  /* ---------- 模考报名截止弹窗 v1：第3次模考大赛 1月2日19:00 开考（2027-01-01 站长令，一次性） ---------- */
+  var MOCKPOP_FLAG="ycgk.mockpop3.v1";
+  function mockPopNotice(){
+    try{
+      if(localStorage.getItem(MOCKPOP_FLAG)) return; /* 一台设备只弹一次 */
+      if(document.querySelector('div[id^="ycOb"],[data-testid="quiz-exit"],[data-testid="option-0"]')) return; /* 答题视图不弹 */
+      try{ if(window.YCNotify&&YCNotify.inExamView&&YCNotify.inExamView()) return; }catch(e){}
+      if(document.querySelector('#ycLeadPopMask,#ycGiftMask,#ycMockPopMask')) return; /* 已有弹层错开 */
+      /* 已报名学员跳过（读报名云池，完整手机号或尾号命中即跳过；读取失败照常弹） */
+      var ids=null;
+      try{
+        var acc=JSON.parse(localStorage.getItem("yicheng-gk-account-v1")||"null");
+        if(acc&&acc.tail) ids={tail:String(acc.tail),ph:String(acc.ph||acc.phone||"")};
+      }catch(e){}
+      var showPop=function(){
+        try{
+          try{ localStorage.setItem(MOCKPOP_FLAG,String(Date.now())); }catch(e){}
+          var m=document.createElement("div"); m.id="ycMockPopMask";
+          m.style.cssText="position:fixed;inset:0;z-index:1050;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px";
+          var box=document.createElement("div");
+          box.style.cssText="background:#fff;border-radius:16px;max-width:360px;width:100%;padding:22px 20px;font-family:inherit;box-shadow:0 12px 40px rgba(0,0,0,.4);text-align:center;position:relative";
+          box.innerHTML='<div style="position:absolute;top:10px;right:14px;font-size:18px;color:#9ca3af;cursor:pointer" id="ycMockPopX">✕</div>'+
+            '<div style="font-size:38px;line-height:1">⏰</div>'+
+            '<div style="font-size:18px;font-weight:800;color:#DC2626;margin:10px 0 2px">第3次模考大赛 · 报名即将截止</div>'+
+            '<div style="font-size:12px;color:#6b7280;margin-bottom:10px">1月2日（周六）晚7点开考 · 免费报名</div>'+
+            '<div style="background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;padding:12px 12px;text-align:left;font-size:13px;line-height:1.9;color:#374151">'+
+            '· 还没报名的同学<b>抓紧进站报名</b>，开考后不再补报<br>'+
+            '· 真实奖品：小米平板、空气净化器、小米手表等你来拿<br>'+
+            '· 手机、平板、电脑网页版<b>三端数据同步</b>，进度互通<br>'+
+            '· 建议用<b>电脑版网页</b>参加考试，答题更方便</div>'+
+            '<div style="font-size:12px;color:#6b7280;margin-top:10px;word-break:break-all">报名地址：https://ycgongkao.top/mokao.html</div>'+
+            '<button id="ycMockPopGo" style="margin-top:12px;width:100%;padding:12px 0;border:none;border-radius:10px;background:#DC2626;color:#fff;font-size:15px;font-weight:800;cursor:pointer">马上报名</button>'+
+            '<button id="ycMockPopOk" style="margin-top:8px;width:100%;padding:10px 0;border:none;border-radius:10px;background:#f3f4f6;color:#6b7280;font-size:13px;cursor:pointer">我知道了</button>';
+          m.appendChild(box); document.body.appendChild(m);
+          function closePop(){ m.remove(); }
+          document.getElementById("ycMockPopGo").addEventListener("click",function(){ closePop(); try{ window.location.href="mokao.html?from=pop"; }catch(e){} });
+          document.getElementById("ycMockPopOk").addEventListener("click",closePop);
+          document.getElementById("ycMockPopX").addEventListener("click",closePop);
+        }catch(e){}
+      };
+      if(!ids){ showPop(); return; }
+      fetch("https://textdb.dev/api/data/ycgk-mock-signup-v1?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
+        var d=null; try{ d=JSON.parse(t); }catch(e){}
+        var pl=(d&&d.v===1&&d.p)?d.p:{};
+        if(ids.ph&&pl[ids.ph]) return;
+        for(var k in pl){ if(String(k).slice(-4)===ids.tail) return; }
+        showPop();
+      }).catch(function(){ showPop(); });
+    }catch(e){}
+  }
   function cheatLoop(){
     try{
       if(!detectCheat()) return;
@@ -2865,6 +2915,8 @@ document.addEventListener('click', function(e){
     /* 惊喜弹窗：延迟4秒，错开启动期其他弹层 */
     /* 12-27站长令：0元3天课弹窗停用（课程已过/不再弹），素材代码整体保留，恢复弹窗取消下行注释即可 */
     /* setTimeout(giftNotice, 4000); */
+    /* 模考报名截止弹窗：延迟4秒，错开启动期其他弹层（2027-01-01 站长令，一次性；1月2日开考后可移除下行） */
+    setTimeout(mockPopNotice, 4000);
     function tagGrids(){
     document.querySelectorAll(".page-shell .grid.grid-cols-2").forEach(function(g){
       if (g.textContent.indexOf("国考专题页") > -1) g.classList.add("yc-grid-3");
@@ -6095,7 +6147,7 @@ document.addEventListener('click', function(e){
 <script src="./assets/yc-notice.js?v=4" defer></script><!-- 通用强推通知栏：云端 ycgk-notice-v1 单一数据源，强推一次+两按钮反馈+点击统计，后台看板「通知反馈」卡展示 -->
 <script src="./assets/yc-ackpop.js?v=2" defer></script><!-- 站长晚安弹窗：云端 ycgk-msg-v1 中 form:'ack' 定向消息，弹卡片+「我知道啦」回执写 ycgk-msg-ack-v1，仅注册学员 -->
 <script src="./assets/yc-mockpush.js?v=1" defer></script><!-- 第二次模考（12·20 17:00）全站提醒弹窗：未报名且未关闭者进站必弹+每3分钟可再弹，已报名/永久关闭不弹 -->
-<script src="./assets/yc-leadpop.js?v=4" defer></script><!-- 引流弹窗 v4（2026-12-29 站长令）：弹窗取消，全站停弹——代码内硬停（IIFE 顶部 return），云端 ycgk-leadpop-cfg-v1 已置 off:true 双保险；恢复方法见 yc-leadpop.js 文件头注释 -->
+<script src="./assets/yc-leadpop.js?v=5" defer></script><!-- 引流弹窗 v5（2027-01-01 站长令）：恢复弹窗（12-29 曾停弹）——代码内硬停 return 已移除，云端 ycgk-leadpop-cfg-v1 已同步 off:false；一台设备仍只弹一次 -->
 <script>
 /* 浮条/计时器脚本加载加固：COS 优先（国内稳定），失败回退本站，再失败换参数重试一次。
    此前直接引本站地址，新版号首次不在 SW 缓存内，每次都直连 github.io 拉取，
@@ -7876,33 +7928,33 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     ] },
     { t: '学习工具', items: [
       { r: 'common', ic: '💡', t: '常识知识' },
-      { u: './zhishi-moxie.html', ic: '🧠', t: '知识默写' },
+      { r: 'moxie', ic: '🧠', t: '知识默写' }, /* 2027-01-01站长令：独立页入口改SPA内嵌，点击即切不整页跳转 */
       { r: 'news', ic: '📰', t: '今日时政' },
       { r: 'calc', ic: '⚡', t: '速算训练' },
       { r: 'assess', ic: '🎓', t: '水平测试' },
       { r: 'knowledge', ic: '🧩', t: '知识拆解' },
-      { u: './tuiliu-3d.html', ic: '🧊', t: '图推3D练习' },
+      { r: 'tuitui3d', ic: '🧊', t: '图推3D练习' },
       { r: 'idiom', ic: '📚', t: '成语积累' },
-      { u: './suishang-listen.html', ic: '🎧', t: '通勤必听' },
-      { u: './ai-review.html', ic: '🖖', t: 'AI智能分析' },
-      { u: './renwu.html', ic: '📖', t: '公考人物志' },
+      { r: 'listen', ic: '🎧', t: '通勤必听' },
+      { r: 'aireview', ic: '🖖', t: 'AI智能分析' },
+      { r: 'renwu', ic: '📖', t: '公考人物志' },
       { r: 'plan', ic: '🗓️', t: '学习计划' },
       { r: 'ai-chat', ic: '🤖', t: 'AI聊天' },
-      { u: './youxi.html', ic: '🎮', t: '记忆游戏' },
-      { u: './interview.html', ic: '🎤', t: '面试专区' }
+      { r: 'youxi', ic: '🎮', t: '记忆游戏' },
+      { r: 'interview', ic: '🎤', t: '面试专区' }
     ] },
     { t: '申论', items: [
-      { u: './shenlun-words.html', ic: '📖', t: '申论规范词' },
-      { u: './shenlun-fanwen.html', ic: '📜', t: '申论范文' },
-      { u: './shenlun-jbg.html', ic: '🖋️', t: '申论基本功' },
-      { u: './shenlun-gongwen.html', ic: '📋', t: '申论公文格式' },
+      { r: 'slwords', ic: '📖', t: '申论规范词' },
+      { r: 'slfanwen', ic: '📜', t: '申论范文' },
+      { r: 'sljbg', ic: '🖋️', t: '申论基本功' },
+      { r: 'slgw', ic: '📋', t: '申论公文格式' },
       { r: 'shenlun', ic: '📄', t: '申论题库' },
       { r: 'shenlun-special', ic: '✍️', t: '申论专项' }
     ] },
     { t: '数据', items: [
       { r: 'report', ic: '📊', t: '学习报告' },
       { r: 'rank', ic: '🏆', t: '我的段位' },
-      { u: './jifen.html', ic: '🪙', t: '积分商城' },
+      { r: 'jifen', ic: '🪙', t: '积分商城' },
       { r: 'me', ic: '👤', t: '个人中心' },
       { r: 'experience', ic: '🎖️', t: '体验馆计划' }
     ] }
@@ -8123,7 +8175,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     /* 离开常识学习卡时清理 Enter 监听，避免切页后误触 */
     if (window.__ycCmlKey) { try { document.removeEventListener('keydown', window.__ycCmlKey); } catch (e) {} window.__ycCmlKey = null; }
     var p = parseHash();
-    if (['home', 'qbank', 'special', 'wrong', 'mokao', 'calc', 'report', 'me', 'mustread', 'assess', 'fav', 'notes', 'common', 'news', 'knowledge', 'plan', 'ai-chat', 'shenlun', 'shenlun-special', 'graph3d', 'zhice', 'zongying', 'experience', 'rank', 'idiom', 'changelog', 'tuitui'].indexOf(p.r) < 0) p.r = 'home';
+    if (['home', 'qbank', 'special', 'wrong', 'mokao', 'calc', 'report', 'me', 'mustread', 'assess', 'fav', 'notes', 'common', 'news', 'knowledge', 'plan', 'ai-chat', 'shenlun', 'shenlun-special', 'graph3d', 'zhice', 'zongying', 'experience', 'rank', 'idiom', 'changelog', 'tuitui', 'moxie', 'tuitui3d', 'aireview', 'renwu', 'listen', 'youxi', 'interview', 'slwords', 'slfanwen', 'sljbg', 'slgw', 'jifen'].indexOf(p.r) < 0) p.r = 'home';
     if (quiz) {
       if (p.r === 'mokao') { if (quiz._zlTimer) { clearInterval(quiz._zlTimer); quiz._zlTimer = null; } quiz = null; } /* 进入模考视图即结束逐题练习 */
       else if (quiz._internal) { quiz._internal = false; /* 程序内部跳转（beginQuiz），保留答题态 */ }
@@ -8177,6 +8229,19 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     else if (p.r === 'rank') viewRank();
     else if (p.r === 'idiom') viewIdiom();
     else if (p.r === 'changelog') viewChangelog();
+    /* 2027-01-01站长令：独立功能页改SPA内嵌（iframe沿用现成实现），点击即切、无整页刷新、侧栏高亮稳定 */
+    else if (p.r === 'moxie') viewEmbed('./zhishi-moxie.html', '知识默写', '背了就忘？默写才记得牢', p.q);
+    else if (p.r === 'tuitui3d') viewEmbed('./tuiliu-3d.html', '图推3D练习', '折叠·拼合·切割·三视图·真题演练+AI拆题', p.q);
+    else if (p.r === 'aireview') viewEmbed('./ai-review.html', 'AI智能分析', '分析你的刷题数据：弱在哪、今天练什么', p.q);
+    else if (p.r === 'renwu') viewEmbed('./renwu.html', '公考人物志', '常识人物一网打尽', p.q);
+    else if (p.r === 'listen') viewEmbed('./suishang-listen.html', '通勤必听', '每日时政音频，通勤路上听', p.q);
+    else if (p.r === 'youxi') viewEmbed('./youxi.html', '记忆游戏', '玩着玩着就记住了', p.q);
+    else if (p.r === 'interview') viewEmbed('./interview.html', '面试专区', '结构化面试 · 开口陪练', p.q);
+    else if (p.r === 'slwords') viewEmbed('./shenlun-words.html', '申论规范词', '规范表述随查随用', p.q);
+    else if (p.r === 'slfanwen') viewEmbed('./shenlun-fanwen.html', '申论范文', '好范文是写出来的模板', p.q);
+    else if (p.r === 'sljbg') viewEmbed('./shenlun-jbg.html', '申论基本功', '从句子开始练好申论', p.q);
+    else if (p.r === 'slgw') viewEmbed('./shenlun-gongwen.html', '申论公文格式', '常见公文格式一表通', p.q);
+    else if (p.r === 'jifen') viewEmbed('./jifen.html', '积分商城', '积分当钱花，好礼换回家', p.q);
     refreshHeader();
   }
   window.addEventListener('hashchange', render);
@@ -11839,11 +11904,14 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
   }
 
   /* ---------- 视图：内嵌功能页（申论/综应：整页沿用现成实现，零改动） ---------- */
-  function viewEmbed(src, title, sub) {
+  function viewEmbed(src, title, sub, q) {
     colMain.appendChild(el('h1', 'yc-page-h', title));
     colMain.appendChild(el('p', 'yc-page-s', sub));
-    var sep = src.indexOf('?') > -1 ? '&' : '?';
-    colMain.appendChild(el('div', 'yc-frame', '<iframe src="' + src + sep + 't=' + Date.now() + '" title="' + title + '"></iframe>'));
+    /* 2027-01-01：hash 查询串（如 ?from=home_action&auto=1）透传给 iframe，站内深链不丢 */
+    var qs = '';
+    if (q) { try { Object.keys(q).forEach(function (k, i) { if (k) qs += (i ? '&' : '') + encodeURIComponent(k) + '=' + encodeURIComponent(q[k]); }); } catch (e) {} }
+    var sep = (src.indexOf('?') > -1 || qs) ? '&' : '?';
+    colMain.appendChild(el('div', 'yc-frame', '<iframe src="' + src + sep + (qs ? qs + '&' : '') + 't=' + Date.now() + '" title="' + title + '"></iframe>'));
   }
 
   /* ---------- 启动 ---------- */

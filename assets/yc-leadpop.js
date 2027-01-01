@@ -1,4 +1,4 @@
-/* yc-leadpop.js v4: 引流弹窗（2026-12-23 站长令；2026-12-25 站长令：进站的人全部给弹窗；2026-12-29 站长令：弹窗取消，全站停弹）
+/* yc-leadpop.js v5: 引流弹窗（2026-12-23 站长令；2026-12-25 站长令：进站的人全部给弹窗；2026-12-29 站长令：弹窗取消；2027-01-01 站长令：恢复弹窗）
    v3（2026-12-25）：本地已看标记 seen key v1→v2，全部进站用户（含看过旧弹窗的设备）重弹一次，弹出后仍一台设备只弹一次；文案口径不变；
    需求：强制弹窗体验差 → 新弹窗只对没看过的新用户弹一次；
    弹出即写本地标记（该设备此后不再自动弹，含点「立即报名」/「不再提醒」/✕ 任何方式关闭）；
@@ -9,11 +9,11 @@
 (function(){
   if (window.__ycLeadPop) return; window.__ycLeadPop = 1;
 
-  /* 2026-12-29 站长令：引流弹窗取消，全站停弹（云端开关 ycgk-leadpop-cfg-v1 已同步 off:true）。
-     代码保留备后用：删掉下一行 return 即可恢复弹窗逻辑。 */
-  return;
+  /* 2027-01-01 站长令：恢复引流弹窗（2026-12-29 曾停弹）。12-29 的硬停 return 已移除，
+     云端开关 ycgk-leadpop-cfg-v1 已同步 off:false；如需再停弹，恢复下一行 return 并把云端开关置 off:true。 */
+  /* return; */
 
-  var SEEN_KEY = 'ycgk-leadpop-seen-v2';
+  var SEEN_KEY = 'ycgk-leadpop-seen-v3'; /* v5（2027-01-01）：恢复弹窗，seen key v2→v3，全部设备重弹一次（照12-25全员重弹先例），弹出后仍一台设备只弹一次 */
   var CFG_KEY  = 'ycgk-leadpop-cfg-v1';
   var ST_KEY   = 'ycgk-leadpop-stats-v1';
   var PAID_KEY = 'ycgk-paid-v1';
