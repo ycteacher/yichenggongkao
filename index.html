@@ -4300,7 +4300,7 @@ document.addEventListener('click', function(e){
     try{
       if(isTtTarget(e.target)){
         e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
-        location.href = './tuiliu-3d.html';
+        location.hash = '#/tuitui3d'; /* 2027-01-01站长令：SPA内嵌不整页跳转 */
       }
     }catch(err){}
   }, true);
@@ -8372,19 +8372,19 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
       { ic: '🧮', t: '数量关系 · 菜鸟专区', s: '数学不好？优先来这里磨！跟着路径走，保证必拿分！', u: './shuliang-newbie.html' },
       { ic: '📊', t: '资料分析 · 菜鸟专区', s: '零基础小白必进 · 找对、列对、算前两位', u: './ziliao-newbie.html' },
       { ic: '⚡', t: '速算训练', s: '限时刷题，提速提准', u: '#/calc' },
-      { ic: '🧊', t: '图推3D练习', s: '折叠·拼合·切割·三视图·真题演练+AI拆题', u: './tuiliu-3d.html' },
-      { ic: '📖', t: '申论规范词', s: '材料语言→规范表达，125条', u: './shenlun-words.html' },
-      { ic: '🎧', t: '通勤必听', s: '每日时政音频，通勤必听', u: './suishang-listen.html' },
-      { ic: '🖖', t: 'AI智能分析', s: '行测分析/申论批改/错题补练', u: './ai-review.html' },
+      { ic: '🧊', t: '图推3D练习', s: '折叠·拼合·切割·三视图·真题演练+AI拆题', u: '#/tuitui3d' },
+      { ic: '📖', t: '申论规范词', s: '材料语言→规范表达，125条', u: '#/slwords' },
+      { ic: '🎧', t: '通勤必听', s: '每日时政音频，通勤必听', u: '#/listen' },
+      { ic: '🖖', t: 'AI智能分析', s: '行测分析/申论批改/错题补练', u: '#/aireview' },
       { ic: '✍️', t: '申论专项', s: '按题型话题单题训练', u: '#/shenlun-special' },
       { ic: '📋', t: '综应练习', s: '综合应用能力训练', u: '#/zongying' },
-      { ic: '🎤', t: 'AI面试官', s: '结构化面试，开口陪练', u: './interview.html' }
+      { ic: '🎤', t: 'AI面试官', s: '结构化面试，开口陪练', u: '#/interview' }
       /* 2027-01-01 站长令：河南专区使用率低，入口暂时隐藏（页面保留，直链仍可达；恢复时取消下行注释） */
       /* { ic: '🌾', t: '河南专区', s: '河南考情资料与视频，持续更新', u: './henan/' } */
     ]);
     var sec3 = lfSec('常识与工具', [
       { ic: '💡', t: '常识知识', s: '基础知识，随时复习', u: '#/common' },
-      { ic: '🧠', t: '知识默写', s: '背了就忘？默写才记得牢', u: './zhishi-moxie.html' },
+      { ic: '🧠', t: '知识默写', s: '背了就忘？默写才记得牢', u: '#/moxie' },
       { ic: '📰', t: '今日时政', s: '每日时政热点速览', u: '#/news' },
       { ic: '🧩', t: '知识拆解', s: '考点拆解，逐层掌握', u: '#/knowledge' },
       { ic: '📚', t: '资料合集', s: '讲义课件，一键下载', u: './materials.html' },
@@ -8489,7 +8489,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 
     var quick = el('div', 'yc-core4');
     [ /* 12-23站长令：过期模考卡整卡撤下（模考12-20已结束），快捷区只留常驻功能 */
-      { ic: '🧠', t: '知识默写', s: '背了就忘？默写才记得牢', u: './zhishi-moxie.html' },
+      { ic: '🧠', t: '知识默写', s: '背了就忘？默写才记得牢', u: '#/moxie' },
       { ic: '🎬', t: '视频课', s: '跨省精讲 · 逐题配音', u: './videos.html' },
       { ic: '📚', t: '资料合集', s: '讲义 · 课件 · 预测卷', u: './materials.html' },
       { ic: '📢', t: '考试通告', s: '最新招考公告', u: './notices.html' },
@@ -8497,7 +8497,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     ].forEach(function (c) {
       var b = el('button', 'yc-core', '<span class="yc-core-ic">' + c.ic + '</span><b>' + c.t + '</b><span>' + c.s + '</span>');
       b.type = 'button';
-      b.addEventListener('click', function () { location.href = c.u; });
+      b.addEventListener('click', function () { if (c.u.charAt(0) === '#') { location.hash = c.u; } else { location.href = c.u; } }); /* 2027-01-01站长令：hash路由站内切换 */
       quick.appendChild(b);
     });
     colMain.appendChild(quick);
@@ -8587,10 +8587,10 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         { ic: '📝', t: '今日模考', u: './kaoshi.html?from=home_action', k: 'mock' },
         /* 2027-01-01 站长令：河南专区入口暂时隐藏（页面保留，直链仍可达；恢复时取消下行注释） */
         /* { ic: '🦁', t: '今日河南要情', u: './henan/index.html?from=home_action', k: 'hn', unread: true }, */
-        { ic: '🎧', t: '今日通勤', u: './suishang-listen.html?from=home_action', k: 'listen' },
-        { ic: '🧠', t: '今日默写', u: './zhishi-moxie.html?from=home_action', k: 'moxie' },
+        { ic: '🎧', t: '今日通勤', u: '#/listen?from=home_action', k: 'listen' },
+        { ic: '🧠', t: '今日默写', u: '#/moxie?from=home_action', k: 'moxie' },
         { ic: '🎮', t: '菜鸟闯关', u: './shuliang-newbie.html?from=home_action', k: 'newbie' },
-        { ic: '🤖', t: 'AI批阅', u: './ai-review.html?from=home_action', k: 'ai' }
+        { ic: '🤖', t: 'AI批阅', u: '#/aireview?from=home_action', k: 'ai' }
       ].forEach(function (a) {
         var done = a.k === 'hn' ? false : (typeof window.ycActDone === 'function' && ycActDone(a.k));
         var stCls = a.k === 'hn' ? (done ? 'st done' : 'st unread') : (done ? 'st done' : 'st todo');
@@ -8599,7 +8599,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
         b.type = 'button';
         b.addEventListener('click', function () {
           if (a.k === 'hn' && typeof window.ycAct === 'function') ycAct('hn'); /* 点开即记已读 */
-          location.href = a.u;
+          if (a.u.charAt(0) === '#') { location.hash = a.u; } else { location.href = a.u; } /* 2027-01-01站长令：hash路由站内切换 */
         });
         actGrid.appendChild(b);
       });
@@ -12009,7 +12009,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 <div id="yc-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">豫ICP备2026065148号</a></div>
 <!-- 2026-12-18 站长令：右下角「AI面试官」浮窗下线（多此一举），面试功能保留导航「面试专区」入口 -->
 
-<script defer src="./assets/yc-floatbar.js?v=2"></script><!-- 右侧悬浮工具条：放到桌面/联系客服 -->
+<script defer src="./assets/yc-floatbar.js?v=3"></script><!-- 右侧悬浮工具条：放到桌面/联系客服 -->
 <script src="./assets/yc-qrep.js?v=3" defer></script><!-- 一键报错 v3（2026-12-30 站长令）：提交成功弹深蓝感谢弹窗+首次报错真实+5积分（服务端按账号+题号判重） -->
 <script defer src="./assets/yc-pc-frame.js?v=13"></script><!-- 12-22站长令：PC同一套固定导航并入顶栏（≥1024px），与各功能页导航条目永远一致 -->
 </body></html>
