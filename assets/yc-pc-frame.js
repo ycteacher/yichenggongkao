@@ -1,5 +1,6 @@
 /* ============================================================
-   亿成公考 · PC 全域宽屏化导航 v13（2026-12-24）
+   亿成公考 · PC 全域宽屏化导航 v14（2027-01-01）
+   - v14（2027-01-01站长令「点一下跳一下」）：侧栏 知识默写/图推3D/通勤必听/智能分析/人物志/记忆游戏/面试专区/申论四件套/积分商城 由整页跳转(u:)改SPA内嵌(r:)，与 index.html SB_DATA 同步；
    - 仅 ≥1024px 渲染 60px PC 导航条 + 220px 常驻侧边栏；
      <1024px 零改动零回归
    - 与 index.html PC SPA v5 同一套路由（hash 深链直达）
@@ -152,33 +153,33 @@
     ] },
     { t: '学习工具', items: [
       { r: 'common', ic: '💡', t: '常识知识' },
-      { u: './zhishi-moxie.html', ic: '🧠', t: '知识默写' },
+      { r: 'moxie', ic: '🧠', t: '知识默写' },
       { r: 'news', ic: '📰', t: '今日时政' },
       { r: 'calc', ic: '⚡', t: '速算训练' },
       { r: 'assess', ic: '🎓', t: '水平测试' },
       { r: 'knowledge', ic: '🧩', t: '知识拆解' },
-      { u: './tuiliu-3d.html', ic: '🧊', t: '图推3D练习' },
+      { r: 'tuitui3d', ic: '🧊', t: '图推3D练习' },
       { r: 'idiom', ic: '📚', t: '成语积累' },
-      { u: './suishang-listen.html', ic: '🎧', t: '通勤必听' },
-      { u: './ai-review.html', ic: '🖖', t: '智能分析' },
-      { u: './renwu.html', ic: '📖', t: '公考人物志' },
+      { r: 'listen', ic: '🎧', t: '通勤必听' },
+      { r: 'aireview', ic: '🖖', t: '智能分析' },
+      { r: 'renwu', ic: '📖', t: '公考人物志' },
       { r: 'plan', ic: '🗓️', t: '学习计划' },
       { r: 'ai-chat', ic: '🤖', t: 'AI聊天' },
-      { u: './youxi.html', ic: '🎮', t: '记忆游戏' },
-      { u: './interview.html', ic: '🎤', t: '面试专区' }
+      { r: 'youxi', ic: '🎮', t: '记忆游戏' },
+      { r: 'interview', ic: '🎤', t: '面试专区' }
     ] },
     { t: '申论', items: [
-      { u: './shenlun-words.html', ic: '📖', t: '申论规范词' },
-      { u: './shenlun-fanwen.html', ic: '📜', t: '申论范文' },
-      { u: './shenlun-jbg.html', ic: '🖋️', t: '申论基本功' },
-      { u: './shenlun-gongwen.html', ic: '📋', t: '申论公文格式' },
+      { r: 'slwords', ic: '📖', t: '申论规范词' },
+      { r: 'slfanwen', ic: '📜', t: '申论范文' },
+      { r: 'sljbg', ic: '🖋️', t: '申论基本功' },
+      { r: 'slgw', ic: '📋', t: '申论公文格式' },
       { r: 'shenlun', ic: '📄', t: '申论题库' },
       { r: 'shenlun-special', ic: '✍️', t: '申论专项' }
     ] },
     { t: '数据', items: [
       { r: 'report', ic: '📊', t: '学习报告' },
       { r: 'rank', ic: '🏆', t: '我的段位' },
-      { u: './jifen.html', ic: '🪙', t: '积分商城' },
+      { r: 'jifen', ic: '🪙', t: '积分商城' },
       { r: 'me', ic: '👤', t: '个人中心' },
       { r: 'experience', ic: '🎖️', t: '体验馆计划' }
     ] }

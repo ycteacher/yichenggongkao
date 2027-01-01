@@ -380,7 +380,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     /* 改版三期+12-28站长令：AI 智能分析入口卡提前到模考横幅下方、加大加醒目（深蓝底白字，一眼可见） */
     var aiEntry = el('button', 'ycmb-wide ycmb-hot ycmb-ai-entry', '<span class="ic">🤖</span><span class="tx"><span class="nm">AI 智能分析 · 免费用</span><span class="ct">分析你的刷题数据：弱在哪、今天练什么 · 每人每天 5 次</span></span><span class="ar">›</span>');
     aiEntry.type = 'button';
-    aiEntry.addEventListener('click', function () { location.href = './ai-review.html'; });
+    aiEntry.addEventListener('click', function () { location.hash = '#/aireview'; }); /* 2027-01-01站长令：SPA内嵌不整页跳转 */
     home.appendChild(aiEntry);
 
     /* 打卡大卡 */
@@ -407,12 +407,12 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
       function actFreq() { var f = lsGet(ACT_FREQ_KEY); return (f && typeof f === 'object') ? f : {}; }
       var ACT_LIST = [
         { ic: '🏆', t: '模考大赛', u: './mokao.html?from=home_action', k: 'mock', fixed: '火热报名中' },
-        { ic: '🎧', t: '通勤必听', u: './suishang-listen.html?from=home_action', k: 'listen' },
+        { ic: '🎧', t: '通勤必听', u: '#/listen?from=home_action', k: 'listen' },
         { ic: '🧮', t: '菜鸟·数量', u: './shuliang-newbie.html?from=home_action', k: 'newbie' },
         { ic: '📊', t: '菜鸟·资料', u: './ziliao-newbie.html?from=home_action', k: 'newbie2' },
-        { ic: '🎮', t: '记忆游戏', u: './youxi.html?from=home_action', k: 'game' },
-        { ic: '🧠', t: '今日默写', u: './zhishi-moxie.html?from=home_action', k: 'moxie' },
-        { ic: '🤖', t: 'AI批阅', u: './ai-review.html?from=home_action', k: 'ai' }
+        { ic: '🎮', t: '记忆游戏', u: '#/youxi?from=home_action', k: 'game' },
+        { ic: '🧠', t: '今日默写', u: '#/moxie?from=home_action', k: 'moxie' },
+        { ic: '🤖', t: 'AI批阅', u: '#/aireview?from=home_action', k: 'ai' }
         /* 2027-01-01 站长令：河南专区入口暂时隐藏（页面保留，直链仍可达；恢复时取消下行注释） */
         /* ,{ ic: '🦁', t: '河南要情', u: './henan/index.html?from=home_action', k: 'hn' } */
       ];
@@ -438,7 +438,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
           try {
             var f2 = actFreq(); f2[b.dataset.k] = (f2[b.dataset.k] || 0) + 1; lsSet(ACT_FREQ_KEY, f2);
           } catch (e) {}
-          location.href = b.dataset.u;
+          if (b.dataset.u && b.dataset.u.charAt(0) === '#') { location.hash = b.dataset.u; } else { location.href = b.dataset.u; } /* 2027-01-01站长令：hash路由站内切换 */
         });
       });
       home.appendChild(actCard);
@@ -515,8 +515,8 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     /* { id: 'hn', ic: '🌾', nm: '河南专区', ct: '河南考情资料与视频，持续更新', u: './henan/' }, */
     { id: 'nb', ic: '🧮', nm: '菜鸟专区', ct: '零基础小白必进 · 一关一关拿分', two: true },
     { id: 'shenlun', ic: '📝', nm: '申论练习', ct: '归纳·分析·公文·大作文', e: '申论练习' },
-    { id: 'listen', ic: '🎧', nm: '通勤必听', ct: '每日时政音频，通勤路上听', u: './suishang-listen.html' },
-    { id: 'aiiv', ic: '🎤', nm: 'AI面试官', ct: '结构化面试 · 开口陪练 · 免费内测', u: './interview.html' }
+    { id: 'listen', ic: '🎧', nm: '通勤必听', ct: '每日时政音频，通勤路上听', u: '#/listen' },
+    { id: 'aiiv', ic: '🎤', nm: 'AI面试官', ct: '结构化面试 · 开口陪练 · 免费内测', u: '#/interview' }
   ];
   function buildZones() {
     var freq = zoneFreq();
@@ -543,7 +543,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
       b.type = 'button';
       b.addEventListener('click', function () {
         zoneBump(z.id);
-        if (z.u) { location.href = z.u; return; }
+        if (z.u) { if (z.u.charAt(0) === '#') { location.hash = z.u; } else { location.href = z.u; } return; } /* 2027-01-01站长令 */
         if (z.e) proxyEntry(z.e);
       });
       wrap.appendChild(b);
@@ -569,7 +569,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
       { ic: '🎲', nm: '考编组卷', ct: '事业编随机组卷', e: '考编随机组卷' },
       { ic: '📷', nm: '拍题讲解', ct: '拍照讲题·一步到位', e: '拍题讲解' },
       { ic: '🧊', nm: '图形推理', ct: '2242 题题库 · 真题全量', fn: function () { proxyEntry('图形推理'); } },
-      { ic: '🧊', nm: '图推3D练习', ct: '折叠·拼合·切割·三视图·真题演练+AI拆题', u: './tuiliu-3d.html' },
+      { ic: '🧊', nm: '图推3D练习', ct: '折叠·拼合·切割·三视图·真题演练+AI拆题', u: '#/tuitui3d' },
       { ic: '⚡', nm: '速算特训', ct: '草稿验算 + AI 圈错', fn: function () { proxyEntry('速算特训'); } },
       { ic: '📝', nm: '我的笔记', ct: '刷题笔记随时记', e: '我的笔记' },
       { ic: '🔍', nm: '母题拆解', ct: '一题带一片·拆解手册', e: '母题拆解手册' },
@@ -579,7 +579,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
       var b = el('button', 'ycmb-mt-sq', '<span class="ic">' + m.ic + '</span><span class="nm">' + m.nm + '</span><span class="ct">' + m.ct + '</span>');
       b.type = 'button';
       b.addEventListener('click', function () {
-        if (m.u) { location.href = m.u; return; }
+        if (m.u) { if (m.u.charAt(0) === '#') { location.hash = m.u; } else { location.href = m.u; } return; } /* 2027-01-01站长令 */
         if (m.fn) { m.fn(); return; }
         proxyEntry(m.e);
       });
@@ -780,7 +780,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     /* 改版三期：AI 智能分析卡（今日已生成显示摘要，否则一键生成，跳 ai-review.html?auto=1 自动带数据开跑） */
     var ai = el('button', 'ycmb-dp-ai', '');
     ai.type = 'button';
-    ai.addEventListener('click', function () { location.href = './ai-review.html?auto=1'; });
+    ai.addEventListener('click', function () { location.hash = '#/aireview?auto=1'; }); /* 2027-01-01站长令 */
     dataPage.appendChild(ai);
     dataRefs.ai = ai;
     /* 说明 */
@@ -925,7 +925,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     ]},
     { id: 'assets', title: '我的资产', open: true, items: [
       { ic: '🪙', t: '我的积分', fn: function () { closeMineProxy(); var pts = document.getElementById('ycChipPts'); if (pts) pts.click(); } },
-      { ic: '🛍️', t: '积分商城', u: './jifen.html' },
+      { ic: '🛍️', t: '积分商城', u: '#/jifen' },
       { ic: '🎁', t: '邀请好友', fn: inviteFriends }
     ]},
     { id: 'drill', title: '刷题与卷子', open: false, items: [
@@ -943,7 +943,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
     ]},
     { id: 'tools', title: '工具与手册', open: false, items: [
       { ic: '🤝', t: '我们是谁', fn: function () { /* dead link: team.html 备案前锁死 */ } },
-      { ic: '🎮', t: '记忆游戏', u: './youxi.html' },
+      { ic: '🎮', t: '记忆游戏', u: '#/youxi' },
       { ic: '⚡', t: '速算特训', e: '速算特训' },
       { ic: '📝', t: '我的笔记', e: '我的笔记' },
       { ic: '🔍', t: '母题拆解', e: '母题拆解手册' },
@@ -995,7 +995,7 @@ v4：新增「图推3D练习」宽卡直达 tuiliu-3d.html（12-18站长令：�
         b.type = 'button';
         b.addEventListener('click', function () {
           if (it.fn) { it.fn(); return; }
-          if (it.u) { location.href = it.u; return; }
+          if (it.u) { if (it.u.charAt(0) === '#') { location.hash = it.u; } else { location.href = it.u; } return; } /* 2027-01-01站长令 */
           if (it.tab) { leaveHome(); reactTab(it.tab); }
           else proxyEntry(it.e);
         });

@@ -300,7 +300,7 @@
     <!-- 手机端/平板 UI 重构 v1：仅 ≤1023px 生效，PC 零影响（施工约束：独立文件，index.html 仅此两行） -->
     <link rel="stylesheet" href="./assets/yc-mobile-ui.css?v=19">
     <link rel="stylesheet" href="./assets/yc-xczc.css?v=1"><!-- 行测/职测切换条样式 v1 -->
-    <script src="./assets/yc-mobile-ui.js?v=24" defer></script>
+    <script src="./assets/yc-mobile-ui.js?v=25" defer></script>
     <script>
     /* base.js 走 COS（国内秒下），失败回退本站；顶层代码自带 DOM 就绪判断，异步执行安全 */
     (function(){
@@ -11911,7 +11911,7 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
     /* 2027-01-01：hash 查询串（如 ?from=home_action&auto=1）透传给 iframe，站内深链不丢 */
     var qs = '';
     if (q) { try { Object.keys(q).forEach(function (k, i) { if (k) qs += (i ? '&' : '') + encodeURIComponent(k) + '=' + encodeURIComponent(q[k]); }); } catch (e) {} }
-    var sep = (src.indexOf('?') > -1 || qs) ? '&' : '?';
+    var sep = src.indexOf('?') > -1 ? '&' : '?';
     colMain.appendChild(el('div', 'yc-frame', '<iframe src="' + src + sep + (qs ? qs + '&' : '') + 't=' + Date.now() + '" title="' + title + '"></iframe>'));
   }
 
@@ -12011,5 +12011,5 @@ body.yc-logged-in #yc-tyen-card{ opacity:.92; }
 
 <script defer src="./assets/yc-floatbar.js?v=3"></script><!-- 右侧悬浮工具条：放到桌面/联系客服 -->
 <script src="./assets/yc-qrep.js?v=3" defer></script><!-- 一键报错 v3（2026-12-30 站长令）：提交成功弹深蓝感谢弹窗+首次报错真实+5积分（服务端按账号+题号判重） -->
-<script defer src="./assets/yc-pc-frame.js?v=13"></script><!-- 12-22站长令：PC同一套固定导航并入顶栏（≥1024px），与各功能页导航条目永远一致 -->
+<script defer src="./assets/yc-pc-frame.js?v=14"></script><!-- 12-22站长令：PC同一套固定导航并入顶栏（≥1024px），与各功能页导航条目永远一致 -->
 </body></html>
