@@ -1569,6 +1569,7 @@ document.addEventListener('click', function(e){
       }catch(e){}
       var showPop=function(){
         try{
+          if(document.querySelector('#ycLeadPopMask,#ycGiftMask,#ycMockPopMask')) return; /* 弹出前复检：其他弹层先弹则本轮让位，下次进站再弹 */
           try{ localStorage.setItem(MOCKPOP_FLAG,String(Date.now())); }catch(e){}
           var m=document.createElement("div"); m.id="ycMockPopMask";
           m.style.cssText="position:fixed;inset:0;z-index:1050;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px";

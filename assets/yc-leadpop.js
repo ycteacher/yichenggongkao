@@ -83,6 +83,7 @@
   function show(){
     try{
       if(document.getElementById('ycLeadPopMask')) return;
+      if(document.querySelector('#ycGiftMask,#ycMockPopMask')) return; /* 弹出前复检：其他弹层先弹则本轮让位（未写seen，下次进站再弹） */
       markSeen(); stat('seen');
       var m=document.createElement('div'); m.id='ycLeadPopMask';
       m.style.cssText='position:fixed;inset:0;z-index:1050;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px';
