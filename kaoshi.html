@@ -171,7 +171,7 @@ input[type=tel]:focus { outline:none; border-color:var(--main); }
   </div>
 
   <!-- 考试中 -->
-  <div id="exam" class="hide">
+  <div id="exam" class="hide" style="-webkit-user-select:none;user-select:none">
     <div id="liveBar" style="display:none;max-width:1280px;margin:10px auto 0;padding:8px 16px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--sub);text-align:center">考场实况统计中…</div>
     <div class="exam-body">
       <div class="exam-main">
@@ -263,6 +263,16 @@ input[type=tel]:focus { outline:none; border-color:var(--main); }
       <li>交卷后立即出分，考完自动解锁逐题解析。</li>
     </ul>
     <button class="rm-btn" onclick="document.getElementById('rulesModal').classList.add('hide')">我知道了，开始答题</button>
+  </div>
+</div>
+
+<!-- 0102站长令：切屏警告遮罩 -->
+<div id="leaveWarn" class="hide" style="position:fixed;inset:0;z-index:10000;background:rgba(120,20,10,.88);display:flex;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:16px;max-width:400px;width:100%;padding:24px 22px;text-align:center">
+    <div style="font-size:42px">⚠️</div>
+    <h3 style="margin:8px 0 10px;font-size:18px;color:#c2410c">检测到离开考试页面</h3>
+    <p id="leaveWarnTxt" style="font-size:14px;color:#4b3a30;line-height:1.8;margin:0"></p>
+    <button class="btn" style="width:100%;margin-top:16px;background:#e0562a;border:none;color:#fff;font-weight:800" onclick="document.getElementById('leaveWarn').classList.add('hide')">返回继续作答</button>
   </div>
 </div>
 
@@ -463,7 +473,7 @@ function startExam(){
   renderQ();
   timerId = setInterval(tick, 500);
   tick();
-  document.addEventListener('visibilitychange', onVis);
+  antiCheatOn();
   /* 进场报数：每人独立键（ycgk-mock-start-v1-手机号），无合并无覆盖，重复进场刷新时间 */
   try { poolWrite(START_POOL + '-' + phone, { v:1, t: now() }); } catch(e) {}
   updateLiveBar();
@@ -504,12 +514,49 @@ function tick(){
   el2.textContent = t;
   el2.classList.toggle('low', left < 300);
 }
-function onVis(){
-  if (document.visibilityState === 'hidden' && !submitted) {
-    switches++;
-    saveState();
-    setTimeout(function(){ showToast('⚠️ 检测到切屏，已记录（第 ' + switches + ' 次）'); }, 300);
+/* ===== 0102站长令：反作弊加强 ===== */
+var pasteCnt = 0, lastSwitchTs = 0;
+function blockEv(e){ e.preventDefault(); showToast('🚫 考试期间禁止复制、剪切和右键'); }
+function onPaste(e){ pasteCnt++; showToast('⚠️ 检测到粘贴行为，已记录（第 ' + pasteCnt + ' 次）'); }
+function countSwitch(){
+  var t = Date.now();
+  if (t - lastSwitchTs < 2000) return; /* 切屏+失焦同源去重 */
+  lastSwitchTs = t;
+  switches++;
+  saveState();
+  showLeaveWarn();
+}
+function onVis(){ if (document.visibilityState === 'hidden' && !submitted) countSwitch(); }
+function onBlur(){ if (!submitted) countSwitch(); }
+function warnLeave(e){ if (!submitted) { e.preventDefault(); e.returnValue = ''; return ''; } }
+function antiCheatOn(){
+  document.addEventListener('visibilitychange', onVis);
+  window.addEventListener('blur', onBlur);
+  document.addEventListener('contextmenu', blockEv);
+  document.addEventListener('copy', blockEv);
+  document.addEventListener('cut', blockEv);
+  document.addEventListener('paste', onPaste);
+  window.addEventListener('beforeunload', warnLeave);
+}
+function antiCheatOff(){
+  document.removeEventListener('visibilitychange', onVis);
+  window.removeEventListener('blur', onBlur);
+  document.removeEventListener('contextmenu', blockEv);
+  document.removeEventListener('copy', blockEv);
+  document.removeEventListener('cut', blockEv);
+  document.removeEventListener('paste', onPaste);
+  window.removeEventListener('beforeunload', warnLeave);
+}
+function showLeaveWarn(){
+  var m = $('leaveWarn');
+  if (!m) return;
+  var txt = $('leaveWarnTxt');
+  if (switches >= 3) {
+    txt.innerHTML = '这是第 <b style="color:#c2410c">' + switches + '</b> 次切屏，<b style="color:#c2410c">本场成绩已标记「疑似作弊」，交卷后核查属实将取消排名与评奖资格</b>。';
+  } else {
+    txt.innerHTML = '这是第 <b>' + switches + '</b> 次切屏，已记录在案。<br>累计 3 次将标记疑似作弊，取消排名与评奖资格。';
   }
+  m.classList.remove('hide');
 }
 var toastId = null;
 function showToast(msg){
@@ -623,14 +670,14 @@ function finishExam(auto){
   if (submitted) return;
   submitted = true;
   if (timerId) clearInterval(timerId);
-  document.removeEventListener('visibilitychange', onVis);
+  antiCheatOff();
   var score = 0, modScore = {}, done = 0;
   MOD_RANGE.forEach(function(r){ modScore[r[0]] = 0; });
   for (var i = 0; i < N; i++) {
     if (answers[i] >= 0) done++;
     if (answers[i] === PAPER[i].a) { score++; modScore[PAPER[i].m]++; }
   }
-  var rec = { t: now(), a: ansStr(), s: score, sw: switches, du: Math.min(Math.max(Math.round((now()-startTs)/1000),0), 7200) };
+  var rec = { t: now(), a: ansStr(), s: score, sw: switches, pc: pasteCnt, du: Math.min(Math.max(Math.round((now()-startTs)/1000),0), 7200) };
   /* 防作弊核查数据：逐题节奏 + 异常标记（平均每题<8秒且已答≥30题 → 标记复核） */
   try {
     if (qEnterTs > 0) { var dq2 = Math.round((now() - qEnterTs) / 1000); if (dq2 >= 0 && dq2 < 7200) qTimes.push(dq2); }
@@ -684,7 +731,7 @@ function resumeEdit(){
   if (timerId) clearInterval(timerId);
   timerId = setInterval(tick, 500);
   tick();
-  document.addEventListener('visibilitychange', onVis);
+  antiCheatOn();
   try { window.scrollTo(0, 0); } catch(e) {}
 }
 function enterResult(rec, auto, modScore, doneCnt){
@@ -705,7 +752,11 @@ function enterResult(rec, auto, modScore, doneCnt){
   }
   $('scoreNum').textContent = score;
   $('resTitle').textContent = auto ? '考试时间到，已自动收卷' : '交卷成功';
-  $('resNote').textContent = retake ? '补考模式：本次成绩不计入本场排名与评奖' : '本场共 130 题，每题 1 分';
+  var noteTxt = retake ? '补考模式：本次成绩不计入本场排名与评奖' : '本场共 135 题，每题 1 分';
+  if ((rec.sw || 0) >= 3) noteTxt += ' · ⚠️ 切屏 ' + rec.sw + ' 次，已标记疑似作弊待核查';
+  else if ((rec.sw || 0) > 0) noteTxt += ' · 切屏 ' + rec.sw + ' 次已记录';
+  if ((rec.pc || 0) > 0) noteTxt += ' · 粘贴 ' + rec.pc + ' 次已记录';
+  $('resNote').textContent = noteTxt;
   var g = $('modGrid'); g.innerHTML = '';
   MOD_RANGE.forEach(function(r){
     var cnt = r[2]-r[1];
