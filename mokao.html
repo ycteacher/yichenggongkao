@@ -314,7 +314,7 @@
 </style>
 <script src="https://yichenggongkao-1538963435.cos.ap-beijing.myqcloud.com/assets/yc-track.js?v=11"></script><!-- 埋点层：报名成功写 mock_signup 台账事件 -->
 <link rel="stylesheet" href="./assets/yc-pc-frame.css?v=4">
-<script src="./assets/yc-pc-frame.js?v=13" defer></script>
+<script src="./assets/yc-pc-frame.js?v=14" defer></script>
 </head>
 <body>
 
@@ -360,7 +360,7 @@
   <p class="sub" style="margin-top:8px;">⏳ <b>1月2日（周六）19:00</b> 准时开考 · 距开考还有 <b id="examCd">--</b> · 现在报名正好用整卷模考练节奏</p>
   <p class="sub" style="margin-top:8px;color:var(--accent);font-weight:700;">不收费 · 不转发 · 不集赞 · 填手机号即可参加</p>
   <span class="draft-tag">模考开考时间以公众号「考公上岸圈」通知为准 · 现已开放报名</span>
-  <p style="margin-top:16px;"><a href="#baoming" style="display:inline-block;background:var(--accent);color:#fff;font-size:17px;font-weight:700;padding:12px 38px;border-radius:999px;text-decoration:none;letter-spacing:2px;">立即报名</a></p>
+  <p style="margin-top:16px;"><a href="#baoming" style="display:inline-block;background:var(--accent);color:#fff;font-size:17px;font-weight:700;padding:12px 38px;border-radius:999px;text-decoration:none;letter-spacing:2px;">立即报名</a>　<a href="kaoshi.html" style="display:inline-block;background:#fff;color:var(--accent);border:2px solid var(--accent);font-size:17px;font-weight:700;padding:10px 30px;border-radius:999px;text-decoration:none;letter-spacing:2px;">已报名 · 进入考场 →</a></p>
 </div>
 
 <section>
@@ -571,11 +571,16 @@
 </script>
 
 <script>
-/* ===== 顶部「去报名」：滚动到报名表单 ===== */
+/* ===== 顶部按钮：开考前「去报名」滚动到表单；到点变「进入考场」直达考场页 ===== */
 (function(){
   var go = document.getElementById('examGo');
   if (!go) return;
+  var START = new Date('2027-01-02T19:00:00+08:00').getTime();
+  function inExam(){ return Date.now() >= START; }
+  function syncBtn(){ if (inExam()) go.textContent = '进入考场'; }
+  syncBtn(); setInterval(syncBtn, 30000);
   go.addEventListener('click', function(){
+    if (inExam()) { window.location.href = 'kaoshi.html'; return; }
     var f = document.getElementById('baoming');
     if (f) f.scrollIntoView({ behavior: 'smooth' });
   });
@@ -591,7 +596,7 @@
   function tick(){
     var left = TARGET - Date.now();
     if (left <= 0) {
-      if (line) line.textContent = '已开考 · 考场入口见公众号';
+      if (line) line.textContent = '已开考 · 点「进入考场」直接进场';
       if (cd) cd.textContent = '已开考';
       return;
     }
